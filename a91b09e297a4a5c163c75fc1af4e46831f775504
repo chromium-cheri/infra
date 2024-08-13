@@ -1,0 +1,290 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "880df22e_a242611b",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-08-13T20:00:32Z",
+      "side": 1,
+      "message": "nit: Update comment.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d66860bf_f7812524",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "// CloudbotsSmall shows the machineLSEs with a cloudbots hive.\n// CloudbotsLarge shows the machineLSEs with a cloudbots-large hive.\n// Drone shows the machineLses with a drone hive.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a91b09e297a4a5c163c75fc1af4e46831f775504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23638e16_758da922",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-08-13T20:00:32Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 242,
+        "startChar": 57,
+        "endLine": 242,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6a649cd3_b7e1cd80",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 243,
+                "endChar": 0
+              },
+              "replacement": "\ttotalDUTs :\u003d float64(len(currentState.CloudbotsSmall) + len(currentState.CloudbotsLarge) + len(currentState.Drone))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a91b09e297a4a5c163c75fc1af4e46831f775504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dfe577a_3b20a9ce",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-08-13T20:00:32Z",
+      "side": 1,
+      "message": "nit: `Small` for consistency.",
+      "range": {
+        "startLine": 245,
+        "startChar": 32,
+        "endLine": 245,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d56abcfb_fd391acb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "\t// Number of CloudBots, Drone, Small and Large CloudBots DUTs for this model expected after this migration iteration.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a91b09e297a4a5c163c75fc1af4e46831f775504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "569c347d_b0b1a7cc",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-08-13T20:00:32Z",
+      "side": 1,
+      "message": "Should we have this as a global variable? or should this come from the migration file?",
+      "range": {
+        "startLine": 248,
+        "startChar": 53,
+        "endLine": 248,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "27288382_b9596a0b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": "\t\"time\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "const (\n\t// LargeCloudBotsPercentage is the percentage of large cloud bots.\n\tLargeCloudBotsPercentage \u003d 0.15\n)\n\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+              "range": {
+                "startLine": 248,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "\tcloudbotsLargeAmount :\u003d math.Ceil(cloudbotsAmount * LargeCloudBotsPercentage)\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+              "range": {
+                "startLine": 340,
+                "startChar": 0,
+                "endLine": 340,
+                "endChar": 0
+              },
+              "replacement": "\n// GetMigrationTime returns the time of the last migration.\nfunc (m *migrator) GetMigrationTime(ctx context.Context) (time.Time, error) {\n\tlogging.Infof(ctx, \"fetching migration time\")\n\tcfg, err :\u003d m.cfgClient.GetConfig(ctx, \"services/${appid}\", migrationFile, false)\n\tif err !\u003d nil {\n\t\treturn time.Time{}, errors.Annotate(err, \"could not fetch migration file\").Err()\n\t}\n\tout :\u003d \u0026protos.Migration{}\n\tdest :\u003d cfgclient.ProtoText(out)\n\tif err :\u003d dest(cfg.Content); err !\u003d nil {\n\t\treturn time.Time{}, errors.Annotate(err, \"could not parse migration file\").Err()\n\t}\n\treturn time.Unix(out.GetLastMigrationTime().GetSeconds(), int64(out.GetLastMigrationTime().GetNanos())), nil\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a91b09e297a4a5c163c75fc1af4e46831f775504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa13bfdb_b15f1b43",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-08-13T20:00:32Z",
+      "side": 1,
+      "message": "nit: `DUTs`",
+      "range": {
+        "startLine": 250,
+        "startChar": 22,
+        "endLine": 250,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "00503f15_441785f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "\t// Number of surplus DUTs in each category.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a91b09e297a4a5c163c75fc1af4e46831f775504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab9ea416_80284299",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-08-13T20:00:32Z",
+      "side": 1,
+      "message": "Can we move this higher in the flow and exit early?",
+      "range": {
+        "startLine": 266,
+        "startChar": 1,
+        "endLine": 267,
+        "endChar": 89
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0e1365b1_9e53f255",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": "\tif surplusDrone \u003d\u003d 0 \u0026\u0026 surplusCloudBotsSmall \u003d\u003d 0 \u0026\u0026 surplusCloudBotsLarge \u003d\u003d 0 {\n\t\tlogging.Infof(ctx, \"computeNextModelState: no change for board/model %s; skipping\", bm)\n\t\treturn\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+              "range": {
+                "startLine": 266,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "\tstart :\u003d 0\n\tif surplusDrone \u003c 0 {\n\t\tnb :\u003d moveBots[start : start+int(math.Abs(surplusDrone))]\n\t\tnextState.Drone \u003d append(nextState.Drone, nb...)\n\t\tstart +\u003d len(nb)\n\t\tlogging.Infof(ctx, \"computeNextModelState: adding %v to SFO36\", nb)\n\t}\n\tif surplusCloudBotsSmall \u003c 0 {\n\t\tnb :\u003d moveBots[start : start+int(math.Abs(surplusCloudBotsSmall))]\n\t\tnextState.CloudbotsSmall \u003d append(nextState.CloudbotsSmall, nb...)\n\t\tstart +\u003d len(nb)\n\t\tlogging.Infof(ctx, \"computeNextModelState: adding %v to Small CloudBots\", nb)\n\t}\n\tif surplusCloudBotsLarge \u003c 0 {\n\t\tnb :\u003d moveBots[start : start+int(math.Abs(surplusCloudBotsLarge))]\n\t\tnextState.CloudbotsLarge \u003d append(nextState.CloudbotsLarge, nb...)\n\t\tlogging.Infof(ctx, \"computeNextModelState: adding %v to Large CloudBots\", nb)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a91b09e297a4a5c163c75fc1af4e46831f775504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
