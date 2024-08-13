@@ -15,6 +15,8 @@ func dolosRepairPlan() *Plan {
 			"Is Dolos present",
 			"Device is sshable",
 			"Uartname is known",
+			"Initialize firmware version",
+			"Update firmware if required",
 			"Update state",
 			"Dolos does not needs reboot",
 		},
@@ -132,6 +134,14 @@ func dolosRepairPlan() *Plan {
 					"Sleep 20s",
 				},
 				ExecName: "sample_pass",
+			},
+			"Initialize firmware version": {
+				ExecName:   "dolos_initialize_fwversion",
+				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Update firmware if required": {
+				ExecName:   "dolos_update_firmware_if_required",
+				RunControl: RunControl_ALWAYS_RUN,
 			},
 		},
 	}
