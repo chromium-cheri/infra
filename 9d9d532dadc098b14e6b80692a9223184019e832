@@ -142,6 +142,24 @@
       "parentUuid": "137c2026_9c5ea501",
       "revId": "9d9d532dadc098b14e6b80692a9223184019e832",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63e540b7_4c7fed99",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2024-08-13T00:03:24Z",
+      "side": 1,
+      "message": "Hi Otabek,\nAs Jard mentioned. If we try to remove all pools, the Scheduke returns an error.\n\nHi Jard,\nHow can I use the new shivas command to \"SetPools\". Could you please give me an example? Thank you.",
+      "parentUuid": "801ebd77_d607ef6e",
+      "revId": "9d9d532dadc098b14e6b80692a9223184019e832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
