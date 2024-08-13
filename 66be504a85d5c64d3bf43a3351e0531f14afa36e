@@ -33,6 +33,23 @@
       "message": "Otabek, what is the status of this CL?",
       "revId": "66be504a85d5c64d3bf43a3351e0531f14afa36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b18e51_ecbf0d76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2024-08-13T21:18:48Z",
+      "side": 1,
+      "message": "The bug was resolved through a different CL https://crrev.com/c/4264935\n\nI will abandon this CL. I don\u0027t remember the specifics of the discussion around this CL vs the other one at this time.",
+      "revId": "66be504a85d5c64d3bf43a3351e0531f14afa36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
