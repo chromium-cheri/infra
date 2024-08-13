@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17ce04bb_557bdcc0",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-13T22:13:26Z",
+      "side": 1,
+      "message": "perfect.",
+      "parentUuid": "ff8066cd_ea6d94ed",
+      "revId": "968b58ea76ece0cd10b4238d1b216ffaa8306bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "183d7727_e9eb33cf",
@@ -148,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36f90dd_188a1ab0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-13T22:13:26Z",
+      "side": 1,
+      "message": "thanks.",
+      "parentUuid": "cd2c9794_e4769920",
+      "range": {
+        "startLine": 168,
+        "startChar": 29,
+        "endLine": 168,
+        "endChar": 39
+      },
+      "revId": "968b58ea76ece0cd10b4238d1b216ffaa8306bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "132f20cc_474df7c5",
@@ -185,6 +227,30 @@
       "side": 1,
       "message": "If you can point me to an example I can do it later in a follow up.",
       "parentUuid": "132f20cc_474df7c5",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 0
+      },
+      "revId": "968b58ea76ece0cd10b4238d1b216ffaa8306bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7447e23_98603e67",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-13T22:13:26Z",
+      "side": 1,
+      "message": "here is example: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/recovery/internal/components/servo/servo_power.go",
+      "parentUuid": "bfa090a3_c1db7a55",
       "range": {
         "startLine": 184,
         "startChar": 0,

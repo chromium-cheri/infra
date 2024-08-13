@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee828a7_a8a16991",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-13T22:13:26Z",
+      "side": 1,
+      "message": "please add prefix for the message",
+      "range": {
+        "startLine": 163,
+        "startChar": 16,
+        "endLine": 163,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e282e05c_cdc90ace",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Infof(ctx, \"Dolos firmware update output: %s\", output)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b9cac6d3deae8cc4bb1ae7b80143d24c6b63c0d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5582c4a6_0cdd5481",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-13T22:13:26Z",
+      "side": 1,
+      "message": "probably need to check if dolos is not nil here. just in case or wheer we call it.",
+      "fixSuggestions": [
+        {
+          "fixId": "e9a31699_c1e52526",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "\tif dolos \u003d\u003d nil {\n\t\treturn \"\", errors.Reason(\"dolos is not enabled for this testbed\").Err()\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b9cac6d3deae8cc4bb1ae7b80143d24c6b63c0d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
