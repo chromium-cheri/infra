@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2329ce80_b16a6dbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-08-13T22:55:03Z",
+      "side": 1,
+      "message": "LGTM with some nits",
+      "revId": "6c667d04c437df8077720880769cdafc2c3166b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9989569f_f6184c44",
+        "filename": "go/src/infra/cros/stableversion/keys/keys.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-08-13T22:55:03Z",
+      "side": 1,
+      "message": "Similar to AI comment - consider whether panic is needed here or if these errors can be returned with standard Go error handling.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "edcae0e9_196762dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/stableversion/keys/keys.go",
+              "range": {
+                "startLine": 12,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/common/errors\" // Using luci/common/errors to avoid importing it in other packages.\n"
+            },
+            {
+              "path": "go/src/infra/cros/stableversion/keys/keys.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "func New(board, model, pool string) (Builder, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/stableversion/keys/keys.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, err\n"
+            },
+            {
+              "path": "go/src/infra/cros/stableversion/keys/keys.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, err\n"
+            },
+            {
+              "path": "go/src/infra/cros/stableversion/keys/keys.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, err\n"
+            },
+            {
+              "path": "go/src/infra/cros/stableversion/keys/keys.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "\treturn kb, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6c667d04c437df8077720880769cdafc2c3166b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382aa006_43decdbc",
+        "filename": "go/src/infra/cros/stableversion/keys/keys.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-08-13T22:55:03Z",
+      "side": 1,
+      "message": "nit: returned",
+      "range": {
+        "startLine": 63,
+        "startChar": 10,
+        "endLine": 63,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c7934053_7208ed02",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/stableversion/keys/keys.go",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "// String returned combination of all keys added to the builder.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6c667d04c437df8077720880769cdafc2c3166b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
