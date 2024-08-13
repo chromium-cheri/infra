@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04256c14_cd072f21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-13T21:17:45Z",
+      "side": 1,
+      "message": "Thanks I will look at the other comments - just wanted to answer this concern, there is no need for a host release for firmware, we are breaking this concept of needing a host release for update.",
+      "revId": "968b58ea76ece0cd10b4238d1b216ffaa8306bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ece0b161_6c155e6f",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-08-13T21:14:02Z",
       "side": 1,
       "message": "is it available version on the host of verion of the dolos?\n\ni think in this case we want to be sure that version on the host is match to required version as if not we will reflash fw of the dolos.",
+      "range": {
+        "startLine": 168,
+        "startChar": 29,
+        "endLine": 168,
+        "endChar": 39
+      },
+      "revId": "968b58ea76ece0cd10b4238d1b216ffaa8306bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a4d481_81c622b8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-13T21:17:45Z",
+      "side": 1,
+      "message": "Versions are downloaded from the cloud - there is no need for it to be on the host.  All released versions will be available in the cloud bucket.",
+      "parentUuid": "183d7727_e9eb33cf",
       "range": {
         "startLine": 168,
         "startChar": 29,
