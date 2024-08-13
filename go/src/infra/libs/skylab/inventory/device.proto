@@ -330,7 +330,7 @@ message SchedulableLabels {
 
 // Keep sorted by field name.
 //
-// NEXT TAG: 25
+// NEXT TAG: 26
 message HardwareCapabilities {
   optional bool atrus = 17;
   optional bool bluetooth = 7;
@@ -442,6 +442,9 @@ message HardwareCapabilities {
     VIDEO_ACCELERATION_ENC_MJPG = 12;
   }
   repeated VideoAcceleration video_acceleration = 11;
+
+  // The existence of 3_mic
+  optional HardwareState audio_3_mic = 25;
 }
 
 // Peripherals list peripherals connected to the device in the lab.
@@ -757,6 +760,8 @@ enum HardwareState {
   // Hardware is not detected to run verifiers.
   // (used for USB-drive when it expected but not detected on the device)
   HARDWARE_NOT_DETECTED = 4;
+  // Hardware is detected but state is not defined.
+  HARDWARE_DETECTED = 5;
 }
 
 // Copy from servo.proto
