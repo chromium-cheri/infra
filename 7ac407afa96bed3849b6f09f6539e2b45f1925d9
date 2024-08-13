@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67585a9e_671a1dae",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-08-13T20:53:21Z",
+      "side": 1,
+      "message": "Why do we want zone here? `opts.Zone` seems enough?",
+      "revId": "7ac407afa96bed3849b6f09f6539e2b45f1925d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e18648_4ba4a781",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-08-13T20:53:21Z",
+      "side": 1,
+      "message": "`ListAllRunningBots`",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bc820aca_12d14791",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "// ListAllRunningBots returns list of running swarming bots belong to regulator botconfigs.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7ac407afa96bed3849b6f09f6539e2b45f1925d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb533f73_0c2e3f09",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-08-13T20:53:21Z",
+      "side": 1,
+      "message": "nit: `else` is not needed.",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "22c1326b_249ff57a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "\t\tallBots \u003d append(allBots, bots...)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7ac407afa96bed3849b6f09f6539e2b45f1925d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b34487c_20ecb335",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-08-13T20:53:21Z",
+      "side": 1,
+      "message": "FYI: this is going to print a *lot* of logs.",
+      "revId": "7ac407afa96bed3849b6f09f6539e2b45f1925d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
