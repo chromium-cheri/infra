@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa899157_c756d71f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-08-13T17:27:36Z",
+      "side": 1,
+      "message": "Led builds w/ this patch applied:\nw/o change to $bootstrap/properties property: https://ci.chromium.org/ui/p/chrome/builders/try.shadow/linux-chromeos-compile-chrome/5/infra\nw/ change to $bootstrap/properties property: https://ci.chromium.org/ui/p/chrome/builders/try.shadow/linux-chromeos-compile-chrome/6/infra\n\nIn the `properties` log of the `bootstrapped properties` step for both, the `id` for the `chrome/src-internal` commit in `$build/chromium_bootstrap` \u003e `commits` is correctly `11141c5ffd7e982736ab897c9ba45468e4569aed`",
+      "revId": "580de253978c6d88043f16d8449c9fe95f20c50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
