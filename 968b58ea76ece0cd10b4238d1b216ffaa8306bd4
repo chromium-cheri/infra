@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff8066cd_ea6d94ed",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-13T22:07:19Z",
+      "side": 1,
+      "message": "Not sure I fully understand what you are requesting here but I did the best as I understand it.",
+      "parentUuid": "ece0b161_6c155e6f",
+      "revId": "968b58ea76ece0cd10b4238d1b216ffaa8306bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "183d7727_e9eb33cf",
         "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
         "patchSetId": 5
@@ -155,6 +173,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bfa090a3_c1db7a55",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-13T22:07:19Z",
+      "side": 1,
+      "message": "If you can point me to an example I can do it later in a follow up.",
+      "parentUuid": "132f20cc_474df7c5",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 0
+      },
+      "revId": "968b58ea76ece0cd10b4238d1b216ffaa8306bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99b766e9_2c0f734f",
         "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
         "patchSetId": 5
@@ -166,6 +208,30 @@
       "writtenOn": "2024-08-13T21:14:02Z",
       "side": 1,
       "message": "nits: please use full name or separate it from another like `dolos_initialize_fw_version` or `dolos_initialize_firmwareversion` or `dolos_initialize_firmware_version`",
+      "range": {
+        "startLine": 206,
+        "startChar": 17,
+        "endLine": 206,
+        "endChar": 43
+      },
+      "revId": "968b58ea76ece0cd10b4238d1b216ffaa8306bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36d6e26_ee88e858",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-13T22:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99b766e9_2c0f734f",
       "range": {
         "startLine": 206,
         "startChar": 17,
