@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd93e31_af3e00d8",
+        "filename": "go/src/infra/cros/recovery/ctr/containers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-08-13T17:22:26Z",
+      "side": 1,
+      "message": "Nit: Any reason this is spelled with a capital L?",
+      "revId": "5a0f2df4e25ef76358c2ad664ab519135f11b608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
