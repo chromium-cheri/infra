@@ -33,6 +33,24 @@
       "message": "the same question like in https://crrev.com/c/5767003",
       "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db79d48_70c1f1d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-13T19:34:53Z",
+      "side": 1,
+      "message": "Adding state is not a problem if necessary, but I want to learn what\u0027s the scenario of a hardware is detected but healthiness is not known? Given that you need to check whether the the hardware is detected in an automation job, assuming in that job you can also check its healthiness?",
+      "parentUuid": "159cbb14_b1163ac0",
+      "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
