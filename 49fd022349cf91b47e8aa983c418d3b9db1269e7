@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14b65b0b_166d4fef",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-13T23:59:24Z",
+      "side": 1,
+      "message": "These getter should be nil safe? So following might just work:\n```\npools :\u003d lseResponse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPools()\nif len(pools) \u003d\u003d 0 {\n    ....error\n}\n```",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "32704a29_7cdea8b3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "\t\tpools :\u003d lseResponse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPools()\n\t\tif len(pools) \u003d\u003d 0 {\n\t\t\trunErrs \u003d append(runErrs, fmt.Errorf(\"machineLSE of host %q has no pools associated\", host))\n\t\t\tcontinue\n"
+            },
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 168,
+                "endChar": 0
+              },
+              "replacement": "\t\tpool \u003d pools[0]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "49fd022349cf91b47e8aa983c418d3b9db1269e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
