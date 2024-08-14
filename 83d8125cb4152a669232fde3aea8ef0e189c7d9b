@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "565f7ed7_2319160a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-08-14T01:19:58Z",
+      "side": 1,
+      "message": "Planning to use envvar to report this metric",
+      "revId": "83d8125cb4152a669232fde3aea8ef0e189c7d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1dbf8a5_63cd658a",
         "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
         "patchSetId": 2
