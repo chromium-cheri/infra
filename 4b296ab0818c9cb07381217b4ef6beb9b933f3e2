@@ -87,6 +87,24 @@
       "parentUuid": "e2d6455f_51e3df83",
       "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31fd7a72_5af161c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-08-14T10:17:27Z",
+      "side": 1,
+      "message": "After discussion with the audio team, we decide to use the functional name instead, `label-audio_intelligo_beamforming`",
+      "parentUuid": "939053e4_75716ee3",
+      "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
