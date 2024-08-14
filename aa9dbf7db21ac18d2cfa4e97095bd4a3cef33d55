@@ -16,6 +16,24 @@
       "message": "Would the failures I\u0027m seeing be resolved by the following?\n\n5784321: 3pp: fix go121 version | https://chromium-review.googlesource.com/c/infra/infra/+/5784321",
       "revId": "aa9dbf7db21ac18d2cfa4e97095bd4a3cef33d55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0adb3b57_b77d3a5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-08-14T23:45:26Z",
+      "side": 1,
+      "message": "Yes. I will land this after the fix landed. Sorry for the confusion.",
+      "parentUuid": "ec3d1820_dbfa7cc3",
+      "revId": "aa9dbf7db21ac18d2cfa4e97095bd4a3cef33d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
