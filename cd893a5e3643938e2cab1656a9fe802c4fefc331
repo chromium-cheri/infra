@@ -22,6 +22,30 @@
       },
       "revId": "cd893a5e3643938e2cab1656a9fe802c4fefc331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae587e4d_69d584e3",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-14T06:34:55Z",
+      "side": 1,
+      "message": "I\u0027m also not convinced about this naming. \nBut, this is to be aligned with Bazel if that makes sense.\nhttps://bazel.build/docs/user-manual#verbose-failures",
+      "parentUuid": "aa77575e_86266650",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 16
+      },
+      "revId": "cd893a5e3643938e2cab1656a9fe802c4fefc331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
