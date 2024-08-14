@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa77575e_86266650",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-08-14T06:30:49Z",
+      "side": 1,
+      "message": "I think it is better to use name like \u0027ShowFailedCommand\u0027 as that is more straightforward.",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 16
+      },
+      "revId": "cd893a5e3643938e2cab1656a9fe802c4fefc331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
