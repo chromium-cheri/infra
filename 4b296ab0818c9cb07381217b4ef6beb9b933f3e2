@@ -141,6 +141,24 @@
       "parentUuid": "f4a44518_0fb26e1d",
       "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f19c5c34_485b86a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002374
+      },
+      "writtenOn": "2024-08-14T23:09:45Z",
+      "side": 1,
+      "message": "IMO this idea is good, but not aligned with the current effort to set label for 3-mic DUTs so it can be used by particular test. The rest of the audio tests do not care about # of mics. Maybe we can put the idea on hold and go with the concrete 3-mic support goal here.",
+      "parentUuid": "e01a2446_5d4f83d9",
+      "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
