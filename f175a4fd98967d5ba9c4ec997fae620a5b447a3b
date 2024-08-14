@@ -22,6 +22,30 @@
       },
       "revId": "f175a4fd98967d5ba9c4ec997fae620a5b447a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6525d07_59c5f747",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-14T03:23:34Z",
+      "side": 0,
+      "message": "I\u0027m not sure if it\u0027s worth limiting the pending latencies because missing metrics would be more problematic than cost.\n\nAbout `{min, max}_idle_instances`, what are they good for? \nAre they also for cost saving?",
+      "parentUuid": "0993705f_8d8b2021",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "f175a4fd98967d5ba9c4ec997fae620a5b447a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
