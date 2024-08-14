@@ -51,6 +51,24 @@
       "parentUuid": "159cbb14_b1163ac0",
       "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d6455f_51e3df83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-08-14T02:09:46Z",
+      "side": 1,
+      "message": "Our case is quite simple, we are concerned about the state(3_mic exists, 3_mic does not exist, and not probed/unknown). We didn\u0027t check for healthness of the 3_mic. I guess it\u0027s up to us to decide if it is normal or not when the label is `HARDWARE_NORMAL`?\n\nOn the other hand, it\u0027s not too different between state \"not exists\" and \"not probe/unknown\" and boolean can works too if needed.",
+      "parentUuid": "4db79d48_70c1f1d6",
+      "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
