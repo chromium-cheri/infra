@@ -123,6 +123,24 @@
       "parentUuid": "31fd7a72_5af161c9",
       "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e01a2446_5d4f83d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-14T22:42:16Z",
+      "side": 1,
+      "message": "i like an idea with `label-audio_n_mics\u003d2/3/4...` as it is extendable if we just want to show how many mics supported by dut.",
+      "parentUuid": "f4a44518_0fb26e1d",
+      "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
