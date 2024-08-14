@@ -65,6 +65,31 @@ func addMachineLSEHive(ctx context.Context, name string, hive string) (*ufspb.Ma
 	return m, nil
 }
 
+// addMachineLSELabsationHive registers a machine labstation  with hive
+func addMachineLSELabstationHive(ctx context.Context, name string, hive string) (*ufspb.MachineLSE, error) {
+	m, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
+		Name: name,
+		Lse: &ufspb.MachineLSE_ChromeosMachineLse{
+			ChromeosMachineLse: &ufspb.ChromeOSMachineLSE{
+				ChromeosLse: &ufspb.ChromeOSMachineLSE_DeviceLse{
+					DeviceLse: &ufspb.ChromeOSDeviceLSE{
+						Device: &ufspb.ChromeOSDeviceLSE_Labstation{
+							Labstation: &chromeosLab.Labstation{
+								Hive: hive,
+							},
+						},
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		return nil, fmt.Errorf("Error creating machineLSE labstation: %w", err)
+	}
+
+	return m, nil
+}
+
 // Singleton client
 var (
 	client = &stubDroneQueenClientImpl{}
@@ -109,12 +134,16 @@ func TestPushToDroneQueenNamespaces(t *testing.T) {
 	osMachineSatlabWithHive, _ := addMachineLSEHive(osCtx, "satlab-abc-host2", "satlab-1")
 	// DUT with cloudbots hive should not be declared
 	addMachineLSEHive(osCtx, "cloudbots-host", "cloudbots")
+	// Labstation with cloudbots hive should not be declared
+	addMachineLSELabstationHive(osCtx, "cloudbots-labstation1", "cloudbots-large")
+	addMachineLSELabstationHive(osCtx, "cloudbots-labstation2", "e")
 
 	// only want os, partner machines to be pushed
 	want := &dronequeenapi.DeclareDutsRequest{
 		AvailableDuts: []*dronequeenapi.DeclareDutsRequest_Dut{
 			{Name: osMachine.Name, Hive: ""},
 			{Name: osMachineSatlabNoHive.Name, Hive: "satlab-abc"},
+			{Name: "cloudbots-labstation2", Hive: "e"},
 			{Name: osMachineHive.Name, Hive: "hive1"},
 			{Name: osMachineSatlabWithHive.Name, Hive: "satlab-1"},
 			{Name: partnerMachine.Name, Hive: ""},
@@ -126,7 +155,7 @@ func TestPushToDroneQueenNamespaces(t *testing.T) {
 		t.Errorf("err when pushing to drone queen: %s", err)
 	}
 
-	if diff := cmp.Diff(client.lastDeclareDUTsCall, want, cmpopts.IgnoreUnexported(dronequeenapi.DeclareDutsRequest_Dut{}, dronequeenapi.DeclareDutsRequest{})); diff != "" {
+	if diff := cmp.Diff(client.lastDeclareDUTsCall.AvailableDuts, want.AvailableDuts, cmpopts.IgnoreUnexported(dronequeenapi.DeclareDutsRequest_Dut{}, dronequeenapi.DeclareDutsRequest{}), cmpopts.SortSlices(func(x, y *dronequeenapi.DeclareDutsRequest_Dut) bool { return x.Name > y.Name })); diff != "" {
 		t.Errorf("Call to drone queen had unexpected diff:\n%s", diff)
 	}
 }
