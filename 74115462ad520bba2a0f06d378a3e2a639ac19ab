@@ -16,6 +16,24 @@
       "message": "Also: is this still needed?",
       "revId": "74115462ad520bba2a0f06d378a3e2a639ac19ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed6f33c4_0e1ebfd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-14T20:49:46Z",
+      "side": 1,
+      "message": "No, but it needs to be changed to be go122 now (assuming they\u0027ll release more security fixes in go1.22 line).\n\nBasically after a new Go version is released, we need to have builds of a previous Go version for several weeks while GAE is catching up (because until GAE catches up, we can\u0027t reliably switch to the most recent version).",
+      "parentUuid": "d9714cbb_19546369",
+      "revId": "74115462ad520bba2a0f06d378a3e2a639ac19ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
