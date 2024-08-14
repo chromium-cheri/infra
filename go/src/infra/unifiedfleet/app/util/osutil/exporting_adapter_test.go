@@ -279,24 +279,25 @@ var devUFSState = chromeosLab.DutState{
 	Id: &chromeosLab.ChromeOSDeviceID{
 		Value: "test_dut",
 	},
-	Servo:                    chromeosLab.PeripheralState_BROKEN,
-	Chameleon:                chromeosLab.PeripheralState_WORKING,
-	AudioLoopbackDongle:      chromeosLab.PeripheralState_NOT_CONNECTED,
-	WorkingBluetoothBtpeer:   3,
-	Cr50Phase:                chromeosLab.DutState_CR50_PHASE_PVT,
-	Cr50KeyEnv:               chromeosLab.DutState_CR50_KEYENV_PROD,
-	StorageState:             chromeosLab.HardwareState_HARDWARE_NORMAL,
-	ServoUsbState:            chromeosLab.HardwareState_HARDWARE_NEED_REPLACEMENT,
-	BatteryState:             chromeosLab.HardwareState_HARDWARE_UNKNOWN,
-	WifiState:                chromeosLab.HardwareState_HARDWARE_ACCEPTABLE,
-	BluetoothState:           chromeosLab.HardwareState_HARDWARE_NORMAL,
-	CellularModemState:       chromeosLab.HardwareState_HARDWARE_NORMAL,
-	StarfishState:            chromeosLab.PeripheralState_BROKEN,
-	RpmState:                 chromeosLab.PeripheralState_WORKING,
-	WifiPeripheralState:      chromeosLab.PeripheralState_WORKING,
-	PeripheralBtpeerState:    chromeosLab.PeripheralState_WORKING,
-	AudioLatencyToolkitState: chromeosLab.PeripheralState_WORKING,
-	GpuId:                    "test_gpu_id",
+	Servo:                     chromeosLab.PeripheralState_BROKEN,
+	Chameleon:                 chromeosLab.PeripheralState_WORKING,
+	AudioLoopbackDongle:       chromeosLab.PeripheralState_NOT_CONNECTED,
+	WorkingBluetoothBtpeer:    3,
+	Cr50Phase:                 chromeosLab.DutState_CR50_PHASE_PVT,
+	Cr50KeyEnv:                chromeosLab.DutState_CR50_KEYENV_PROD,
+	StorageState:              chromeosLab.HardwareState_HARDWARE_NORMAL,
+	ServoUsbState:             chromeosLab.HardwareState_HARDWARE_NEED_REPLACEMENT,
+	BatteryState:              chromeosLab.HardwareState_HARDWARE_UNKNOWN,
+	WifiState:                 chromeosLab.HardwareState_HARDWARE_ACCEPTABLE,
+	BluetoothState:            chromeosLab.HardwareState_HARDWARE_NORMAL,
+	CellularModemState:        chromeosLab.HardwareState_HARDWARE_NORMAL,
+	StarfishState:             chromeosLab.PeripheralState_BROKEN,
+	RpmState:                  chromeosLab.PeripheralState_WORKING,
+	WifiPeripheralState:       chromeosLab.PeripheralState_WORKING,
+	PeripheralBtpeerState:     chromeosLab.PeripheralState_WORKING,
+	AudioLatencyToolkitState:  chromeosLab.PeripheralState_WORKING,
+	GpuId:                     "test_gpu_id",
+	AudioIntelligoBeamforming: chromeosLab.HardwareState_HARDWARE_DETECTED,
 }
 
 var labstationMachine = ufspb.Machine{
@@ -523,6 +524,7 @@ common {
 			video_acceleration: VIDEO_ACCELERATION_ENC_H264
 			video_acceleration: VIDEO_ACCELERATION_ENC_VP8
 			video_acceleration: VIDEO_ACCELERATION_ENC_VP9
+			audio_intelligo_beamforming: HARDWARE_DETECTED,
 		}
 		cr50_phase: CR50_PHASE_PVT
 		cts_abi: CTS_ABI_ARM
@@ -746,6 +748,7 @@ common {
 			telephony: ""
 			touchpad: false
 			touchscreen: false
+			audio_intelligo_beamforming: HARDWARE_DETECTED
 		}
 		cr50_phase: CR50_PHASE_PVT
 		cr50_ro_keyid: "prod"
