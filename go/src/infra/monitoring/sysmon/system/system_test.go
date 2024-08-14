@@ -9,6 +9,7 @@ import (
 	"runtime"
 	"testing"
 
+	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/common/tsmon"
@@ -29,18 +30,27 @@ func TestMetrics(t *testing.T) {
 		t.Parallel()
 
 		c, _ := tsmon.WithDummyInMemory(context.Background())
+
+	ftt.Run("CPU", t, func(t *ftt.Test) {
+>>>>>>> b33da1ce2e ([ftt] Rewrite some tests from goconvey to ftt.)
 		if !cgoEnabled && runtime.GOOS == "darwin" {
 			t.Skip("Requires CGO_ENABLED=1 on Mac")
 		}
 
+<<<<<<< HEAD
 		assert.That(t, updateCPUMetrics(c), should.ErrLike(nil))
 		assert.That(t, cpuCount.Get(c), should.BeGreaterThan[int64](0))
+=======
+		assert.Loosely(t, updateCPUMetrics(c), should.BeNil)
+		assert.Loosely(t, cpuCount.Get(c), should.BeGreaterThan(0))
+>>>>>>> b33da1ce2e ([ftt] Rewrite some tests from goconvey to ftt.)
 
 		// Small fudge factor because sometimes this isn't exact.
 		const aBitLessThanZero = -0.001
 		const oneHundredAndABit = 100.001
 
 		v := cpuTime.Get(c, "user")
+<<<<<<< HEAD
 		assert.That(t, v, should.BeGreaterThanOrEqual(aBitLessThanZero))
 		assert.That(t, v, should.BeLessThanOrEqual(oneHundredAndABit))
 
@@ -58,6 +68,22 @@ func TestMetrics(t *testing.T) {
 
 		c, _ := tsmon.WithDummyInMemory(context.Background())
 		assert.That(t, updateDiskMetrics(c).AsError(), should.ErrLike(nil))
+=======
+		assert.Loosely(t, v, should.BeGreaterThanOrEqual(aBitLessThanZero))
+		assert.Loosely(t, v, should.BeLessThanOrEqual(oneHundredAndABit))
+
+		v = cpuTime.Get(c, "system")
+		assert.Loosely(t, v, should.BeGreaterThanOrEqual(aBitLessThanZero))
+		assert.Loosely(t, v, should.BeLessThanOrEqual(oneHundredAndABit))
+
+		v = cpuTime.Get(c, "idle")
+		assert.Loosely(t, v, should.BeGreaterThanOrEqual(aBitLessThanZero))
+		assert.Loosely(t, v, should.BeLessThanOrEqual(oneHundredAndABit))
+	})
+
+	ftt.Run("Disk", t, func(t *ftt.Test) {
+		assert.Loosely(t, updateDiskMetrics(c), should.BeNil)
+>>>>>>> b33da1ce2e ([ftt] Rewrite some tests from goconvey to ftt.)
 
 		// A disk mountpoint that should always be present.
 		path := "/"
@@ -67,6 +93,7 @@ func TestMetrics(t *testing.T) {
 
 		free := diskFree.Get(c, path)
 		total := diskTotal.Get(c, path)
+<<<<<<< HEAD
 		assert.That(t, free, should.BeLessThanOrEqual(total))
 
 		iFree := inodesFree.Get(c, path)
@@ -77,6 +104,13 @@ func TestMetrics(t *testing.T) {
 			// gopsutil/v3/disk relies on CGO to get disk device stats.
 			t.Skip("skipping disk write tests on darwin with CGO_ENABLED=0")
 		}
+=======
+		assert.Loosely(t, free, should.BeLessThanOrEqual(total))
+
+		iFree := inodesFree.Get(c, path)
+		iTotal := inodesTotal.Get(c, path)
+		assert.Loosely(t, iFree, should.BeLessThanOrEqual(iTotal))
+>>>>>>> b33da1ce2e ([ftt] Rewrite some tests from goconvey to ftt.)
 
 		// Try to get a device from reported metrics. There might be multiple
 		// devices reported, pick the one that has Non-Zero value for verification.
@@ -87,6 +121,7 @@ func TestMetrics(t *testing.T) {
 				break
 			}
 		}
+<<<<<<< HEAD
 		assert.That(t, device, should.NotEqual(""))
 
 		assert.That(t, diskRead.Get(c, device), should.BeGreaterThan[int64](0))
@@ -114,6 +149,28 @@ func TestMetrics(t *testing.T) {
 
 		c, _ := tsmon.WithDummyInMemory(context.Background())
 		assert.That(t, updateNetworkMetrics(c), should.ErrLike(nil))
+=======
+		assert.Loosely(t, device, should.NotEqual(""))
+
+		assert.Loosely(t, diskRead.Get(c, device), should.BeGreaterThan(0))
+		assert.Loosely(t, diskReadCount.Get(c, device), should.BeGreaterThan(0))
+		assert.Loosely(t, diskReadTimeSpent.Get(c, device), should.BeGreaterThan(0))
+		assert.Loosely(t, diskWrite.Get(c, device), should.BeGreaterThan(0))
+		assert.Loosely(t, diskWriteCount.Get(c, device), should.BeGreaterThan(0))
+		assert.Loosely(t, diskWriteTimeSpent.Get(c, device), should.BeGreaterThan(0))
+	})
+
+	ftt.Run("Memory", t, func(t *ftt.Test) {
+		assert.Loosely(t, updateMemoryMetrics(c), should.BeNil)
+
+		free := memFree.Get(c)
+		total := memTotal.Get(c)
+		assert.Loosely(t, free, should.BeLessThanOrEqual(total))
+	})
+
+	ftt.Run("Network", t, func(t *ftt.Test) {
+		assert.Loosely(t, updateNetworkMetrics(c), should.BeNil)
+>>>>>>> b33da1ce2e ([ftt] Rewrite some tests from goconvey to ftt.)
 
 		// A network interface that should always be present.
 		iface := "lo"
@@ -127,6 +184,7 @@ func TestMetrics(t *testing.T) {
 		netDown.Get(c, iface)
 	})
 
+<<<<<<< HEAD
 	t.Run("Process", func(t *testing.T) {
 		t.Parallel()
 
@@ -158,5 +216,29 @@ func TestMetrics(t *testing.T) {
 		assert.That(t, osName.Get(c, ""), should.NotEqual(""))
 		assert.That(t, osVersion.Get(c, ""), should.NotEqual(""))
 		assert.That(t, osArch.Get(c), should.NotEqual(""))
+=======
+	ftt.Run("Process", t, func(t *ftt.Test) {
+		assert.Loosely(t, updateProcessMetrics(c), should.BeNil)
+		assert.Loosely(t, procCount.Get(c), should.BeGreaterThan(0))
+
+		if runtime.GOOS != "windows" {
+			assert.Loosely(t, loadAverage.Get(c, 1), should.BeGreaterThan(0))
+			assert.Loosely(t, loadAverage.Get(c, 5), should.BeGreaterThan(0))
+			assert.Loosely(t, loadAverage.Get(c, 15), should.BeGreaterThan(0))
+		}
+	})
+
+	ftt.Run("Unix time", t, func(t *ftt.Test) {
+		assert.Loosely(t, updateUnixTimeMetrics(c), should.BeNil)
+		assert.Loosely(t, unixTime.Get(c), should.BeGreaterThan(int64(1257894000000)))
+	})
+
+	ftt.Run("OS information", t, func(t *ftt.Test) {
+		assert.Loosely(t, updateOSInfoMetrics(c), should.BeNil)
+
+		assert.Loosely(t, osName.Get(c, ""), should.NotEqual(""))
+		assert.Loosely(t, osVersion.Get(c, ""), should.NotEqual(""))
+		assert.Loosely(t, osArch.Get(c), should.NotEqual(""))
+>>>>>>> b33da1ce2e ([ftt] Rewrite some tests from goconvey to ftt.)
 	})
 }
