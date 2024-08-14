@@ -16,6 +16,23 @@
       "message": "Hi Otabek, \n\nPTAL. This CL regenerates all protobufs, to keep other CLs clean from unrelated changes.\n\nBest,\nEugene.",
       "revId": "b2c8fe99ddd51135d58ca7b2f0109f352082c155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897c8e0b_36cc6d87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-08-14T08:31:26Z",
+      "side": 1,
+      "message": "There is a `gen.go` file missing in the path `go/src/infra/cros/recovery/internal/execs/dolos/gen.go`. Which causes deletion when performing `make gen` in the recovery directory.",
+      "revId": "b2c8fe99ddd51135d58ca7b2f0109f352082c155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
