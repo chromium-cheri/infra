@@ -57,6 +57,30 @@
       },
       "revId": "f2718533948eb1c13c2d09de65daaa7e075f2193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e181231_ae4e8112",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-08-14T02:11:44Z",
+      "side": 1,
+      "message": "We wanted to tell if 3-mics exists on the dut, but not the healthness . There is no planning for 4th mic at the moment, but do you mean we should consider `n-mic` label where the value is 2/3/4? \n\nWe can discuss more in this comment. https://chromium-review.googlesource.com/c/infra/infra/+/5767002/comments/159cbb14_b1163ac0",
+      "parentUuid": "989511ce_fdbf900d",
+      "range": {
+        "startLine": 447,
+        "startChar": 25,
+        "endLine": 447,
+        "endChar": 36
+      },
+      "revId": "f2718533948eb1c13c2d09de65daaa7e075f2193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
