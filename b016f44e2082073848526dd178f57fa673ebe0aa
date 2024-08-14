@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82792961_b7d8e1aa",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-08-14T04:49:28Z",
+      "side": 1,
+      "message": "let\u0027s add the link to the summary for ease of clicking following this: http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/common_lib/common/step.go?l\u003d24",
+      "range": {
+        "startLine": 288,
+        "startChar": 1,
+        "endLine": 288,
+        "endChar": 84
+      },
+      "revId": "b016f44e2082073848526dd178f57fa673ebe0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
