@@ -16,6 +16,24 @@
       "message": "I thought that 3pp avoided uploading again if the tag was already set for something? This seems like a local optimization rather than a global one.",
       "revId": "102af05cd4d0b89c06b0bbbc3dfa7782557fa80f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2c6aba_c40dcfac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-08-14T00:32:08Z",
+      "side": 1,
+      "message": "It avoided uploading but did extra checks (1.5k more) whether the tag is set.",
+      "parentUuid": "83066c4d_00032f86",
+      "revId": "102af05cd4d0b89c06b0bbbc3dfa7782557fa80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
