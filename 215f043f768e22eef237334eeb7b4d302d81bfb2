@@ -34,6 +34,24 @@
       "parentUuid": "71614e38_c72d8132",
       "revId": "215f043f768e22eef237334eeb7b4d302d81bfb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ddbe87_136dc67c",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-14T02:52:35Z",
+      "side": 1,
+      "message": "It\u0027s actually saturated. So I updated it to 20.\nhttps://screenshot.googleplex.com/9QbBhsAEHPjN6Wn",
+      "parentUuid": "7c9c79c7_77676516",
+      "revId": "215f043f768e22eef237334eeb7b4d302d81bfb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
