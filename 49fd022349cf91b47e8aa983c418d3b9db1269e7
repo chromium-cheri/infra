@@ -50,6 +50,30 @@
       ],
       "revId": "49fd022349cf91b47e8aa983c418d3b9db1269e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7804b3f1_da8a848d",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-08-14T00:11:57Z",
+      "side": 1,
+      "message": "The getter can return nil https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/libs/fleet/protos/go/machine_lse.pb.go;l\u003d113;drc\u003d1e35a94b20c1de9fa4fc1d9404b493972bcb21ee\n\nBut I think the chances of these fields not being set are very rare. Worst case the command will fail, so I am ok removing the check. Please let me know your preference.",
+      "parentUuid": "14b65b0b_166d4fef",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 69
+      },
+      "revId": "49fd022349cf91b47e8aa983c418d3b9db1269e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
