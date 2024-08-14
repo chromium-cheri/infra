@@ -52,6 +52,24 @@
       "parentUuid": "7c9c79c7_77676516",
       "revId": "215f043f768e22eef237334eeb7b4d302d81bfb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0cd806_6632fbc8",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-08-14T03:39:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e6ddbe87_136dc67c",
+      "revId": "215f043f768e22eef237334eeb7b4d302d81bfb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
