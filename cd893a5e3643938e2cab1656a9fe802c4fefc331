@@ -46,6 +46,30 @@
       },
       "revId": "cd893a5e3643938e2cab1656a9fe802c4fefc331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eeb64f2_8c0a8132",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-14T06:47:31Z",
+      "side": 1,
+      "message": "(It seems like Bazel internally also uses the \"verboseFailures\" naming https://github.com/bazelbuild/bazel/blob/9c67b7afdff0697862ab8edf1309cd57f584e41b/src/main/java/com/google/devtools/build/lib/buildtool/BuildResultPrinter.java#L72)",
+      "parentUuid": "ae587e4d_69d584e3",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 16
+      },
+      "revId": "cd893a5e3643938e2cab1656a9fe802c4fefc331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
