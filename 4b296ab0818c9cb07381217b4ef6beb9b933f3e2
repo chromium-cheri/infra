@@ -105,6 +105,24 @@
       "parentUuid": "939053e4_75716ee3",
       "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a44518_0fb26e1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-14T22:13:41Z",
+      "side": 1,
+      "message": "please correct me. based on your responses that is capability label which you try to expouse? \nif yes, then that is not a dut-state. The data should come from configs or DLM and be converted to label as part of converters.\nif no, then we talking about label populated by paris about if component is exist on the DUT and if that is working.\n\nplease correct me first.",
+      "parentUuid": "31fd7a72_5af161c9",
+      "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
