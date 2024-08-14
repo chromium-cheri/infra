@@ -69,6 +69,24 @@
       "parentUuid": "4db79d48_70c1f1d6",
       "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939053e4_75716ee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-08-14T02:18:26Z",
+      "side": 1,
+      "message": "There is also another solution, which is to change the meaning of the label to tell the number of mics(ie. `label-audio_n_mics\u003d2/3/4...`), but I am not sure how can use these labels when scheduling test. Is it possible to tell the tests to run when there is more than or equal to 3 mic? \n\nIdeas based on comment: https://chromium-review.googlesource.com/c/infra/infra/+/5767003/comment/989511ce_fdbf900d/",
+      "parentUuid": "e2d6455f_51e3df83",
+      "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
