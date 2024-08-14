@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6441b3ea_4eaede2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2024-08-14T20:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19b7b10f_8e904ff9",
+      "revId": "ea913b81c9b939d7aa784a5c3f0c179f65860e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c1e51d1_48479407",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "ea913b81c9b939d7aa784a5c3f0c179f65860e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21249a55_986d3b44",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2024-08-14T20:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c1e51d1_48479407",
+      "range": {
+        "startLine": 70,
+        "startChar": 51,
+        "endLine": 70,
+        "endChar": 55
+      },
       "revId": "ea913b81c9b939d7aa784a5c3f0c179f65860e74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -130,6 +172,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "802d609f_4af420af",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2024-08-14T20:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be6d6b8c_fba32e59",
+      "range": {
+        "startLine": 80,
+        "startChar": 47,
+        "endLine": 80,
+        "endChar": 79
+      },
+      "revId": "ea913b81c9b939d7aa784a5c3f0c179f65860e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b729bc0_054c5ad9",
@@ -161,6 +227,24 @@
           ]
         }
       ],
+      "revId": "ea913b81c9b939d7aa784a5c3f0c179f65860e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95d5bd5c_31b0a86a",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2024-08-14T20:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b729bc0_054c5ad9",
       "revId": "ea913b81c9b939d7aa784a5c3f0c179f65860e74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
