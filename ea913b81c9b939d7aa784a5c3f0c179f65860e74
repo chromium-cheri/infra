@@ -1,0 +1,168 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b7b10f_8e904ff9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551929
+      },
+      "writtenOn": "2024-08-14T17:45:40Z",
+      "side": 1,
+      "message": "Do we need .DS_Store? Overall LGTM",
+      "revId": "ea913b81c9b939d7aa784a5c3f0c179f65860e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c1e51d1_48479407",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1551929
+      },
+      "writtenOn": "2024-08-14T17:45:40Z",
+      "side": 1,
+      "message": "file",
+      "range": {
+        "startLine": 70,
+        "startChar": 51,
+        "endLine": 70,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "10c2630f_7448d1f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mac_toolchain/install.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"Unable to unzip xip file %s\", xipFilePath).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea913b81c9b939d7aa784a5c3f0c179f65860e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6d6b8c_fba32e59",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1551929
+      },
+      "writtenOn": "2024-08-14T17:45:40Z",
+      "side": 1,
+      "message": "util function called getFileExtension? it could grab everything after the last \".\"",
+      "range": {
+        "startLine": 80,
+        "startChar": 47,
+        "endLine": 80,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e62e087b_f6e0a80a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mac_toolchain/install.go",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "\t\tif getFileExtension(file.Name()) \u003d\u003d \".xip\" {\n"
+            },
+            {
+              "path": "go/src/infra/cmd/mac_toolchain/install.go",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "\t\tif strings.Contains(file.Name(), \"Xcode\") \u0026\u0026 getFileExtension(file.Name()) \u003d\u003d \".app\" {\n"
+            },
+            {
+              "path": "go/src/infra/cmd/mac_toolchain/install.go",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "\nfunc getFileExtension(fileName string) string {\n\treturn fileName[strings.LastIndex(fileName, \".\")+1:]\n}\n"
+            },
+            {
+              "path": "go/src/infra/cmd/mac_toolchain/install.go",
+              "range": {
+                "startLine": 473,
+                "startChar": 0,
+                "endLine": 474,
+                "endChar": 0
+              },
+              "replacement": "\t\tif getFileExtension(file.Name()) \u003d\u003d \".dmg\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea913b81c9b939d7aa784a5c3f0c179f65860e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b729bc0_054c5ad9",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1551929
+      },
+      "writtenOn": "2024-08-14T17:45:40Z",
+      "side": 1,
+      "message": "This print doesn\u0027t apply here",
+      "fixSuggestions": [
+        {
+          "fixId": "c125c2db_77fd43c2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mac_toolchain/package.go",
+              "range": {
+                "startLine": 555,
+                "startChar": 0,
+                "endLine": 556,
+                "endChar": 0
+              },
+              "replacement": "\tfmt.Printf(\"\\nCIPD package for Xcode archive:\\n\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea913b81c9b939d7aa784a5c3f0c179f65860e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
