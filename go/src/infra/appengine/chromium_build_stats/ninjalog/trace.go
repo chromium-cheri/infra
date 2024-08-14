@@ -15,9 +15,8 @@ import (
 
 	trace "cloud.google.com/go/trace/apiv2"
 	"cloud.google.com/go/trace/apiv2/tracepb"
+	"google.golang.org/appengine/v2/log"
 	"google.golang.org/protobuf/types/known/timestamppb"
-
-	"go.chromium.org/luci/common/logging"
 )
 
 // Trace is an entry of trace format.
@@ -83,13 +82,13 @@ func mustHexID(size int) string {
 // UploadTraceOnCriticalPath uploads build actions included in critical path of build in ninja log to Cloud Trace.
 func UploadTraceOnCriticalPath(ctx context.Context, projectID, traceName string, nlog *NinjaLog) (rerr error) {
 	if len(nlog.Steps) == 0 {
-		logging.Debugf(ctx, "no steps to process")
+		log.Debugf(ctx, "no steps to process")
 		return nil
 	}
 	nlog.Steps = Dedup(nlog.Steps)
 	flow := Flow(nlog.Steps, true)
 	if len(flow) == 0 {
-		logging.Errorf(ctx, "no steps after calling Dedup() and Flow()")
+		log.Errorf(ctx, "no steps after calling Dedup() and Flow()")
 		return errors.New("no steps")
 	}
 	criticalPath := flow[0]
