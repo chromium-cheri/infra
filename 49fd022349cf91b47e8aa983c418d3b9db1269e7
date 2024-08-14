@@ -74,6 +74,30 @@
       },
       "revId": "49fd022349cf91b47e8aa983c418d3b9db1269e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0650af_cc9bdd5a",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-14T00:33:07Z",
+      "side": 1,
+      "message": "Oh that\u0027s where I was saying these getter are nil safe, e.g. for example even lseResponse is `nil`, `lseResponse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPools()` will returns `nil` instead of causing a panic, and later `len(pools) \u003d\u003d 0` will evaluate to true and trigger proper error message.",
+      "parentUuid": "7804b3f1_da8a848d",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 69
+      },
+      "revId": "49fd022349cf91b47e8aa983c418d3b9db1269e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
