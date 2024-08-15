@@ -34,6 +34,24 @@
       "parentUuid": "0454060d_d6578bb5",
       "revId": "fdc1729575c7bee4bf924637fd6eda47ae41f4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54687afc_854f47bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-15T23:18:01Z",
+      "side": 1,
+      "message": "\u003e the deprecation only means that Go itself requires macOS \u003e\u003d 11, but compiled binaries should still run on older versions\n\nWhen they deprecate an OSX version they stop testing on it, and they stop assuming it is used at all. For example, stdlib can start using OSX APIs introduces only in \u003e\u003d11. This has happened before, requiring us to do weird stuff like https://chromium.googlesource.com/infra/luci/luci-go/+/465c6ff585fc0cb8954cdccbbb2677afb1ddb577\n\nThey do not actively try to detect an old OSX and refuse to run on it. So there\u0027s a high chance new binaries would work on older OSX just fine.\n\n\u003e Do you have an advice how to do that? Is it possible to just connect to a builder running OSX 10 via ssh and try it?\n\nWe have canary bots that execute most recent versions of all binaries. Looks like we even have couple of OSX 10 ones: https://chromium-swarm-dev.appspot.com/botlist?c\u003did\u0026c\u003dtask\u0026c\u003dos\u0026c\u003dstatus\u0026d\u003dasc\u0026f\u003dos%3AMac-10\u0026k\u003dos\u0026s\u003did\n\nSo in theory it might be OK to just land this change, wait a bit until new binaries are built, and then verify the canary bots still can run stuff. Revert if not.\n\nSSHing will also work.\n\nBut anyhow I\u0027d really appreciate if we can delay this switch until GAE catches up. Because otherwise people can start adding code using go1.23 features (like new iterators) and it will not work on GAE, causing deployment errors. We don\u0027t have capability right now to catch such errors in presubmits.",
+      "parentUuid": "58795c6c_68c50c60",
+      "revId": "fdc1729575c7bee4bf924637fd6eda47ae41f4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
