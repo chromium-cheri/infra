@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0454060d_d6578bb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-15T22:42:47Z",
+      "side": 1,
+      "message": "Two problems:\n1. We need to wait until GAE is updated to support go1.23 runtime too. This usually takes several weeks.\n2. go1.23 deprecates OSX 10 support. We still have plenty of OSX 10 bots. This update needs to be done carefully making sure these bots still can use binaries complied with go1.23.",
+      "revId": "fdc1729575c7bee4bf924637fd6eda47ae41f4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
