@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99162891_b1aef4d6",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/tests_execution_cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-08-15T22:10:14Z",
+      "side": 1,
+      "message": "use warning log level?",
+      "fixSuggestions": [
+        {
+          "fixId": "afa741dc_d6a166a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/tests_execution_cmd.go",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlogging.Warningf(ctx, \"Warning: failed to set: %s into the InjectableStorage, %s\", taskIdentifier.GetRpcResponse(\"rdbTestResult\"), err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f0c8ddf5cef9edc91fac7b7398f48b93960b33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
