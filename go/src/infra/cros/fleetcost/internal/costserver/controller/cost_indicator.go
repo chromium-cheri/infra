@@ -149,9 +149,9 @@ func getCostIndicatorValueDirectly(ctx context.Context, attribute *indicatorAttr
 func getIndicatorFallbacks(attribute *indicatorAttribute) ([]*indicatorAttribute, error) {
 	errorHint := attribute.ErrorHint
 	typ := attribute.IndicatorType
-	board := attribute.Board
-	model := attribute.Model
-	sku := attribute.Sku
+	field1 := attribute.Field1
+	field2 := attribute.Field2
+	field3 := attribute.Field3
 	location := attribute.Location
 
 	if location == fleetcostpb.Location_LOCATION_UNKNOWN {
@@ -166,23 +166,23 @@ func getIndicatorFallbacks(attribute *indicatorAttribute) ([]*indicatorAttribute
 	var output []*indicatorAttribute
 
 	// TODO(gregorynisbet): rework this logic so that it isn't hardcoded.
-	if sku != "" {
-		output = append(output, newIndicatorAttribute(errorHint, typ, board, model, sku, location))
+	if field3 != "" {
+		output = append(output, newIndicatorAttribute(errorHint, typ, field1, field2, field3, location))
 	}
-	if sku != "" && !hasLocationAll {
-		output = append(output, newIndicatorAttribute(errorHint, typ, board, model, sku, fleetcostpb.Location_LOCATION_ALL))
+	if field3 != "" && !hasLocationAll {
+		output = append(output, newIndicatorAttribute(errorHint, typ, field1, field2, field3, fleetcostpb.Location_LOCATION_ALL))
 	}
-	if model != "" {
-		output = append(output, newIndicatorAttribute(errorHint, typ, board, model, "", location))
+	if field2 != "" {
+		output = append(output, newIndicatorAttribute(errorHint, typ, field1, field2, "", location))
 	}
-	if model != "" && !hasLocationAll {
-		output = append(output, newIndicatorAttribute(errorHint, typ, board, model, "", fleetcostpb.Location_LOCATION_ALL))
+	if field2 != "" && !hasLocationAll {
+		output = append(output, newIndicatorAttribute(errorHint, typ, field1, field2, "", fleetcostpb.Location_LOCATION_ALL))
 	}
-	if board != "" {
-		output = append(output, newIndicatorAttribute(errorHint, typ, board, "", "", location))
+	if field1 != "" {
+		output = append(output, newIndicatorAttribute(errorHint, typ, field1, "", "", location))
 	}
-	if board != "" && !hasLocationAll {
-		output = append(output, newIndicatorAttribute(errorHint, typ, board, "", "", fleetcostpb.Location_LOCATION_ALL))
+	if field1 != "" && !hasLocationAll {
+		output = append(output, newIndicatorAttribute(errorHint, typ, field1, "", "", fleetcostpb.Location_LOCATION_ALL))
 	}
 	if typ != fleetcostpb.IndicatorType_INDICATOR_TYPE_UNKNOWN {
 		output = append(output, newIndicatorAttribute(errorHint, typ, "", "", "", location))

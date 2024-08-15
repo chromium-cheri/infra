@@ -285,11 +285,11 @@ func FriendlyString(indicator *fleetcostpb.CostIndicator) string {
 		return "<nil>"
 	}
 	message := fmt.Sprintf(
-		"type=%s board=%s model=%s sku=%s loc=%s",
+		"type=%s field1=%s field2=%s field3=%s loc=%s",
 		indicator.GetType().String(),
-		indicator.GetBoard(),
-		indicator.GetModel(),
-		indicator.GetSku(),
+		indicator.GetField1(),
+		indicator.GetField2(),
+		indicator.GetField3(),
 		indicator.GetLocation().String(),
 	)
 	return message

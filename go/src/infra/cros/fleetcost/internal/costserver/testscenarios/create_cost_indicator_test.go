@@ -25,8 +25,8 @@ func TestCannotCreateDuplicateCostIndicator(t *testing.T) {
 
 	createCostIndicatorRequest1 := &fleetcostAPI.CreateCostIndicatorRequest{
 		CostIndicator: &models.CostIndicator{
-			Board:    "a",
-			Model:    "b",
+			Field1:   "a",
+			Field2:   "b",
 			Location: models.Location_LOCATION_ALL,
 			Type:     models.IndicatorType_INDICATOR_TYPE_CLOUD,
 			Cost: &money.Money{
@@ -39,8 +39,8 @@ func TestCannotCreateDuplicateCostIndicator(t *testing.T) {
 
 	createCostIndicatorRequest2 := &fleetcostAPI.CreateCostIndicatorRequest{
 		CostIndicator: &models.CostIndicator{
-			Board:    "a",
-			Model:    "b",
+			Field1:   "a",
+			Field2:   "b",
 			Location: models.Location_LOCATION_ALL,
 			Type:     models.IndicatorType_INDICATOR_TYPE_CLOUD,
 			Cost: &money.Money{

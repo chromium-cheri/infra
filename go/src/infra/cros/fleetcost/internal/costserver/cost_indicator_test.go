@@ -21,8 +21,8 @@ func TestCreateCostIndicator(t *testing.T) {
 
 	_, err := tf.Frontend.CreateCostIndicator(tf.Ctx, &fleetcostAPI.CreateCostIndicatorRequest{
 		CostIndicator: &models.CostIndicator{
-			Board:    "board",
-			Model:    "model",
+			Field1:   "board",
+			Field2:   "model",
 			Location: 1,
 			Type:     2,
 			Cost: &money.Money{

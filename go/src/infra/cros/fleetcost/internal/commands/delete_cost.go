@@ -32,9 +32,9 @@ var DeleteCostIndicatorCommand *subcommands.Command = &subcommands.Command{
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.authFlags.RegisterIDTokenFlags(&c.Flags)
 		c.commonFlags.Register(&c.Flags)
-		c.Flags.StringVar(&c.board, "board", "", "the board of the indicator to delete")
-		c.Flags.StringVar(&c.model, "model", "", "the model of the indicator to delete")
-		c.Flags.StringVar(&c.sku, "sku", "", "the sku of the indicator to delete")
+		c.Flags.StringVar(&c.field1, "field1", "", "the board of the indicator to delete")
+		c.Flags.StringVar(&c.field2, "field2", "", "the model of the indicator to delete")
+		c.Flags.StringVar(&c.field3, "field3", "", "the sku of the indicator to delete")
 		c.Flags.Func("location", "the location of the thing to delete", makeLocationRecorder(&c.location))
 		c.Flags.Func("type", "the type of the thing to delete", makeTypeRecorder(&c.typ))
 		return c
@@ -46,9 +46,9 @@ type deleteCostIndicatorCommand struct {
 	authFlags   authcli.Flags
 	commonFlags site.CommonFlags
 
-	board    string
-	model    string
-	sku      string
+	field1   string
+	field2   string
+	field3   string
 	location fleetcostpb.Location
 	typ      fleetcostpb.IndicatorType
 }
@@ -87,9 +87,9 @@ func (c *deleteCostIndicatorCommand) innerRun(ctx context.Context, a subcommands
 	fleetCostClient := fleetcostAPI.NewFleetCostPRPCClient(prpcClient)
 	request := &fleetcostAPI.DeleteCostIndicatorRequest{
 		CostIndicator: &fleetcostpb.CostIndicator{
-			Board:    c.board,
-			Model:    c.model,
-			Sku:      c.sku,
+			Field1:   c.field1,
+			Field2:   c.field2,
+			Field3:   c.field3,
 			Location: c.location,
 			Type:     c.typ,
 		},

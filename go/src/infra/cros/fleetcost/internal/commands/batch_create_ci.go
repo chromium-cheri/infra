@@ -136,12 +136,12 @@ func uploadRow(ctx context.Context, fleetCostClient fleetcostAPI.FleetCostClient
 	if err := makeTypeRecorder(&typ)(m["type"]); err != nil {
 		return err
 	}
-	board := m["board"]
-	if replacement := site.ReservedCostIndicatorNames[board]; replacement != "" {
-		return fmt.Errorf("board %q cannot be used in an indicator, use %q instead", board, replacement)
+	field1 := m["field1"]
+	if replacement := site.ReservedCostIndicatorNames[field1]; replacement != "" {
+		return fmt.Errorf("field1 %q cannot be used in an indicator, use %q instead", field1, replacement)
 	}
-	model := m["model"]
-	sku := m["sku"]
+	field2 := m["field2"]
+	field3 := m["field3"]
 	var cost *money.Money
 	if err := makeMoneyRecorder(&cost)(m["cost"]); err != nil {
 		return errors.Annotate(err, "mistake in cost field %q", m["cost"]).Err()
@@ -168,9 +168,9 @@ func uploadRow(ctx context.Context, fleetCostClient fleetcostAPI.FleetCostClient
 			// TODO(gregorynisbet): Remove name field.
 			Name:                "",
 			Type:                typ,
-			Board:               board,
-			Model:               model,
-			Sku:                 sku,
+			Field1:              field1,
+			Field2:              field2,
+			Field3:              field3,
 			Cost:                cost,
 			CostCadence:         costCadence,
 			BurnoutRate:         burnoutRate,

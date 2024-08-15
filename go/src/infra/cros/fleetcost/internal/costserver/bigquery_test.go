@@ -27,9 +27,9 @@ func TestRepopulateCache(t *testing.T) {
 
 	costserver.MustCreateCostIndicator(tf.Ctx, tf.Frontend, &fleetcostModels.CostIndicator{
 		Type:     fleetcostModels.IndicatorType_INDICATOR_TYPE_DUT,
-		Board:    "build-target",
-		Model:    "model",
-		Sku:      "",
+		Field1:   "build-target",
+		Field2:   "model",
+		Field3:   "",
 		Location: fleetcostModels.Location_LOCATION_ALL,
 		Cost: &money.Money{
 			CurrencyCode: "USD",

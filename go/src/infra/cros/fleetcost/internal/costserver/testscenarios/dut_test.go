@@ -47,8 +47,8 @@ func TestDUTWithNoPeripherals(t *testing.T) {
 
 	if _, err := tf.Frontend.CreateCostIndicator(tf.Ctx, &fleetcostAPI.CreateCostIndicatorRequest{
 		CostIndicator: &fleetcostpb.CostIndicator{
-			Board:    "build-target",
-			Model:    "model",
+			Field1:   "build-target",
+			Field2:   "model",
 			Type:     fleetcostpb.IndicatorType_INDICATOR_TYPE_DUT,
 			Location: fleetcostpb.Location_LOCATION_ALL,
 			Cost: &money.Money{
