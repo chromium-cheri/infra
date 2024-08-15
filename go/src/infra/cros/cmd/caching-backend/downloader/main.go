@@ -36,6 +36,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/pprof"
+	"path"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -532,9 +533,12 @@ func handleExtract(ctx context.Context, c *http.Client, w http.ResponseWriter, r
 	}
 	defer res.Body.Close()
 
-	tarReader, status, err := extractTarAndWriteHeader(ctx, res.Body, queryFile, w)
+	tarReader, status, err := extractTarAndWriteHeader(ctx, res.Body, queryFile, w, r)
 	if err != nil {
 		log.Printf(fmt.Sprintf("%s extractTarAndWriteHeader failed: %s", reqID, err))
+		return metricData{status: status}
+	}
+	if status != http.StatusOK {
 		return metricData{status: status}
 	}
 
@@ -590,7 +594,7 @@ func downloadURL(ctx context.Context, c *http.Client, w http.ResponseWriter, req
 // extractTarAndWriteHeader extracts file from r reader.
 // It writes file stat to the header and returns
 // the tar reader for GET handling.
-func extractTarAndWriteHeader(ctx context.Context, r io.Reader, fileName string, w http.ResponseWriter) (*tar.Reader, int, error) {
+func extractTarAndWriteHeader(ctx context.Context, r io.Reader, fileName string, w http.ResponseWriter, req *http.Request) (*tar.Reader, int, error) {
 	tarReader := tar.NewReader(r)
 	for {
 		select {
@@ -616,6 +620,20 @@ func extractTarAndWriteHeader(ctx context.Context, r io.Reader, fileName string,
 			w.Header().Set("Content-Type", "application/octet-stream")
 			w.WriteHeader(http.StatusOK)
 			return tarReader, http.StatusOK, nil
+		}
+
+		// Handle symlinks by redirecting to the real file, since there isn't any way to rewind in the tar reader,
+		// and we don't know if the file comes before or after.
+		if header.Typeflag == tar.TypeSymlink && header.Name == fileName {
+			basedir := path.Dir(fileName)
+			resolved := path.Join(basedir, header.Linkname)
+			url := *req.URL
+			v := url.Query()
+			v.Set("file", resolved)
+			url.RawQuery = v.Encode()
+			log.Printf("Redirecting symlink %s (%s) to %s", fileName, header.Linkname, url.String())
+			http.Redirect(w, req, url.String(), http.StatusSeeOther)
+			return nil, http.StatusSeeOther, nil
 		}
 	}
 }

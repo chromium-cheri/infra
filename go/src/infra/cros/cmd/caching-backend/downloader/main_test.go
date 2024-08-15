@@ -128,15 +128,21 @@ func TestExtracHandler(t *testing.T) {
 
 	tarFiles := map[string]map[string]string{
 		"bucket2/extract.tar": {
-			"f1.txt": "this is bucket2 file1",
-			"f2.txt": "this is bucket2 file2",
-			"f3.txt": "this is bucket2 file3",
+			"f1.txt":     "this is bucket2 file1",
+			"dir/f2.txt": "this is bucket2 file2",
+			"f3.txt":     "this is bucket2 file3",
 		},
 		"bucket/extract.tar": {
-			"f1.txt": "this is bucket file1",
-			"f2.txt": "this is bucket file2",
-			"f3.txt": "this is bucket file3. Hi\nHow\nAre\nYou\n",
+			"f1.txt":     "this is bucket file1",
+			"dir/f2.txt": "this is bucket file2",
+			"f3.txt":     "this is bucket file3. Hi\nHow\nAre\nYou\n",
 		},
+	}
+	symlinks := map[string]string{
+		"f1.link":     "f1.txt",
+		"f2.link":     "dir/f2.txt",
+		"dir/f1.link": "../f1.txt",
+		"dir/f2.link": "f2.txt",
 	}
 
 	for tarName, tarContent := range tarFiles {
@@ -157,6 +163,19 @@ func TestExtracHandler(t *testing.T) {
 				t.Fatalf("ExtractHadnler error writing content: %s", err)
 			}
 		}
+		// Add some symlinks
+		for name, target := range symlinks {
+			hdr := &tar.Header{
+				Name:     name,
+				Mode:     0600,
+				Typeflag: tar.TypeSymlink,
+				Linkname: target,
+			}
+			if err := tw.WriteHeader(hdr); err != nil {
+				t.Fatalf("ExtractHandler error writing header: %s", err)
+			}
+		}
+
 		fakeObjects[tarName] = &fakeGSObject{
 			exists: true,
 			attrs: &storage.ObjectAttrs{
@@ -213,16 +232,16 @@ func TestExtracHandler(t *testing.T) {
 			wantBody:          tarFiles["bucket/extract.tar"]["f1.txt"],
 		},
 		{
-			url:               "/extract/bucket/extract.tar?file=f2.txt",
+			url:               "/extract/bucket/extract.tar?file=dir%2Ff2.txt",
 			wantStatusCode:    200,
-			wantContentLength: int64(len(tarFiles["bucket/extract.tar"]["f2.txt"])),
-			wantBody:          tarFiles["bucket/extract.tar"]["f2.txt"],
+			wantContentLength: int64(len(tarFiles["bucket/extract.tar"]["dir/f2.txt"])),
+			wantBody:          tarFiles["bucket/extract.tar"]["dir/f2.txt"],
 		},
 		{
-			url:               "/extract/bucket/extract.tgz?file=f2.txt",
+			url:               "/extract/bucket/extract.tgz?file=dir%2Ff2.txt",
 			wantStatusCode:    200,
-			wantContentLength: int64(len(tarFiles["bucket/extract.tar"]["f2.txt"])),
-			wantBody:          tarFiles["bucket/extract.tar"]["f2.txt"],
+			wantContentLength: int64(len(tarFiles["bucket/extract.tar"]["dir/f2.txt"])),
+			wantBody:          tarFiles["bucket/extract.tar"]["dir/f2.txt"],
 		},
 		{
 			url:               "/extract/bucket/extract.tar?file=f3.txt",
@@ -249,16 +268,16 @@ func TestExtracHandler(t *testing.T) {
 			wantBody:          tarFiles["bucket2/extract.tar"]["f1.txt"],
 		},
 		{
-			url:               "/extract/bucket2/extract.tar?file=f2.txt",
+			url:               "/extract/bucket2/extract.tar?file=dir%2Ff2.txt",
 			wantStatusCode:    200,
-			wantContentLength: int64(len(tarFiles["bucket2/extract.tar"]["f2.txt"])),
-			wantBody:          tarFiles["bucket2/extract.tar"]["f2.txt"],
+			wantContentLength: int64(len(tarFiles["bucket2/extract.tar"]["dir/f2.txt"])),
+			wantBody:          tarFiles["bucket2/extract.tar"]["dir/f2.txt"],
 		},
 		{
-			url:               "/extract/bucket2/extract.tgz?file=f2.txt",
+			url:               "/extract/bucket2/extract.tgz?file=dir%2Ff2.txt",
 			wantStatusCode:    200,
-			wantContentLength: int64(len(tarFiles["bucket2/extract.tar"]["f2.txt"])),
-			wantBody:          tarFiles["bucket2/extract.tar"]["f2.txt"],
+			wantContentLength: int64(len(tarFiles["bucket2/extract.tar"]["dir/f2.txt"])),
+			wantBody:          tarFiles["bucket2/extract.tar"]["dir/f2.txt"],
 		},
 		{
 			url:               "/extract/bucket2/extract.tar?file=f3.txt",
@@ -271,6 +290,30 @@ func TestExtracHandler(t *testing.T) {
 			wantStatusCode:    200,
 			wantContentLength: int64(len(tarFiles["bucket2/extract.tar"]["f3.txt"])),
 			wantBody:          tarFiles["bucket2/extract.tar"]["f3.txt"],
+		},
+		{
+			url:               "/extract/bucket/extract.tar?file=f1.link",
+			wantStatusCode:    200,
+			wantContentLength: int64(len(tarFiles["bucket/extract.tar"]["f1.txt"])),
+			wantBody:          tarFiles["bucket/extract.tar"]["f1.txt"],
+		},
+		{
+			url:               "/extract/bucket/extract.tgz?file=dir%2Ff1.link",
+			wantStatusCode:    200,
+			wantContentLength: int64(len(tarFiles["bucket/extract.tar"]["f1.txt"])),
+			wantBody:          tarFiles["bucket/extract.tar"]["f1.txt"],
+		},
+		{
+			url:               "/extract/bucket/extract.tar?file=f2.link",
+			wantStatusCode:    200,
+			wantContentLength: int64(len(tarFiles["bucket/extract.tar"]["dir/f2.txt"])),
+			wantBody:          tarFiles["bucket/extract.tar"]["dir/f2.txt"],
+		},
+		{
+			url:               "/extract/bucket/extract.tgz?file=dir%2Ff2.link",
+			wantStatusCode:    200,
+			wantContentLength: int64(len(tarFiles["bucket/extract.tar"]["dir/f2.txt"])),
+			wantBody:          tarFiles["bucket/extract.tar"]["dir/f2.txt"],
 		},
 	}
 
