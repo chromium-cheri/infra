@@ -177,6 +177,24 @@
       "parentUuid": "f19c5c34_485b86a6",
       "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93919292_7798c982",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-08-15T05:48:32Z",
+      "side": 1,
+      "message": "Thanks for the info, I think you are right, it\u0027s a capability used by test configuration. But the detection may need to happen on the dut(ie. through paris).",
+      "parentUuid": "35c09545_03598c98",
+      "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
