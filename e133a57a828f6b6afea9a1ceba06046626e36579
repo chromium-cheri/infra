@@ -34,6 +34,24 @@
       "parentUuid": "cab1811a_9eaa21df",
       "revId": "e133a57a828f6b6afea9a1ceba06046626e36579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293262dc_7a8d5497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-08-15T04:11:22Z",
+      "side": 1,
+      "message": "It is better to use luci\u0027s framework in chromium-build-stats then?",
+      "parentUuid": "58891e98_09ccf1bc",
+      "revId": "e133a57a828f6b6afea9a1ceba06046626e36579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
