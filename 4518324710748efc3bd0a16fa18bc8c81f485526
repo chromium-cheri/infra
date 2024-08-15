@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed315981_f79d968a",
+        "filename": "go/src/infra/cros/fleetcost/api/models/indicator.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-15T22:54:22Z",
+      "side": 1,
+      "message": "The new naming itself doesn\u0027t provide much information, what do you think to name it as `primay_filter`, `secondary_filter`, `third_filter` since essentially they\u0027re used as filter to locate a particular indicator.",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ada14d8b_4e6d24d6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/api/models/indicator.proto",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "    string primary_filter \u003d 13;\n    string secondary_filter \u003d 14;\n    string tertiary_filter \u003d 15;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4518324710748efc3bd0a16fa18bc8c81f485526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
