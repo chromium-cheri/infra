@@ -18,23 +18,23 @@ func TestUpdateCostIndicatorProtoHappyPath(t *testing.T) {
 	t.Parallel()
 
 	dst := &fleetcostpb.CostIndicator{
-		Name:  "wombat",
-		Board: "woof",
-		Model: "aaaaa",
+		Name:   "wombat",
+		Field1: "woof",
+		Field2: "aaaaa",
 	}
 	src := &fleetcostpb.CostIndicator{
-		Name:  "wombat",
-		Board: "the noise that wombats make",
-		Model: "bbbbb",
+		Name:   "wombat",
+		Field1: "the noise that wombats make",
+		Field2: "bbbbb",
 	}
 
-	UpdateCostIndicatorProto(dst, src, []string{"board"})
+	UpdateCostIndicatorProto(dst, src, []string{"field1"})
 
-	if dst.GetBoard() != "the noise that wombats make" {
+	if dst.GetField1() != "the noise that wombats make" {
 		t.Error("update cost failed to update board")
 	}
-	if dst.GetModel() != "aaaaa" {
-		t.Errorf("model is unexpectedly %q", dst.GetModel())
+	if dst.GetField2() != "aaaaa" {
+		t.Errorf("model is unexpectedly %q", dst.GetField2())
 	}
 }
 
@@ -65,33 +65,33 @@ func TestUpdateCostIndicatorProto(t *testing.T) {
 		{
 			name: "compatible name happy path",
 			dst: &fleetcostpb.CostIndicator{
-				Name:  "platypus",
-				Board: "old-board",
+				Name:   "platypus",
+				Field1: "old-board",
 			},
 			src: &fleetcostpb.CostIndicator{
-				Name:  "platypus",
-				Board: "new-board",
+				Name:   "platypus",
+				Field1: "new-board",
 			},
-			fieldmask: []string{"board"},
+			fieldmask: []string{"field1"},
 			output: &fleetcostpb.CostIndicator{
-				Name:  "platypus",
-				Board: "new-board",
+				Name:   "platypus",
+				Field1: "new-board",
 			},
 		},
 		{
 			name: "compatible name wildcard name",
 			dst: &fleetcostpb.CostIndicator{
-				Name:  "platypus",
-				Board: "old-board",
+				Name:   "platypus",
+				Field1: "old-board",
 			},
 			src: &fleetcostpb.CostIndicator{
-				Name:  "platypus",
-				Board: "new-board",
+				Name:   "platypus",
+				Field1: "new-board",
 			},
-			fieldmask: []string{"board"},
+			fieldmask: []string{"field1"},
 			output: &fleetcostpb.CostIndicator{
-				Name:  "platypus",
-				Board: "new-board",
+				Name:   "platypus",
+				Field1: "new-board",
 			},
 		},
 		{

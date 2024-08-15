@@ -56,9 +56,9 @@ func TestCalculateCostForSingleChromeosDut(t *testing.T) {
 
 	if _, err := tf.Frontend.CreateCostIndicator(tf.Ctx, &fleetcostAPI.CreateCostIndicatorRequest{
 		CostIndicator: &fleetcostpb.CostIndicator{
-			Board:    "build-target",
-			Model:    "model",
-			Sku:      "",
+			Field1:   "build-target",
+			Field2:   "model",
+			Field3:   "",
 			Location: fleetcostpb.Location_LOCATION_ALL,
 			Type:     fleetcostpb.IndicatorType_INDICATOR_TYPE_DUT,
 			Cost: &money.Money{

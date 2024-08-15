@@ -33,12 +33,12 @@ func updateCostIndicatorField(dst *fleetcostpb.CostIndicator, src *fleetcostpb.C
 		return
 	case "type":
 		dst.Type = src.GetType()
-	case "board":
-		dst.Board = src.GetBoard()
-	case "model":
-		dst.Model = src.GetModel()
-	case "sku":
-		dst.Model = src.GetSku()
+	case "field1":
+		dst.Field1 = src.GetField1()
+	case "field2":
+		dst.Field2 = src.GetField2()
+	case "field3":
+		dst.Field3 = src.GetField3()
 	case "cost":
 		dst.Cost = src.GetCost()
 	case "cost_cadence":
