@@ -82,6 +82,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05bf6a0d_7b2094f2",
+        "filename": "go/src/infra/cros/recovery/internal/components/dolos/doloscmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-15T19:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98f3251b_b2fe9fed",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "dbe12b402e0370bb3a60bb1b5be4d496f22fef60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761f3a36_0edcb1fa",
+        "filename": "go/src/infra/cros/recovery/internal/components/dolos/doloscmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-15T19:41:24Z",
+      "side": 1,
+      "message": "My limited understanding of Golang might come in here - but I thought scope is file or package, so if I want to call the function from the other dolos component  files it needs to be like that.",
+      "parentUuid": "7e5b433a_c6a0c3ab",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "dbe12b402e0370bb3a60bb1b5be4d496f22fef60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e48d1bf_25d915aa",
@@ -119,6 +167,30 @@
           ]
         }
       ],
+      "revId": "dbe12b402e0370bb3a60bb1b5be4d496f22fef60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "741021b7_3c215635",
+        "filename": "go/src/infra/cros/recovery/internal/components/dolos/finduart.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-15T19:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e48d1bf_25d915aa",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 18
+      },
       "revId": "dbe12b402e0370bb3a60bb1b5be4d496f22fef60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
