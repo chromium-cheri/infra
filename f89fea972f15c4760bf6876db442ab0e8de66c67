@@ -16,6 +16,24 @@
       "message": "I initially kept the `go` line unchanged and removed the `toolchain` line that `go mod tidy` now adds automatically, but then our presubmit checks complained that the `go.mod` file is out of date.\n\nWhat\u0027s our current practice here, is it fine to do it like this, or should I remove the `toolchain` line and override the staleness check?",
       "revId": "f89fea972f15c4760bf6876db442ab0e8de66c67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "190dd605_438575b7",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-15T23:20:15Z",
+      "side": 1,
+      "message": "Weird, presubmits did not complain before. Perhaps try changing \"go 1.22.0\" back to \"go 1.22\" as well as removing \"toolchain\" line?\n\nWe do not rely nor really support/test Go self-update mechanism that `toolchain ...` feature was added for. So I think it would be better to remove `toolchain ...` line from here.",
+      "parentUuid": "a6a5db2f_9eb589eb",
+      "revId": "f89fea972f15c4760bf6876db442ab0e8de66c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
