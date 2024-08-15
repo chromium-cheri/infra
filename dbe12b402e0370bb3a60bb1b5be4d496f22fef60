@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be48dcc6_0b0cc8ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-15T05:50:35Z",
+      "side": 1,
+      "message": "i like how you split each function in separate file, so files looks short and easy to read.",
+      "revId": "dbe12b402e0370bb3a60bb1b5be4d496f22fef60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5b433a_c6a0c3ab",
+        "filename": "go/src/infra/cros/recovery/internal/components/dolos/doloscmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-15T05:50:35Z",
+      "side": 1,
+      "message": "RunDolosCommand is not used directly i exec. maybe we can make it private to reduce exposure.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "383845ce_6a76c30d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/dolos/doloscmd.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "func runDolosCommand(ctx context.Context, info *execs.ExecInfo, dolosSubCommand string) (string, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dbe12b402e0370bb3a60bb1b5be4d496f22fef60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f3251b_b2fe9fed",
+        "filename": "go/src/infra/cros/recovery/internal/components/dolos/doloscmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-15T05:50:35Z",
+      "side": 1,
+      "message": "please do not use any component from exec package in components. please pass runner as that is interface belong for components package",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "dbe12b402e0370bb3a60bb1b5be4d496f22fef60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e48d1bf_25d915aa",
+        "filename": "go/src/infra/cros/recovery/internal/components/dolos/finduart.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-15T05:50:35Z",
+      "side": 1,
+      "message": "please add description for public functions (here and other files)",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9f83c397_a89c29f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/dolos/finduart.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "// DolosFindUart finds the UART name for the dolos device.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dbe12b402e0370bb3a60bb1b5be4d496f22fef60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
