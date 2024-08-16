@@ -16,6 +16,24 @@
       "message": "Could you elaborate bit more about how this change produces the output for siso_failed_command.sh again?\nIt is not clear the relation between code change and behavior change for me.",
       "revId": "16c6fbda9d1d61e0712cd94d7783e4fa0dd347af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba018d8_c00c211c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-16T05:35:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "237256e5_aa62a5b1",
+      "revId": "16c6fbda9d1d61e0712cd94d7783e4fa0dd347af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
