@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15fbeb8_d226a978",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-16T07:02:17Z",
+      "side": 1,
+      "message": "better to use path.Rel\nor strings.TrimPrefix ?",
+      "revId": "c394b606ec70c65f78085480ecf5b44a41f8235d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
