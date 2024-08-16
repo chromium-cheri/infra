@@ -34,6 +34,24 @@
       "parentUuid": "a6a5db2f_9eb589eb",
       "revId": "f89fea972f15c4760bf6876db442ab0e8de66c67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14120c99_2f31f94d",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-16T05:02:27Z",
+      "side": 1,
+      "message": "Thank you! It seems like the presubmit check only complained about `go 1.22` not being correct - it wants this line to be `go 1.22.0` instead.\n\nHowever, it is happy if I remove the `toolchain` line, so I did that. Running `go mod tidy` likes to add it back automatically, though, so I added a comment to help future people do the right thing. 👍\n\nNow I have to figure out why some tests still fail.. :)",
+      "parentUuid": "190dd605_438575b7",
+      "revId": "f89fea972f15c4760bf6876db442ab0e8de66c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
