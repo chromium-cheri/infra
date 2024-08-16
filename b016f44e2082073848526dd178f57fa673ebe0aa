@@ -46,6 +46,30 @@
       },
       "revId": "b016f44e2082073848526dd178f57fa673ebe0aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "826991d9_0f236d0a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-08-16T20:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c14094b2_c1731cfa",
+      "range": {
+        "startLine": 288,
+        "startChar": 1,
+        "endLine": 288,
+        "endChar": 84
+      },
+      "revId": "b016f44e2082073848526dd178f57fa673ebe0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
