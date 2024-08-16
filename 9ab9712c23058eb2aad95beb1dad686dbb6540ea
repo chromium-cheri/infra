@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab26ce12_e50a281b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-16T07:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c46b763_e5817f48",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 4
+      },
+      "revId": "9ab9712c23058eb2aad95beb1dad686dbb6540ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba7c61f1_de09f833",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-16T05:44:07Z",
       "side": 1,
       "message": "Better to use link with fixed revision?",
+      "range": {
+        "startLine": 14,
+        "startChar": 62,
+        "endLine": 14,
+        "endChar": 66
+      },
+      "revId": "9ab9712c23058eb2aad95beb1dad686dbb6540ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18bd5597_8016a77e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-16T07:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba7c61f1_de09f833",
       "range": {
         "startLine": 14,
         "startChar": 62,
