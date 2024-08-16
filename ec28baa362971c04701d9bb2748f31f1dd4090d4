@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f595cd09_669f0803",
+        "filename": "go/src/infra/build/siso/auth/cred/cred_helper_linux.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-16T09:15:46Z",
+      "side": 1,
+      "message": "Can 1 sec be too short?",
+      "range": {
+        "startLine": 34,
+        "startChar": 19,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "07177981_d4a85d60",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/auth/cred/cred_helper_linux.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "\tcase \u003c-time.After(5 * time.Second):\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ec28baa362971c04701d9bb2748f31f1dd4090d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
