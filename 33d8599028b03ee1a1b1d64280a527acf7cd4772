@@ -16,6 +16,29 @@
       "message": "Moving myself to cc since Otabek is actively reviewing the CL.",
       "revId": "33d8599028b03ee1a1b1d64280a527acf7cd4772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d27c57_29e40aed",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-17T23:32:25Z",
+      "side": 1,
+      "message": "what does this state means?\n\ni think:\nif hardware detected then it should be normal\nif detected and not normal then broken or required replacement. (possible acceptable)\n\n\nplease explain `state is not defined`",
+      "range": {
+        "startLine": 763,
+        "startChar": 1,
+        "endLine": 764,
+        "endChar": 24
+      },
+      "revId": "33d8599028b03ee1a1b1d64280a527acf7cd4772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
