@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc89cb39_b6510aca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-17T23:29:32Z",
+      "side": 1,
+      "message": "LGTM % question+comment",
+      "revId": "9dcd4f26ca2115d52c11fda0c000db61c7cc0b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517f8373_80960929",
+        "filename": "go/src/infra/cros/recovery/config/labstation_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-17T23:29:32Z",
+      "side": 1,
+      "message": "q: do we need to apply that for DUT\u0027s plans?",
+      "revId": "9dcd4f26ca2115d52c11fda0c000db61c7cc0b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df45b2f2_46c2f78d",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-17T23:29:32Z",
+      "side": 1,
+      "message": "nits: is fallback is enabled by default. can we set it by args so it will be visible?",
+      "range": {
+        "startLine": 280,
+        "startChar": 43,
+        "endLine": 280,
+        "endChar": 50
+      },
+      "revId": "9dcd4f26ca2115d52c11fda0c000db61c7cc0b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
