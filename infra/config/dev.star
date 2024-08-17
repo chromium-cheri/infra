@@ -306,6 +306,7 @@ adhoc_builder(
             extra_fields = {
                 "bounded_child": 'build.tags.get_value("bounded_child")',
                 "child_tracking_service": 'build.tags.get_value("child_tracking_service")',
+                "extra": '"extra"',
             },
         ),
         buildbucket.custom_metric(
