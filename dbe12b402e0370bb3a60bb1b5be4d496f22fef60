@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d15f6878_16a6f291",
+        "filename": "go/src/infra/cros/recovery/internal/components/dolos/doloscmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-17T23:35:16Z",
+      "side": 1,
+      "message": "if the function called from the same package (folder) then it can be private (lower-case name of function)",
+      "parentUuid": "761f3a36_0edcb1fa",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "dbe12b402e0370bb3a60bb1b5be4d496f22fef60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e48d1bf_25d915aa",
         "filename": "go/src/infra/cros/recovery/internal/components/dolos/finduart.go",
         "patchSetId": 7
