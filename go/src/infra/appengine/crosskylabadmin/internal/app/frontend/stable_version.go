@@ -75,9 +75,11 @@ func (is *ServerImpl) GetRecoveryVersion(ctx context.Context, req *fleet.GetReco
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-
-	err = errors.Reason("not implemented").Err()
-	return nil, status.Errorf(codes.Unimplemented, "get recovery version impl: %s", err)
+	v, err := getVersionImpl(ctx, req)
+	if err != nil {
+		return nil, status.Errorf(codes.FailedPrecondition, "get satlab: %s", err)
+	}
+	return &fleet.GetRecoveryVersionResponse{Version: v}, nil
 }
 
 // getSatlabStableVersion gets a stable version for a satlab device.
@@ -191,6 +193,64 @@ func getStableVersionImpl(ctx context.Context, buildTarget string, model string,
 		return out, nil
 	}
 	return out, status.Errorf(codes.NotFound, "get stable version impl: %s", err)
+}
+
+// deviceInfo read device-info from inventory.
+func deviceInfo(ctx context.Context, hostname string) (*ufs.DeviceInfo, error) {
+	cfg := config.Get(ctx)
+	httpClient, err := ufs.NewHTTPClient(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "device info: fail create http client").Err()
+	}
+	client, err := ufs.NewClient(ctx, httpClient, cfg.GetUFS().GetHost())
+	if err != nil {
+		return nil, errors.Annotate(err, "device info: fail create ufs client").Err()
+	}
+	return ufs.GetDeviceInfo(ctx, client, hostname)
+}
+
+// getVersionImpl finds recovery version for request api.
+func getVersionImpl(ctx context.Context, req *fleet.GetRecoveryVersionRequest) (*lab_platform.StableVersion, error) {
+	hostname := req.GetDeviceName()
+	board := req.GetBoard()
+	model := req.GetModel()
+	pools := req.GetPools()
+	if hostname == "" && (board == "" || model == "") {
+		return nil, errors.Reason("get version: search criteria not provided").Err()
+	}
+	if hostname != "" && (board == "" || model == "") {
+		// Only read data for internal usage, no partners at this point.
+		di, err := deviceInfo(ctx, hostname)
+		if err != nil {
+			return nil, errors.Annotate(err, "get version").Err()
+		}
+		board = di.Board
+		model = di.Model
+		pools = di.Pools
+		if board == "" || model == "" {
+			return nil, errors.Reason("get version: board or model not found").Err()
+		}
+	}
+	logging.Infof(ctx, "Finding a version for board:%q, model:%q, poools:%q", board, model, pools)
+	// Satlab case supported only when hostname provided.
+	if hostname != "" && heuristics.LooksLikeSatlabDevice(hostname) {
+		// Satlab doesn't use board/model, only hostname.
+		resp, ok, err := getSatlabStableVersion(ctx, board, model, hostname)
+		switch {
+		case err == nil:
+			return &lab_platform.StableVersion{
+				OsVersion:           resp.GetCrosVersion(),
+				OsImagePath:         fmt.Sprintf("%s-release/%s", board, resp.GetCrosVersion()),
+				FirmwareRoVersion:   resp.GetFirmwareVersion(),
+				FirmwareRoImagePath: resp.GetFaftVersion(),
+			}, nil
+		case ok:
+			// Do nothing and try normal flow.
+		default:
+			return nil, err
+		}
+	}
+	return dssv.FindVersion(ctx, board, model, pools)
 }
 
 // getStableVersionImplNoHostname returns stableversion information given a buildTarget and model
@@ -339,8 +399,14 @@ func dumpStableVersionToDatastoreImpl(ctx context.Context, getFile func(context.
 			return nil, err
 		}
 	}
-
-	logging.Infof(ctx, "successfully wrote stable versions")
+	logging.Infof(ctx, "successfully wrote legacy stable versions")
+	if err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		err := dssv.WriteVersions(ctx, stableVersions.GetVersions())
+		return errors.Annotate(err, "dump stable version: fail update new versions").Err()
+	}, nil); err != nil {
+		return nil, err
+	}
+	logging.Infof(ctx, "successfully wrote new stable versions")
 	return &fleet.DumpStableVersionToDatastoreResponse{}, nil
 }
 
