@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a5bcc6_c0d940a4",
+        "filename": "go/src/infra/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-19T20:26:50Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "fixSuggestions": [
+        {
+          "fixId": "3ef8327c_6b51416c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/lab_inventory/datastore/devices.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a927b4868d49d5063f396f7a23db2a7d381394ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa707001_def32598",
+        "filename": "go/src/infra/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-19T20:26:50Z",
+      "side": 1,
+      "message": "Do we still need this? Is it because we need call it in unittest to test remaining functions?",
+      "fixSuggestions": [
+        {
+          "fixId": "db464a12_3a24be17",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/lab_inventory/datastore/devices.go",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "func AddDevices(ctx context.Context, devices []*lab.ChromeOSDevice) (*DeviceOpResults, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a927b4868d49d5063f396f7a23db2a7d381394ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
