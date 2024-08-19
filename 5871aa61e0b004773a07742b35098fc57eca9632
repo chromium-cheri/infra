@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57507197_994432c5",
+        "filename": "go/src/go.chromium.org/chromiumos/config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-08-19T22:34:53Z",
+      "side": 1,
+      "message": "yeah I added a comment above that will rebase later to skip these DEPs changes. They\u0027re not supposed to be included.",
+      "parentUuid": "8017a4ff_d8ad2564",
+      "revId": "5871aa61e0b004773a07742b35098fc57eca9632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f839d582_3eaf0aed",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-08-19T16:31:58Z",
       "side": 1,
       "message": "Included accidentally?",
+      "revId": "5871aa61e0b004773a07742b35098fc57eca9632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "717510d0_48e51148",
+        "filename": "go/src/go.chromium.org/luci",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-08-19T22:34:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f839d582_3eaf0aed",
       "revId": "5871aa61e0b004773a07742b35098fc57eca9632",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
