@@ -280,6 +280,9 @@ message DUTAudio {
   }
   // Audio loopback dongle is plugged in.
   LoopbackState loopback_state = 4;
+
+  // The state of Audio Intelligo Beamforming
+  HardwareState audio_intelligo_beamforming = 5;
 }
 
 // InitServodRequest represents data to initiate servod daemon on servo-host.
@@ -936,6 +939,7 @@ message ChromeOS {
 
   // AMT management info.
   AMTManager amt_manager = 34;
+
 }
 
 // TestbedCapability specifies whether the testbed can execute certain tests.
