@@ -16,6 +16,23 @@
       "message": "perfetto is a Google project see https://perfetto.dev, and the repo is here https://android.googlesource.com/platform/external/perfetto/\n\nThey do a release to pypi: https://pypi.org/project/perfetto/\n\nwhich is what I have used for this patch.\n\nIt is the first time I add something to wheels so just giving you a bit of context in case there is a better way to do this.\n\nThanks!",
       "revId": "9c99b3c3ae30d3d58775b56c8413844eae6eabfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb6693c_b2e93898",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-08-19T16:02:01Z",
+      "side": 1,
+      "message": "i\u0027m no longer working on vpython",
+      "revId": "9c99b3c3ae30d3d58775b56c8413844eae6eabfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
