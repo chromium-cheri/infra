@@ -34,6 +34,24 @@
       ],
       "revId": "685c75b7165ac2b9f8a5c740750d4d00ddbbbe95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed5c190_a3438068",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-19T19:31:28Z",
+      "side": 1,
+      "message": "Yep - it should take 10-15 seconds for normal operation 60s suggests the console is not responding.",
+      "parentUuid": "4a09cfbf_a2b2fa6d",
+      "revId": "685c75b7165ac2b9f8a5c740750d4d00ddbbbe95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
