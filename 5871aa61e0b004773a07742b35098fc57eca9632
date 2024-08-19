@@ -16,6 +16,57 @@
       "message": "Will rebase later to skip the DEPS change.",
       "revId": "5871aa61e0b004773a07742b35098fc57eca9632",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "604c428e_0031e8b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-08-19T16:31:58Z",
+      "side": 1,
+      "message": "Might want to remove the usual gitlink files. Why is the DEPS file included in the change?",
+      "revId": "5871aa61e0b004773a07742b35098fc57eca9632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8017a4ff_d8ad2564",
+        "filename": "go/src/go.chromium.org/chromiumos/config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-08-19T16:31:58Z",
+      "side": 1,
+      "message": "Included accidentally?",
+      "revId": "5871aa61e0b004773a07742b35098fc57eca9632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f839d582_3eaf0aed",
+        "filename": "go/src/go.chromium.org/luci",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-08-19T16:31:58Z",
+      "side": 1,
+      "message": "Included accidentally?",
+      "revId": "5871aa61e0b004773a07742b35098fc57eca9632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
