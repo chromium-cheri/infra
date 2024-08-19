@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3061e091_8c791cd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-19T02:22:51Z",
+      "side": 1,
+      "message": "I guess @philwo@google.com can provide better feedback with the experience with bazel.\nBut looking at https://bazel.build/run/bazelrc, bazelrc supports configs for each subcommand. e.g. `build -jobs 600` `test -c dbg` \nSiso may also set configs for each subcommand?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "c91bb091431c9b180dbc26bbb5320f63efa3589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
