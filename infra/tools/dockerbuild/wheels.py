@@ -2260,6 +2260,7 @@ SPECS.update({
         Universal('pathspec', '0.9.0', pyversions=['py3']),
         Universal('pbr', '3.0.0'),
         Universal('pbr', '5.9.0'),
+        Universal('perfetto', '0.8.0', pyversions=['py3']),
         Universal('pg8000', '1.29.4', pyversions=['py3']),
         Universal('pipenv', '2018.11.26', pyversions=['py3']),
         Universal('pipenv', '2023.7.23', pyversions=['py3']),
