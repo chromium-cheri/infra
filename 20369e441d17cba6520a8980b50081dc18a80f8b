@@ -16,6 +16,30 @@
       "message": "Unclear to me if this gets marked as available in UFS through some other mechanism eventually?",
       "revId": "20369e441d17cba6520a8980b50081dc18a80f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "432f361f_fe556249",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-08-19T22:03:32Z",
+      "side": 1,
+      "message": "\u003e \"statment\" is a possible misspelling of \"statement\".\n\nnit: Please fix.",
+      "parentUuid": "3aaf83da_ce23fd83",
+      "range": {
+        "startLine": 254,
+        "startChar": 50,
+        "endLine": 254,
+        "endChar": 58
+      },
+      "revId": "20369e441d17cba6520a8980b50081dc18a80f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
