@@ -634,6 +634,7 @@ func setDutState(l *inventory.SchedulableLabels, s *chromeosLab.DutState) {
 	p.HmrState = setPeripheralState(s.GetHmrState())
 	p.AudioLatencyToolkitState = setPeripheralState(s.GetAudioLatencyToolkitState())
 	p.AmtManagerState = setPeripheralState(s.GetAmtManagerState())
+	p.AudioIntelligoBeamforming = setHardwareState(s.GetAudioIntelligoBeamforming())
 
 	if n := s.GetWorkingBluetoothBtpeer(); n > 0 {
 		p.WorkingBluetoothBtpeer = &n
