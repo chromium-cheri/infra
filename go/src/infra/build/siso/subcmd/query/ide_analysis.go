@@ -72,7 +72,6 @@ func (c *ideAnalysisRun) init() {
 	c.Flags.StringVar(&c.dir, "C", ".", "ninja running directory to find build.ninja")
 	c.Flags.StringVar(&c.fname, "f", "build.ninja", "input build filename (relative to -C)")
 	c.fsopt = new(hashfs.Option)
-	c.fsopt.StateFile = ".siso_fs_state"
 	c.fsopt.RegisterFlags(&c.Flags)
 	c.Flags.StringVar(&c.format, "format", "proto", `output format. "proto", "prototext" or "json"`)
 }

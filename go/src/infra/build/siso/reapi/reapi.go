@@ -30,6 +30,7 @@ import (
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/iometrics"
 	"infra/build/siso/reapi/digest"
+	"infra/build/siso/userconfig"
 )
 
 // Option contains options of remote exec API.
@@ -45,13 +46,14 @@ type Option struct {
 }
 
 // RegisterFlags registers flags on the option.
-func (o *Option) RegisterFlags(fs *flag.FlagSet, envs map[string]string) {
-	addr := envs["SISO_REAPI_ADDRESS"]
+func (o *Option) RegisterFlags(fs *flag.FlagSet) {
+	v := userconfig.REAPI()
+	addr := v["address"]
 	if addr == "" {
 		addr = "remotebuildexecution.googleapis.com:443"
 	}
 	fs.StringVar(&o.Address, "reapi_address", addr, "reapi address")
-	instance := envs["SISO_REAPI_INSTANCE"]
+	instance := v["instance"]
 	if instance == "" {
 		instance = "default_instance"
 	}
