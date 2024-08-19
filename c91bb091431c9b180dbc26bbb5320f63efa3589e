@@ -22,6 +22,71 @@
       },
       "revId": "c91bb091431c9b180dbc26bbb5320f63efa3589e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f7be78_70a8ac73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-19T08:01:41Z",
+      "side": 1,
+      "message": "Yes, the reasons why Bazel uses this approach is:\n\n- A tool should be completely configurable via only command-line flags, because it will be used in contexts where it\u0027s not possible to use a config file. So, whatever you can configure in a config file must also be possible to configure just using command-line flags.\n- How to configure the tool should be intuitive and easily discoverable. Users think about config files like this: \"I want my tool to always do X. I know how to do it on the command-line, so now I want to put the correct entry into my configuration file to achieve this. How can I do that?\". The easiest way is to just use the same naming for command-line flags and configuration file entries. With Bazel\u0027s approach you never have to look-up any manual about possible config file entries - you can just put whatever you already use on the command-line into the `.bazelrc`.\n\nFrom that follows that you need to have configs for each subcommand, instead of by some kind of category.\n\nNote that Bazel\u0027s subcommands also use inheritance for valid flags, for example all `bazel build` flags are also valid for `bazel test`. Thus, if you put something like `build --spawn_strategy\u003dremote` into your `bazelrc`, it implies `test --spawn_strategyt\u003dremote`, too. This is almost always what users want, and if not, they can override it by having a `test`-specific line in the config, of course.\n\nThere\u0027s also a hierarchy of config settings that turned out to be useful:\n- System-wide settings (-\u003e `/etc/siso.conf`)\n- user-specific settings (-\u003e `$HOME/.config/siso/config`)\n- project-specific settings (-\u003e `~/src/example/.siso.conf`)\n- ad-hoc settings for single invocations (-\u003e running `siso ninja -C out/Default -output_local_strategy minimum chrome`)\n\nI think we should try how that would look \u0026 feel for Siso, because it\u0027s a model that\u0027s already proven to work. I can try to find a design doc that explains it in more detail, if needed.",
+      "parentUuid": "3061e091_8c791cd4",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "c91bb091431c9b180dbc26bbb5320f63efa3589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a95b71d_a0cda08c",
+        "filename": "go/src/infra/build/siso/userconfig/userconfig_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-19T08:01:41Z",
+      "side": 1,
+      "message": "typo: s/unkown/unknown/",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "149ebd3b_53ce0429",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/userconfig/userconfig_test.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tname: \"unknownCategory\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c91bb091431c9b180dbc26bbb5320f63efa3589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
