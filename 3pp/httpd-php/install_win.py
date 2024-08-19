@@ -330,8 +330,18 @@ def setup_env_variables():
   os.environ["PHP_SDK_VC_DIR"] = "C:\\b\\s\\w\\ir\\cache\\windows_sdk\\VC"
   os.environ[
       "PATH"] = php_sdk_bin_path + ";" + php_msys2_bin_path + ";" + os.environ.get(
-          "PATH")
+          "PATH", "")
 
+  win_sdk_dir = os.path.dirname(os.environ["PHP_SDK_VC_DIR"])
+  dll_path = os.path.join(win_sdk_dir, "Windows Kits", "10", "bin", "arm64",
+                          "vcruntime140.dll")
+  try:
+    print(f"{os.listdir(win_sdk_dir)=}")
+    print(f"{os.listdir(os.path.dirname(dll_path))=}")
+    print(f"{dll_path=}")
+    print(f"{os.path.exists(dll_path)}")
+  except:
+    pass
   os.chdir(init_directory)
 
 
