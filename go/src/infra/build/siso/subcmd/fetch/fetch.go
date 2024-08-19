@@ -28,6 +28,7 @@ import (
 	"infra/build/siso/reapi"
 	"infra/build/siso/reapi/digest"
 	"infra/build/siso/reapi/merkletree/exporter"
+	"infra/build/siso/userconfig"
 )
 
 const usage = `fetch contents from CAS.
@@ -76,13 +77,9 @@ type run struct {
 }
 
 func (c *run) init() {
-	c.Flags.StringVar(&c.projectID, "project", os.Getenv("SISO_PROJECT"), "cloud project ID. can be set by $SISO_PROJECT")
+	c.Flags.StringVar(&c.projectID, "project", userconfig.ProjectID(), "cloud project ID. can be set by $SISO_PROJECT")
 	c.reopt = new(reapi.Option)
-	envs := map[string]string{
-		"SISO_REAPI_ADDRESS":  os.Getenv("SISO_REAPI_ADDRESS"),
-		"SISO_REAPI_INSTANCE": os.Getenv("SISO_REAPI_INSTANCE"),
-	}
-	c.reopt.RegisterFlags(&c.Flags, envs)
+	c.reopt.RegisterFlags(&c.Flags)
 	c.Flags.StringVar(&c.dataType, "type", "raw", `data type. "raw", "command", "action", "dir", "tree", "dir-extract"`)
 }
 

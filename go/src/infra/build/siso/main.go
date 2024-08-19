@@ -39,6 +39,7 @@ import (
 	"infra/build/siso/subcmd/version"
 	"infra/build/siso/subcmd/webui"
 	"infra/build/siso/ui"
+	"infra/build/siso/userconfig"
 )
 
 var (
@@ -124,11 +125,7 @@ Use "siso help -advanced" to display all commands.
 	flag.IntVar(&blockprofRate, "blockprof_rate", 0, "block profile rate")
 	flag.IntVar(&mutexprofFrac, "mutexprof_frac", 0, "mutex profile fraction")
 	flag.StringVar(&traceFile, "trace", "", "go trace output for `go tool trace`")
-
-	credHelper := cred.DefaultCredentialHelper()
-	if h, ok := os.LookupEnv("SISO_CREDENTIAL_HELPER"); ok {
-		credHelper = h
-	}
+	credHelper := userconfig.CredentialHelper()
 	flag.StringVar(&credHelper, "credential_helper", credHelper, "path to a credential helper. see https://github.com/bazelbuild/proposals/blob/main/designs/2022-06-07-bazel-credential-helpers.md")
 
 	var printVersion bool

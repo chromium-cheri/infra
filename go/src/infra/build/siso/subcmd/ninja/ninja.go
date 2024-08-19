@@ -56,6 +56,7 @@ import (
 	"infra/build/siso/toolsupport/cogutil"
 	"infra/build/siso/toolsupport/ninjautil"
 	"infra/build/siso/ui"
+	"infra/build/siso/userconfig"
 )
 
 const ninjaUsage = `build the requested targets as ninja.
@@ -873,7 +874,7 @@ func runNinja(ctx context.Context, fname string, graph *ninjabuild.Graph, bopts 
 func (c *ninjaCmdRun) init() {
 	c.Flags.StringVar(&c.dir, "C", ".", "ninja running directory")
 	c.Flags.StringVar(&c.configName, "config", "", "config name passed to starlark")
-	c.Flags.StringVar(&c.projectID, "project", os.Getenv("SISO_PROJECT"), "cloud project ID. can set by $SISO_PROJECT")
+	c.Flags.StringVar(&c.projectID, "project", userconfig.ProjectID(), "cloud project ID. can set by $SISO_PROJECT")
 
 	defaultBuildID := os.Getenv("SISO_BUILD_ID")
 	if defaultBuildID == "" {
@@ -892,10 +893,12 @@ func (c *ninjaCmdRun) init() {
 			}
 		}
 	}
+	o11y := userconfig.O11y()
+
 	c.Flags.BoolVar(&c.batch, "batch", !ui.IsTerminal(), "batch mode. prefer thoughput over low latency for build failures.")
 	c.Flags.BoolVar(&c.verbose, "verbose", false, "show all command lines while building")
 	c.Flags.BoolVar(&c.verbose, "v", false, "show all command lines while building (alias of --verbose)")
-	c.Flags.BoolVar(&c.verboseFailures, "verbose_failures", true, "show failed command lines")
+	c.Flags.BoolVar(&c.verboseFailures, "verbose_failures", o11y["verbose_failures"] == "true", "show failed command lines")
 	c.Flags.BoolVar(&c.dryRun, "n", false, "dry run")
 	c.Flags.BoolVar(&c.clobber, "clobber", false, "clobber build")
 	c.Flags.BoolVar(&c.prepare, "prepare", false, "build inputs of targets, but not build target itself.")
@@ -930,15 +933,10 @@ func (c *ninjaCmdRun) init() {
 	c.Flags.StringVar(&c.buildPprof, "build_pprof", "siso_build.pprof", "build pprof filename (relative to -log_dir)")
 
 	c.fsopt = new(hashfs.Option)
-	c.fsopt.StateFile = ".siso_fs_state"
 	c.fsopt.RegisterFlags(&c.Flags)
 
 	c.reopt = new(reapi.Option)
-	envs := map[string]string{
-		"SISO_REAPI_INSTANCE": os.Getenv("SISO_REAPI_INSTANCE"),
-		"SISO_REAPI_ADDRESS":  os.Getenv("SISO_REAPI_ADDRESS"),
-	}
-	c.reopt.RegisterFlags(&c.Flags, envs)
+	c.reopt.RegisterFlags(&c.Flags)
 	c.Flags.BoolVar(&c.reCacheEnableRead, "re_cache_enable_read", true, "remote exec cache enable read")
 	// reclient_helper.py sets the RBE_server_address
 	// https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/e13840bd9a04f464e3bef22afac1976fc15a96a0/reclient_helper.py#138
@@ -947,11 +945,11 @@ func (c *ninjaCmdRun) init() {
 	c.Flags.DurationVar(&c.traceThreshold, "trace_threshold", 1*time.Minute, "threshold for trace record")
 	c.Flags.DurationVar(&c.traceSpanThreshold, "trace_span_threshold", 100*time.Millisecond, "theshold for trace span record")
 
-	c.Flags.BoolVar(&c.enableCloudLogging, "enable_cloud_logging", false, "enable cloud logging")
-	c.Flags.BoolVar(&c.enableResultstore, "enable_resultstore", false, "enable resultstore")
-	c.Flags.BoolVar(&c.enableCloudProfiler, "enable_cloud_profiler", false, "enable cloud profiler")
+	c.Flags.BoolVar(&c.enableCloudLogging, "enable_cloud_logging", o11y["enable_cloud_logging"] == "true", "enable cloud logging")
+	c.Flags.BoolVar(&c.enableResultstore, "enable_resultstore", o11y["enable_resultstore"] == "true", "enable resultstore")
+	c.Flags.BoolVar(&c.enableCloudProfiler, "enable_cloud_profiler", o11y["enable_cloud_profiler"] == "true", "enable cloud profiler")
 	c.Flags.StringVar(&c.cloudProfilerServiceName, "cloud_profiler_service_name", "siso", "cloud profiler service name")
-	c.Flags.BoolVar(&c.enableCloudTrace, "enable_cloud_trace", false, "enable cloud trace")
+	c.Flags.BoolVar(&c.enableCloudTrace, "enable_cloud_trace", o11y["enable_cloud_trace"] == "true", "enable cloud trace")
 
 	c.Flags.StringVar(&c.subtool, "t", "", "run a subtool (use '-t list' to list subtools)")
 	c.Flags.BoolVar(&c.cleandead, "cleandead", false, "clean built files that are no longer produced by the manifest")

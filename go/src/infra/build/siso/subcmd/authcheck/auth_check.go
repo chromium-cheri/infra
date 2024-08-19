@@ -7,7 +7,6 @@ package authcheck
 
 import (
 	"fmt"
-	"os"
 
 	"github.com/maruel/subcommands"
 
@@ -15,6 +14,7 @@ import (
 
 	"infra/build/siso/auth/cred"
 	"infra/build/siso/reapi"
+	"infra/build/siso/userconfig"
 )
 
 func Cmd(authOpts cred.Options) *subcommands.Command {
@@ -38,14 +38,10 @@ type authCheckRun struct {
 }
 
 func (r *authCheckRun) init() {
-	r.Flags.StringVar(&r.projectID, "project", os.Getenv("SISO_PROJECT"), "cloud project ID. can set by $SISO_PROJECT")
+	r.Flags.StringVar(&r.projectID, "project", userconfig.ProjectID(), "cloud project ID. can set by $SISO_PROJECT")
 
 	r.reopt = new(reapi.Option)
-	envs := map[string]string{
-		"SISO_REAPI_INSTANCE": os.Getenv("SISO_REAPI_INSTANCE"),
-		"SISO_REAPI_ADDRESS":  os.Getenv("SISO_REAPI_ADDRESS"),
-	}
-	r.reopt.RegisterFlags(&r.Flags, envs)
+	r.reopt.RegisterFlags(&r.Flags)
 }
 
 func (r *authCheckRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
