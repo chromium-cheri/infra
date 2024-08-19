@@ -330,7 +330,7 @@ message SchedulableLabels {
 
 // Keep sorted by field name.
 //
-// NEXT TAG: 25
+// NEXT TAG: 26
 message HardwareCapabilities {
   optional bool atrus = 17;
   optional bool bluetooth = 7;
@@ -443,6 +443,9 @@ message HardwareCapabilities {
     VIDEO_ACCELERATION_ENC_MJPG = 12;
   }
   repeated VideoAcceleration video_acceleration = 11;
+
+  // The state of Audio Intelligo Beamforming
+  optional HardwareState audio_intelligo_beamforming = 25;
 }
 
 // Peripherals list peripherals connected to the device in the lab.
