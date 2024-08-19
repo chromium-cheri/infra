@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a09cfbf_a2b2fa6d",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-19T19:28:37Z",
+      "side": 1,
+      "message": "Just check since I don\u0027t see customized action timeout in here, assume the default 60 second is good enough for this action?",
+      "fixSuggestions": [
+        {
+          "fixId": "172a26cd_deda0aaf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_dolos.go",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tExecTimeout:            \u0026durationpb.Duration{Seconds: 60},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "685c75b7165ac2b9f8a5c740750d4d00ddbbbe95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
