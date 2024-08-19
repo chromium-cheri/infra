@@ -39,6 +39,30 @@
       },
       "revId": "33d8599028b03ee1a1b1d64280a527acf7cd4772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbaf91e8_585ffc6e",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-08-19T08:26:00Z",
+      "side": 1,
+      "message": "Thanks for the concern. I have removed the `HARDWARE_DETECTED` enum value. The value `HARDWARE_NORMAL` will work for us 😄",
+      "parentUuid": "71d27c57_29e40aed",
+      "range": {
+        "startLine": 763,
+        "startChar": 1,
+        "endLine": 764,
+        "endChar": 24
+      },
+      "revId": "33d8599028b03ee1a1b1d64280a527acf7cd4772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
