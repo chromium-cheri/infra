@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e88657d_d3ace87e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/gerrit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-19T11:26:01Z",
+      "side": 1,
+      "message": "FYI: The presubmit complained about the missing license header. I added it and picked 2017 as the year, because this file was created in 2017.",
+      "revId": "cb45c0951193a96320d2031528cdacb9333d7b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46498e7_779fada7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/gerrit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-19T11:26:01Z",
+      "side": 1,
+      "message": "Trivial change required due to upstream\u0027s https://github.com/andygrunwald/go-gerrit/commit/7b2c7372fbddccd5e658de654874bb799141caf5.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 36
+      },
+      "revId": "cb45c0951193a96320d2031528cdacb9333d7b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f86e48_12883c8b",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-19T11:26:01Z",
+      "side": 1,
+      "message": "I didn\u0027t update it to the latest version, because it contains a few breaking changes to its API, and I worried that this CL would get too big. The version bump + fixes can be done in a follow-up CL with less risk.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 69
+      },
+      "revId": "cb45c0951193a96320d2031528cdacb9333d7b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9059350d_6a8999ee",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-19T11:26:01Z",
+      "side": 1,
+      "message": "Same here - any newer version and we would have to make a non-trivial fix to our code, due to upstream making a breaking change to their API: https://github.com/google/go-containerregistry/pull/1625/files#diff-06d1c78b3292dde8890e281e18fd55d2b60e072cfb582dd64598209e780a7b97L216 removes fetcher.Ref, which we\u0027re using in https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/k8s-management/tag-manager/image_repo.go;l\u003d61;drc\u003defb29f5edf32e6464a4cff39008c3b80ef9f7259.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 47
+      },
+      "revId": "cb45c0951193a96320d2031528cdacb9333d7b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
