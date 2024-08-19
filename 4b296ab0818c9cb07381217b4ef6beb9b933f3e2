@@ -213,6 +213,24 @@
       "parentUuid": "93919292_7798c982",
       "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f5e4a1_341fa259",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-08-19T08:01:58Z",
+      "side": 1,
+      "message": "Hi Otabek please review. I removed the `HARDWARE_DETECTED` enum, as it will confuse other values ie. `HARDWARE_NORMAL` and `HARDWARE_ACCEPTABLE`. We are fine working with `HARDWARE_NORMAL` state.",
+      "parentUuid": "805f710b_bf41eead",
+      "revId": "4b296ab0818c9cb07381217b4ef6beb9b933f3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
