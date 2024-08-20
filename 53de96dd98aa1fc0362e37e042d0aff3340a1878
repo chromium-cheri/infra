@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c5a8045_c3918c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529142
+      },
+      "writtenOn": "2024-08-20T17:28:50Z",
+      "side": 1,
+      "message": "Looks ok from Satlab perspective (I guess we will need to release downloader), couple things though:\n1) I would prefer for Congbin to +1/review\n\n2) Do we need it for Moblab, or is only Satlab OK for now?",
+      "revId": "53de96dd98aa1fc0362e37e042d0aff3340a1878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
