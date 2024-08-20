@@ -16,6 +16,24 @@
       "message": "Looks ok from Satlab perspective (I guess we will need to release downloader), couple things though:\n1) I would prefer for Congbin to +1/review\n\n2) Do we need it for Moblab, or is only Satlab OK for now?",
       "revId": "53de96dd98aa1fc0362e37e042d0aff3340a1878",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d75a7ab1_817468da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2024-08-20T17:30:38Z",
+      "side": 1,
+      "message": "I don\u0027t know that we need it anywhere actually. I did a belt and suspenders approach. Implemented symlinks here and removed symlinks from the tar file.",
+      "parentUuid": "9c5a8045_c3918c17",
+      "revId": "53de96dd98aa1fc0362e37e042d0aff3340a1878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
