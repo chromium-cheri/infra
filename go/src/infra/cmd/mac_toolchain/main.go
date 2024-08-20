@@ -225,7 +225,18 @@ func (c *installRun) Run(a subcommands.Application, args []string, env subcomman
 		withRuntime:            c.withRuntime && c.kind == iosKind,
 		corruptedXcodePath:     c.corruptedXcodePath,
 	}
-	if err := installXcode(ctx, installArgs); err != nil {
+	err := installXcode(ctx, installArgs)
+	if err != nil {
+		// TODO(crbug.com/359868027): Xcode sometimes fails to pass gatekeeper check.
+		// If so, we should retry download xcode again. The gatekeeper check might pass
+		// on the second run.
+		if strings.Contains(err.Error(), "Xcode app is possibly corrupted") {
+			logging.Warningf(ctx, "Downloaded Xcode might be corrupted, going to retry... Error: %s", err.Error())
+			err = installXcode(ctx, installArgs)
+			if err == nil {
+				return 0
+			}
+		}
 		errors.Log(ctx, err)
 		return 1
 	}
