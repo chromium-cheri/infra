@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f8a8c4_a48242dc",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-20T02:27:51Z",
+      "side": 1,
+      "message": "I tried a couple of things now:\n\nWhen I manually set this to `go 1.22`, the next invocation of `go mod tidy`:\n- Changes it back to `go 1.22.0`.\n- Adds a `toolchain go1.22.6` directive below it.\n\nIf I manually set it to either `go 1.22.0` or `go 1.22.6`, then `go mod tidy` doesn\u0027t modify it, and also doesn\u0027t add a `toolchain` directive.\n\nI checked the semantics of the `go` directive:\n\n```\nSyntax:\n  go \u003cminimum-go-version\u003e\n\nminimum-go-version:\n  The minimum version of Go required to compile packages in this module.\n```\n\n(from https://go.dev/doc/modules/gomod-ref#go)\n\nThe behavior of `go mod tidy` suggests that our previous setting of `go 1.22` is equivalent to `go 1.22.0`.\n\nIf we only test it with the most recent point release, we should likely set it to `go 1.22.6`, though.\n\nWDYT?",
+      "parentUuid": "3e30ce8e_bdb356b0",
+      "range": {
+        "startLine": 3,
+        "startChar": 7,
+        "endLine": 3,
+        "endChar": 9
+      },
+      "revId": "cb45c0951193a96320d2031528cdacb9333d7b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "77f86e48_12883c8b",
