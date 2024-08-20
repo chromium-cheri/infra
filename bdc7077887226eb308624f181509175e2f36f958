@@ -54,6 +54,24 @@
       ],
       "revId": "bdc7077887226eb308624f181509175e2f36f958",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce0ac928_e80045d0",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-08-20T03:43:21Z",
+      "side": 1,
+      "message": "Not really. The existing `cbx` tag is also using `false`.",
+      "parentUuid": "66f4f449_e7bea6ad",
+      "revId": "bdc7077887226eb308624f181509175e2f36f958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
