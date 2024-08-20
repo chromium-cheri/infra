@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07cdfe97_0aab90c0",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1551929
+      },
+      "writtenOn": "2024-08-20T18:13:15Z",
+      "side": 1,
+      "message": "this should change to downloadXcodePath, assuming the above async block fails during acceptLicense or finalizeInstall. I guess it could fail during renameDirectory... but we\u0027re not really interested in that scenario.",
+      "range": {
+        "startLine": 691,
+        "startChar": 36,
+        "endLine": 691,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "78ebb581_d4fe9d1b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mac_toolchain/install.go",
+              "range": {
+                "startLine": 691,
+                "startChar": 0,
+                "endLine": 692,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tif renameErr :\u003d renameDirectory(downloadXcodePath, args.corruptedXcodePath); renameErr !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7771cde7b1656f25ab82dce7a2d53bf4102c49bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56795f5_d5dd43de",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1551929
+      },
+      "writtenOn": "2024-08-20T18:13:15Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 704,
+        "startChar": 35,
+        "endLine": 704,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "870829e4_9c39d5ff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mac_toolchain/install.go",
+              "range": {
+                "startLine": 691,
+                "startChar": 0,
+                "endLine": 693,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tif err :\u003d renameDirectory(args.xcodeAppPath, args.corruptedXcodePath); err !\u003d nil {\n\t\t\t\t\tlogging.Warningf(ctx, \"Error renaming corrupted Xcode directory: %s\", err)\n"
+            },
+            {
+              "path": "go/src/infra/cmd/mac_toolchain/install.go",
+              "range": {
+                "startLine": 704,
+                "startChar": 0,
+                "endLine": 706,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif err :\u003d renameDirectory(args.xcodeAppPath, args.corruptedXcodePath); err !\u003d nil {\n\t\t\t\tlogging.Warningf(ctx, \"Error renaming corrupted Xcode directory: %s\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7771cde7b1656f25ab82dce7a2d53bf4102c49bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
