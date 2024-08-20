@@ -46,6 +46,30 @@
       },
       "revId": "1e13c33ad1b00e7f2cdff98ea29a087ecbb1f9a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b8486f9_150199bf",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2024-08-20T04:52:05Z",
+      "side": 1,
+      "message": "Yeah URLs without scheme in editor might be recognized, but http prefix also allows terminal to recognize URLs and we can open the link easily if they are shown there.",
+      "parentUuid": "60b18a04_42103a50",
+      "range": {
+        "startLine": 727,
+        "startChar": 19,
+        "endLine": 727,
+        "endChar": 30
+      },
+      "revId": "1e13c33ad1b00e7f2cdff98ea29a087ecbb1f9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
