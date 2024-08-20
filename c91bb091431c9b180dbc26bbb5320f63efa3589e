@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b41da0b_b75fc0e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-20T22:42:07Z",
+      "side": 1,
+      "message": "I understand your concerns, and also some advantages of your approach here. I won\u0027t insist on using Bazel\u0027s mechanism for Siso, but I think it would be good to have a design doc that compares a few well-known / popular configuration file mechanisms. No matter which one we choose, the doc should explain why we pick it, and ideally we should all agree that it\u0027s the best technical decision, because this feature will be difficult to change in the future without breaking users. WDYT? I\u0027m happy to help write it.",
+      "parentUuid": "da81275b_47b24da2",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "c91bb091431c9b180dbc26bbb5320f63efa3589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d31636a9_e2ef92ff",
