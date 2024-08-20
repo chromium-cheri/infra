@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc9972f_ca5942d6",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-20T05:33:59Z",
+      "side": 1,
+      "message": "This is a misnomer, this is actually updating infra tree in luci-tree-status-dev.\nUploaded https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5797381 to allow specifying tree_name here in future.",
+      "range": {
+        "startLine": 158,
+        "startChar": 23,
+        "endLine": 158,
+        "endChar": 50
+      },
+      "revId": "f3d5eb30ce717b285c47e20cf9decdff5db9c8a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
