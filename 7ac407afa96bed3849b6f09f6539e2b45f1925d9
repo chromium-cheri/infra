@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "155dc311_bcb0c2f2",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-20T03:08:38Z",
+      "side": 1,
+      "message": "I must have missed that opts is also stored inside regulator when I coded ListAllBotConfigsBots.",
+      "parentUuid": "67585a9e_671a1dae",
+      "revId": "7ac407afa96bed3849b6f09f6539e2b45f1925d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67e18648_4ba4a781",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "7ac407afa96bed3849b6f09f6539e2b45f1925d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0fb075_7f7847a0",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-20T03:08:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67e18648_4ba4a781",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 24
+      },
       "revId": "7ac407afa96bed3849b6f09f6539e2b45f1925d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -112,6 +154,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "726f5126_6209b0b1",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-20T03:08:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb533f73_0c2e3f09",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 10
+      },
+      "revId": "7ac407afa96bed3849b6f09f6539e2b45f1925d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3b34487c_20ecb335",
         "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
         "patchSetId": 4
@@ -123,6 +189,24 @@
       "writtenOn": "2024-08-13T20:53:21Z",
       "side": 1,
       "message": "FYI: this is going to print a *lot* of logs.",
+      "revId": "7ac407afa96bed3849b6f09f6539e2b45f1925d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7cad6d_a8cb6971",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-20T03:08:38Z",
+      "side": 1,
+      "message": "let\u0027s keep the logging for couple days until we are confident it works as expected.",
+      "parentUuid": "3b34487c_20ecb335",
       "revId": "7ac407afa96bed3849b6f09f6539e2b45f1925d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
