@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8265b78_d53a2e88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-08-20T15:30:35Z",
+      "side": 1,
+      "message": "Nit on clarity",
+      "revId": "280d2d383219ed3e6bb3aab4905b281633748496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd9b6c4_65ceda42",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-08-20T15:30:35Z",
+      "side": 1,
+      "message": "\"the cfid and hive flags must either both be defined or both be empty.\"",
+      "range": {
+        "startLine": 68,
+        "startChar": 27,
+        "endLine": 68,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1fc07351_12340f43",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn nil, fmt.Errorf(\"the cfid and hive flags must either both be defined or both be empty. cifd: %s, hive: %s\", opts.CfID, opts.Hive)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "280d2d383219ed3e6bb3aab4905b281633748496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
