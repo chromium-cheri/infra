@@ -112,6 +112,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a2999e_29976791",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-20T04:50:03Z",
+      "side": 1,
+      "message": "can\u0027t we preserve this comment?",
+      "revId": "cb45c0951193a96320d2031528cdacb9333d7b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "77f86e48_12883c8b",
