@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f68a4cd7_77b5e009",
+        "filename": "3pp/httpd-php/install_win.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1572839
+      },
+      "writtenOn": "2024-08-20T18:39:56Z",
+      "side": 1,
+      "message": "Good idea. Let me try printing out the full os.environ in another build.",
+      "parentUuid": "8eb5bb47_6c63da35",
+      "revId": "1b3986354f6925cc4efe301fdc0340587be7ce9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c260968_4966b202",
         "filename": "3pp/httpd-php/install_win.py",
         "patchSetId": 5
@@ -31,6 +49,30 @@
       "writtenOn": "2024-08-20T18:31:42Z",
       "side": 1,
       "message": "this seems very round-about? I\u0027m not sure where this envvar comes from",
+      "range": {
+        "startLine": 466,
+        "startChar": 44,
+        "endLine": 466,
+        "endChar": 58
+      },
+      "revId": "1b3986354f6925cc4efe301fdc0340587be7ce9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "186df0f1_349ed2de",
+        "filename": "3pp/httpd-php/install_win.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1572839
+      },
+      "writtenOn": "2024-08-20T18:39:56Z",
+      "side": 1,
+      "message": "This came from the cache.\n\n```\nos.environ[\"PHP_SDK_VC_DIR\"] \u003d \"C:\\\\b\\\\s\\\\w\\\\ir\\\\cache\\\\windows_sdk\\\\VC\"\n```",
+      "parentUuid": "5c260968_4966b202",
       "range": {
         "startLine": 466,
         "startChar": 44,
@@ -54,6 +96,30 @@
       "writtenOn": "2024-08-20T18:31:42Z",
       "side": 1,
       "message": "is this script ONLY used for arm64? Or does this also try to build for amd64?",
+      "range": {
+        "startLine": 468,
+        "startChar": 34,
+        "endLine": 468,
+        "endChar": 39
+      },
+      "revId": "1b3986354f6925cc4efe301fdc0340587be7ce9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3793179_c661367e",
+        "filename": "3pp/httpd-php/install_win.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1572839
+      },
+      "writtenOn": "2024-08-20T18:39:56Z",
+      "side": 1,
+      "message": "Right now it is only for arm64, but we have plans to add amd64 support. I will add a conditional for this.",
+      "parentUuid": "af204197_5f3a3bcc",
       "range": {
         "startLine": 468,
         "startChar": 34,
