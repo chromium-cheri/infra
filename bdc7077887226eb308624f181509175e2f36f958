@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f4f449_e7bea6ad",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-08-20T03:26:21Z",
+      "side": 1,
+      "message": "Does casing matter in the ther string value?",
+      "fixSuggestions": [
+        {
+          "fixId": "71b8c241_44afd628",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+              "range": {
+                "startLine": 186,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tpbutil.StringPair(\"is_cft_run\", \"False\"),\n\t\t\t\t\t\tpbutil.StringPair(\"is_trv2_run\", \"False\"),\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+              "range": {
+                "startLine": 213,
+                "startChar": 0,
+                "endLine": 215,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tpbutil.StringPair(\"is_cft_run\", \"False\"),\n\t\t\t\t\t\tpbutil.StringPair(\"is_trv2_run\", \"False\"),\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+              "range": {
+                "startLine": 537,
+                "startChar": 0,
+                "endLine": 539,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tpbutil.StringPair(\"is_cft_run\", \"False\"),\n\t\t\t\t\t\tpbutil.StringPair(\"is_trv2_run\", \"False\"),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bdc7077887226eb308624f181509175e2f36f958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
