@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9950081_25db0e21",
+        "filename": "go/src/infra/build/siso/subcmd/query/deps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-20T05:19:38Z",
+      "side": 1,
+      "message": "Is it possible that some nodes don\u0027t exist on the local disk after skipping downloads? \nIn that case, they will be printed as \"STALE\"?",
+      "range": {
+        "startLine": 105,
+        "startChar": 13,
+        "endLine": 105,
+        "endChar": 34
+      },
+      "revId": "be537236dbc2c6b86d51b3c85d1ce0e3dcb6af87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a831b28_c5adb0c4",
+        "filename": "go/src/infra/build/siso/subcmd/query/deps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-20T05:19:38Z",
+      "side": 1,
+      "message": "Why does this need to be a method of depsRun? It doesn\u0027t use any depsRun fields or methods?",
+      "range": {
+        "startLine": 125,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "53dcfc0f_314e5594",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/query/deps.go",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "\tnodes, err :\u003d targets(ctx, state, depsLog, args)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/query/deps.go",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "func targets(ctx context.Context, state *ninjautil.State, depsLog *ninjautil.DepsLog, args []string) ([]*ninjautil.Node, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "be537236dbc2c6b86d51b3c85d1ce0e3dcb6af87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5253adc2_5e50626e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-20T05:19:38Z",
+      "side": 1,
+      "message": "What\u0027s the difference between `node.path` and `node.Path()` at L99 in subcmd/query/deps.go?\n\nI also feel like it\u0027s redundant to do the s.nodes loop 2 times.",
+      "range": {
+        "startLine": 170,
+        "startChar": 32,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1e9f092_d2977d3c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "\t\t_, _, err :\u003d depsLog.Get(ctx, node.Path())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "be537236dbc2c6b86d51b3c85d1ce0e3dcb6af87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
