@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d561bc60_8777669a",
+        "filename": "go/src/infra/cros/botsregulator/internal/cron/regulate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-20T03:28:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57833bb6_feba70f8",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "6afb195a7c8dd679c5d3665000a474927ae5fb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48aec878_969481ec",
@@ -93,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ea3536_678190ff",
+        "filename": "go/src/infra/cros/botsregulator/internal/cron/regulate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-20T03:28:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48aec878_969481ec",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 49
+      },
+      "revId": "6afb195a7c8dd679c5d3665000a474927ae5fb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db9b9ca6_0af5541c",
@@ -106,6 +154,30 @@
       "writtenOn": "2024-08-13T20:53:46Z",
       "side": 1,
       "message": "IIUC, these two flags will be replaced by `CfIDHives`?",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 75
+      },
+      "revId": "6afb195a7c8dd679c5d3665000a474927ae5fb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56ec3f9_b44686d2",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/options.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-20T03:28:55Z",
+      "side": 1,
+      "message": "Yes, they will be removed after CfIDHives are fully tested.",
+      "parentUuid": "db9b9ca6_0af5541c",
       "range": {
         "startLine": 32,
         "startChar": 1,
@@ -133,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6418001_2119998d",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-20T03:28:55Z",
+      "side": 1,
+      "message": "good point. done.",
+      "parentUuid": "47631698_20b3f637",
+      "revId": "6afb195a7c8dd679c5d3665000a474927ae5fb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75d9ca60_08aa13ae",
@@ -156,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b5eb11_f87b776e",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-20T03:28:55Z",
+      "side": 1,
+      "message": "Yah, I thought about the xor check. But since we will delete CfId and Hive flags eventually, it\u0027s probably ok to keep it as is.",
+      "parentUuid": "75d9ca60_08aa13ae",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "6afb195a7c8dd679c5d3665000a474927ae5fb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58412c92_4c3e4e93",
@@ -169,6 +283,30 @@
       "writtenOn": "2024-08-13T20:53:46Z",
       "side": 1,
       "message": "Can multiple bots share the same DUT?",
+      "range": {
+        "startLine": 258,
+        "startChar": 4,
+        "endLine": 258,
+        "endChar": 56
+      },
+      "revId": "6afb195a7c8dd679c5d3665000a474927ae5fb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3f40f8_625b0017",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-20T03:28:55Z",
+      "side": 1,
+      "message": "It\u0027s forbidden but possible. Adding warning log it if there are more than one bot sharing a dut.",
+      "parentUuid": "58412c92_4c3e4e93",
       "range": {
         "startLine": 258,
         "startChar": 4,
