@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "04144b1e_c88b0cef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-20T06:54:44Z",
+      "side": 1,
+      "message": "Defer to Tuan since he\u0027s more faimiliar with tree-status.",
+      "revId": "f3d5eb30ce717b285c47e20cf9decdff5db9c8a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fbc9972f_ca5942d6",
         "filename": "infra/config/dev.star",
         "patchSetId": 2
