@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e01d4d4d_ab677933",
+        "filename": "3pp/httpd-php/install_win.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1572839
+      },
+      "writtenOn": "2024-08-20T20:49:01Z",
+      "side": 1,
+      "message": "Here is the os.environ:\nhttps://paste.googleplex.com/6666589850304512\n\nAlthough there is no exact match for windows_sdk, there is \n```\n\"WINSDK_FILES\": \"C:\\\\b\\\\s\\\\w\\\\ir\\\\cache\\\\pkgbuild\\\\winsdk_files+242olh385b8f3qifp6i0bulumg\\\\contents\",\n```\nwhich might contain the same file. Let\u0027s try using it instead.",
+      "parentUuid": "f68a4cd7_77b5e009",
+      "revId": "1b3986354f6925cc4efe301fdc0340587be7ce9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c260968_4966b202",
         "filename": "3pp/httpd-php/install_win.py",
         "patchSetId": 5
