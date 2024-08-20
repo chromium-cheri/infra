@@ -18,6 +18,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"runtime/debug"
+	"runtime/pprof"
 	"sort"
 	"strconv"
 	"strings"
@@ -37,7 +38,7 @@ import (
 	"infra/build/siso/hashfs"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/iometrics"
-	"infra/build/siso/o11y/pprof"
+	sisopprof "infra/build/siso/o11y/pprof"
 	"infra/build/siso/o11y/resultstore"
 	"infra/build/siso/o11y/trace"
 	"infra/build/siso/reapi"
@@ -90,7 +91,7 @@ type Options struct {
 	TraceJSON            string
 	Pprof                string
 	TraceExporter        *trace.Exporter
-	PprofUploader        *pprof.Uploader
+	PprofUploader        *sisopprof.Uploader
 	ResultstoreUploader  *resultstore.Uploader
 
 	// Clobber forces to rebuild ignoring existing generated files.
@@ -197,7 +198,7 @@ type Builder struct {
 	traceEvents          *traceEvents
 	traceStats           *traceStats
 	tracePprof           *tracePprof
-	pprofUploader        *pprof.Uploader
+	pprofUploader        *sisopprof.Uploader
 	resultstoreUploader  *resultstore.Uploader
 
 	clobber         bool
@@ -719,6 +720,17 @@ loop:
 	metrics.Err = err != nil
 	b.recordMetrics(ctx, metrics)
 	clog.Infof(ctx, "%s finished: %v", name, err)
+	if b.rebuildManifest == "" {
+		finished := time.Now()
+		go func() {
+			time.Sleep(1 * time.Minute)
+			// watchdog for b/360961799
+			// expect siso process finishes before it runs
+			fmt.Fprintf(os.Stderr, "\nsiso didn't finish in %s after build finished\ndump all goroutines:\n", time.Since(finished))
+			pprof.Lookup("goroutine").WriteTo(os.Stderr, 1)
+			os.Exit(1)
+		}()
+	}
 	return err
 }
 
