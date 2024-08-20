@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b214d6ff_266fb49f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-20T00:07:05Z",
+      "side": 1,
+      "message": "I don\u0027t think bazel style is good approach.\nIt could specify any command line flag, but I think most command line flags should be specified on command line.\nI\u0027ve put only user preferences / environment specific things in user config.",
+      "parentUuid": "c6f7be78_70a8ac73",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "c91bb091431c9b180dbc26bbb5320f63efa3589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d31636a9_e2ef92ff",
