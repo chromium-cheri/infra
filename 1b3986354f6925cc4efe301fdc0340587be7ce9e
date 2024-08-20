@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76f01bd2_d25fb9c9",
+        "filename": "3pp/httpd-php/install_win.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-08-20T21:21:32Z",
+      "side": 1,
+      "message": "Yes, WINSDK_FILES can be used for this purpose (at least better than hard coded I guess)",
+      "parentUuid": "e01d4d4d_ab677933",
+      "revId": "1b3986354f6925cc4efe301fdc0340587be7ce9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c260968_4966b202",
         "filename": "3pp/httpd-php/install_win.py",
         "patchSetId": 5
