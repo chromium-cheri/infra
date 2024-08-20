@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "da81275b_47b24da2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-20T00:10:26Z",
+      "side": 1,
+      "message": "I feel your example `build` line affects `test` seems confusing.\nwhat user want is to change spawm_strategy in general?",
+      "parentUuid": "b214d6ff_266fb49f",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "c91bb091431c9b180dbc26bbb5320f63efa3589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d31636a9_e2ef92ff",
@@ -126,6 +150,30 @@
           ]
         }
       ],
+      "revId": "c91bb091431c9b180dbc26bbb5320f63efa3589e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76bb60b2_ddb6a5eb",
+        "filename": "go/src/infra/build/siso/userconfig/userconfig_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-20T00:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a95b71d_a0cda08c",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 24
+      },
       "revId": "c91bb091431c9b180dbc26bbb5320f63efa3589e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
