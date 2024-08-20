@@ -90,6 +90,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "67727e37_17057de2",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-20T02:46:38Z",
+      "side": 1,
+      "message": "\u003e I tried a couple of things now:\n\u003e \n\u003e When I manually set this to `go 1.22`, the next invocation of `go mod tidy`:\n\u003e - Changes it back to `go 1.22.0`.\n\u003e - Adds a `toolchain go1.22.6` directive below it.\n\u003e \nInteresting. I can\u0027t reproduce this on current HEAD, but it reproduces if I apply this patch. Looks like some of the dependencies bumped min go version from \"go1.22\" to \"go.1.22.0\" and we know transitively pick this up.\n\n\u003e If I manually set it to either `go 1.22.0` or `go 1.22.6`, then `go mod tidy` doesn\u0027t modify it, and also doesn\u0027t add a `toolchain` directive.\n\u003e \n\u003e I checked the semantics of the `go` directive:\n\u003e \n\u003e ```\n\u003e Syntax:\n\u003e   go \u003cminimum-go-version\u003e\n\u003e \n\u003e minimum-go-version:\n\u003e   The minimum version of Go required to compile packages in this module.\n\u003e ```\n\u003e \n\u003e (from https://go.dev/doc/modules/gomod-ref#go)\n\u003e \n\u003e The behavior of `go mod tidy` suggests that our previous setting of `go 1.22` is equivalent to `go 1.22.0`.\n\u003e \n\u003e If we only test it with the most recent point release, we should likely set it to `go 1.22.6`, though.\n\u003e \n\u003e WDYT?\n\nYes, technically speaking we should set it to 1.22.6, but it adds another place to update (or forget to update) each time we bump the patch Go release version.\n\"1.22.0\" may give wrong impression we treat \".0\" specially. \"1.22\" was kind of a compromise.\n\nIf we are forced to pick a patch version, I think 1.22.6 would be better than 1.22.0.",
+      "parentUuid": "d2f8a8c4_a48242dc",
+      "range": {
+        "startLine": 3,
+        "startChar": 7,
+        "endLine": 3,
+        "endChar": 9
+      },
+      "revId": "cb45c0951193a96320d2031528cdacb9333d7b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "77f86e48_12883c8b",
         "filename": "go/src/infra/go.mod",
         "patchSetId": 3
