@@ -38,6 +38,7 @@ import (
 	"infra/build/siso/reapi/merkletree/exporter"
 	"infra/build/siso/reapi/merkletree/importer"
 	rbepb "infra/build/siso/reapi/proto"
+	"infra/build/siso/userconfig"
 )
 
 const usage = `recall action by digest, or remote exec call to run.
@@ -99,7 +100,7 @@ type run struct {
 }
 
 func (c *run) init() {
-	c.Flags.StringVar(&c.projectID, "project", os.Getenv("SISO_PROJECT"), "cloud project ID. can be set by $SISO_PROJECT")
+	c.Flags.StringVar(&c.projectID, "project", userconfig.ProjectID(), "cloud project ID. can be set by $SISO_PROJECT")
 	c.Flags.BoolVar(&c.reCacheEnableRead, "re_cache_enable_read", true, "remote exec cache enable read")
 	c.Flags.StringVar(&c.cpuLimit, "cpus", "", "how much of the available CPU resources the action can use (e.g. '1.5' for at most one and a half of the CPUs)")
 	c.Flags.StringVar(&c.memLimit, "memory", "", "the maximum amount of memory the action can use (e.g. 512m or 2g)")
@@ -107,11 +108,7 @@ func (c *run) init() {
 	c.Flags.BoolVar(&c.local, "local", false, "force running the action locally using Docker, even if REAPI is configured")
 	c.Flags.BoolVar(&c.stats, "stats", false, "run the command under /usr/bin/time and print detailed resource stats after execution (note: this may fail if the container glibc is incompatible with the host)")
 	c.reopt = new(reapi.Option)
-	envs := map[string]string{
-		"SISO_REAPI_ADDRESS":  os.Getenv("SISO_REAPI_ADDRESS"),
-		"SISO_REAPI_INSTANCE": os.Getenv("SISO_REAPI_INSTANCE"),
-	}
-	c.reopt.RegisterFlags(&c.Flags, envs)
+	c.reopt.RegisterFlags(&c.Flags)
 	c.Flags.StringVar(&c.executeRequestStr, "execute_request", "", "execute request proto")
 }
 
