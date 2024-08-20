@@ -10,6 +10,7 @@ import (
 	"hash/maphash"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -157,6 +158,25 @@ func (s *State) addOut(edge *Edge, path []byte) bool {
 	}
 	edge.outputs = append(edge.outputs, n)
 	return true
+}
+
+// DepsLogNodes returns deps log availables nodes.
+func (s *State) DepsLogNodes(ctx context.Context, depsLog *DepsLog) []*Node {
+	var nodes []*Node
+	for _, node := range s.nodes {
+		if node == nil {
+			continue
+		}
+		_, _, err := depsLog.Get(ctx, node.path)
+		if err != nil {
+			continue
+		}
+		nodes = append(nodes, node)
+	}
+	slices.SortFunc(nodes, func(a, b *Node) int {
+		return strings.Compare(a.path, b.path)
+	})
+	return nodes
 }
 
 // RootNodes returns root nodes, that are nodes without output actions.
