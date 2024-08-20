@@ -16,6 +16,24 @@
       "message": "might not be good to update (especially unpopular) modules without auditing ?",
       "revId": "a962e9498ab688a0f74aa739a73751243bd46e4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b734d937_35339aee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-20T09:26:56Z",
+      "side": 1,
+      "message": "That\u0027s true. On the other hand, not upgrading means we miss security, bug and performance fixes from newer versions...\n\nIt is infeasible to review the entire diff between the old and new dependencies of this CL:\n\n```\n$ git switch -d origin/main\n$ go mod vendor -o ~/infra-mods-old\n$ git switch philwo-gomod\n$ go mod vendor -o ~/infra-mods-new\n$ diff -ur ~/infra-mods-{old,new} | wc -l\n  216241\n```\n\nLet me send a separate CL that only upgrades trusted dependencies first (e.g. owned by Google), so that we can reduce the amount of code we need to audit in this one.",
+      "parentUuid": "40cc53cf_304b4bfb",
+      "revId": "a962e9498ab688a0f74aa739a73751243bd46e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

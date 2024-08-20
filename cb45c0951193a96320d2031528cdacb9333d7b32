@@ -129,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "213f3069_b84d4bb2",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-20T09:26:56Z",
+      "side": 1,
+      "message": "OK, I\u0027ll add it back.",
+      "parentUuid": "e7a2999e_29976791",
+      "revId": "cb45c0951193a96320d2031528cdacb9333d7b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "77f86e48_12883c8b",
