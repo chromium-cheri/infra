@@ -628,30 +628,23 @@ func installXcode(ctx context.Context, args InstallArgs) error {
 	} else {
 		logging.Warningf(ctx, "Failed to check MacOS version with the error: %s", err)
 	}
+
+	// First download Xcode into a temp directory, and attempt to launch it.
+	// If the launch is successful, then move the downloaded Xcode to the desired path.
+	// Delete the temp directory afterwards.
+	xcodeTmpPath, tmpDirErr := os.MkdirTemp(filepath.Join(args.xcodeAppPath, ".."), "tmp")
+	xcodeTmpApp := filepath.Join(xcodeTmpPath, "Xcode.app")
+	if tmpDirErr != nil {
+		return tmpDirErr
+	}
+	defer os.RemoveAll(xcodeTmpPath)
 	if shouldInstallXcode {
 		if args.kind == xcodeArchiveKind {
-			xcodeArchivePath, tmpDirErr := os.MkdirTemp(filepath.Join(args.xcodeAppPath, ".."), "tmp")
-			if tmpDirErr != nil {
-				return tmpDirErr
-			}
-			defer os.RemoveAll(xcodeArchivePath)
-			installPackagesArgs := InstallPackagesArgs{
-				ref:                args.xcodeVersion,
-				rootPath:           xcodeArchivePath,
-				cipdPackagePrefix:  args.cipdPackagePrefix,
-				kind:               args.kind,
-				serviceAccountJSON: args.serviceAccountJSON,
-			}
-			if err := installPackages(ctx, installPackagesArgs); err != nil {
-				return err
-			}
-			if err := unzipXcodeArchive(ctx, xcodeArchivePath, args.xcodeAppPath); err != nil {
-				return err
-			}
+			return errors.Reason("Downloading Xcode in archive format is no longer supported").Err()
 		} else {
 			installPackagesArgs := InstallPackagesArgs{
 				ref:                args.xcodeVersion,
-				rootPath:           args.xcodeAppPath,
+				rootPath:           xcodeTmpApp,
 				cipdPackagePrefix:  args.cipdPackagePrefix,
 				kind:               args.kind,
 				serviceAccountJSON: args.serviceAccountJSON,
@@ -666,7 +659,7 @@ func installXcode(ctx context.Context, args InstallArgs) error {
 	// If Xcode is installed on MacOS13+, we need to remove them before runFirstLaunch.
 	if onMacOS13OrLater {
 		logging.Warningf(ctx, "Removing the hidden cipd files if exists to be compliant with MacOS13+ codesign check...")
-		if err := removeCipdFiles(args.xcodeAppPath); err != nil {
+		if err := removeCipdFiles(xcodeTmpApp); err != nil {
 			return err
 		}
 	}
@@ -677,14 +670,20 @@ func installXcode(ctx context.Context, args InstallArgs) error {
 	// Xcode will be removed, and the main process will fail and exit.
 	ch := make(chan error, 1)
 	go func() {
-		if err := acceptLicense(ctx, args.xcodeAppPath); err != nil {
+		if err := acceptLicense(ctx, xcodeTmpApp); err != nil {
 			ch <- err
 			return
 		}
-		if err = finalizeInstall(ctx, args.xcodeAppPath, args.xcodeVersion, args.packageInstallerOnBots); err != nil {
+		if err = finalizeInstall(ctx, xcodeTmpApp, args.xcodeVersion, args.packageInstallerOnBots); err != nil {
 			ch <- err
+			return
+		}
+		if err = renameDirectory(xcodeTmpApp, args.xcodeAppPath); err != nil {
+			ch <- err
+			return
 		}
 		ch <- nil
+
 	}()
 	select {
 	case err := <-ch:
