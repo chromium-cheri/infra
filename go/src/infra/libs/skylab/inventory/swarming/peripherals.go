@@ -217,6 +217,12 @@ func otherPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 			dims["label-amt_manager_state"] = []string{state}
 		}
 	}
+
+	if audioIgoBeamforming := p.GetAudioIgoBeamforming(); audioIgoBeamforming != inventory.HardwareState_HARDWARE_UNKNOWN {
+		if state, ok := lab.HardwareState_name[int32(audioIgoBeamforming)]; ok {
+			appendDim(dims, "label-audio_igo_beamforming", state[hardwareStatePrefixLength:])
+		}
+	}
 }
 
 func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
@@ -431,5 +437,12 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 	}
 	delete(d, "label-pasit_components")
 
+	if audioIgoBeamforming, ok := getLastStringValue(d, "label-audio_igo_beamforming"); ok {
+		if labStateVal, ok := lab.HardwareState_value["HARDWARE_"+strings.ToUpper(audioIgoBeamforming)]; ok {
+			state := inventory.HardwareState(labStateVal)
+			p.AudioIgoBeamforming = &state
+		}
+		delete(d, "label-audio_igo_beamforming")
+	}
 	return d
 }
