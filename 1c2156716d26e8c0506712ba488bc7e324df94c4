@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07fc851b_0e01a556",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-21T03:53:28Z",
+      "side": 1,
+      "message": "I verified that https://ci.chromium.org/ui/p/infradata-gae/builders/ci/gae-deploy/b8739026352344801425/overview successfully completed and included this commit in its changes: https://chromium.googlesource.com/infra/infra.git/+log/a1e6bbb7..1c215671",
+      "revId": "1c2156716d26e8c0506712ba488bc7e324df94c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
