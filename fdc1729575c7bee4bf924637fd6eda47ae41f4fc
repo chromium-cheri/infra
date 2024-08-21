@@ -52,6 +52,24 @@
       "parentUuid": "58795c6c_68c50c60",
       "revId": "fdc1729575c7bee4bf924637fd6eda47ae41f4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd76f03_651d3178",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-21T21:34:48Z",
+      "side": 1,
+      "message": "(fwiw, I agree w/ vadim here - I\u0027m _guessing_ that the new version will work fine on the older macOS)",
+      "parentUuid": "54687afc_854f47bc",
+      "revId": "fdc1729575c7bee4bf924637fd6eda47ae41f4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
