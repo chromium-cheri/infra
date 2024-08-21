@@ -106,6 +106,16 @@ func calculateCostForSingleChromeosDut(ctx context.Context, ic ufsAPI.FleetClien
 	peripherals := dut.GetPeripherals()
 	servo := peripherals.GetServo()
 
+	// TODO(gregorynisbet): In cases where we have multiple pools, we need some logic to
+	//                      extract the most specific pool. We can probably achieve this by filtering out
+	//                      uninformative pools like DUT_POOL_QUOTA and then using a very simple fallback mechanism
+	//                      like the length of the name or lexicographic order.
+	pools := dut.GetPools()
+	pool := ""
+	if len(pools) == 1 {
+		pool = pools[0]
+	}
+
 	// TODO: add a map that convert UFS location to cost indicator location. Hardcode to all for now.
 	location := fleetcostpb.Location_LOCATION_ALL
 	if dut == nil {
@@ -114,12 +124,12 @@ func calculateCostForSingleChromeosDut(ctx context.Context, ic ufsAPI.FleetClien
 
 	m := data.GetMachine().GetChromeosMachine()
 
-	sharedCost, err := getSharedCost(ctx, location, forgiveMissingEntries)
+	sharedCost, err := getSharedCost(ctx, location, forgiveMissingEntries, pool)
 	if err != nil {
 		return nil, nil, errors.Annotate(err, "calculate cost for single ChromeOS DUT: shared").Err()
 	}
 
-	dedicatedCost, err := getDUTDedicatedHardwareCost(ctx, m, servo, location, forgiveMissingEntries)
+	dedicatedCost, err := getDUTDedicatedHardwareCost(ctx, m, servo, location, forgiveMissingEntries, pool)
 	if err != nil {
 		return nil, nil, errors.Annotate(err, "calculate cost for single ChromeOS DUT: dedicated").Err()
 	}
@@ -224,13 +234,13 @@ func getLabstationHardwareCost(ctx context.Context, ic ufsAPI.FleetClient, hostn
 // - quota-faft-rack-setup                 rack-setup
 // - quota-faft-phase-deployments          phase-deployments
 // - quota-faft-annual-maintenance         annual-maintenance
-func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMissingEntries bool) ([]*fleetcostpb.CostReportItem, error) {
+func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMissingEntries bool, pool string) ([]*fleetcostpb.CostReportItem, error) {
 	var sharedCost []*fleetcostpb.CostReportItem
 	v, err := getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
 		ErrorHint:     "server acquisition",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
 		Primary:       "server-acquisition",
-		Secondary:     "",
+		Secondary:     pool,
 		Tertiary:      "",
 		Location:      location,
 	}, true, forgiveMissingEntries)
@@ -243,7 +253,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		ErrorHint:     "server maintenance",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
 		Primary:       "server-maintenance",
-		Secondary:     "",
+		Secondary:     pool,
 		Tertiary:      "",
 		Location:      location,
 	}, true, forgiveMissingEntries)
@@ -256,7 +266,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		ErrorHint:     "network infra acquisition",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
 		Primary:       "network-infra-acquisition",
-		Secondary:     "",
+		Secondary:     pool,
 		Tertiary:      "",
 		Location:      location,
 	}, true, forgiveMissingEntries)
@@ -269,7 +279,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		ErrorHint:     "network infra maintenance",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
 		Primary:       "network-infra-maintenance",
-		Secondary:     "",
+		Secondary:     pool,
 		Tertiary:      "",
 		Location:      location,
 	}, true, forgiveMissingEntries)
@@ -282,7 +292,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		ErrorHint:     "quota faft opex",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SPACE,
 		Primary:       "quota-faft-opex",
-		Secondary:     "",
+		Secondary:     pool,
 		Tertiary:      "",
 		Location:      location,
 	}, true, forgiveMissingEntries)
@@ -295,7 +305,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		ErrorHint:     "connectivity and misc testbeds",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
 		Primary:       "connectivity-and-misc-testbeds",
-		Secondary:     "",
+		Secondary:     pool,
 		Tertiary:      "",
 		Location:      location,
 	}, true, forgiveMissingEntries)
@@ -308,7 +318,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		ErrorHint:     "control network racks",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
 		Primary:       "control-network-racks",
-		Secondary:     "",
+		Secondary:     pool,
 		Tertiary:      "",
 		Location:      location,
 	}, true, forgiveMissingEntries)
@@ -321,7 +331,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		ErrorHint:     "rack setup",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
 		Primary:       "rack-setup",
-		Secondary:     "",
+		Secondary:     pool,
 		Tertiary:      "",
 		Location:      location,
 	}, true, forgiveMissingEntries)
@@ -334,7 +344,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		ErrorHint:     "phase deployments",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
 		Primary:       "phase-deployments",
-		Secondary:     "",
+		Secondary:     pool,
 		Tertiary:      "",
 		Location:      location,
 	}, true, forgiveMissingEntries)
@@ -347,7 +357,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		ErrorHint:     "annual maintenance",
 		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_SERVER,
 		Primary:       "annual-maintenance",
-		Secondary:     "",
+		Secondary:     pool,
 		Tertiary:      "",
 		Location:      location,
 	}, true, forgiveMissingEntries)
@@ -361,7 +371,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 
 // getDUTDedicatedHardwareCost gets the acquisition cost of a DUT and servo, which are the only two
 // resources that are DUT-specific
-func getDUTDedicatedHardwareCost(ctx context.Context, m *ufspb.ChromeOSMachine, servo *lab.Servo, location fleetcostpb.Location, forgiveMissingEntries bool) ([]*fleetcostpb.CostReportItem, error) {
+func getDUTDedicatedHardwareCost(ctx context.Context, m *ufspb.ChromeOSMachine, servo *lab.Servo, location fleetcostpb.Location, forgiveMissingEntries bool, pool string) ([]*fleetcostpb.CostReportItem, error) {
 	var out []*fleetcostpb.CostReportItem
 	ent, err := getCostIndicatorValue(ctx, &indicatorAttribute{
 		ErrorHint:     "DUT cost",
