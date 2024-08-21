@@ -489,7 +489,6 @@ SPECS.update({
             pyversions=['py3'],
             packaged=(),
             patch_version='chromium.1',
-            default=False,
         ),
         SourceOrPrebuilt(
             'debugpy',
