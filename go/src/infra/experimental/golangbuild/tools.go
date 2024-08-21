@@ -44,7 +44,7 @@ infra/tools/result_adapter/${platform} latest
 // CIPD dependency for Xcode.
 const cipdXcodeDep = `
 @Subdir
-infra/tools/mac_toolchain/${platform} latest
+infra/tools/mac_toolchain/${platform} git_revision:6e3c66e1f600ae10d4da920da7f0f47f3fc51795
 `
 
 func installTools(ctx context.Context, inputs *golangbuildpb.Inputs, experiments map[string]struct{}) (toolsRoot string, err error) {
