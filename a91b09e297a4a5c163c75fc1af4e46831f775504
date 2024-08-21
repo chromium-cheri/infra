@@ -267,6 +267,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ea2c2a_7b75a17b",
+        "filename": "go/src/infra/cros/botsregulator/internal/migrator/migrator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-21T15:21:48Z",
+      "side": 1,
+      "message": "I was hoping to use local variable at first. But now you call it out. I\u0027m switch it to migration config file, the proper way. Adding the proto in another CL",
+      "parentUuid": "569c347d_b0b1a7cc",
+      "range": {
+        "startLine": 248,
+        "startChar": 53,
+        "endLine": 248,
+        "endChar": 57
+      },
+      "revId": "a91b09e297a4a5c163c75fc1af4e46831f775504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa13bfdb_b15f1b43",
