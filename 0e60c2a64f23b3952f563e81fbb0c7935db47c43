@@ -188,6 +188,30 @@
       },
       "revId": "0e60c2a64f23b3952f563e81fbb0c7935db47c43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8762c6d_9cec2a11",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-21T10:06:06Z",
+      "side": 1,
+      "message": "so, if you have some name which is more clear please apply. I do not think audio team can clearly provide good name as at this point they have specific manufactory and chip and make it more abstract for future is our work.",
+      "parentUuid": "8e51c5ae_72b53088",
+      "range": {
+        "startLine": 117,
+        "startChar": 16,
+        "endLine": 117,
+        "endChar": 43
+      },
+      "revId": "0e60c2a64f23b3952f563e81fbb0c7935db47c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
