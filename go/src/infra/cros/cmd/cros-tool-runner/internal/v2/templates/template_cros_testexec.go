@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/user"
 	"path"
+	"strings"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -135,6 +136,12 @@ func (p *crosTestProcessor) createDir(dirPath string) {
 func cloudbotsAdditionalOptionsCrosTest() *api.StartContainerRequest_Options {
 	o := &api.StartContainerRequest_Options{
 		Volume: []string{},
+	}
+	// cloudbots environment variables
+	for _, env := range os.Environ() {
+		if strings.HasPrefix(env, "CLOUDBOTS_") {
+			o.Env = append(o.Env, env)
+		}
 	}
 	// cloudbots host files
 	if v, found := os.LookupEnv("CLOUDBOTS_CA_CERTIFICATE"); found {
