@@ -34,6 +34,24 @@
       "parentUuid": "e77ff4de_705f4370",
       "revId": "647ac243bda4e9224ba5113c786a0d9e5df15454",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd5b3db_05476cb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-21T02:03:02Z",
+      "side": 1,
+      "message": "Urghh.. thank you for quickly reverting it! At least now we know what to do about that `go` directive in the `go.mod` file 😅 I\u0027ll prepare a roll-forward with fix.",
+      "parentUuid": "ecc2cb6b_2c3f3cb7",
+      "revId": "647ac243bda4e9224ba5113c786a0d9e5df15454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
