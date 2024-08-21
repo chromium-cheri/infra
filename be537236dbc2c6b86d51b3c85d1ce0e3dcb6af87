@@ -186,6 +186,30 @@
       },
       "revId": "be537236dbc2c6b86d51b3c85d1ce0e3dcb6af87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba0b6dc_421435ff",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-21T00:53:53Z",
+      "side": 1,
+      "message": "Is it better to use Path() for consistency, maybe?",
+      "parentUuid": "51c17385_4581269e",
+      "range": {
+        "startLine": 170,
+        "startChar": 32,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "be537236dbc2c6b86d51b3c85d1ce0e3dcb6af87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
