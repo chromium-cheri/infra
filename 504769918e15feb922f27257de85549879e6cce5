@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3efc52_d982220c",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2024-08-21T19:08:45Z",
+      "side": 1,
+      "message": "thanks for the cl... here I\u0027m adding a retry logic which also creates another tmp dir with `filepath.Join(c.outputDir, \"..\"), \"tmp\")`. could you maybe put another variable called `parentOutputDir :\u003d filepath.Join(c.outputDir, \"..\")`. And then here you can just do `os.MkdirTemp(parentOutputDir, \"tmp\")`?",
+      "fixSuggestions": [
+        {
+          "fixId": "a73ea1a8_3f281919",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mac_toolchain/main.go",
+              "range": {
+                "startLine": 229,
+                "startChar": 0,
+                "endLine": 230,
+                "endChar": 0
+              },
+              "replacement": "\tparentOutputDir :\u003d filepath.Join(c.outputDir, \"..\")\n\txcodeTmpPath, tmpDirErr :\u003d os.MkdirTemp(parentOutputDir, \"tmp\")\n"
+            },
+            {
+              "path": "go/src/infra/cmd/mac_toolchain/main.go",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 260,
+                "endChar": 0
+              },
+              "replacement": "\t\t\txcodeTmpPath2, tmpDirErr :\u003d os.MkdirTemp(parentOutputDir, \"tmp\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "504769918e15feb922f27257de85549879e6cce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
