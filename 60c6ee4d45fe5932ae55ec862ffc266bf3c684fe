@@ -16,6 +16,24 @@
       "message": "I think it is better to use popular file format like yaml, toml or ini for the file format rather than implementing our own format?",
       "revId": "60c6ee4d45fe5932ae55ec862ffc266bf3c684fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541d113f_15a52343",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-21T06:09:45Z",
+      "side": 1,
+      "message": "Or Starlark :D",
+      "parentUuid": "af9c4543_0509e97a",
+      "revId": "60c6ee4d45fe5932ae55ec862ffc266bf3c684fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
