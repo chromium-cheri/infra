@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c438b804_993a4c90",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-08-21T19:27:28Z",
+      "side": 1,
+      "message": "https://chrome-infra-packages.appspot.com/p/infra/tools/mac_toolchain/mac-amd64/+/git_revision:6e3c66e1f600ae10d4da920da7f0f47f3fc51795\nhttps://chrome-infra-packages.appspot.com/p/infra/tools/mac_toolchain/mac-arm64/+/git_revision:6e3c66e1f600ae10d4da920da7f0f47f3fc51795\n\nBoth exist and are a week old, looks good, if this change is still needed.",
+      "range": {
+        "startLine": 47,
+        "startChar": 38,
+        "endLine": 47,
+        "endChar": 91
+      },
+      "revId": "2842620344cf9238415a15237e30c5b5635d31e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
