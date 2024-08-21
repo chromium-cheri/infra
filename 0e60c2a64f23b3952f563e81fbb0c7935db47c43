@@ -164,6 +164,30 @@
       },
       "revId": "0e60c2a64f23b3952f563e81fbb0c7935db47c43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e51c5ae_72b53088",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-21T10:04:26Z",
+      "side": 1,
+      "message": "ack. that is good to know. do we try to set label which will represent specific device form specific manufacture or functional representation present on the dut?\n\n- `intelligo` -\u003e `igo` that is manufactory and if that is changed then label need to be changes also. \n- i assume `beamforming` is technology used for that.\n\n\nthat is just thought. i think, i talk to much and we do not have clear abstract name for label which can stay for future, so i will step out and let go as it is as if something changes in future the label will be adjusted again.",
+      "parentUuid": "48b53bae_4dc52791",
+      "range": {
+        "startLine": 117,
+        "startChar": 16,
+        "endLine": 117,
+        "endChar": 43
+      },
+      "revId": "0e60c2a64f23b3952f563e81fbb0c7935db47c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
