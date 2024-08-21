@@ -37,6 +37,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d181a4b_76e99289",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-21T10:10:29Z",
+      "side": 1,
+      "message": "please do not mix the states\n```\nif chromeos.GetAudio().GetLoopbackState() \u003d\u003d tlw.DUTAudio_LOOPBACK_WORKING {\n\tstate.AudioLoopbackDongle \u003d ufslab.PeripheralState_WORKING\n} else {\n\tstate.AudioLoopbackDongle \u003d ufslab.PeripheralState_UNKNOWN\n}\nstate.AudioIgoBeamforming \u003d convertHardwareStateToUFS(chromeos.GetAudio().GetAudioIgoBeamforming())\n```",
+      "range": {
+        "startLine": 736,
+        "startChar": 2,
+        "endLine": 743,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "05ee60f8_8eea84db",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+              "range": {
+                "startLine": 736,
+                "startChar": 0,
+                "endLine": 743,
+                "endChar": 0
+              },
+              "replacement": "\t\tif chromeos.GetAudio().GetLoopbackState() \u003d\u003d tlw.DUTAudio_LOOPBACK_WORKING {\n\t\t\tstate.AudioLoopbackDongle \u003d ufslab.PeripheralState_WORKING\n\t\t} else {\n\t\t\tstate.AudioLoopbackDongle \u003d ufslab.PeripheralState_UNKNOWN\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+              "range": {
+                "startLine": 744,
+                "startChar": 0,
+                "endLine": 744,
+                "endChar": 0
+              },
+              "replacement": "\t\tstate.AudioIgoBeamforming \u003d convertHardwareStateToUFS(chromeos.GetAudio().GetAudioIgoBeamforming())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bbc075add5ec7c3b43bfb306990494817b01460c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1924586_7053b522",
         "filename": "go/src/infra/cros/recovery/tlw/models.proto",
         "patchSetId": 3
