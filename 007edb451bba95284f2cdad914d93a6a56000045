@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5687a611_38fb25c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-08-21T05:02:04Z",
+      "side": 1,
+      "message": "\u003e Did you verify that the values will always agree with the current label one?\n\nYes, I spot checked several samples. The dut info proto always records the `sku` field and it matches the swarming bot label. Since the swarming bot label is missing for multi-dut testing results, we can only fetch the sku info from the dut info proto.\n\nI also ran a query to check our the past 3-month BQ data, and they are always matched with each other: http://gpaste/5788091786985472\n\n\u003e Also does Crosbolt rely on the Testhaus data or a different results artifact to get the value?\n\nRaised this question in the bug, though this CL is useful for the data completeness for multi-dut results no matther if crosbolt needs it.",
+      "parentUuid": "e2a6605b_1d636a53",
+      "revId": "007edb451bba95284f2cdad914d93a6a56000045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edd31e49_c6dbffe7",
         "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
         "patchSetId": 1
@@ -32,6 +50,30 @@
       "side": 1,
       "message": "\u003e SA1019: buildMetadata.Chameleon is deprecated: Do not use. \n\nPlease fix.",
       "parentUuid": "623f27ec_7b01ba56",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 0
+      },
+      "revId": "007edb451bba95284f2cdad914d93a6a56000045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ecff6e_ace038fa",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-08-21T05:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edd31e49_c6dbffe7",
       "range": {
         "startLine": 344,
         "startChar": 0,
