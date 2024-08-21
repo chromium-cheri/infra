@@ -361,7 +361,7 @@ def nmake_php(out_dir):
   print("completed php setup")
 
   print("completed building php library deps")
-  if os.environ.get("_3PP_PLATFORM") == "windows-arm64":
+  if os.environ.get("_3PP_PLATFORM", "").startswith("windows-"):
     unzip_tar_file(f"../php-{php_version}.tar.gz", f"php-{php_version}", "php",
                    ".")
     os.chdir("./php")
@@ -415,7 +415,7 @@ def main():
   add_awk_to_path()
 
   delete_old_windows_compiler()
-  if os.environ.get("_3PP_PLATFORM") == "windows-arm64":
+  if os.environ.get("_3PP_PLATFORM", "").startswith("windows-"):
     remove_base("./httpd/srclib/apr/libapr.mak", "0x6EEC0000")
     remove_base("./httpd/srclib/apr-iconv/libapriconv.mak", "0x6EE50000")
     remove_base("./httpd/srclib/apr-util/libaprutil.mak", "0x6EE60000")
