@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74cc3246_e11f7b39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-08-21T08:38:06Z",
+      "side": 1,
+      "message": "Thanks! I have updated the commit message.",
+      "parentUuid": "bb0e8645_13b18796",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "0e60c2a64f23b3952f563e81fbb0c7935db47c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4427266a_d86944b0",
@@ -55,6 +79,24 @@
           ]
         }
       ],
+      "revId": "0e60c2a64f23b3952f563e81fbb0c7935db47c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4f0e3f_cf4811b5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-08-21T08:38:06Z",
+      "side": 1,
+      "message": "Thanks! I have added the subject on this comment.",
+      "parentUuid": "4427266a_d86944b0",
       "revId": "0e60c2a64f23b3952f563e81fbb0c7935db47c43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -96,6 +138,30 @@
           ]
         }
       ],
+      "revId": "0e60c2a64f23b3952f563e81fbb0c7935db47c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b53bae_4dc52791",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-08-21T08:38:06Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, I asked the audio team for more info, they said that `audio_igo_beamforming` will be a suitable name. FYI, `intelligo` is the name of a company.",
+      "parentUuid": "99e96194_0ed63b83",
+      "range": {
+        "startLine": 117,
+        "startChar": 16,
+        "endLine": 117,
+        "endChar": 43
+      },
       "revId": "0e60c2a64f23b3952f563e81fbb0c7935db47c43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
