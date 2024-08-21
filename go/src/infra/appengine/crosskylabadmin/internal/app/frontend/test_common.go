@@ -16,6 +16,7 @@ import (
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
+	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/gae/service/datastore"
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
 
@@ -46,19 +47,19 @@ type testFixture struct {
 //
 // The function returns the created testFixture and a validation function that
 // must be deferred by the caller.
-func newTestFixture(t *testing.T) (testFixture, func()) {
+func newTestFixture(t *ftt.Test) (testFixture, func()) {
 	return newTestFixtureWithContext(testingContext(), t)
 }
 
-func newTestFixtureWithContext(c context.Context, t *testing.T) (testFixture, func()) {
+func newTestFixtureWithContext(c context.Context, t *ftt.Test) (testFixture, func()) {
 	// Configure the tq implementation: confirm that it's testable and set up queues used by CrOSSkylabAdmin.
 	if tq.GetTestable(c) == nil {
 		panic("internal error in app/frontend/test_common.go: in unit tests, taskqueue must be a testable implementation")
 	}
 
-	tf := testFixture{T: t, C: c}
+	tf := testFixture{T: t.T, C: c}
 
-	mc := gomock.NewController(t)
+	mc := gomock.NewController(t.T)
 
 	tf.MockSwarming = mock.NewMockSwarmingClient(mc)
 	tf.MockBotTasksCursor = mock.NewMockBotTasksCursor(mc)
