@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7e730c2_d519bdaa",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/bigquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-08-21T02:21:51Z",
+      "side": 0,
+      "message": "Could you update\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/appengine/chromium_build_stats/ninjalog/assets/avro_schema.yaml;l\u003d8;drc\u003d6b9001be2a87f1aa0af2c86764242f9e5105dd30\ntoo?",
+      "revId": "3d59b28e74bc372f6317b200ea62d99f08ccac9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
