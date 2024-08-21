@@ -154,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9545d696_a9994a64",
+        "filename": "go/src/infra/cros/recovery/internal/components/dolos/doloscmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-08-21T04:26:00Z",
+      "side": 1,
+      "message": "Thanks I thought it was a file based access only",
+      "parentUuid": "d15f6878_16a6f291",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "dbe12b402e0370bb3a60bb1b5be4d496f22fef60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e48d1bf_25d915aa",
