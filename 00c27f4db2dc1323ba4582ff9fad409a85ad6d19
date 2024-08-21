@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb32820d_0ff73b0d",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-21T00:29:03Z",
+      "side": 1,
+      "message": "Isn\u0027t this always 0 here?",
+      "range": {
+        "startLine": 115,
+        "startChar": 99,
+        "endLine": 115,
+        "endChar": 108
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1b7ac08a_a9cf3231",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "00c27f4db2dc1323ba4582ff9fad409a85ad6d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
