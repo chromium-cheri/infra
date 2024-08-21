@@ -22,6 +22,67 @@
       },
       "revId": "2c632ff779007ec3c94560023476089916b29305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f6bcb0_f3a3311c",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-21T06:15:07Z",
+      "side": 1,
+      "message": "scanState",
+      "range": {
+        "startLine": 214,
+        "startChar": 1,
+        "endLine": 214,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "818bd2e1_d3e324fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/plan.go",
+              "range": {
+                "startLine": 214,
+                "startChar": 0,
+                "endLine": 215,
+                "endChar": 0
+              },
+              "replacement": "\tscanState :\u003d targets[target].scan\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/plan.go",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": "\t\tclog.Infof(ctx, \"schedule target %v state\u003d%v ignore:%t\", targetPath(ctx, graph, target), scanState, ignore)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/plan.go",
+              "range": {
+                "startLine": 270,
+                "startChar": 0,
+                "endLine": 271,
+                "endChar": 0
+              },
+              "replacement": "\t\tif scanState \u003d\u003d scanStateIgnored {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2c632ff779007ec3c94560023476089916b29305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
