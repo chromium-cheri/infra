@@ -162,9 +162,10 @@ func adaptUfsDutToTLWDut(data *ufspb.ChromeOSDeviceData) (*tlw.Dut, error) {
 	}
 
 	audio := &tlw.DUTAudio{
-		LoopbackState: convertAudioLoopbackState(ds.GetAudioLoopbackDongle()),
-		InBox:         p.GetAudio().GetAudioBox(),
-		StaticCable:   p.GetAudio().GetAudioCable(),
+		LoopbackState:       convertAudioLoopbackState(ds.GetAudioLoopbackDongle()),
+		InBox:               p.GetAudio().GetAudioBox(),
+		StaticCable:         p.GetAudio().GetAudioCable(),
+		AudioIgoBeamforming: convertHardwareState(ds.GetAudioIgoBeamforming()),
 	}
 	d := &tlw.Dut{
 		Id:             machine.GetName(),
@@ -732,10 +733,13 @@ func getUFSDutComponentStateFromSpecs(dutID string, dut *tlw.Dut) *ufslab.DutSta
 			// There are no btpeers in the testbed, so this state is not applicable.
 			state.PeripheralBtpeerState = ufslab.PeripheralState_NOT_APPLICABLE
 		}
-		if chromeos.GetAudio().GetLoopbackState() == tlw.DUTAudio_LOOPBACK_WORKING {
-			state.AudioLoopbackDongle = ufslab.PeripheralState_WORKING
-		} else {
-			state.AudioLoopbackDongle = ufslab.PeripheralState_UNKNOWN
+		if audio := chromeos.GetAudio(); audio != nil {
+			if audio.GetLoopbackState() == tlw.DUTAudio_LOOPBACK_WORKING {
+				state.AudioLoopbackDongle = ufslab.PeripheralState_WORKING
+			} else {
+				state.AudioLoopbackDongle = ufslab.PeripheralState_UNKNOWN
+			}
+			state.AudioIgoBeamforming = convertHardwareStateToUFS(audio.GetAudioIgoBeamforming())
 		}
 		state.WifiPeripheralState = convertPeripheralWifiStateToUFS(chromeos.GetPeripheralWifiState())
 
