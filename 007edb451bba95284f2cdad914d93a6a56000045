@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a6605b_1d636a53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-08-21T04:10:54Z",
+      "side": 1,
+      "message": "Did you verify that the values will always agree with the current label one?\n\nAlso does Crosbolt rely on the Testhaus data or a different results artifact to get the value?\n\nIf multi-duts can be supported as well that\u0027d be useful.",
+      "revId": "007edb451bba95284f2cdad914d93a6a56000045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd31e49_c6dbffe7",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-08-21T04:10:54Z",
+      "side": 1,
+      "message": "\u003e SA1019: buildMetadata.Chameleon is deprecated: Do not use. \n\nPlease fix.",
+      "parentUuid": "623f27ec_7b01ba56",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 0
+      },
+      "revId": "007edb451bba95284f2cdad914d93a6a56000045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
