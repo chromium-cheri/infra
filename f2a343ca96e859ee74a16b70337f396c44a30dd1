@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b221952_737a62c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-08-21T21:39:36Z",
+      "side": 1,
+      "message": "NOTE: this does not affect 3D configs. That uses it\u0027s own schema and will need to be implemented later on.",
+      "revId": "f2a343ca96e859ee74a16b70337f396c44a30dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
