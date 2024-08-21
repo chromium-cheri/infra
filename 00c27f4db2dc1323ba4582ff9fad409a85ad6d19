@@ -40,6 +40,30 @@
       ],
       "revId": "00c27f4db2dc1323ba4582ff9fad409a85ad6d19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ca5c1d_29dc64d5",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/regulator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-21T15:33:37Z",
+      "side": 1,
+      "message": "good catch. it was supposed to be logged at the end not the begingging.",
+      "parentUuid": "eb32820d_0ff73b0d",
+      "range": {
+        "startLine": 115,
+        "startChar": 99,
+        "endLine": 115,
+        "endChar": 108
+      },
+      "revId": "00c27f4db2dc1323ba4582ff9fad409a85ad6d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
