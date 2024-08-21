@@ -216,6 +216,13 @@ func (c *installRun) Run(a subcommands.Application, args []string, env subcomman
 
 	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
 
+	// outputDir may not be a path that actually exists. Before calling
+	// os.MkdirTemp, make sure outputDir points at a path that exists, in order
+	// to prevent failures when creating the temporary directory.
+	if err := os.MkdirAll(c.outputDir, 0700); err != nil {
+		errors.Log(ctx, err)
+		return 1
+	}
 	// Download Xcode into a temp directory, and attempt to launch it.
 	// If the launch is successful, then move the downloaded Xcode to the desired path.
 	// Delete the temp directory afterwards.
