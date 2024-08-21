@@ -1,0 +1,127 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9a3c5a_d9985163",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-21T23:22:33Z",
+      "side": 1,
+      "message": "Assuming you meant \"pools\" here?",
+      "range": {
+        "startLine": 109,
+        "startChar": 57,
+        "endLine": 109,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5422020d_7145a3f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO(gregorynisbet): In cases where we have multiple pools, we need some logic to\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d474ddff597d8b0ce501f9f7a2c163d3bc14850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bff41fb_6b084f61",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-21T23:22:33Z",
+      "side": 1,
+      "message": "Do we need pool in here?",
+      "range": {
+        "startLine": 243,
+        "startChar": 17,
+        "endLine": 243,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bcdd4b3e_a14e4a6c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 244,
+                "endChar": 0
+              },
+              "replacement": "\t\tSecondary:     pool,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d474ddff597d8b0ce501f9f7a2c163d3bc14850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d6af47_67b58ea4",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-21T23:22:33Z",
+      "side": 1,
+      "message": "Do we need pool here? Are these case servo cost varies by pool?",
+      "range": {
+        "startLine": 397,
+        "startChar": 18,
+        "endLine": 397,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "02a4db16_101b8b3c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 397,
+                "startChar": 0,
+                "endLine": 398,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tSecondary:     \"\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d474ddff597d8b0ce501f9f7a2c163d3bc14850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
