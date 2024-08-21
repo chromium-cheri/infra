@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9b5a89_202a3fe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-21T23:05:30Z",
+      "side": 1,
+      "message": "The morning CL was reverted due to flaky CQ. This is the same CL but with migrate_test.go mockUFS.EXPECT().UpdateMachineLSE are moved outside of gomock.InOrder block. The reason being there is not order for map datastruct bms(board/model state) keys in ComputeNextMigrationState(line173), hence the update of board/model should not be ordered.",
+      "revId": "bffec3582c83f5036d89e7fa9e522e376bbf7ebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
