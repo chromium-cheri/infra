@@ -16,6 +16,24 @@
       "message": "Looks like this is breaking GAE deployments: https://logs.chromium.org/logs/infradata-gae/buildbucket/cr-buildbucket/8739039751620279857/+/u/actuating_poros-dev/deploying/stdout\n\n```\nERROR: (gcloud.beta.app.deploy) Error Response: [9] Cloud build b43ae201-5c13-4215-a439-90b9b00438db status: FAILURE\ngo: downloading go1.22.6 (linux/amd64)\ngo: download go1.22.6 for linux/amd64: toolchain not available\n```\n\nI have no clue what patch version exactly is available on GAE. The runtime just says \"go122\". I suppose \"1.22.0\" should work then :-/",
       "revId": "647ac243bda4e9224ba5113c786a0d9e5df15454",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc2cb6b_2c3f3cb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-21T00:45:14Z",
+      "side": 1,
+      "message": "I\u0027ll revert for now to unblock deployments.",
+      "parentUuid": "e77ff4de_705f4370",
+      "revId": "647ac243bda4e9224ba5113c786a0d9e5df15454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
