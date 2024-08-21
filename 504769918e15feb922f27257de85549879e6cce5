@@ -62,6 +62,24 @@
       "parentUuid": "2b3efc52_d982220c",
       "revId": "504769918e15feb922f27257de85549879e6cce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d47e04b1_a2e5161f",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2024-08-21T19:13:23Z",
+      "side": 1,
+      "message": "so somewhere before line 226, you create the variable:\n`parentOutputDir :\u003d filepath.Join(c.outputDir, \"..\")`\n\non line 229, you change to `xcodeTmpPath, tmpDirErr :\u003d os.MkdirTemp(parentOutputDir, \"tmp\")`\n\non line 259, you change to `xcodeTmpPath2, tmpDirErr :\u003d os.MkdirTemp(parentOutputDir, \"tmp\")`",
+      "parentUuid": "dbeb28f6_14d0fc28",
+      "revId": "504769918e15feb922f27257de85549879e6cce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
