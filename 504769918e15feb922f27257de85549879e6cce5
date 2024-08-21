@@ -80,6 +80,24 @@
       "parentUuid": "dbeb28f6_14d0fc28",
       "revId": "504769918e15feb922f27257de85549879e6cce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3bdb09_083be05a",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 3271245
+      },
+      "writtenOn": "2024-08-21T19:28:20Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "d47e04b1_a2e5161f",
+      "revId": "504769918e15feb922f27257de85549879e6cce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
