@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0e8645_13b18796",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-21T03:08:33Z",
+      "side": 1,
+      "message": "I think that need to inlined like `BUG\u003db:356959309,b:358011688`",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "0e60c2a64f23b3952f563e81fbb0c7935db47c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4427266a_d86944b0",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-21T03:08:33Z",
+      "side": 1,
+      "message": "nits: please specify that is on the DUT.",
+      "fixSuggestions": [
+        {
+          "fixId": "c611d572_45c7d5c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "  // The state of Audio Intelligo Beamforming on the DUT.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e60c2a64f23b3952f563e81fbb0c7935db47c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e96194_0ed63b83",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-21T03:08:33Z",
+      "side": 1,
+      "message": "so as i understand that is for mic so we can specify that in the name and also intelligo is mostly applicable for anylogic this days.\n\npossible candidates and also feel fre to make something else or just addjust correct namem\n\nmic_beamforming\nbeamforming_mic\nnoise_control_mic\naudio_noise_mic\n\ne.t.c.",
+      "range": {
+        "startLine": 117,
+        "startChar": 16,
+        "endLine": 117,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9bf420f9_701dfec0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "  // The state of Audio Beamforming\n  HardwareState audio_beamforming \u003d 31;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e60c2a64f23b3952f563e81fbb0c7935db47c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
