@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b856c7e7_33288217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-08-21T05:39:52Z",
+      "side": 1,
+      "message": "Follow-up:\n\nConfirmed that Crosbolt data pipeline relies on Testhaus data in order to reduce external dependency: http://b/357855743#comment16",
+      "parentUuid": "5687a611_38fb25c3",
+      "revId": "007edb451bba95284f2cdad914d93a6a56000045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edd31e49_c6dbffe7",
         "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
         "patchSetId": 1
