@@ -275,6 +275,19 @@ func fetchSubrepoAndRunTests(ctx context.Context, spec *buildSpec, ports []*gola
 		// in the "Steps & Logs" section.
 		return nil
 	}
+	{ // TODO(go.dev/issue/65917): Delete after planned date.
+		if spec.inputs.GoBranch == "release-branch.go1.21" && spec.inputs.Project == "tools" {
+			// A temporary special case for x/tools on release-branch.go1.21:
+			// test only the x/tools/gopls nested module and nothing else in x/tools.
+			// This module should work via the default GOTOOLCHAIN=auto setting (see setupModuleEnv)
+			// and https://go.dev/doc/toolchain#select. Other parts of x/tools might
+			// not work, which is WAI since they're not supported per Go release policy.
+			// See go.dev/issue/65917.
+			modules = slices.DeleteFunc(modules, func(m module) bool {
+				return m.Path != "golang.org/x/tools/gopls"
+			})
+		}
+	}
 	// Fetch module dependencies ahead of time, to mark temporary network errors as an infra
 	// failures and because 'go test' may not have network access (see spec.inputs.NoNetwork).
 	if err := fetchDependencies(ctx, spec, modules); err != nil {
