@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3a06407_90b6ccb2",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-22T01:35:16Z",
+      "side": 1,
+      "message": "Can this be scanState?",
+      "range": {
+        "startLine": 215,
+        "startChar": 8,
+        "endLine": 215,
+        "endChar": 28
+      },
+      "revId": "1f7e6e6375512cfe55db8fb16cb965b392618bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
