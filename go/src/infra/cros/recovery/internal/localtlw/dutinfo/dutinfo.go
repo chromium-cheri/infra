@@ -162,9 +162,10 @@ func adaptUfsDutToTLWDut(data *ufspb.ChromeOSDeviceData) (*tlw.Dut, error) {
 	}
 
 	audio := &tlw.DUTAudio{
-		LoopbackState: convertAudioLoopbackState(ds.GetAudioLoopbackDongle()),
-		InBox:         p.GetAudio().GetAudioBox(),
-		StaticCable:   p.GetAudio().GetAudioCable(),
+		LoopbackState:    convertAudioLoopbackState(ds.GetAudioLoopbackDongle()),
+		InBox:            p.GetAudio().GetAudioBox(),
+		StaticCable:      p.GetAudio().GetAudioCable(),
+		AudioBeamforming: ds.GetAudioBeamforming(),
 	}
 	d := &tlw.Dut{
 		Id:             machine.GetName(),
@@ -737,6 +738,7 @@ func getUFSDutComponentStateFromSpecs(dutID string, dut *tlw.Dut) *ufslab.DutSta
 		} else {
 			state.AudioLoopbackDongle = ufslab.PeripheralState_UNKNOWN
 		}
+		state.AudioBeamforming = chromeos.GetAudio().GetAudioBeamforming()
 		state.WifiPeripheralState = convertPeripheralWifiStateToUFS(chromeos.GetPeripheralWifiState())
 
 		if audioLatencyToolkit := chromeos.GetAudioLatencyToolkit(); audioLatencyToolkit != nil {
