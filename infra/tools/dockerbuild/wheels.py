@@ -482,6 +482,7 @@ SPECS.update({
                 TppLib('infra/3pp/static_libs/openssl',
                        'version:2@1.1.1t.chromium.2')
             ],
+            default=False,
         ),
         SourceOrPrebuilt(
             'cryptography',
@@ -489,7 +490,6 @@ SPECS.update({
             pyversions=['py3'],
             packaged=(),
             patch_version='chromium.1',
-            default=False,
         ),
         SourceOrPrebuilt(
             'debugpy',
