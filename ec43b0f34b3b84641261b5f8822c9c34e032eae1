@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "785418de_a33e3e00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-22T23:05:25Z",
+      "side": 1,
+      "message": "SGTM % nit",
+      "revId": "ec43b0f34b3b84641261b5f8822c9c34e032eae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc28695_e063a870",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/stableversion/get_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-22T23:05:25Z",
+      "side": 1,
+      "message": "nit: Instead of empty body if block, I think it\u0027s more clear to have a return nil statement inside. You may also convert it to a switch block.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0e16a672_46d5a2b5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/stableversion/get_stable_version.go",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": "\tswitch {\n\tcase c.hostname !\u003d \"\":\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/stableversion/get_stable_version.go",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "\tcase c.board \u003d\u003d \"\" || c.model \u003d\u003d \"\":\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ec43b0f34b3b84641261b5f8822c9c34e032eae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
