@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84d53e8_37baea65",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_prepare_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-22T01:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa77d35c_efbd063f",
+      "revId": "fdc1739198121fc5c10d46a069db5c63c754e5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9317eb2_862498fe",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ff3ce4_1962420c",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_prepare_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-22T01:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9317eb2_862498fe",
+      "revId": "fdc1739198121fc5c10d46a069db5c63c754e5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39f9918c_26a17ea1",
@@ -84,6 +120,30 @@
       "writtenOn": "2024-08-22T01:27:19Z",
       "side": 1,
       "message": "I\u0027m bit confused with this example because there are two proto tools (protoc.py and protoc_py.py).\n\nWould it be the same if protoc.py generate foo_pb.py with some flag? e.g. protoc.py --python",
+      "range": {
+        "startLine": 12,
+        "startChar": 20,
+        "endLine": 12,
+        "endChar": 44
+      },
+      "revId": "fdc1739198121fc5c10d46a069db5c63c754e5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae41c3b_101c6d13",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_PrepareHeaderOnly/out/siso/build.ninja",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-22T01:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f9918c_26a17ea1",
       "range": {
         "startLine": 12,
         "startChar": 20,
