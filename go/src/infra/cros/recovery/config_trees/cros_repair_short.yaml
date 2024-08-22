@@ -3,17 +3,29 @@ plans:
       criticalactions:
         - name: Set dolos state:DOLOS_NOT_PRESENT ('dolos_set_dolos_state') (ALWAYS_RUN)
         - name: Is Dolos present ('dolos_is_enabled')
-        - name: Device is sshable ('cros_ssh') (time:'30s')
+        - name: Device is SSHable ('cros_ssh') (time:'30s')
           dependencies:
             - name: Set dolos state:NO_SSH ('dolos_set_dolos_state') (ALWAYS_RUN)
             - name: Device is pingable ('cros_ping') (time:'15s')
+        - name: All servo's fw updated ('servo_fw_need_update') (time:'5m0s')
+          dependencies:
+            - name: Device is SSHable ('cros_ssh') (time:'30s')
+              dependencies:
+                - name: Set dolos state:NO_SSH ('dolos_set_dolos_state') (ALWAYS_RUN)
+                - name: Device is pingable ('cros_ping') (time:'15s')
+            - name: Set state:SERVO_UPDATER_ISSUE ('servo_set_servo_state') (ALWAYS_RUN)
+          recoveries:
+            - name: Sleep 1s (Allow to fail) ('sample_sleep') (ALWAYS_RUN)
+            - name: Update all servo's firmware ('servo_update_servo_firmware') (RUN_ONCE) (time:'10m0s')
+              dependencies:
+                - name: Stop servod daemon on servo-host ('servo_host_servod_init') (time:'6m0s')
         - name: Uartname is known (Allow to fail) ('dolos_is_uartname_cached')
           dependencies:
             - name: Is Dolos present ('dolos_is_enabled')
           recoveries:
             - name: Discover uartname and save to cache ('dolos_update_uartname_cache')
               dependencies:
-                - name: Device is sshable ('cros_ssh') (time:'30s')
+                - name: Device is SSHable ('cros_ssh') (time:'30s')
                   dependencies:
                     - name: Set dolos state:NO_SSH ('dolos_set_dolos_state') (ALWAYS_RUN)
                     - name: Device is pingable ('cros_ping') (time:'15s')

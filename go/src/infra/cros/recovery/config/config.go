@@ -7,6 +7,7 @@ package config
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 
 	"go.chromium.org/luci/common/errors"
@@ -137,4 +138,14 @@ func setAndVerifyExecs(p *Plan, execsExist ExecsExist) error {
 		}
 	}
 	return nil
+}
+
+func mergeActionMap(src, dest map[string]*Action) map[string]*Action {
+	for name, action := range src {
+		if _, ok := dest[name]; ok {
+			panic(fmt.Sprintf("duplicate name: %s found in both action map", name))
+		}
+		dest[name] = action
+	}
+	return dest
 }

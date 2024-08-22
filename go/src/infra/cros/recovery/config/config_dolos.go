@@ -13,130 +13,135 @@ func dolosRepairPlan() *Plan {
 		CriticalActions: []string{
 			"Set dolos state:DOLOS_NOT_PRESENT",
 			"Is Dolos present",
-			"Device is sshable",
+			"Device is SSHable",
+			"All servo's fw updated",
 			"Uartname is known",
 			"Check firmware version is correct.",
 			"Update state",
 			"Dolos does not needs reboot",
 		},
-		Actions: map[string]*Action{
-			"Device is pingable": {
-				ExecName:    "cros_ping",
-				ExecTimeout: &durationpb.Duration{Seconds: 15},
+		Actions: mergeActionMap(dolosRepairActions(), servoFirmwareRepairActions()),
+	}
+}
+
+func dolosRepairActions() map[string]*Action {
+	return map[string]*Action{
+		"Device is pingable": {
+			ExecName:    "cros_ping",
+			ExecTimeout: &durationpb.Duration{Seconds: 15},
+		},
+		"Device is SSHable": {
+			Dependencies: []string{
+				"Set dolos state:NO_SSH",
+				"Device is pingable",
 			},
-			"Device is sshable": {
-				Dependencies: []string{
-					"Set dolos state:NO_SSH",
-					"Device is pingable",
-				},
-				ExecName:    "cros_ssh",
-				ExecTimeout: &durationpb.Duration{Seconds: 30},
+			ExecName:    "cros_ssh",
+			ExecTimeout: &durationpb.Duration{Seconds: 30},
+		},
+		"Is Dolos present": {
+			ExecName: "dolos_is_enabled",
+		},
+		"Uartname is known": {
+			Dependencies: []string{
+				"Is Dolos present",
 			},
-			"Is Dolos present": {
-				ExecName: "dolos_is_enabled",
+			ExecName: "dolos_is_uartname_cached",
+			RecoveryActions: []string{
+				"Discover uartname and save to cache",
 			},
-			"Uartname is known": {
-				Dependencies: []string{
-					"Is Dolos present",
-				},
-				ExecName: "dolos_is_uartname_cached",
-				RecoveryActions: []string{
-					"Discover uartname and save to cache",
-				},
-				AllowFailAfterRecovery: true,
+			AllowFailAfterRecovery: true,
+		},
+		"Discover uartname and save to cache": {
+			Dependencies: []string{
+				"Device is SSHable",
+				"Is Dolos present",
 			},
-			"Discover uartname and save to cache": {
-				Dependencies: []string{
-					"Device is sshable",
-					"Is Dolos present",
-				},
-				ExecName: "dolos_update_uartname_cache",
+			ExecName: "dolos_update_uartname_cache",
+		},
+		"Update state": {
+			ExecName: "dolos_determine_and_set_dolos_state",
+		},
+		"Set dolos state:NO_SSH": {
+			ExecName: "dolos_set_dolos_state",
+			ExecExtraArgs: []string{
+				"state:NO_SSH",
 			},
-			"Update state": {
-				ExecName: "dolos_determine_and_set_dolos_state",
+			RunControl:    RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Set dolos state:DOLOS_NOT_PRESENT": {
+			ExecName: "dolos_set_dolos_state",
+			ExecExtraArgs: []string{
+				"state:DOLOS_NOT_PRESENT",
 			},
-			"Set dolos state:NO_SSH": {
-				ExecName: "dolos_set_dolos_state",
-				ExecExtraArgs: []string{
-					"state:NO_SSH",
-				},
-				RunControl:    RunControl_ALWAYS_RUN,
-				MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			RunControl:    RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Set RPM OFF": {
+			ExecName: "device_rpm_power_off",
+			ExecExtraArgs: []string{
+				"device_type:dolos",
 			},
-			"Set dolos state:DOLOS_NOT_PRESENT": {
-				ExecName: "dolos_set_dolos_state",
-				ExecExtraArgs: []string{
-					"state:DOLOS_NOT_PRESENT",
-				},
-				RunControl:    RunControl_ALWAYS_RUN,
-				MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Set RPM ON": {
+			ExecName: "device_rpm_power_on",
+			ExecExtraArgs: []string{
+				"device_type:dolos",
 			},
-			"Set RPM OFF": {
-				ExecName: "device_rpm_power_off",
-				ExecExtraArgs: []string{
-					"device_type:dolos",
-				},
-				RunControl: RunControl_ALWAYS_RUN,
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Dolos does not needs reboot": {
+			ExecName: "dolos_does_not_need_reboot",
+			RecoveryActions: []string{
+				"Reboot dolos",
 			},
-			"Set RPM ON": {
-				ExecName: "device_rpm_power_on",
-				ExecExtraArgs: []string{
-					"device_type:dolos",
-				},
-				RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Sleep 20s": {
+			ExecName: "sample_sleep",
+			ExecExtraArgs: []string{
+				"sleep:20",
 			},
-			"Dolos does not needs reboot": {
-				ExecName: "dolos_does_not_need_reboot",
-				RecoveryActions: []string{
-					"Reboot dolos",
-				},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Sleep 5s": {
+			ExecName: "sample_sleep",
+			ExecExtraArgs: []string{
+				"sleep:5",
 			},
-			"Sleep 20s": {
-				ExecName: "sample_sleep",
-				ExecExtraArgs: []string{
-					"sleep:20",
-				},
-				RunControl:             RunControl_ALWAYS_RUN,
-				AllowFailAfterRecovery: true,
-				MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Power cycle root servo": {
+			ExecName:               "servo_power_cycle_root_servo",
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"Reboot dolos": {
+			Docs: []string{
+				"Dolos has two independent power sources, the wall power and the USB hub",
+				"power.  Both have to be disconnected for a reboot.",
+				"First switch off the RPM, then power cycle the USB hub port, then switch",
+				"on the RPM to accomplish this.",
+				"20s reboot time allows dolos to boot ( 4-5 seconds ) and the USB devices",
+				"to be re-enumerated in the labstation kernel.",
 			},
-			"Sleep 5s": {
-				ExecName: "sample_sleep",
-				ExecExtraArgs: []string{
-					"sleep:5",
-				},
-				RunControl:             RunControl_ALWAYS_RUN,
-				AllowFailAfterRecovery: true,
-				MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			Dependencies: []string{
+				"Set RPM OFF",
+				"Sleep 5s",
+				"Power cycle root servo",
+				"Set RPM ON",
+				"Sleep 20s",
 			},
-			"Power cycle root servo": {
-				ExecName:               "servo_power_cycle_root_servo",
-				RunControl:             RunControl_ALWAYS_RUN,
-				AllowFailAfterRecovery: true,
-			},
-			"Reboot dolos": {
-				Docs: []string{
-					"Dolos has two independent power sources, the wall power and the USB hub",
-					"power.  Both have to be disconnected for a reboot.",
-					"First switch off the RPM, then power cycle the USB hub port, then switch",
-					"on the RPM to accomplish this.",
-					"20s reboot time allows dolos to boot ( 4-5 seconds ) and the USB devices",
-					"to be re-enumerated in the labstation kernel.",
-				},
-				Dependencies: []string{
-					"Set RPM OFF",
-					"Sleep 5s",
-					"Power cycle root servo",
-					"Set RPM ON",
-					"Sleep 20s",
-				},
-				ExecName: "sample_pass",
-			},
-			"Check firmware version is correct.": {
-				ExecName: "dolos_check_firmware_up_to_date",
-				RecoveryActions: []string{
-					"dolos_update_firmware",
-				},
+			ExecName: "sample_pass",
+		},
+		"Check firmware version is correct.": {
+			ExecName: "dolos_check_firmware_up_to_date",
+			RecoveryActions: []string{
+				"dolos_update_firmware",
 			},
 		},
 	}
