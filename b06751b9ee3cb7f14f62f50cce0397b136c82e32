@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c054b09c_76302d32",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-22T03:45:54Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix chromeperf/pinpoint/cli` to fix this.\n\nPlease fix (and other instances)",
+      "parentUuid": "6b9bcee0_af597e0a",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "b06751b9ee3cb7f14f62f50cce0397b136c82e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
