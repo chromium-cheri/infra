@@ -6,6 +6,8 @@
 package webui
 
 import (
+	"bufio"
+	"bytes"
 	"cmp"
 	"embed"
 	"encoding/json"
@@ -16,6 +18,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"slices"
@@ -26,6 +29,7 @@ import (
 	"time"
 
 	"infra/build/siso/build"
+	"infra/build/siso/ui"
 	mwc "infra/third_party/material_web_components"
 )
 
@@ -80,8 +84,15 @@ var (
 		},
 	}
 	sisoMetricsRe = regexp.MustCompile(`siso_metrics.(\d+).json`)
+	ninjaStepRe   = regexp.MustCompile(`\[(?P<stepNum>[0-9]+?)/(?P<totalSteps>[0-9]+?)\] (?P<time>[^\s]+?) (?P<status>[SF]) (?P<type>[^\s]+?) (?P<out>.+)`)
 	sortParamRe   = regexp.MustCompile(`^(?P<sortBy>[a-z]+?)(?P<order>Asc|Dsc)$`)
 )
+
+type runningStepInfo struct {
+	stepOut  string
+	stepType string
+	started  time.Time
+}
 
 type outdirInfos struct {
 	outdirs map[string]*outdirInfo
@@ -256,6 +267,7 @@ func loadView(localDevelopment bool, fs fs.FS, view string) (*template.Template,
 }
 
 // Serve serves the webui.
+// TODO: we've hit a tipping point where there's too much logic in one file. split this up.
 func Serve(version string, localDevelopment bool, port int, defaultOutdir, configRepoDir string) int {
 	// Use templates from embed or local.
 	templatesFS := fs.FS(content)
@@ -363,6 +375,10 @@ func Serve(version string, localDevelopment bool, port int, defaultOutdir, confi
 		}
 	}
 
+	sse := newSseServer()
+	sse.Start()
+	http.Handle("/events/", sse)
+
 	// Group together outdir related handlers.
 	outdirHandlers := http.NewServeMux()
 
@@ -460,6 +476,143 @@ func Serve(version string, localDevelopment bool, port int, defaultOutdir, confi
 			"allowedFiles": allowedFiles,
 			"file":         requestedFile,
 			"fileContents": string(fileContents),
+		})
+		if err != nil {
+			renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to render view: %v", err), w, r, outdirInfo)
+		}
+	})
+
+	// TODO: elevate this url to /builds/run/
+	outdirHandlers.HandleFunc("GET /{outroot}/{outsub}/builds/{rev}/run/", func(w http.ResponseWriter, r *http.Request) {
+		outdirInfo, err := ensureOutdirForRequest(r, &outdirInfos, execRoot)
+		if err != nil {
+			renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
+			return
+		}
+
+		tmpl, err := loadView(localDevelopment, templatesFS, "_run.html")
+		if err != nil {
+			renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to load view: %s", err), w, r, outdirInfo)
+			return
+		}
+
+		err = renderBuildView(w, r, tmpl, outdirInfo, map[string]any{})
+		if err != nil {
+			renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to render view: %v", err), w, r, outdirInfo)
+		}
+	})
+
+	outdirHandlers.HandleFunc("POST /{outroot}/{outsub}/builds/{rev}/run/", func(w http.ResponseWriter, r *http.Request) {
+		outdirInfo, err := ensureOutdirForRequest(r, &outdirInfos, execRoot)
+		if err != nil {
+			renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
+			return
+		}
+
+		exe, err := os.Executable()
+		if err != nil {
+			renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to detect siso path: %v", err), w, r, outdirInfo)
+		}
+
+		tmpl, err := loadView(localDevelopment, templatesFS, "_error.html")
+		if err != nil {
+			renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to load view: %s", err), w, r, outdirInfo)
+			return
+		}
+
+		cmd := exec.Command(exe, "ninja", "-C", "out/Default", "base") // outdirInfo.path
+		cmd.Dir = execRoot
+		pipe, _ := cmd.StdoutPipe()
+		cmd.Stderr = cmd.Stdout
+		if err := cmd.Start(); err != nil {
+			renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to launch process: %s", err), w, r, outdirInfo)
+			return
+		}
+		done := make(chan error)
+		go func() {
+			done <- cmd.Wait()
+		}()
+
+		activeSteps := make(map[string]runningStepInfo)
+		activeStepsLock := &sync.RWMutex{}
+		var maxStep int64
+
+		go func(p io.ReadCloser) {
+			reader := bufio.NewReader(pipe)
+			line, err := reader.ReadString('\n')
+			for err == nil {
+				if ninjaStepRe.MatchString(line) {
+					matches := ninjaStepRe.FindStringSubmatch(line)
+					stepNum := string(matches[ninjaStepRe.SubexpIndex("stepNum")])
+					totalSteps := string(matches[ninjaStepRe.SubexpIndex("totalSteps")])
+					// stepTime := string(matches[ninjaStepRe.SubexpIndex("time")])
+					status := string(matches[ninjaStepRe.SubexpIndex("status")])
+					stepType := string(matches[ninjaStepRe.SubexpIndex("type")])
+					stepOut := string(matches[ninjaStepRe.SubexpIndex("out")])
+
+					stepNumParsed, err := strconv.ParseInt(stepNum, 0, 64)
+					if err == nil && stepNumParsed > maxStep {
+						maxStep = stepNumParsed
+					}
+
+					activeStepsLock.Lock()
+					if status == "S" {
+						activeSteps[stepOut] = runningStepInfo{
+							stepOut:  stepOut,
+							stepType: stepType,
+							started:  time.Now(),
+						}
+					} else if status == "F" {
+						delete(activeSteps, stepOut)
+					}
+					activeStepsLock.Unlock()
+
+					sse.messages <- sseMessage{"buildstatus", fmt.Sprintf("<li>%d active steps<li>%d/%s steps done", len(activeSteps), maxStep, totalSteps)}
+				} else {
+					sse.messages <- sseMessage{"buildlog", fmt.Sprintf("<div>%s</div>", line)}
+				}
+				line, err = reader.ReadString('\n')
+			}
+			fmt.Fprintf(os.Stderr, "A build was finished\n")
+		}(pipe)
+		go func() {
+			for {
+				select {
+				case <-done:
+					sse.messages <- sseMessage{"activesteps", "Finished"}
+					return
+				case <-time.After(100 * time.Millisecond):
+					activeStepsLock.RLock()
+					// TODO: use golang 1.23 maps.Values
+					activeByStarted := make([]runningStepInfo, 0, len(activeSteps))
+					for _, value := range activeSteps {
+						activeByStarted = append(activeByStarted, value)
+					}
+					activeStepsLock.RUnlock()
+
+					slices.SortFunc(activeByStarted, func(a, b runningStepInfo) int {
+						return a.started.Compare(b.started)
+					})
+
+					b := new(bytes.Buffer)
+					fmt.Fprintf(b, "<table>")
+					for _, stepInfo := range activeByStarted {
+						fmt.Fprintf(
+							b, "<tr><td>%s</td><td>%s</td><td>%s</td></tr>",
+							stepInfo.stepType,
+							ui.FormatDuration(time.Since(stepInfo.started)),
+							stepInfo.stepOut,
+						)
+					}
+					fmt.Fprintf(b, "</table>")
+					sse.messages <- sseMessage{"activesteps", b.String()}
+				}
+			}
+		}()
+
+		err = renderBuildView(w, r, tmpl, outdirInfo, map[string]any{
+			"errorTitle":   "Success",
+			"errorMessage": "Launched build",
 		})
 		if err != nil {
 			renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to render view: %v", err), w, r, outdirInfo)
