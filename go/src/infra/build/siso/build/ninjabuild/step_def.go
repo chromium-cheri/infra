@@ -121,9 +121,6 @@ func (s *StepDef) EnsureRule(ctx context.Context) {
 		return
 	}
 	s.ruleReady = true
-	if s.edge.IsPhony() {
-		return
-	}
 	outputs := s.edge.Outputs()
 	if len(outputs) == 0 {
 		return
@@ -647,6 +644,22 @@ func (s *StepDef) ExpandedInputs(ctx context.Context) []string {
 			continue
 		}
 		seen[p] = true
+		if inEdge, ok := in.InEdge(); ok && inEdge.IsPhony() {
+			// replace phony inputs here before ExpandInput,
+			// since ExpandInputs removes non-exist inputs.
+			for _, pin := range inEdge.Inputs() {
+				pp := globals.targetPath(ctx, pin)
+				if seen[pp] {
+					continue
+				}
+				seen[pp] = true
+				if s.rule.Debug {
+					clog.Infof(ctx, "input from ninja(phony): %s -> %s", p, pp)
+				}
+				inputs = append(inputs, pp)
+			}
+			continue
+		}
 		if s.rule.Debug {
 			clog.Infof(ctx, "input from ninja: %s", p)
 		}
@@ -722,7 +735,7 @@ func (s *StepDef) ExpandedInputs(ctx context.Context) []string {
 			seen[p] = true
 			ins = append(ins, p)
 		}
-		if er.edge.IsPhony() || er.replace {
+		if er.replace {
 			if s.rule.Debug {
 				clog.Infof(ctx, "replace %q -> %q", inputs[i], ins)
 			}
