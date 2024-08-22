@@ -98,8 +98,8 @@ func (g *Getter) GetStableVersionForHostname(ctx context.Context, hostname strin
 	return extractStableVersionFromResponse(res), nil
 }
 
-// GetStableVersionForModel gets the stable version info for a given board/model.
-func (g *Getter) GetStableVersionForModel(ctx context.Context, board, model string) (map[string]string, error) {
+// GetStableVersionForModel gets the stable version info for a given board/model/pool.
+func (g *Getter) GetStableVersionForModel(ctx context.Context, board, model string, pools []string) (map[string]string, error) {
 	if board == "" {
 		return nil, fmt.Errorf("board cannot be empty")
 	}
@@ -109,11 +109,11 @@ func (g *Getter) GetStableVersionForModel(ctx context.Context, board, model stri
 	if g.ac == nil {
 		return nil, fmt.Errorf("no Inventory client for stable version")
 	}
-
 	res, err := g.ac.GetRecoveryVersion(ctx, &fleet.GetRecoveryVersionRequest{
 		DeviceName: "shivas-device",
 		Model:      model,
 		Board:      board,
+		Pools:      pools,
 	})
 	if err != nil {
 		return nil, err
@@ -124,8 +124,9 @@ func (g *Getter) GetStableVersionForModel(ctx context.Context, board, model stri
 
 func extractStableVersionFromResponse(res *fleet.GetRecoveryVersionResponse) map[string]string {
 	return map[string]string{
-		"cros":     res.GetVersion().GetOsVersion(),
-		"faft":     res.GetVersion().GetFirmwareRoImagePath(),
-		"firmware": res.GetVersion().GetFirmwareRoVersion(),
+		"OsVersion":     res.GetVersion().GetOsVersion(),
+		"OsImagePath":   res.GetVersion().GetOsImagePath(),
+		"FwRoVersion":   res.GetVersion().GetFirmwareRoVersion(),
+		"FwRoImagePath": res.GetVersion().GetFirmwareRoImagePath(),
 	}
 }
