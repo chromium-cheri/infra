@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "111872d0_24cba95c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-22T17:49:23Z",
+      "side": 1,
+      "message": "I decided to use sorted key on the map. It will prevent future update to run into similar situation.",
+      "revId": "10af796063a66d6c4a243fb76a430b4956d00a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
