@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e617fb_c6e7ba29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-08-22T17:20:46Z",
+      "side": 1,
+      "message": "I noticed kron runs were killing the bots at peak time when we reached the scheduling time. This should reduce the memory pressure during heavy scheduling loads.",
+      "revId": "740af369c796462453463505639077edde93cc40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
