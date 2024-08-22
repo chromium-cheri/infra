@@ -212,6 +212,30 @@
       },
       "revId": "0e60c2a64f23b3952f563e81fbb0c7935db47c43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c6cb65_4c6f61e4",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-08-22T05:53:02Z",
+      "side": 1,
+      "message": "After some offline discussion, we decided to go with a simpler and more future proof label \"audio_beamforming:intelligo\".",
+      "parentUuid": "d8762c6d_9cec2a11",
+      "range": {
+        "startLine": 117,
+        "startChar": 16,
+        "endLine": 117,
+        "endChar": 43
+      },
+      "revId": "0e60c2a64f23b3952f563e81fbb0c7935db47c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
