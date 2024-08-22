@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"strconv"
 	"sync"
+	"time"
 
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/types/known/structpb"
@@ -651,6 +652,41 @@ func handleBatch(schedulerClient buildbucket.Scheduler, publishClient pubsub.Pub
 	return nil
 }
 
+const (
+	maxWorkers     = 500
+	workerWaitTime = 100 * time.Millisecond
+)
+
+type workerCounter struct {
+	mu    sync.Mutex
+	count int64
+}
+
+func (w *workerCounter) addWorker() {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+
+	w.count += 1
+}
+
+func (w *workerCounter) removeWorker() {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+
+	w.count -= 1
+
+	if w.count < 0 {
+		panic("batch worker counter went negative")
+	}
+}
+
+func (w *workerCounter) getCount() int64 {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+
+	return w.count
+}
+
 // scheduleBatches takes in a list of CTPEvent batches and schedules them in
 // series to BuildBucket.
 func scheduleBatches(batches []*ctpEventBatch, isProd, dryRun bool, projectID string, authOpts *authcli.Flags) error {
@@ -660,19 +696,38 @@ func scheduleBatches(batches []*ctpEventBatch, isProd, dryRun bool, projectID st
 		return err
 	}
 
+	// Create a counter so that we can limit the maximum number of workers.
+	workerLimiter := workerCounter{
+		count: 0,
+	}
+
 	common.Stdout.Printf("Scheduling %d batches to BB", len(batches))
 	var wg sync.WaitGroup
 	for _, batch := range batches {
+		// Wait until there is a worker free to handle the batch.
+		for {
+			if workerLimiter.getCount() < maxWorkers {
+				break
+			}
+
+			time.Sleep(workerWaitTime)
+		}
+
 		wg.Add(1)
-		go func(wg *sync.WaitGroup, schedulerClient buildbucket.Scheduler, publishClient pubsub.PublishClient, batch *ctpEventBatch) {
-			defer wg.Done()
+		workerLimiter.addWorker()
+
+		go func(wg *sync.WaitGroup, schedulerClient buildbucket.Scheduler, publishClient pubsub.PublishClient, batch *ctpEventBatch, limiter *workerCounter) {
+			defer func() {
+				wg.Done()
+				workerLimiter.removeWorker()
+			}()
 
 			err := handleBatch(schedulerClient, publishClient, batch, fillEventResponse, publishEventsToPubSub)
 			if err != nil {
 				common.Stderr.Println(err)
 			}
 
-		}(&wg, schedulerClient, publishClient, batch)
+		}(&wg, schedulerClient, publishClient, batch, &workerLimiter)
 
 	}
 
