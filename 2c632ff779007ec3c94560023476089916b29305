@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1265b0a0_52a61078",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-22T01:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "774406a6_3c621f62",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "2c632ff779007ec3c94560023476089916b29305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14f6bcb0_f3a3311c",
@@ -81,6 +105,30 @@
           ]
         }
       ],
+      "revId": "2c632ff779007ec3c94560023476089916b29305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "661d079c_b15556e6",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-22T01:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14f6bcb0_f3a3311c",
+      "range": {
+        "startLine": 214,
+        "startChar": 1,
+        "endLine": 214,
+        "endChar": 6
+      },
       "revId": "2c632ff779007ec3c94560023476089916b29305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
