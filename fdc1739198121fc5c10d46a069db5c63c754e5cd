@@ -1,0 +1,97 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa77d35c_efbd063f",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_prepare_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-22T01:27:19Z",
+      "side": 1,
+      "message": "Add a comment\n// Check if the header and source files are generated.",
+      "fixSuggestions": [
+        {
+          "fixId": "f4148052_d5b2e665",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/e2e_prepare_test.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "\t// Check if the header and source files are generated.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fdc1739198121fc5c10d46a069db5c63c754e5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9317eb2_862498fe",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_prepare_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-22T01:27:19Z",
+      "side": 1,
+      "message": "Add a comment\n// Check if other files like Python file and object file are not generated.",
+      "fixSuggestions": [
+        {
+          "fixId": "efe6667e_790e3b7a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/e2e_prepare_test.go",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "\t// Check if other files like Python file and object file are not generated.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fdc1739198121fc5c10d46a069db5c63c754e5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f9918c_26a17ea1",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_PrepareHeaderOnly/out/siso/build.ninja",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-22T01:27:19Z",
+      "side": 1,
+      "message": "I\u0027m bit confused with this example because there are two proto tools (protoc.py and protoc_py.py).\n\nWould it be the same if protoc.py generate foo_pb.py with some flag? e.g. protoc.py --python",
+      "range": {
+        "startLine": 12,
+        "startChar": 20,
+        "endLine": 12,
+        "endChar": 44
+      },
+      "revId": "fdc1739198121fc5c10d46a069db5c63c754e5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
