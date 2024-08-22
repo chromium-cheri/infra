@@ -149,6 +149,30 @@
       ],
       "revId": "bbc075add5ec7c3b43bfb306990494817b01460c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d4daff_c9514f91",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-22T12:25:39Z",
+      "side": 1,
+      "message": "still actual as field is part of DUTAudio",
+      "parentUuid": "d1924586_7053b522",
+      "range": {
+        "startLine": 285,
+        "startChar": 16,
+        "endLine": 285,
+        "endChar": 37
+      },
+      "revId": "bbc075add5ec7c3b43bfb306990494817b01460c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
