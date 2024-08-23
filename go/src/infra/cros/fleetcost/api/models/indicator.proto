@@ -23,6 +23,7 @@ enum IndicatorType {
     INDICATOR_TYPE_OPERATION = 8;
     INDICATOR_TYPE_CLOUD = 9;
     INDICATOR_TYPE_POWER = 10;
+    INDICATOR_TYPE_TESTBED = 11;
 }
 
 // Location indicates location scope for costs that may vary in different sites.
