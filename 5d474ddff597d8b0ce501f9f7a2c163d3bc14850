@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6776378_56d626b0",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-08-23T18:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d9a3c5a_d9985163",
+      "range": {
+        "startLine": 109,
+        "startChar": 57,
+        "endLine": 109,
+        "endChar": 61
+      },
+      "revId": "5d474ddff597d8b0ce501f9f7a2c163d3bc14850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bff41fb_6b084f61",
@@ -83,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c88ebc8_319d0a3b",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-08-23T18:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bff41fb_6b084f61",
+      "range": {
+        "startLine": 243,
+        "startChar": 17,
+        "endLine": 243,
+        "endChar": 19
+      },
+      "revId": "5d474ddff597d8b0ce501f9f7a2c163d3bc14850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19d6af47_67b58ea4",
@@ -120,6 +168,30 @@
           ]
         }
       ],
+      "revId": "5d474ddff597d8b0ce501f9f7a2c163d3bc14850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc01520_72551f51",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-08-23T18:29:31Z",
+      "side": 1,
+      "message": "True. It doesn\u0027t. It does vary by the type of servo, but I\u0027ll put that in another CL.",
+      "parentUuid": "19d6af47_67b58ea4",
+      "range": {
+        "startLine": 397,
+        "startChar": 18,
+        "endLine": 397,
+        "endChar": 22
+      },
       "revId": "5d474ddff597d8b0ce501f9f7a2c163d3bc14850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
