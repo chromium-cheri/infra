@@ -22,6 +22,30 @@
       },
       "revId": "edb58384dcd7d234cbd691fabd78c318d0b17bb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c2c652b_db419f4e",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 3403453
+      },
+      "writtenOn": "2024-08-23T16:00:04Z",
+      "side": 1,
+      "message": "The plan in https://github.com/golang/tools/tree/master/gopls#supported-go-versions is to continue integrating with goN-2, consistent with other tools like delve. (for lack of a better reference: https://pkg.go.dev/github.com/go-delve/delve@v1.23.0/pkg/goversion#pkg-variables).\n\nSo, we would want something like this in perpetuity, and this would need to be updated each time a new go release is cut. Happy to take a look at this file and try to implement that logic.",
+      "parentUuid": "ad0cea49_2b5e21fa",
+      "range": {
+        "startLine": 307,
+        "startChar": 45,
+        "endLine": 307,
+        "endChar": 57
+      },
+      "revId": "edb58384dcd7d234cbd691fabd78c318d0b17bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
