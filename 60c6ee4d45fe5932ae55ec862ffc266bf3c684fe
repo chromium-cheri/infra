@@ -34,6 +34,24 @@
       "parentUuid": "af9c4543_0509e97a",
       "revId": "60c6ee4d45fe5932ae55ec862ffc266bf3c684fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54378fee_cf0d235b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-23T07:02:45Z",
+      "side": 1,
+      "message": "I think it would be better to use simple format than potentially complicated format or programming language, for configuration file.",
+      "parentUuid": "541d113f_15a52343",
+      "revId": "60c6ee4d45fe5932ae55ec862ffc266bf3c684fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
