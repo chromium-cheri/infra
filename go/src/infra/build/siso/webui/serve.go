@@ -6,7 +6,7 @@
 package webui
 
 import (
-	"cmp"
+	"context"
 	"embed"
 	"encoding/json"
 	"errors"
@@ -19,7 +19,6 @@ import (
 	"path/filepath"
 	"regexp"
 	"slices"
-	"strconv"
 	"strings"
 	"sync"
 	"text/template"
@@ -84,15 +83,15 @@ var (
 )
 
 type WebuiServer struct {
-	sisoVersion         string
-	localDevelopment    bool
-	port                int
-	templatesFS         fs.FS
-	execRoot            string
-	defaultOutdir       string
-	defaultOutdirParent string
-	defaultOutdirBase   string
-	outsubs             []string
+	sisoVersion       string
+	localDevelopment  bool
+	port              int
+	templatesFS       fs.FS
+	execRoot          string
+	defaultOutdir     string
+	defaultOutdirRoot string
+	defaultOutdirSub  string
+	outsubs           []string
 
 	mu      sync.Mutex
 	outdirs map[string]*outdirInfo
@@ -100,6 +99,8 @@ type WebuiServer struct {
 
 type outdirInfo struct {
 	path    string
+	outroot string
+	outsub  string
 	metrics []*buildMetrics
 }
 
@@ -180,22 +181,37 @@ func loadBuildMetrics(metricsPath string) (*buildMetrics, error) {
 }
 
 // loadOutdirInfo attempts to load all metrics found in the outdir.
-func loadOutdirInfo(outdirPath string) (*outdirInfo, error) {
+func loadOutdirInfo(execRoot, outdirPath string) (*outdirInfo, error) {
 	start := time.Now()
 	fmt.Fprintf(os.Stderr, "load data at %s...", outdirPath)
 	defer func() {
 		fmt.Fprintf(os.Stderr, " returned in %v\n", time.Since(start))
 	}()
 
+	// Get path relative to execroot.
+	// TODO: support paths non-relative to execroot?
+	defaultOutdirExecRel, err := filepath.Rel(execRoot, outdirPath)
+	if err != nil {
+		return nil, fmt.Errorf("couldn't get outdir relative to execdir: %w", err)
+	}
+	// TODO(b/361703735): make sure this works on windows? https://chromium-review.googlesource.com/c/infra/infra/+/5803123/comment/502308d3_ac05bf91/
+	outroot, outsub := filepath.Split(defaultOutdirExecRel)
+	if outroot == "" || strings.Contains(outsub, "/") {
+		return nil, fmt.Errorf("outdir must match pattern `execroot/outroot/outsub`, others are not supported yet")
+	}
+	outroot = filepath.Clean(outroot)
+
 	outdirInfo := &outdirInfo{
-		path: outdirPath,
+		path:    outdirPath,
+		outroot: outroot,
+		outsub:  outsub,
 	}
 
 	// Attempt to load latest metrics first.
 	// Only silently ignore if it doesn't exist, otherwise always return error.
 	// TODO(b/349287453): consider tolerate fail, so frontend can show error?
 	latestMetricsPath := filepath.Join(outdirPath, "siso_metrics.json")
-	_, err := os.Stat(latestMetricsPath)
+	_, err = os.Stat(latestMetricsPath)
 	if err == nil {
 		latestMetrics, err := loadBuildMetrics(latestMetricsPath)
 		if err != nil {
@@ -233,23 +249,6 @@ func loadOutdirInfo(outdirPath string) (*outdirInfo, error) {
 	return outdirInfo, nil
 }
 
-// ensureOutdirForRequest lazy-loads outdir for the request, returning cached result if possible.
-func (s *WebuiServer) ensureOutdirForRequest(r *http.Request) (*outdirInfo, error) {
-	abs := filepath.Join(s.execRoot, r.PathValue("outroot"), r.PathValue("outsub"))
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	outdirInfo, ok := s.outdirs[abs]
-	if !ok {
-		var err error
-		outdirInfo, err = loadOutdirInfo(abs)
-		if err != nil {
-			return nil, fmt.Errorf("couldn't load outdir %s: %w", abs, err)
-		}
-		s.outdirs[abs] = outdirInfo
-	}
-	return outdirInfo, nil
-}
-
 // loadView lazy-parses a view once, or parses every time if in local development mode.
 func (s *WebuiServer) loadView(view string) (*template.Template, error) {
 	if template, ok := templates[view]; ok {
@@ -268,27 +267,29 @@ func (s *WebuiServer) loadView(view string) (*template.Template, error) {
 // renderBuildView renders a build-related view.
 // TODO(b/361703735): return data instead of write to response writer? https://chromium-review.googlesource.com/c/infra/infra/+/5803123/comment/4ce69ada_31730349/
 func (s *WebuiServer) renderBuildView(wr http.ResponseWriter, r *http.Request, tmpl *template.Template, outdirInfo *outdirInfo, data map[string]any) error {
-	outdirShort := outdirInfo.path
-	if home, err := os.UserHomeDir(); err == nil {
-		outdirShort = strings.Replace(outdirShort, home, "~", 1)
-	}
 	rev := r.PathValue("rev")
-	data["prefix"] = fmt.Sprintf("/%s/%s/builds/%s", url.PathEscape(r.PathValue("outroot")), url.PathEscape(r.PathValue("outsub")), rev)
-	data["outroot"] = r.PathValue("outroot")
-	data["outsub"] = r.PathValue("outsub")
 	data["outsubs"] = s.outsubs
-	data["outdirShort"] = outdirShort
 	data["versionID"] = s.sisoVersion
 	data["currentURL"] = r.URL
 	data["currentRev"] = rev
-	var knownRevs []string
-	for _, m := range outdirInfo.metrics {
-		if rev == m.rev {
-			data["currentRevMtime"] = m.mtime.Format(time.RFC3339)
+	if outdirInfo != nil {
+		data["prefix"] = fmt.Sprintf("/%s/%s/builds/%s", url.PathEscape(outdirInfo.outroot), url.PathEscape(outdirInfo.outsub), rev)
+		data["outroot"] = outdirInfo.outroot
+		data["outsub"] = outdirInfo.outsub
+		outdirShort := outdirInfo.path
+		if home, err := os.UserHomeDir(); err == nil {
+			outdirShort = strings.Replace(outdirShort, home, "~", 1)
 		}
-		knownRevs = append(knownRevs, m.rev)
+		data["outdirShort"] = outdirShort
+		var knownRevs []string
+		for _, m := range outdirInfo.metrics {
+			if rev == m.rev {
+				data["currentRevMtime"] = m.mtime.Format(time.RFC3339)
+			}
+			knownRevs = append(knownRevs, m.rev)
+		}
+		data["revs"] = knownRevs
 	}
-	data["revs"] = knownRevs
 	err := tmpl.ExecuteTemplate(wr, "base", data)
 	if err != nil {
 		return fmt.Errorf("failed to execute template: %w", err)
@@ -334,20 +335,8 @@ func NewServer(version string, localDevelopment bool, port int, defaultOutdir, c
 		return nil, fmt.Errorf("failed to find execroot: %w", err)
 	}
 
-	// Get path relative to execroot.
-	// TODO: support paths non-relative to execroot?
-	defaultOutdirExecRel, err := filepath.Rel(s.execRoot, defaultOutdir)
-	if err != nil {
-		return nil, fmt.Errorf("couldn't get outdir relative to execdir: %w", err)
-	}
-	// TODO(b/361703735): handle base case /? windows? https://chromium-review.googlesource.com/c/infra/infra/+/5803123/comment/502308d3_ac05bf91/
-	s.defaultOutdirParent, s.defaultOutdirBase = filepath.Split(defaultOutdirExecRel)
-	if len(s.defaultOutdirParent) == 0 || strings.Contains(s.defaultOutdirBase, "/") {
-		return nil, fmt.Errorf("outdir must match pattern `execroot/outroot/outsub`, others are not supported yet")
-	}
-
 	// Preload default outdir.
-	defaultOutdirInfo, err := loadOutdirInfo(defaultOutdir)
+	defaultOutdirInfo, err := loadOutdirInfo(s.execRoot, defaultOutdir)
 	if err != nil {
 		return nil, fmt.Errorf("failed to preload outdir: %w", err)
 	}
@@ -366,7 +355,7 @@ func NewServer(version string, localDevelopment bool, port int, defaultOutdir, c
 			return nil, fmt.Errorf("failed to stat outdir %s: %w", match, err)
 		}
 		if m.IsDir() {
-			outsub, err := filepath.Rel(filepath.Join(s.execRoot, s.defaultOutdirParent), match)
+			outsub, err := filepath.Rel(filepath.Join(s.execRoot, defaultOutdirInfo.outroot), match)
 			if err != nil {
 				return nil, fmt.Errorf("failed to make %s execroot relative: %w", match, err)
 			}
@@ -378,415 +367,46 @@ func NewServer(version string, localDevelopment bool, port int, defaultOutdir, c
 }
 
 func (s *WebuiServer) Serve() int {
-	// Group together outdir related handlers.
-	outdirHandlers := http.NewServeMux()
+	outdirRouter := s.outdirRouter()
 
-	outdirHandlers.HandleFunc("/{outroot}/{outsub}/reload", func(w http.ResponseWriter, r *http.Request) {
-		// Don't try to reload non-existing outdir.
-		outdirInfo, err := s.ensureOutdirForRequest(r)
-		if err != nil {
-			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
-			return
-		}
-
-		// loadOutdirInfo will always override existing cached data.
-		newOutdirInfo, err := loadOutdirInfo(outdirInfo.path)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "failed to reload outdir: %v", err)
-			w.WriteHeader(http.StatusInternalServerError)
-			return
-		}
+	// Handler for all outdir related URLs that loads the outdir and delegates to the outdir sub-router.
+	// (This is set up on a separate mux because it's too generic and would otherwise take precedence over other URLs.
+	//  We let the top-level fallback handler delegate to this handler only if no other top-level handlers matches the request.)
+	outdirParser := http.NewServeMux()
+	outdirParser.HandleFunc("/{outroot}/{outsub}/", func(w http.ResponseWriter, r *http.Request) {
+		// Lazy-load outdir for the request, using cached outdir if possible.
+		outroot := r.PathValue("outroot")
+		outsub := r.PathValue("outsub")
+		abs := filepath.Join(s.execRoot, outroot, outsub)
 		s.mu.Lock()
-		s.outdirs[outdirInfo.path] = newOutdirInfo
-		s.mu.Unlock()
-
-		// Then redirect to steps page.
-		dest := fmt.Sprintf(
-			"/%s/%s/builds/latest/steps/",
-			url.PathEscape(r.PathValue("outroot")),
-			url.PathEscape(r.PathValue("outsub")))
-		http.Redirect(w, r, dest, http.StatusTemporaryRedirect)
-	})
-
-	outdirHandlers.HandleFunc("/{outroot}/{outsub}/builds/{rev}/logs/", func(w http.ResponseWriter, r *http.Request) {
-		dest := fmt.Sprintf(
-			"/%s/%s/builds/%s/logs/.siso_config",
-			url.PathEscape(r.PathValue("outroot")),
-			url.PathEscape(r.PathValue("outsub")),
-			url.PathEscape(r.PathValue("rev")))
-		http.Redirect(w, r, dest, http.StatusTemporaryRedirect)
-	})
-
-	outdirHandlers.HandleFunc("/{outroot}/{outsub}/builds/{rev}/logs/{file}", func(w http.ResponseWriter, r *http.Request) {
-		outdirInfo, err := s.ensureOutdirForRequest(r)
-		if err != nil {
-			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
-			return
-		}
-
-		tmpl, err := s.loadView("_logs.html")
-		if err != nil {
-			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to load view: %s", err), w, r, outdirInfo)
-			return
-		}
-
-		allowedFilesMap := map[string]string{
-			".siso_config":     ".siso_config%.0s",
-			".siso_filegroups": ".siso_filegroups%.0s",
-			"siso_localexec":   "siso_localexec.%s",
-			"siso_output":      "siso_output.%s",
-			"siso_trace.json":  "siso_trace.%s.json",
-		}
-		requestedFile := r.PathValue("file")
-		revFileFormatter, ok := allowedFilesMap[requestedFile]
+		defer s.mu.Unlock()
+		outdirInfo, ok := s.outdirs[abs]
 		if !ok {
-			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("unknown file: %s", requestedFile), w, r, outdirInfo)
-			return
-		}
-
-		rev := r.PathValue("rev")
-		actualFile := requestedFile
-		if rev != "latest" {
-			actualFile = fmt.Sprintf(revFileFormatter, rev)
-		}
-		fileContents, err := os.ReadFile(filepath.Join(s.defaultOutdir, actualFile))
-		if err != nil {
-			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to open file: %v", err), w, r, outdirInfo)
-			return
-		}
-
-		if r.URL.Query().Get("raw") == "true" {
-			w.Header().Add("Content-Type", "text/plain; charset=UTF-8")
-			_, err := w.Write(fileContents)
+			var err error
+			outdirInfo, err = loadOutdirInfo(s.execRoot, abs)
 			if err != nil {
-				s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to write file contents: %v", err), w, r, outdirInfo)
-			}
-			return
-		}
-
-		// TODO(b/349287453): use maps.Keys once go 1.23
-		var allowedFiles []string
-		for allowedFile := range allowedFilesMap {
-			allowedFiles = append(allowedFiles, allowedFile)
-		}
-		slices.Sort(allowedFiles)
-
-		err = s.renderBuildView(w, r, tmpl, outdirInfo, map[string]any{
-			"allowedFiles": allowedFiles,
-			"file":         requestedFile,
-			"fileContents": string(fileContents),
-		})
-		if err != nil {
-			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to render view: %v", err), w, r, outdirInfo)
-		}
-	})
-
-	outdirHandlers.HandleFunc("/{outroot}/{outsub}/builds/{rev}/aggregates/", func(w http.ResponseWriter, r *http.Request) {
-		outdirInfo, err := s.ensureOutdirForRequest(r)
-		if err != nil {
-			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
-			return
-		}
-		var metrics *buildMetrics
-		for _, m := range outdirInfo.metrics {
-			if m.rev == r.PathValue("rev") {
-				metrics = m
-				break
-			}
-		}
-		if metrics == nil {
-			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("no metrics found for request %s", r.URL), w, r, outdirInfo)
-			return
-		}
-
-		aggregates := make(map[string]aggregateMetric)
-		for _, m := range metrics.stepMetrics {
-			// Aggregate by rule if exists otherwise action.
-			aggregateBy := m.Action
-			if len(m.Rule) > 0 {
-				aggregateBy = m.Rule
-			}
-			entry, ok := aggregates[aggregateBy]
-			if !ok {
-				entry.AggregateBy = aggregateBy
-			}
-			entry.Count++
-			entry.TotalUtime += m.Utime
-			entry.TotalDuration += m.Duration
-			entry.TotalWeightedDuration += m.WeightedDuration
-			aggregates[aggregateBy] = entry
-		}
-
-		// Sort by utime descending.
-		// TODO(b/349287453): use maps.Values once go 1.23
-		var sortedAggregates []aggregateMetric
-		for _, v := range aggregates {
-			sortedAggregates = append(sortedAggregates, v)
-		}
-		slices.SortFunc(sortedAggregates, func(a, b aggregateMetric) int {
-			return cmp.Compare(b.TotalUtime, a.TotalUtime)
-		})
-
-		tmpl, err := s.loadView("_aggregates.html")
-		if err != nil {
-			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to load view: %s", err), w, r, outdirInfo)
-			return
-		}
-
-		err = s.renderBuildView(w, r, tmpl, outdirInfo, map[string]any{
-			"aggregates": sortedAggregates,
-		})
-		if err != nil {
-			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to render view: %v", err), w, r, outdirInfo)
-		}
-	})
-
-	outdirHandlers.HandleFunc("POST /{outroot}/{outsub}/builds/{rev}/steps/{id}/recall/", func(w http.ResponseWriter, r *http.Request) {
-		outdirInfo, err := s.ensureOutdirForRequest(r)
-		if err != nil {
-			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
-			return
-		}
-		var metrics *buildMetrics
-		for _, m := range outdirInfo.metrics {
-			if m.rev == r.PathValue("rev") {
-				metrics = m
-				break
-			}
-		}
-		if metrics == nil {
-			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("no metrics found for request %s", r.URL), w, r, outdirInfo)
-			return
-		}
-
-		tmpl, err := s.loadView("_recall.html")
-		if err != nil {
-			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to load view: %s", err), w, r, outdirInfo)
-			return
-		}
-
-		metric, ok := metrics.stepMetrics[r.PathValue("id")]
-		if !ok {
-			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("stepID %s not found", r.PathValue("id")), w, r, outdirInfo)
-			return
-		}
-
-		err = s.renderBuildView(w, r, tmpl, outdirInfo, map[string]any{
-			"stepID":        metric.StepID,
-			"digest":        metric.Digest,
-			"project":       r.FormValue("project"),
-			"reapiInstance": r.FormValue("reapi_instance"),
-		})
-		if err != nil {
-			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to render view: %v", err), w, r, outdirInfo)
-		}
-	})
-
-	outdirHandlers.HandleFunc("/{outroot}/{outsub}/builds/{rev}/steps/{id}/", func(w http.ResponseWriter, r *http.Request) {
-		outdirInfo, err := s.ensureOutdirForRequest(r)
-		if err != nil {
-			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
-			return
-		}
-		var metrics *buildMetrics
-		for _, m := range outdirInfo.metrics {
-			if m.rev == r.PathValue("rev") {
-				metrics = m
-				break
-			}
-		}
-		if metrics == nil {
-			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("no metrics found for request %s", r.URL), w, r, outdirInfo)
-			return
-		}
-
-		tmpl, err := s.loadView("_step.html")
-		if err != nil {
-			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to load view: %s", err), w, r, outdirInfo)
-			return
-		}
-
-		metric, ok := metrics.stepMetrics[r.PathValue("id")]
-		if !ok {
-			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("stepID %s not found", r.PathValue("id")), w, r, outdirInfo)
-			return
-		}
-
-		var asMap map[string]any
-		asJSON, err := json.Marshal(metric)
-		if err != nil {
-			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to marshal metrics: %v", err), w, r, outdirInfo)
-		}
-		err = json.Unmarshal(asJSON, &asMap)
-		if err != nil {
-			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to unmarshal metrics: %v", err), w, r, outdirInfo)
-		}
-
-		err = s.renderBuildView(w, r, tmpl, outdirInfo, map[string]any{
-			"step": asMap,
-		})
-		if err != nil {
-			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to render view: %v", err), w, r, outdirInfo)
-		}
-	})
-
-	outdirHandlers.HandleFunc("/{outroot}/{outsub}/builds/{rev}/steps/", func(w http.ResponseWriter, r *http.Request) {
-		outdirInfo, err := s.ensureOutdirForRequest(r)
-		if err != nil {
-			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
-			return
-		}
-		var metrics *buildMetrics
-		for _, m := range outdirInfo.metrics {
-			if m.rev == r.PathValue("rev") {
-				metrics = m
-				break
-			}
-		}
-		if metrics == nil {
-			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("no metrics found for request %s", r.URL), w, r, outdirInfo)
-			return
-		}
-
-		tmpl, err := s.loadView("_steps.html")
-		if err != nil {
-			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to load view: %s", err), w, r, outdirInfo)
-			return
-		}
-
-		actionsWanted := r.URL.Query()["action"]
-		rulesWanted := r.URL.Query()["rule"]
-		view := r.URL.Query().Get("view")
-		outputSearch := r.URL.Query().Get("q")
-
-		sortBy := "ready"
-		sortDescending := false
-		sortSupported := true
-		sortParam := r.URL.Query().Get("sort")
-		if sortParamRe.MatchString(sortParam) {
-			matches := sortParamRe.FindStringSubmatch(sortParam)
-			sortBy = string(matches[sortParamRe.SubexpIndex("sortBy")])
-			if string(matches[sortParamRe.SubexpIndex("order")]) == "Dsc" {
-				sortDescending = true
-			}
-		} else if len(sortParam) > 0 {
-			s.renderBuildViewError(http.StatusBadRequest, fmt.Sprintf("invalid sort param: %s", sortParam), w, r, outdirInfo)
-			return
-		}
-
-		var filteredSteps []build.StepMetric
-		switch view {
-		case "criticalPath":
-			sortSupported = false
-			// We assume the last step is on the critical path.
-			// Build the critical path backwards then reverse it.
-			critStepID := metrics.lastStepID
-			for {
-				if critStepID == "" {
-					break
-				}
-				step := metrics.stepMetrics[critStepID]
-				filteredSteps = append(filteredSteps, step)
-				// TODO(b/349287453): add some sort of error to indicate if prev step was not found
-				critStepID = step.PrevStepID
-			}
-			slices.Reverse(filteredSteps)
-		default:
-			for _, m := range metrics.stepMetrics {
-				if len(actionsWanted) > 0 && !slices.Contains(actionsWanted, m.Action) {
-					continue
-				}
-				if len(rulesWanted) > 0 && !slices.Contains(rulesWanted, m.Rule) {
-					continue
-				}
-				if outputSearch != "" && !strings.Contains(m.Output, outputSearch) {
-					continue
-				}
-				if view == "localOnly" && !m.IsLocal {
-					continue
-				}
-				filteredSteps = append(filteredSteps, m)
-			}
-			switch sortBy {
-			case "ready":
-				slices.SortFunc(filteredSteps, func(a, b build.StepMetric) int {
-					return cmp.Compare(a.Ready, b.Ready)
-				})
-			case "duration":
-				slices.SortFunc(filteredSteps, func(a, b build.StepMetric) int {
-					return cmp.Compare(a.Duration, b.Duration)
-				})
-			case "completion":
-				slices.SortFunc(filteredSteps, func(a, b build.StepMetric) int {
-					return cmp.Compare(a.Ready+a.Duration, b.Ready+b.Duration)
-				})
-			default:
-				s.renderBuildViewError(http.StatusBadRequest, fmt.Sprintf("unknown sort column: %s", sortBy), w, r, outdirInfo)
+				s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for %s: %v", r.URL, err), w, r, outdirInfo)
 				return
 			}
-			if sortDescending {
-				slices.Reverse(filteredSteps)
-			}
+			s.outdirs[abs] = outdirInfo
 		}
+		ctx := context.WithValue(r.Context(), "outdirInfo", outdirInfo)
 
-		itemsPerPage, err := strconv.Atoi(r.URL.Query().Get("items_per_page"))
-		if err != nil {
-			itemsPerPage = DefaultItemsPerPage
-		}
-		requestedPage, err := strconv.Atoi(r.URL.Query().Get("page"))
-		if err != nil {
-			requestedPage = 0
-		}
-		pageCount := len(filteredSteps) / itemsPerPage
-		if len(filteredSteps)%itemsPerPage > 0 {
-			pageCount++
-		}
-
-		pageFirst := 0
-		pageLast := pageCount - 1
-		pageIndex := max(0, min(requestedPage, pageLast))
-		pageNext := min(pageIndex+1, pageLast)
-		pagePrev := max(0, pageIndex-1)
-		itemsFirst := pageIndex * itemsPerPage
-		itemsLast := max(0, min(itemsFirst+itemsPerPage, len(filteredSteps)))
-		subset := filteredSteps[itemsFirst:itemsLast]
-
-		data := map[string]any{
-			"subset":           subset,
-			"outputSearch":     outputSearch,
-			"page":             requestedPage,
-			"pageIndex":        pageIndex,
-			"pageFirst":        pageFirst,
-			"pageNext":         pageNext,
-			"pagePrev":         pagePrev,
-			"pageLast":         pageLast,
-			"pageCount":        pageCount,
-			"itemFirstLogical": itemsFirst + 1,
-			"itemLastLogical":  itemsFirst + len(subset),
-			"itemsLen":         len(filteredSteps),
-			"actionCounts":     metrics.actionCounts,
-			"ruleCounts":       metrics.ruleCounts,
-			"buildDuration":    metrics.buildDuration,
-			"sortSupported":    sortSupported,
-		}
-		err = s.renderBuildView(w, r, tmpl, outdirInfo, data)
-		if err != nil {
-			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to render view: %v", err), w, r, outdirInfo)
-		}
+		// Manually strip prefix.
+		// (Can't strip patterns with net/http see https://github.com/golang/go/issues/64909)
+		http.StripPrefix(fmt.Sprintf("/%s/%s", outroot, outsub), outdirRouter).ServeHTTP(w, r.WithContext(ctx))
 	})
 
 	// Default catch-all handler.
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		// Redirect root to default outdir.
 		if r.URL.Path == "/" {
-			http.Redirect(w, r, fmt.Sprintf("/%s/%s/builds/latest/steps/", s.defaultOutdirParent, s.defaultOutdirBase), http.StatusTemporaryRedirect)
+			http.Redirect(w, r, fmt.Sprintf("/%s/%s/builds/latest/steps/", s.defaultOutdirRoot, s.defaultOutdirSub), http.StatusTemporaryRedirect)
 			return
 		}
 
-		// Delegate all other requests to outdir handlers.
-		// This is because outdir handlers start with a generic wildcard pattern "/{outroot}/...".
-		// We should give outdir handlers fallback for all paths that aren't matched by any other handler.
-		outdirHandlers.ServeHTTP(w, r)
+		// Delegate all other requests to the outdir handler.
+		outdirParser.ServeHTTP(w, r)
 	})
 
 	http.Handle("/css/", http.FileServerFS(s.templatesFS))
