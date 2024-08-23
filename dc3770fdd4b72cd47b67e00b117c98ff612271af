@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ae4375_8e3a4aa2",
+        "filename": "go/src/infra/build/siso/subcmd/webui/webui.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-23T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bb21f2f_a4ad1b45",
+      "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d775bf62_54300acf",
@@ -49,6 +67,24 @@
       "writtenOn": "2024-08-23T06:36:50Z",
       "side": 1,
       "message": "put mutex on top of group that it protects",
+      "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67fcf461_ca560057",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-23T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d775bf62_54300acf",
       "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca8ffd3f_8d61402c",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-23T06:50:04Z",
+      "side": 1,
+      "message": "Yeah, prefer ~ rather than showing full path to home dir",
+      "parentUuid": "f4fba3ee_53830b7c",
+      "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ce69ada_31730349",
@@ -83,6 +137,24 @@
       "writtenOn": "2024-08-23T06:36:50Z",
       "side": 1,
       "message": "better to write bytes.Buffer, and return data, not write to response writer?\n\nwhen error in template, it may writes partial response to wr.",
+      "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f768598_1c198f64",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-23T06:50:04Z",
+      "side": 1,
+      "message": "Added TODO, this CL is refactoring only",
+      "parentUuid": "4ce69ada_31730349",
       "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf8737db_bd576a74",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-23T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53b87622_175b90fd",
+      "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "502308d3_ac05bf91",
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "756f7215_a3459d9e",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-23T06:50:04Z",
+      "side": 1,
+      "message": "Added TODO, this CL is refactoring only",
+      "parentUuid": "502308d3_ac05bf91",
+      "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c692bbf7_ebec5748",
@@ -134,6 +242,24 @@
       "writtenOn": "2024-08-23T06:36:50Z",
       "side": 1,
       "message": "filepath.Join(s.defaultOutdirParent, \"*\") ?",
+      "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e45e8902_6803b6d2",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-23T06:50:04Z",
+      "side": 1,
+      "message": "Added TODO, this CL is refactoring only",
+      "parentUuid": "c692bbf7_ebec5748",
       "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
