@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82479836_3ea146a4",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-23T08:25:11Z",
+      "side": 1,
+      "message": "what case outsub contains \"/\" ?",
+      "revId": "e34fec3cb374a80c54a35e1ae0b77bfbb3027d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcfb372d_f21e4cc5",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-23T08:25:11Z",
+      "side": 1,
+      "message": "if after, ok :\u003d strings.CutPrefix(outdirShort, home); ok {\n   outdirShort \u003d filepath.Join(\"~\", after)\n}\n\n?",
+      "revId": "e34fec3cb374a80c54a35e1ae0b77bfbb3027d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd25d2f7_e5dfc549",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-23T08:25:11Z",
+      "side": 1,
+      "message": "I feel it\u0027s not good to pass data via ctx, especially outdirRouter just error if this data doesn\u0027t exist...",
+      "fixSuggestions": [
+        {
+          "fixId": "f736c187_3538caa0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/webui/serve.go",
+              "range": {
+                "startLine": 396,
+                "startChar": 0,
+                "endLine": 396,
+                "endChar": 0
+              },
+              "replacement": "\t\t// TODO(b/361703735): Move this to a separate file e.g. outdir_handlers.go.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e34fec3cb374a80c54a35e1ae0b77bfbb3027d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67accb9_12927fe7",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-23T08:25:11Z",
+      "side": 1,
+      "message": "need this?\n\nhttps://pkg.go.dev/net/http#hdr-Precedence\n\u003e If two or more patterns match a request, then the most specific pattern takes precedence",
+      "revId": "e34fec3cb374a80c54a35e1ae0b77bfbb3027d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
