@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb21f2f_a4ad1b45",
+        "filename": "go/src/infra/build/siso/subcmd/webui/webui.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-23T06:36:50Z",
+      "side": 1,
+      "message": "\\n",
+      "fixSuggestions": [
+        {
+          "fixId": "d9b396ad_88f5420c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/webui/webui.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "\t\tfmt.Fprintf(os.Stderr, \"failed to init server: %v\\n\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d775bf62_54300acf",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-23T06:36:50Z",
+      "side": 1,
+      "message": "put mutex on top of group that it protects",
+      "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4fba3ee_53830b7c",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-23T06:36:50Z",
+      "side": 1,
+      "message": "only replace ~/ prefix?\n\n(or do we need this?)",
+      "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce69ada_31730349",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-23T06:36:50Z",
+      "side": 1,
+      "message": "better to write bytes.Buffer, and return data, not write to response writer?\n\nwhen error in template, it may writes partial response to wr.",
+      "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b87622_175b90fd",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-23T06:36:50Z",
+      "side": 1,
+      "message": "return exported type?",
+      "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502308d3_ac05bf91",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-23T06:36:50Z",
+      "side": 1,
+      "message": "s.defaultOutdirParent \u003d\u003d \"\"\n?\n\nwhat case base contains \"/\" ?\nhow about on Windows?",
+      "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c692bbf7_ebec5748",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-23T06:36:50Z",
+      "side": 1,
+      "message": "filepath.Join(s.defaultOutdirParent, \"*\") ?",
+      "revId": "dc3770fdd4b72cd47b67e00b117c98ff612271af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
