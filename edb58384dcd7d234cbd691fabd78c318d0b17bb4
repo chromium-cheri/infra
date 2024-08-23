@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad0cea49_2b5e21fa",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-08-23T15:55:24Z",
+      "side": 1,
+      "message": "@rfindley@google.com Is it feasible to know now what the date would be? If so, I\u0027d like to write it down before checking this in.",
+      "range": {
+        "startLine": 307,
+        "startChar": 45,
+        "endLine": 307,
+        "endChar": 57
+      },
+      "revId": "edb58384dcd7d234cbd691fabd78c318d0b17bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
