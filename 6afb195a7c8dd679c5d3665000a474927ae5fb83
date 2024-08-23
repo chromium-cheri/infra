@@ -188,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1f5c0b_f3cb200e",
+        "filename": "go/src/infra/cros/botsregulator/internal/regulator/options.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-23T23:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f56ec3f9_b44686d2",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 75
+      },
+      "revId": "6afb195a7c8dd679c5d3665000a474927ae5fb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47631698_20b3f637",
