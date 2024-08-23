@@ -395,6 +395,20 @@ func getDUTDedicatedHardwareCost(ctx context.Context, m *ufspb.ChromeOSMachine, 
 
 		out = append(out, utils.MakeCostReportItem("servo cost", servoCost, servoCost, "dedicated"))
 	}
+
+	testbed, err := getAmortizedCostIndicatorValue(ctx, &indicatorAttribute{
+		ErrorHint:     "testbed cost",
+		IndicatorType: fleetcostpb.IndicatorType_INDICATOR_TYPE_TESTBED,
+		Primary:       pool,
+		Secondary:     "",
+		Tertiary:      "",
+		Location:      location,
+	}, true, forgiveMissingEntries)
+	if err != nil {
+		return nil, errors.Annotate(err, "testbed cost for %q %v", location.String(), forgiveMissingEntries).Err()
+	}
+	out = append(out, utils.MakeCostReportItem("testbed cost", testbed, testbed, "dedicated"))
+
 	return out, nil
 }
 
