@@ -40,6 +40,30 @@
       ],
       "revId": "38b7d5312459ec20562f4af58df5b7546eb53054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76398e1c_f67222ab",
+        "filename": "go/src/infra/chromeperf/pinpoint/assertions/assertions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-08-23T22:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7552c7da_d549ad3c",
+      "range": {
+        "startLine": 28,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 70
+      },
+      "revId": "38b7d5312459ec20562f4af58df5b7546eb53054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
