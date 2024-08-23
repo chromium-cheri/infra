@@ -16,6 +16,24 @@
       "message": "fyi:\n\nhttps://github.com/gliderlabs/ssh/compare/v0.3.5...v0.3.7",
       "revId": "3ef2455d3ff5ed64a73a98d905a8f97a994bd74d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43a84fe_ac0b74c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-08-23T06:57:13Z",
+      "side": 1,
+      "message": "Ah, thanks. That\u0027s a better URL to see the changes just for this module, because it also shows the individual commits.\n\nIt doesn\u0027t diff the changes introduced by indirect dependencies, though, so it would be difficult to catch someone sneaking in malicious code that way...\n\nStill, a good additional view of the change! Thanks!",
+      "parentUuid": "0f0f6097_024f4c9c",
+      "revId": "3ef2455d3ff5ed64a73a98d905a8f97a994bd74d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
