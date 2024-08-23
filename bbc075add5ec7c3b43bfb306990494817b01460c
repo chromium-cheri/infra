@@ -173,6 +173,30 @@
       },
       "revId": "bbc075add5ec7c3b43bfb306990494817b01460c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c695362e_5b846a36",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-08-23T08:27:10Z",
+      "side": 1,
+      "message": "Thanks, I have removed the `audio_` prefix.",
+      "parentUuid": "d1924586_7053b522",
+      "range": {
+        "startLine": 285,
+        "startChar": 16,
+        "endLine": 285,
+        "endChar": 37
+      },
+      "revId": "bbc075add5ec7c3b43bfb306990494817b01460c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
