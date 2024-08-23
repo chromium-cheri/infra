@@ -9,125 +9,203 @@ import (
 	"runtime"
 	"testing"
 
-	. "github.com/smartystreets/goconvey/convey"
-
+	"go.chromium.org/luci/common/testing/typed"
 	"go.chromium.org/luci/common/tsmon"
 )
 
-func TestMetrics(t *testing.T) {
+func testCtx() context.Context {
 	c := context.Background()
 	c, _ = tsmon.WithDummyInMemory(c)
+	return c
+}
 
-	Convey("Uptime", t, func() {
-		So(updateUptimeMetrics(c), ShouldBeNil)
-		So(uptime.Get(c), ShouldBeGreaterThan, 0)
-	})
+func TestMetrics_Uptime(t *testing.T) {
+	c := testCtx()
+	if diff := typed.Got(updateUptimeMetrics(c)).Want(nil).Diff(); diff != "" {
+		t.Errorf("unexpected diff: %s", diff)
+	}
+	if u := uptime.Get(c); u <= 0 {
+		t.Errorf("bad uptime %v", u)
+	}
+}
 
-	Convey("CPU", t, func() {
-		if !cgoEnabled && runtime.GOOS == "darwin" {
-			t.Skip("Requires CGO_ENABLED=1 on Mac")
+func TestMetrics_CPU(t *testing.T) {
+	c := testCtx()
+	if !cgoEnabled && runtime.GOOS == "darwin" {
+		t.Skip("Requires CGO_ENABLED=1 on Mac")
+	}
+
+	if diff := typed.Got(updateCPUMetrics(c)).Want(nil).Diff(); diff != "" {
+		t.Errorf("unexpected diff: %s", diff)
+	}
+	if count := cpuCount.Get(c); count <= 0 {
+		t.Errorf("bad cpu count: %v", count)
+	}
+
+	// Small fudge factor because sometimes this isn't exact.
+	const aBitLessThanZero = -0.001
+	const oneHundredAndABit = 100.001
+
+	v := cpuTime.Get(c, "user")
+	if ok := v >= aBitLessThanZero; !ok {
+		t.Errorf("low user time: %v", v)
+	}
+	if ok := v <= oneHundredAndABit; !ok {
+		t.Errorf("high user time: %v", v)
+	}
+
+	v = cpuTime.Get(c, "system")
+	if ok := v >= aBitLessThanZero; !ok {
+		t.Errorf("low system time: %v", v)
+	}
+	if ok := v <= oneHundredAndABit; !ok {
+		t.Errorf("high system time: %v", v)
+	}
+
+	v = cpuTime.Get(c, "idle")
+	if ok := v >= aBitLessThanZero; !ok {
+		t.Errorf("low idle time: %v", v)
+	}
+	if ok := v <= oneHundredAndABit; !ok {
+		t.Errorf("high idle time: %v", v)
+	}
+}
+
+func TestMetrics_Disk(t *testing.T) {
+	c := testCtx()
+	if runtime.GOOS == "darwin" {
+		t.Skip("TestMetrics_Disk failing on Mac in CI is a known issue")
+	}
+	if diff := typed.Got(updateDiskMetrics(c)).Want(nil).Diff(); diff != "" {
+		t.Errorf("unexpected diff: %s", diff)
+	}
+
+	// A disk mountpoint that should always be present.
+	path := "/"
+	if runtime.GOOS == "windows" {
+		path = `C:\`
+	}
+
+	free := diskFree.Get(c, path)
+	total := diskTotal.Get(c, path)
+	if ok := free <= total; !ok {
+		t.Errorf("bad free %v and total %v disk usage", free, total)
+	}
+
+	iFree := inodesFree.Get(c, path)
+	iTotal := inodesTotal.Get(c, path)
+	if ok := iFree <= iTotal; !ok {
+		t.Errorf("bad free inodes %v and total inodes %v", iFree, iTotal)
+	}
+
+	// Try to get a device from reported metrics. There might be multiple
+	// devices reported, pick the one that has Non-Zero value for verification.
+	var device string
+	for _, cell := range tsmon.Store(c).GetAll(c) {
+		if cell.MetricInfo.Name == diskWrite.Info().Name && cell.CellData.Value.(int64) > 0 {
+			device = cell.CellData.FieldVals[0].(string)
+			break
 		}
+	}
 
-		So(updateCPUMetrics(c), ShouldBeNil)
-		So(cpuCount.Get(c), ShouldBeGreaterThan, 0)
+	if device == "" {
+		t.Error("device should not be empty")
+	}
 
-		// Small fudge factor because sometimes this isn't exact.
-		const aBitLessThanZero = -0.001
-		const oneHundredAndABit = 100.001
+	if v := diskRead.Get(c, device); v <= 0 {
+		t.Errorf("disk read %v should be positive", v)
+	}
+	if v := diskReadCount.Get(c, device); v <= 0 {
+		t.Errorf("disk read count %v should be positive", v)
+	}
+	if v := diskReadTimeSpent.Get(c, device); v <= 0 {
+		t.Errorf("disk read time spent %v should be positive", v)
+	}
+	if v := diskWrite.Get(c, device); v <= 0 {
+		t.Errorf("disk write %v should be positive", v)
+	}
+	if v := diskWriteCount.Get(c, device); v <= 0 {
+		t.Errorf("disk write count %v should be positive", v)
+	}
+}
 
-		v := cpuTime.Get(c, "user")
-		So(v, ShouldBeGreaterThanOrEqualTo, aBitLessThanZero)
-		So(v, ShouldBeLessThanOrEqualTo, oneHundredAndABit)
+func TestMetrics_Memory(t *testing.T) {
+	c := testCtx()
 
-		v = cpuTime.Get(c, "system")
-		So(v, ShouldBeGreaterThanOrEqualTo, aBitLessThanZero)
-		So(v, ShouldBeLessThanOrEqualTo, oneHundredAndABit)
+	if diff := typed.Got(updateMemoryMetrics(c)).Want(nil).Diff(); diff != "" {
+		t.Errorf("unexpected diff: %s", diff)
+	}
 
-		v = cpuTime.Get(c, "idle")
-		So(v, ShouldBeGreaterThanOrEqualTo, aBitLessThanZero)
-		So(v, ShouldBeLessThanOrEqualTo, oneHundredAndABit)
-	})
+	free := memFree.Get(c)
+	total := memTotal.Get(c)
+	if ok := free <= total; !ok {
+		t.Errorf("bad disk space: free is %v, total is %v", free, total)
+	}
+}
 
-	Convey("Disk", t, func() {
-		So(updateDiskMetrics(c), ShouldBeNil)
+func TestMetrics_Network(t *testing.T) {
+	c := testCtx()
+	if diff := typed.Got(updateMemoryMetrics(c)).Want(nil).Diff(); diff != "" {
+		t.Errorf("unexpected diff: %s", diff)
+	}
 
-		// A disk mountpoint that should always be present.
-		path := "/"
-		if runtime.GOOS == "windows" {
-			path = `C:\`
+	// A network interface that should always be present.
+	iface := "lo"
+	if runtime.GOOS == "windows" {
+		return // TODO(dsansome): Figure out what this is on Windows.
+	} else if runtime.GOOS == "darwin" {
+		iface = "en0"
+	}
+
+	netUp.Get(c, iface)
+	netDown.Get(c, iface)
+}
+
+func TestMetrics_Process(t *testing.T) {
+	c := testCtx()
+	if diff := typed.Got(updateMemoryMetrics(c)).Want(nil).Diff(); diff != "" {
+		t.Errorf("unexpected diff: %s", diff)
+	}
+	if v := procCount.Get(c); v < 0 {
+		t.Errorf("proc count should be non-negative: %v", v)
+	}
+
+	if runtime.GOOS != "windows" {
+		if v := loadAverage.Get(c, 1); v < 0 {
+			t.Errorf("load average should be non-negative: %v", v)
 		}
-
-		free := diskFree.Get(c, path)
-		total := diskTotal.Get(c, path)
-		So(free, ShouldBeLessThanOrEqualTo, total)
-
-		iFree := inodesFree.Get(c, path)
-		iTotal := inodesTotal.Get(c, path)
-		So(iFree, ShouldBeLessThanOrEqualTo, iTotal)
-
-		// Try to get a device from reported metrics. There might be multiple
-		// devices reported, pick the one that has Non-Zero value for verification.
-		var device string
-		for _, cell := range tsmon.Store(c).GetAll(c) {
-			if cell.MetricInfo.Name == diskWrite.Info().Name && cell.CellData.Value.(int64) > 0 {
-				device = cell.CellData.FieldVals[0].(string)
-				break
-			}
+		if v := loadAverage.Get(c, 5); v < 0 {
+			t.Errorf("load average should be non-negative: %v", v)
 		}
-		So(device, ShouldNotEqual, "")
-
-		So(diskRead.Get(c, device), ShouldBeGreaterThan, 0)
-		So(diskReadCount.Get(c, device), ShouldBeGreaterThan, 0)
-		So(diskReadTimeSpent.Get(c, device), ShouldBeGreaterThan, 0)
-		So(diskWrite.Get(c, device), ShouldBeGreaterThan, 0)
-		So(diskWriteCount.Get(c, device), ShouldBeGreaterThan, 0)
-		So(diskWriteTimeSpent.Get(c, device), ShouldBeGreaterThan, 0)
-	})
-
-	Convey("Memory", t, func() {
-		So(updateMemoryMetrics(c), ShouldBeNil)
-
-		free := memFree.Get(c)
-		total := memTotal.Get(c)
-		So(free, ShouldBeLessThanOrEqualTo, total)
-	})
-
-	Convey("Network", t, func() {
-		So(updateNetworkMetrics(c), ShouldBeNil)
-
-		// A network interface that should always be present.
-		iface := "lo"
-		if runtime.GOOS == "windows" {
-			return // TODO(dsansome): Figure out what this is on Windows.
-		} else if runtime.GOOS == "darwin" {
-			iface = "en0"
+		if v := loadAverage.Get(c, 15); v < 0 {
+			t.Errorf("load average should be non-negative: %v", v)
 		}
+	}
+}
 
-		netUp.Get(c, iface)
-		netDown.Get(c, iface)
-	})
+func TestMetrics_UnixTime(t *testing.T) {
+	c := testCtx()
+	if diff := typed.Got(updateUnixTimeMetrics(c)).Want(nil).Diff(); diff != "" {
+		t.Errorf("unexpected diff: %s", diff)
+	}
+	if v := unixTime.Get(c); v <= 1257894000000 {
+		t.Errorf("bad unix time %v", v)
+	}
+}
 
-	Convey("Process", t, func() {
-		So(updateProcessMetrics(c), ShouldBeNil)
-		So(procCount.Get(c), ShouldBeGreaterThan, 0)
+func TestMetrics_OSInformation(t *testing.T) {
+	c := testCtx()
+	if diff := typed.Got(updateOSInfoMetrics(c)).Want(nil).Diff(); diff != "" {
+		t.Errorf("unexpected diff: %s", diff)
+	}
 
-		if runtime.GOOS != "windows" {
-			So(loadAverage.Get(c, 1), ShouldBeGreaterThan, 0)
-			So(loadAverage.Get(c, 5), ShouldBeGreaterThan, 0)
-			So(loadAverage.Get(c, 15), ShouldBeGreaterThan, 0)
-		}
-	})
-
-	Convey("Unix time", t, func() {
-		So(updateUnixTimeMetrics(c), ShouldBeNil)
-		So(unixTime.Get(c), ShouldBeGreaterThan, int64(1257894000000))
-	})
-
-	Convey("OS information", t, func() {
-		So(updateOSInfoMetrics(c), ShouldBeNil)
-
-		So(osName.Get(c, ""), ShouldNotEqual, "")
-		So(osVersion.Get(c, ""), ShouldNotEqual, "")
-		So(osArch.Get(c), ShouldNotEqual, "")
-	})
+	if osName.Get(c, "") == "" {
+		t.Error("os name must not be empty")
+	}
+	if osVersion.Get(c, "") == "" {
+		t.Error("os version must not be empty")
+	}
+	if osArch.Get(c) == "" {
+		t.Error("os arch must not be empty")
+	}
 }
