@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7552c7da_d549ad3c",
+        "filename": "go/src/infra/chromeperf/pinpoint/assertions/assertions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-23T22:13:04Z",
+      "side": 1,
+      "message": "nit: please use `comparison.Func[error]` - this will help folks navigating the docs.",
+      "range": {
+        "startLine": 28,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ef6aca3e_6dd07886",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/chromeperf/pinpoint/assertions/assertions.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "func ShouldBeStatusError(want codes.Code) comparison.Func[error] {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38b7d5312459ec20562f4af58df5b7546eb53054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
