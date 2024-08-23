@@ -33,6 +33,24 @@
       "message": "Suggest using channels here to control number of batches being processed simultaneously. That way you don\u0027t have to manage workerCounter\n\n\n```suggestion\nvar (\n\tmaxConcurrency          \u003d 500\n\tConcurrencySem \u003d make(chan struct{}, maxConcurrency) // Semaphore to control concurrency\n)\n```\n\n```\n// Processing batch inside for loop\n    ConcurrencySem \u003c- struct{}{}\n\tdefer func() { \u003c-gsHandlerConcurrencySem }()\n```",
       "revId": "740af369c796462453463505639077edde93cc40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a1f1a3_82043262",
+        "filename": "go/src/infra/cros/cmd/kron/run/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-08-23T17:13:55Z",
+      "side": 1,
+      "message": "Nice that\u0027s way more elegant! I just aded it in and tested it.",
+      "parentUuid": "2c8df30a_8a6be2cf",
+      "revId": "740af369c796462453463505639077edde93cc40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
