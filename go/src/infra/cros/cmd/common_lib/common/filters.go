@@ -19,27 +19,32 @@ import (
 )
 
 var (
-	TtcpContainerName          = "cros-ddd-filter" // ttcp-demo
-	LegacyHWContainerName      = "cros-legacy-hw-filter"
-	ProvisionContainerName     = "provision-filter"
-	TestFinderContainerName    = "cros-test-finder"
-	UseFlagFilterContainerName = "use_flag_filter"
+	TtcpContainerName             = "cros-ddd-filter" // ttcp-demo
+	LegacyHWContainerName         = "cros-legacy-hw-filter"
+	ProvisionContainerName        = "provision-filter"
+	TestFinderContainerName       = "cros-test-finder"
+	UseFlagFilterContainerName    = "use_flag_filter"
+	PreProcessFilterContainerName = "pre-process-filter"
 
 	hwPlaceHolder = "PLACEHOLDER"
 	// DefaultKarbonFilterNames defines Default karbon filters (SetDefaultFilters may add/remove)
-	DefaultKarbonFilterNames = []string{TestFinderContainerName, ProvisionContainerName, hwPlaceHolder, UseFlagFilterContainerName}
+	DefaultKarbonFilterNames = []string{TestFinderContainerName, ProvisionContainerName, hwPlaceHolder, UseFlagFilterContainerName, PreProcessFilterContainerName}
 
 	// DefaultKoffeeFilterNames defines Default koffee filters (SetDefaultFilters may add/remove)
 	DefaultKoffeeFilterNames = []string{}
 
 	// Default shas for backwards compatibility
-	defaultTTCPSha = "57486ffd9466cca130378e0953d515ae910df763f408b7c20e9635ab9e66ca89"
-	prodShas       = map[string]string{
-		TtcpContainerName: defaultTTCPSha}
+	defaultTTCPSha             = "57486ffd9466cca130378e0953d515ae910df763f408b7c20e9635ab9e66ca89"
+	defaultPreProcessFilterSha = "a6978667a0820cee78cf677a911a5b56a6c8224bea790a0cf20f432d832e1132"
+	prodShas                   = map[string]string{
+		TtcpContainerName:             defaultTTCPSha,
+		PreProcessFilterContainerName: defaultPreProcessFilterSha,
+	}
 
 	binaryLookup = map[string]string{
-		TtcpContainerName:       "solver_service",
-		TestFinderContainerName: "test_finder_filter",
+		TtcpContainerName:             "solver_service",
+		TestFinderContainerName:       "test_finder_filter",
+		PreProcessFilterContainerName: "pre-process-filter",
 	}
 )
 
