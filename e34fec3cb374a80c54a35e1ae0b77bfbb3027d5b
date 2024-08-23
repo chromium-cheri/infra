@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "836687d8_986333a0",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-23T08:44:07Z",
+      "side": 1,
+      "message": "Prefer error because this function is independent of server currently?\n\nDon\u0027t want to support out/a/b since this would make routing more complex",
+      "parentUuid": "82479836_3ea146a4",
+      "revId": "e34fec3cb374a80c54a35e1ae0b77bfbb3027d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcfb372d_f21e4cc5",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "454640c5_07d5dd47",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-23T08:44:07Z",
+      "side": 1,
+      "message": "Ah, then revert to old pattern use ctx to pass PathValue that was removed?",
+      "parentUuid": "fd25d2f7_e5dfc549",
+      "revId": "e34fec3cb374a80c54a35e1ae0b77bfbb3027d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c67accb9_12927fe7",
@@ -83,6 +119,24 @@
       "writtenOn": "2024-08-23T08:25:11Z",
       "side": 1,
       "message": "need this?\n\nhttps://pkg.go.dev/net/http#hdr-Precedence\n\u003e If two or more patterns match a request, then the most specific pattern takes precedence",
+      "revId": "e34fec3cb374a80c54a35e1ae0b77bfbb3027d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed76dbc_dffff0bc",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-23T08:44:07Z",
+      "side": 1,
+      "message": "F0823 17:39:08.592091   50816 main.go:147] panic: pattern \"/css/\" (registered at go/src/infra/build/siso/webui/serve.go:422) conflicts with pattern \"/{outroot}/{outsub}/\" (registered at go/src/infra/build/siso/webui/serve.go:401):\n    /css/ and /{outroot}/{outsub}/ both match some paths, like \"/css/outsub/\".\n    But neither is more specific than the other.\n    /css/ matches \"/css/\", but /{outroot}/{outsub}/ doesn\u0027t.\n    /{outroot}/{outsub}/ matches \"/outroot/outsub/\", but /css/ doesn\u0027t.\n    goroutine 1 [running]:\n    main.sisoMain.func2()",
+      "parentUuid": "c67accb9_12927fe7",
       "revId": "e34fec3cb374a80c54a35e1ae0b77bfbb3027d5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
