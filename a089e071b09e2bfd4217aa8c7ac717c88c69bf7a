@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea6f1d4_cdbbc0ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-08-23T17:45:01Z",
+      "side": 1,
+      "message": "This adds a new field to determine if its a prefix or hostname. This can be used as a proxy because gce-bots are usually represented by a prefix than a hostname.",
+      "revId": "a089e071b09e2bfd4217aa8c7ac717c88c69bf7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
