@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de375ce_602fc93f",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-26T04:31:22Z",
+      "side": 1,
+      "message": "Since you removed the use of pool in servo indicator, I think this also no longer needed.",
+      "range": {
+        "startLine": 374,
+        "startChar": 156,
+        "endLine": 374,
+        "endChar": 168
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c533d069_bb82ba7a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "\tdedicatedCost, err :\u003d getDUTDedicatedHardwareCost(ctx, m, servo, location, forgiveMissingEntries)\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+              "range": {
+                "startLine": 374,
+                "startChar": 0,
+                "endLine": 375,
+                "endChar": 0
+              },
+              "replacement": "func getDUTDedicatedHardwareCost(ctx context.Context, m *ufspb.ChromeOSMachine, servo *lab.Servo, location fleetcostpb.Location, forgiveMissingEntries bool) ([]*fleetcostpb.CostReportItem, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d62a22d79173f97a4bd8b1536c0fed15e531c96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
