@@ -25,7 +25,8 @@ var migrateSeenInfo cron.LastSeenConfig
 func main() {
 	mods := []module.Module{
 		scron.NewModuleFromFlags(),
-		cfgmodule.NewModule(&cfgmodule.ModuleOptions{ServiceHost: "luci-config.appspot.com"}),
+		cfgmodule.NewModule(&cfgmodule.ModuleOptions{LocalDir: "/usr/local/google/home/bniche/chromium/infra/go/src/infra/cros/botsregulator/cmd/botsregulator/"}),
+		// cfgmodule.NewModule(&cfgmodule.ModuleOptions{ServiceHost: "luci-config.appspot.com"}),
 	}
 
 	r := regulator.RegulatorOptions{}

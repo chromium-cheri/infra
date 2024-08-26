@@ -34,18 +34,22 @@ func NewRegulator(ctx context.Context, opts *RegulatorOptions) (*regulator, erro
 	if err != nil {
 		return nil, err
 	}
+	logging.Infof(ctx, "creating configHive")
 	ch, err := configHive(opts)
 	if err != nil {
 		return nil, err
 	}
+	logging.Infof(ctx, "creating NewProvider")
 	bc, err := provider.NewProviderFromEnv(ctx, opts.BPI)
-	if err != nil {
-		return nil, err
-	}
+	// if err != nil {
+	// 	return nil, err
+	// }
+	logging.Infof(ctx, "creating SwarmingClient")
 	sc, err := clients.NewSwarmingClient(ctx, opts.Swarming)
 	if err != nil {
 		return nil, err
 	}
+	logging.Infof(ctx, "creating NewUFSClient")
 	uc, err := clients.NewUFSClient(ctx, opts.UFS)
 	if err != nil {
 		return nil, err
@@ -108,6 +112,7 @@ func (r *regulator) BotConfigs() []string {
 
 // ListAllMachineLSEsByHive fetches machineLSEs from UFS by hive.
 func (r *regulator) ListAllMachineLSEsByHive(ctx context.Context, hive string) ([]*ufspb.MachineLSE, error) {
+	logging.Warningf(ctx, "############# list lse by hive: %v\n", hive)
 	ctx = clients.SetUFSNamespace(ctx, r.opts.Namespace)
 	filters := []string{fmt.Sprintf("hive=%s", hive)}
 	res, err := r.ufsClient.BatchListMachineLSEs(ctx, filters, 0, true, false)
@@ -118,6 +123,7 @@ func (r *regulator) ListAllMachineLSEsByHive(ctx context.Context, hive string) (
 	for i, p := range res {
 		lses[i] = p.(*ufspb.MachineLSE)
 	}
+	logging.Warningf(ctx, "############# list lse by hive: %v, lses: %v\n", hive, lses)
 	return lses, nil
 }
 
@@ -177,7 +183,7 @@ func (r *regulator) listRunningBots(ctx context.Context, botConfig, ufsZone stri
 			break
 		}
 	}
-	logging.Infof(ctx, "listRunningBots: botConfig: %s, ufsZone: %s, bots: %v\n", botConfig, ufsZone, len(bots))
+	logging.Warningf(ctx, "##############listRunningBots: botConfig: %s, ufsZone: %s, bots: %v\n", botConfig, ufsZone, len(bots))
 	return bots, nil
 }
 
@@ -206,6 +212,7 @@ func (r *regulator) ConsolidateAvailableDUTs(ctx context.Context, prefix string,
 		if seen {
 			// At least 1 DUT in the SU is in the lses which means the SU share the same cloudbot hive/prefix as lses
 			s := ufsUtil.RemovePrefix(su.GetName())
+			logging.Warningf(ctx, "dutInOtherHive dut: %v, prefix: %v, dutID: %v ", s, prefix, dutIDMap[s])
 			if dutInOtherHives(s, prefix, dutIDMap) {
 				// The SU is still running on other prefix/hive.
 				logging.Infof(ctx, "Scheduling Unit %s is still running on other hives; skipping", s)
@@ -219,6 +226,7 @@ func (r *regulator) ConsolidateAvailableDUTs(ctx context.Context, prefix string,
 			// The DUT is part of a scheduling unit.
 			continue
 		}
+		logging.Warningf(ctx, "dutInOtherHive dut: %v, prefix: %v, dutID: %v ", lse, prefix, dutIDMap[lse])
 		if dutInOtherHives(lse, prefix, dutIDMap) {
 			// The DUT is still running on other hives.
 			logging.Infof(ctx, "DUT %s is still running on other hives; skipping", lse)
@@ -244,7 +252,9 @@ func dutInOtherHives(dut, prefix string, dutIDMap map[string][]string) bool {
 
 // UpdateConfig is a wrapper around the current provider UpdateConfig method.
 func (r *regulator) UpdateConfig(ctx context.Context, hns []string, cfID string) error {
-	return r.bpiClient.UpdateConfig(ctx, hns, cfID)
+	logging.Warningf(ctx, "############# update hns:%v, cfID:%v\n", hns, cfID)
+	// return r.bpiClient.UpdateConfig(ctx, hns, cfID)
+	return nil
 }
 
 // DutMapFromBots return a map of DUT name from a list of Swarming bots.

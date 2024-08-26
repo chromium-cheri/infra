@@ -45,7 +45,10 @@ func Migrate(ctx context.Context, r *regulator.RegulatorOptions, l *LastSeenConf
 		return err
 	}
 	ms := m.ComputeNextMigrationState(ctx, bms, cs)
-	logging.Infof(ctx, "ms: %v", ms)
+	logging.Infof(ctx, "ms small: %v", ms.CloudbotsSmall)
+	logging.Infof(ctx, "ms large: %v", ms.CloudbotsLarge)
+	logging.Infof(ctx, "ms drone: %v", ms.Drone)
+	return nil
 	err = m.RunBatchUpdate(ctx, ms)
 	if err != nil {
 		return err

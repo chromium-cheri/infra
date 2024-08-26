@@ -59,7 +59,14 @@ func NewMigrator(ctx context.Context, r *regulator.RegulatorOptions) (*migrator,
 func (m *migrator) GetMigrationConfig(ctx context.Context) (*protos.Migration, error) {
 	logging.Infof(ctx, "fetching migration file: %s \n", migrationFile)
 	out := &protos.Migration{}
-	cfg, err := m.cfgClient.GetConfig(ctx, "services/${appid}", migrationFile, false)
+	cfg, err := m.cfgClient.GetConfig(ctx, "services/bots-regulator-dev", migrationFile, false)
+	// cfg, err := m.cfgClient.GetConfig(ctx, "projects/botsregulator", "/usr/local/google/home/bniche/chromium/infra/go/src/infra/cros/botsregulator/cmd/botsregulator/migration.cfg", false)
+	// cfg, err := m.cfgClient.GetConfig(ctx, "projects/botsregulator", "migration.cfg", false)
+	// cfg, err := m.cfgClient.GetConfig(ctx, "services/botsregulator", "migration.cfg", false)
+	// cfg, err := m.cfgClient.GetConfig(ctx, "services/${appid}", "/usr/local/google/home/bniche/chromium/infra/go/src/infra/cros/botsregulator/cmd/botsregulator/migration.cfg", false)
+	// cfg, err := m.cfgClient.GetConfig(ctx, "/usr/local/google/home/bniche/chromium/infra/go/src/infra/cros/botsregulator/cmd/botsregulator/migration.cfg", "/usr/local/google/home/bniche/chromium/infra/go/src/infra/cros/botsregulator/cmd/botsregulator/migration.cfg", false)
+	// cfg, err := m.cfgClient.GetConfig(ctx, "services/usr/local/google/home/bniche/chromium/infra/go/src/infra/cros/botsregulator/cmd/botsregulator", "migration.cfg", false)
+	// cfg, err := m.cfgClient.GetConfig(ctx, "services/./", "/usr/local/google/home/bniche/chromium/infra/go/src/infra/cros/botsregulator/cmd/botsregulator/migration.cfg", false)
 	if err != nil {
 		return nil, errors.Annotate(err, "could not fetch migration file").Err()
 	}
@@ -151,11 +158,13 @@ func (m *migrator) ComputeBoardModelToState(ctx context.Context, mcs []*ufspb.Ma
 				bms[key] = &migrationState{}
 			}
 			var h string
-			if lse.GetChromeosMachineLse().GetDeviceLse().GetLabstation() != nil {
+			if lse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetHostname() != "" {
 				h = lse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetHive()
 			} else {
 				h = lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetHive()
 			}
+			logging.Warningf(ctx, "DUT: %s, hive: %s ", stripped, h)
+
 			switch h {
 			case "cloudbots":
 				bms[key].CloudbotsSmall = append(bms[key].CloudbotsSmall, stripped)
