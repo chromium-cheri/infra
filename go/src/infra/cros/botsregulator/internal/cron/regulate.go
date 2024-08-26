@@ -55,7 +55,7 @@ func Regulate(ctx context.Context, opts *regulator.RegulatorOptions) error {
 			logging.Infof(ctx, "no lse found, exiting early")
 			continue
 		}
-		logging.Infof(ctx, "lses: %v\n", lses)
+		logging.Warningf(ctx, "lses: %v\n", lses)
 		ad := r.ConsolidateAvailableDUTs(ctx, c, dutIDMap, lses, sus)
 		logging.Infof(ctx, "available DUTs: %v\n", ad)
 		err = r.UpdateConfig(ctx, ad, c)

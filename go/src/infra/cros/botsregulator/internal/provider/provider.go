@@ -10,6 +10,7 @@ import (
 	"context"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 )
 
 // BPI is a generic Provider interface.
@@ -24,6 +25,7 @@ type BPI interface {
 func NewProviderFromEnv(ctx context.Context, host string) (BPI, error) {
 	var bc BPI
 	var err error
+	logging.Infof(ctx, "getEnv() = %v\n", getEnv())
 	switch getEnv() {
 	case gcp:
 		bc, err = NewGCEPClient(ctx, host)
