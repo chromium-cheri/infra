@@ -482,14 +482,34 @@ SPECS.update({
                 TppLib('infra/3pp/static_libs/openssl',
                        'version:2@1.1.1t.chromium.2')
             ],
+            default=False,
         ),
         SourceOrPrebuilt(
             'cryptography',
             '43.0.0',
             pyversions=['py3'],
+            patch_version='chromium.2',
             packaged=(),
-            patch_version='chromium.1',
-            default=False,
+            build_deps=BuildDependencies(
+                remote=[
+                    'setuptools >= 40.6.0',
+                    'wheel',
+                ],
+                local=[
+                    SourceOrPrebuilt(
+                        'cffi',
+                        '1.15.1',
+                        packaged=(),
+                        pyversions=['py3'],
+                        tpp_libs_cb=_CffiTppLibs,
+                        patch_version='chromium.2',
+                    )
+                ],
+            ),
+            tpp_libs_cb=lambda w: [
+                TppLib('infra/3pp/static_libs/openssl',
+                       'version:2@1.1.1t.chromium.2')
+            ],
         ),
         SourceOrPrebuilt(
             'debugpy',
