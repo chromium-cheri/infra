@@ -67,6 +67,24 @@
       "message": "Interesting the build is failing, Robbie do you have an idea of what might be wrong here? It says version not found but https://pypi.org/project/perfetto/ shows 0.8.0 as available?\n\nOtherwise I\u0027ll try to have a look next week when the holidays are over.",
       "revId": "9c99b3c3ae30d3d58775b56c8413844eae6eabfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c41181_87a755ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-08-26T07:36:34Z",
+      "side": 1,
+      "message": "`--only-binary\u003d:all:` seems to cause the failing lookup, not sure what that means though. Local installation seems to work with 3.11.",
+      "parentUuid": "9f29cb4f_6072f01b",
+      "revId": "9c99b3c3ae30d3d58775b56c8413844eae6eabfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
