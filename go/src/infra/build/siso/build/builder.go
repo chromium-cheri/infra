@@ -727,7 +727,7 @@ loop:
 		go func() {
 			time.Sleep(1 * time.Minute)
 			// expect siso process finishes before it runs
-			fmt.Fprintf(os.Stderr, "\nBUG: http://b/360963856 - siso didn't finish in %s after build finished \ndump all goroutines:\n", time.Since(finished))
+			fmt.Fprintf(os.Stderr, "\nBUG: http://b/360961799 - siso didn't finish in %s after build finished \nattach log from `siso report -C <dir>` to the bug if possible.\ndump all goroutines:\n", time.Since(finished))
 			err := pprof.Lookup("goroutine").WriteTo(os.Stderr, 1)
 			if err != nil {
 				fmt.Fprintf(os.Stderr, "failed to WriteTo: %v\n", err)
