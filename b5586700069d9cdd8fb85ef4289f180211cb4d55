@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d870ef_7d982f62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-26T04:33:26Z",
+      "side": 1,
+      "message": "SGTM % comment",
+      "revId": "b5586700069d9cdd8fb85ef4289f180211cb4d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d25573_8ec1b583",
+        "filename": "go/src/infra/cros/fleetcost/api/models/indicator.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-26T04:33:26Z",
+      "side": 1,
+      "message": "Can we add a comment to describe how this indicator will be used since it not as self-explanatory as other values.",
+      "fixSuggestions": [
+        {
+          "fixId": "e5d496c8_a7e8c496",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/api/models/indicator.proto",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "    // Testbed is a group of DUTs that are used for a specific purpose.\n    // For example, a testbed may be used for performance testing.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b5586700069d9cdd8fb85ef4289f180211cb4d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
