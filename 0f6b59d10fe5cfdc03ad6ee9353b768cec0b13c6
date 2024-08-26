@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "742cad7d_c2932b82",
+        "filename": "go/src/infra/cros/fleetcost/api/models/indicator.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-26T04:27:55Z",
+      "side": 1,
+      "message": "Any reason we cant use description for this? Assuming it is meant to be human readable.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "60911745_01f97048",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/api/models/indicator.proto",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0f6b59d10fe5cfdc03ad6ee9353b768cec0b13c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
