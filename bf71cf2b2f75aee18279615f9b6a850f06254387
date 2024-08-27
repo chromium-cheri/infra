@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8e82ca_b5529aac",
+        "filename": "go/src/infra/monitoring/sysmon/system/system_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-27T23:03:15Z",
+      "side": 1,
+      "message": "note to reviewer: this is the new skip - it\u0027s only skipping the remainder of this particular sub-test.",
+      "revId": "bf71cf2b2f75aee18279615f9b6a850f06254387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

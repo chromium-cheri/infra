@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f99b21_21fdb2fd",
+        "filename": "go/src/infra/monitoring/sysmon/system/system_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-27T23:03:15Z",
+      "side": 0,
+      "message": "note to reviewer: this was the bug - `t.Skip` is skipping all of the OUTER `TestMetrics` function under goconvey. Because goconvey always executes all suites serially, it also deterministically skipped ALL the other sub tests.",
+      "revId": "968b3089458b57bf00bbb3dabba65b604598749a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
