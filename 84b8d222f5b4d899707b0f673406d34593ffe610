@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04949d6_08a010e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-08-27T22:39:07Z",
+      "side": 1,
+      "message": "This will allow us to track the changes in hardware targeting in Kron configs. I\u0027m going to attach this to the config gen script in config-internal so that we can see how heavy changes are. Kinda like a SuiteManager Lite.",
+      "revId": "84b8d222f5b4d899707b0f673406d34593ffe610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
