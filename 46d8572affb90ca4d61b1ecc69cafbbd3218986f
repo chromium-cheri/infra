@@ -16,6 +16,24 @@
       "message": "What\u0027s the source of the duplicates?",
       "revId": "46d8572affb90ca4d61b1ecc69cafbbd3218986f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f840ff_f94fb663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-08-27T20:30:32Z",
+      "side": 1,
+      "message": "Root causing but not as urgently critical. I was surprised DM allowed the lease.",
+      "parentUuid": "5fbe5043_da1042b7",
+      "revId": "46d8572affb90ca4d61b1ecc69cafbbd3218986f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
