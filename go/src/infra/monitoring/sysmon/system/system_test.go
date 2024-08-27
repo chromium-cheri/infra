@@ -14,9 +14,14 @@ import (
 	"go.chromium.org/luci/common/tsmon"
 )
 
-func TestMetrics(t *testing.T) {
+func testCtx() context.Context {
 	c := context.Background()
 	c, _ = tsmon.WithDummyInMemory(c)
+	return c
+}
+
+func TestMetrics(t *testing.T) {
+	c := testCtx()
 
 	Convey("Uptime", t, func() {
 		So(updateUptimeMetrics(c), ShouldBeNil)
@@ -46,42 +51,6 @@ func TestMetrics(t *testing.T) {
 		v = cpuTime.Get(c, "idle")
 		So(v, ShouldBeGreaterThanOrEqualTo, aBitLessThanZero)
 		So(v, ShouldBeLessThanOrEqualTo, oneHundredAndABit)
-	})
-
-	Convey("Disk", t, func() {
-		So(updateDiskMetrics(c), ShouldBeNil)
-
-		// A disk mountpoint that should always be present.
-		path := "/"
-		if runtime.GOOS == "windows" {
-			path = `C:\`
-		}
-
-		free := diskFree.Get(c, path)
-		total := diskTotal.Get(c, path)
-		So(free, ShouldBeLessThanOrEqualTo, total)
-
-		iFree := inodesFree.Get(c, path)
-		iTotal := inodesTotal.Get(c, path)
-		So(iFree, ShouldBeLessThanOrEqualTo, iTotal)
-
-		// Try to get a device from reported metrics. There might be multiple
-		// devices reported, pick the one that has Non-Zero value for verification.
-		var device string
-		for _, cell := range tsmon.Store(c).GetAll(c) {
-			if cell.MetricInfo.Name == diskWrite.Info().Name && cell.CellData.Value.(int64) > 0 {
-				device = cell.CellData.FieldVals[0].(string)
-				break
-			}
-		}
-		So(device, ShouldNotEqual, "")
-
-		So(diskRead.Get(c, device), ShouldBeGreaterThan, 0)
-		So(diskReadCount.Get(c, device), ShouldBeGreaterThan, 0)
-		So(diskReadTimeSpent.Get(c, device), ShouldBeGreaterThan, 0)
-		So(diskWrite.Get(c, device), ShouldBeGreaterThan, 0)
-		So(diskWriteCount.Get(c, device), ShouldBeGreaterThan, 0)
-		So(diskWriteTimeSpent.Get(c, device), ShouldBeGreaterThan, 0)
 	})
 
 	Convey("Memory", t, func() {
@@ -129,5 +98,48 @@ func TestMetrics(t *testing.T) {
 		So(osName.Get(c, ""), ShouldNotEqual, "")
 		So(osVersion.Get(c, ""), ShouldNotEqual, "")
 		So(osArch.Get(c), ShouldNotEqual, "")
+	})
+}
+
+func TestMetrics_Disk(t *testing.T) {
+	if runtime.GOOS == "darwin" {
+		t.Skip("unsupported on Dariwn")
+	}
+
+	Convey("Disk", t, func() {
+		c := testCtx()
+		So(updateDiskMetrics(c), ShouldBeNil)
+
+		// A disk mountpoint that should always be present.
+		path := "/"
+		if runtime.GOOS == "windows" {
+			path = `C:\`
+		}
+
+		free := diskFree.Get(c, path)
+		total := diskTotal.Get(c, path)
+		So(free, ShouldBeLessThanOrEqualTo, total)
+
+		iFree := inodesFree.Get(c, path)
+		iTotal := inodesTotal.Get(c, path)
+		So(iFree, ShouldBeLessThanOrEqualTo, iTotal)
+
+		// Try to get a device from reported metrics. There might be multiple
+		// devices reported, pick the one that has Non-Zero value for verification.
+		var device string
+		for _, cell := range tsmon.Store(c).GetAll(c) {
+			if cell.MetricInfo.Name == diskWrite.Info().Name && cell.CellData.Value.(int64) > 0 {
+				device = cell.CellData.FieldVals[0].(string)
+				break
+			}
+		}
+		So(device, ShouldNotEqual, "")
+
+		So(diskRead.Get(c, device), ShouldBeGreaterThan, 0)
+		So(diskReadCount.Get(c, device), ShouldBeGreaterThan, 0)
+		So(diskReadTimeSpent.Get(c, device), ShouldBeGreaterThan, 0)
+		So(diskWrite.Get(c, device), ShouldBeGreaterThan, 0)
+		So(diskWriteCount.Get(c, device), ShouldBeGreaterThan, 0)
+		So(diskWriteTimeSpent.Get(c, device), ShouldBeGreaterThan, 0)
 	})
 }
