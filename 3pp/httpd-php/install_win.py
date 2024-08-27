@@ -361,7 +361,7 @@ def nmake_php(out_dir):
   print("completed php setup")
 
   print("completed building php library deps")
-  if os.environ.get("_3PP_PLATFORM") == "windows-arm64":
+  if os.environ.get("_3PP_PLATFORM", "").startswith("windows-"):
     unzip_tar_file(f"../php-{php_version}.tar.gz", f"php-{php_version}", "php",
                    ".")
     os.chdir("./php")
@@ -371,6 +371,9 @@ def nmake_php(out_dir):
     print("buildconf failed")
     return sys.exit(res)
   print("buildconf completed")
+  with open("configure.js", 'r') as file:
+      content = file.read()
+      print(content)
   os.system("configure --help")
 
   print("configure --help complete")
@@ -410,12 +413,14 @@ def main():
   init_directory = os.getcwd()
 
   unzip_tar_files()
+  print("unzipped tar files")
 
   add_mingw_to_path()
   add_awk_to_path()
+  print("added awk to path")
 
   delete_old_windows_compiler()
-  if os.environ.get("_3PP_PLATFORM") == "windows-arm64":
+  if os.environ.get("_3PP_PLATFORM", "").startswith("windows-"):
     remove_base("./httpd/srclib/apr/libapr.mak", "0x6EEC0000")
     remove_base("./httpd/srclib/apr-iconv/libapriconv.mak", "0x6EE50000")
     remove_base("./httpd/srclib/apr-util/libaprutil.mak", "0x6EE60000")
