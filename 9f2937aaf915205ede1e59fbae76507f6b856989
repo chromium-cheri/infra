@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d62d1bb_3974071d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-08-27T18:46:24Z",
+      "side": 1,
+      "message": "For the case not using publish, is it defaulting to False or null/empty?",
+      "revId": "9f2937aaf915205ede1e59fbae76507f6b856989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
