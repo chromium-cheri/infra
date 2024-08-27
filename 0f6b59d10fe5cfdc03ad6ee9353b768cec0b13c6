@@ -40,6 +40,30 @@
       ],
       "revId": "0f6b59d10fe5cfdc03ad6ee9353b768cec0b13c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd07191_4c91513c",
+        "filename": "go/src/infra/cros/fleetcost/api/models/indicator.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-08-27T18:08:59Z",
+      "side": 1,
+      "message": "The links are meant to be human readable, but I think extracting links to URLs specifically, rather than just having a blob of documentation is useful.\n\nDetails in chat.",
+      "parentUuid": "742cad7d_c2932b82",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "0f6b59d10fe5cfdc03ad6ee9353b768cec0b13c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
