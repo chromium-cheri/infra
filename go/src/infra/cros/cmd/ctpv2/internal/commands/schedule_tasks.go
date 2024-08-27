@@ -463,7 +463,7 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 		common.WriteAnyObjectToStepLog(ctx, step, result, "extracted result from trv2")
 
 		// Retry if qualifies
-		if buildReq.SuiteInfo.GetSuiteRequest().GetRetryCount() > int64(retryNum) {
+		if min(buildReq.SuiteInfo.GetSuiteRequest().GetRetryCount(), 1) > int64(retryNum) {
 			newBuildReq := cmd.RetryReqIfQualifies(ctx, trResult, step, buildReq)
 			if newBuildReq != nil && newBuildReq.ScheduleBuildRequest != nil {
 				logging.Infof(ctx, "total retry left after current retry: %d", buildReq.SuiteInfo.GetSuiteRequest().GetRetryCount()-int64(retryNum))
