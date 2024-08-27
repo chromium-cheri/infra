@@ -130,6 +130,30 @@
       ],
       "revId": "be51c551e9686d44a0fe83b311f0af125361d327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513efb70_cfbc63ca",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-27T07:32:45Z",
+      "side": 1,
+      "message": "I was thinking of using \"build router\" to refer to running builds, so it seems like build is an easily overloaded term and it\u0027d be better to avoid it altogether.",
+      "parentUuid": "e98ee0a4_b59c12a2",
+      "range": {
+        "startLine": 201,
+        "startChar": 22,
+        "endLine": 201,
+        "endChar": 34
+      },
+      "revId": "be51c551e9686d44a0fe83b311f0af125361d327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
