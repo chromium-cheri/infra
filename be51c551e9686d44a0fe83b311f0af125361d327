@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98ee0a4_b59c12a2",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-27T07:25:02Z",
+      "side": 1,
+      "message": "nit: would `buildRouter` be more a straightforward name for the handlers?",
+      "range": {
+        "startLine": 201,
+        "startChar": 22,
+        "endLine": 201,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7ab71fc6_934d1e92",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/webui/outdir_handlers.go",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "// buildRouter returns *http.ServeMux with handlers related to an outdir.\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/webui/outdir_handlers.go",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "func (s *WebuiServer) buildRouter() *http.ServeMux {\n\tbuildRouter :\u003d http.NewServeMux()\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/webui/outdir_handlers.go",
+              "range": {
+                "startLine": 204,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "\tbuildRouter.HandleFunc(\"/reload\", func(w http.ResponseWriter, r *http.Request) {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/webui/outdir_handlers.go",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 231,
+                "endChar": 0
+              },
+              "replacement": "\tbuildRouter.HandleFunc(\"/builds/{rev}/logs/\", func(w http.ResponseWriter, r *http.Request) {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/webui/outdir_handlers.go",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "\tbuildRouter.HandleFunc(\"/builds/{rev}/logs/{file}\", func(w http.ResponseWriter, r *http.Request) {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/webui/outdir_handlers.go",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": "\tbuildRouter.HandleFunc(\"/builds/{rev}/aggregates/\", func(w http.ResponseWriter, r *http.Request) {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/webui/outdir_handlers.go",
+              "range": {
+                "startLine": 364,
+                "startChar": 0,
+                "endLine": 365,
+                "endChar": 0
+              },
+              "replacement": "\tbuildRouter.HandleFunc(\"POST /builds/{rev}/steps/{id}/recall/\", func(w http.ResponseWriter, r *http.Request) {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/webui/outdir_handlers.go",
+              "range": {
+                "startLine": 406,
+                "startChar": 0,
+                "endLine": 407,
+                "endChar": 0
+              },
+              "replacement": "\tbuildRouter.HandleFunc(\"/builds/{rev}/steps/{id}/\", func(w http.ResponseWriter, r *http.Request) {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/webui/outdir_handlers.go",
+              "range": {
+                "startLine": 455,
+                "startChar": 0,
+                "endLine": 456,
+                "endChar": 0
+              },
+              "replacement": "\tbuildRouter.HandleFunc(\"/builds/{rev}/steps/\", func(w http.ResponseWriter, r *http.Request) {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/webui/outdir_handlers.go",
+              "range": {
+                "startLine": 601,
+                "startChar": 0,
+                "endLine": 602,
+                "endChar": 0
+              },
+              "replacement": "\treturn buildRouter\n"
+            }
+          ]
+        }
+      ],
+      "revId": "be51c551e9686d44a0fe83b311f0af125361d327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
