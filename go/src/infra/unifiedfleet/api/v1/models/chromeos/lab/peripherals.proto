@@ -243,4 +243,6 @@ message AudioLatencyToolkit {
 message AMTManager {
   // Hostname for the AMT management port.
   string hostname = 1;
+  // Password for the AMT manager.
+  string password = 2;
 }
