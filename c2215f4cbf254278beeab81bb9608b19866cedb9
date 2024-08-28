@@ -45,6 +45,30 @@
       },
       "revId": "c2215f4cbf254278beeab81bb9608b19866cedb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e864692_928a1105",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/get_cost_result_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-08-28T20:42:42Z",
+      "side": 1,
+      "message": "Yeah this function is pretty simple. A single failure should give us enough to debug stuff.",
+      "parentUuid": "d1b9fd73_98f4c7d1",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 18
+      },
+      "revId": "c2215f4cbf254278beeab81bb9608b19866cedb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
