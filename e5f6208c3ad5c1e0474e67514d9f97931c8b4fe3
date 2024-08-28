@@ -64,6 +64,30 @@
       },
       "revId": "e5f6208c3ad5c1e0474e67514d9f97931c8b4fe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e58453_1328a69a",
+        "filename": "go/src/infra/device_manager/internal/model/device_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-08-28T19:43:54Z",
+      "side": 1,
+      "message": "after that assertion you should be able to assert what string(labelBytes) looks like",
+      "parentUuid": "f8f3b238_00258158",
+      "range": {
+        "startLine": 680,
+        "startChar": 5,
+        "endLine": 680,
+        "endChar": 15
+      },
+      "revId": "e5f6208c3ad5c1e0474e67514d9f97931c8b4fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
