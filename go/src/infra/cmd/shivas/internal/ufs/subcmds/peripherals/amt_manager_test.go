@@ -7,7 +7,23 @@ package peripherals
 import (
 	"strings"
 	"testing"
+
+	"go.chromium.org/luci/common/errors"
 )
+
+type stubPasswordReader struct {
+	Password string
+}
+
+// Stubs out user inputted password.
+//
+// Set pr.Password to empty to return an error.
+func (pr stubPasswordReader) ReadPassword() (string, error) {
+	if pr.Password == "" {
+		return "", errors.New("failed to read password")
+	}
+	return pr.Password, nil
+}
 
 func TestAmtManager(t *testing.T) {
 	t.Parallel()
@@ -17,7 +33,7 @@ func TestAmtManager(t *testing.T) {
 			goodTests := []struct {
 				cmd *manageAmtManagerCmd
 			}{
-				{cmd: &manageAmtManagerCmd{dutName: "dut1", amtHostname: "192.168.231.123"}},
+				{cmd: &manageAmtManagerCmd{pr: stubPasswordReader{Password: "P@ssword1"}, dutName: "dut1", amtHostname: "192.168.231.123"}},
 			}
 			for _, tt := range goodTests {
 				err := tt.cmd.cleanAndValidateFlags()
@@ -33,24 +49,32 @@ func TestAmtManager(t *testing.T) {
 				want []string
 			}{
 				{
-					cmd:  &manageAmtManagerCmd{amtHostname: "192.168.231.123", mode: actionAdd},
+					cmd:  &manageAmtManagerCmd{pr: stubPasswordReader{Password: "P@ssword1"}, amtHostname: "192.168.231.123", mode: actionAdd},
 					want: []string{errDUTMissing},
 				},
 				{
-					cmd:  &manageAmtManagerCmd{dutName: " ", amtHostname: "192.168.231.123", mode: actionAdd},
+					cmd:  &manageAmtManagerCmd{pr: stubPasswordReader{Password: "P@ssword1"}, dutName: " ", amtHostname: "192.168.231.123", mode: actionAdd},
 					want: []string{errDUTMissing},
 				},
 				{
-					cmd:  &manageAmtManagerCmd{dutName: "dut", mode: actionAdd},
+					cmd:  &manageAmtManagerCmd{pr: stubPasswordReader{Password: "P@ssword1"}, dutName: "dut", mode: actionAdd},
 					want: []string{"'-amt-hostname' is required"},
 				},
 				{
-					cmd:  &manageAmtManagerCmd{dutName: "dut", amtHostname: " ", mode: actionAdd},
+					cmd:  &manageAmtManagerCmd{pr: stubPasswordReader{Password: "P@ssword1"}, dutName: "dut", amtHostname: " ", mode: actionAdd},
 					want: []string{"'-amt-hostname' is required"},
 				},
 				{
 					cmd:  &manageAmtManagerCmd{mode: actionDelete},
 					want: []string{errDUTMissing},
+				},
+				{
+					cmd:  &manageAmtManagerCmd{pr: stubPasswordReader{Password: ""}, dutName: "dut1", amtHostname: "192.168.231.123", mode: actionAdd},
+					want: []string{"failed to read password"},
+				},
+				{
+					cmd:  &manageAmtManagerCmd{pr: stubPasswordReader{Password: "P@ss word1"}, dutName: "dut1", amtHostname: "192.168.231.123", mode: actionAdd},
+					want: []string{"invalid characters in password"},
 				},
 			}
 			for _, tt := range errTests {
@@ -71,6 +95,7 @@ func TestAmtManager(t *testing.T) {
 	t.Run("add action", func(t *testing.T) {
 		// Valid case
 		cmd := &manageAmtManagerCmd{
+			pr:          stubPasswordReader{Password: "P@ssword1"},
 			dutName:     "dut",
 			amtHostname: "192.168.231.123",
 			mode:        actionAdd,
