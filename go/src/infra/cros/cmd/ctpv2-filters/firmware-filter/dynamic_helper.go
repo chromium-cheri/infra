@@ -107,12 +107,14 @@ func (DH *DynamicFirmwareProvisionHelper) newFirmwareInstallRequest() *interface
 		rw = newFirmwarePayload(FirmwareRw.WithIndex(DH.count).AsPlaceholder())
 	}
 
+	fwConfig := &gobuildapi.FirmwareConfig{
+		MainRoPayload: ro,
+		EcRoPayload:   ro,
+		MainRwPayload: rw,
+	}
+
 	fwProvisionMetadata, _ := anypb.New(&api.FirmwareProvisionInstallMetadata{
-		FirmwareConfig: &gobuildapi.FirmwareConfig{
-			MainRoPayload: ro,
-			EcRoPayload:   ro,
-			MainRwPayload: rw,
-		},
+		FirmwareConfig: fwConfig,
 	})
 	return &interfaces.ProvisionTaskInstallRequest{
 		StaticMetadata: fwProvisionMetadata,
