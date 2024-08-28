@@ -54,8 +54,11 @@ func getFlexAMTClient(info *execs.ExecInfo) (*amt.AMTClient, error) {
 	if hostname == "" {
 		return nil, errors.Reason("flex get AMT client: hostname is empty").Err()
 	}
-	// b/353671548: Store the AMT password somewhere else.
-	return amt.NewAMTClient(hostname, "admin", "P@ssword1"), nil
+	password := dut.GetChromeos().GetAmtManager().GetPassword()
+	if password == "" {
+		return nil, errors.Reason("flex get AMT client: password is empty").Err()
+	}
+	return amt.NewAMTClient(hostname, "admin", password), nil
 }
 
 func init() {
