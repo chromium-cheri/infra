@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bceb220_23d8d17f",
+        "filename": "go/src/infra/monitoring/sysmon/system/system_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-08-28T03:37:10Z",
+      "side": 1,
+      "message": "Better to move this outside of Convery?",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 9
+      },
+      "revId": "625d124063dc7917ea2ea4854928392049c2fb8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
