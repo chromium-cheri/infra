@@ -18,6 +18,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "67bac741_5181b54e",
+        "filename": "go/src/infra/monitoring/sysmon/system/fs_linux_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-08-28T16:08:59Z",
+      "side": 1,
+      "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nPlease fix.\n\nSorry I had a couple of questions, the godoc suggests using should.Equal with primitive types, is there a reason for Resemble/Match here? Also why the liberal use of assert.Loosely instead of That? I get that Loosely incorporates a cast.",
+      "parentUuid": "6332174b_85899b89",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "bf71cf2b2f75aee18279615f9b6a850f06254387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2a8e82ca_b5529aac",
@@ -31,6 +55,24 @@
       "writtenOn": "2024-08-27T23:03:15Z",
       "side": 1,
       "message": "note to reviewer: this is the new skip - it\u0027s only skipping the remainder of this particular sub-test.",
+      "revId": "bf71cf2b2f75aee18279615f9b6a850f06254387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45dbb85_872f55d2",
+        "filename": "go/src/infra/monitoring/sysmon/system/system_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2024-08-28T16:08:59Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "2a8e82ca_b5529aac",
       "revId": "bf71cf2b2f75aee18279615f9b6a850f06254387",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
