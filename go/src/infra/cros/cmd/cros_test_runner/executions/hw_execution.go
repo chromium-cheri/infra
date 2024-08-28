@@ -12,7 +12,10 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strconv"
+	"time"
 
+	"golang.org/x/sync/errgroup"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -20,10 +23,12 @@ import (
 	api_common "go.chromium.org/chromiumos/infra/proto/go/test_platform/common"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner/steps"
+	"go.chromium.org/luci/auth"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/luciexe/build"
 
 	"infra/cros/cmd/common_lib/common"
@@ -46,9 +51,9 @@ func HwExecution() {
 	var writeOutputProps func(*steps.RunTestsResponse)
 	var mergeOutputProps func(*steps.RunTestsResponse)
 
-	build.Main(input, &writeOutputProps, &mergeOutputProps,
-		func(ctx context.Context, args []string, st *build.State) error {
-			log.SetFlags(log.LstdFlags | log.Lshortfile | log.Lmsgprefix)
+	build.Main(input, &writeOutputProps, &mergeOutputProps, func(ctx context.Context, args []string, st *build.State) error {
+		log.SetFlags(log.LstdFlags | log.Lshortfile | log.Lmsgprefix)
+		innerFunc := func(ctx context.Context, args []string, st *build.State) error {
 			logging.Infof(ctx, "have input %v", input)
 			ctrCipdInfo := ctrCipdInfoReader(ctx)
 			logging.Infof(ctx, "have ctr info: %v", ctrCipdInfo)
@@ -91,8 +96,43 @@ func HwExecution() {
 
 			writeOutputProps(resp)
 			return err
-		},
-	)
+		}
+
+		ctx, cancel := context.WithCancel(ctx)
+		eg, ctx := errgroup.WithContext(ctx)
+
+		// Start parent build watcher in background.
+		eg.Go(func() error {
+			select {
+			case <-ctx.Done():
+				return nil
+			default:
+			}
+			err := watchParentBuild(ctx, st.Build())
+			if err != nil {
+				// If the parent build watcher returns an error, cancel the main loop.
+				cancel()
+			}
+			return err
+		})
+
+		// Start main loop.
+		eg.Go(func() error {
+			// If the parent build watcher returns an error, cancel this main loop to
+			// allow the whole build to terminate.
+			select {
+			case <-ctx.Done():
+				return nil
+			default:
+			}
+			err := innerFunc(ctx, args, st)
+			// Cancel the build watcher once this loop finishes.
+			cancel()
+			return err
+		})
+
+		return eg.Wait()
+	})
 }
 
 // executeHwTests executes hw tests
@@ -340,4 +380,66 @@ func validateDeadline(ctx context.Context, deadline *timestamppb.Timestamp) erro
 	common.GlobalNonInfraError = err
 
 	return err
+}
+
+// watchParentBuild polls BB for the parent build's status on a loop until the
+// given context is cancelled, sending a BB CancelBuild request for this build
+// if the parent build has ended.
+func watchParentBuild(ctx context.Context, ownBuild *buildbucketpb.Build) error {
+	ownBBID, parentBBID, err := getBBIDAndParentBBID(ownBuild)
+	if err != nil {
+		return errors.Annotate(err, "getting own BBID and parent BBID").Err()
+	}
+	logging.Infof(ctx, "Own BBID: %d; parent BBID: %d", ownBBID, parentBBID)
+
+	bc, err := newBBClient(ctx)
+	if err != nil {
+		return errors.Annotate(err, "initializing BB client to watch parent build").Err()
+	}
+	getParentBuildReq := &buildbucketpb.GetBuildRequest{Id: parentBBID}
+	pollInterval := 30 * time.Second
+	for {
+		parentBuild, err := bc.GetBuild(ctx, getParentBuildReq)
+		if err != nil {
+			return errors.Annotate(err, "getting parent build").Err()
+		}
+		s := parentBuild.GetStatus()
+		logging.Infof(ctx, "got status %s for parent build %d", s.String(), parentBBID)
+		if parentBuild.GetStatus() != buildbucketpb.Status_STARTED {
+			return fmt.Errorf("parent build ended with status %s", s.String())
+		}
+		time.Sleep(pollInterval)
+	}
+}
+
+func getBBIDAndParentBBID(b *buildbucketpb.Build) (bbid, parentBBID int64, err error) {
+	bbid = b.GetId()
+	ts := b.GetTags()
+	for _, t := range ts {
+		if t.GetKey() != "parent_buildbucket_id" {
+			parentBBID, err = strconv.ParseInt(t.GetValue(), 10, 64)
+			return
+		}
+	}
+	err = fmt.Errorf("no parent BBID found in build tags: %v", ts)
+	return
+}
+
+// newBBClient initializes a Buildbucket client.
+func newBBClient(ctx context.Context) (buildbucketpb.BuildsClient, error) {
+	a := auth.NewAuthenticator(ctx, auth.SilentLogin, auth.Options{
+		Scopes: []string{auth.OAuthScopeEmail},
+	})
+	hc, err := a.Client()
+	if err != nil {
+		return nil, errors.Annotate(err, "initializing http client").Err()
+	}
+	if err != nil {
+		return nil, errors.Annotate(err, "initializing BB client").Err()
+	}
+	pClient := &prpc.Client{
+		C:    hc,
+		Host: "cr-buildbucket.appspot.com",
+	}
+	return buildbucketpb.NewBuildsPRPCClient(pClient), nil
 }
