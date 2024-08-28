@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81bc491_cfb580ff",
+        "filename": "go/src/infra/device_manager/internal/model/device_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-08-28T19:35:58Z",
+      "side": 1,
+      "message": "what does this actual value look like? We should probably confirm it\u0027s something that\u0027s valid",
+      "range": {
+        "startLine": 680,
+        "startChar": 5,
+        "endLine": 680,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "65ef3318_6dd40865",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/model/device_test.go",
+              "range": {
+                "startLine": 680,
+                "startChar": 0,
+                "endLine": 681,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t`{\"label-test\":{\"Values\":[\"test-value-1\"]}}`,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e5f6208c3ad5c1e0474e67514d9f97931c8b4fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
