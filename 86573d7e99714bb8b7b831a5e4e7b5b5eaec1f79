@@ -16,6 +16,24 @@
       "message": "Is this already available?",
       "revId": "86573d7e99714bb8b7b831a5e4e7b5b5eaec1f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f871b2d7_325058f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-08-28T02:29:34Z",
+      "side": 1,
+      "message": "Yes, it shows up in Derek\u0027s experimental test run: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8738776404109914465/+/u/cros_test_runner/u/step/37/log/1\n\n```\n\"testHarness\": {\n   \"tradefed\": {}\n},\n```",
+      "parentUuid": "5d18d546_5a59bff9",
+      "revId": "86573d7e99714bb8b7b831a5e4e7b5b5eaec1f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
