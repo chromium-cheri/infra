@@ -52,6 +52,24 @@
       "parentUuid": "f871b2d7_325058f7",
       "revId": "86573d7e99714bb8b7b831a5e4e7b5b5eaec1f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37a4004_40a75a54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-08-28T03:16:29Z",
+      "side": 1,
+      "message": "Not sure about the impl details about the test execution in the experiments, but the results are already attached with the TF harness: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8738776404109914465/+/u/cros_test_runner/u/step/28/log/2\n\n@dbeckett@chromium.org Derek, can you provide more context about your experimental test runs?",
+      "parentUuid": "22d0caba_6be99b6d",
+      "revId": "86573d7e99714bb8b7b831a5e4e7b5b5eaec1f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
