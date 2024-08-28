@@ -100,26 +100,7 @@ func (d *Docker) MatchingHostPort(ctx context.Context, dockerPort string) (strin
 
 // Auth with docker registry so that pulling and stuff works.
 func (d *Docker) Auth(ctx context.Context) (err error) {
-	if d.TokenFile == "" {
-		log.Printf("no token was provided so skipping docker auth.")
-		return nil
-	}
-	if d.Registry == "" {
-		return errors.Reason("docker auth: failed").Err()
-	}
-
-	token, err := GCloudToken(ctx, d.TokenFile, false)
-	if err = auth(ctx, d.Registry, token); err != nil {
-		// If the login fails, force a full token regen.
-		token, err := GCloudToken(ctx, d.TokenFile, true)
-		if err != nil {
-			return errors.Annotate(err, "GCloudToken force").Err()
-		}
-		// Then try to auth again, and if THAT fails, err time.
-		if err = auth(ctx, d.Registry, token); err != nil {
-			return errors.Annotate(err, "docker auth").Err()
-		}
-	}
+	configureDockerToGcloudAuth(ctx, d.Registry)
 	return nil
 }
 
@@ -136,6 +117,19 @@ func auth(ctx context.Context, registry string, token string) error {
 	}
 	log.Printf("login successful!")
 	return nil
+}
+
+// configureDockerToGcloudAuth configures to gcloud and hence automates
+// the process of configuring Docker to authenticate with Artifact Registry
+func configureDockerToGcloudAuth(ctx context.Context, registry string) {
+	cmd := exec.Command("gcloud", "auth", "configure-docker", "us-docker.pkg.dev")
+	logStr := fmt.Sprintf("gcloud auth configure-docker %s", registry)
+	stdout, stderr, err := common.RunWithTimeoutSpecialLog(ctx, cmd, 1*time.Minute, true, logStr)
+	common.PrintToLog("configure docker to gcloud auth", stdout, stderr)
+	if err != nil {
+		log.Printf("failed configuring docker to gcloud auth %w", err)
+	}
+	log.Printf("configured docker to gcloud auth successfully!")
 }
 
 // Remove removes the containers with matched name.
