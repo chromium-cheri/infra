@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be349fd_bb3aadeb",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/export_for_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-28T20:36:43Z",
+      "side": 1,
+      "message": "cute",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "c2215f4cbf254278beeab81bb9608b19866cedb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b9fd73_98f4c7d1",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/get_cost_result_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-28T20:36:43Z",
+      "side": 1,
+      "message": "my only comment would be - is getting the boolean value from EntHasCostResult sufficient for debugging when/if this test fails?",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 18
+      },
+      "revId": "c2215f4cbf254278beeab81bb9608b19866cedb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
