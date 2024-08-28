@@ -6,9 +6,12 @@ package peripherals
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
+	"syscall"
 
 	"github.com/maruel/subcommands"
+	"golang.org/x/term"
 
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -23,6 +26,54 @@ import (
 	rpc "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/util"
 )
+
+// PasswordReader represents a password input from some data source.
+//
+// error is nil if a password was successfully read.
+type PasswordReader interface {
+	ReadPassword() (pw string, err error)
+}
+
+type StdInPasswordReader struct {
+}
+
+func (pr StdInPasswordReader) ReadPassword() (pw string, err error) {
+	bytePassword, err := term.ReadPassword(int(syscall.Stdin))
+	if err != nil {
+		return "", errors.New("failed to read password")
+	}
+	return string(bytePassword), nil
+}
+
+// IsValidPassword ensures a string is a valid CSME password [1]
+// that is, it should be between 8-32 characters long and
+// contain at least:
+//
+//   - one upper-case letter
+//
+//   - one lower-case letter
+//
+//   - one digit
+//
+//   - and one special character.
+//
+//     Additionally, we also check that the password *only* contains
+//     alphanumeric characters or symbols.
+//
+// [1]: https://www.intel.com/content/www/us/en/docs/active-management-technology/developer-guide/2021/intel-amt-basic-concepts.html#GUID-1B453671-5FB9-44F5-A4CD-CFF6473B9695
+func IsValidPassword(pw string) bool {
+	if len(pw) >= 8 && len(pw) <= 32 {
+		hasUpperCase := regexp.MustCompile(`[A-Z]`).MatchString
+		hasLowerCase := regexp.MustCompile(`[a-z]`).MatchString
+		hasDigit := regexp.MustCompile(`\d`).MatchString
+		hasSpecialChar := regexp.MustCompile(`[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]`).MatchString
+		if hasUpperCase(pw) && hasLowerCase(pw) && hasDigit(pw) && hasSpecialChar(pw) {
+			hasInvalidChar := regexp.MustCompile(`[^\w-._!"'#%&,:;<>=@{}~\$\(\)\*\+\/\\\?\[\]\^\|]+`)
+			return len(hasInvalidChar.FindAllString(pw, -1)) == 0
+		}
+	}
+	return false
+}
 
 var (
 	AddPeripheralAMTCmd    = amtManagerCmd(actionAdd)
@@ -54,6 +105,7 @@ type manageAmtManagerCmd struct {
 	authFlags   authcli.Flags
 	envFlags    site.EnvFlags
 	commonFlags site.CommonFlags
+	pr          PasswordReader
 
 	dutName     string
 	amtHostname string
@@ -73,6 +125,7 @@ func (c *manageAmtManagerCmd) Run(a subcommands.Application, args []string, env 
 
 // run implements the core logic for Run.
 func (c *manageAmtManagerCmd) run(a subcommands.Application, args []string, env subcommands.Env) error {
+	c.pr = new(StdInPasswordReader)
 	if err := c.cleanAndValidateFlags(); err != nil {
 		return err
 	}
@@ -130,7 +183,17 @@ func (c *manageAmtManagerCmd) cleanAndValidateFlags() error {
 		if c.amtHostname == "" {
 			errStrs = append(errStrs, "'-amt-hostname' is required")
 		}
-		c.amtObj = &lab.AMTManager{Hostname: c.amtHostname}
+
+		fmt.Println("Enter AMT password: ")
+		pw, err := c.pr.ReadPassword()
+		if err != nil {
+			errStrs = append(errStrs, err.Error())
+		}
+		if !IsValidPassword(pw) {
+			errStrs = append(errStrs, "invalid AMT password entered")
+		}
+
+		c.amtObj = &lab.AMTManager{Hostname: c.amtHostname, Password: pw}
 	case actionDelete:
 		c.amtObj = nil
 	default:
