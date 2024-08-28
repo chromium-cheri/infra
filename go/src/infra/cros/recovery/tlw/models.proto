@@ -810,6 +810,9 @@ message AMTManager {
   }
 
   State state = 2;
+
+  // Password for the AMT manager.
+  string password = 3;
 }
 
 // Camera holds info about camera of the DUT
