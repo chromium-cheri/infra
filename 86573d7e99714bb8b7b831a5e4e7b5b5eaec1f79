@@ -34,6 +34,24 @@
       "parentUuid": "5d18d546_5a59bff9",
       "revId": "86573d7e99714bb8b7b831a5e4e7b5b5eaec1f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d0caba_6be99b6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-08-28T03:09:43Z",
+      "side": 1,
+      "message": "Is the experimental running it wrapped or directly? Without the TF container? I thought direct TF is only available once Alex gets his container up? That\u0027s not the case?",
+      "parentUuid": "f871b2d7_325058f7",
+      "revId": "86573d7e99714bb8b7b831a5e4e7b5b5eaec1f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
