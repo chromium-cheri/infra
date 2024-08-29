@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d45496e5_fe794580",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-29T04:30:35Z",
+      "side": 1,
+      "message": "```suggestion\n\t\toutdirBaseURL :\u003d fmt.Sprintf(\"/%s/%s\", url.PathEscape(outdirInfo.outroot), url.PathEscape(outdirInfo.outsub))\n\t\tdata[\"outdirBaseURL\"] \u003d outdirBaseURL\n\t\tdata[\"outdirRevBaseURL\"] \u003d fmt.Sprintf(\"%s/builds/%s\", outdirBaseURL, rev)\n\t\tdata[\"outroot\"] \u003d outdirInfo.outroot\n```",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 0
+      },
+      "revId": "f9705c6cc58840596a3e074e8645354c4af5d4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b3d07a_c1c1857c",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-29T04:30:35Z",
+      "side": 1,
+      "message": "Why not use these context values to derive baseURL?",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 0
+      },
+      "revId": "f9705c6cc58840596a3e074e8645354c4af5d4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
