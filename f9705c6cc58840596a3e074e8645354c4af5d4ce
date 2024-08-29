@@ -117,6 +117,30 @@
       },
       "revId": "f9705c6cc58840596a3e074e8645354c4af5d4ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ba5e54_2eb57db8",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-29T06:21:59Z",
+      "side": 1,
+      "message": "Ah, not related.\n\nDeriving baseURL from outroot+outsub means baseURL must always be /outroot/outsub? If introducing other subrouters then this concept breaks?",
+      "parentUuid": "73b0b5ee_3ce3f8dd",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 0
+      },
+      "revId": "f9705c6cc58840596a3e074e8645354c4af5d4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
