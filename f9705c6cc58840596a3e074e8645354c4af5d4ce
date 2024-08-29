@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "779413aa_ff2c8669",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-29T05:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d45496e5_fe794580",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 0
+      },
+      "revId": "f9705c6cc58840596a3e074e8645354c4af5d4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7b3d07a_c1c1857c",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-29T04:30:35Z",
       "side": 1,
       "message": "Why not use these context values to derive baseURL?",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 0
+      },
+      "revId": "f9705c6cc58840596a3e074e8645354c4af5d4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc81bab_26587478",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-29T05:59:54Z",
+      "side": 1,
+      "message": "this func also reads outdirInfo.metrics, so I\u0027d prefer to do the refactor separately.\n\nI added a TODO.",
+      "parentUuid": "f7b3d07a_c1c1857c",
       "range": {
         "startLine": 252,
         "startChar": 0,
