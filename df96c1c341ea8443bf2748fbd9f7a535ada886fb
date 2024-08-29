@@ -141,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f5821d_ac6a603e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-29T20:40:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f25c9703_c151a091",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 55
+      },
+      "revId": "df96c1c341ea8443bf2748fbd9f7a535ada886fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4a4d0f5_c5e1a34f",
@@ -253,6 +277,30 @@
       "side": 1,
       "message": "I think either enum or string works here. We used string because in the future there will be another method to detect the type of beamforming, we think that the cli(`cras` audio team cli) can provide values here. If it\u0027s enum we may need to update when there are new beamforming values.\n\nDo you think we should use enum too? But I wonder if its possible to change them to enum given that most of the proto has been checked in...",
       "parentUuid": "87b8bfb6_88752899",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 53
+      },
+      "revId": "df96c1c341ea8443bf2748fbd9f7a535ada886fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0585ee4d_b5308b46",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-29T20:40:26Z",
+      "side": 1,
+      "message": "I think it\u0027s depends on what the expected future behavior is:\n* If you want to store value from CLI output directly to `Beamforming` and the value may change from time to time, then use string makes sense.\n* If you still plan to cast to a hardcoded string value based on CLI output(like what you do right now), then I think enum fit here.",
+      "parentUuid": "11261fea_b1c0ffc2",
       "range": {
         "startLine": 162,
         "startChar": 0,

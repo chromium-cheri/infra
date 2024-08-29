@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d33de9_b285099e",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 3907,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-08-29T20:40:26Z",
+      "side": 1,
+      "message": "One more question, does this applies to all ChromeOS DUTs or only certain group(pool) of DUTs in hight touch lab?",
+      "revId": "e340c31382518d494fcadf73e3d89b63f34c415d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
