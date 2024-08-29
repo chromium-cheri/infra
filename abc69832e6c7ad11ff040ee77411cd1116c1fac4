@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001ad1e1_59a96dc7",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-08-29T22:13:11Z",
+      "side": 1,
+      "message": "We should only compare schedulablelabels and IsActive in this function, since the other three values are hardcoded. Maybe rename to `areLabelsOrActiveStateDifferent` or something like that?\n\nIf we always compare all fields i think we end up making more updates to the DB than necessary.",
+      "range": {
+        "startLine": 335,
+        "startChar": 5,
+        "endLine": 335,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d580ab93_79797dd0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+              "range": {
+                "startLine": 280,
+                "startChar": 0,
+                "endLine": 281,
+                "endChar": 0
+              },
+              "replacement": "\tif !errors.Is(err, model.ErrDeviceNotFound) \u0026\u0026 !areLabelsOrActiveStateDifferent(ctx, dbDevice, deviceModel) {\n"
+            },
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+              "range": {
+                "startLine": 334,
+                "startChar": 0,
+                "endLine": 336,
+                "endChar": 0
+              },
+              "replacement": "// areLabelsOrActiveStateDifferent checks if a Device is different from another.\nfunc areLabelsOrActiveStateDifferent(ctx context.Context, d1, d2 model.Device) bool {\n"
+            },
+            {
+              "path": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+              "range": {
+                "startLine": 341,
+                "startChar": 0,
+                "endLine": 349,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "abc69832e6c7ad11ff040ee77411cd1116c1fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
