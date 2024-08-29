@@ -189,6 +189,30 @@
       },
       "revId": "f9705c6cc58840596a3e074e8645354c4af5d4ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48f9f81_68178e6d",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-08-29T07:22:50Z",
+      "side": 1,
+      "message": "Thinking about this more, I\u0027m more willing to budge on (2) because all URLs in the codebase currently have the same baseURL of outroot/outsub, so we don\u0027t really \"need\" to support other base URLs right now.\n\nI still think (1) is a problem though.",
+      "parentUuid": "959378fa_9024174c",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 0
+      },
+      "revId": "f9705c6cc58840596a3e074e8645354c4af5d4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
