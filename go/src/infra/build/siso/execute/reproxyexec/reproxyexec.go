@@ -415,12 +415,18 @@ func resultErr(response *ppb.RunResponse) error {
 	if response.GetResult() == nil {
 		return errors.New("no result")
 	}
-	if response.GetResult().ExitCode == 0 {
-		return nil
+	st := response.GetResult().GetStatus()
+	switch st {
+	case cpb.CommandResultStatus_SUCCESS, cpb.CommandResultStatus_CACHE_HIT:
+		if response.GetResult().ExitCode == 0 {
+			return nil
+		}
+	case cpb.CommandResultStatus_NON_ZERO_EXIT:
+		return execute.ExitError{
+			ExitCode: int(response.GetResult().GetExitCode()),
+		}
 	}
-	return execute.ExitError{
-		ExitCode: int(response.GetResult().GetExitCode()),
-	}
+	return fmt.Errorf("reproxy error %v: exit=%d: %s", st, response.GetResult().GetExitCode(), response.GetResult().GetMsg())
 }
 
 // reproxyOutputsDataSource implements fs.DataStore for Reproxy's outputs.
