@@ -16,6 +16,30 @@
       "message": "PTAL fixed broken redirects in outdir_handlers.go as well",
       "revId": "8d39e64fa3576b928d57b353132376f80034213f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f219767f_7624dc5a",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-29T06:14:02Z",
+      "side": 1,
+      "message": "\u003e ST1003: const CurrentBaseUrlContextKey should be CurrentBaseURLContextKey\n\nPlease fix.",
+      "parentUuid": "67511043_8d478ea7",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "8d39e64fa3576b928d57b353132376f80034213f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
