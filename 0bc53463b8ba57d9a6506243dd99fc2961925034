@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b88d3d_4304f663",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-29T01:04:24Z",
+      "side": 1,
+      "message": "Looking at Reclient\u0027s authentication issues, users aren\u0027t really sure what to do for which environment. So, it\u0027s better to have a document.\nI filed http://b/362844984 for the document for authentication.",
+      "range": {
+        "startLine": 74,
+        "startChar": 31,
+        "endLine": 74,
+        "endChar": 99
+      },
+      "revId": "0bc53463b8ba57d9a6506243dd99fc2961925034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
