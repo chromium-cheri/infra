@@ -251,7 +251,8 @@ func upsertDeviceData(ctx context.Context, queue <-chan struct{}, wg *sync.WaitG
 		wg.Done()
 	}()
 
-	// DeviceState will be clobbered by SQL COALESCE statement in UpsertDevice.
+	// DeviceState will be clobbered by SQL COALESCE statement in
+	// UpsertDeviceFromUFS.
 	deviceModel := model.Device{
 		ID:          ufsUtil.RemovePrefix(name),
 		DeviceType:  "DEVICE_TYPE_PHYSICAL",
@@ -283,7 +284,7 @@ func upsertDeviceData(ctx context.Context, queue <-chan struct{}, wg *sync.WaitG
 
 	// Either Device was not found and is new or it is different
 	logging.Debugf(ctx, "Found changes for Device %s. Upserting to DB", deviceModel.ID)
-	err = model.UpsertDevice(ctx, serviceClients.DBClient.Conn, deviceModel)
+	err = model.UpsertDeviceFromUFS(ctx, serviceClients.DBClient.Conn, deviceModel)
 	if err != nil {
 		logging.Errorf(ctx, "Failed to upsert Device %s: %s", deviceModel.ID, err)
 		upsertDeviceErrN++
