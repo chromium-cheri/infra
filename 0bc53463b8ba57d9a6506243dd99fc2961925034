@@ -46,6 +46,30 @@
       },
       "revId": "0bc53463b8ba57d9a6506243dd99fc2961925034",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "090c4674_a9f2c564",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-29T01:19:07Z",
+      "side": 1,
+      "message": "\u003e gcloud auth login\n\nIs it better to use `gcloud auth login --update-adc`?\nhttps://chromium.googlesource.com/chromium/src/+/main/docs/linux/build_instructions.md#use-reclient",
+      "parentUuid": "f7e07570_77ce2c9b",
+      "range": {
+        "startLine": 74,
+        "startChar": 31,
+        "endLine": 74,
+        "endChar": 99
+      },
+      "revId": "0bc53463b8ba57d9a6506243dd99fc2961925034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
