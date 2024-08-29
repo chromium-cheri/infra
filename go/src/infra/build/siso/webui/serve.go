@@ -31,6 +31,8 @@ var content embed.FS
 
 type webuiContextKey string
 
+const CurrentBaseUrlContextKey = webuiContextKey("currentBaseURL")
+
 var (
 	templates     = make(map[string]*template.Template)
 	baseFunctions = template.FuncMap{
@@ -119,6 +121,9 @@ func (s *WebuiServer) loadView(view string) (*template.Template, error) {
 // renderBuildView renders a build-related view.
 // TODO(b/361703735): return data instead of write to response writer? https://chromium-review.googlesource.com/c/infra/infra/+/5803123/comment/4ce69ada_31730349/
 func (s *WebuiServer) renderBuildView(wr http.ResponseWriter, r *http.Request, tmpl *template.Template, outdirInfo *outdirInfo, data map[string]any) error {
+	if currentBaseURL, ok := r.Context().Value(CurrentBaseUrlContextKey).(string); ok {
+		data["currentBaseURL"] = currentBaseURL
+	}
 	// TODO(b/361461051): refactor rev so that it's not required as part of rendering pages in general.
 	rev := r.PathValue("rev")
 	if rev == "" {
@@ -129,7 +134,8 @@ func (s *WebuiServer) renderBuildView(wr http.ResponseWriter, r *http.Request, t
 	data["currentURL"] = r.URL
 	data["currentRev"] = rev
 	if outdirInfo != nil {
-		data["prefix"] = fmt.Sprintf("/%s/%s/builds/%s", url.PathEscape(outdirInfo.outroot), url.PathEscape(outdirInfo.outsub), rev)
+		data["outdirBaseURL"] = fmt.Sprintf("/%s/%s", url.PathEscape(outdirInfo.outroot), url.PathEscape(outdirInfo.outsub))
+		data["outdirRevBaseURL"] = fmt.Sprintf("/%s/%s/builds/%s", url.PathEscape(outdirInfo.outroot), url.PathEscape(outdirInfo.outsub), rev)
 		data["outroot"] = outdirInfo.outroot
 		data["outsub"] = outdirInfo.outsub
 		outdirShort := outdirInfo.path
@@ -241,12 +247,14 @@ func (s *WebuiServer) Serve() int {
 	outdirParser.HandleFunc("/{outroot}/{outsub}/", func(w http.ResponseWriter, r *http.Request) {
 		outroot := r.PathValue("outroot")
 		outsub := r.PathValue("outsub")
+		baseURL := fmt.Sprintf("/%s/%s", outroot, outsub)
 		ctx := r.Context()
 		ctx = context.WithValue(ctx, OutrootContextKey, outroot)
 		ctx = context.WithValue(ctx, OutsubContextKey, outsub)
+		ctx = context.WithValue(ctx, CurrentBaseUrlContextKey, baseURL)
 		// Manually strip prefix.
 		// (Can't strip patterns with net/http see https://github.com/golang/go/issues/64909)
-		http.StripPrefix(fmt.Sprintf("/%s/%s", outroot, outsub), outdirRouter).ServeHTTP(w, r.WithContext(ctx))
+		http.StripPrefix(baseURL, outdirRouter).ServeHTTP(w, r.WithContext(ctx))
 	})
 
 	// Default catch-all handler.
