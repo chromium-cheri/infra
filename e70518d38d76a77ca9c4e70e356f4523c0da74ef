@@ -33,6 +33,52 @@
       "message": "I ran the script and import ordering isn\u0027t being fixed by the tool. i think gerrit might be bugged here",
       "revId": "e70518d38d76a77ca9c4e70e356f4523c0da74ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c76e872_dcad530c",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-08-30T21:13:59Z",
+      "side": 1,
+      "message": "move this to common_lib",
+      "range": {
+        "startLine": 235,
+        "startChar": 5,
+        "endLine": 235,
+        "endChar": 25
+      },
+      "revId": "e70518d38d76a77ca9c4e70e356f4523c0da74ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e325fc2a_cfb2f3f5",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-08-30T21:13:59Z",
+      "side": 1,
+      "message": "move the new code inside this",
+      "range": {
+        "startLine": 362,
+        "startChar": 4,
+        "endLine": 362,
+        "endChar": 56
+      },
+      "revId": "e70518d38d76a77ca9c4e70e356f4523c0da74ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
