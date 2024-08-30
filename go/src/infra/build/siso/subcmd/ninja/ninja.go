@@ -1365,23 +1365,28 @@ func defaultCacheDir() string {
 }
 
 func doBuild(ctx context.Context, graph *ninjabuild.Graph, bopts build.Options, nopts runNinjaOpts, args ...string) (stats build.Stats, err error) {
-	clog.Infof(ctx, "rebuild manifest")
-	mfbopts := bopts
-	mfbopts.Clobber = false
-	mfbopts.Prepare = false
-	mfbopts.RebuildManifest = graph.Filename()
-	mfb, err := build.New(ctx, graph, mfbopts)
+	_, err = graph.Targets(ctx, graph.Filename())
 	if err != nil {
-		return stats, err
-	}
+		clog.Warningf(ctx, "don't rebuild manifest: no target for %s: %v", graph.Filename(), err)
+	} else {
+		clog.Infof(ctx, "rebuild manifest")
+		mfbopts := bopts
+		mfbopts.Clobber = false
+		mfbopts.Prepare = false
+		mfbopts.RebuildManifest = graph.Filename()
+		mfb, err := build.New(ctx, graph, mfbopts)
+		if err != nil {
+			return stats, err
+		}
 
-	err = mfb.Build(ctx, "rebuild manifest", graph.Filename())
-	cerr := mfb.Close()
-	if cerr != nil {
-		return stats, fmt.Errorf("failed to close builder: %w", cerr)
-	}
-	if err != nil {
-		return stats, err
+		err = mfb.Build(ctx, "rebuild manifest", graph.Filename())
+		cerr := mfb.Close()
+		if cerr != nil {
+			return stats, fmt.Errorf("failed to close builder: %w", cerr)
+		}
+		if err != nil {
+			return stats, err
+		}
 	}
 
 	if bopts.ResultstoreUploader != nil {
