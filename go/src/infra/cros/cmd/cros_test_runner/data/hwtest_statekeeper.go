@@ -83,6 +83,9 @@ type HwTestStateKeeper struct {
 	TestArgs      *testapi.AutotestExecutionMetadata
 	TestResponses *testapi.CrosTestResponse
 
+	// Post process related
+	PostProcessSrcDir string
+
 	// Publish related
 	GcsURL              string
 	TesthausURL         string

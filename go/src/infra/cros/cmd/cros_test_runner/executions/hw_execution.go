@@ -176,6 +176,7 @@ func executeHwTests(
 	sk.CommonConfig = commonConfig
 	sk.Ctr = ctr
 	sk.DockerKeyFileLocation = dockerKeyFile
+	sk.PostProcessSrcDir = os.Getenv("TEMPDIR")
 	sk.GcsPublishSrcDir = os.Getenv("TEMPDIR")
 	sk.CpconPublishSrcDir = os.Getenv("TEMPDIR")
 	sk.RdbPublishSrcDir = os.Getenv("TEMPDIR")
@@ -271,6 +272,7 @@ func executeHwTestsV2(
 	sk.CftTestRequest = cft
 	sk.Ctr = ctr
 	sk.DockerKeyFileLocation = dockerKeyFile
+	sk.PostProcessSrcDir = os.Getenv("TEMPDIR")
 	sk.GcsPublishSrcDir = os.Getenv("TEMPDIR")
 	sk.CpconPublishSrcDir = os.Getenv("TEMPDIR")
 	sk.RdbPublishSrcDir = os.Getenv("TEMPDIR")

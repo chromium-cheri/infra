@@ -34,6 +34,7 @@ func LocalExecution(sk *data.LocalTestStateKeeper, ctrCipdVersion, pathToCipdBin
 		logCfg.DumpStepsToFolder(common.GlobalTempDir)
 	}()
 
+	sk.PostProcessSrcDir = common.GlobalTempDir
 	sk.GcsPublishSrcDir = common.GlobalTempDir
 	sk.CpconPublishSrcDir = common.GlobalTempDir
 	sk.RdbPublishSrcDir = common.GlobalTempDir
