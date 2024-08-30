@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e38207_7b4bd5c1",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-08-30T06:12:02Z",
+      "side": 1,
+      "message": "I prefer to prepend `http://`.",
+      "range": {
+        "startLine": 449,
+        "startChar": 79,
+        "endLine": 449,
+        "endChar": 80
+      },
+      "revId": "0c446d2d15a0f35f438d266672d3edb3da7e7692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
