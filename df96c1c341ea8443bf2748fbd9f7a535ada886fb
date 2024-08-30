@@ -333,6 +333,30 @@
       },
       "revId": "df96c1c341ea8443bf2748fbd9f7a535ada886fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e789f6f_1c38a7cc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-30T13:29:11Z",
+      "side": 1,
+      "message": "let keep string as it easy to update in this cases and that seem like the name of company who produce the chip.",
+      "parentUuid": "af8d1584_f67035c8",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 53
+      },
+      "revId": "df96c1c341ea8443bf2748fbd9f7a535ada886fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
