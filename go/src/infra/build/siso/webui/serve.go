@@ -31,6 +31,8 @@ var content embed.FS
 
 type webuiContextKey string
 
+const CurrentBaseURLContextKey = webuiContextKey("currentBaseURL")
+
 var (
 	templates     = make(map[string]*template.Template)
 	baseFunctions = template.FuncMap{
@@ -266,6 +268,7 @@ func (s *WebuiServer) Serve() int {
 		ctx := r.Context()
 		ctx = context.WithValue(ctx, OutrootContextKey, outroot)
 		ctx = context.WithValue(ctx, OutsubContextKey, outsub)
+		ctx = context.WithValue(ctx, CurrentBaseURLContextKey, baseURL)
 		// Manually strip prefix.
 		// (Can't strip patterns with net/http see https://github.com/golang/go/issues/64909)
 		http.StripPrefix(baseURL, outdirRouter).ServeHTTP(w, r.WithContext(ctx))

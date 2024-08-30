@@ -20,6 +20,7 @@ import (
 	"time"
 
 	"infra/build/siso/build"
+	"infra/build/siso/toolsupport/ninjautil"
 )
 
 const (
@@ -601,6 +602,96 @@ func (s *WebuiServer) outdirRouter(sseServer *sseServer) *http.ServeMux {
 			"sortSupported":    sortSupported,
 		}
 		err = s.renderBuildView(w, r, tmpl, outdirInfo, data)
+		if err != nil {
+			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to render view: %v", err), w, r, outdirInfo)
+		}
+	})
+
+	outdirRouter.HandleFunc("/targets/", func(w http.ResponseWriter, r *http.Request) {
+		if currentBaseURL, err := baseURLFromContext(r.Context()); err == nil {
+			http.Redirect(w, r, fmt.Sprintf("%s/targets/all/", currentBaseURL), http.StatusTemporaryRedirect)
+		} else {
+			http.Error(w, "no base URL", http.StatusInternalServerError)
+		}
+	})
+
+	outdirRouter.HandleFunc("/targets/{target}/", func(w http.ResponseWriter, r *http.Request) {
+		outdirInfo, err := s.ensureOutdirForRequest(r)
+		if err != nil {
+			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
+			return
+		}
+
+		target := r.PathValue("target")
+		if target == "" {
+			s.renderBuildViewError(http.StatusNotFound, "missing target", w, r, outdirInfo)
+			return
+		}
+
+		state := ninjautil.NewState()
+		p := ninjautil.NewManifestParser(state)
+		wd, err := os.Getwd()
+		if err != nil {
+			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("couldn't get wd: %v", err), w, r, outdirInfo)
+			return
+		}
+		err = os.Chdir(outdirInfo.path)
+		if err != nil {
+			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("couldn't chdir to outdir: %v", err), w, r, outdirInfo)
+			return
+		}
+		err = p.Load(r.Context(), "build.ninja")
+		if err != nil {
+			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to get build.ninja: %v", err), w, r, outdirInfo)
+			return
+		}
+		nodes, err := state.Targets([]string{target})
+		if err != nil {
+			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to get node for target %s: %v", target, err), w, r, outdirInfo)
+			return
+		}
+		if len(nodes) != 1 {
+			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("unexpectedly got %d nodes querying target %s: %v", len(nodes), target, err), w, r, outdirInfo)
+			return
+		}
+		targetNode := nodes[0]
+		var rule string
+		var inputs []string
+		var outputs []string
+		if edge, ok := targetNode.InEdge(); ok {
+			rule = edge.RuleName()
+			for _, input := range edge.Inputs() {
+				// TODO(b/362879102): feature parity with ninja -t browse
+				// need to know if input is implicit or order-only. not possible because package-private currently.
+				inputs = append(inputs, input.Path())
+			}
+		}
+		for _, edge := range targetNode.OutEdges() {
+			outs := edge.Outputs()
+			if len(outs) == 0 {
+				continue
+			}
+			outputs = append(outputs, outs[0].Path())
+		}
+		slices.Sort(inputs)
+		err = os.Chdir(wd)
+		if err != nil {
+			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("couldn't chdir to original wd: %v", err), w, r, outdirInfo)
+			return
+		}
+
+		tmpl, err := s.loadView("_targets.html")
+		if err != nil {
+			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to load view: %s", err), w, r, outdirInfo)
+			return
+		}
+
+		err = s.renderBuildView(w, r, tmpl, outdirInfo, map[string]any{
+			"target":  target,
+			"rule":    rule,
+			"inputs":  inputs,
+			"outputs": outputs,
+		})
 		if err != nil {
 			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to render view: %v", err), w, r, outdirInfo)
 		}
