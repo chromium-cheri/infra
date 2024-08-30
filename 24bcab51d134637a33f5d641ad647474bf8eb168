@@ -60,6 +60,30 @@
       ],
       "revId": "24bcab51d134637a33f5d641ad647474bf8eb168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "281bc460_5676f93a",
+        "filename": "go/src/infra/build/siso/build/exec_remote.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-30T01:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9597eebf_0dd3f16a",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "24bcab51d134637a33f5d641ad647474bf8eb168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
