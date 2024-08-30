@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf58fb3e_0e879c18",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-30T02:02:35Z",
+      "side": 1,
+      "message": "Would it be better to split this part as `rebuildManifest()`?\nIt makes it possible to do early return for L1370, and makes doBuild() more readable.",
+      "range": {
+        "startLine": 1368,
+        "startChar": 0,
+        "endLine": 1391,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cd8420d1_fbf9f2f9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 1367,
+                "startChar": 0,
+                "endLine": 1368,
+                "endChar": 0
+              },
+              "replacement": "func rebuildManifest(ctx context.Context, graph *ninjabuild.Graph, bopts build.Options) (err error) {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 1371,
+                "startChar": 0,
+                "endLine": 1381,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil\n\t}\n\tclog.Infof(ctx, \"rebuild manifest\")\n\tmfbopts :\u003d bopts\n\tmfbopts.Clobber \u003d false\n\tmfbopts.Prepare \u003d false\n\tmfbopts.RebuildManifest \u003d graph.Filename()\n\tmfb, err :\u003d build.New(ctx, graph, mfbopts)\n\tif err !\u003d nil {\n\t\treturn err\n\t}\n\n\terr \u003d mfb.Build(ctx, \"rebuild manifest\", graph.Filename())\n\tcerr :\u003d mfb.Close()\n\tif cerr !\u003d nil {\n\t\treturn fmt.Errorf(\"failed to close builder: %w\", cerr)\n\t}\n\treturn err\n}\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 1382,
+                "startChar": 0,
+                "endLine": 1390,
+                "endChar": 0
+              },
+              "replacement": "func doBuild(ctx context.Context, graph *ninjabuild.Graph, bopts build.Options, nopts runNinjaOpts, args ...string) (stats build.Stats, err error) {\n\tif err :\u003d rebuildManifest(ctx, graph, bopts); err !\u003d nil {\n\t\treturn stats, err\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57a08154ca99b817cb1e7fde01621d2a02b68fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
