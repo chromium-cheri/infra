@@ -131,8 +131,80 @@ func GetDeviceByID(ctx context.Context, db *sql.DB, idType DeviceIDType, deviceI
 	if err != nil {
 		var pgErr *pgconn.PgError
 		if errors.As(err, &pgErr) {
-			logging.Debugf(ctx, "SQLSTATE:", pgErr.Code)
-			logging.Debugf(ctx, "Error Message:", pgErr.Message)
+			logging.Debugf(ctx, "GetDeviceByID: SQLSTATE:", pgErr.Code)
+			logging.Debugf(ctx, "GetDeviceByID:", pgErr.Message)
+		}
+		if errors.Is(err, sql.ErrNoRows) || (errors.As(err, &pgErr) && pgErr.Code == "P0002") {
+			return device, ErrDeviceNotFound
+		}
+		return device, err
+	}
+
+	// Handle possible null times
+	if createdTime.Valid {
+		device.CreatedTime = createdTime.Time
+	}
+	if lastUpdatedTime.Valid {
+		device.LastUpdatedTime = lastUpdatedTime.Time
+	}
+
+	return device, nil
+}
+
+// GetDeviceByIDTx gets a Device from the database by a type of ID in a
+// transaction.
+func GetDeviceByIDTx(ctx context.Context, tx *sql.Tx, idType DeviceIDType, deviceID string) (Device, error) {
+	var (
+		device          Device
+		createdTime     sql.NullTime
+		lastUpdatedTime sql.NullTime
+	)
+	query := `
+		SELECT
+			id,
+			device_address,
+			device_type,
+			device_state,
+			schedulable_labels,
+			created_time,
+			last_updated_time,
+			is_active
+		FROM "Devices"`
+
+	switch idType {
+	case IDTypeDutID:
+		// Use DUT ID type also known as Asset Tag.
+		query += `
+			WHERE
+				jsonb_path_query_array(
+					schedulable_labels,
+					'$.dut_id.Values[0]'
+				) @> to_jsonb($1::text);`
+	case IDTypeHostname:
+		// Use hostname which is how they are stored in DB.
+		query += `
+			WHERE id=$1;`
+	default:
+		return Device{}, fmt.Errorf("GetDeviceByIDTx: unsupported Device ID type: %s", idType)
+	}
+
+	err := tx.QueryRowContext(ctx, query, deviceID).Scan(
+		&device.ID,
+		&device.DeviceAddress,
+		&device.DeviceType,
+		&device.DeviceState,
+		&device.SchedulableLabels,
+		&createdTime,
+		&lastUpdatedTime,
+		&device.IsActive,
+	)
+
+	// TODO (b/328662436): Collect metrics on results
+	if err != nil {
+		var pgErr *pgconn.PgError
+		if errors.As(err, &pgErr) {
+			logging.Debugf(ctx, "GetDeviceByIDTx: SQLSTATE:", pgErr.Code)
+			logging.Debugf(ctx, "GetDeviceByIDTx:", pgErr.Message)
 		}
 		if errors.Is(err, sql.ErrNoRows) || (errors.As(err, &pgErr) && pgErr.Code == "P0002") {
 			return device, ErrDeviceNotFound
