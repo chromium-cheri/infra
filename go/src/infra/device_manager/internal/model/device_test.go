@@ -30,18 +30,6 @@ func TestGetDeviceByID(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
 
-	baseQuery := `
-		SELECT
-			id,
-			device_address,
-			device_type,
-			device_state,
-			schedulable_labels,
-			created_time,
-			last_updated_time,
-			is_active
-		FROM "Devices"`
-
 	timeNow := time.Now()
 	validCases := []struct {
 		name           string
@@ -134,18 +122,12 @@ func TestGetDeviceByID(t *testing.T) {
 					timeNow,
 					false)
 
-			query := baseQuery
+			query := getDeviceByIDQuery
 			switch tt.idType {
 			case IDTypeDutID:
-				query += `
-					WHERE
-						jsonb_path_query_array(
-							schedulable_labels,
-							'$.dut_id.Values[0]'
-						) @> to_jsonb($1::text);`
+				query += dutIDFilter
 			case IDTypeHostname:
-				query += `
-					WHERE id=$1;`
+				query += hostnameFilter
 			default:
 				t.Errorf("unexpected error: id type %s is not supported", tt.idType)
 			}
@@ -201,18 +183,12 @@ func TestGetDeviceByID(t *testing.T) {
 				}
 			}()
 
-			query := baseQuery
+			query := getDeviceByIDQuery
 			switch tt.idType {
 			case IDTypeDutID:
-				query += `
-					WHERE
-						jsonb_path_query_array(
-							schedulable_labels,
-							'$.dut_id.Values[0]'
-						) @> to_jsonb($1::text);`
+				query += dutIDFilter
 			case IDTypeHostname:
-				query += `
-					WHERE id=$1;`
+				query += hostnameFilter
 			default:
 				t.Errorf("unexpected error: id type %s is not supported", tt.idType)
 			}
@@ -235,18 +211,6 @@ func TestGetDeviceByID(t *testing.T) {
 func TestGetDeviceByIDTx(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
-
-	baseQuery := `
-		SELECT
-			id,
-			device_address,
-			device_type,
-			device_state,
-			schedulable_labels,
-			created_time,
-			last_updated_time,
-			is_active
-		FROM "Devices"`
 
 	timeNow := time.Now()
 	validCases := []struct {
@@ -348,18 +312,12 @@ func TestGetDeviceByIDTx(t *testing.T) {
 					timeNow,
 					false)
 
-			query := baseQuery
+			query := getDeviceByIDQuery
 			switch tt.idType {
 			case IDTypeDutID:
-				query += `
-					WHERE
-						jsonb_path_query_array(
-							schedulable_labels,
-							'$.dut_id.Values[0]'
-						) @> to_jsonb($1::text);`
+				query += dutIDFilter
 			case IDTypeHostname:
-				query += `
-					WHERE id=$1;`
+				query += hostnameFilter
 			default:
 				t.Errorf("unexpected error: id type %s is not supported", tt.idType)
 			}
@@ -388,13 +346,13 @@ func TestGetDeviceByIDTx(t *testing.T) {
 			name:           "invalid request; search by hostname, no device name match",
 			idType:         IDTypeHostname,
 			expectedDevice: Device{},
-			err:            fmt.Errorf("GetDeviceByID: failed to get Device"),
+			err:            fmt.Errorf("GetDeviceByIDTx: failed to get Device"),
 		},
 		{
 			name:           "invalid request; search by DUT ID, no device name match",
 			idType:         IDTypeDutID,
 			expectedDevice: Device{},
-			err:            fmt.Errorf("GetDeviceByID: failed to get Device"),
+			err:            fmt.Errorf("GetDeviceByIDTx: failed to get Device"),
 		},
 	}
 
@@ -423,18 +381,12 @@ func TestGetDeviceByIDTx(t *testing.T) {
 				t.Fatalf("an error '%s' was not expected when opening a stub db transaction", err)
 			}
 
-			query := baseQuery
+			query := getDeviceByIDQuery
 			switch tt.idType {
 			case IDTypeDutID:
-				query += `
-					WHERE
-						jsonb_path_query_array(
-							schedulable_labels,
-							'$.dut_id.Values[0]'
-						) @> to_jsonb($1::text);`
+				query += dutIDFilter
 			case IDTypeHostname:
-				query += `
-					WHERE id=$1;`
+				query += hostnameFilter
 			default:
 				t.Errorf("unexpected error: id type %s is not supported", tt.idType)
 			}

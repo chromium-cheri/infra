@@ -80,14 +80,8 @@ func (s SchedulableLabels) Value() (driver.Value, error) {
 	return string(bytes), err
 }
 
-// GetDeviceByID gets a Device from the database by a type of ID.
-func GetDeviceByID(ctx context.Context, db *sql.DB, idType DeviceIDType, deviceID string) (Device, error) {
-	var (
-		device          Device
-		createdTime     sql.NullTime
-		lastUpdatedTime sql.NullTime
-	)
-	query := `
+var (
+	getDeviceByIDQuery string = `
 		SELECT
 			id,
 			device_address,
@@ -98,20 +92,31 @@ func GetDeviceByID(ctx context.Context, db *sql.DB, idType DeviceIDType, deviceI
 			last_updated_time,
 			is_active
 		FROM "Devices"`
+	dutIDFilter string = `
+		WHERE
+			jsonb_path_query_array(
+				schedulable_labels,
+				'$.dut_id.Values[0]'
+			) @> to_jsonb($1::text);`
+	hostnameFilter string = `
+		WHERE id=$1;`
+)
 
+// GetDeviceByID gets a Device from the database by a type of ID.
+func GetDeviceByID(ctx context.Context, db *sql.DB, idType DeviceIDType, deviceID string) (Device, error) {
+	var (
+		device          Device
+		createdTime     sql.NullTime
+		lastUpdatedTime sql.NullTime
+	)
+	query := getDeviceByIDQuery
 	switch idType {
 	case IDTypeDutID:
 		// Use DUT ID type also known as Asset Tag.
-		query += `
-			WHERE
-				jsonb_path_query_array(
-					schedulable_labels,
-					'$.dut_id.Values[0]'
-				) @> to_jsonb($1::text);`
+		query += dutIDFilter
 	case IDTypeHostname:
 		// Use hostname which is how they are stored in DB.
-		query += `
-			WHERE id=$1;`
+		query += hostnameFilter
 	default:
 		return Device{}, fmt.Errorf("GetDeviceByID: unsupported Device ID type: %s", idType)
 	}
@@ -159,31 +164,14 @@ func GetDeviceByIDTx(ctx context.Context, tx *sql.Tx, idType DeviceIDType, devic
 		createdTime     sql.NullTime
 		lastUpdatedTime sql.NullTime
 	)
-	query := `
-		SELECT
-			id,
-			device_address,
-			device_type,
-			device_state,
-			schedulable_labels,
-			created_time,
-			last_updated_time,
-			is_active
-		FROM "Devices"`
-
+	query := getDeviceByIDQuery
 	switch idType {
 	case IDTypeDutID:
 		// Use DUT ID type also known as Asset Tag.
-		query += `
-			WHERE
-				jsonb_path_query_array(
-					schedulable_labels,
-					'$.dut_id.Values[0]'
-				) @> to_jsonb($1::text);`
+		query += dutIDFilter
 	case IDTypeHostname:
 		// Use hostname which is how they are stored in DB.
-		query += `
-			WHERE id=$1;`
+		query += hostnameFilter
 	default:
 		return Device{}, fmt.Errorf("GetDeviceByIDTx: unsupported Device ID type: %s", idType)
 	}
