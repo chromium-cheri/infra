@@ -60,6 +60,30 @@
       ],
       "revId": "57a08154ca99b817cb1e7fde01621d2a02b68fc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dfaa84f_a2c67a0d",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-30T02:03:57Z",
+      "side": 1,
+      "message": "This AI suggestion looks really nice :) Does it work as is?",
+      "parentUuid": "cf58fb3e_0e879c18",
+      "range": {
+        "startLine": 1368,
+        "startChar": 0,
+        "endLine": 1391,
+        "endChar": 0
+      },
+      "revId": "57a08154ca99b817cb1e7fde01621d2a02b68fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
