@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755254da_0e80afdb",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-30T06:18:27Z",
+      "side": 1,
+      "message": "filepath.Join",
+      "revId": "42980afb4d26d05bcdd74ba194c4d7ec4b6935b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ccf7f50_e4f1e87b",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-30T06:18:27Z",
+      "side": 1,
+      "message": "no need to protect by mutex for these fields?",
+      "revId": "42980afb4d26d05bcdd74ba194c4d7ec4b6935b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96274df6_59444883",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-30T06:18:27Z",
+      "side": 1,
+      "message": "filepath.Join",
+      "revId": "42980afb4d26d05bcdd74ba194c4d7ec4b6935b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5461f0e6_58c24683",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-30T06:18:27Z",
+      "side": 1,
+      "message": "filepath.Join",
+      "revId": "42980afb4d26d05bcdd74ba194c4d7ec4b6935b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
