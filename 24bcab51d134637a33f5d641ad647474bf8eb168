@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9597eebf_0dd3f16a",
+        "filename": "go/src/infra/build/siso/build/exec_remote.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-30T01:31:37Z",
+      "side": 1,
+      "message": "Incrementing step.metrics.RemoteRetry here is more straightforward? \n\n```\nif phase \u003d\u003d stepRetryRun {\n  step.metrics.RemoteRetry++ \n}\n```\n\nAlso at L63.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7002dcd0_8b1531c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/exec_remote.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif phase \u003d\u003d stepRetryRun {\n\t\t\t\tstep.metrics.RemoteRetry++\n\t\t\t}\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/exec_remote.go",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tif phase \u003d\u003d stepRetryRun {\n\t\t\t\t\tstep.metrics.RemoteRetry++\n\t\t\t\t}\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/exec_remote.go",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "24bcab51d134637a33f5d641ad647474bf8eb168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
