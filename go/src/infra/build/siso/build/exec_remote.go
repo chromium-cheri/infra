@@ -32,9 +32,13 @@ func (b *Builder) execRemote(ctx context.Context, step *Step) error {
 		timeout = step.cmd.Timeout * 4
 	}
 	clog.Infof(ctx, "exec remote %s", step.cmd.Desc)
-	phase := stepRemoteRun
-	var reExecDur time.Duration
 	var reCount int
+	phase := stepRemoteRun
+	if step.metrics.DepsLogErr {
+		phase = stepRetryRun
+		reCount++
+	}
+	var reExecDur time.Duration
 	err := retry.Do(ctx, func() error {
 		err := b.remoteSema.Do(ctx, func(ctx context.Context) error {
 			reCount++
@@ -81,7 +85,7 @@ func (b *Builder) execRemote(ctx context.Context, step *Step) error {
 		}
 		return err
 	})
-	step.metrics.RemoteRetry = max(0, reCount-1)
+	step.metrics.RemoteRetry += max(0, reCount-1)
 	if err != nil {
 		return err
 	}
