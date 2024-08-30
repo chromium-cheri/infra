@@ -97,6 +97,30 @@
       ],
       "revId": "0c446d2d15a0f35f438d266672d3edb3da7e7692",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db20fae_4881fea5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-30T06:25:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c4d435b_84510863",
+      "range": {
+        "startLine": 174,
+        "startChar": 19,
+        "endLine": 174,
+        "endChar": 25
+      },
+      "revId": "0c446d2d15a0f35f438d266672d3edb3da7e7692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
