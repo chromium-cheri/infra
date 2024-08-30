@@ -31,11 +31,21 @@ import (
 // The function executes as a transaction. It attempts to create a lease record
 // with an available device. Then it updates the Device's state to LEASED
 // and publishes to a PubSub stream. The transaction is then committed.
-func LeaseDevice(ctx context.Context, db *sql.DB, psClient *pubsub.Client, r *api.LeaseDeviceRequest, device *model.Device) (*api.LeaseDeviceResponse, error) {
+func LeaseDevice(ctx context.Context, db *sql.DB, psClient *pubsub.Client, r *api.LeaseDeviceRequest, idType model.DeviceIDType, deviceID string) (*api.LeaseDeviceResponse, error) {
 	// TODO (b/328662436): Collect metrics
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		return nil, errors.New("LeaseDevice: failed to start database transaction")
+	}
+
+	device, err := model.GetDeviceByIDTx(ctx, tx, idType, deviceID)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "LeaseDevice: failed to find Device %s: %s", deviceID, err)
+	}
+	logging.Debugf(ctx, "LeaseDevice: found Device %s: %v", deviceID, device)
+
+	if !IsDeviceAvailable(ctx, device.DeviceState) {
+		return nil, status.Errorf(codes.Unavailable, "LeaseDevice: device %s is unavailable for lease", deviceID)
 	}
 
 	newRecord := model.DeviceLeaseRecord{
