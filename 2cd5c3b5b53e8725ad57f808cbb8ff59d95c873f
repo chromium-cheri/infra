@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1612be47_53449dd1",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-30T04:08:28Z",
+      "side": 1,
+      "message": "chdir chagnes current directory of the process, so race for concurrent /targets/  request?",
+      "revId": "2cd5c3b5b53e8725ad57f808cbb8ff59d95c873f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc22d237_8acb87b7",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-30T04:08:28Z",
+      "side": 1,
+      "message": "better not load every time for /targets/ query.\nkeep it as long as no update in build.ninja?",
+      "revId": "2cd5c3b5b53e8725ad57f808cbb8ff59d95c873f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec7bab9_2f087e9a",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-30T04:08:28Z",
+      "side": 1,
+      "message": "can detect by using Ins and TriggerInputs ?",
+      "revId": "2cd5c3b5b53e8725ad57f808cbb8ff59d95c873f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d63e14d_85842353",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-08-30T04:08:28Z",
+      "side": 1,
+      "message": "might want to know other outputs of the edge?",
+      "revId": "2cd5c3b5b53e8725ad57f808cbb8ff59d95c873f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
