@@ -15,8 +15,8 @@ import (
 
 	"cloud.google.com/go/bigquery"
 	"google.golang.org/genproto/protobuf/field_mask"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/proto"
-	protobuf "google.golang.org/protobuf/proto"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
@@ -24,6 +24,7 @@ import (
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/lucictx"
 	"go.chromium.org/luci/luciexe/build"
 
 	"infra/cros/cmd/common_lib/analytics"
@@ -33,6 +34,8 @@ import (
 	"infra/cros/cmd/common_lib/tools/suitelimits"
 	"infra/cros/cmd/ctpv2/data"
 	dm "infra/device_manager/client"
+
+	resultpb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 // getBuildFieldMask is the list of buildbucket fields that are needed.
@@ -226,6 +229,42 @@ func (cmd *ScheduleTasksCmd) Execute(ctx context.Context) error {
 
 }
 
+// inheritRDBInvocation links the child builders with the current CTP run in
+// RDB. This allows tests results to be displayed at the CTP level in MILO.
+func inheritRDBInvocation(ctx context.Context, buildID int64, bbClient buildbucketpb.BuildsClient, recorderClient resultpb.RecorderClient) {
+	rdbCtx := lucictx.GetResultDB(ctx)
+
+	// Do not attach the resultdb token if it's empty.
+	if rdbCtx == nil || rdbCtx.CurrentInvocation.UpdateToken == "" {
+		return
+	}
+
+	ctx = metadata.NewOutgoingContext(ctx, metadata.Pairs(resultpb.UpdateTokenMetadataKey, rdbCtx.CurrentInvocation.UpdateToken))
+	parentInv := rdbCtx.CurrentInvocation.Name
+
+	var inv string
+	// The ScheduleBuild response does not populate the invocation, so we need
+	// to request it from buildbucket.
+	req := &buildbucketpb.GetBuildRequest{
+		Id: buildID,
+		Fields: &field_mask.FieldMask{Paths: []string{
+			"id",
+			"infra.resultdb.invocation",
+		}},
+	}
+	b, err := bbClient.GetBuild(ctx, req)
+	if err != nil && b.GetInfra().GetResultdb().GetInvocation() != "" {
+		inv = b.GetInfra().GetResultdb().GetInvocation()
+	} else {
+		// As a fallback, the ResultDB invocation for the child build can be
+		// inferred using the Buildbucket id.
+		inv = fmt.Sprintf("invocations/build-%d", buildID)
+	}
+
+	rreq := resultpb.UpdateIncludedInvocationsRequest{IncludingInvocation: parentInv, AddInvocations: []string{inv}}
+	recorderClient.UpdateIncludedInvocations(ctx, &rreq)
+}
+
 // formatBotListURL generates a swarming URL for all the request dimensions
 // provided. This will show all of the available bots that swarming has matched
 // with the request.
@@ -306,6 +345,10 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	if leaseID != "" {
 		step.Log(fmt.Sprintf("Device Manager lease ID: %s", leaseID))
 	}
+
+	rdbClient, err := newRDBClient(ctx, cmd.BuildState.Build().Infra.GetResultdb().GetHostname())
+
+	inheritRDBInvocation(ctx, scheduledBuild.GetId(), bbClient, rdbClient)
 
 	// Don't poll for build status if this is a dry-run.
 	dryRun := cmd.Scheduler.GetSchedulerType() == schedulers.DryRunSchedulerType
@@ -672,7 +715,7 @@ func extractResult(from *buildbucketpb.Build) (*skylab_test_runner.Result, error
 		return nil, errors.Annotate(err, "extract results from build %d", from.Id).Err()
 	}
 	var r skylab_test_runner.Result
-	if err := protobuf.Unmarshal(pb, &r); err != nil {
+	if err := proto.Unmarshal(pb, &r); err != nil {
 		return nil, errors.Annotate(err, "extract results from build %d", from.Id).Err()
 	}
 	return &r, nil
