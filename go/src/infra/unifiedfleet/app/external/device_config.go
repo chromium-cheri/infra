@@ -6,6 +6,7 @@ package external
 
 import (
 	"context"
+	"fmt"
 
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/proto"
@@ -42,6 +43,8 @@ type DualDeviceConfigClient struct {
 }
 
 // GetDeviceConfig fetches a specific device config.
+//
+// Query UFS first, if no response, fallback to call inventoryv2.
 func (c *DualDeviceConfigClient) GetDeviceConfig(ctx context.Context, cfgID *ufsdevice.ConfigId) (*ufsdevice.Config, error) {
 	crosCfgID, err := ufsToCrosCfgIDProto(cfgID)
 	if err != nil {
@@ -52,19 +55,26 @@ func (c *DualDeviceConfigClient) GetDeviceConfig(ctx context.Context, cfgID *ufs
 		ConfigId: crosCfgID,
 	}
 
-	resp, err := c.inventoryClient.GetDeviceConfig(ctx, req)
-	if err != nil || resp == nil {
-		logging.Debugf(ctx, "request for cfg: %v was not found with error: %s. falling back to ufs datastore", cfgID, err)
-
-		return configuration.GetDeviceConfigACL(ctx, cfgID)
+	resp, err := configuration.GetDeviceConfigACL(ctx, cfgID)
+	if err == nil {
+		return resp, nil
 	}
+	logging.Debugf(ctx, "device config ID %v was not found in UFS with error: %s. falling back to inventoryv2", cfgID, err)
 
-	return crosToUFSDeviceConfigProto(resp)
+	// if we cannot fetch from UFS, fall back to inventoryv2
+	dc, err := c.inventoryClient.GetDeviceConfig(ctx, req)
+	if err == nil && dc != nil {
+		return crosToUFSDeviceConfigProto(dc)
+	}
+	logging.Debugf(ctx, "device config ID %v was not found in inventoryv2 with error: %s.", cfgID, err)
+	return nil, err
 }
 
-// DeviceConfigsExists detects whether any number of configs exist. The return
-// is an array of booleans, where the ith boolean represents the existence of
-// the ith config.
+// DeviceConfigsExists detects whether any number of configs exist.
+
+// The return is an array of booleans, where the ith boolean represents the
+// existence of the ith config.
+// It queries UFS first, if no response, fallback to call inventoryv2.
 func (c *DualDeviceConfigClient) DeviceConfigsExists(ctx context.Context, cfgIDs []*ufsdevice.ConfigId) ([]bool, error) {
 	crosCfgIDs := make([]*device.ConfigId, len(cfgIDs))
 	for i, cfgID := range cfgIDs {
@@ -78,34 +88,30 @@ func (c *DualDeviceConfigClient) DeviceConfigsExists(ctx context.Context, cfgIDs
 	req := &invV2Api.DeviceConfigsExistsRequest{
 		ConfigIds: crosCfgIDs,
 	}
-	resp, err := c.inventoryClient.DeviceConfigsExists(ctx, req)
-
-	// if we cannot fetch from inventory, fall back to UFS datastore
-	if err != nil || resp == nil {
-		logging.Debugf(ctx, "request for cfg ids: %v was not found with error: %s. falling back to ufs datastore", cfgIDs, err)
-
-		return configuration.DeviceConfigsExistACL(ctx, cfgIDs)
-	}
-
-	// if inventory says all configs exists, can exit early
-	inventoryResultsArr := mapToSlice(len(req.ConfigIds), resp.Exists)
-	if allTrue(inventoryResultsArr) {
-		return inventoryResultsArr, nil
-	}
-
-	// otherwise we need to fetch from UFS, and OR each result
 	ufsResultsArr, err := configuration.DeviceConfigsExistACL(ctx, cfgIDs)
-	if err != nil {
-		logging.Debugf(ctx, "request for cfg ids: %v was not found with error: %s in datastore", cfgIDs, err)
-		ufsResultsArr = make([]bool, len(req.ConfigIds)) // set to all false in that case
+	if err != nil && ufsResultsArr == nil {
+		ufsResultsArr = make([]bool, len(req.ConfigIds))
+	} else {
+		if allTrue(ufsResultsArr) {
+			return ufsResultsArr, err
+		}
+	}
+	fmt.Println("DeviceConfigsExistACL: ", cfgIDs, ufsResultsArr)
+	for i, r := range ufsResultsArr {
+		if !r {
+			logging.Debugf(ctx, "device config ID %v not found in UFS. falling back to inventoryv2", cfgIDs[i])
+		}
 	}
 
+	resp2, err := c.inventoryClient.DeviceConfigsExists(ctx, req)
+	if err != nil || resp2 == nil {
+		return ufsResultsArr, nil
+	}
+	inventoryResultsArr := mapToSlice(len(req.ConfigIds), resp2.Exists)
 	if len(ufsResultsArr) != len(inventoryResultsArr) {
 		return nil, errors.New("unexpected diff in return lengths between UFS and inventory device config exists")
 	}
-
 	return mergeOr(inventoryResultsArr, ufsResultsArr), nil
-
 }
 
 // ufsToCrosCfgIDProto naively marshalls then unmarshalls proto to convert
