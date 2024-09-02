@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f0a807_5c52b546",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-09-02T06:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3c014f5_59b2fd26",
+      "revId": "2c9055673e9e2c1b55cebc865263b3b8518456b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0ffa636_389b98ba",
@@ -63,6 +81,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb8507c_4dc988b2",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-09-02T06:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0ffa636_389b98ba",
+      "revId": "2c9055673e9e2c1b55cebc865263b3b8518456b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07204d00_1d4dc09e",
@@ -76,6 +112,24 @@
       "writtenOn": "2024-09-02T05:27:56Z",
       "side": 1,
       "message": "protect by mutex for manifestMtime ?",
+      "revId": "2c9055673e9e2c1b55cebc865263b3b8518456b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0369a605_82e65191",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-09-02T06:04:13Z",
+      "side": 1,
+      "message": "Seems easier to just use mutex then as discussed offline (RWMutex annoying since can\u0027t upgrade from RLock to Lock)",
+      "parentUuid": "07204d00_1d4dc09e",
       "revId": "2c9055673e9e2c1b55cebc865263b3b8518456b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
