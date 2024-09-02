@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "355bc9a7_9b40115a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-09-02T03:47:15Z",
+      "side": 1,
+      "message": "SGTM % nit",
+      "revId": "adac31fe8f6e3dc9243ab00e9281753799b8d04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a390bbc_923d1dc4",
+        "filename": "go/src/infra/unifiedfleet/app/external/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-09-02T03:47:15Z",
+      "side": 1,
+      "message": "nit: should this be moved to very top of the function? Since it doesn\u0027t depends on any setup lines above, and the current way breaks context for fetching from invV2 into two parts.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d7b1025a_487f184b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/external/device_config.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "\tresp, err :\u003d configuration.GetDeviceConfigACL(ctx, cfgID)\n\tif err \u003d\u003d nil {\n\t\treturn resp, nil\n\t}\n\tlogging.Debugf(ctx, \"device config ID %v was not found in UFS with error: %s. falling back to inventoryv2\", cfgID, err)\n\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/external/device_config.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "adac31fe8f6e3dc9243ab00e9281753799b8d04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429be650_7ac9dca0",
+        "filename": "go/src/infra/unifiedfleet/app/external/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-09-02T03:47:15Z",
+      "side": 1,
+      "message": "Same nit as above, moving them to top of the function making it easier to read.",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e43c822a_044ba159",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/external/device_config.go",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "\tufsResultsArr, err :\u003d configuration.DeviceConfigsExistACL(ctx, cfgIDs)\n\tif err !\u003d nil \u0026\u0026 ufsResultsArr \u003d\u003d nil {\n\t\tufsResultsArr \u003d make([]bool, len(cfgIDs))\n\t} else {\n\t\tif allTrue(ufsResultsArr) {\n\t\t\treturn ufsResultsArr, err\n\t\t}\n\t}\n\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/external/device_config.go",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "adac31fe8f6e3dc9243ab00e9281753799b8d04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
