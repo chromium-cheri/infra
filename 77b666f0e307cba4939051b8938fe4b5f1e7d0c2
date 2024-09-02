@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "211b1fbc_2948a57e",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/split_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-02T07:04:12Z",
+      "side": 1,
+      "message": "Better to add a test case ending with escape but outside of quotation too?",
+      "range": {
+        "startLine": 125,
+        "startChar": 41,
+        "endLine": 125,
+        "endChar": 42
+      },
+      "revId": "77b666f0e307cba4939051b8938fe4b5f1e7d0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
