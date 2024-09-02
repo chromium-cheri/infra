@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f484489_4f260211",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-09-02T05:18:29Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 206,
+        "startChar": 23,
+        "endLine": 206,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1a56781c_112c9c53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/plan.go",
+              "range": {
+                "startLine": 206,
+                "startChar": 0,
+                "endLine": 207,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\treturn fmt.Errorf(\"scan state %q: visiting\", targetPath(ctx, graph, t))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d70c21781e36159687a7f02af4ad9f66fdbe5da0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
