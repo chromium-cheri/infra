@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ed5d5e_4f3103ef",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/split.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-02T05:53:41Z",
+      "side": 1,
+      "message": "What does this variable mean?",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 11
+      },
+      "revId": "39324bcd6b0a3ee1d81dc974b1275b40e81f604f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "627ed3da_7c7aa0c8",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/split_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-02T05:53:41Z",
+      "side": 1,
+      "message": "Better to add test with leading spaces too?",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 10
+      },
+      "revId": "39324bcd6b0a3ee1d81dc974b1275b40e81f604f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
