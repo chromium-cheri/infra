@@ -381,6 +381,30 @@
       },
       "revId": "df96c1c341ea8443bf2748fbd9f7a535ada886fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4369bc_494ad8ee",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-09-02T09:24:35Z",
+      "side": 1,
+      "message": "One detail, to add here too, after switching to the CLI the performance of this repair exec should be similar.",
+      "parentUuid": "e623b3b7_07c11c10",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 53
+      },
+      "revId": "df96c1c341ea8443bf2748fbd9f7a535ada886fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
