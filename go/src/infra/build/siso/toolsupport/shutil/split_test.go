@@ -83,6 +83,30 @@ func TestSplit(t *testing.T) {
 				"clang_arm64_v8_x64/obj/third_party/xnnpack/amalgam_arch=armv8.2-a+i8mm+fp16/neoni8mm.o",
 			},
 		},
+		{
+			cmdline: `/bin/bash -c ""`,
+			want: []string{
+				"/bin/bash",
+				"-c",
+				"",
+			},
+		},
+		{
+			cmdline: ` /bin/bash  -c  ""  `,
+			want: []string{
+				"/bin/bash",
+				"-c",
+				"",
+			},
+		},
+		{
+			cmdline: `/bin/bash -c "(rm -f out/fname ) && (cp \"frameworks/fname\" \"out/fname\" )`,
+			want: []string{
+				"/bin/bash",
+				"-c",
+				`(rm -f out/fname ) && (cp "frameworks/fname" "out/fname" )`,
+			},
+		},
 	} {
 		args, err := Split(tc.cmdline)
 		if err != nil {
