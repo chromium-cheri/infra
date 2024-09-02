@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ecb40cb_8147a73f",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 3903,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-09-02T06:10:20Z",
+      "side": 1,
+      "message": "Sure, added in [patchset 3..4](https://chromium-review.googlesource.com/c/infra/infra/+/5815472/comment/8fc8e55b_17e0b83b/)",
+      "parentUuid": "8fc8e55b_17e0b83b",
+      "revId": "e340c31382518d494fcadf73e3d89b63f34c415d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56d33de9_b285099e",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-08-29T20:40:26Z",
       "side": 1,
       "message": "One more question, does this applies to all ChromeOS DUTs or only certain group(pool) of DUTs in hight touch lab?",
+      "revId": "e340c31382518d494fcadf73e3d89b63f34c415d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14e283e_95421d4c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 3907,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-09-02T06:10:20Z",
+      "side": 1,
+      "message": "Yes, this plan applies to all ChromeOS DUTs. (ie. LTL and HTL)",
+      "parentUuid": "56d33de9_b285099e",
       "revId": "e340c31382518d494fcadf73e3d89b63f34c415d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
