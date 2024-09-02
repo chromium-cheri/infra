@@ -15,6 +15,7 @@ import (
 func Split(cmdline string) ([]string, error) {
 	var args []string
 	sb := bytes.NewBuffer(make([]byte, 0, len(cmdline)))
+	var hasArg bool
 	escaped := false
 	var qch rune // 0, '"', '\''
 	inspace := false
@@ -27,11 +28,16 @@ func Split(cmdline string) ([]string, error) {
 			continue
 		}
 		if qch != 0 {
+			if ch == '\\' {
+				escaped = true
+				continue
+			}
 			if qch == ch {
 				qch = 0
 			} else {
 				sb.WriteRune(ch)
 			}
+			hasArg = true
 			si = i + 1
 			continue
 		}
@@ -59,9 +65,10 @@ func Split(cmdline string) ([]string, error) {
 			}
 			inspace = true
 			var arg string
-			if sb.Len() > 0 {
+			if sb.Len() > 0 || hasArg {
 				arg = sb.String()
 				sb.Reset()
+				hasArg = false
 			} else if si < i {
 				arg = cmdline[si:i]
 			}
@@ -78,7 +85,7 @@ func Split(cmdline string) ([]string, error) {
 			inspace = false
 		}
 	}
-	if sb.Len() > 0 {
+	if sb.Len() > 0 || hasArg {
 		args = append(args, sb.String())
 	} else if si < len(cmdline) {
 		args = append(args, cmdline[si:])
