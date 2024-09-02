@@ -1,0 +1,83 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c014f5_59b2fd26",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-02T05:27:56Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "2c9055673e9e2c1b55cebc865263b3b8518456b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ffa636_389b98ba",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-02T05:27:56Z",
+      "side": 1,
+      "message": "if outdirInfo is used as pointer, no need to make it pointer, but just embed?",
+      "fixSuggestions": [
+        {
+          "fixId": "3b70807d_8a7f759b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/webui/outdir_handlers.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "\tmu            sync.RWMutex\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/webui/outdir_handlers.go",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2c9055673e9e2c1b55cebc865263b3b8518456b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07204d00_1d4dc09e",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-02T05:27:56Z",
+      "side": 1,
+      "message": "protect by mutex for manifestMtime ?",
+      "revId": "2c9055673e9e2c1b55cebc865263b3b8518456b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
