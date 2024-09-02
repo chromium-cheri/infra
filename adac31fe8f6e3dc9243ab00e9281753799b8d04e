@@ -20,6 +20,61 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b47326a_c0a57ceb",
+        "filename": "go/src/infra/unifiedfleet/app/external/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1529142
+      },
+      "writtenOn": "2024-09-02T19:19:09Z",
+      "side": 1,
+      "message": "Any chance this could be introducing hard-to-investigate timeouts/slowness? Does it timeout if not accessible?",
+      "fixSuggestions": [
+        {
+          "fixId": "53da897b_36405785",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/external/device_config.go",
+              "range": {
+                "startLine": 9,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "\t\"time\"\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/external/device_config.go",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO(b/280351051): Remove this timeout once we have a better solution\n\t// for the dual read.\n\tctx, cancel :\u003d context.WithTimeout(ctx, 10*time.Second)\n\tdefer cancel()\n\tresp, err :\u003d configuration.GetDeviceConfigACL(ctx, cfgID, false)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/external/device_config.go",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "\tufsResultsArr, err :\u003d configuration.DeviceConfigsExistACL(ctx, cfgIDs, false)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "adac31fe8f6e3dc9243ab00e9281753799b8d04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a390bbc_923d1dc4",
         "filename": "go/src/infra/unifiedfleet/app/external/device_config.go",
         "patchSetId": 2
