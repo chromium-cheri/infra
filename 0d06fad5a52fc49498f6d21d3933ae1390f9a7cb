@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4604dfbe_2583a6c1",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/split_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-02T06:21:30Z",
+      "side": 1,
+      "message": "What happen if we don\u0027t close the quotation?",
+      "range": {
+        "startLine": 95,
+        "startChar": 29,
+        "endLine": 95,
+        "endChar": 32
+      },
+      "revId": "0d06fad5a52fc49498f6d21d3933ae1390f9a7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc72c63_bf564cf9",
+        "filename": "go/src/infra/build/siso/toolsupport/shutil/split_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-02T06:21:30Z",
+      "side": 1,
+      "message": "What happen if this ends with an escape?",
+      "range": {
+        "startLine": 103,
+        "startChar": 53,
+        "endLine": 103,
+        "endChar": 55
+      },
+      "revId": "0d06fad5a52fc49498f6d21d3933ae1390f9a7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
