@@ -61,6 +61,7 @@ func (s *SatlabRpcServiceServer) RunStorageQual(
 		TimeoutMins:   site.MaxIshCTPTimeoutMins,
 		UploadToCpcon: true,
 		MaxInShard:    1,
+		TagsExclusion: in.GetSettings().GetTagsExclustion(),
 	}
 	buildLink, err := r.TriggerRun(ctx)
 	if err != nil {
