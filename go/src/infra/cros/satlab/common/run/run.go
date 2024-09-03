@@ -73,8 +73,9 @@ type Run struct {
 	// If true, only runs the tests that have not passed
 	IsIncrementalRun bool
 	// Any configs related to results upload for this test run.
-	AddedDims map[string]string
-	Tags      map[string]string
+	AddedDims     map[string]string
+	Tags          map[string]string
+	TagsExclusion []string
 
 	UploadToCpcon bool
 	MaxInShard    int64
@@ -163,9 +164,11 @@ func (c *Run) createCTPBuilders(ctx context.Context) ([]*builder.CTPBuilder, err
 			if len(stp.Suite) > 0 && c.TestArgs != "" {
 				stp.Suite[0].TestArgs = c.TestArgs
 			}
+
 			if c.MaxInShard > 0 {
 				stp.MaxInShard = c.MaxInShard
 			}
+
 			res = append(res, &builder.CTPBuilder{
 				Image:               c.Image,
 				Board:               c.Board,
@@ -207,6 +210,20 @@ func (c *Run) createCTPBuilders(ctx context.Context) ([]*builder.CTPBuilder, err
 		})
 	}
 	return res, nil
+}
+
+func appendTagsExclusionAndTags(tagCriteria *api.TestSuite_TestCaseTagCriteria, tagsExclusion []string, tags []string) *api.TestSuite_TestCaseTagCriteria {
+	if tagCriteria != nil {
+		tagCriteria.TagExcludes = append(tagCriteria.TagExcludes, tagsExclusion...)
+		tagCriteria.Tags = append(tagCriteria.Tags, tags...)
+	} else {
+		tagCriteria = &api.TestSuite_TestCaseTagCriteria{
+			Tags:        tags,
+			TagExcludes: tagsExclusion,
+		}
+	}
+
+	return tagCriteria
 }
 
 // splitTestPlans splits the testplan with suites into those with single suite.
@@ -363,6 +380,14 @@ func (c *Run) createTestPlan() (*satlabrpcserver.CftMixTestplan, error) {
 
 	if c.Suite != "" {
 		tp = builder.TestPlanForSuites([]string{c.Suite})
+		// append the tags_exclusion to the TagsExclusion
+		if len(c.TagsExclusion) > 0 {
+			suite := []string{
+				fmt.Sprintf("suite:%s", c.Suite),
+			}
+			tp.TagCriteria = appendTagsExclusionAndTags(tp.TagCriteria, c.TagsExclusion, suite)
+		}
+
 		if c.CFT {
 			return &satlabrpcserver.CftMixTestplan{Cft: tp}, nil
 		} else {
