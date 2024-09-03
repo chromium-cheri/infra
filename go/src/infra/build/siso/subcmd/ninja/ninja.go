@@ -1020,6 +1020,10 @@ func (c *ninjaCmdRun) initWorkdirs(ctx context.Context) (string, error) {
 	if c.startDir != execRoot {
 		ui.Default.PrintLines(fmt.Sprintf("exec_root=%s dir=%s\n", execRoot, c.dir))
 	}
+	_, err = os.Stat(c.fname)
+	if err != nil {
+		return "", fmt.Errorf("%s not found in %s. need `-C <dir>`?", c.fname, cwd)
+	}
 	return execRoot, nil
 }
 
