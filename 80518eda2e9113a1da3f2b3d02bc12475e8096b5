@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "270348a3_127622c0",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-09-03T19:34:19Z",
+      "side": 1,
+      "message": "According to the [Intel docs](https://www.intel.com/content/www/us/en/docs/active-management-technology/developer-guide/2021/intel-amt-basic-concepts.html#GUID-1B453671-5FB9-44F5-A4CD-CFF6473B9695):\n```\nThe password character string length should be 8-32, should contain at least one upper-case letter, one lower-case letter, one digit, and one special character.\n```\nSo that means we should still try to verify the length and that it contains at least one character from each of the mentioned classes if we can. The reason I support having more validation is because failures to set the password and other AMT auth errors can be pretty opaque.",
+      "fixSuggestions": [
+        {
+          "fixId": "c8652ccb_d1f55c0b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "\tre :\u003d regexp.MustCompile(`[^\\w-._!\"\u0027#%\u0026,:;\u003c\u003e\u003d@{}~\\$\\(\\)\\*\\+\\/\\\\\\?\\[\\]\\^\\|]+`) // See https://www.intel.com/content/www/us/en/docs/active-management-technology/developer-guide/2021/intel-amt-basic-concepts.html#GUID-1B453671-5FB9-44F5-A4CD-CFF6473B9695\n"
+            }
+          ]
+        }
+      ],
+      "revId": "80518eda2e9113a1da3f2b3d02bc12475e8096b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
