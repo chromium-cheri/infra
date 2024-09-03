@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5422205e_c1a3d536",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-09-03T05:12:13Z",
+      "side": 1,
+      "message": "Mhm.. what about calling the command `download` or `fetch`? A command like `flush` sounds more like \"clearing some buffer / state\" to me.\n\nComparison from manpages on my system:\n\n```\n$ man nft\n[...]\nThe following ruleset commands exist:\n\nflush: Clear the whole ruleset. Note that, unlike iptables, this will\nremove all tables and whatever they contain, effectively leading to an\nempty ruleset - no packet filtering will happen anymore, so the kernel\naccepts any valid packet it receives.\n```\n\nor\n\n```\n$ man ip-address\n[...]\nip address flush - flush protocol addresses\n\nThis command flushes the protocol addresses selected by some criteria.\n\nThis command has the same arguments as show except that type and master\nselectors are not supported.  Another difference is that it does not run\nwhen no arguments are given.\n\nWarning: This command and other flush commands are unforgiving. They will\ncruelly purge all the addresses.\n[...]\n```",
+      "revId": "a018c77e176aa223986501bdd7563e8d13fc2637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0bc8a31_72e67704",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-09-03T05:12:13Z",
+      "side": 1,
+      "message": "s/fluch/flush/",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "250d0f99_b6cebb21",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": " $ siso fs flush -project \u003cprojectID\u003e -C \u003cdir\u003e [\u003cfiles\u003e...]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a018c77e176aa223986501bdd7563e8d13fc2637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
