@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b3c260f_12331de1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-03T20:27:50Z",
+      "side": 1,
+      "message": "This is failing with the following error:\n```\n--- FAIL: TestAdaptToV1DutSpec (0.00s)\n    --- FAIL: TestAdaptToV1DutSpec/Verify_V2_\u003d\u003e_V1 (0.00s)\n        /home/josienordrum/chrome_infra/infra/go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter_test.go:821: assert.Loosely should.ErrLikeError(nil) FAILED\n            Actual: \u0026proto.ParseError{Message:\"unknown field name \\\"fingerprint_mcu\\\" in inventory.HardwareCapabilities\", Line:71, Offset:1240}\n            actual.Error(): line 71: unknown field name \"fingerprint_mcu\" in inventory.HardwareCapabilities\n```",
+      "revId": "0bbb55529a93acb77bff3d435a07505868991515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09bc7c32_a0d5915e",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-03T20:27:50Z",
+      "side": 1,
+      "message": "This line is failing with the following error:\n\n```\n--- FAIL: TestAdaptToV1DutSpec (0.00s)\n    --- FAIL: TestAdaptToV1DutSpec/Verify_V2_\u003d\u003e_V1 (0.00s)\n        /home/josienordrum/chrome_infra/infra/go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter_test.go:821: assert.Loosely should.ErrLikeError(nil) FAILED\n            Actual: \u0026proto.ParseError{Message:\"unknown field name \\\"fingerprint_mcu\\\" in inventory.HardwareCapabilities\", Line:71, Offset:1240}\n            actual.Error(): line 71: unknown field name \"fingerprint_mcu\" in inventory.HardwareCapabilities\n```",
+      "range": {
+        "startLine": 821,
+        "startChar": 2,
+        "endLine": 821,
+        "endChar": 38
+      },
+      "revId": "0bbb55529a93acb77bff3d435a07505868991515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
