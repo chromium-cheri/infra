@@ -77,7 +77,7 @@ func (c *Counter) CanRetry(ctx context.Context, iid types.InvocationID) bool {
 		return false
 	}
 	if c.globalRetriesRemaining() <= 0 {
-		logging.Infof(ctx, "Not retrying %s. Hit the task set retry limit.", iid)
+		logging.Infof(ctx, "Not retrying %s. Hit the task set retry limit (%d/%d).", iid, c.globalMaxRetries, c.retries)
 		return false
 	}
 	return true
