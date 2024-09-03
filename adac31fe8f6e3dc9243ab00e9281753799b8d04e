@@ -73,6 +73,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad21346_0e331489",
+        "filename": "go/src/infra/unifiedfleet/app/external/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-09-03T06:45:27Z",
+      "side": 1,
+      "message": "Satlab should already use this flow to check device manager inside UFS. Only main lab is checking inventoryv2 first. Since the same device config is synced back to UFS for main lab already, I don\u0027t expect any timeout/slowness. Error will be returned if the cfgID doesn\u0027t exist.",
+      "parentUuid": "2b47326a_c0a57ceb",
+      "revId": "adac31fe8f6e3dc9243ab00e9281753799b8d04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a390bbc_923d1dc4",
@@ -124,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21ffc421_bb6f5a12",
+        "filename": "go/src/infra/unifiedfleet/app/external/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-09-03T06:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a390bbc_923d1dc4",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 2
+      },
+      "revId": "adac31fe8f6e3dc9243ab00e9281753799b8d04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "429be650_7ac9dca0",
@@ -171,6 +213,30 @@
           ]
         }
       ],
+      "revId": "adac31fe8f6e3dc9243ab00e9281753799b8d04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1626543_65889080",
+        "filename": "go/src/infra/unifiedfleet/app/external/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-09-03T06:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "429be650_7ac9dca0",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 2
+      },
       "revId": "adac31fe8f6e3dc9243ab00e9281753799b8d04e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
