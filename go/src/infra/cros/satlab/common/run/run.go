@@ -73,8 +73,9 @@ type Run struct {
 	// If true, only runs the tests that have not passed
 	IsIncrementalRun bool
 	// Any configs related to results upload for this test run.
-	AddedDims map[string]string
-	Tags      map[string]string
+	AddedDims     map[string]string
+	Tags          map[string]string
+	TagsExclusion []string
 
 	UploadToCpcon bool
 	MaxInShard    int64
@@ -163,9 +164,20 @@ func (c *Run) createCTPBuilders(ctx context.Context) ([]*builder.CTPBuilder, err
 			if len(stp.Suite) > 0 && c.TestArgs != "" {
 				stp.Suite[0].TestArgs = c.TestArgs
 			}
+
 			if c.MaxInShard > 0 {
 				stp.MaxInShard = c.MaxInShard
 			}
+
+			// append the tags_exclusion to the TagsExclusion
+			if len(c.TagsExclusion) > 0 {
+				var suite []string
+				if len(stp.Suite) > 0 {
+					suite = []string{stp.Suite[0].GetName()}
+				}
+				stp.TagCriteria = appendTagsExclusionAndTags(stp.TagCriteria, c.TagsExclusion, suite)
+			}
+
 			res = append(res, &builder.CTPBuilder{
 				Image:               c.Image,
 				Board:               c.Board,
@@ -190,6 +202,16 @@ func (c *Run) createCTPBuilders(ctx context.Context) ([]*builder.CTPBuilder, err
 	}
 
 	if tp.NonCft != nil {
+		// append the tags_exclusion to the TagsExclusion
+		if len(c.TagsExclusion) > 0 {
+			var suite []string
+			if len(tp.NonCft.Suite) > 0 {
+				suite = []string{tp.NonCft.Suite[0].GetName()}
+			}
+
+			tp.NonCft.TagCriteria = appendTagsExclusionAndTags(tp.NonCft.TagCriteria, c.TagsExclusion, suite)
+		}
+
 		res = append(res, &builder.CTPBuilder{
 			Image:               c.Image,
 			Board:               c.Board,
@@ -207,6 +229,29 @@ func (c *Run) createCTPBuilders(ctx context.Context) ([]*builder.CTPBuilder, err
 		})
 	}
 	return res, nil
+}
+
+func appendTagsExclusionAndTags(tagCriteria *api.TestSuite_TestCaseTagCriteria, tagsExclusion []string, tags []string) *api.TestSuite_TestCaseTagCriteria {
+	convert := func(tags []string) []string {
+		res := []string{}
+
+		for _, tag := range tags {
+			res = append(res, fmt.Sprintf("group:%s", tag))
+		}
+		return res
+	}
+
+	if tagCriteria != nil {
+		tagCriteria.TagExcludes = append(tagCriteria.TagExcludes, tagsExclusion...)
+		tagCriteria.Tags = append(tagCriteria.Tags, convert(tags)...)
+	} else {
+		tagCriteria = &api.TestSuite_TestCaseTagCriteria{
+			Tags:        convert(tags),
+			TagExcludes: tagsExclusion,
+		}
+	}
+
+	return tagCriteria
 }
 
 // splitTestPlans splits the testplan with suites into those with single suite.

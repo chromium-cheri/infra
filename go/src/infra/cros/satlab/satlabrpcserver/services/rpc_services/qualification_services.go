@@ -91,6 +91,7 @@ func (s *SatlabRpcServiceServer) RunQualification(
 		Local:            true,
 		TimeoutMins:      site.MaxIshCTPTimeoutMins,
 		MaxInShard:       1,
+		TagsExclusion:    req.GetSettings().GetTagsExclustion(),
 	}
 	buildLink, err := r.TriggerRun(ctx)
 	if err != nil {

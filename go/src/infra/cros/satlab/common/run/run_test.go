@@ -12,6 +12,7 @@ import (
 	"github.com/googleapis/gax-go/v2"
 	moblabpb "google.golang.org/genproto/googleapis/chromeos/moblab/v1beta1"
 
+	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/ctp/builder"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/luci/auth"
@@ -76,7 +77,7 @@ func TestRun(t *testing.T) {
 	}
 }
 
-var ignoreOpts = cmpopts.IgnoreUnexported(auth.Options{}, buildbucketpb.BuilderID{}, test_platform.Request_TestPlan{}, test_platform.Request_Suite{}, test_platform.Request_Test{}, test_platform.Request_Test_Autotest{})
+var ignoreOpts = cmpopts.IgnoreUnexported(auth.Options{}, buildbucketpb.BuilderID{}, test_platform.Request_TestPlan{}, test_platform.Request_Suite{}, test_platform.Request_Test{}, test_platform.Request_Test_Autotest{}, api.TestSuite_TestCaseTagCriteria{})
 
 // TestCreateCTPBuilder tests the CTPBuilder struct contains the correct fields
 // given an input command.
@@ -90,6 +91,8 @@ func TestCreateCTPBuilder(t *testing.T) {
 	}
 	ctx := context.Background()
 	opt := site.GetAuthOption(ctx)
+	tp1 := builder.TestPlanForSuites([]string{"rlz"})
+	tp2 := builder.TestPlanForTests("", "tauto", []string{"rlz_CheckPing.should_send_rlz_ping_missing"})
 
 	tests := []*test{
 		{
@@ -112,7 +115,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 				Image:               "zork-release/R111-15329.6.0",
 				ImageBucket:         "chromeos-image-archive",
 				Model:               "gumboz",
-				TestPlan:            builder.TestPlanForSuites([]string{"rlz"}),
+				TestPlan:            tp1,
 				TimeoutMins:         360,
 				CTPBuildTags:        map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				TestRunnerBuildTags: map[string]string{"label-suite": "rlz", "test-type": "suite"},
@@ -139,7 +142,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 				Image:               "zork-release/R111-15329.6.0",
 				ImageBucket:         "chromeos-image-archive",
 				Model:               "gumboz",
-				TestPlan:            builder.TestPlanForTests("", "tauto", []string{"rlz_CheckPing.should_send_rlz_ping_missing"}),
+				TestPlan:            tp2,
 				TestRunnerBuildTags: map[string]string{"test-type": "test"},
 				CTPBuildTags:        map[string]string{"test-type": "test"},
 
@@ -168,7 +171,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 				Image:               "zork-release/R111-15329.6.0",
 				ImageBucket:         "chromeos-image-archive",
 				Model:               "gumboz",
-				TestPlan:            builder.TestPlanForTests("", "tauto", []string{"rlz_CheckPing.should_send_rlz_ping_missing"}),
+				TestPlan:            tp2,
 				TestRunnerBuildTags: map[string]string{"satlab-id": "satlab-0wgatfqi21118003", "test-type": "test"},
 				CTPBuildTags:        map[string]string{"satlab-id": "satlab-0wgatfqi21118003", "test-type": "test"},
 				TimeoutMins:         360,
@@ -195,7 +198,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 				Image:               "zork-release/R111-15329.6.0",
 				ImageBucket:         "chromeos-image-archive",
 				Model:               "gumboz",
-				TestPlan:            builder.TestPlanForSuites([]string{"rlz"}),
+				TestPlan:            tp1,
 				CTPBuildTags:        map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				TestRunnerBuildTags: map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				TimeoutMins:         360,
@@ -223,7 +226,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 				Image:               "zork-release/R111-15329.6.0",
 				ImageBucket:         "chromeos-image-archive",
 				Model:               "gumboz",
-				TestPlan:            builder.TestPlanForSuites([]string{"rlz"}),
+				TestPlan:            tp1,
 				CTPBuildTags:        map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				TestRunnerBuildTags: map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				TimeoutMins:         1234,
@@ -385,4 +388,34 @@ func TestReadMixedTestplan(t *testing.T) {
 	if cftOnlyTestPlan.Cft == nil || cftOnlyTestPlan.NonCft != nil {
 		t.Errorf("CFT only testplan must produce 1 CFT test plan")
 	}
+}
+
+func Test_AppendTagsExclusionsAndTags(t *testing.T) {
+	t.Parallel()
+
+	var tagCriteria *api.TestSuite_TestCaseTagCriteria
+	tagCriteria = appendTagsExclusionAndTags(tagCriteria, []string{"tag1"}, []string{"suite1"})
+
+	if tagCriteria == nil {
+		t.Errorf("Can't append tags exclusions")
+		return
+	}
+
+	if len(tagCriteria.TagExcludes) != 1 && tagCriteria.TagExcludes[0] != "tag1" && tagCriteria.Tags[0] != "group:suite1" {
+		t.Errorf("Invalid tag excludes")
+		return
+	}
+
+	tagCriteria = appendTagsExclusionAndTags(tagCriteria, []string{"tag2"}, []string{"suite2"})
+
+	if tagCriteria == nil {
+		t.Errorf("Can't append tags exclusions")
+		return
+	}
+
+	if len(tagCriteria.TagExcludes) != 2 && tagCriteria.TagExcludes[1] != "tag2" && tagCriteria.Tags[1] != "group:suite2" {
+		t.Errorf("Invalid tag excludes")
+		return
+	}
+
 }
