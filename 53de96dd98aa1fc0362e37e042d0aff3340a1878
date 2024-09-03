@@ -52,6 +52,24 @@
       "parentUuid": "d75a7ab1_817468da",
       "revId": "53de96dd98aa1fc0362e37e042d0aff3340a1878",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e91bab_267f7f82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2024-09-03T21:33:13Z",
+      "side": 1,
+      "message": "Do you want to be able to extract symlinks in cache server? If so, here it is.",
+      "parentUuid": "c9e4aeb1_3ba9628f",
+      "revId": "53de96dd98aa1fc0362e37e042d0aff3340a1878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
