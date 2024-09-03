@@ -34,6 +34,24 @@
       "parentUuid": "9c5a8045_c3918c17",
       "revId": "53de96dd98aa1fc0362e37e042d0aff3340a1878",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e4aeb1_3ba9628f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-03T20:22:51Z",
+      "side": 1,
+      "message": "Sorry, I missed this thread for days 😞\n\nIs this still a valid CL, as the bug has been marked as \"Fixed\"? \n\nIf we want to address the symlink on the caching service layer, depending where to run the tests, we need to update in the main lab, Satlab and Moblab. (For moblab, a different work needs to be done because it uses another implementation.)",
+      "parentUuid": "d75a7ab1_817468da",
+      "revId": "53de96dd98aa1fc0362e37e042d0aff3340a1878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
