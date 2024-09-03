@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd298222_e1509f33",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-09-03T04:01:01Z",
+      "side": 1,
+      "message": "Mhm.. yeah, that\u0027s true.\n\nI think it\u0027s possible to make a case for either behavior, but the current implementation seems fine to me. If we find a good reason to change it in the future, we can still do it then.",
+      "parentUuid": "b459157f_143f2e98",
+      "revId": "14395ff9ee2694062b82a7fe0824b625550a0f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "582582fc_2d9b9837",
