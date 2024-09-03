@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dfb6d63_4dbef10a",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-03T05:47:23Z",
+      "side": 1,
+      "message": "Better to check with fs.ErrNotExist?",
+      "range": {
+        "startLine": 1024,
+        "startChar": 4,
+        "endLine": 1024,
+        "endChar": 15
+      },
+      "revId": "a39fd05912ec083e274a840403c177122f5d8970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
