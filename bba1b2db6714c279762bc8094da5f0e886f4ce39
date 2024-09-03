@@ -22,6 +22,30 @@
       },
       "revId": "bba1b2db6714c279762bc8094da5f0e886f4ce39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243f1c6b_5570b14e",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-09-03T16:26:40Z",
+      "side": 1,
+      "message": "I think I need to implement [this](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE) actually.",
+      "parentUuid": "0bcbdf6a_12cad451",
+      "range": {
+        "startLine": 41,
+        "startChar": 22,
+        "endLine": 41,
+        "endChar": 37
+      },
+      "revId": "bba1b2db6714c279762bc8094da5f0e886f4ce39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
