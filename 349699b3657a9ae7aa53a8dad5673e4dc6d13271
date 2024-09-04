@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19260c94_dd10ac27",
+        "filename": "go/src/infra/build/siso/webui/runbuild_handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-09-04T11:18:09Z",
+      "side": 1,
+      "message": "Seems like the idiomatic way is to use a non-pointer type for this and rely on the zero value being fine to use: https://pkg.go.dev/strings#Builder - \"The zero value is ready to use.\"",
+      "range": {
+        "startLine": 32,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c590d276_0cd1d408",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/webui/runbuild_handlers.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "\tactiveBuildLog :\u003d strings.Builder{}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "349699b3657a9ae7aa53a8dad5673e4dc6d13271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
