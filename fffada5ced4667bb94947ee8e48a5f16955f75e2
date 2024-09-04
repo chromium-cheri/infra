@@ -1,0 +1,503 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f8bd660_f9e443b9",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-09-04T12:11:30Z",
+      "side": 1,
+      "message": "Already exist in the common/misc/misc.go",
+      "range": {
+        "startLine": 139,
+        "startChar": 5,
+        "endLine": 139,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "731ea91d_6210d84d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\t\"infra/cros/satlab/common/utils/misc\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "\tlabel :\u003d misc.GetEnv(\"GSC_SERIAL_CONTAINER_LABEL\", \"release\")\n\tregistry :\u003d misc.GetEnv(\"REGISTRY_URI\", \"gcr.io/chromeos-partner-moblab\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fffada5ced4667bb94947ee8e48a5f16955f75e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc2530d_5f01444f",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-09-04T12:11:30Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/go/decisions#initialisms",
+      "fixSuggestions": [
+        {
+          "fixId": "70984a9e_86f560ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif err :\u003d c.killDockerContainerForGSCSerial(ctx, executor); err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d c.startDockerContainerForGSCSerial(ctx, executor); err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err :\u003d c.killDockerContainerForGSCSerial(ctx, executor); err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "func (c *ccdOpenRun) startDockerContainerForGSCSerial(\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 174,
+                "startChar": 0,
+                "endLine": 175,
+                "endChar": 0
+              },
+              "replacement": "func (c *ccdOpenRun) killDockerContainerForGSCSerial(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fffada5ced4667bb94947ee8e48a5f16955f75e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0b4eea_ced27456",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-09-04T12:11:30Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/go/decisions#initialisms",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 208,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0a1a8319_d05c92c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 209,
+                "endChar": 0
+              },
+              "replacement": "\tvar relatedUSBHub string\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 246,
+                "startChar": 0,
+                "endLine": 247,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tusbHubID :\u003d match[1]\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 248,
+                "startChar": 0,
+                "endLine": 250,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif m[usbHubID] \u003d\u003d nil {\n\t\t\t\tm[usbHubID] \u003d make(map[string]string)\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tm[usbHubID][\"servo_serial\"] \u003d match[1]\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 256,
+                "startChar": 0,
+                "endLine": 257,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\trelatedUSBHub \u003d usbHubID\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 260,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tm[usbHubID][\"gsc_serial_dev\"] \u003d ttyUSB\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 266,
+                "startChar": 0,
+                "endLine": 268,
+                "endChar": 0
+              },
+              "replacement": "\t\tif relatedUSBHub \u003d\u003d \"\" \u0026\u0026 len(m) \u003d\u003d 1 {\n\t\t\trelatedUSBHub \u003d k\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 277,
+                "startChar": 0,
+                "endLine": 278,
+                "endChar": 0
+              },
+              "replacement": "\tif relatedUSBHub \u003d\u003d \"\" \u0026\u0026 len(m) \u003e 1 {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 280,
+                "startChar": 0,
+                "endLine": 281,
+                "endChar": 0
+              },
+              "replacement": "\tif gscSerialDev, ok :\u003d m[relatedUSBHub][\"gsc_serial_dev\"]; ok {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fffada5ced4667bb94947ee8e48a5f16955f75e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2012700f_66796a79",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-09-04T12:11:30Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/go/decisions#initialisms",
+      "range": {
+        "startLine": 344,
+        "startChar": 14,
+        "endLine": 344,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a4081266_535b7229",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 344,
+                "startChar": 0,
+                "endLine": 345,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err :\u003d c.runCCDResetFactory(); err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 550,
+                "startChar": 0,
+                "endLine": 551,
+                "endChar": 0
+              },
+              "replacement": "func (c *ccdOpenRun) runCCDResetFactory() error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fffada5ced4667bb94947ee8e48a5f16955f75e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ecf1b57_b9a6eeed",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-09-04T12:11:30Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/go/decisions#initialisms",
+      "fixSuggestions": [
+        {
+          "fixId": "2a8547a6_149233be",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 383,
+                "startChar": 0,
+                "endLine": 384,
+                "endChar": 0
+              },
+              "replacement": "\tcheckGSCPrompt :\u003d func() error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 393,
+                "startChar": 0,
+                "endLine": 394,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d tryConsole(checkGSCPrompt); err \u003d\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fffada5ced4667bb94947ee8e48a5f16955f75e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54269037_981ecae9",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-09-04T12:11:30Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/go/decisions#initialisms",
+      "range": {
+        "startLine": 399,
+        "startChar": 21,
+        "endLine": 399,
+        "endChar": 37
+      },
+      "revId": "fffada5ced4667bb94947ee8e48a5f16955f75e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd214300_62a862aa",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-09-04T12:11:30Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/go/decisions#initialisms",
+      "revId": "fffada5ced4667bb94947ee8e48a5f16955f75e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664d8e7a_f037a0d8",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-09-04T12:11:30Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/go/decisions#initialisms",
+      "fixSuggestions": [
+        {
+          "fixId": "eae12414_dce9d721",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 328,
+                "startChar": 0,
+                "endLine": 329,
+                "endChar": 0
+              },
+              "replacement": "\t\t\terr \u003d c.runCCDOpen()\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 455,
+                "startChar": 0,
+                "endLine": 456,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err :\u003d c.runCCDOpen(); err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 471,
+                "startChar": 0,
+                "endLine": 472,
+                "endChar": 0
+              },
+              "replacement": "func (c *ccdOpenRun) runCCDOpen() error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fffada5ced4667bb94947ee8e48a5f16955f75e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb32927d_de01541d",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-09-04T12:11:30Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/go/decisions#initialisms",
+      "range": {
+        "startLine": 523,
+        "startChar": 21,
+        "endLine": 523,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ad00904f_ace5bce9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 339,
+                "startChar": 0,
+                "endLine": 340,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err :\u003d c.runCCDTestlabEnable(); err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+              "range": {
+                "startLine": 523,
+                "startChar": 0,
+                "endLine": 524,
+                "endChar": 0
+              },
+              "replacement": "func (c *ccdOpenRun) runCCDTestlabEnable() error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fffada5ced4667bb94947ee8e48a5f16955f75e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
