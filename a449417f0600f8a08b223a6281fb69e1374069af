@@ -74,6 +74,30 @@
       ],
       "revId": "a449417f0600f8a08b223a6281fb69e1374069af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c705ca3f_dd97c4e7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000175
+      },
+      "writtenOn": "2024-09-04T01:51:55Z",
+      "side": 1,
+      "message": "Ah, good catch, Fix applied, Thank you very much.",
+      "parentUuid": "4925e305_1abe7f5a",
+      "range": {
+        "startLine": 237,
+        "startChar": 47,
+        "endLine": 237,
+        "endChar": 56
+      },
+      "revId": "a449417f0600f8a08b223a6281fb69e1374069af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
