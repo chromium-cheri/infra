@@ -44,6 +44,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "88770550_23c5e758",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-09-04T17:19:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee9edc09_d20f263a",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 93
+      },
+      "revId": "5cf8396cd7a2764314608e90c45b0a1d1d6dd627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c8dc2207_7c66313b",
         "filename": "go/src/infra/device_manager/internal/model/device.go",
         "patchSetId": 4
@@ -55,6 +79,30 @@
       "writtenOn": "2024-09-04T14:58:38Z",
       "side": 1,
       "message": "Forgot we don\u0027t store the asset tag as its own column. Have you tested this locally to make sure it works? We should also know if runtime is considerably worse, and if it will throw errors if no DUT ID is found in the schedulable_labels column.",
+      "range": {
+        "startLine": 413,
+        "startChar": 3,
+        "endLine": 417,
+        "endChar": 28
+      },
+      "revId": "5cf8396cd7a2764314608e90c45b0a1d1d6dd627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86747b47_2454edf0",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-09-04T17:19:22Z",
+      "side": 1,
+      "message": "Yeah I ran these locally and this is also how the current GetDeviceByID RPC works. It does error if no DUT ID is found in the `schedulable_labels` column. But that would also mean something is wrong with the Device record in DM.",
+      "parentUuid": "c8dc2207_7c66313b",
       "range": {
         "startLine": 413,
         "startChar": 3,
