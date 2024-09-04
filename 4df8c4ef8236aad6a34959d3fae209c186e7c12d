@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51cce2dc_8ed8cbf8",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-04T01:29:56Z",
+      "side": 1,
+      "message": "\"Otherwise, they\u0027d always rebuild.\"",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 0
+      },
+      "revId": "4df8c4ef8236aad6a34959d3fae209c186e7c12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
