@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ea790e_9ffd4acf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-09-04T18:30:02Z",
+      "side": 1,
+      "message": "As per the CL description - moving direct release scheduling tests --\u003e does it mean moving the release testing which is part of builder to Kron? Would be good to understand what exactly is moving. Is there ant bug that outlines the requirement?",
+      "revId": "3bfec34e30ceae6c8e3be77a91e878b28acc5150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
