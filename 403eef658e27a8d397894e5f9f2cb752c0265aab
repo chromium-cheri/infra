@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81eb3494_4e8dcc34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-09-04T04:34:41Z",
+      "side": 1,
+      "message": "SGTM % a question.",
+      "revId": "403eef658e27a8d397894e5f9f2cb752c0265aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29405c8f_e19a488b",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-09-04T04:34:41Z",
+      "side": 1,
+      "message": "Noticed there are still mismatch between `NetworkProvider` in here and `Carrier` in UFS, assuming missing one no longer needed?",
+      "fixSuggestions": [
+        {
+          "fixId": "af2b560f_72178a76",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/skylab/inventory/device.proto",
+              "range": {
+                "startLine": 937,
+                "startChar": 0,
+                "endLine": 938,
+                "endChar": 0
+              },
+              "replacement": "// Next Tag: 23\n"
+            },
+            {
+              "path": "go/src/infra/libs/skylab/inventory/device.proto",
+              "range": {
+                "startLine": 961,
+                "startChar": 0,
+                "endLine": 961,
+                "endChar": 0
+              },
+              "replacement": "  NETWORK_STARFISH \u003d 22;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "403eef658e27a8d397894e5f9f2cb752c0265aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
