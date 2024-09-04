@@ -34,6 +34,24 @@
       "parentUuid": "97ea790e_9ffd4acf",
       "revId": "3bfec34e30ceae6c8e3be77a91e878b28acc5150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ab636e_01d96aab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-09-04T18:54:55Z",
+      "side": 1,
+      "message": "There\u0027s no formal bug outlining the work currently. I\u0027m just preemptively adding in the pipeline. Direct release testing is kicked off from the release builder but is not critical to the builder. It functions as a new_build testing more or less. They want to move to Kron eventually but at a lower cadence necessitating the new trigger. The benefit is that we\u0027d have all scheduled testing in one location making cost cutting efforts easier down the line.",
+      "parentUuid": "2bace209_639e3c52",
+      "revId": "3bfec34e30ceae6c8e3be77a91e878b28acc5150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
