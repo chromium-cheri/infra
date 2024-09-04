@@ -347,10 +347,19 @@ def setup_custom_php_env():
     print("git clone inside php failed")
     return sys.exit(res.returncode)
   os.chdir("./php-sdk-binary-tools")
+  version_path = os.path.join(os.getcwd(), "VERSION")
+  with open(version_path, 'r') as file:
+    print(f"{version_path=}")
+    content = file.read()
+    print(content)
   os.chdir("./bin")
 
   print("setting php vars")
   setup_env_variables()
+
+  print("try running phpsdk_version.bat")
+  os.system("./phpsdk_version.bat")
+  os.system('echo "PHP_SDK_PHP_CMD=%PHP_SDK_PHP_CMD%"')
 
   os.chdir(init_directory)
 
@@ -360,8 +369,14 @@ def nmake_php(out_dir):
   setup_custom_php_env()
   print("completed php setup")
 
+  print(f"{os.environ.get('PATH')=}")
+  system_root = os.environ.get("SYSTEMROOT", "")
+  wbem_path = os.path.join(system_root, "system32/Wbem")
+  os.listdir(wbem_path)
+  os.environ["PATH"] = wbem_path + ";" + os.environ["PATH"]
+
   print("completed building php library deps")
-  if os.environ.get("_3PP_PLATFORM") == "windows-arm64":
+  if os.environ.get("_3PP_PLATFORM", "").startswith("windows-"):
     unzip_tar_file(f"../php-{php_version}.tar.gz", f"php-{php_version}", "php",
                    ".")
     os.chdir("./php")
@@ -371,6 +386,13 @@ def nmake_php(out_dir):
     print("buildconf failed")
     return sys.exit(res)
   print("buildconf completed")
+  configure_path = os.path.join(os.getcwd(), 'configure.js')
+  with open(configure_path, 'r') as file:
+    print(f"{configure_path=}")
+    content = file.read()
+    print(content)
+  print("printing wmic output")
+  os.system("wmic cpu get Architecture /value /format:table")
   os.system("configure --help")
 
   print("configure --help complete")
@@ -410,12 +432,14 @@ def main():
   init_directory = os.getcwd()
 
   unzip_tar_files()
+  print("unzipped tar files")
 
   add_mingw_to_path()
   add_awk_to_path()
+  print("added awk to path")
 
   delete_old_windows_compiler()
-  if os.environ.get("_3PP_PLATFORM") == "windows-arm64":
+  if os.environ.get("_3PP_PLATFORM", "").startswith("windows-"):
     remove_base("./httpd/srclib/apr/libapr.mak", "0x6EEC0000")
     remove_base("./httpd/srclib/apr-iconv/libapriconv.mak", "0x6EE50000")
     remove_base("./httpd/srclib/apr-util/libaprutil.mak", "0x6EE60000")
