@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60c7ae1_7059884e",
+        "filename": "go/src/infra/cros/fleetcost/cmd/fleetcostserver/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-09-04T00:18:21Z",
+      "side": 1,
+      "message": "Do we need to modify default timeout? Can this work at individual RPC level?",
+      "fixSuggestions": [
+        {
+          "fixId": "c40ff30c_32a4026f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/cmd/fleetcostserver/main.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/cmd/fleetcostserver/main.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "\tserver.Main(nil, mods, func(srv *server.Server) error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eff61d65b393244ea17fad6986e8da577438caaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
