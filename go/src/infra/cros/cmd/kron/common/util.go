@@ -57,7 +57,7 @@ func (c *KronTime) String() string {
 		return ""
 	}
 
-	return fmt.Sprintf("hour %d weekly day %d fornightly day %d", c.Hour, c.WeeklyDay, c.FortnightDay)
+	return fmt.Sprintf("hour %d weekly day %d fortnightly day %d", c.Hour, c.WeeklyDay, c.FortnightDay)
 }
 
 // KronDayToTimeDay provides a map to translate time weekday enums to Kron
