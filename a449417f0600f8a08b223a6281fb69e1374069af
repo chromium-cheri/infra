@@ -16,6 +16,64 @@
       "message": "Gowri, PTAL. Thanks.",
       "revId": "a449417f0600f8a08b223a6281fb69e1374069af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40baafea_b6a1c544",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-09-04T00:03:11Z",
+      "side": 1,
+      "message": "Please fix the typo, otherwise LGTM.",
+      "revId": "a449417f0600f8a08b223a6281fb69e1374069af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4925e305_1abe7f5a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-09-04T00:03:11Z",
+      "side": 1,
+      "message": "this looks like a typo to me",
+      "range": {
+        "startLine": 237,
+        "startChar": 47,
+        "endLine": 237,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d31bc079_58aa753e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+              "range": {
+                "startLine": 237,
+                "startChar": 0,
+                "endLine": 238,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"octopus-public-snapshot/R\", \"jacuzzi-public-snapshot/R\"}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a449417f0600f8a08b223a6281fb69e1374069af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
