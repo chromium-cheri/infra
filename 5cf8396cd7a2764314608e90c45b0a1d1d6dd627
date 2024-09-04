@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee9edc09_d20f263a",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-09-04T14:58:38Z",
+      "side": 1,
+      "message": "Similar to ReleaseDevice, we should return nil here since the err is captured in the response.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 93
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d9c2f1d_711c404f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t}, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5cf8396cd7a2764314608e90c45b0a1d1d6dd627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8dc2207_7c66313b",
+        "filename": "go/src/infra/device_manager/internal/model/device.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-09-04T14:58:38Z",
+      "side": 1,
+      "message": "Forgot we don\u0027t store the asset tag as its own column. Have you tested this locally to make sure it works? We should also know if runtime is considerably worse, and if it will throw errors if no DUT ID is found in the schedulable_labels column.",
+      "range": {
+        "startLine": 413,
+        "startChar": 3,
+        "endLine": 417,
+        "endChar": 28
+      },
+      "revId": "5cf8396cd7a2764314608e90c45b0a1d1d6dd627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
