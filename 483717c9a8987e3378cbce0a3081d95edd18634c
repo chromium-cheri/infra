@@ -33,6 +33,24 @@
       "message": "nits: if possible to move it close to dut_execs\n\nalso that seem like `cros_flex_amt_known` as present if not checked. but it is ok if you just update description to function and action.",
       "revId": "483717c9a8987e3378cbce0a3081d95edd18634c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d87da5c_22777081",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-09-04T18:43:57Z",
+      "side": 1,
+      "message": "Moved and renamed in http://crrev.com/c/5835745. I also updated the action names and descriptions.",
+      "parentUuid": "e9d40c00_b3d03402",
+      "revId": "483717c9a8987e3378cbce0a3081d95edd18634c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
