@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670f951f_125fd6e9",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-04T01:12:27Z",
+      "side": 1,
+      "message": "if err \u003d\u003d nil \n?",
+      "revId": "98aeb670162760608921838ca479ed9225de491c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f33285_897fa9fe",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-04T01:12:27Z",
+      "side": 1,
+      "message": "doc comment on exported type",
+      "revId": "98aeb670162760608921838ca479ed9225de491c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e8b4f88_3a4b8139",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-04T01:12:27Z",
+      "side": 1,
+      "message": "doc comment on exported type",
+      "revId": "98aeb670162760608921838ca479ed9225de491c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
