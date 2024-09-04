@@ -34,6 +34,24 @@
       ],
       "revId": "80518eda2e9113a1da3f2b3d02bc12475e8096b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "336b82fe_af8a09a5",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1548757
+      },
+      "writtenOn": "2024-09-04T16:20:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "270348a3_127622c0",
+      "revId": "80518eda2e9113a1da3f2b3d02bc12475e8096b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
