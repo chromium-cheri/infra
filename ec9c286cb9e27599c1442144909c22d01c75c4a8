@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d8a218_3fc05771",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-04T10:03:15Z",
+      "side": 1,
+      "message": "Although I\u0027m fine with this CL, I\u0027m not 100% sure if I understand the purpose of this refactoring.\nAre you going to remove some of the code later?",
+      "range": {
+        "startLine": 11,
+        "startChar": 39,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "ec9c286cb9e27599c1442144909c22d01c75c4a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
