@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "677a86c7_a5138b81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-09-04T16:58:06Z",
+      "side": 1,
+      "message": "CLI commands:\n\n./kron configs -target-count -config-input-path ./configparser/generated/tst.json\n\n./kron run -timed-events -test -config-input-path ./configparser/generated/tst.json\n\ntst.json:\nhttp://gpaste/6170606098972672",
+      "revId": "a78398dff0edfed81c1eee967086582a8c5b5518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
