@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee8066f_00e12a65",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-09-04T16:33:13Z",
+      "side": 1,
+      "message": "Can we add a comment explaining which characters are permitted for `hasSpecialChar` and which characters are not permitted for `hasInvalidChar`? I am not a golang regexp expert and am having trouble determining whether those expressions have overlap or duplicates.",
+      "fixSuggestions": [
+        {
+          "fixId": "9b6239b2_efd9ec68",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "\t// The following regex matches any of the following characters:\n\t//\n\t//   - !@#$%^\u0026*()_+-\u003d[]{}:;\u0027\\\"|,.\u003c\u003e/?\n\t//\n\t// This is the set of characters that are allowed in the password.\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "\t// The following regex matches any of the following characters:\n\t//\n\t//   - !@#$%^\u0026*()_+-\u003d[]{}:;\u0027\\\"|,.\u003c\u003e/?\n\t//   - \\w - alphanumeric characters\n\t//   - -._!\"\u0027#%\u0026,:;\u003c\u003e\u003d@{}~$()*\\+/\\\\?[]^|\n\t//\n\t// This is the set of characters that are not allowed in the password.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40427714993ad76436fd3e53864f051a984f2957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b5ba1e_4f69fe82",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-09-04T16:33:13Z",
+      "side": 1,
+      "message": "According to [the docs](https://pkg.go.dev/regexp#Regexp.FindAllString) `FindAllString` should return nil in the case where there is no match, so there is no need to take the length and compare to zero.",
+      "fixSuggestions": [
+        {
+          "fixId": "30dc7c0f_967e2161",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/amt_manager.go",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "\tif hasInvalidChar.FindAllString(pw, -1) !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40427714993ad76436fd3e53864f051a984f2957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
