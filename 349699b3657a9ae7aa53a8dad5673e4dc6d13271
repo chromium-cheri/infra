@@ -40,6 +40,30 @@
       ],
       "revId": "349699b3657a9ae7aa53a8dad5673e4dc6d13271",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae7c7cf_a33b34ea",
+        "filename": "go/src/infra/build/siso/webui/runbuild_handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-09-05T01:49:46Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "19260c94_dd10ac27",
+      "range": {
+        "startLine": 32,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "349699b3657a9ae7aa53a8dad5673e4dc6d13271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
