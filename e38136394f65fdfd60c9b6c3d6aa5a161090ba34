@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bf30ae6_be10e840",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2024-09-05T22:51:44Z",
+      "side": 1,
+      "message": "thanks for the feedback @weingartner@google.com! Does that patch set follow what you had in mind?",
+      "revId": "e38136394f65fdfd60c9b6c3d6aa5a161090ba34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a75a50a_41c1b2c0",
         "filename": "go/src/infra/cros/cmd/try/try/factory.go",
         "patchSetId": 1
@@ -31,6 +48,30 @@
       "writtenOn": "2024-09-05T16:15:14Z",
       "side": 1,
       "message": "Make sure the file handle is closed before deleting the file.",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 35
+      },
+      "revId": "e38136394f65fdfd60c9b6c3d6aa5a161090ba34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c5770e_3e6fd90d",
+        "filename": "go/src/infra/cros/cmd/try/try/factory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2024-09-05T22:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a75a50a_41c1b2c0",
       "range": {
         "startLine": 103,
         "startChar": 2,
@@ -54,6 +95,30 @@
       "writtenOn": "2024-09-05T16:15:14Z",
       "side": 1,
       "message": "Consider replacing with [testing.T.TempDir](https://pkg.go.dev/testing#T.TempDir), which handles cleanup, parallel tests, and fail-on-error automatically",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "e38136394f65fdfd60c9b6c3d6aa5a161090ba34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0620907e_a7e51a05",
+        "filename": "go/src/infra/cros/cmd/try/try/factory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2024-09-05T22:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4434759c_2f6bcf3c",
       "range": {
         "startLine": 132,
         "startChar": 1,
