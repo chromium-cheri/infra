@@ -374,7 +374,8 @@ func scheduleTarget(ctx context.Context, sched *scheduler, graph Graph, target T
 		def:   newStep,
 		state: &stepState{},
 	}
-	for _, in := range inputs {
+	orderOnlyIndex := len(step.def.TriggerInputs(ctx))
+	for i, in := range inputs {
 		if targets[in].scan != scanStateDone {
 			// if this target is ignored, but "in" is header,
 			// then it will not ignore steps to generate "in"
@@ -419,7 +420,7 @@ func scheduleTarget(ctx context.Context, sched *scheduler, graph Graph, target T
 			targets[in].waits = append(targets[in].waits, step)
 			step.nwaits++
 		}
-		if targets[in].phonyOutput && !targets[target].phonyOutput {
+		if i < orderOnlyIndex && targets[in].phonyOutput && !targets[target].phonyOutput {
 			// non-phony_output rule can't depend on phony_output.
 			// i.e. step's outputs should be phony outputs
 			// phony_output is always dirty,
