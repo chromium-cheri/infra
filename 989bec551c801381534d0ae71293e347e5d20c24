@@ -1,0 +1,166 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452b017e_9b1ceabd",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-05T09:48:40Z",
+      "side": 1,
+      "message": "What about destination_cas_instance or dest_cas_instance?",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0a1a3a36_adf94d40",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    -dest_cas_instance \u003ccas_instance\u003e \\\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"SISO_REAPI_ADDRESS\":  os.Getenv(\"SISO_DEST_CAS_ADDRESS\"),\n\t\t\"SISO_REAPI_INSTANCE\": os.Getenv(\"SISO_DEST_CAS_INSTANCE\"),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "989bec551c801381534d0ae71293e347e5d20c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e90be0c_db080ff0",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-05T09:48:40Z",
+      "side": 1,
+      "message": "This is already a great start :) Thank you for implementing this so quickly.\n\nI\u0027m not sure how much code change would require. But how feasible would it be to stream files from hashFS to the destination CAS without writing the files to disk? \n\nIf that change would be feasible, let\u0027s leave a TODO here as an optimization.",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "be606a89_16d2b10b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "\t\"runtime\"\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "\t\"infra/build/siso/o11y/trace\"\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "\n\tparallel int\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "\n\tc.Flags.IntVar(\u0026c.parallel, \"j\", runtime.NumCPU(), \"number of parallel uploads\")\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+              "range": {
+                "startLine": 184,
+                "startChar": 0,
+                "endLine": 184,
+                "endChar": 0
+              },
+              "replacement": "\tctx, span :\u003d trace.NewSpan(ctx, \"isolate\")\n\tdefer span.Close(nil)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+              "range": {
+                "startLine": 193,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "\t\t\td, err :\u003d c.upload(ectx, execRoot, hashFS, casClient, target, c.parallel)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+              "range": {
+                "startLine": 261,
+                "startChar": 0,
+                "endLine": 262,
+                "endChar": 0
+              },
+              "replacement": "func (c *run) upload(ctx context.Context, execRoot string, hashFS *hashfs.HashFS, casClient *reapi.Client, target string, parallel int) (digest.Digest, error) {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+              "range": {
+                "startLine": 328,
+                "startChar": 0,
+                "endLine": 329,
+                "endChar": 0
+              },
+              "replacement": "\tn, err :\u003d casClient.UploadAll(ctx, ds, parallel)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "989bec551c801381534d0ae71293e347e5d20c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
