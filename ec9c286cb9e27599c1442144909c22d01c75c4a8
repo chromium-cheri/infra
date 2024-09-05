@@ -22,6 +22,30 @@
       },
       "revId": "ec9c286cb9e27599c1442144909c22d01c75c4a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "139cbf20_f529f792",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-09-05T01:32:34Z",
+      "side": 1,
+      "message": "Clarified the CL description.\n\nThere won\u0027t be removal, but I think it makes more sense to decide the final redirect in outdir_handlers.go",
+      "parentUuid": "75d8a218_3fc05771",
+      "range": {
+        "startLine": 11,
+        "startChar": 39,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "ec9c286cb9e27599c1442144909c22d01c75c4a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
