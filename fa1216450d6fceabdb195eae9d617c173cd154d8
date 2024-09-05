@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "153484e7_c4cb916a",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-09-05T02:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f71cca1_972d4ebd",
+      "revId": "fa1216450d6fceabdb195eae9d617c173cd154d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4902414_8e5417de",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-09-05T01:03:31Z",
       "side": 1,
       "message": "recommend saying WHY it\u0027s invalid (e.g. missing \u0027@\u003cVERSION\u003e\u0027)",
+      "range": {
+        "startLine": 611,
+        "startChar": 27,
+        "endLine": 611,
+        "endChar": 34
+      },
+      "revId": "fa1216450d6fceabdb195eae9d617c173cd154d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e08a407_4174d080",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-09-05T02:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4902414_8e5417de",
       "range": {
         "startLine": 611,
         "startChar": 27,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e466f6c_31081cab",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-09-05T02:20:15Z",
+      "side": 1,
+      "message": "tools are build platform in pkgbuild (host platform in 3pp) and deps are host platform (target platform in 3pp). See explanation bellow.\n\nWe hope eventually moving 3pp platforms to a commonly used (build, host, target) schema, which is already quite difficult to understand even without all confusion introduced by existing 3pp\u0027s mismatching concepts.",
+      "parentUuid": "8bfa4a58_0f0a6bd5",
+      "range": {
+        "startLine": 615,
+        "startChar": 42,
+        "endLine": 615,
+        "endChar": 58
+      },
+      "revId": "fa1216450d6fceabdb195eae9d617c173cd154d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7fe015b_054232e9",
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a993533a_ad1322ca",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-09-05T02:20:15Z",
+      "side": 1,
+      "message": "Yeah this is very confusing...see comment bellow...\n\nSo here, ExternalTool is intended to be used during build process. This is build platform from parent.\n\nExternalDep should be the same platform where the package intended to be used. So it\u0027s host platform from parent.",
+      "parentUuid": "f7fe015b_054232e9",
+      "revId": "fa1216450d6fceabdb195eae9d617c173cd154d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2d76897_b6e5b506",
@@ -111,6 +195,30 @@
       "writtenOn": "2024-09-05T01:03:31Z",
       "side": 1,
       "message": "e.g. this says \u0027build host\u0027 and the one says \u0027host target\u0027 🤯",
+      "range": {
+        "startLine": 644,
+        "startChar": 25,
+        "endLine": 644,
+        "endChar": 38
+      },
+      "revId": "fa1216450d6fceabdb195eae9d617c173cd154d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb444ee_424cc95e",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-09-05T02:20:15Z",
+      "side": 1,
+      "message": "Yes and that\u0027s unfortunate :(\n\n3pp only has host (where it\u0027s built) and target (where it\u0027s used).\nbut a standard cross compiler tuple which pkgbuild implemented includes 1. build (where it\u0027s built) 2. host (where it\u0027s used) 3. target (where it\u0027s output can be used, only usefull if it\u0027s a compiler)\n\nWe also suffered from this mismatch when passing arguments to some cross compile tools because many of them are using (build, host, target).\n\nTL;DR: 3pp\u0027s `host` is pkgbuild\u0027s `build` and 3pp\u0027s `target` is pkgbuild\u0027s `host` 😭\n\nAlso, DepsBuildHost is something we borrowed from Nix: https://nixos.org/manual/nixpkgs/stable/#chap-cross\nDuring cross-compiling, build platform is fixed when we start to generate derivation. Then when we trying to determine the platform for dependencies, we starting from (Build, *, *) and for dependency\u0027s host platform, it can either comes from Build (it\u0027s a build tool) or Host (it\u0027s a build dep). These represent dependency types DepsBuildXXX (Build, Build, *) and DepsHostXXX (Build, Host, *), The first platform in Deps type is where dependency\u0027s host platform comes from and the second is where dependency\u0027s target platform comes from.\n\nNow it\u0027s already way too complex to explain in a CL, we have a cross-compile section in the design doc (https://docs.google.com/document/d/1w5PcXBIc2rkeiojv3kJKIsiuWw6awDn37oB6HKW07tY/edit?resourcekey\u003d0-cPFsn-wuXC_vKEEXRBZAXw\u0026tab\u003dt.0#heading\u003dh.h3yeermvdq1x) and Nix also has a similar section. Hope you can enjoy 😢",
+      "parentUuid": "d2d76897_b6e5b506",
       "range": {
         "startLine": 644,
         "startChar": 25,
