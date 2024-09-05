@@ -16,6 +16,109 @@
       "message": "Tested in Patchset 1 (it failed differently): https://ci.chromium.org/ui/p/infra-internal/builders/try/3pp%20linux-amd64/b8738292606405382721/overview",
       "revId": "fa1216450d6fceabdb195eae9d617c173cd154d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f71cca1_972d4ebd",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-05T01:03:31Z",
+      "side": 1,
+      "message": "doc strings plsssssssss.... 😄",
+      "revId": "fa1216450d6fceabdb195eae9d617c173cd154d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4902414_8e5417de",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-05T01:03:31Z",
+      "side": 1,
+      "message": "recommend saying WHY it\u0027s invalid (e.g. missing \u0027@\u003cVERSION\u003e\u0027)",
+      "range": {
+        "startLine": 611,
+        "startChar": 27,
+        "endLine": 611,
+        "endChar": 34
+      },
+      "revId": "fa1216450d6fceabdb195eae9d617c173cd154d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bfa4a58_0f0a6bd5",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-05T01:03:31Z",
+      "side": 1,
+      "message": "why this and not buildCipdPlatform? Aren\u0027t deps in the build platform and tools in the host platform?\n\nedit: from below it looks like maybe this local variable should just be renamed to like targetPlatform or something?",
+      "range": {
+        "startLine": 615,
+        "startChar": 42,
+        "endLine": 615,
+        "endChar": 58
+      },
+      "revId": "fa1216450d6fceabdb195eae9d617c173cd154d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7fe015b_054232e9",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-05T01:03:31Z",
+      "side": 1,
+      "message": "this and host look backwards to me? shouldn\u0027t tools be in the host platform and deps be in the platform we are building for?",
+      "revId": "fa1216450d6fceabdb195eae9d617c173cd154d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d76897_b6e5b506",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-05T01:03:31Z",
+      "side": 1,
+      "message": "e.g. this says \u0027build host\u0027 and the one says \u0027host target\u0027 🤯",
+      "range": {
+        "startLine": 644,
+        "startChar": 25,
+        "endLine": 644,
+        "endChar": 38
+      },
+      "revId": "fa1216450d6fceabdb195eae9d617c173cd154d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
