@@ -3380,6 +3380,7 @@ type HardwareCapabilities struct {
 	Detachablebase      *bool   `protobuf:"varint,12,opt,name=detachablebase" json:"detachablebase,omitempty"`
 	// Indicating if the device has fingerprint sensor.
 	Fingerprint       *bool                                    `protobuf:"varint,19,opt,name=fingerprint" json:"fingerprint,omitempty"`
+	FingerprintMcu	  *string								   `protobuf:"bytes,25,opt,name=fingerprint_mcu,json=fingerprintMcu" json:"fingerprint_mcu,omitempty"`
 	Flashrom          *bool                                    `protobuf:"varint,14,opt,name=flashrom" json:"flashrom,omitempty"`
 	FormFactor        *HardwareCapabilities_FormFactor         `protobuf:"varint,23,opt,name=form_factor,json=formFactor,enum=chrome.chromeos_infra.skylab.proto.inventory.HardwareCapabilities_FormFactor" json:"form_factor,omitempty"`
 	GpuFamily         *string                                  `protobuf:"bytes,3,opt,name=gpu_family,json=gpuFamily" json:"gpu_family,omitempty"`
