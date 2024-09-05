@@ -12,7 +12,6 @@ import (
 	"io"
 	"io/fs"
 	"net/http"
-	"net/url"
 	"os"
 	"path/filepath"
 	"slices"
@@ -23,11 +22,11 @@ import (
 
 	"infra/build/siso/build"
 	"infra/build/siso/toolsupport/ninjautil"
+
+	"github.com/gorilla/mux"
 )
 
 const (
-	OutrootContextKey   = webuiContextKey("outroot")
-	OutsubContextKey    = webuiContextKey("outsub")
 	DefaultItemsPerPage = 100
 )
 
@@ -199,7 +198,8 @@ func loadOutdirInfo(execRoot, outdirPath, manifestPath string) (*outdirInfo, err
 
 // ensureOutdirForRequest lazy-loads outdir for the request, returning cached result if possible.
 func (s *WebuiServer) ensureOutdirForRequest(r *http.Request) (*outdirInfo, error) {
-	abs := filepath.Join(s.execRoot, r.Context().Value(OutrootContextKey).(string), r.Context().Value(OutsubContextKey).(string))
+	vars := mux.Vars(r)
+	abs := filepath.Join(s.execRoot, vars["outroot"], vars["outsub"])
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	outdirInfo, ok := s.outdirs[abs]
@@ -215,23 +215,21 @@ func (s *WebuiServer) ensureOutdirForRequest(r *http.Request) (*outdirInfo, erro
 	return outdirInfo, nil
 }
 
-// outdirRouter returns *http.ServeMux with handlers related to an outdir.
-// The consumer of this function is responsible for nesting this *http.ServeMux appropriately.
-// All handlers assume request's context.Context contains outroot, outsub.
-func (s *WebuiServer) outdirRouter(sseServer *sseServer) *http.ServeMux {
-	outdirRouter := http.NewServeMux()
-
-	outdirRouter.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		if currentBaseURL, err := baseURLFromContext(r.Context()); err == nil {
-			http.Redirect(w, r, fmt.Sprintf("%s/builds/latest/steps/", currentBaseURL), http.StatusTemporaryRedirect)
-		} else {
-			fmt.Fprintf(os.Stderr, "missing base url")
-			w.WriteHeader(http.StatusInternalServerError)
+// outdirRouter registers handlers on a *mux.Router.
+// The caller of this function is responsible for setting an appropriate PathPrefix.
+// All handlers assume request's mux.Vars contains outroot, outsub.
+func (s *WebuiServer) registerOutdirRoutes(router *mux.Router, sseServer *sseServer) {
+	router.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		vars := mux.Vars(r)
+		url, err := router.Get("steps").URL("outroot", vars["outroot"], "outsub", vars["outsub"], "rev", "latest")
+		if err != nil {
+			http.Error(w, fmt.Sprintf("failed to generate url to steps: %v", err), http.StatusInternalServerError)
 			return
 		}
-	})
+		http.Redirect(w, r, url.String(), http.StatusTemporaryRedirect)
+	}).Name("outdir")
 
-	outdirRouter.HandleFunc("/reload", func(w http.ResponseWriter, r *http.Request) {
+	router.HandleFunc("/reload", func(w http.ResponseWriter, r *http.Request) {
 		outdirInfo, err := s.ensureOutdirForRequest(r)
 		if err != nil {
 			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
@@ -250,29 +248,28 @@ func (s *WebuiServer) outdirRouter(sseServer *sseServer) *http.ServeMux {
 		s.mu.Unlock()
 
 		// Then redirect to steps page.
-		if currentBaseURL, err := baseURLFromContext(r.Context()); err == nil {
-			http.Redirect(w, r, fmt.Sprintf("%s/builds/latest/steps/", currentBaseURL), http.StatusTemporaryRedirect)
-		} else {
-			fmt.Fprintf(os.Stderr, "missing base url")
-			w.WriteHeader(http.StatusInternalServerError)
+		vars := mux.Vars(r)
+		url, err := router.Get("steps").URL("outroot", vars["outroot"], "outsub", vars["outsub"], "rev", "latest")
+		if err != nil {
+			http.Error(w, fmt.Sprintf("failed to generate url to steps: %v", err), http.StatusInternalServerError)
 			return
 		}
+		http.Redirect(w, r, url.String(), http.StatusTemporaryRedirect)
 	})
 
-	outdirRouter.Handle("/runbuild/", s.runBuildRouter(sseServer))
+	router.Handle("/runbuild/", s.runBuildRouter(sseServer))
 
-	outdirRouter.HandleFunc("/builds/{rev}/logs/", func(w http.ResponseWriter, r *http.Request) {
-		if currentBaseURL, err := baseURLFromContext(r.Context()); err == nil {
-			dest := fmt.Sprintf("%s/builds/%s/logs/.siso_config", currentBaseURL, url.PathEscape(r.PathValue("rev")))
-			http.Redirect(w, r, dest, http.StatusTemporaryRedirect)
-		} else {
-			fmt.Fprintf(os.Stderr, "missing base url")
-			w.WriteHeader(http.StatusInternalServerError)
+	router.HandleFunc("/builds/{rev}/logs/", func(w http.ResponseWriter, r *http.Request) {
+		vars := mux.Vars(r)
+		url, err := router.Get("rawfile").URL("outroot", vars["outroot"], "outsub", vars["outsub"], "rev", vars["rev"], "file", ".siso_config")
+		if err != nil {
+			http.Error(w, fmt.Sprintf("failed to generate url to rawfile: %v", err), http.StatusInternalServerError)
 			return
 		}
+		http.Redirect(w, r, url.String(), http.StatusTemporaryRedirect)
 	})
 
-	outdirRouter.HandleFunc("/builds/{rev}/logs/{file}", func(w http.ResponseWriter, r *http.Request) {
+	router.HandleFunc("/builds/{rev}/logs/{file}", func(w http.ResponseWriter, r *http.Request) {
 		outdirInfo, err := s.ensureOutdirForRequest(r)
 		if err != nil {
 			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
@@ -292,14 +289,15 @@ func (s *WebuiServer) outdirRouter(sseServer *sseServer) *http.ServeMux {
 			"siso_output":      "siso_output.%s",
 			"siso_trace.json":  "siso_trace.%s.json",
 		}
-		requestedFile := r.PathValue("file")
+		vars := mux.Vars(r)
+		requestedFile := vars["file"]
 		revFileFormatter, ok := allowedFilesMap[requestedFile]
 		if !ok {
 			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("unknown file: %s", requestedFile), w, r, outdirInfo)
 			return
 		}
 
-		rev := r.PathValue("rev")
+		rev := vars["rev"]
 		actualFile := requestedFile
 		if rev != "latest" {
 			actualFile = fmt.Sprintf(revFileFormatter, rev)
@@ -334,18 +332,19 @@ func (s *WebuiServer) outdirRouter(sseServer *sseServer) *http.ServeMux {
 		if err != nil {
 			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to render view: %v", err), w, r, outdirInfo)
 		}
-	})
+	}).Name("rawfile")
 
-	outdirRouter.HandleFunc("/builds/{rev}/aggregates/", func(w http.ResponseWriter, r *http.Request) {
+	router.HandleFunc("/builds/{rev}/aggregates/", func(w http.ResponseWriter, r *http.Request) {
 		outdirInfo, err := s.ensureOutdirForRequest(r)
 		if err != nil {
 			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
 			return
 		}
 
+		vars := mux.Vars(r)
 		var metrics *buildMetrics
 		for _, m := range outdirInfo.metrics {
-			if m.rev == r.PathValue("rev") {
+			if m.rev == vars["rev"] {
 				metrics = m
 				break
 			}
@@ -397,16 +396,17 @@ func (s *WebuiServer) outdirRouter(sseServer *sseServer) *http.ServeMux {
 		}
 	})
 
-	outdirRouter.HandleFunc("POST /builds/{rev}/steps/{id}/recall/", func(w http.ResponseWriter, r *http.Request) {
+	router.Methods("POST").Path("/builds/{rev}/steps/{id}/recall/").HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		outdirInfo, err := s.ensureOutdirForRequest(r)
 		if err != nil {
 			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
 			return
 		}
 
+		vars := mux.Vars(r)
 		var metrics *buildMetrics
 		for _, m := range outdirInfo.metrics {
-			if m.rev == r.PathValue("rev") {
+			if m.rev == vars["rev"] {
 				metrics = m
 				break
 			}
@@ -422,9 +422,9 @@ func (s *WebuiServer) outdirRouter(sseServer *sseServer) *http.ServeMux {
 			return
 		}
 
-		metric, ok := metrics.stepMetrics[r.PathValue("id")]
+		metric, ok := metrics.stepMetrics[vars["id"]]
 		if !ok {
-			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("stepID %s not found", r.PathValue("id")), w, r, outdirInfo)
+			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("stepID %s not found", vars["id"]), w, r, outdirInfo)
 			return
 		}
 
@@ -439,16 +439,17 @@ func (s *WebuiServer) outdirRouter(sseServer *sseServer) *http.ServeMux {
 		}
 	})
 
-	outdirRouter.HandleFunc("/builds/{rev}/steps/{id}/", func(w http.ResponseWriter, r *http.Request) {
+	router.HandleFunc("/builds/{rev}/steps/{id}/", func(w http.ResponseWriter, r *http.Request) {
 		outdirInfo, err := s.ensureOutdirForRequest(r)
 		if err != nil {
 			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
 			return
 		}
 
+		vars := mux.Vars(r)
 		var metrics *buildMetrics
 		for _, m := range outdirInfo.metrics {
-			if m.rev == r.PathValue("rev") {
+			if m.rev == vars["rev"] {
 				metrics = m
 				break
 			}
@@ -464,9 +465,9 @@ func (s *WebuiServer) outdirRouter(sseServer *sseServer) *http.ServeMux {
 			return
 		}
 
-		metric, ok := metrics.stepMetrics[r.PathValue("id")]
+		metric, ok := metrics.stepMetrics[vars["id"]]
 		if !ok {
-			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("stepID %s not found", r.PathValue("id")), w, r, outdirInfo)
+			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("stepID %s not found", vars["id"]), w, r, outdirInfo)
 			return
 		}
 
@@ -488,16 +489,17 @@ func (s *WebuiServer) outdirRouter(sseServer *sseServer) *http.ServeMux {
 		}
 	})
 
-	outdirRouter.HandleFunc("/builds/{rev}/steps/", func(w http.ResponseWriter, r *http.Request) {
+	router.HandleFunc("/builds/{rev}/steps/", func(w http.ResponseWriter, r *http.Request) {
 		outdirInfo, err := s.ensureOutdirForRequest(r)
 		if err != nil {
 			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
 			return
 		}
 
+		vars := mux.Vars(r)
 		var metrics *buildMetrics
 		for _, m := range outdirInfo.metrics {
-			if m.rev == r.PathValue("rev") {
+			if m.rev == vars["rev"] {
 				metrics = m
 				break
 			}
@@ -632,24 +634,29 @@ func (s *WebuiServer) outdirRouter(sseServer *sseServer) *http.ServeMux {
 		if err != nil {
 			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to render view: %v", err), w, r, outdirInfo)
 		}
-	})
+	}).Name("steps")
 
-	outdirRouter.HandleFunc("/targets/", func(w http.ResponseWriter, r *http.Request) {
-		if currentBaseURL, err := baseURLFromContext(r.Context()); err == nil {
-			http.Redirect(w, r, fmt.Sprintf("%s/targets/all/", currentBaseURL), http.StatusTemporaryRedirect)
-		} else {
-			http.Error(w, "no base URL", http.StatusInternalServerError)
+	router.HandleFunc("/targets/", func(w http.ResponseWriter, r *http.Request) {
+		vars := mux.Vars(r)
+		url, err := router.Get("target").URL("outroot", vars["outroot"], "outsub", vars["outsub"], "rev", vars["rev"], "target", "all")
+		if err != nil {
+			http.Error(w, fmt.Sprintf("failed to generate url to target: %v", err), http.StatusInternalServerError)
+			return
 		}
+		http.Redirect(w, r, url.String(), http.StatusTemporaryRedirect)
 	})
 
-	outdirRouter.HandleFunc("/targets/{target}/", func(w http.ResponseWriter, r *http.Request) {
+	router.Path(
+		// Use .+ to allow slashes https://github.com/gorilla/mux/issues/77#issuecomment-522849160
+		"/targets/{target:.+}/").HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		outdirInfo, err := s.ensureOutdirForRequest(r)
 		if err != nil {
 			s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
 			return
 		}
 
-		target := r.PathValue("target")
+		vars := mux.Vars(r)
+		target := vars["target"]
 		if target == "" {
 			s.renderBuildViewError(http.StatusNotFound, "missing target", w, r, outdirInfo)
 			return
@@ -737,7 +744,5 @@ func (s *WebuiServer) outdirRouter(sseServer *sseServer) *http.ServeMux {
 		if err != nil {
 			s.renderBuildViewError(http.StatusInternalServerError, fmt.Sprintf("failed to render view: %v", err), w, r, outdirInfo)
 		}
-	})
-
-	return outdirRouter
+	}).Name("target")
 }

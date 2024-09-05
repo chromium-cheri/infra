@@ -6,7 +6,6 @@
 package webui
 
 import (
-	"context"
 	"embed"
 	"errors"
 	"fmt"
@@ -24,12 +23,12 @@ import (
 
 	"infra/build/siso/build"
 	mwc "infra/third_party/material_web_components"
+
+	"github.com/gorilla/mux"
 )
 
 //go:embed *.html css/*.css
 var content embed.FS
-
-type webuiContextKey string
 
 var (
 	templates     = make(map[string]*template.Template)
@@ -139,28 +138,13 @@ func (s *WebuiServer) loadView(view string) (*template.Template, error) {
 	return template, nil
 }
 
-// baseURLFromContext gets the base URL from context.
-// This is a HARDCODED assumption that siso webui only has routes that start with outdir.
-func baseURLFromContext(ctx context.Context) (string, error) {
-	outroot, ok := ctx.Value(OutrootContextKey).(string)
-	if !ok {
-		return "", fmt.Errorf("failed to get outroot from context")
-	}
-	outsub, ok := ctx.Value(OutsubContextKey).(string)
-	if !ok {
-		return "", fmt.Errorf("failed to get outsub from context")
-	}
-	return fmt.Sprintf("/%s/%s", outroot, outsub), nil
-}
-
 // renderBuildView renders a build-related view.
 // TODO(b/361703735): return data instead of write to response writer? https://chromium-review.googlesource.com/c/infra/infra/+/5803123/comment/4ce69ada_31730349/
 func (s *WebuiServer) renderBuildView(wr http.ResponseWriter, r *http.Request, tmpl *template.Template, outdirInfo *outdirInfo, data map[string]any) error {
-	if currentBaseURL, err := baseURLFromContext(r.Context()); err == nil {
-		data["currentBaseURL"] = currentBaseURL
-	}
+	vars := mux.Vars(r)
+	data["currentBaseURL"] = fmt.Sprintf("/%s/%s", vars["outroot"], vars["outsub"])
 	// TODO(b/361461051): refactor rev so that it's not required as part of rendering pages in general.
-	rev := r.PathValue("rev")
+	rev := vars["rev"]
 	if rev == "" {
 		rev = "latest"
 	}
@@ -273,47 +257,30 @@ func NewServer(version string, localDevelopment bool, port int, defaultOutdir, c
 func (s *WebuiServer) Serve() int {
 	sseServer := newSseServer()
 	sseServer.Start()
-	http.Handle("/events/", sseServer)
 
-	outdirRouter := s.outdirRouter(sseServer)
+	rootRouter := mux.NewRouter()
+	rootRouter.Handle("/events/", sseServer)
 
-	// Handler for all outdir related URLs that loads the outdir and delegates to the outdir sub-router.
-	// This is set up on a separate mux because it's too generic and would otherwise cause panic:
-	//     /css/ and /{outroot}/{outsub}/ both match some paths, like "/css/outsub/".
-	//     But neither is more specific than the other.
-	//     /css/ matches "/css/", but /{outroot}/{outsub}/ doesn't.
-	//     /{outroot}/{outsub}/ matches "/outroot/outsub/", but /css/ doesn't.
-	outdirParser := http.NewServeMux()
-	outdirParser.HandleFunc("/{outroot}/{outsub}/", func(w http.ResponseWriter, r *http.Request) {
-		outroot := r.PathValue("outroot")
-		outsub := r.PathValue("outsub")
-		baseURL := fmt.Sprintf("/%s/%s", outroot, outsub)
-		ctx := r.Context()
-		ctx = context.WithValue(ctx, OutrootContextKey, outroot)
-		ctx = context.WithValue(ctx, OutsubContextKey, outsub)
-		// Manually strip prefix.
-		// (Can't strip patterns with net/http see https://github.com/golang/go/issues/64909)
-		http.StripPrefix(baseURL, outdirRouter).ServeHTTP(w, r.WithContext(ctx))
-	})
+	outdirRouter := rootRouter.PathPrefix("/{outroot}/{outsub}/").Subrouter()
+	s.registerOutdirRoutes(outdirRouter, sseServer)
 
-	// Default catch-all handler.
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+	rootRouter.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		// Redirect root to default outdir.
-		if r.URL.Path == "/" {
-			http.Redirect(w, r, fmt.Sprintf("/%s/%s/", s.defaultOutdirRoot, s.defaultOutdirSub), http.StatusTemporaryRedirect)
+		url, err := rootRouter.Get("outdir").URL("outroot", s.defaultOutdirRoot, "outsub", s.defaultOutdirSub)
+		if err != nil {
+			http.Error(w, fmt.Sprintf("failed to generate url to outdir: %v", err), http.StatusInternalServerError)
 			return
 		}
-
-		// Delegate all other requests to the outdir handler.
-		outdirParser.ServeHTTP(w, r)
+		http.Redirect(w, r, url.String(), http.StatusTemporaryRedirect)
 	})
 
-	http.Handle("/css/", http.FileServerFS(s.templatesFS))
+	rootRouter.PathPrefix("/css/").Handler(http.FileServerFS(s.templatesFS))
 
 	// Serve third party JS. No other third party libraries right now, so just serve Material Design node_modules root.
-	http.Handle("/third_party/", http.StripPrefix("/third_party/", http.FileServerFS(mwc.NodeModulesFS)))
+	rootRouter.PathPrefix("/third_party/").Handler(http.StripPrefix("/third_party/", http.FileServerFS(mwc.NodeModulesFS)))
 
 	fmt.Printf("listening on http://localhost:%d/...\n", s.port)
+	http.Handle("/", rootRouter)
 	err := http.ListenAndServe(fmt.Sprintf(":%d", s.port), nil)
 	if errors.Is(err, http.ErrServerClosed) {
 		fmt.Printf("server closed\n")
