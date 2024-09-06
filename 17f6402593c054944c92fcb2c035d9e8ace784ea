@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788dafdb_097573e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-06T03:56:20Z",
+      "side": 1,
+      "message": "Better to have more context or tracking issue?",
+      "revId": "17f6402593c054944c92fcb2c035d9e8ace784ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861600ab_86da1ba7",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_PhonyOutputOrderOnly/touch.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-06T03:56:20Z",
+      "side": 1,
+      "message": "This is not used?",
+      "revId": "17f6402593c054944c92fcb2c035d9e8ace784ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
