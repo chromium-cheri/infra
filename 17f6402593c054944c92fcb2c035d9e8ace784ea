@@ -87,6 +87,24 @@
       "parentUuid": "ab45795d_39020d00",
       "revId": "17f6402593c054944c92fcb2c035d9e8ace784ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c3a5b3d_b1f1313c",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_PhonyOutputOrderOnly/touch.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-06T04:17:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "841f9fb3_3495f8d4",
+      "revId": "17f6402593c054944c92fcb2c035d9e8ace784ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
