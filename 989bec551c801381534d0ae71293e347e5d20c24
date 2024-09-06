@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d30b34_49986dcd",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-06T04:23:23Z",
+      "side": 1,
+      "message": "Done\n\nbtw, do we want to env overrides for them?",
+      "parentUuid": "452b017e_9b1ceabd",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "989bec551c801381534d0ae71293e347e5d20c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1549c424_ffdcf764",
@@ -66,6 +90,30 @@
       "side": 1,
       "message": "\u003e Error return value of `client.Close` is not checked\n\nPlease fix.",
       "parentUuid": "0242b9f5_8f3373b3",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 0
+      },
+      "revId": "989bec551c801381534d0ae71293e347e5d20c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9bc1c3_5647b535",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-06T04:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1549c424_ffdcf764",
       "range": {
         "startLine": 154,
         "startChar": 0,
@@ -183,6 +231,30 @@
           ]
         }
       ],
+      "revId": "989bec551c801381534d0ae71293e347e5d20c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3087cb_5a0bcc75",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-06T04:23:23Z",
+      "side": 1,
+      "message": "upload itself runs concurrently, so I\u0027m more concern for contention/thrashing to make parallel in UploadAll.\nanyway, added TODO.",
+      "parentUuid": "8e90be0c_db080ff0",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 39
+      },
       "revId": "989bec551c801381534d0ae71293e347e5d20c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
