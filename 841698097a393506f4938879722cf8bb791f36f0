@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d761f64_ffa3c39d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-06T20:21:46Z",
+      "side": 1,
+      "message": "This closed the tree https://ci.chromium.org/ui/p/infra/builders/ci/infra-continuous-win10-64/49166/overview\n\nLooks like it doesn\u0027t close some files.",
+      "revId": "841698097a393506f4938879722cf8bb791f36f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
