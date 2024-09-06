@@ -22,6 +22,30 @@
       },
       "revId": "e279d760d6397cca0eadec0455033db0b7576f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e5f220_7ead6705",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt/amt_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-09-06T19:37:56Z",
+      "side": 1,
+      "message": "I am actually not sure: I originally created this action in response to [this comment](https://chromium-review.googlesource.com/c/infra/infra/+/5762937/comment/63eacb73_80e4484b/) thinking we could update the AMT state when running workflows besides repair, e.g. deploy. Would running this action from the closing plan like we do in http://crrev.com/c/5813268 have that effect? I am not really sure what benefit that would have since we can not add `peripheral-amt` to the DUT until after it has been deployed anyway.\n\nI think if we are going to keep this we might want to actually try checking the health of AMT before setting the state: does that make sense, i.e. set to `WORKING` if working and `BROKEN` if not?\n\nTo go back to your original question I think in the case where the AMT manager is nil, this should return nil and be a no-op, however, on reflection I am no longer sure what purpose any of this will serve.\n\nI think the thing we really want is for _shivas_ to set the AMT manager state when we add the peripheral to the DUT, but the AMT health check lives in PARIS currently and depends heavily on components in there.",
+      "parentUuid": "cfc97bd3_28e6fdb9",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 11
+      },
+      "revId": "e279d760d6397cca0eadec0455033db0b7576f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
