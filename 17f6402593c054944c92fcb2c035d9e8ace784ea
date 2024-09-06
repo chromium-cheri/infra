@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be38e911_cd2b9259",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-06T04:14:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "788dafdb_097573e4",
+      "revId": "17f6402593c054944c92fcb2c035d9e8ace784ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "861600ab_86da1ba7",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-06T03:56:20Z",
       "side": 1,
       "message": "This is not used?",
+      "revId": "17f6402593c054944c92fcb2c035d9e8ace784ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab45795d_39020d00",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_PhonyOutputOrderOnly/touch.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-06T04:14:31Z",
+      "side": 1,
+      "message": "used for `build bar: touch` ?",
+      "parentUuid": "861600ab_86da1ba7",
       "revId": "17f6402593c054944c92fcb2c035d9e8ace784ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
