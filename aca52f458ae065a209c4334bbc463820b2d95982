@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff132f3d_88c6d61d",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T21:46:42Z",
+      "side": 1,
+      "message": "\u0027COMPLETED\u0027 is not a valid status in v2, see [here](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/proto/common.proto;l\u003d26) for v2 statuses.\n\nAlso since it\u0027s enum, I think you\u0027ll get int instead of string status.\n\n(This is also a benefit of using buildbucket_pb.BuildsV2PubSub proto )",
+      "range": {
+        "startLine": 65,
+        "startChar": 22,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9d81cc66_5386fd25",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "        if status \u003d\u003d \u0027SUCCESS\u0027:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aca52f458ae065a209c4334bbc463820b2d95982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
