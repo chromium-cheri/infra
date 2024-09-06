@@ -16,6 +16,23 @@
       "message": "This closed the tree https://ci.chromium.org/ui/p/infra/builders/ci/infra-continuous-win10-64/49166/overview\n\nLooks like it doesn\u0027t close some files.",
       "revId": "841698097a393506f4938879722cf8bb791f36f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec57dda6_3b181a89",
+        "filename": "go/src/infra/cros/cmd/try/try/factory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-06T20:25:22Z",
+      "side": 1,
+      "message": "I think this should be !\u003d nil?\n\nI would definitely recommend moving this defer to immediately after the os.CreateTemp or f.propsFile though. The defer should be scoped as tightly as possible, no reason to leak the file in case bb.WriteStructToFile panics for some reason.",
+      "revId": "841698097a393506f4938879722cf8bb791f36f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
