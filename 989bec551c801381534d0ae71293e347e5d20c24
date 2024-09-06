@@ -257,6 +257,30 @@
       },
       "revId": "989bec551c801381534d0ae71293e347e5d20c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c996fb3_68f90dad",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-06T06:26:49Z",
+      "side": 1,
+      "message": "Actually, the AI suggestion was confusing and different from my question...\nThe question was to transfer files without writing files to disk.",
+      "parentUuid": "fd3087cb_5a0bcc75",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 39
+      },
+      "revId": "989bec551c801381534d0ae71293e347e5d20c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
