@@ -70,6 +70,30 @@
       },
       "revId": "5b144ee53bd604abd52bf2c0f69b633fa9b440c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef38e618_d72062e8",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-06T06:33:03Z",
+      "side": 1,
+      "message": "No, I meant when you run the webui as local development mode. \n\nThese steps should reproduce the issue.\n- Run `siso webui`\n- Access to the webui // Browser caches the css/js files.\n- Stop `siso webui`\n- Run `siso webui -local_development`\n- Modify css/js files.\n- Access to the webui // Browser loads css/js files from the cache.",
+      "parentUuid": "6a2261aa_83950b34",
+      "range": {
+        "startLine": 318,
+        "startChar": 1,
+        "endLine": 318,
+        "endChar": 74
+      },
+      "revId": "5b144ee53bd604abd52bf2c0f69b633fa9b440c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
