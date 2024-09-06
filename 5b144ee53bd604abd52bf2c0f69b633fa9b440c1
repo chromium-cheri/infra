@@ -22,6 +22,30 @@
       },
       "revId": "5b144ee53bd604abd52bf2c0f69b633fa9b440c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2251ef2d_773f3292",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-06T05:02:34Z",
+      "side": 1,
+      "message": "Done. \n\nBut note that you still need to invalidate the caches from non local development mode. \nSo disabling caches from devtools might be more convenient. \nhttps://developer.chrome.com/docs/devtools/network/reference#disable-cache",
+      "parentUuid": "4a171e21_efd153fd",
+      "range": {
+        "startLine": 318,
+        "startChar": 1,
+        "endLine": 318,
+        "endChar": 74
+      },
+      "revId": "5b144ee53bd604abd52bf2c0f69b633fa9b440c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
