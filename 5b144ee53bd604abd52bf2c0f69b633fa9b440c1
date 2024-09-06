@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a171e21_efd153fd",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-09-06T04:51:06Z",
+      "side": 1,
+      "message": "Don\u0027t enable if localDevelopment \u003d true",
+      "range": {
+        "startLine": 318,
+        "startChar": 1,
+        "endLine": 318,
+        "endChar": 74
+      },
+      "revId": "5b144ee53bd604abd52bf2c0f69b633fa9b440c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
