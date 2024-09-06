@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aed75e0_c0d64eac",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-06T19:34:16Z",
+      "side": 1,
+      "message": "Failing with \n\n```  /home/josienordrum/chrome_infra/infra/go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter_test.go:976: assert.Loosely should.Equal[string] FAILED\n                Actual [verbose value len\u003d3202 (pass -v to see)]\n                Expected [verbose value len\u003d3151 (pass -v to see)]\n                Diff: \\\n                      (\n                      \t\"\"\"\n                      \t... // 33 identical lines\n                      \t        detachablebase: false\n                      \t        fingerprint: false\n                    - \t        fingerprint_mcu: \"test_fingerprint_mcu\"\n                      \t        flashrom: false\n                      \t        gpu_family: \"\"\n                      \t... // 80 identical lines\n                      \t\"\"\"\n                      )\n\n```\n\nLooks like I need to edit the Expected output to include fingerprint_mcu. Where can that be edited?",
+      "range": {
+        "startLine": 976,
+        "startChar": 2,
+        "endLine": 976,
+        "endChar": 52
+      },
+      "revId": "d2cee46365cd21379f98b5e26aa66bd0a39b8331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
