@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe0faa33_f099262c",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-09-06T20:45:56Z",
+      "side": 1,
+      "message": "You probably need to add `fingerprint_mcu: \"\"` here.",
+      "fixSuggestions": [
+        {
+          "fixId": "b413b0c6_e1d24bfd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter_test.go",
+              "range": {
+                "startLine": 785,
+                "startChar": 0,
+                "endLine": 785,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tfingerprint_mcu: \"\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d241b23624a320c8a4af407a18325ec01faca924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
