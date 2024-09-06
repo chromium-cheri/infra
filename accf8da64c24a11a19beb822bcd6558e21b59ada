@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ab09c5_c5e68275",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-06T23:43:59Z",
+      "side": 1,
+      "message": "Based on crrev.com/c/5529211, this CL is missing some .yaml file changes. Do I need to make those changes manually, or should they be generated via the `make trees` command?",
+      "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
