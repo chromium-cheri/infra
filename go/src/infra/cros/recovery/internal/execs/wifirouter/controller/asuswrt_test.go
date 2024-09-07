@@ -6,12 +6,13 @@ package controller
 
 import (
 	"context"
-	"reflect"
 	"testing"
 
 	"github.com/golang/mock/gomock"
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
 	"infra/cros/recovery/internal/execs/wifirouter/ssh/mocks"
 	"infra/cros/recovery/tlw"
@@ -74,9 +75,7 @@ func TestAsusWrtRouterController_Features(t *testing.T) {
 				t.Errorf("Features() error = %v, wantErr %v", err, tt.wantErr)
 				return
 			}
-			if !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("Features() got = %v, want %v", got, tt.want)
-			}
+			assert.That(t, got, should.Match(tt.want))
 		})
 	}
 }

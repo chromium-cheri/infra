@@ -4,9 +4,11 @@
 package servo
 
 import (
-	"reflect"
 	"strings"
 	"testing"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestServoType(t *testing.T) {
@@ -189,9 +191,7 @@ func TestExtractComponents(t *testing.T) {
 			t.Parallel()
 			servo := NewServoType(tt.servoType)
 			components := servo.ExtractComponents(tt.onlyChild)
-			if !reflect.DeepEqual(components, tt.expected) {
-				t.Errorf("%q -> expected %v, but got %v", tt.servoType, tt.expected, components)
-			}
+			assert.That(t, components, should.Match(tt.expected))
 		})
 	}
 }

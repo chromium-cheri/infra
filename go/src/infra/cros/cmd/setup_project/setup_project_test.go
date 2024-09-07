@@ -14,7 +14,6 @@ import (
 	"path/filepath"
 	"testing"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/gerrit"
 	"infra/cros/internal/gs"
 )
@@ -22,12 +21,12 @@ import (
 func checkFiles(t *testing.T, path string, expected map[string]string) {
 	for filename, expectedContents := range expected {
 		data, err := ioutil.ReadFile(filepath.Join(path, filename))
-		assert.NilError(t, err)
-		assert.StringsEqual(t, string(data), expectedContents)
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, string(data), should.Equal(expectedContents))
 	}
 	// Make sure there are no extraneous files.
 	files, err := ioutil.ReadDir(path)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	for _, file := range files {
 		if file.IsDir() {
 			continue
@@ -36,7 +35,7 @@ func checkFiles(t *testing.T, path string, expected map[string]string) {
 		if !ok {
 			fmt.Printf("%v\n", file.Name())
 		}
-		assert.Assert(t, ok)
+		assert.That(t, ok, should.BeTrue)
 	}
 }
 
@@ -65,9 +64,9 @@ func TestSetupProject(t *testing.T) {
 
 	dir, err := ioutil.TempDir("", "setup_project")
 	defer os.RemoveAll(dir)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	localManifestDir := filepath.Join(dir, ".repo/local_manifests/")
-	assert.NilError(t, os.MkdirAll(localManifestDir, os.ModePerm))
+	assert.That(t, os.MkdirAll(localManifestDir, os.ModePerm), should.ErrLike(nil))
 
 	b := setupProject{
 		chromeosCheckoutPath: dir,
@@ -79,7 +78,7 @@ func TestSetupProject(t *testing.T) {
 		otherRepos:           []string{"chromeos/other/project"},
 	}
 	ctx := context.Background()
-	assert.NilError(t, b.setupProject(ctx, nil, gc))
+	assert.That(t, b.setupProject(ctx, nil, gc), should.ErrLike(nil))
 	checkFiles(t, localManifestDir, expectedFiles)
 }
 
@@ -104,9 +103,9 @@ func TestSetupProject_onlyOtherRepo(t *testing.T) {
 
 	dir, err := ioutil.TempDir("", "setup_project")
 	defer os.RemoveAll(dir)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	localManifestDir := filepath.Join(dir, ".repo/local_manifests/")
-	assert.NilError(t, os.MkdirAll(localManifestDir, os.ModePerm))
+	assert.That(t, os.MkdirAll(localManifestDir, os.ModePerm), should.ErrLike(nil))
 
 	b := setupProject{
 		chromeosCheckoutPath: dir,
@@ -114,7 +113,7 @@ func TestSetupProject_onlyOtherRepo(t *testing.T) {
 		otherRepos:           []string{"chromeos/other/project"},
 	}
 	ctx := context.Background()
-	assert.NilError(t, b.setupProject(ctx, nil, gc))
+	assert.That(t, b.setupProject(ctx, nil, gc), should.ErrLike(nil))
 	checkFiles(t, localManifestDir, expectedFiles)
 }
 
@@ -147,9 +146,9 @@ func TestSetupProject_allProjects(t *testing.T) {
 
 	dir, err := ioutil.TempDir("", "setup_project")
 	defer os.RemoveAll(dir)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	localManifestDir := filepath.Join(dir, ".repo/local_manifests/")
-	assert.NilError(t, os.MkdirAll(localManifestDir, os.ModePerm))
+	assert.That(t, os.MkdirAll(localManifestDir, os.ModePerm), should.ErrLike(nil))
 
 	b := setupProject{
 		chromeosCheckoutPath: dir,
@@ -161,7 +160,7 @@ func TestSetupProject_allProjects(t *testing.T) {
 		vendor:               "foo",
 	}
 	ctx := context.Background()
-	assert.NilError(t, b.setupProject(ctx, nil, gc))
+	assert.That(t, b.setupProject(ctx, nil, gc), should.ErrLike(nil))
 	checkFiles(t, localManifestDir, expectedFiles)
 }
 
@@ -193,9 +192,9 @@ func TestSetupProject_buildspecs(t *testing.T) {
 
 	dir, err := ioutil.TempDir("", "setup_project")
 	defer os.RemoveAll(dir)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	localManifestDir := filepath.Join(dir, ".repo/local_manifests/")
-	assert.NilError(t, os.MkdirAll(localManifestDir, os.ModePerm))
+	assert.That(t, os.MkdirAll(localManifestDir, os.ModePerm), should.ErrLike(nil))
 
 	b := setupProject{
 		chromeosCheckoutPath: dir,
@@ -208,7 +207,7 @@ func TestSetupProject_buildspecs(t *testing.T) {
 		otherRepos:           []string{"chromeos/other/project"},
 	}
 	ctx := context.Background()
-	assert.NilError(t, b.setupProject(ctx, f, gc))
+	assert.That(t, b.setupProject(ctx, f, gc), should.ErrLike(nil))
 	expectedFiles := map[string]string{
 		"foo_program.xml":                 "chromeos/program/foo",
 		"bar1_project.xml":                "chromeos/project/foo/bar1",
@@ -236,9 +235,9 @@ func TestSetupProject_buildspecs_missingProgram(t *testing.T) {
 
 	dir, err := ioutil.TempDir("", "setup_project")
 	defer os.RemoveAll(dir)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	localManifestDir := filepath.Join(dir, ".repo/local_manifests/")
-	assert.NilError(t, os.MkdirAll(localManifestDir, os.ModePerm))
+	assert.That(t, os.MkdirAll(localManifestDir, os.ModePerm), should.ErrLike(nil))
 
 	b := setupProject{
 		chromeosCheckoutPath: dir,
@@ -247,7 +246,7 @@ func TestSetupProject_buildspecs_missingProgram(t *testing.T) {
 		buildspec:            buildspec,
 	}
 	ctx := context.Background()
-	assert.NilError(t, b.setupProject(ctx, f, nil))
+	assert.That(t, b.setupProject(ctx, f, nil), should.ErrLike(nil))
 	expectedFiles := map[string]string{
 		"bar_project.xml": "chromeos/project/foo/bar",
 	}

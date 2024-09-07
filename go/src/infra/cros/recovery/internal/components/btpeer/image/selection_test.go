@@ -6,10 +6,11 @@ package image
 
 import (
 	"context"
-	"reflect"
 	"testing"
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 var testImageA = &labapi.RaspiosCrosBtpeerImageConfig_OSImage{
@@ -121,9 +122,7 @@ func TestSelectBtpeerImageForDut(t *testing.T) {
 				t.Errorf("SelectBtpeerImageForDut() error = %v, wantErr %v", err, tt.wantErr)
 				return
 			}
-			if !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("SelectBtpeerImageForDut() got = %v, want %v", got, tt.want)
-			}
+			assert.That(t, got, should.Match(tt.want))
 		})
 	}
 }
@@ -205,9 +204,7 @@ func TestSelectCurrentBtpeerImage(t *testing.T) {
 				t.Errorf("SelectCurrentBtpeerImage() error = %v, wantErr %v", err, tt.wantErr)
 				return
 			}
-			if !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("SelectCurrentBtpeerImage() got = %v, want %v", got, tt.want)
-			}
+			assert.That(t, got, should.Match(tt.want))
 		})
 	}
 }
@@ -276,9 +273,7 @@ func TestSelectBtpeerImageByUUID(t *testing.T) {
 				t.Errorf("SelectBtpeerImageByUUID() error = %v, wantErr %v", err, tt.wantErr)
 				return
 			}
-			if !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("SelectBtpeerImageByUUID() got = %v, want %v", got, tt.want)
-			}
+			assert.That(t, got, should.Match(tt.want))
 		})
 	}
 }
@@ -376,9 +371,7 @@ func TestSelectNextBtpeerImage(t *testing.T) {
 				t.Errorf("SelectNextBtpeerImage() error = %v, wantErr %v", err, tt.wantErr)
 				return
 			}
-			if !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("SelectNextBtpeerImage() got = %v, want %v", got, tt.want)
-			}
+			assert.That(t, got, should.Match(tt.want))
 		})
 	}
 }

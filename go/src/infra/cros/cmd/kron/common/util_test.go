@@ -5,8 +5,10 @@
 package common
 
 import (
-	"reflect"
 	"testing"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestFindFactors15(t *testing.T) {
@@ -15,9 +17,7 @@ func TestFindFactors15(t *testing.T) {
 	}
 	factors := FindFactors(15)
 
-	if !reflect.DeepEqual(factors, expected) {
-		t.Errorf("Expected %+v got %+v", expected, factors)
-	}
+	assert.That(t, factors, should.Match(expected))
 }
 
 func TestFindFactors73(t *testing.T) {
@@ -26,9 +26,7 @@ func TestFindFactors73(t *testing.T) {
 	}
 	factors := FindFactors(73)
 
-	if !reflect.DeepEqual(factors, expected) {
-		t.Errorf("Expected %+v got %+v", expected, factors)
-	}
+	assert.That(t, factors, should.Match(expected))
 }
 
 func TestFindFactors42(t *testing.T) {
@@ -37,7 +35,5 @@ func TestFindFactors42(t *testing.T) {
 	}
 	factors := FindFactors(42)
 
-	if !reflect.DeepEqual(factors, expected) {
-		t.Errorf("Expected %+v got %+v", expected, factors)
-	}
+	assert.That(t, factors, should.Match(expected))
 }

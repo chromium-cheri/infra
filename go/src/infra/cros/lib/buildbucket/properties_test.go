@@ -8,12 +8,14 @@ import (
 	"strings"
 	"testing"
 
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
 )
 
@@ -166,23 +168,23 @@ func TestSetProperty(t *testing.T) {
 		},
 		"my_other_prop": "101",
 	})
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	SetProperty(s, "$chromeos/my_module.my_prop", 200)
 	SetProperty(s, "$chromeos/my_module.new_prop.foo", []string{"a", "b", "c"})
 	SetProperty(s, "my_other_prop", "201")
 
 	fields := s.GetFields()
-	assert.IntsEqual(t, int(fields["$chromeos/my_module"].GetStructValue().GetFields()["my_prop"].GetNumberValue()), 200)
+	assert.That(t, int(fields["$chromeos/my_module"].GetStructValue().GetFields()["my_prop"].GetNumberValue()), should.Equal(200))
 
 	myProp := fields["$chromeos/my_module"].GetStructValue().GetFields()["new_prop"].GetStructValue().GetFields()["foo"].GetListValue().AsSlice()
 	myPropStr := make([]string, len(myProp))
 	for i := range myProp {
 		myPropStr[i] = myProp[i].(string)
 	}
-	assert.StringArrsEqual(t, myPropStr, []string{"a", "b", "c"})
+	assert.That(t, myPropStr, should.Match([]string{"a", "b", "c"}))
 
-	assert.StringsEqual(t, fields["my_other_prop"].GetStringValue(), "201")
+	assert.That(t, fields["my_other_prop"].GetStringValue(), should.Equal("201"))
 }
 
 func TestSetProperty_error(t *testing.T) {
@@ -193,7 +195,7 @@ func TestSetProperty_error(t *testing.T) {
 		},
 		"my_other_prop": "101",
 	})
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	invalidValue := struct {
 		String string
@@ -203,13 +205,13 @@ func TestSetProperty_error(t *testing.T) {
 		123,
 	}
 	err = SetProperty(s, "$chromeos/my_module.my_prop", invalidValue)
-	assert.ErrorContains(t, err, "invalid type")
+	assert.That(t, err, should.ErrLike("invalid type"))
 
 	err = SetProperty(s, "totally_new_prop", invalidValue)
-	assert.ErrorContains(t, err, "invalid type")
+	assert.That(t, err, should.ErrLike("invalid type"))
 
 	err = SetProperty(s, "my_other_prop.invalid_nest", 123)
-	assert.ErrorContains(t, err, "not a struct")
+	assert.That(t, err, should.ErrLike("not a struct"))
 }
 
 const (
@@ -335,14 +337,17 @@ func TestGetBuilds(t *testing.T) {
 		t.Fatal("Error constructing outputProps:", err)
 	}
 
-	var expectedBuild bbpb.Build
+	expectedBuild := &bbpb.Build{}
 	expectedBuild.Status = bbpb.Status_SUCCESS
 	expectedBuild.Builder = &bbpb.BuilderID{
 		Project: "chromeos",
 		Bucket:  "staging",
 		Builder: "staging-release-main-orchestrator",
 	}
-	expectedBuilds := []bbpb.Build{expectedBuild, expectedBuild}
+	expectedBuilds := []*bbpb.Build{
+		expectedBuild,
+		proto.Clone(expectedBuild).(*bbpb.Build),
+	}
 	expectedBuilds[0].Id = 12345
 	expectedBuilds[0].Output = &bbpb.Build_Output{
 		Properties: outputProps,
@@ -369,9 +374,7 @@ func TestGetBuilds(t *testing.T) {
 		t.Errorf("Unexpected error running GetBuild: %+v", err)
 	}
 	for i := range expectedBuilds {
-		if builds[i].String() != expectedBuilds[i].String() {
-			t.Errorf("Unexpected build #%d:\ngot\n%+v\n\nwant\n%+v\n", i, builds[i].String(), expectedBuilds[i].String())
-		}
+		assert.That(t, builds[i], should.Match(expectedBuilds[i]))
 	}
 }
 
@@ -389,14 +392,17 @@ func TestListBuilds(t *testing.T) {
 		t.Fatal("Error constructing outputProps:", err)
 	}
 
-	var expectedBuild bbpb.Build
+	expectedBuild := &bbpb.Build{}
 	expectedBuild.Status = bbpb.Status_SUCCESS
 	expectedBuild.Builder = &bbpb.BuilderID{
 		Project: "chromeos",
 		Bucket:  "staging",
 		Builder: "staging-release-main-orchestrator",
 	}
-	expectedBuilds := []bbpb.Build{expectedBuild, expectedBuild}
+	expectedBuilds := []*bbpb.Build{
+		expectedBuild,
+		proto.Clone(expectedBuild).(*bbpb.Build),
+	}
 	expectedBuilds[0].Id = 12345
 	expectedBuilds[0].Output = &bbpb.Build_Output{
 		Properties: outputProps,
@@ -424,8 +430,6 @@ func TestListBuilds(t *testing.T) {
 		t.Errorf("Unexpected error running GetBuild: %+v", err)
 	}
 	for i := range expectedBuilds {
-		if builds[i].String() != expectedBuilds[i].String() {
-			t.Errorf("Unexpected build #%d:\ngot\n%+v\n\nwant\n%+v\n", i, builds[i].String(), expectedBuilds[i].String())
-		}
+		assert.That(t, builds[i], should.Match(expectedBuilds[i]))
 	}
 }

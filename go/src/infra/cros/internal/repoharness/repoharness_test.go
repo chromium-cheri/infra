@@ -16,7 +16,6 @@ import (
 	"strings"
 	"testing"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
 	"infra/cros/internal/git"
 	"infra/cros/internal/repo"
@@ -84,7 +83,7 @@ func testGetRemoteProject(t *testing.T) {
 		RemoteName:  "bar",
 		ProjectName: "foo",
 	}
-	assert.Assert(t, reflect.DeepEqual(remoteProject, GetRemoteProject(project)))
+	assert.That(t, remoteProject, should.Match(GetRemoteProject(project)))
 }
 
 func testInitialize(t *testing.T, config *Config) {
@@ -92,33 +91,33 @@ func testInitialize(t *testing.T, config *Config) {
 	harness := &RepoHarness{}
 	defer harness.Teardown()
 	err := harness.Initialize(harnessConfig)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Check that snapshots/ dir was created.
 	_, err = os.Stat(filepath.Join(harness.harnessRoot, "snapshots"))
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Check that all remotes were created.
 	for _, remote := range harnessConfig.Manifest.Remotes {
 		_, err := os.Stat(filepath.Join(harness.harnessRoot, remote.Name))
-		assert.NilError(t, err)
+		assert.That(t, err, should.ErrLike(nil))
 	}
 
 	// Check that appropraite projects were created and initialized.
 	for _, project := range harnessConfig.Manifest.Projects {
 		projectPath := filepath.Join(harness.harnessRoot, project.RemoteName, project.Name)
 		_, err := os.Stat(projectPath)
-		assert.NilError(t, err)
+		assert.That(t, err, should.ErrLike(nil))
 		branches, err := git.MatchBranchName(projectPath, regexp.MustCompile("main"))
-		assert.NilError(t, err)
-		assert.Assert(t, util.UnorderedContains(branches, []string{git.NormalizeRef("main")}))
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, util.UnorderedContains(branches, []string{git.NormalizeRef("main")}), should.BeTrue)
 
 		// If project has revision set, check that that branch was create too.
 		if project.Revision != "" && project.Revision != "main" {
 			revisionBranch := project.Revision
 			branches, err := git.MatchBranchName(projectPath, regexp.MustCompile(revisionBranch))
-			assert.NilError(t, err)
-			assert.Assert(t, util.UnorderedContains(branches, []string{revisionBranch}))
+			assert.That(t, err, should.ErrLike(nil))
+			assert.That(t, util.UnorderedContains(branches, []string{revisionBranch}), should.BeTrue)
 		}
 	}
 }
@@ -151,7 +150,7 @@ func TestInitialize_badRevision(t *testing.T) {
 	}
 	harness := &RepoHarness{}
 	defer harness.Teardown()
-	assert.ErrorContains(t, harness.Initialize(&harnessConfig), "refs/heads")
+	assert.That(t, harness.Initialize(&harnessConfig), should.ErrLike("refs/heads"))
 }
 
 func TestInitializeNoRemotes(t *testing.T) {
@@ -166,7 +165,7 @@ func TestInitializeNoRemotes(t *testing.T) {
 	harness := &RepoHarness{}
 	defer harness.Teardown()
 	err := harness.Initialize(config)
-	assert.ErrorContains(t, err, "remotes")
+	assert.That(t, err, should.ErrLike("remotes"))
 }
 
 func TestInitializeDefaultDefault(t *testing.T) {
@@ -181,16 +180,16 @@ func TestInitializeDefaultDefault(t *testing.T) {
 	r := &RepoHarness{}
 	defer r.Teardown()
 	err := r.Initialize(config)
-	assert.NilError(t, err)
-	assert.StringsEqual(t, r.Manifest().Default.RemoteName, "cros")
-	assert.StringsEqual(t, r.Manifest().Default.Revision, "refs/heads/main")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, r.Manifest().Default.RemoteName, should.Equal("cros"))
+	assert.That(t, r.Manifest().Default.Revision, should.Equal("refs/heads/main"))
 }
 
 func TestCreateRemoteRef(t *testing.T) {
 	t.Parallel()
 	root, err := ioutil.TempDir("", "create_remote_ref_test")
 	defer os.RemoveAll(root)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	harness := &RepoHarness{
 		manifest: repo.Manifest{
@@ -205,21 +204,21 @@ func TestCreateRemoteRef(t *testing.T) {
 	}
 	// Set up remote.
 	remotePath := filepath.Join(harness.harnessRoot, harness.manifest.Remotes[0].Name)
-	assert.NilError(t, os.Mkdir(remotePath, dirPerms))
+	assert.That(t, os.Mkdir(remotePath, dirPerms), should.ErrLike(nil))
 	// Set up remote project.
 	project := harness.manifest.Projects[0]
 	remoteProjectPath := filepath.Join(remotePath, project.Name)
-	assert.NilError(t, os.Mkdir(remoteProjectPath, dirPerms))
-	assert.NilError(t, git.Init(remoteProjectPath, false))
+	assert.That(t, os.Mkdir(remoteProjectPath, dirPerms), should.ErrLike(nil))
+	assert.That(t, git.Init(remoteProjectPath, false), should.ErrLike(nil))
 
 	// Make initial commit.
 	_, err = git.RunGit(remoteProjectPath, []string{"commit", "-m", "init", "--allow-empty"})
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	output, err := git.RunGit(remoteProjectPath, []string{"rev-parse", "HEAD"})
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	commit := strings.TrimSpace(output.Stdout)
-	assert.NilError(t, harness.CreateRemoteRef(GetRemoteProject(project), "ref1", commit))
-	assert.NilError(t, harness.CreateRemoteRef(GetRemoteProject(project), "ref2", ""))
+	assert.That(t, harness.CreateRemoteRef(GetRemoteProject(project), "ref1", commit), should.ErrLike(nil))
+	assert.That(t, harness.CreateRemoteRef(GetRemoteProject(project), "ref2", ""), should.ErrLike(nil))
 
 	output, err = git.RunGit(remoteProjectPath, []string{"show-ref"})
 	refs := []string{}
@@ -229,11 +228,11 @@ func TestCreateRemoteRef(t *testing.T) {
 		}
 		refs = append(refs, strings.Fields(line)[1])
 	}
-	assert.Assert(t, util.UnorderedContains(refs, []string{"refs/heads/ref1", "refs/heads/ref2"}))
+	assert.That(t, util.UnorderedContains(refs, []string{"refs/heads/ref1", "refs/heads/ref2"}), should.BeTrue)
 
 	// Test that an error is thrown if we try to create a remote that already exists.
-	assert.ErrorContains(t, harness.CreateRemoteRef(GetRemoteProject(project), "ref2", ""), "already exists")
-	assert.NilError(t, harness.CreateRemoteRefForce(GetRemoteProject(project), "ref2", ""))
+	assert.That(t, harness.CreateRemoteRef(GetRemoteProject(project), should.ErrLike("ref2", ""), "already exists"))
+	assert.That(t, harness.CreateRemoteRefForce(GetRemoteProject(project), "ref2", ""), should.ErrLike(nil))
 }
 
 func TestAddFiles_simple(t *testing.T) {
@@ -242,7 +241,7 @@ func TestAddFiles_simple(t *testing.T) {
 	harness := &RepoHarness{}
 	defer harness.Teardown()
 	err := harness.Initialize(&harnessConfig)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	for _, project := range simpleHarnessConfig.Manifest.Projects {
 		files, ok := simpleFiles[project.Path]
@@ -250,30 +249,30 @@ func TestAddFiles_simple(t *testing.T) {
 			continue
 		}
 		_, err := harness.AddFiles(GetRemoteProject(project), "main", files)
-		assert.NilError(t, err)
+		assert.That(t, err, should.ErrLike(nil))
 	}
 
 	// Check that all files were added to remotes.
 	for projectPath, files := range simpleFiles {
 		project, err := harness.manifest.GetProjectByPath(projectPath)
-		assert.NilError(t, err)
+		assert.That(t, err, should.ErrLike(nil))
 		tmpDir, err := ioutil.TempDir(harness.harnessRoot, "tmp-clone-dir")
 
 		err = git.Clone(harness.GetRemotePath(GetRemoteProject(*project)), tmpDir)
 		// Explicitly checkout main to avoid COIL issues with bots.
-		assert.NilError(t, git.Checkout(tmpDir, "main"))
+		assert.That(t, git.Checkout(tmpDir, "main"), should.ErrLike(nil))
 
-		assert.NilError(t, err)
+		assert.That(t, err, should.ErrLike(nil))
 
 		for _, file := range files {
 			// Check that file exists.
 			filePath := filepath.Join(tmpDir, file.Name)
 			_, err = os.Stat(filePath)
-			assert.NilError(t, err)
+			assert.That(t, err, should.ErrLike(nil))
 			// Check file contents.
 			fileContents, err := ioutil.ReadFile(filePath)
-			assert.NilError(t, err)
-			assert.Assert(t, reflect.DeepEqual(file.Contents, fileContents))
+			assert.That(t, err, should.ErrLike(nil))
+			assert.That(t, file.Contents, should.Match(fileContents))
 		}
 		os.RemoveAll(tmpDir)
 	}
@@ -287,7 +286,7 @@ func TestAddFile(t *testing.T) {
 	harnessConfig := simpleHarnessConfig
 	harness := &RepoHarness{}
 	defer harness.Teardown()
-	assert.NilError(t, harness.Initialize(&harnessConfig))
+	assert.That(t, harness.Initialize(&harnessConfig), should.ErrLike(nil))
 
 	project := harness.manifest.Projects[0]
 
@@ -298,23 +297,23 @@ func TestAddFile(t *testing.T) {
 	}
 	file := File{Name: "docs/README", Contents: []byte("foo1")}
 	_, err := harness.AddFile(GetRemoteProject(project), remoteRef.Ref, file)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Check that file was added to remote.
 	tmpDir, err := ioutil.TempDir(harness.harnessRoot, "tmp-clone-dir")
 
-	assert.NilError(t, git.Init(tmpDir, false))
-	assert.NilError(t, git.AddRemote(tmpDir, project.RemoteName, projectPath))
-	assert.NilError(t, git.CreateTrackingBranch(tmpDir, "tmp", remoteRef))
+	assert.That(t, git.Init(tmpDir, false), should.ErrLike(nil))
+	assert.That(t, git.AddRemote(tmpDir, project.RemoteName, projectPath), should.ErrLike(nil))
+	assert.That(t, git.CreateTrackingBranch(tmpDir, "tmp", remoteRef), should.ErrLike(nil))
 
 	// Check that file exists.
 	filePath := filepath.Join(tmpDir, file.Name)
 	_, err = os.Stat(filePath)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	// Check file contents.
 	fileContents, err := ioutil.ReadFile(filePath)
-	assert.NilError(t, err)
-	assert.Assert(t, reflect.DeepEqual(file.Contents, fileContents))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, file.Contents, should.Match(fileContents))
 }
 
 func TestProcessSubmitRefs(t *testing.T) {
@@ -322,23 +321,23 @@ func TestProcessSubmitRefs(t *testing.T) {
 	harness := &RepoHarness{}
 	defer harness.Teardown()
 	err := harness.Initialize(&harnessConfig)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	workingManifest := harness.Manifest()
 
 	// Add the manifest file to the appropriate repository so that we can
 	// create a local checkout.
 	manifestProject, err := workingManifest.GetProjectByName("manifest")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	manifestBytes, err := workingManifest.ToBytes()
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	manifestFile := File{Name: "default.xml", Contents: manifestBytes}
 	_, err = harness.AddFile(GetRemoteProject(*manifestProject), "main", manifestFile)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Create local checkout.
 	checkout, err := harness.Checkout(GetRemoteProject(*manifestProject), "main", "default.xml")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Get two different projects, foo and bar.
 	projects := []repo.Project{
@@ -356,15 +355,15 @@ func TestProcessSubmitRefs(t *testing.T) {
 		ioutil.WriteFile(filePath, fileContents, readWritePerms)
 
 		commit, err := git.CommitAll(localProjectPath, "add files")
-		assert.NilError(t, err)
+		assert.That(t, err, should.ErrLike(nil))
 		remoteRef := git.RemoteRef{
 			Remote: manifestProject.RemoteName,
 			Ref:    "refs/for/" + branch + "%submit",
 		}
-		assert.NilError(t, git.PushRef(localProjectPath, commit, remoteRef))
+		assert.That(t, git.PushRef(localProjectPath, commit, remoteRef), should.ErrLike(nil))
 	}
 
-	assert.NilError(t, harness.ProcessSubmitRefs())
+	assert.That(t, harness.ProcessSubmitRefs(), should.ErrLike(nil))
 
 	// Check that file is at refs/heads/....
 	for _, project := range projects {
@@ -376,8 +375,8 @@ func TestProcessSubmitRefs(t *testing.T) {
 			"refs/heads/"+branch,
 			project.Name+".txt")
 
-		assert.NilError(t, err)
-		assert.Assert(t, reflect.DeepEqual(expected, got))
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, expected, should.Match(got))
 	}
 }
 
@@ -385,15 +384,15 @@ func TestCheckout(t *testing.T) {
 	harnessConfig := simpleHarnessConfig
 	harness := &RepoHarness{}
 	defer harness.Teardown()
-	assert.NilError(t, harness.Initialize(&harnessConfig))
+	assert.That(t, harness.Initialize(&harnessConfig), should.ErrLike(nil))
 
 	// Write manifest file to appropriate ref/path.
 	proj, err := harnessConfig.Manifest.GetProjectByName("manifest")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	manifestProject := GetRemoteProject(*proj)
 
 	manifestData, err := harnessConfig.Manifest.ToBytes()
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	file := File{Name: "default.xml", Contents: manifestData}
 	remoteRef := git.RemoteRef{
@@ -401,7 +400,7 @@ func TestCheckout(t *testing.T) {
 		Ref:    "main",
 	}
 	_, err = harness.AddFile(manifestProject, remoteRef.Ref, file)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	expectedDir := filepath.Join(harness.HarnessRoot(), "my_checkout")
 	repo.CommandRunnerImpl = &cmd.FakeCommandRunnerMulti{
@@ -420,12 +419,12 @@ func TestCheckout(t *testing.T) {
 	}
 
 	checkout1, err := harness.Checkout(manifestProject, "main", "default.xml")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Make sure that Checkout is idempotent.
 	checkout2, err := harness.Checkout(manifestProject, "main", "default.xml")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, checkout1, checkout2)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, checkout1, should.Equal(checkout2))
 
 	// Set command runner back to the real one. Most tests in this package do not mock repo.
 	repo.CommandRunnerImpl = cmd.RealCommandRunner{}
@@ -436,7 +435,7 @@ func TestReadFile(t *testing.T) {
 	harnessConfig := simpleHarnessConfig
 	harness := &RepoHarness{}
 	defer harness.Teardown()
-	assert.NilError(t, harness.Initialize(&harnessConfig))
+	assert.That(t, harness.Initialize(&harnessConfig), should.ErrLike(nil))
 	project := harness.manifest.Projects[0]
 
 	remoteRef := git.RemoteRef{
@@ -445,17 +444,17 @@ func TestReadFile(t *testing.T) {
 	}
 	file := File{Name: "docs/README", Contents: []byte("foo1")}
 	_, err := harness.AddFile(GetRemoteProject(project), remoteRef.Ref, file)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Testing ReadFile by assuming correctness of Initialize and AddFile is
 	// obviously not ideal, but there's not really a better way to do it
 	// without essentially reimplementing AddFile inline.
 	contents, err := harness.ReadFile(GetRemoteProject(project), remoteRef.Ref, "docs/README")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, string(contents), "foo1")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, string(contents), should.Equal("foo1"))
 
 	_, err = harness.ReadFile(GetRemoteProject(project), remoteRef.Ref, "docs/MISSING")
-	assert.Assert(t, err != nil)
+	assert.That(t, err != nil, should.BeTrue)
 }
 
 func TestTeardown(t *testing.T) {
@@ -470,13 +469,13 @@ func TestTeardown(t *testing.T) {
 	}
 	// Check that harness root exists.
 	_, err = os.Stat(tmpDir)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	// Perform teardown.
-	assert.NilError(t, harness.Teardown())
+	assert.That(t, harness.Teardown(), should.ErrLike(nil))
 	_, err = os.Stat(tmpDir)
 	// Root no longer exists.
-	assert.Assert(t, os.IsNotExist(err))
-	assert.StringsEqual(t, harness.harnessRoot, "")
+	assert.That(t, os.IsNotExist(err), should.BeTrue)
+	assert.That(t, harness.harnessRoot, should.Equal(""))
 }
 
 func TestGetRemotePath(t *testing.T) {
@@ -487,7 +486,7 @@ func TestGetRemotePath(t *testing.T) {
 
 	project := simpleHarnessConfig.Manifest.Projects[0]
 	expectedPath := filepath.Join(harness.harnessRoot, project.RemoteName, project.Name)
-	assert.StringsEqual(t, harness.GetRemotePath(GetRemoteProject(project)), expectedPath)
+	assert.That(t, harness.GetRemotePath(GetRemoteProject(project)), should.Equal(expectedPath))
 }
 
 func TestAssertProjectBranches(t *testing.T) {
@@ -512,11 +511,11 @@ func TestAssertProjectBranches(t *testing.T) {
 		Stdout:      stdout,
 	}
 
-	assert.NilError(t, harness.AssertProjectBranches(GetRemoteProject(project), branches))
-	assert.ErrorContains(t, harness.AssertProjectBranches(GetRemoteProject(project), []string{"bad"}), "mismatch")
+	assert.That(t, harness.AssertProjectBranches(GetRemoteProject(project), branches), should.ErrLike(nil))
+	assert.That(t, harness.AssertProjectBranches(GetRemoteProject(project), should.ErrLike([]string{"bad"}), "mismatch"))
 	// Also test AssertProjectBranchesMissing
-	assert.ErrorContains(t, harness.AssertProjectBranchesMissing(GetRemoteProject(project), branches), "mismatch")
-	assert.NilError(t, harness.AssertProjectBranchesMissing(GetRemoteProject(project), []string{"bad1", "bad2"}))
+	assert.That(t, harness.AssertProjectBranchesMissing(GetRemoteProject(project), should.ErrLike(branches), "mismatch"))
+	assert.That(t, harness.AssertProjectBranchesMissing(GetRemoteProject(project), []string{"bad1", "bad2"}), should.ErrLike(nil))
 
 	// Set command runner back to the real one. Most tests in this package do not mock git.
 	git.CommandRunnerImpl = cmd.RealCommandRunner{}
@@ -544,8 +543,8 @@ func TestAssertProjectBranchesExact(t *testing.T) {
 		Stdout:      stdout,
 	}
 
-	assert.NilError(t, harness.AssertProjectBranchesExact(GetRemoteProject(project), branches))
-	assert.ErrorContains(t, harness.AssertProjectBranchesExact(GetRemoteProject(project), append(branches, "extra")), "mismatch")
+	assert.That(t, harness.AssertProjectBranchesExact(GetRemoteProject(project), branches), should.ErrLike(nil))
+	assert.That(t, harness.AssertProjectBranchesExact(GetRemoteProject(project), should.ErrLike(append(branches, "extra")), "mismatch"))
 
 	// Set command runner back to the real one. Most tests in this package do not mock git.
 	git.CommandRunnerImpl = cmd.RealCommandRunner{}
@@ -553,45 +552,45 @@ func TestAssertProjectBranchesExact(t *testing.T) {
 
 // createFooBarBaz creates foo bar baz file structure, the greatest file structure on earth
 func createFooBarBaz(t *testing.T, root, bazContents string) {
-	assert.NilError(t, os.Mkdir(filepath.Join(root, "foo"), 0755))
-	assert.NilError(t, os.Mkdir(filepath.Join(root, "foo", "bar"), 0755))
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(root, "foo", "bar", "baz"), []byte(bazContents), 0666))
+	assert.That(t, os.Mkdir(filepath.Join(root, "foo"), 0755), should.ErrLike(nil))
+	assert.That(t, os.Mkdir(filepath.Join(root, "foo", "bar"), 0755), should.ErrLike(nil))
+	assert.That(t, ioutil.WriteFile(filepath.Join(root, "foo", "bar", "baz"), []byte(bazContents), 0666), should.ErrLike(nil))
 }
 
 // checkFooBarBaz checks the foo bar baz file structure, the greatest file structure on earth
 func checkFooBarBaz(t *testing.T, root, bazContents string) {
 	_, err := os.Stat(filepath.Join(root, "foo"))
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	_, err = os.Stat(filepath.Join(root, "foo", "bar"))
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	snapshotBazPath := filepath.Join(root, "foo", "bar", "baz")
 	_, err = os.Stat(snapshotBazPath)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	// Check contents of bar/baz.
 	contents, err := ioutil.ReadFile(snapshotBazPath)
-	assert.NilError(t, err)
-	assert.StringsEqual(t, string(contents), bazContents)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, string(contents), should.Equal(bazContents))
 }
 
 func TestSnapshot(t *testing.T) {
 	t.Parallel()
 	root, err := ioutil.TempDir("", "assert_test")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	defer os.RemoveAll(root)
 	harness := &RepoHarness{
 		harnessRoot: root,
 	}
-	assert.NilError(t, os.Mkdir(filepath.Join(harness.harnessRoot, "snapshots"), 0777))
+	assert.That(t, os.Mkdir(filepath.Join(harness.harnessRoot, "snapshots"), 0777), should.ErrLike(nil))
 
 	// Create a hierachy of files.
 	fooRoot, err := ioutil.TempDir(harness.harnessRoot, "snapshot_test")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	bazContents := "foo, bar and baz, oh my!"
 	createFooBarBaz(t, fooRoot, bazContents)
 
 	// Create snapshot and verify accuracy.
 	snapshotDir, err := harness.Snapshot(fooRoot)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	checkFooBarBaz(t, snapshotDir, bazContents)
 }
 
@@ -601,94 +600,94 @@ func TestSnapshotRemotes(t *testing.T) {
 	r := &RepoHarness{}
 	defer r.Teardown()
 	err := r.Initialize(&config)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
-	assert.NilError(t, r.SnapshotRemotes())
+	assert.That(t, r.SnapshotRemotes(), should.ErrLike(nil))
 
 	// Check that snapshots exist.
 	for _, remote := range config.Manifest.Remotes {
 		snapshotPath, ok := r.recentRemoteSnapshots[remote.Name]
-		assert.Assert(t, ok)
+		assert.That(t, ok, should.BeTrue)
 		_, err := os.Stat(snapshotPath)
-		assert.NilError(t, err)
+		assert.That(t, err, should.ErrLike(nil))
 	}
 }
 
 func TestAssertProjectBranchEqual(t *testing.T) {
 	t.Parallel()
 	root, err := ioutil.TempDir("", "assert_test")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	defer os.RemoveAll(root)
 	harness := &RepoHarness{
 		harnessRoot: root,
 	}
 
 	local, err := ioutil.TempDir(harness.harnessRoot, "")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	remote, err := ioutil.TempDir(harness.harnessRoot, "")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	project := repo.Project{
 		Name: filepath.Base(local),
 	}
 
 	// Initialize remote repo and make a commit.
-	assert.NilError(t, git.Init(remote, false))
+	assert.That(t, git.Init(remote, false), should.ErrLike(nil))
 	// Explicitly checkout main to avoid COIL issues with bots.
-	assert.NilError(t, git.CreateBranch(remote, "main"))
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(remote, "foo"), []byte("foo"), 0644))
+	assert.That(t, git.CreateBranch(remote, "main"), should.ErrLike(nil))
+	assert.That(t, ioutil.WriteFile(filepath.Join(remote, "foo"), []byte("foo"), 0644), should.ErrLike(nil))
 	_, err = git.CommitAll(remote, "init commit")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	// Clone remote so that we have two identical repos.
-	assert.NilError(t, git.Clone(remote, local))
+	assert.That(t, git.Clone(remote, local), should.ErrLike(nil))
 
-	assert.NilError(t, harness.AssertProjectBranchEqual(GetRemoteProject(project), "main", remote))
+	assert.That(t, harness.AssertProjectBranchEqual(GetRemoteProject(project), "main", remote), should.ErrLike(nil))
 	// Now, make commit to local.
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(local, "bar"), []byte("bar"), 0644))
+	assert.That(t, ioutil.WriteFile(filepath.Join(local, "bar"), []byte("bar"), 0644), should.ErrLike(nil))
 	_, err = git.CommitAll(local, "addl commit")
-	assert.NilError(t, err)
-	assert.ErrorContains(t, harness.AssertProjectBranchEqual(GetRemoteProject(project), "main", remote), "mismatch")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, harness.AssertProjectBranchEqual(GetRemoteProject(project), should.ErrLike("main", remote), "mismatch"))
 }
 
 func TestAssertProjectBranchHasAncestor(t *testing.T) {
 	t.Parallel()
 	root, err := ioutil.TempDir("", "assert_test")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	defer os.RemoveAll(root)
 	harness := &RepoHarness{
 		harnessRoot: root,
 	}
 
 	local, err := ioutil.TempDir(harness.harnessRoot, "")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	remote, err := ioutil.TempDir(harness.harnessRoot, "")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	project := repo.Project{
 		Name: filepath.Base(local),
 	}
 
 	// Initialize remote repo and make a commit.
-	assert.NilError(t, git.Init(remote, false))
+	assert.That(t, git.Init(remote, false), should.ErrLike(nil))
 	// Explicitly checkout main to avoid COIL issues with bots.
-	assert.NilError(t, git.CreateBranch(remote, "main"))
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(remote, "foo"), []byte("foo"), 0644))
+	assert.That(t, git.CreateBranch(remote, "main"), should.ErrLike(nil))
+	assert.That(t, ioutil.WriteFile(filepath.Join(remote, "foo"), []byte("foo"), 0644), should.ErrLike(nil))
 	_, err = git.CommitAll(remote, "init commit")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	// Clone remote so that we have two identical repos.
-	assert.NilError(t, git.Clone(remote, local))
+	assert.That(t, git.Clone(remote, local), should.ErrLike(nil))
 
-	assert.NilError(t, harness.AssertProjectBranchHasAncestor(GetRemoteProject(project), "main", remote, project.Revision))
+	assert.That(t, harness.AssertProjectBranchHasAncestor(GetRemoteProject(project), "main", remote, project.Revision), should.ErrLike(nil))
 
 	// Now, make commit to local. We should still be good.
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(local, "bar"), []byte("bar"), 0644))
+	assert.That(t, ioutil.WriteFile(filepath.Join(local, "bar"), []byte("bar"), 0644), should.ErrLike(nil))
 	_, err = git.CommitAll(local, "addl commit")
-	assert.NilError(t, err)
-	assert.NilError(t, harness.AssertProjectBranchHasAncestor(GetRemoteProject(project), "main", remote, project.Revision))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, harness.AssertProjectBranchHasAncestor(GetRemoteProject(project), "main", remote, project.Revision), should.ErrLike(nil))
 
 	// But if we make a commit to remote, our local repo will no longer descend from it.
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(remote, "baz"), []byte("baz"), 0644))
+	assert.That(t, ioutil.WriteFile(filepath.Join(remote, "baz"), []byte("baz"), 0644), should.ErrLike(nil))
 	_, err = git.CommitAll(remote, "addl commit")
-	assert.NilError(t, err)
-	assert.ErrorContains(t, harness.AssertProjectBranchHasAncestor(GetRemoteProject(project), "main", remote, project.Revision), "does not descend")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, harness.AssertProjectBranchHasAncestor(GetRemoteProject(project), should.ErrLike("main", remote, project.Revision), "does not descend"))
 }

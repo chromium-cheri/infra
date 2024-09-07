@@ -6,8 +6,11 @@
 package util
 
 import (
-	"reflect"
+	"fmt"
 	"testing"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 // TestPrependString tests PrependString.
@@ -21,9 +24,9 @@ func TestPrependString(t *testing.T) {
 		{"foo", []string{}, []string{"foo"}},
 		{"foo", []string{"bar", "baz"}, []string{"foo", "bar", "baz"}},
 	} {
-		actualResult := PrependString(tc.newElem, tc.arr)
-		if !reflect.DeepEqual(actualResult, tc.expectedResult) {
-			t.Errorf("#%d: PrependString(%s, %s) returned %s; want %s", i, tc.newElem, tc.arr, actualResult, tc.expectedResult)
-		}
+		t.Run(fmt.Sprintf(`case %d`, i), func(t *testing.T) {
+			actualResult := PrependString(tc.newElem, tc.arr)
+			assert.That(t, actualResult, should.Match(tc.expectedResult))
+		})
 	}
 }

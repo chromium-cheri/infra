@@ -4,10 +4,11 @@
 package main
 
 import (
-	"reflect"
 	"testing"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestCollectReport(t *testing.T) {
@@ -79,7 +80,5 @@ func TestCollectReport(t *testing.T) {
 		},
 		RetryCount: 1,
 	}
-	if !reflect.DeepEqual(*report, *expectedReport) {
-		t.Fatalf("mismatch on CollectReport: expected\n%+v\ngot\n%+v", *expectedReport, *report)
-	}
+	assert.That(t, report, should.Match(expectedReport))
 }

@@ -9,10 +9,12 @@ import (
 	"os"
 	"testing"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
 	"infra/cros/internal/gerrit"
 	bb "infra/cros/lib/buildbucket"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 // TestDoesFWBranchHaveBuilder tests doesFWBranchHaveBuilder.
@@ -60,8 +62,8 @@ func TestGetFWBuilderFullName(t *testing.T) {
 		eveBuilder        = "chromeos/firmware/firmware-eve-9584.B-branch"
 		eveStagingBuilder = "chromeos/staging/staging-firmware-eve-9584.B-branch"
 	)
-	assert.StringsEqual(t, getFWBuilderFullName(eveBranch, false), eveBuilder)
-	assert.StringsEqual(t, getFWBuilderFullName(eveBranch, true), eveStagingBuilder)
+	assert.That(t, getFWBuilderFullName(eveBranch, false), should.Equal(eveBuilder))
+	assert.That(t, getFWBuilderFullName(eveBranch, true), should.Equal(eveStagingBuilder))
 }
 
 func TestValidate_firmwareRun(t *testing.T) {
@@ -84,30 +86,30 @@ func TestValidate_firmwareRun(t *testing.T) {
 			bbClient:   bb.NewClient(cmdRunner, nil, nil),
 		},
 	}
-	assert.NilError(t, f.validate(ctx))
+	assert.That(t, f.validate(ctx), should.ErrLike(nil))
 
 	// No branch provided
 	f.tryRunBase.branch = ""
-	assert.NonNilError(t, f.validate(ctx))
+	assert.That(t, f.validate(ctx), should.ErrLike("must provide a firmware branch"))
 
 	// Non-firmware branch
 	f.tryRunBase.branch = releaseBranch
-	assert.NonNilError(t, f.validate(ctx))
+	assert.That(t, f.validate(ctx), should.ErrLike("does not look like a firmware branch"))
 
 	// Firmware branch that doesn't have a builder
 	f.tryRunBase.branch = gruntFWBranch
-	assert.NonNilError(t, f.validate(ctx))
+	assert.That(t, f.validate(ctx), should.ErrLike("builder does not seem to exist"))
 
 	// Patch set provided for production builder
 	f.tryRunBase.branch = eveFWBranch
 	f.tryRunBase.patches = []string{"crrev.com/c/1234567"}
-	assert.NonNilError(t, f.validate(ctx))
+	assert.That(t, f.validate(ctx), should.ErrLike("only supported for staging builds"))
 
 	// Patch set provided for staging builder
 	f.tryRunBase.production = false
 	f.cmdRunner = fakeBBBuildersRunner("chromeos/staging", []string{"chromeos/staging/staging-firmware-eve-9584.B-branch"})
 	f.bbClient = bb.NewClient(f.cmdRunner, nil, nil)
-	assert.NilError(t, f.validate(ctx))
+	assert.That(t, f.validate(ctx), should.ErrLike(nil))
 }
 
 type firmwareTestConfig struct {
@@ -130,7 +132,7 @@ func doFirmwareTest(t *testing.T, tc *firmwareTestConfig) {
 	t.Helper()
 	propsFile, err := os.CreateTemp("", "input_props")
 	defer os.Remove(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	var expectedBucket string
 	expectedBuilder := tc.expectedBuilder
@@ -184,16 +186,16 @@ func doFirmwareTest(t *testing.T, tc *firmwareTestConfig) {
 		propsFile: propsFile,
 	}
 	ret := r.Run(nil, nil, nil)
-	assert.IntsEqual(t, ret, Success)
+	assert.That(t, ret, should.Equal(Success))
 
 	properties, err := bb.ReadStructFromFile(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	skipPublish, exists := properties.GetFields()["$chromeos/cros_artifacts"].GetStructValue().GetFields()["skip_publish"]
 	if !expectedPublish {
-		assert.Assert(t, exists && skipPublish.GetBoolValue())
+		assert.That(t, exists && skipPublish.GetBoolValue(), should.BeTrue)
 	} else {
-		assert.Assert(t, !exists || !skipPublish.GetBoolValue())
+		assert.That(t, !exists || !skipPublish.GetBoolValue(), should.BeTrue)
 	}
 }
 

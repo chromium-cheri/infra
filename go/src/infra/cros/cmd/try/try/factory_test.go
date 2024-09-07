@@ -11,10 +11,13 @@ import (
 	"path/filepath"
 	"testing"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
 	"infra/cros/internal/gerrit"
 	bb "infra/cros/lib/buildbucket"
+
+	"go.chromium.org/luci/common/testing/truth"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 // TestDoesFactoryBranchHaveBuilder tests doesFactoryBranchHaveBuilder.
@@ -62,8 +65,8 @@ func TestGetFactoryBuilderFullName(t *testing.T) {
 		nissaBuilder        = "chromeos/factory/factory-nissa-15199.B-orchestrator"
 		nissaStagingBuilder = "chromeos/staging/staging-factory-nissa-15199.B-orchestrator"
 	)
-	assert.StringsEqual(t, getFactoryBuilderFullName(nissaBranch, false), nissaBuilder)
-	assert.StringsEqual(t, getFactoryBuilderFullName(nissaBranch, true), nissaStagingBuilder)
+	assert.That(t, getFactoryBuilderFullName(nissaBranch, false), should.Equal(nissaBuilder))
+	assert.That(t, getFactoryBuilderFullName(nissaBranch, true), should.Equal(nissaStagingBuilder))
 }
 
 func TestValidate_factoryRun(t *testing.T) {
@@ -86,30 +89,30 @@ func TestValidate_factoryRun(t *testing.T) {
 			bbClient:   bb.NewClient(cmdRunner, nil, nil),
 		},
 	}
-	assert.NilError(t, f.validate(ctx))
+	assert.That(t, f.validate(ctx), should.ErrLike(nil))
 
 	// No branch provided
 	f.tryRunBase.branch = ""
-	assert.NonNilError(t, f.validate(ctx))
+	assert.Loosely(t, f.validate(ctx), should.NotBeNil)
 
 	// Non-factory branch
 	f.tryRunBase.branch = releaseBranch
-	assert.NonNilError(t, f.validate(ctx))
+	assert.Loosely(t, f.validate(ctx), should.NotBeNil)
 
 	// factory branch that doesn't have a builder
 	f.tryRunBase.branch = bryaFactoryBranch
-	assert.NonNilError(t, f.validate(ctx))
+	assert.Loosely(t, f.validate(ctx), should.NotBeNil)
 
 	// Patch set provided for production builder
 	f.tryRunBase.branch = nissaFactoryBranch
 	f.tryRunBase.patches = []string{"crrev.com/c/1234567"}
-	assert.NonNilError(t, f.validate(ctx))
+	assert.Loosely(t, f.validate(ctx), should.NotBeNil)
 
 	// Patch set provided for staging builder
 	f.tryRunBase.production = false
 	f.cmdRunner = fakeBBBuildersRunner("chromeos/staging", []string{"chromeos/staging/staging-factory-nissa-15199.B-orchestrator"})
 	f.bbClient = bb.NewClient(f.cmdRunner, nil, nil)
-	assert.NilError(t, f.validate(ctx))
+	assert.That(t, f.validate(ctx), should.ErrLike(nil))
 }
 
 type factoryTestConfig struct {
@@ -130,10 +133,11 @@ type factoryTestConfig struct {
 
 func dofactoryTest(t *testing.T, tc *factoryTestConfig) {
 	t.Helper()
+
 	tempDir := t.TempDir()
 	propsFilePath := filepath.Join(tempDir, "input_props")
 	propsFile, err := os.Create(propsFilePath)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil), truth.LineContext())
 
 	var expectedBucket string
 	expectedBuilder := tc.expectedBuilder
@@ -187,16 +191,16 @@ func dofactoryTest(t *testing.T, tc *factoryTestConfig) {
 		propsFile: propsFile,
 	}
 	ret := r.Run(nil, nil, nil)
-	assert.IntsEqual(t, ret, Success)
+	assert.That(t, ret, should.Equal(Success), truth.LineContext())
 
 	properties, err := bb.ReadStructFromFile(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil), truth.LineContext())
 
 	skipPublish, exists := properties.GetFields()["$chromeos/cros_artifacts"].GetStructValue().GetFields()["skip_publish"]
 	if !expectedPublish {
-		assert.Assert(t, exists && skipPublish.GetBoolValue())
+		assert.That(t, exists && skipPublish.GetBoolValue(), should.BeTrue, truth.LineContext())
 	} else {
-		assert.Assert(t, !exists || !skipPublish.GetBoolValue())
+		assert.That(t, !exists || !skipPublish.GetBoolValue(), should.BeTrue, truth.LineContext())
 	}
 }
 

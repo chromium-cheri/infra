@@ -7,12 +7,13 @@ import (
 	"io/ioutil"
 	"os"
 	"path/filepath"
-	"reflect"
 	"testing"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
 	"infra/cros/internal/git"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestVersionsEqual(t *testing.T) {
@@ -24,21 +25,21 @@ func TestVersionsEqual(t *testing.T) {
 	}
 	b := a
 	b.BranchBuildNumber = 5
-	assert.Assert(t, VersionsEqual(a, a))
-	assert.Assert(t, !VersionsEqual(a, b))
+	assert.That(t, VersionsEqual(a, a), should.BeTrue)
+	assert.That(t, !VersionsEqual(a, b), should.BeTrue)
 }
 
 func assertVersionEqual(t *testing.T, v VersionInfo, expected []int) {
-	assert.IntsEqual(t, v.ChromeBranch, expected[0])
-	assert.IntsEqual(t, v.BuildNumber, expected[1])
-	assert.IntsEqual(t, v.BranchBuildNumber, expected[2])
-	assert.IntsEqual(t, v.PatchNumber, expected[3])
+	assert.That(t, v.ChromeBranch, should.Equal(expected[0]))
+	assert.That(t, v.BuildNumber, should.Equal(expected[1]))
+	assert.That(t, v.BranchBuildNumber, should.Equal(expected[2]))
+	assert.That(t, v.PatchNumber, should.Equal(expected[3]))
 }
 
 func TestGetVersionInfoFromRepo_success(t *testing.T) {
 	VersionFileProjectPath = "chromeos_version.sh"
 	versionInfo, err := GetVersionInfoFromRepo("test_data")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	assertVersionEqual(t, versionInfo, []int{77, 12302, 1, 0})
 }
 
@@ -81,20 +82,20 @@ CHROME_BRANCH=77
 
 func TestParseVersionInfo_success(t *testing.T) {
 	versionInfo, err := ParseVersionInfo([]byte(versionFileContents))
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	assertVersionEqual(t, versionInfo, []int{77, 12302, 1, 0})
 }
 
 func TestParseVersionInfo_error(t *testing.T) {
 	_, err := ParseVersionInfo([]byte("foo"))
-	assert.ErrorContains(t, err, "did not find field")
+	assert.That(t, err, should.ErrLike("did not find field"))
 }
 
 func TestIncrementVersion_ChromeBranch(t *testing.T) {
 	VersionFileProjectPath = "chromeos_version.sh"
 	versionInfo, err := GetVersionInfoFromRepo("test_data")
 	versionInfo.IncrementVersion(ChromeBranch)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	assertVersionEqual(t, versionInfo, []int{78, 12302, 1, 0})
 }
 
@@ -102,7 +103,7 @@ func TestIncrementVersion_Build(t *testing.T) {
 	VersionFileProjectPath = "chromeos_version.sh"
 	versionInfo, err := GetVersionInfoFromRepo("test_data")
 	versionInfo.IncrementVersion(Build)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	assertVersionEqual(t, versionInfo, []int{77, 12303, 0, 0})
 }
 
@@ -110,7 +111,7 @@ func TestIncrementVersion_Branch(t *testing.T) {
 	VersionFileProjectPath = "chromeos_version.sh"
 	versionInfo, err := GetVersionInfoFromRepo("test_data")
 	versionInfo.IncrementVersion(Branch)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	assertVersionEqual(t, versionInfo, []int{77, 12302, 2, 0})
 }
 
@@ -119,7 +120,7 @@ func TestIncrementVersion_Branch_nonzero(t *testing.T) {
 	versionInfo, err := GetVersionInfoFromRepo("test_data")
 	versionInfo.PatchNumber = 1
 	versionInfo.IncrementVersion(Branch)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	assertVersionEqual(t, versionInfo, []int{77, 12302, 2, 0})
 }
 
@@ -127,7 +128,7 @@ func TestIncrementVersion_Patch(t *testing.T) {
 	VersionFileProjectPath = "chromeos_version.sh"
 	versionInfo, err := GetVersionInfoFromRepo("test_data")
 	versionInfo.IncrementVersion(Patch)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	assertVersionEqual(t, versionInfo, []int{77, 12302, 1, 1})
 }
 
@@ -136,7 +137,7 @@ func TestVersionString(t *testing.T) {
 	v.BuildNumber = 123
 	v.BranchBuildNumber = 1
 	v.PatchNumber = 0
-	assert.StringsEqual(t, v.VersionString(), "123.1.0")
+	assert.That(t, v.VersionString(), should.Equal("123.1.0"))
 }
 
 func TestVersionComponents(t *testing.T) {
@@ -145,37 +146,35 @@ func TestVersionComponents(t *testing.T) {
 	v.BranchBuildNumber = 1
 	v.PatchNumber = 0
 	components := []int{123, 1, 0}
-	if !reflect.DeepEqual(v.VersionComponents(), components) {
-		t.Fatalf("version mismatch: got %+v, expected %+v", v.VersionComponents(), components)
-	}
+	assert.That(t, v.VersionComponents(), should.Match(components))
 }
 
 func TestStrippedVersionString(t *testing.T) {
 	var v VersionInfo
 	v.BuildNumber = 123
-	assert.StringsEqual(t, v.StrippedVersionString(), "123")
+	assert.That(t, v.StrippedVersionString(), should.Equal("123"))
 	v.BranchBuildNumber = 1
-	assert.StringsEqual(t, v.StrippedVersionString(), "123.1")
+	assert.That(t, v.StrippedVersionString(), should.Equal("123.1"))
 }
 
 func TestUpdateVersionFile_noVersionFile(t *testing.T) {
 	var v VersionInfo
 	err := v.UpdateVersionFile()
-	assert.ErrorContains(t, err, "associated version file")
+	assert.That(t, err, should.ErrLike("associated version file"))
 }
 
 func TestUpdateVersionFile_success(t *testing.T) {
 	tmpDir := "repotest_tmp_dir"
 	tmpDir, err := ioutil.TempDir("", tmpDir)
 	defer os.RemoveAll(tmpDir)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	tmpPath := filepath.Join(tmpDir, "chromeos_version.sh")
 
 	// We're modifying chromeos_version.sh, so need to copy it to  a tmp file.
 	fileContents, err := ioutil.ReadFile("test_data/chromeos_version.sh")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	err = ioutil.WriteFile(tmpPath, fileContents, 0644)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Set git mock expectations.
 	git.CommandRunnerImpl = &cmd.FakeCommandRunner{
@@ -191,14 +190,12 @@ func TestUpdateVersionFile_success(t *testing.T) {
 	v.PatchNumber = 0
 	v.VersionFile = tmpPath
 	err = v.UpdateVersionFile()
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Read version info back in from file, make sure it's correct.
 	versionInfo, err := GetVersionInfoFromRepo(tmpDir)
-	assert.NilError(t, err)
-	if !reflect.DeepEqual(versionInfo, v) {
-		t.Fatalf("version mismatch: got %+v, expected %+v", v, versionInfo)
-	}
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, versionInfo, should.Match(v))
 }
 
 func TestComponentToBumpFromBranch(t *testing.T) {
@@ -229,17 +226,17 @@ func TestGetComponent(t *testing.T) {
 		PatchNumber:       4,
 	}
 	v, err := a.GetComponent(ChromeBranch)
-	assert.NilError(t, err)
-	assert.IntsEqual(t, v, 1)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, v, should.Equal(1))
 	v, err = a.GetComponent(Build)
-	assert.NilError(t, err)
-	assert.IntsEqual(t, v, 2)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, v, should.Equal(2))
 	v, err = a.GetComponent(Branch)
-	assert.NilError(t, err)
-	assert.IntsEqual(t, v, 3)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, v, should.Equal(3))
 	v, err = a.GetComponent(Patch)
-	assert.NilError(t, err)
-	assert.IntsEqual(t, v, 4)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, v, should.Equal(4))
 	_, err = a.GetComponent(Unspecified)
-	assert.NonNilError(t, err)
+	assert.That(t, err, should.ErrLike("unsupported component type"))
 }

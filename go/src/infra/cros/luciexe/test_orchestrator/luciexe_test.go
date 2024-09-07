@@ -2,9 +2,11 @@ package main
 
 // import (
 // 	"context"
-// 	"infra/cros/internal/assert"
 // 	"testing"
-
+//
+// 	"go.chromium.org/luci/common/testing/truth/assert"
+// 	"go.chromium.org/luci/common/testing/truth/should"
+//
 // 	testpb "go.chromium.org/chromiumos/config/go/test/api"
 // 	test_api_v1 "go.chromium.org/chromiumos/config/go/test/api/v1"
 // 	tpv2 "go.chromium.org/chromiumos/infra/proto/go/test_platform/v2"
@@ -59,7 +61,7 @@ package main
 // 	}
 
 // 	err := RunOrch(ctx, request)
-// 	assert.NilError(t, err)
+// 	assert.That(t, err, should.ErrLike(nil))
 // }
 
 // func TestRunOrchErrors(t *testing.T) {
@@ -95,7 +97,7 @@ package main
 // 	for _, tc := range testCases {
 // 		t.Run(tc.name, func(t *testing.T) {
 // 			err := RunOrch(ctx, tc.request)
-// 			assert.ErrorContains(t, err, tc.errorMessage)
+// 			assert.That(t, err, should.ErrLike(tc.errorMessage))
 // 		})
 // 	}
 // }

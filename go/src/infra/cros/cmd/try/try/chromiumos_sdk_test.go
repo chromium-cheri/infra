@@ -8,10 +8,12 @@ import (
 	"os"
 	"testing"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
 	"infra/cros/internal/gerrit"
 	bb "infra/cros/lib/buildbucket"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 // TestChromiumOSSDKGetBuilderFullName tests chromiumosSDKRun.getBuilderFullName.
@@ -30,7 +32,7 @@ func TestChromiumOSSDKGetBuilderFullName(t *testing.T) {
 			},
 		}
 		actualBuilderName := run.getBuilderFullName()
-		assert.StringsEqual(t, actualBuilderName, tc.expectedBuilderName)
+		assert.That(t, actualBuilderName, should.Equal(tc.expectedBuilderName))
 	}
 }
 
@@ -57,7 +59,7 @@ func doChromiumOSSDKRun(t *testing.T, tc chromiumOSSDKRunTestConfig) {
 	// Set up properties tempfile.
 	propsFile, err := os.CreateTemp("", "input_props")
 	defer os.Remove(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Set up fake commands.
 	expectedAddCmd := []string{
@@ -109,51 +111,51 @@ func doChromiumOSSDKRun(t *testing.T, tc chromiumOSSDKRunTestConfig) {
 
 	// Try running!
 	ret := run.Run(nil, nil, nil)
-	assert.IntsEqual(t, ret, Success)
+	assert.That(t, ret, should.Equal(Success))
 
 	// Inspect properties.
 	propsStruct, err := bb.ReadStructFromFile(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	properties := propsStruct.GetFields()
 
 	branch, exists := properties["manifest_branch"]
 	if tc.branch == "" {
-		assert.Assert(t, !exists)
+		assert.That(t, !exists, should.BeTrue)
 	} else {
-		assert.Assert(t, exists)
-		assert.Assert(t, tc.branch == branch.GetStringValue())
+		assert.That(t, exists, should.BeTrue)
+		assert.That(t, tc.branch == branch.GetStringValue(), should.BeTrue)
 	}
 
 	launchPUpr, exists := properties["launch_pupr"]
-	assert.Assert(t, exists)
-	assert.Assert(t, tc.launchPUpr == launchPUpr.GetBoolValue())
+	assert.That(t, exists, should.BeTrue)
+	assert.That(t, tc.launchPUpr == launchPUpr.GetBoolValue(), should.BeTrue)
 
 	branchPolicy, exists := properties["pupr_branch_policy"]
 	if tc.cqPolicy == "" {
-		assert.Assert(t, !exists)
+		assert.That(t, !exists, should.BeTrue)
 	} else {
 		t.Log("Checking branch policy, which should exist.")
-		assert.Assert(t, exists)
+		assert.That(t, exists, should.BeTrue)
 		bpStruct := branchPolicy.GetStructValue()
 		bpFields := bpStruct.GetFields()
 
 		t.Logf("Checking existing_cls_policy, which should be %d.", tc.expectedCQPolicyValue)
 		existingCLsPolicy, exists := bpFields["existing_cls_policy"]
-		assert.Assert(t, exists)
-		assert.Assert(t, tc.expectedCQPolicyValue == int(existingCLsPolicy.GetNumberValue()))
+		assert.That(t, exists, should.BeTrue)
+		assert.That(t, tc.expectedCQPolicyValue == int(existingCLsPolicy.GetNumberValue()), should.BeTrue)
 
 		t.Logf("Checking no_existing_cls_policy, which should be %d.", tc.expectedCQPolicyValue)
 		noExistingCLsPolicy, exists := bpFields["no_existing_cls_policy"]
-		assert.Assert(t, exists)
-		assert.Assert(t, tc.expectedCQPolicyValue == int(noExistingCLsPolicy.GetNumberValue()))
+		assert.That(t, exists, should.BeTrue)
+		assert.That(t, tc.expectedCQPolicyValue == int(noExistingCLsPolicy.GetNumberValue()), should.BeTrue)
 
 		reviewers, exists := bpFields["reviewers"]
-		assert.Assert(t, exists)
+		assert.That(t, exists, should.BeTrue)
 		reviewersSlice := reviewers.GetListValue().AsSlice()
-		assert.Assert(t, len(reviewersSlice) == 1)
+		assert.That(t, len(reviewersSlice) == 1, should.BeTrue)
 		reviewerMap, ok := reviewersSlice[0].(map[string]interface{})
-		assert.Assert(t, ok)
-		assert.Assert(t, tc.expectedReviewerEmail == reviewerMap["email"])
+		assert.That(t, ok, should.BeTrue)
+		assert.That(t, tc.expectedReviewerEmail == reviewerMap["email"], should.BeTrue)
 	}
 }
 

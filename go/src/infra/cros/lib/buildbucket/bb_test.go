@@ -8,8 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 // TestIsLUCIToolAuthed tests tryRunBase.IsLUCIToolAuthed() by mocking `bb auth-info` output.
@@ -114,8 +116,8 @@ func TestBBAdd(t *testing.T) {
 	}
 	ctx := context.Background()
 	bbid, err := c.BBAdd(ctx, false, "chromeos/infra/mybuilder")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, bbid, "8792234052127739409")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, bbid, should.Equal("8792234052127739409"))
 }
 
 func TestBBAddDryrun(t *testing.T) {
@@ -128,6 +130,6 @@ func TestBBAddDryrun(t *testing.T) {
 	}
 	ctx := context.Background()
 	bbid, err := c.BBAdd(ctx, true, "chromeos/infra/mybuilder")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, bbid, "dry_run_bbid")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, bbid, should.Equal("dry_run_bbid"))
 }

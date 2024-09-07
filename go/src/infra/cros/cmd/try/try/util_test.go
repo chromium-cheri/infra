@@ -9,8 +9,10 @@ import (
 	"strings"
 	"testing"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/gerrit"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 // TestParseEmailFromAuthInfo tests parseEmailFromAuthInfo.
@@ -18,29 +20,29 @@ func TestParseEmailFromAuthInfo(t *testing.T) {
 	t.Parallel()
 
 	email, err := parseEmailFromAuthInfo("Logged in as sundar@google.com.\n\nfoo...")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, email, "sundar@google.com")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, email, should.Equal("sundar@google.com"))
 
 	email, err = parseEmailFromAuthInfo("Logged in as sundar@subdomain.google.com.\n\nfoo...")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, email, "sundar@subdomain.google.com")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, email, should.Equal("sundar@subdomain.google.com"))
 
 	email, err = parseEmailFromAuthInfo("Logged in as sundar.pichai@google.com.\n\nfoo...")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, email, "sundar.pichai@google.com")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, email, should.Equal("sundar.pichai@google.com"))
 
 	email, err = parseEmailFromAuthInfo("Logged in as sundar+spam@google.com.\n\nfoo...")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, email, "sundar+spam@google.com")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, email, should.Equal("sundar+spam@google.com"))
 
 	_, err = parseEmailFromAuthInfo("\n\nfoo\nLogged in as sundar@google.com.\n\nfoo...")
-	assert.NonNilError(t, err)
+	assert.That(t, err, should.ErrLike("Could not find username"))
 
 	_, err = parseEmailFromAuthInfo("Logged in as sundar!!\n\nfoo...")
-	assert.NonNilError(t, err)
+	assert.That(t, err, should.ErrLike("Could not find username"))
 
 	_, err = parseEmailFromAuthInfo("Logged in as sundar@.\n\nfoo...")
-	assert.NonNilError(t, err)
+	assert.That(t, err, should.ErrLike("Could not find username"))
 }
 
 // TestPatchListToBBAddArgs tests patchListToBBAddArgs
@@ -50,17 +52,17 @@ func TestPatchListToBBAddArgs(t *testing.T) {
 	patchSets := []string{"crrev.com/c/1234567"}
 	expectedBBAddArgs := []string{"-cl", "crrev.com/c/1234567"}
 	bbAddArgs := patchListToBBAddArgs(patchSets)
-	assert.StringArrsEqual(t, bbAddArgs, expectedBBAddArgs)
+	assert.That(t, bbAddArgs, should.Match(expectedBBAddArgs))
 
 	patchSets = []string{"crrev.com/c/1234567", "crrev.com/c/8675309"}
 	expectedBBAddArgs = []string{"-cl", "crrev.com/c/1234567", "-cl", "crrev.com/c/8675309"}
 	bbAddArgs = patchListToBBAddArgs(patchSets)
-	assert.StringArrsEqual(t, bbAddArgs, expectedBBAddArgs)
+	assert.That(t, bbAddArgs, should.Match(expectedBBAddArgs))
 
 	patchSets = []string{}
 	expectedBBAddArgs = []string{}
 	bbAddArgs = patchListToBBAddArgs(patchSets)
-	assert.StringArrsEqual(t, bbAddArgs, expectedBBAddArgs)
+	assert.That(t, bbAddArgs, should.Match(expectedBBAddArgs))
 }
 
 func TestIncludeAllAncestors(t *testing.T) {
@@ -123,59 +125,59 @@ func TestIncludeAllAncestors(t *testing.T) {
 		t.Parallel()
 		// An error getting related changes for any patch returns an empty list and error.
 		patchesWithAncestors, err := includeAllAncestors(ctx, mockClient, []string{"crrev.com/i/5273269"})
-		assert.NonNilError(t, err)
-		assert.IntsEqual(t, 0, len(patchesWithAncestors))
+		assert.That(t, err, should.ErrLike("unexpected GetRelatedChange"))
+		assert.That(t, 0, should.Equal(len(patchesWithAncestors)))
 		patchesWithAncestors, err = includeAllAncestors(ctx, mockClient, []string{"crrev.com/i/5279210", "crrev.com/i/5273269"})
-		assert.NonNilError(t, err)
-		assert.IntsEqual(t, 0, len(patchesWithAncestors))
+		assert.That(t, err, should.ErrLike("unexpected GetRelatedChange"))
+		assert.That(t, 0, should.Equal(len(patchesWithAncestors)))
 	})
 	t.Run("GetRelated empty list", func(t *testing.T) {
 		t.Parallel()
 		// Patches with no related changes return the specified patch itself.
 		patchesWithAncestors, err := includeAllAncestors(ctx, mockClient, []string{"crrev.com/c/4273260"})
-		assert.NilError(t, err)
-		assert.IntsEqual(t, 1, len(patchesWithAncestors))
-		assert.StringArrsEqual(t, []string{"crrev.com/c/4273260"}, patchesWithAncestors)
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, 1, should.Equal(len(patchesWithAncestors)))
+		assert.That(t, []string{"crrev.com/c/4273260"}, should.Match(patchesWithAncestors))
 		patchesWithAncestors, _ = includeAllAncestors(ctx, mockClient, []string{"crrev.com/c/4273260", "crrev.com/i/5273260"})
-		assert.IntsEqual(t, 2, len(patchesWithAncestors))
-		assert.StringArrsEqual(t, []string{"crrev.com/c/4273260", "crrev.com/i/5273260"}, patchesWithAncestors)
+		assert.That(t, 2, should.Equal(len(patchesWithAncestors)))
+		assert.That(t, []string{"crrev.com/c/4273260", "crrev.com/i/5273260"}, should.Match(patchesWithAncestors))
 	})
 	t.Run("CrosTry duplicate input", func(t *testing.T) {
 		t.Parallel()
 		// Duplicated inputs in the PatchList count as one.
 		patchesWithAncestors, _ := includeAllAncestors(ctx, mockClient, []string{"crrev.com/c/4273260", "crrev.com/i/5273260", "crrev.com/c/4273260"})
-		assert.IntsEqual(t, 2, len(patchesWithAncestors))
-		assert.StringArrsEqual(t, []string{"crrev.com/c/4273260", "crrev.com/i/5273260"}, patchesWithAncestors)
+		assert.That(t, 2, should.Equal(len(patchesWithAncestors)))
+		assert.That(t, []string{"crrev.com/c/4273260", "crrev.com/i/5273260"}, should.Match(patchesWithAncestors))
 		patchesWithAncestors, _ = includeAllAncestors(ctx, mockClient, []string{"crrev.com/i/5279212", "crrev.com/i/5279210", "crrev.com/i/5279212"})
-		assert.IntsEqual(t, 3, len(patchesWithAncestors))
+		assert.That(t, 3, should.Equal(len(patchesWithAncestors)))
 		for index := 8; index > 5; index-- {
-			assert.StringsEqual(t, fmt.Sprintf("crrev.com/i/%d", internalChain[index].ChangeNumber), patchesWithAncestors[8-index])
+			assert.That(t, fmt.Sprintf("crrev.com/i/%d", internalChain[index].ChangeNumber), should.Equal(patchesWithAncestors[8-index]))
 		}
 	})
 	t.Run("CrosTry single patch", func(t *testing.T) {
 		t.Parallel()
 		// Only required patches from a chain.
 		patchesWithAncestors, _ := includeAllAncestors(ctx, mockClient, []string{"crrev.com/i/5279210"})
-		assert.StringArrsEqual(t, []string{"crrev.com/i/5279210"}, patchesWithAncestors)
+		assert.That(t, []string{"crrev.com/i/5279210"}, should.Match(patchesWithAncestors))
 		patchesWithAncestors, _ = includeAllAncestors(ctx, mockClient, []string{"crrev.com/i/5279218"})
-		assert.IntsEqual(t, len(internalChain), len(patchesWithAncestors))
+		assert.That(t, len(internalChain), should.Equal(len(patchesWithAncestors)))
 		for index := 8; index >= 0; index-- {
-			assert.StringsEqual(t, fmt.Sprintf("crrev.com/i/%d", internalChain[index].ChangeNumber), patchesWithAncestors[8-index])
+			assert.That(t, fmt.Sprintf("crrev.com/i/%d", internalChain[index].ChangeNumber), should.Equal(patchesWithAncestors[8-index]))
 		}
 		patchesWithAncestors, _ = includeAllAncestors(ctx, mockClient, []string{"crrev.com/i/5279212"})
-		assert.IntsEqual(t, 3, len(patchesWithAncestors))
+		assert.That(t, 3, should.Equal(len(patchesWithAncestors)))
 		for index := 8; index > 5; index-- {
-			assert.StringsEqual(t, fmt.Sprintf("crrev.com/i/%d", internalChain[index].ChangeNumber), patchesWithAncestors[8-index])
+			assert.That(t, fmt.Sprintf("crrev.com/i/%d", internalChain[index].ChangeNumber), should.Equal(patchesWithAncestors[8-index]))
 		}
 		patchesWithAncestors, _ = includeAllAncestors(ctx, mockClient, []string{"crrev.com/i/5279212", "crrev.com/i/5279210"})
-		assert.IntsEqual(t, 3, len(patchesWithAncestors))
+		assert.That(t, 3, should.Equal(len(patchesWithAncestors)))
 		for index := 8; index > 5; index-- {
-			assert.StringsEqual(t, fmt.Sprintf("crrev.com/i/%d", internalChain[index].ChangeNumber), patchesWithAncestors[8-index])
+			assert.That(t, fmt.Sprintf("crrev.com/i/%d", internalChain[index].ChangeNumber), should.Equal(patchesWithAncestors[8-index]))
 		}
 		patchesWithAncestors, _ = includeAllAncestors(ctx, mockClient, []string{"crrev.com/i/5279212", "crrev.com/i/5279217"})
-		assert.IntsEqual(t, 8, len(patchesWithAncestors))
+		assert.That(t, 8, should.Equal(len(patchesWithAncestors)))
 		for index := 8; index > 0; index-- {
-			assert.StringsEqual(t, fmt.Sprintf("crrev.com/i/%d", internalChain[index].ChangeNumber), patchesWithAncestors[8-index])
+			assert.That(t, fmt.Sprintf("crrev.com/i/%d", internalChain[index].ChangeNumber), should.Equal(patchesWithAncestors[8-index]))
 		}
 	})
 	t.Run("CrosTry patch ordering", func(t *testing.T) {
@@ -185,7 +187,7 @@ func TestIncludeAllAncestors(t *testing.T) {
 		// Patches "crrev.com/c/4279211" and "crrev.com/i/5279211" will each have 8 related changes in the output.
 		// Patches "crrev.com/c/4273260" and "crrev.com/i/5273260" have no related changes so they are each included once.
 		// Patch "crrev.com/i/5279216" counts towards patches needed for "crrev.com/i/5279211".
-		assert.IntsEqual(t, 8+8+2, len(patchesWithAncestors))
+		assert.That(t, 8+8+2, should.Equal(len(patchesWithAncestors)))
 		// The maps are used to make sure patches are ordered according to the relation chain.
 		expectedFromInternal := make(map[string]int)
 		expectedFromExternal := make(map[string]int)
@@ -222,7 +224,7 @@ func TestIncludeAllAncestors(t *testing.T) {
 				}
 			}
 		}
-		assert.Assert(t, expectSingleInternal)
-		assert.Assert(t, expectSingleExternal)
+		assert.That(t, expectSingleInternal, should.BeTrue)
+		assert.That(t, expectSingleExternal, should.BeTrue)
 	})
 }

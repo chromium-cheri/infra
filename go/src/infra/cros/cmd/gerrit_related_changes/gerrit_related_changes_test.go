@@ -9,7 +9,9 @@ import (
 	"os"
 	"testing"
 
-	"infra/cros/internal/assert"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
+
 	"infra/cros/internal/cmd"
 	"infra/cros/internal/gerrit"
 )
@@ -45,15 +47,15 @@ func doTestRun(t *testing.T, tc *relatedTestConfig) {
 	// Set up test input and output files.
 	inputFile, err := os.CreateTemp("", "input_json")
 	defer os.Remove(inputFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	outputFile, err := os.CreateTemp("", "output_json")
 	defer os.Remove(outputFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	_, err = inputFile.WriteString(tc.inputJSON)
-	assert.NilError(t, err)
-	assert.NilError(t, inputFile.Close())
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, inputFile.Close(), should.ErrLike(nil))
 
 	// Mock command runner and gerrit client.
 	commandRunners := []cmd.FakeCommandRunner{}
@@ -71,23 +73,23 @@ func doTestRun(t *testing.T, tc *relatedTestConfig) {
 
 	// Do the test run.
 	ret := r.Run(nil, nil, nil)
-	assert.IntsEqual(t, ret, tc.expectedRetVal)
+	assert.That(t, ret, should.Equal(tc.expectedRetVal))
 
 	// For successful runs, check actual output.
 	if tc.expectedRetVal == 0 {
 		// Check expected output.
 		data, err := os.ReadFile(outputFile.Name())
-		assert.NilError(t, err)
+		assert.That(t, err, should.ErrLike(nil))
 		var output RelatedOutput
-		assert.NilError(t, json.Unmarshal(data, &output))
+		assert.That(t, json.Unmarshal(data, &output), should.ErrLike(nil))
 
 		// Format changes for comparison.
 		expectedChangesStr := gerritChangesToStr(tc.expectedRelatedChanges)
 		actualChangesStr := gerritChangesToStr(output.Related)
 
-		assert.StringArrsEqual(t, expectedChangesStr, actualChangesStr)
-		assert.BoolsEqual(t, tc.expectedHasRel, output.HasRelated)
-		assert.IntsEqual(t, tc.expectedRelCount, output.RelatedCount)
+		assert.That(t, expectedChangesStr, should.Match(actualChangesStr))
+		assert.That(t, tc.expectedHasRel, should.Equal(output.HasRelated))
+		assert.That(t, tc.expectedRelCount, should.Equal(output.RelatedCount))
 	}
 }
 

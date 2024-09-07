@@ -5,8 +5,6 @@ package manifestutil
 
 import (
 	"context"
-	"fmt"
-	"reflect"
 	"testing"
 
 	"github.com/golang/mock/gomock"
@@ -14,8 +12,9 @@ import (
 	lgs "go.chromium.org/luci/common/gcloud/gs"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/common/proto/gitiles/mock_gitiles"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/gerrit"
 	"infra/cros/internal/gs"
 	"infra/cros/internal/repo"
@@ -68,38 +67,6 @@ var (
 </manifest>`
 )
 
-func ManifestEq(a, b *repo.Manifest) bool {
-	if len(a.Projects) != len(b.Projects) {
-		return false
-	}
-	for i := range a.Projects {
-		if !reflect.DeepEqual(&a.Projects[i], &b.Projects[i]) {
-			return false
-		}
-	}
-	if len(a.Includes) != len(b.Includes) {
-		return false
-	}
-	for i := range a.Includes {
-		if a.Includes[i] != b.Includes[i] {
-			return false
-		}
-	}
-	return true
-}
-
-func ManifestMapEq(expected, actual map[string]*repo.Manifest) error {
-	for file := range expected {
-		if _, ok := actual[file]; !ok {
-			return fmt.Errorf("missing manifest %s", file)
-		}
-		if !ManifestEq(expected[file], actual[file]) {
-			return fmt.Errorf("expected %v, found %v", expected[file], actual[file])
-		}
-	}
-	return nil
-}
-
 func TestLoadManifestTreeFromFile_success(t *testing.T) {
 	expectedResults := make(map[string]*repo.Manifest)
 	expectedResults["foo.xml"] = fooManifest
@@ -111,32 +78,30 @@ func TestLoadManifestTreeFromFile_success(t *testing.T) {
 	}
 
 	res, err := LoadManifestTreeFromFile("test_data/foo.xml")
-	assert.NilError(t, err)
-	if err = ManifestMapEq(expectedResults, res); err != nil {
-		t.Errorf(err.Error())
-	}
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, res, should.Match(expectedResults))
 }
 
 func TestLoadManifestTreeFromFile_bad_include(t *testing.T) {
 	_, err := LoadManifestTreeFromFile("test_data/bogus.xml")
-	assert.ErrorContains(t, err, "bad-include.xml")
+	assert.That(t, err, should.ErrLike("bad-include.xml"))
 }
 
 func TestLoadManifestTreeFromFile_bad_xml(t *testing.T) {
 	_, err := LoadManifestTreeFromFile("test_data/invalid.xml")
-	assert.ErrorContains(t, err, "unmarshal")
+	assert.That(t, err, should.ErrLike("unmarshal"))
 }
 
 func TestLoadManifestFromFile(t *testing.T) {
 	manifest, err := LoadManifestFromFile("test_data/foo.xml")
-	assert.NilError(t, err)
-	assert.Assert(t, ManifestEq(fooManifest, manifest))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, fooManifest, should.Match(manifest))
 }
 
 func TestLoadManifestFromFileRaw(t *testing.T) {
 	data, err := LoadManifestFromFileRaw("test_data/foo.xml")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, fooXML, string(data))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, fooXML, should.Equal(string(data)))
 }
 
 func TestLoadManifestFromFileWithIncludes(t *testing.T) {
@@ -146,13 +111,13 @@ func TestLoadManifestFromFileWithIncludes(t *testing.T) {
 	expectedProjectNames := []string{"baz", "fiz", "buz", "project"}
 
 	res, err := LoadManifestFromFileWithIncludes("test_data/foo.xml")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	projectNames := make([]string, len(res.Projects))
 	for i, project := range res.Projects {
 		projectNames[i] = project.Name
 	}
-	assert.Assert(t, util.UnorderedEqual(expectedProjectNames, projectNames))
+	assert.That(t, util.UnorderedEqual(expectedProjectNames, projectNames), should.BeTrue)
 }
 
 func TestLoadManifestFromGitiles(t *testing.T) {
@@ -269,6 +234,7 @@ func TestLoadManifestFromGitiles(t *testing.T) {
 				Name: "chromium",
 			},
 		},
+		Includes: []repo.Include{},
 		Projects: []repo.Project{
 			{
 				Name:       "foo",
@@ -294,18 +260,18 @@ func TestLoadManifestFromGitiles(t *testing.T) {
 
 	// Test LoadManifestFromGitiles
 	got, err := LoadManifestFromGitiles(ctx, gc, "host", project, branch, "manifest.xml")
-	assert.NilError(t, err)
-	assert.Assert(t, ManifestEq(got, expected["manifest.xml"]))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, got, should.Match(expected["manifest.xml"]))
 
 	// Test LoadManifestFromGitilesWithIncludes
 	got, err = LoadManifestFromGitilesWithIncludes(ctx, gc, "host", project, branch, "manifest.xml")
-	assert.NilError(t, err)
-	assert.Assert(t, ManifestEq(got, expectedMerged))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, got, should.Match(expectedMerged))
 
 	// Test LoadManifestTreeFromGitiles
 	gotMap, err := LoadManifestTreeFromGitiles(ctx, gc, "host", project, branch, "manifest.xml")
-	assert.NilError(t, err)
-	assert.NilError(t, ManifestMapEq(gotMap, expected))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, gotMap, should.Match(expected))
 }
 
 func TestLoadManifestFromGitiles_symlink(t *testing.T) {
@@ -375,13 +341,13 @@ func TestLoadManifestFromGitiles_symlink(t *testing.T) {
 
 	// Test LoadManifestFromGitiles
 	got, err := LoadManifestFromGitiles(ctx, gc, "host", project, branch, "default.xml")
-	assert.NilError(t, err)
-	assert.Assert(t, ManifestEq(got, expected["default.xml"]))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, got, should.Match(expected["default.xml"]))
 
 	// Test LoadManifestTreeFromGitiles
 	gotMap, err := LoadManifestTreeFromGitiles(ctx, gc, "host", project, branch, "default.xml")
-	assert.NilError(t, err)
-	assert.NilError(t, ManifestMapEq(gotMap, expected))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, gotMap, should.Match(expected))
 
 }
 
@@ -397,6 +363,6 @@ func TestLoadManifestFromGS(t *testing.T) {
 
 	ctx := context.Background()
 	got, err := LoadManifestFromGS(ctx, f, path)
-	assert.NilError(t, err)
-	assert.Assert(t, ManifestEq(got, fooManifest))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, got, should.Match(fooManifest))
 }

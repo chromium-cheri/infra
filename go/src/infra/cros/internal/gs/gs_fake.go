@@ -12,8 +12,9 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/gcloud/gs"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/shared"
 )
 
@@ -48,7 +49,7 @@ func (f *FakeClient) Download(gsPath gs.Path, localPath string) error {
 	if data == nil {
 		return errors.Annotate(shared.ErrObjectNotExist, "download").Err()
 	}
-	assert.NilError(f.T, ioutil.WriteFile(localPath, data, 0644))
+	assert.That(f.T, ioutil.WriteFile(localPath, data, 0644), should.ErrLike(nil))
 	return nil
 }
 
@@ -60,7 +61,7 @@ func (f *FakeClient) DownloadWithGsutil(_ context.Context, gsPath gs.Path, local
 	if data == nil {
 		return errors.Annotate(shared.ErrObjectNotExist, "download").Err()
 	}
-	assert.NilError(f.T, ioutil.WriteFile(localPath, data, 0644))
+	assert.That(f.T, ioutil.WriteFile(localPath, data, 0644), should.ErrLike(nil))
 	return nil
 }
 

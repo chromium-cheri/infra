@@ -5,9 +5,10 @@
 package power
 
 import (
-	"fmt"
-	"reflect"
 	"testing"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 var testCases = []struct {
@@ -100,10 +101,8 @@ func TestGetPowerSupplyInfoInMap(t *testing.T) {
 		t.Run(tt.testName, func(t *testing.T) {
 			t.Parallel()
 			result := getPowerSupplyInfoInMap(tt.in)
-			fmt.Println(result)
-			if !reflect.DeepEqual(tt.out, result) {
-				t.Errorf("\n got %q \n want %q", result, tt.out)
-			}
+			t.Log(result)
+			assert.That(t, result, should.Match(tt.out))
 		})
 	}
 }

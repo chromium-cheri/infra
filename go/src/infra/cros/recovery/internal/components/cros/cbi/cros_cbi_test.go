@@ -5,11 +5,19 @@
 package cbi
 
 import (
-	"reflect"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+	"go.chromium.org/luci/common/testing/registry"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
+
+func init() {
+	// CBILocation has unexported fields we want to compare with should.Match.
+	registry.RegisterCmpOption(cmp.AllowUnexported(CBILocation{}))
+}
 
 // TestBuildCBILocation tests that the BuildCBILocation function can correctly
 // parse the output of the `ectool locatechip` command to get the port and
@@ -68,12 +76,7 @@ func TestBuildCBILocation(t *testing.T) {
 		t.Run(tt.locateCBIOutput, func(t *testing.T) {
 			t.Parallel()
 			cbiLocation, _ := buildCBILocation(tt.locateCBIOutput)
-			if !reflect.DeepEqual(cbiLocation, tt.expectedCBILocation) {
-				t.Errorf(
-					"Expected CBI Location %+v\n but got %+v\n",
-					tt.expectedCBILocation,
-					cbiLocation)
-			}
+			assert.That(t, cbiLocation, should.Match(tt.expectedCBILocation))
 		})
 	}
 }
@@ -114,12 +117,7 @@ func TestParseBytesFromCBIContents(t *testing.T) {
 		t.Run(tt.cbiContents, func(t *testing.T) {
 			t.Parallel()
 			hexBytes, _ := parseBytesFromCBIContents(tt.cbiContents, tt.numBytesToRead)
-			if !reflect.DeepEqual(hexBytes, tt.expectedHexBytes) {
-				t.Errorf(
-					"Expected Hex Bytes %+v\n but got %+v\n",
-					tt.expectedHexBytes,
-					hexBytes)
-			}
+			assert.That(t, hexBytes, should.Match(tt.expectedHexBytes))
 		})
 	}
 }

@@ -12,8 +12,9 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 
 	bapipb "go.chromium.org/chromiumos/infra/proto/go/chromite/api"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
 	bb "infra/cros/lib/buildbucket"
 )
@@ -32,16 +33,16 @@ func TestValidate_createPreMPKeysRun(t *testing.T) {
 		buildTarget: "atlas",
 		bug:         1337,
 	}
-	assert.NilError(t, f.validate(ctx))
+	assert.That(t, f.validate(ctx), should.ErrLike(nil))
 
 	// No build target provided.
 	f.buildTarget = ""
-	assert.NonNilError(t, f.validate(ctx))
+	assert.That(t, f.validate(ctx), should.ErrLike("must provide a build target"))
 
 	// No bug provided.
 	f.buildTarget = "atlas"
 	f.bug = 0
-	assert.NonNilError(t, f.validate(ctx))
+	assert.That(t, f.validate(ctx), should.ErrLike("--bug is required"))
 }
 
 type createPreMPKeysTestConfig struct {
@@ -54,7 +55,7 @@ func doCreatePreMPKeysTest(t *testing.T, tc *createPreMPKeysTestConfig) {
 	t.Helper()
 	propsFile, err := os.CreateTemp("", "input_props")
 	defer os.Remove(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	f := &cmd.FakeCommandRunnerMulti{
 		CommandRunners: []cmd.FakeCommandRunner{
@@ -92,30 +93,24 @@ func doCreatePreMPKeysTest(t *testing.T, tc *createPreMPKeysTestConfig) {
 		bug:         4201337,
 	}
 	ret := r.Run(nil, nil, nil)
-	assert.IntsEqual(t, ret, Success)
+	assert.That(t, ret, should.Equal(Success))
 
 	properties, err := bb.ReadStructFromFile(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Check that the requests are populated correctly.
 	jsonRequest, err := properties.GetFields()["create_premp_keys_request"].GetStructValue().MarshalJSON()
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	var createPreMPKeysRequest bapipb.CreatePreMPKeysRequest
 	err = protojson.Unmarshal([]byte(jsonRequest), &createPreMPKeysRequest)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
-	assert.StringsEqual(
-		t,
-		createPreMPKeysRequest.BuildTarget.Name,
-		tc.buildTarget,
-	)
+	assert.That(t, createPreMPKeysRequest.BuildTarget.Name, should.Equal(tc.buildTarget))
 
+	// TODO - This is a latent bug; Integers in JSON should always be encoded as
+	// strings, not numbers (which are float64).
 	bugId := properties.GetFields()["bug"].GetNumberValue()
-	assert.IntsEqual(
-		t,
-		int(bugId),
-		4201337,
-	)
+	assert.That(t, int(bugId), should.Equal(4201337))
 }
 
 func TestCreatePreMPKeys_dryrun(t *testing.T) {

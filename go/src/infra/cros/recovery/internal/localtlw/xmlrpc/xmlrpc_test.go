@@ -8,9 +8,11 @@ import (
 	"encoding/xml"
 	"fmt"
 	"math"
-	"reflect"
 	"strconv"
 	"testing"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestXMLBooleanToBool(t *testing.T) {
@@ -274,9 +276,7 @@ func TestNewValue(t *testing.T) {
 		t.Errorf("input %v gave unexpected error: %v", arrInt, err)
 		return
 	}
-	if !reflect.DeepEqual(*v.Array, expectedArrayOfInt) {
-		t.Errorf("got %v; want %v", v.Array, expectedArrayOfInt)
-	}
+	assert.That(t, *v.Array, should.Match(expectedArrayOfInt))
 
 	expectedUnsupported := struct{}{}
 	v, err = newValue(expectedUnsupported)
@@ -372,9 +372,7 @@ func TestUnpack(t *testing.T) {
 	if floatOut != -3.14 {
 		t.Errorf("unpacking %q: got %f; want %f", "-3.14", floatOut, -3.14)
 	}
-	if !reflect.DeepEqual(arrIntIn, arrIntOut) {
-		t.Errorf("unpacking %v: got %v", arrIntIn, arrIntOut)
-	}
+	assert.That(t, arrIntIn, should.Match(arrIntOut))
 }
 
 func TestXMLResponse(t *testing.T) {
@@ -466,21 +464,16 @@ func TestXMLResponse(t *testing.T) {
 		t.Errorf("unpacking %q: got %v; want %v", "false", boolOut, false)
 	}
 	arrIntIn := []int{10, 20}
-	if !reflect.DeepEqual(arrIntIn, arrIntOut) {
-		t.Errorf("unpacking %v: got %v", arrIntIn, arrIntOut)
-	}
+	assert.That(t, arrIntIn, should.Match(arrIntOut))
+
 	arrBoolIn := []bool{false, true}
-	if !reflect.DeepEqual(arrBoolIn, arrBoolOut) {
-		t.Errorf("unpacking %v: got %v", arrBoolIn, arrBoolOut)
-	}
+	assert.That(t, arrBoolIn, should.Match(arrBoolOut))
+
 	arrDoubleIn := []float64{1.1, 2.2}
-	if !reflect.DeepEqual(arrDoubleIn, arrDoubleOut) {
-		t.Errorf("unpacking %v: got %v", arrDoubleIn, arrDoubleOut)
-	}
+	assert.That(t, arrDoubleIn, should.Match(arrDoubleOut))
+
 	arrStrIn := []string{"10", "20"}
-	if !reflect.DeepEqual(arrStrIn, arrStrOut) {
-		t.Errorf("unpacking %v: got %v", arrStrIn, arrStrOut)
-	}
+	assert.That(t, arrStrIn, should.Match(arrStrOut))
 }
 
 func TestCheckFault(t *testing.T) {

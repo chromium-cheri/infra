@@ -18,13 +18,15 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/types/known/structpb"
 
+	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/proto/structmask"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
+
 	bapi "go.chromium.org/chromiumos/config/go/build/api"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/config/go/test/plan"
-	bbpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/common/proto/structmask"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
 	"infra/cros/internal/gerrit"
 	"infra/cros/internal/gs"
@@ -488,7 +490,7 @@ func TestValidateMapping(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			assert.NilError(t, validator.ValidateMapping(ctx, test.mapping, test.repoRoot))
+			assert.That(t, validator.ValidateMapping(ctx, test.mapping, test.repoRoot), should.ErrLike(nil))
 		})
 	}
 }
@@ -548,7 +550,7 @@ func TestValidateMappingNoCheckTagCriteriaNonEmpty(t *testing.T) {
 
 	validator := NewValidator(gerritClient, bbpb.NewMockBuildsClient(ctrl), gsClient, cmd.FakeCommandRunner{})
 
-	assert.NilError(t, validator.ValidateMapping(ctx, mapping, "./testdata/good_dirmd"))
+	assert.That(t, validator.ValidateMapping(ctx, mapping, "./testdata/good_dirmd"), should.ErrLike(nil))
 }
 
 func TestValidateMappingErrors(t *testing.T) {
@@ -1108,7 +1110,7 @@ func TestValidateMappingErrors(t *testing.T) {
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
 			err := validator.ValidateMapping(ctx, test.mapping, test.repoRoot)
-			assert.ErrorContains(t, err, test.errorSubstring)
+			assert.That(t, err, should.ErrLike(test.errorSubstring))
 		})
 	}
 }
@@ -1291,7 +1293,7 @@ func TestValidateMappingCTFErrors(t *testing.T) {
 				cmd.FakeCommandRunner{},
 			).SetCheckTagCriteriaNonEmptyEnabled(true)
 			err = validator.ValidateMapping(ctx, mapping, "./testdata/good_dirmd")
-			assert.ErrorContains(t, err, test.errorSubstring)
+			assert.That(t, err, should.ErrLike(test.errorSubstring))
 		})
 	}
 }

@@ -21,10 +21,11 @@ import (
 
 	"github.com/golang/mock/gomock"
 
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 
 	"infra/cros/cmd/branch_util/test"
-	"infra/cros/internal/assert"
 	"infra/cros/internal/branch"
 	mv "infra/cros/internal/chromeosversion"
 	gerrit "infra/cros/internal/gerrit"
@@ -343,13 +344,13 @@ func addManifestFiles(t *testing.T,
 		})
 	}
 	_, err := r.Harness.AddFiles(project, branch, filesToAdd)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 }
 
 func setUp(t *testing.T, vinfo *mv.VersionInfo) *test.CrosRepoHarness {
 	config := getDefaultConfig()
 	var r test.CrosRepoHarness
-	assert.NilError(t, r.Initialize(&config))
+	assert.That(t, r.Initialize(&config), should.ErrLike(nil))
 
 	// Write version.
 	version := mv.VersionInfo{
@@ -361,15 +362,15 @@ func setUp(t *testing.T, vinfo *mv.VersionInfo) *test.CrosRepoHarness {
 	if vinfo != nil {
 		version = *vinfo
 	}
-	assert.NilError(t, r.SetVersion("", version))
+	assert.That(t, r.SetVersion("", version), should.ErrLike(nil))
 
 	// Write full tot manifest to a file so that it can be passed to cros branch.
 	// CrosRepoHarness modifies the manifest it is passed (e.g. updates fetch attributes),
 	// so use the updated version.
 	manifest := r.Harness.Manifest()
 	manifestData, err := xml.Marshal(manifest)
-	assert.NilError(t, err)
-	assert.NilError(t, ioutil.WriteFile(fullManifestPath(&r), manifestData, 0777))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, ioutil.WriteFile(fullManifestPath(&r), manifestData, 0777), should.ErrLike(nil))
 
 	// Because we use a hierachy of manifest files, we need to update the fetch attributes
 	// in _remotes.xml.
@@ -388,11 +389,11 @@ func setUp(t *testing.T, vinfo *mv.VersionInfo) *test.CrosRepoHarness {
 
 	// Create existing branch on remote.
 	var branchManifest *repo.Manifest
-	assert.NilError(t, xml.Unmarshal([]byte(fullBranchedXML), &branchManifest))
+	assert.That(t, xml.Unmarshal([]byte(fullBranchedXML), &branchManifest), should.ErrLike(nil))
 	branchManifest.ResolveImplicitLinks()
 	// Write full branched manifest to file so that it can be passed to cros branch in
 	// *Nonmain tests.
-	assert.NilError(t, ioutil.WriteFile(fullBranchedManifestPath(&r), []byte(fullBranchedXML), 0777))
+	assert.That(t, ioutil.WriteFile(fullBranchedManifestPath(&r), []byte(fullBranchedXML), 0777), should.ErrLike(nil))
 
 	// Create Ref for each project.
 	for _, project := range branchManifest.Projects {
@@ -401,7 +402,7 @@ func setUp(t *testing.T, vinfo *mv.VersionInfo) *test.CrosRepoHarness {
 		if err != nil && strings.Contains(err.Error(), "already exists") {
 			continue
 		}
-		assert.NilError(t, err)
+		assert.That(t, err, should.ErrLike(nil))
 	}
 	// Set version file.
 	version = mv.VersionInfo{
@@ -410,12 +411,12 @@ func setUp(t *testing.T, vinfo *mv.VersionInfo) *test.CrosRepoHarness {
 		BranchBuildNumber: 1,
 		PatchNumber:       0,
 	}
-	assert.NilError(t, r.SetVersion(existingBranchName, version))
+	assert.That(t, r.SetVersion(existingBranchName, version), should.ErrLike(nil))
 	// Commit manifest files.
 	addManifestFiles(t, &r, manifestProject, existingBranchName, manifestBranchedFiles)
 	addManifestFiles(t, &r, manifestInternalProject, existingBranchName, manifestInternalBranchedFiles)
 
-	assert.NilError(t, r.Harness.SnapshotRemotes())
+	assert.That(t, r.Harness.SnapshotRemotes(), should.ErrLike(nil))
 
 	return &r
 }
@@ -442,20 +443,20 @@ func assertManifestsRepaired(t *testing.T, r *test.CrosRepoHarness, branch strin
 func assertCommentsPersist(t *testing.T, r *test.CrosRepoHarness,
 	sourceFiles func(string, string) (map[string]string, map[string]string, string), branch string) {
 	manifestFiles, manifestInternalFiles, _ := sourceFiles("", "")
-	assert.NilError(t, r.AssertCommentsPersist(manifestProject, branch, manifestFiles))
-	assert.NilError(t, r.AssertCommentsPersist(manifestInternalProject, branch, manifestInternalFiles))
+	assert.That(t, r.AssertCommentsPersist(manifestProject, branch, manifestFiles), should.ErrLike(nil))
+	assert.That(t, r.AssertCommentsPersist(manifestInternalProject, branch, manifestInternalFiles), should.ErrLike(nil))
 }
 
 func assertMinimalManifestChanges(t *testing.T, r *test.CrosRepoHarness, branch string) {
 	// Ensure that the created manifests differ minimally from the expected manifests (as produced by
 	// getBranchedManifestFiles).
 	expectedManifestFiles, expectedManifestInternalFiles, _ := getBranchedManifestFiles(branch, "", "")
-	assert.NilError(t, r.AssertMinimalManifestChanges(manifestProject, branch, expectedManifestFiles))
-	assert.NilError(t, r.AssertMinimalManifestChanges(manifestInternalProject, branch, expectedManifestInternalFiles))
+	assert.That(t, r.AssertMinimalManifestChanges(manifestProject, branch, expectedManifestFiles), should.ErrLike(nil))
+	assert.That(t, r.AssertMinimalManifestChanges(manifestInternalProject, branch, expectedManifestInternalFiles), should.ErrLike(nil))
 }
 
 func assertNoRemoteDiff(t *testing.T, r *test.CrosRepoHarness) {
-	assert.NilError(t, r.Harness.AssertNoRemoteDiff())
+	assert.That(t, r.Harness.AssertNoRemoteDiff(), should.ErrLike(nil))
 }
 
 type fakeCreateRemoteBranchesAPI struct {
@@ -511,7 +512,7 @@ func setUpCreate(t *testing.T, dryRun, force, useBranch bool) (*test.CrosRepoHar
 		versionBranch = existingBranchName
 	}
 	crosVersionFile, err := r.Harness.ReadFile(versionProject, versionBranch, mv.VersionFileProjectPath)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Mock Gitiles controller
 	ctl := gomock.NewController(t)
@@ -554,7 +555,7 @@ func setUpCreate(t *testing.T, dryRun, force, useBranch bool) (*test.CrosRepoHar
 //	t.Parallel()
 //	r, bc, gc, gsc, err := setUpCreate(t, false, false, false)
 //	defer r.Teardown()
-//	assert.NilError(t, err)
+//	assert.That(t, err, should.ErrLike(nil))
 //
 //	branch := "new-branch"
 //	c := createBranch{
@@ -568,11 +569,11 @@ func setUpCreate(t *testing.T, dryRun, force, useBranch bool) (*test.CrosRepoHar
 //		buildSpecManifest: "12/3.0.0.xml",
 //	}
 //	ret := c.innerRun(context.Background(), bc, nil, gc, gsc)
-//	assert.Assert(t, ret == 0)
+//	assert.That(t, ret == 0, should.BeTrue)
 //
 //	manifest := r.Harness.Manifest()
-//	assert.NilError(t, r.AssertCrosBranches([]string{branch}))
-//	assert.NilError(t, r.AssertCrosBranchFromManifest(manifest, branch, ""))
+//	assert.That(t, r.AssertCrosBranches([]string{branch}), should.ErrLike(nil))
+//	assert.That(t, r.AssertCrosBranchFromManifest(manifest, branch, ""), should.ErrLike(nil))
 //	assertManifestsRepaired(t, r, branch)
 //	newBranchVersion := mv.VersionInfo{
 //		ChromeBranch:      12,
@@ -580,14 +581,14 @@ func setUpCreate(t *testing.T, dryRun, force, useBranch bool) (*test.CrosRepoHar
 //		BranchBuildNumber: 1,
 //		PatchNumber:       0,
 //	}
-//	assert.NilError(t, r.AssertCrosVersion(branch, newBranchVersion))
+//	assert.That(t, r.AssertCrosVersion(branch, newBranchVersion), should.ErrLike(nil))
 //	mainVersion := mv.VersionInfo{
 //		ChromeBranch:      12,
 //		BuildNumber:       4,
 //		BranchBuildNumber: 0,
 //		PatchNumber:       0,
 //	}
-//	assert.NilError(t, r.AssertCrosVersion("main", mainVersion))
+//	assert.That(t, r.AssertCrosVersion("main", mainVersion), should.ErrLike(nil))
 //
 //	assertCommentsPersist(t, r, getManifestFiles, branch)
 //	// Check that manifests were minmally changed (e.g. element ordering preserved).
@@ -606,7 +607,7 @@ func setUpCreate(t *testing.T, dryRun, force, useBranch bool) (*test.CrosRepoHar
 //	t.Parallel()
 //	r, bc, gc, gsc, err := setUpCreate(t, false, false, true)
 //	defer r.Teardown()
-//	assert.NilError(t, err)
+//	assert.That(t, err, should.ErrLike(nil))
 //
 //	manifest := r.Harness.Manifest()
 //	branch := "release-R12-2.1.B"
@@ -622,18 +623,18 @@ func setUpCreate(t *testing.T, dryRun, force, useBranch bool) (*test.CrosRepoHar
 //		buildSpecManifest: "12/2.1.0.xml",
 //	}
 //	ret := c.innerRun(context.Background(), bc, nil, gc, gsc)
-//	assert.Assert(t, ret == 0)
+//	assert.That(t, ret == 0, should.BeTrue)
 //
-//	assert.NilError(t, r.AssertCrosBranches([]string{branch}))
+//	assert.That(t, r.AssertCrosBranches([]string{branch}), should.ErrLike(nil))
 //
 //	crosFetchVal := manifest.GetRemoteByName("cros").Fetch
 //	crosInternalFetchVal := manifest.GetRemoteByName("cros-internal").Fetch
 //	_, _, fullBranchedXML := getBranchedManifestFiles(existingBranchName, crosFetchVal, crosInternalFetchVal)
 //	var branchManifest *repo.Manifest
-//	assert.NilError(t, xml.Unmarshal([]byte(fullBranchedXML), &branchManifest))
+//	assert.That(t, xml.Unmarshal([]byte(fullBranchedXML), &branchManifest), should.ErrLike(nil))
 //	branchManifest.ResolveImplicitLinks()
 //
-//	assert.NilError(t, r.AssertCrosBranchFromManifest(*branchManifest, branch, "old-branch"))
+//	assert.That(t, r.AssertCrosBranchFromManifest(*branchManifest, branch, "old-branch"), should.ErrLike(nil))
 //	assertManifestsRepaired(t, r, branch)
 //	newBranchVersion := mv.VersionInfo{
 //		ChromeBranch:      12,
@@ -641,14 +642,14 @@ func setUpCreate(t *testing.T, dryRun, force, useBranch bool) (*test.CrosRepoHar
 //		BranchBuildNumber: 1,
 //		PatchNumber:       1,
 //	}
-//	assert.NilError(t, r.AssertCrosVersion(branch, newBranchVersion))
+//	assert.That(t, r.AssertCrosVersion(branch, newBranchVersion), should.ErrLike(nil))
 //	sourceVersion := mv.VersionInfo{
 //		ChromeBranch:      13,
 //		BuildNumber:       3,
 //		BranchBuildNumber: 0,
 //		PatchNumber:       0,
 //	}
-//	assert.NilError(t, r.AssertCrosVersion("old-branch", sourceVersion))
+//	assert.That(t, r.AssertCrosVersion("old-branch", sourceVersion), should.ErrLike(nil))
 //
 //	assertCommentsPersist(t, r, getExistingBranchManifestFiles, branch)
 //}
@@ -658,7 +659,7 @@ func setUpCreate(t *testing.T, dryRun, force, useBranch bool) (*test.CrosRepoHar
 //	t.Parallel()
 //	r, bc, gc, gsc, err := setUpCreate(t, true, false, false)
 //	defer r.Teardown()
-//	assert.NilError(t, err)
+//	assert.That(t, err, should.ErrLike(nil))
 //
 //	branch := "new-branch"
 //	c := createBranch{
@@ -671,7 +672,7 @@ func setUpCreate(t *testing.T, dryRun, force, useBranch bool) (*test.CrosRepoHar
 //		buildSpecManifest: "12/3.0.0.xml",
 //	}
 //	ret := c.innerRun(context.Background(), bc, nil, gc, gsc)
-//	assert.Assert(t, ret == 0)
+//	assert.That(t, ret == 0, should.BeTrue)
 //	assertNoRemoteDiff(t, r)
 //}
 
@@ -681,7 +682,7 @@ func setUpCreate(t *testing.T, dryRun, force, useBranch bool) (*test.CrosRepoHar
 //	t.Parallel()
 //	r, bc, gc, gsc, err := setUpCreate(t, false, true, false)
 //	defer r.Teardown()
-//	assert.NilError(t, err)
+//	assert.That(t, err, should.ErrLike(nil))
 //
 //	manifest := r.Harness.Manifest()
 //
@@ -698,10 +699,10 @@ func setUpCreate(t *testing.T, dryRun, force, useBranch bool) (*test.CrosRepoHar
 //		buildSpecManifest: "12/3.0.0.xml",
 //	}
 //	ret := c.innerRun(context.Background(), bc, nil, gc, gsc)
-//	assert.Assert(t, ret == 0)
+//	assert.That(t, ret == 0, should.BeTrue)
 //
-//	assert.NilError(t, r.AssertCrosBranches([]string{branch}))
-//	assert.NilError(t, r.AssertCrosBranchFromManifest(manifest, branch, ""))
+//	assert.That(t, r.AssertCrosBranches([]string{branch}), should.ErrLike(nil))
+//	assert.That(t, r.AssertCrosBranchFromManifest(manifest, branch, ""), should.ErrLike(nil))
 //	assertManifestsRepaired(t, r, branch)
 //	newBranchVersion := mv.VersionInfo{
 //		ChromeBranch:      12,
@@ -709,14 +710,14 @@ func setUpCreate(t *testing.T, dryRun, force, useBranch bool) (*test.CrosRepoHar
 //		BranchBuildNumber: 1,
 //		PatchNumber:       0,
 //	}
-//	assert.NilError(t, r.AssertCrosVersion(branch, newBranchVersion))
+//	assert.That(t, r.AssertCrosVersion(branch, newBranchVersion), should.ErrLike(nil))
 //	mainVersion := mv.VersionInfo{
 //		ChromeBranch:      12,
 //		BuildNumber:       4,
 //		BranchBuildNumber: 0,
 //		PatchNumber:       0,
 //	}
-//	assert.NilError(t, r.AssertCrosVersion("main", mainVersion))
+//	assert.That(t, r.AssertCrosVersion("main", mainVersion), should.ErrLike(nil))
 //
 //	assertCommentsPersist(t, r, getManifestFiles, branch)
 //}
@@ -726,7 +727,7 @@ func TestCreateOverwriteMissingForce(t *testing.T) {
 	t.Parallel()
 	r, bc, gc, gsc, err := setUpCreate(t, false, false, false)
 	defer r.Teardown()
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	manifest := r.Harness.Manifest()
 
@@ -744,15 +745,15 @@ func TestCreateOverwriteMissingForce(t *testing.T) {
 		buildSpecManifest: "12/3.0.0.xml",
 	}
 	ret := c.innerRun(context.Background(), bc, nil, gc, gsc)
-	assert.Assert(t, ret != 0)
-	assert.Assert(t, strings.Contains(stderrBuf.String(), "rerun with --force"))
+	assert.That(t, ret != 0, should.BeTrue)
+	assert.That(t, strings.Contains(stderrBuf.String(), "rerun with --force"), should.BeTrue)
 
 	// Check that no remotes change.
 	for _, remote := range manifest.Remotes {
 		remotePath := filepath.Join(r.Harness.HarnessRoot(), remote.Name)
 		remoteSnapshot, err := r.Harness.GetRecentRemoteSnapshot(remote.Name)
-		assert.NilError(t, err)
-		assert.NilError(t, testutil.AssertContentsEqual(remoteSnapshot, remotePath))
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, testutil.AssertContentsEqual(remoteSnapshot, remotePath), should.ErrLike(nil))
 	}
 }
 
@@ -761,20 +762,20 @@ func TestCreateOverwriteMissingForceReleaseBranch(t *testing.T) {
 	t.Parallel()
 	r, bc, gc, gsc, err := setUpCreate(t, false, false, false)
 	defer r.Teardown()
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	manifest := r.Harness.Manifest()
 
 	// Commit any file to manifest-internal so that existingReleaseBranchName
 	// "exists".
 	existingReleaseBranchName := "release-R12-3.B"
-	assert.NilError(t, r.Harness.CreateRemoteRef(manifestInternalProject, existingReleaseBranchName, ""))
+	assert.That(t, r.Harness.CreateRemoteRef(manifestInternalProject, existingReleaseBranchName, ""), should.ErrLike(nil))
 	files := map[string]string{
 		"foo": "bar",
 	}
 	addManifestFiles(t, r, manifestInternalProject, existingReleaseBranchName, files)
 	// Snapshot of manifestInternalProject is stale -- need to update.
-	assert.NilError(t, r.Harness.SnapshotRemotes())
+	assert.That(t, r.Harness.SnapshotRemotes(), should.ErrLike(nil))
 
 	var stderrBuf bytes.Buffer
 	bc.StderrLog = log.New(&stderrBuf, "", log.LstdFlags|log.Lmicroseconds)
@@ -789,16 +790,16 @@ func TestCreateOverwriteMissingForceReleaseBranch(t *testing.T) {
 		buildSpecManifest: "12/3.0.0.xml",
 	}
 	ret := c.innerRun(context.Background(), bc, nil, gc, gsc)
-	assert.Assert(t, ret != 0)
-	assert.Assert(t, strings.Contains(stderrBuf.String(), "already have release branch"))
-	assert.Assert(t, strings.Contains(stderrBuf.String(), "rerun with --force"))
+	assert.That(t, ret != 0, should.BeTrue)
+	assert.That(t, strings.Contains(stderrBuf.String(), "already have release branch"), should.BeTrue)
+	assert.That(t, strings.Contains(stderrBuf.String(), "rerun with --force"), should.BeTrue)
 
 	// Check that no remotes change.
 	for _, remote := range manifest.Remotes {
 		remotePath := filepath.Join(r.Harness.HarnessRoot(), remote.Name)
 		remoteSnapshot, err := r.Harness.GetRecentRemoteSnapshot(remote.Name)
-		assert.NilError(t, err)
-		assert.NilError(t, testutil.AssertContentsEqual(remoteSnapshot, remotePath))
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, testutil.AssertContentsEqual(remoteSnapshot, remotePath), should.ErrLike(nil))
 	}
 }
 
@@ -807,7 +808,7 @@ func TestCreateExistingVersion(t *testing.T) {
 	t.Parallel()
 	r, bc, gc, gsc, err := setUpCreate(t, false, false, false)
 	defer r.Teardown()
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Our set up uses branch 12.3.0.0. A branch created from this version must
 	// end in 12-3.B. We create a branch with that suffix so that the tool
@@ -818,7 +819,7 @@ func TestCreateExistingVersion(t *testing.T) {
 	assert.NilError(t,
 		r.Harness.CreateRemoteRef(manifestInternalProject, "release-R12-3.B", ""))
 	// Snapshot of manifestInternalProject is stale -- need to update.
-	assert.NilError(t, r.Harness.SnapshotRemotes())
+	assert.That(t, r.Harness.SnapshotRemotes(), should.ErrLike(nil))
 
 	var stderrBuf bytes.Buffer
 	bc.StderrLog = log.New(&stderrBuf, "", log.LstdFlags|log.Lmicroseconds)
@@ -833,8 +834,8 @@ func TestCreateExistingVersion(t *testing.T) {
 		buildSpecManifest: "12/3.0.0.xml",
 	}
 	ret := c.innerRun(context.Background(), bc, nil, gc, gsc)
-	assert.Assert(t, ret == 0)
-	assert.Assert(t, strings.Contains(stderrBuf.String(), "Already branched 3.0.0"))
+	assert.That(t, ret == 0, should.BeTrue)
+	assert.That(t, strings.Contains(stderrBuf.String(), "Already branched 3.0.0"), should.BeTrue)
 	assertNoRemoteDiff(t, r)
 }
 
@@ -846,7 +847,7 @@ func TestCreateExistingVersion(t *testing.T) {
 //
 //	localRoot, err := ioutil.TempDir("", "test_rename")
 //	defer os.RemoveAll(localRoot)
-//	assert.NilError(t, err)
+//	assert.That(t, err, should.ErrLike(nil))
 //	manifest := r.Harness.Manifest()
 //	manifestDir := r.Harness.GetRemotePath(manifestInternalProject)
 //
@@ -863,20 +864,20 @@ func TestCreateExistingVersion(t *testing.T) {
 //		new: newBranch,
 //	}
 //	ret := c.innerRun(bc)
-//	assert.Assert(t, ret == 0)
+//	assert.That(t, ret == 0, should.BeTrue)
 //
-//	assert.NilError(t, r.AssertCrosBranches([]string{newBranch}))
-//	assert.NilError(t, r.AssertCrosBranchesMissing([]string{oldBranch}))
+//	assert.That(t, r.AssertCrosBranches([]string{newBranch}), should.ErrLike(nil))
+//	assert.That(t, r.AssertCrosBranchesMissing([]string{oldBranch}), should.ErrLike(nil))
 //
 //	// Get manifest for oldBranch.
 //	crosFetchVal := manifest.GetRemoteByName("cros").Fetch
 //	crosInternalFetchVal := manifest.GetRemoteByName("cros-internal").Fetch
 //	_, _, fullBranchedXML := getExistingBranchManifestFiles(crosFetchVal, crosInternalFetchVal)
 //	var branchManifest *repo.Manifest
-//	assert.NilError(t, xml.Unmarshal([]byte(fullBranchedXML), &branchManifest))
+//	assert.That(t, xml.Unmarshal([]byte(fullBranchedXML), &branchManifest), should.ErrLike(nil))
 //	branchManifest.ResolveImplicitLinks()
 //
-//	assert.NilError(t, r.AssertCrosBranchFromManifest(*branchManifest, newBranch, oldBranch))
+//	assert.That(t, r.AssertCrosBranchFromManifest(*branchManifest, newBranch, oldBranch), should.ErrLike(nil))
 //	assertManifestsRepaired(t, r, newBranch)
 //	newBranchVersion := mv.VersionInfo{
 //		ChromeBranch:      12,
@@ -884,7 +885,7 @@ func TestCreateExistingVersion(t *testing.T) {
 //		BranchBuildNumber: 1,
 //		PatchNumber:       0,
 //	}
-//	assert.NilError(t, r.AssertCrosVersion(newBranch, newBranchVersion))
+//	assert.That(t, r.AssertCrosVersion(newBranch, newBranchVersion), should.ErrLike(nil))
 //
 //	assertCommentsPersist(t, r, getExistingBranchManifestFiles, newBranch)
 //	assertMinimalManifestChanges(t, r, newBranch)
@@ -898,7 +899,7 @@ func TestCreateExistingVersion(t *testing.T) {
 //
 //	localRoot, err := ioutil.TempDir("", "test_rename")
 //	defer os.RemoveAll(localRoot)
-//	assert.NilError(t, err)
+//	assert.That(t, err, should.ErrLike(nil))
 //	manifestDir := r.Harness.GetRemotePath(manifestInternalProject)
 //
 //	oldBranch := "old-branch"
@@ -913,7 +914,7 @@ func TestCreateExistingVersion(t *testing.T) {
 //		new: newBranch,
 //	}
 //	ret := c.innerRun(bc)
-//	assert.Assert(t, ret == 0)
+//	assert.That(t, ret == 0, should.BeTrue)
 //
 //	assertNoRemoteDiff(t, r)
 //}
@@ -927,7 +928,7 @@ func TestCreateExistingVersion(t *testing.T) {
 //
 //	localRoot, err := ioutil.TempDir("", "test_rename")
 //	defer os.RemoveAll(localRoot)
-//	assert.NilError(t, err)
+//	assert.That(t, err, should.ErrLike(nil))
 //	manifest := r.Harness.Manifest()
 //	manifestDir := r.Harness.GetRemotePath(manifestInternalProject)
 //
@@ -940,14 +941,14 @@ func TestCreateExistingVersion(t *testing.T) {
 //		BranchBuildNumber: 0,
 //		PatchNumber:       0,
 //	}
-//	assert.NilError(t, r.AssertCrosVersion(newBranch, newBranchVersion))
+//	assert.That(t, r.AssertCrosVersion(newBranch, newBranchVersion), should.ErrLike(nil))
 //	oldBranchVersion := mv.VersionInfo{
 //		ChromeBranch:      12,
 //		BuildNumber:       2,
 //		BranchBuildNumber: 1,
 //		PatchNumber:       0,
 //	}
-//	assert.NilError(t, r.AssertCrosVersion(oldBranch, oldBranchVersion))
+//	assert.That(t, r.AssertCrosVersion(oldBranch, oldBranchVersion), should.ErrLike(nil))
 //
 //	assertCommentsPersist(t, r, getManifestFiles, newBranch)
 //
@@ -964,22 +965,22 @@ func TestCreateExistingVersion(t *testing.T) {
 //		new: "main",
 //	}
 //	ret := c.innerRun(bc)
-//	assert.Assert(t, ret == 0)
+//	assert.That(t, ret == 0, should.BeTrue)
 //
-//	assert.NilError(t, r.AssertCrosBranches([]string{newBranch}))
-//	assert.NilError(t, r.AssertCrosBranchesMissing([]string{oldBranch}))
+//	assert.That(t, r.AssertCrosBranches([]string{newBranch}), should.ErrLike(nil))
+//	assert.That(t, r.AssertCrosBranchesMissing([]string{oldBranch}), should.ErrLike(nil))
 //
 //	// Get manifest for oldBranch.
 //	crosFetchVal := manifest.GetRemoteByName("cros").Fetch
 //	crosInternalFetchVal := manifest.GetRemoteByName("cros-internal").Fetch
 //	_, _, fullBranchedXML := getExistingBranchManifestFiles(crosFetchVal, crosInternalFetchVal)
 //	var branchManifest *repo.Manifest
-//	assert.NilError(t, xml.Unmarshal([]byte(fullBranchedXML), &branchManifest))
+//	assert.That(t, xml.Unmarshal([]byte(fullBranchedXML), &branchManifest), should.ErrLike(nil))
 //	branchManifest.ResolveImplicitLinks()
 //
-//	assert.NilError(t, r.AssertCrosBranchFromManifest(*branchManifest, newBranch, oldBranch))
+//	assert.That(t, r.AssertCrosBranchFromManifest(*branchManifest, newBranch, oldBranch), should.ErrLike(nil))
 //	assertManifestsRepaired(t, r, newBranch)
-//	assert.NilError(t, r.AssertCrosVersion(newBranch, oldBranchVersion))
+//	assert.That(t, r.AssertCrosVersion(newBranch, oldBranchVersion), should.ErrLike(nil))
 //
 //	assertCommentsPersist(t, r, getExistingBranchManifestFiles, newBranch)
 //}
@@ -992,7 +993,7 @@ func TestRenameOverwriteMissingForce(t *testing.T) {
 
 	localRoot, err := ioutil.TempDir("", "test_rename")
 	defer os.RemoveAll(localRoot)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	manifestDir := r.Harness.GetRemotePath(manifestInternalProject)
 
 	oldBranch := "old-branch"
@@ -1011,8 +1012,8 @@ func TestRenameOverwriteMissingForce(t *testing.T) {
 		new: oldBranch,
 	}
 	ret := c.innerRun(bc)
-	assert.Assert(t, ret != 0)
-	assert.Assert(t, strings.Contains(stderrBuf.String(), "rerun with --force"))
+	assert.That(t, ret != 0, should.BeTrue)
+	assert.That(t, strings.Contains(stderrBuf.String(), "rerun with --force"), should.BeTrue)
 	assertNoRemoteDiff(t, r)
 }
 
@@ -1023,7 +1024,7 @@ func TestDelete(t *testing.T) {
 
 	localRoot, err := ioutil.TempDir("", "test_delete")
 	defer os.RemoveAll(localRoot)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	branchToDelete := "old-branch"
 
@@ -1039,9 +1040,9 @@ func TestDelete(t *testing.T) {
 		branchName: branchToDelete,
 	}
 	ret := c.innerRun(bc)
-	assert.Assert(t, ret == 0)
+	assert.That(t, ret == 0, should.BeTrue)
 
-	assert.NilError(t, r.AssertCrosBranchesMissing([]string{branchToDelete}))
+	assert.That(t, r.AssertCrosBranchesMissing([]string{branchToDelete}), should.ErrLike(nil))
 }
 
 // Test delete does not modify remote repositories without --push.
@@ -1052,7 +1053,7 @@ func TestDeleteDryRun(t *testing.T) {
 
 	localRoot, err := ioutil.TempDir("", "test_delete")
 	defer os.RemoveAll(localRoot)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	branchToDelete := "old-branch"
 
@@ -1074,7 +1075,7 @@ func TestDeleteDryRun(t *testing.T) {
 		branchName: branchToDelete,
 	}
 	ret := c.innerRun(bc)
-	assert.Assert(t, ret == 0)
+	assert.That(t, ret == 0, should.BeTrue)
 	assertNoRemoteDiff(t, r)
 }
 
@@ -1086,7 +1087,7 @@ func TestDeleteMissingForce(t *testing.T) {
 
 	localRoot, err := ioutil.TempDir("", "test_delete")
 	defer os.RemoveAll(localRoot)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	branchToDelete := "old-branch"
 
@@ -1104,7 +1105,7 @@ func TestDeleteMissingForce(t *testing.T) {
 		branchName: branchToDelete,
 	}
 	ret := c.innerRun(bc)
-	assert.Assert(t, ret != 0)
-	assert.Assert(t, strings.Contains(stderrBuf.String(), "Must set --force to delete remote branches."))
+	assert.That(t, ret != 0, should.BeTrue)
+	assert.That(t, strings.Contains(stderrBuf.String(), "Must set --force to delete remote branches."), should.BeTrue)
 	assertNoRemoteDiff(t, r)
 }

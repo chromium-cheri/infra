@@ -9,21 +9,20 @@ package branch
 import (
 	"testing"
 
-	"infra/cros/internal/assert"
 	cv "infra/cros/internal/chromeosversion"
 	"infra/cros/internal/cmd"
 	"infra/cros/internal/git"
 )
 
 func TestExtractBuildNum(t *testing.T) {
-	assert.IntsEqual(t, ExtractBuildNum("release-R90-13816.B"), 13816)
-	assert.IntsEqual(t, ExtractBuildNum("stabilize-nocturne-10986.B"), 10986)
-	assert.IntsEqual(t, ExtractBuildNum("stabilize-5116.113.B"), 5116)
-	assert.IntsEqual(t, ExtractBuildNum("stabilize-ambassador-13597.79.B"), 13597)
-	assert.IntsEqual(t, ExtractBuildNum("firmware-eve-campfire-9584.131.B"), 9584)
-	assert.IntsEqual(t, ExtractBuildNum("factory-rammus-11289.B"), 11289)
-	assert.IntsEqual(t, ExtractBuildNum("main"), -1)
-	assert.IntsEqual(t, ExtractBuildNum("foo"), -1)
+	assert.That(t, ExtractBuildNum("release-R90-13816.B"), should.Equal(13816))
+	assert.That(t, ExtractBuildNum("stabilize-nocturne-10986.B"), should.Equal(10986))
+	assert.That(t, ExtractBuildNum("stabilize-5116.113.B"), should.Equal(5116))
+	assert.That(t, ExtractBuildNum("stabilize-ambassador-13597.79.B"), should.Equal(13597))
+	assert.That(t, ExtractBuildNum("firmware-eve-campfire-9584.131.B"), should.Equal(9584))
+	assert.That(t, ExtractBuildNum("factory-rammus-11289.B"), should.Equal(11289))
+	assert.That(t, ExtractBuildNum("main"), should.Equal(-1))
+	assert.That(t, ExtractBuildNum("foo"), should.Equal(-1))
 }
 
 func TestParseBuildspec(t *testing.T) {
@@ -35,14 +34,14 @@ func TestParseBuildspec(t *testing.T) {
 	}
 
 	vinfo, err := ParseBuildspec("85/13277.0.0.xml")
-	assert.NilError(t, err)
-	assert.Assert(t, cv.VersionsEqual(expected, *vinfo))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, cv.VersionsEqual(expected, *vinfo), should.BeTrue)
 
 	vinfo, err = ParseBuildspec("85/13277.0.0")
-	assert.Assert(t, err != nil)
+	assert.That(t, err != nil, should.BeTrue)
 
 	_, err = ParseBuildspec("85/13277")
-	assert.Assert(t, err != nil)
+	assert.That(t, err != nil, should.BeTrue)
 }
 
 func TestReleaseBranches(t *testing.T) {
@@ -56,9 +55,9 @@ func TestReleaseBranches(t *testing.T) {
 	}
 
 	branches, err := releaseBranches(branches, 90)
-	assert.NilError(t, err)
-	assert.StringsEqual(t, branches[0], "release-R90-13816.B")
-	assert.StringsEqual(t, branches[1], "release-R91-13904.B")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, branches[0], should.Equal("release-R90-13816.B"))
+	assert.That(t, branches[1], should.Equal("release-R91-13904.B"))
 }
 
 func TestNonReleaseBranches(t *testing.T) {
@@ -111,7 +110,7 @@ func TestBranchesFromMilestone(t *testing.T) {
 	}
 
 	branches, err := BranchesFromMilestone("test_data", 90)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	assert.StringArrsEqual(t, branches, []string{
 		"release-R90-13816.B",
 		"release-R91-13904.B",

@@ -5,47 +5,14 @@ package repo
 
 import (
 	"encoding/xml"
-	"fmt"
 	"io/ioutil"
 	"os"
 	"path/filepath"
-	"reflect"
 	"testing"
 
-	"infra/cros/internal/assert"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
-
-func ManifestEq(a, b *Manifest) bool {
-	if len(a.Projects) != len(b.Projects) {
-		return false
-	}
-	for i := range a.Projects {
-		if !reflect.DeepEqual(&a.Projects[i], &b.Projects[i]) {
-			return false
-		}
-	}
-	if len(a.Includes) != len(b.Includes) {
-		return false
-	}
-	for i := range a.Includes {
-		if a.Includes[i] != b.Includes[i] {
-			return false
-		}
-	}
-	return true
-}
-
-func ManifestMapEq(expected, actual map[string]*Manifest) error {
-	for file := range expected {
-		if _, ok := actual[file]; !ok {
-			return fmt.Errorf("missing manifest %s", file)
-		}
-		if !ManifestEq(expected[file], actual[file]) {
-			return fmt.Errorf("expected %v, found %v", expected[file], actual[file])
-		}
-	}
-	return nil
-}
 
 func TestResolveImplicitLinks(t *testing.T) {
 	manifest := &Manifest{
@@ -80,6 +47,14 @@ func TestResolveImplicitLinks(t *testing.T) {
 	}
 
 	expected := &Manifest{
+		Remotes: []Remote{
+			{Fetch: "https://chromium.org/remote", Name: "chromium", Alias: "chromeos"},
+			{Fetch: "https://google.com/remote", Name: "google", Revision: "125"},
+		},
+		Default: Default{
+			RemoteName: "chromeos",
+			Revision:   "123",
+		},
 		Projects: []Project{
 			{Path: "baz/", Name: "baz", Revision: "123", RemoteName: "chromium"},
 			{Path: "fiz/", Name: "fiz", Revision: "124", RemoteName: "chromeos"},
@@ -95,7 +70,7 @@ func TestResolveImplicitLinks(t *testing.T) {
 	}
 
 	manifest.ResolveImplicitLinks()
-	assert.Assert(t, ManifestEq(manifest, expected))
+	assert.That(t, manifest, should.Match(expected))
 }
 
 func TestGetUniqueProject(t *testing.T) {
@@ -108,21 +83,22 @@ func TestGetUniqueProject(t *testing.T) {
 	}
 
 	_, err := manifest.GetUniqueProject("foo")
-	assert.ErrorContains(t, err, "multiple projects")
+	assert.That(t, err, should.ErrLike("multiple projects"))
 
 	project, err := manifest.GetUniqueProject("bar")
-	assert.NilError(t, err)
-	assert.Assert(t, reflect.DeepEqual(&project, &manifest.Projects[2]))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, &project, should.Match(&manifest.Projects[2]))
 }
 
 func TestWrite(t *testing.T) {
 	tmpDir := "repotest_tmp_dir"
 	tmpDir, err := ioutil.TempDir("", tmpDir)
 	defer os.RemoveAll(tmpDir)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	tmpPath := filepath.Join(tmpDir, "foo.xml")
 
 	manifest := &Manifest{
+		XMLName: xml.Name{Local: "manifest"},
 		Projects: []Project{
 			{Path: "foo-a/", Name: "foo"},
 			{Path: "foo-b/", Name: "foo"},
@@ -132,15 +108,15 @@ func TestWrite(t *testing.T) {
 	manifest.Write(tmpPath)
 	// Make sure file was written successfully.
 	_, err = os.Stat(tmpPath)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	// Make sure manifest was marshalled and written correctly.
 
 	data, err := ioutil.ReadFile(tmpPath)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	got := &Manifest{}
-	assert.NilError(t, xml.Unmarshal(data, got))
-	assert.Assert(t, ManifestEq(manifest, got))
+	assert.That(t, xml.Unmarshal(data, got), should.ErrLike(nil))
+	assert.That(t, got, should.Match(manifest))
 }
 
 func TestGitName(t *testing.T) {
@@ -148,11 +124,11 @@ func TestGitName(t *testing.T) {
 		Alias: "batman",
 		Name:  "bruce wayne",
 	}
-	assert.StringsEqual(t, remote.GitName(), "batman")
+	assert.That(t, remote.GitName(), should.Equal("batman"))
 	remote = Remote{
 		Name: "robin",
 	}
-	assert.StringsEqual(t, remote.GitName(), "robin")
+	assert.That(t, remote.GitName(), should.Equal("robin"))
 }
 
 func TestGetProjectByName(t *testing.T) {
@@ -165,10 +141,10 @@ func TestGetProjectByName(t *testing.T) {
 	}
 
 	project, err := m.GetProjectByName("b")
-	assert.NilError(t, err)
-	assert.Assert(t, reflect.DeepEqual(*project, m.Projects[1]))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, *project, should.Match(m.Projects[1]))
 	project, err = m.GetProjectByName("d")
-	assert.Assert(t, err != nil)
+	assert.That(t, err != nil, should.BeTrue)
 }
 func TestGetProjectByPath(t *testing.T) {
 	m := Manifest{
@@ -179,17 +155,17 @@ func TestGetProjectByPath(t *testing.T) {
 	}
 
 	project, err := m.GetProjectByPath("b/")
-	assert.NilError(t, err)
-	assert.Assert(t, reflect.DeepEqual(*project, m.Projects[1]))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, *project, should.Match(m.Projects[1]))
 
 	// Add a project after the fact to test the internal mapping.
 	m.Projects = append(m.Projects, Project{Path: "c/", Name: "c"})
 	project, err = m.GetProjectByPath("c/")
-	assert.NilError(t, err)
-	assert.Assert(t, reflect.DeepEqual(*project, m.Projects[2]))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, *project, should.Match(m.Projects[2]))
 
 	project, err = m.GetProjectByPath("d/")
-	assert.Assert(t, err != nil)
+	assert.That(t, err != nil, should.BeTrue)
 }
 
 func deref(projects []*Project) []Project {
@@ -219,13 +195,13 @@ func TestGetProjects(t *testing.T) {
 		},
 	}
 	singleProjects := deref(m.GetSingleCheckoutProjects())
-	assert.Assert(t, reflect.DeepEqual(singleProjects, m.Projects[4:6]))
+	assert.That(t, singleProjects, should.Match(m.Projects[4:6]))
 	multiProjects := deref(m.GetMultiCheckoutProjects())
-	assert.Assert(t, reflect.DeepEqual(multiProjects, m.Projects[:2]))
+	assert.That(t, multiProjects, should.Match(m.Projects[:2]))
 	pinnedProjects := deref(m.GetPinnedProjects())
-	assert.Assert(t, reflect.DeepEqual(pinnedProjects, m.Projects[1:3]))
+	assert.That(t, pinnedProjects, should.Match(m.Projects[1:3]))
 	totProjects := deref(m.GetTotProjects())
-	assert.Assert(t, reflect.DeepEqual(totProjects, m.Projects[3:4]))
+	assert.That(t, totProjects, should.Match(m.Projects[3:4]))
 }
 
 func TestGetAnnotation(t *testing.T) {
@@ -235,10 +211,10 @@ func TestGetAnnotation(t *testing.T) {
 		},
 	}
 	v, ok := r.GetAnnotation("foo")
-	assert.Assert(t, ok)
-	assert.StringsEqual(t, v, "bar")
+	assert.That(t, ok, should.BeTrue)
+	assert.That(t, v, should.Equal("bar"))
 	_, ok = r.GetAnnotation("baz")
-	assert.Assert(t, !ok)
+	assert.That(t, !ok, should.BeTrue)
 
 	p := Remote{
 		Annotations: []Annotation{
@@ -246,10 +222,10 @@ func TestGetAnnotation(t *testing.T) {
 		},
 	}
 	v, ok = p.GetAnnotation("foo")
-	assert.Assert(t, ok)
-	assert.StringsEqual(t, v, "bar")
+	assert.That(t, ok, should.BeTrue)
+	assert.That(t, v, should.Equal("bar"))
 	_, ok = p.GetAnnotation("baz")
-	assert.Assert(t, !ok)
+	assert.That(t, !ok, should.BeTrue)
 }
 
 var canBranchTestManifestAnnotation = Manifest{
@@ -308,7 +284,7 @@ var canBranchTestManifestRemote = Manifest{
 }
 
 func assertBranchModesEqual(t *testing.T, a, b BranchMode) {
-	assert.StringsEqual(t, string(a), string(b))
+	assert.That(t, string(a), should.Equal(string(b)))
 }
 
 func TestProjectBranchMode_annotation(t *testing.T) {
@@ -432,6 +408,6 @@ func TestMergeManifests(t *testing.T) {
 		Includes: []Include{},
 	}
 	mergedManifest, err := MergeManifests("a.xml", &manifestDict)
-	assert.NilError(t, err)
-	assert.Assert(t, reflect.DeepEqual(expected, *mergedManifest))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, expected, should.Match(*mergedManifest))
 }

@@ -8,8 +8,9 @@ import (
 	"testing"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/internal/assert"
 	"infra/cros/recovery/internal/components"
 )
 
@@ -26,6 +27,6 @@ func Test_extractHTTPResponseCodeFromCurlErr(t *testing.T) {
 	for k, v := range testCases {
 		errAnnotator := errors.Reason("http code extractor test")
 		errAnnotator.Tag(errors.TagValue{Key: components.StdErrTag, Value: k})
-		assert.IntsEqual(t, extractHTTPResponseCodeFromCurlErr(errAnnotator.Err()), v)
+		assert.That(t, extractHTTPResponseCodeFromCurlErr(errAnnotator.Err()), should.Equal(v))
 	}
 }

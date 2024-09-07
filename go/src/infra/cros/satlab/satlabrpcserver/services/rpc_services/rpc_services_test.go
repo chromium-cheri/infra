@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
-	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -141,9 +140,7 @@ func TestListBuildTargetsShouldSuccess(t *testing.T) {
 		t.Errorf("Should not return error, but got an error: %v", err)
 	}
 
-	if !reflect.DeepEqual(expected, res.BuildTargets) {
-		t.Errorf("Expected %v != got %v", expected, res.BuildTargets)
-	}
+	assert.That(t, expected, should.Match(res.BuildTargets))
 }
 
 // TestListBuildTargetsShouldSuccess test `ListBuildTargets` function.
@@ -223,9 +220,7 @@ func TestListMilestonesShouldSuccess(t *testing.T) {
 		},
 	}
 
-	if !reflect.DeepEqual(expected, res.Milestones) {
-		t.Errorf("Expected %v != got %v", expected, res.Milestones)
-	}
+	assert.That(t, expected, should.Match(res.Milestones))
 }
 
 // TestListMilestonesShouldSuccessWhenBucketInAsia test `ListMilestones` function.
@@ -274,9 +269,7 @@ func TestListMilestonesShouldSuccessWhenBucketInAsia(t *testing.T) {
 		},
 	}
 
-	if !reflect.DeepEqual(expected, res.Milestones) {
-		t.Errorf("Expected %v != got %v", expected, res.Milestones)
-	}
+	assert.That(t, expected, should.Match(res.Milestones))
 }
 
 // TestListMilestonesShouldSuccessWhenBucketInAsia test `ListMilestones` function.
@@ -468,10 +461,7 @@ func TestListBuildVersionsShouldSuccess(t *testing.T) {
 		},
 	}
 
-	// Assert
-	if !reflect.DeepEqual(expectedResult, res.BuildVersions) {
-		t.Errorf("Expected %v != got %v", expectedResult, res.BuildVersions)
-	}
+	assert.That(t, expectedResult, should.Match(res.BuildVersions))
 }
 
 func Test_ListBuildVersionsStatusShouldSuccess(t *testing.T) {
@@ -689,9 +679,7 @@ func TestListConnectedDUTsFirmwareShouldSuccess(t *testing.T) {
 		UpdateFirmware:  "Google_Lindar.13672.291.0",
 	}}
 
-	if !reflect.DeepEqual(expected, res.Duts) {
-		t.Errorf("Expected: %v, got :%v", expected, res.Duts)
-	}
+	assert.That(t, expected, should.Match(res.Duts))
 }
 
 func TestListConnectedDUTsFirmwareShouldGetEmptyListWhenCommandExecuteFailed(t *testing.T) {

@@ -7,10 +7,12 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"google.golang.org/protobuf/testing/protocmp"
 
-	testpb "go.chromium.org/chromiumos/config/go/test/api"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/internal/assert"
+	testpb "go.chromium.org/chromiumos/config/go/test/api"
+
 	"infra/cros/internal/testorchestrator"
 )
 
@@ -44,7 +46,7 @@ func TestGetRequestedDimensions(t *testing.T) {
 
 	dims, err := testorchestrator.GetRequestedDimensions(ctx, dutCriteria)
 
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	if diff := cmp.Diff(expectedDims, dims, protocmp.Transform()); diff != "" {
 		t.Errorf("GetRequestedDimensions(%s) returned unexpected diff (-want +got):\n%s", dutCriteria, diff)
@@ -90,7 +92,7 @@ func TestGetRequestedDimensionsErrors(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			_, err := testorchestrator.GetRequestedDimensions(ctx, tc.dutCriteria)
-			assert.ErrorContains(t, err, tc.errorMessage)
+			assert.That(t, err, should.ErrLike(tc.errorMessage))
 		})
 	}
 }

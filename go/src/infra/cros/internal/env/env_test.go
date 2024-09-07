@@ -8,20 +8,21 @@ import (
 	"os"
 	"testing"
 
-	"infra/cros/internal/assert"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestRunningOnBot(t *testing.T) {
 	os.Setenv("USER", "foo")
-	assert.Assert(t, !RunningOnBot())
+	assert.That(t, !RunningOnBot(), should.BeTrue)
 
 	os.Setenv("USER", "chrome-bot")
-	assert.Assert(t, RunningOnBot())
+	assert.That(t, RunningOnBot(), should.BeTrue)
 }
 
 func TestIsCloudBot(t *testing.T) {
-	assert.Assert(t, !IsCloudBot())
+	assert.That(t, !IsCloudBot(), should.BeTrue)
 
 	os.Setenv("CLOUDBOTS_LAB_DOMAIN", "some lab domain")
-	assert.Assert(t, IsCloudBot())
+	assert.That(t, IsCloudBot(), should.BeTrue)
 }

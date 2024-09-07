@@ -6,11 +6,12 @@ package cros
 
 import (
 	"context"
-	"reflect"
 	"strings"
 	"testing"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 var readCryptoHomeStatusInfoCases = []struct {
@@ -106,9 +107,7 @@ func TestReadCryptoHomeStatusInfo(t *testing.T) {
 			if (actualErr == nil && tt.expectedErr != nil) || (actualErr != nil && tt.expectedErr == nil) {
 				t.Errorf("Expected error %q, but got %q", tt.expectedErr, actualErr)
 			}
-			if !reflect.DeepEqual(actualCrypto, tt.expectedCrypto) {
-				t.Errorf("Expected rw firmware version: %q, but got: %q", tt.expectedCrypto, actualCrypto)
-			}
+			assert.That(t, actualCrypto, should.Match(tt.expectedCrypto))
 		})
 	}
 }

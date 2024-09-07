@@ -11,7 +11,8 @@ import (
 	"os"
 	"testing"
 
-	"infra/cros/internal/assert"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 var want = `
@@ -40,5 +41,5 @@ func TestBasicLogging(t *testing.T) {
 	l.Infof("Line 3")
 	l.Infof("Line 4")
 	l.Infof("Line 5")
-	assert.StringsEqual(t, buf.String(), want)
+	assert.That(t, buf.String(), should.Equal(want))
 }

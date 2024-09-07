@@ -11,9 +11,10 @@ import (
 	"testing"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
 	"infra/cros/cmd/try/try"
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
 	bb "infra/cros/lib/buildbucket"
 )
@@ -47,22 +48,22 @@ const (
 func TestValidate(t *testing.T) {
 	t.Parallel()
 	r := &collectRun{}
-	assert.ErrorContains(t, r.validate(), "--input_json")
+	assert.That(t, r.validate(), should.ErrLike("--input_json"))
 	r = &collectRun{
 		inputJSON: "foo",
 	}
-	assert.ErrorContains(t, r.validate(), "--output_json")
+	assert.That(t, r.validate(), should.ErrLike("--output_json"))
 	r = &collectRun{
 		inputJSON:  "foo",
 		outputJSON: "bar",
 	}
-	assert.ErrorContains(t, r.validate(), "BBID")
+	assert.That(t, r.validate(), should.ErrLike("BBID"))
 	r = &collectRun{
 		inputJSON:  "foo",
 		outputJSON: "bar",
 		bbids:      []string{"123"},
 	}
-	assert.NilError(t, r.validate())
+	assert.That(t, r.validate(), should.ErrLike(nil))
 }
 
 type collectResult struct {
@@ -97,15 +98,15 @@ func doTestRun(t *testing.T, tc *collectTestConfig) {
 
 	inputFile, err := os.CreateTemp("", "input_json")
 	defer os.Remove(inputFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	outputFile, err := os.CreateTemp("", "output_json")
 	defer os.Remove(outputFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	_, err = inputFile.WriteString(tc.configJSON)
-	assert.NilError(t, err)
-	assert.NilError(t, inputFile.Close())
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, inputFile.Close(), should.ErrLike(nil))
 
 	var initialBBIDs []string
 	commandRunners := []cmd.FakeCommandRunner{
@@ -151,18 +152,18 @@ func doTestRun(t *testing.T, tc *collectTestConfig) {
 		initialRetry:           tc.initialRetry,
 	}
 	ret := c.Run(nil, nil, nil)
-	assert.IntsEqual(t, ret, tc.expectedReturnCode)
+	assert.That(t, ret, should.Equal(tc.expectedReturnCode))
 
 	data, err := os.ReadFile(outputFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	var output CollectOutput
-	assert.NilError(t, json.Unmarshal(data, &output))
+	assert.That(t, json.Unmarshal(data, &output), should.ErrLike(nil))
 	strBBIDs := make([]string, len(tc.expectedBBIDS))
 	for i, bbid := range tc.expectedBBIDS {
 		strBBIDs[i] = fmt.Sprintf("%d", bbid)
 	}
-	assert.StringArrsEqual(t, output.BBIDs, strBBIDs)
+	assert.That(t, output.BBIDs, should.Match(strBBIDs))
 }
 
 func TestCollect_NoRetries(t *testing.T) {

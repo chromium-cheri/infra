@@ -9,8 +9,10 @@ package manifestutil
 import (
 	"testing"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/repo"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestPinManifestFromManifest(t *testing.T) {
@@ -39,9 +41,9 @@ func TestPinManifestFromManifest(t *testing.T) {
 	}
 
 	err := PinManifestFromManifest(manifest, reference)
-	assert.ErrorContains(t, err, "missing")
-	assert.StringsEqual(t, manifest.Projects[0].Revision, "ref-foo-new")
-	assert.StringsEqual(t, manifest.Projects[1].Revision, "ref-bar")
+	assert.That(t, err, should.ErrLike("missing"))
+	assert.That(t, manifest.Projects[0].Revision, should.Equal("ref-foo-new"))
+	assert.That(t, manifest.Projects[1].Revision, should.Equal("ref-bar"))
 }
 
 func TestGetRepoToRemoteBranchToSourceRootFromFile_success(t *testing.T) {

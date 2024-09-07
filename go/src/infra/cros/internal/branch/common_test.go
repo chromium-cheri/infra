@@ -7,7 +7,9 @@ package branch
 import (
 	"testing"
 
-	"infra/cros/internal/assert"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
+
 	"infra/cros/internal/cmd"
 	"infra/cros/internal/git"
 	"infra/cros/internal/repo"
@@ -25,8 +27,8 @@ func TestProjectFetchURL(t *testing.T) {
 		},
 	}
 	url, err := c.ProjectFetchURL("foo/bar/project")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, url, "file:///tmp/path/to/remote/foo/bar/project")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, url, should.Equal("file:///tmp/path/to/remote/foo/bar/project"))
 }
 
 func TestGetProjectCheckoutFromUrl(t *testing.T) {

@@ -11,8 +11,9 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
 )
 
@@ -27,14 +28,14 @@ func TestInit(t *testing.T) {
 			"-u", "foo", "-b", "bar", "-m", "baz"},
 		ExpectedDir: "pwd",
 	}
-	assert.NilError(t, Init(context.Background(), "pwd", "repo", args))
+	assert.That(t, Init(context.Background(), "pwd", "repo", args), should.ErrLike(nil))
 }
 func TestSync(t *testing.T) {
 	CommandRunnerImpl = cmd.FakeCommandRunner{
 		ExpectedCmd: []string{"repo", "sync"},
 		ExpectedDir: "pwd",
 	}
-	assert.NilError(t, Sync(context.Background(), "pwd", "repo"))
+	assert.That(t, Sync(context.Background(), "pwd", "repo"), should.ErrLike(nil))
 }
 
 func TestGetRepoToSourceRoot_success(t *testing.T) {

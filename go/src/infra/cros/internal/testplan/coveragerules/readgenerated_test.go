@@ -9,12 +9,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/google/go-cmp/cmp"
-	"google.golang.org/protobuf/testing/protocmp"
-
 	testpb "go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
 	"infra/cros/internal/git"
 	"infra/cros/internal/testplan/coveragerules"
@@ -81,9 +79,7 @@ func TestReadGenerated(t *testing.T) {
 		},
 	}
 
-	if diff := cmp.Diff(expectedRows, rows, protocmp.Transform()); diff != "" {
-		t.Errorf("ReadGenerated diff (-want +got):\n%s", diff)
-	}
+	assert.That(t, rows, should.Match(expectedRows))
 }
 
 func TestReadGeneratedErrors(t *testing.T) {
@@ -103,12 +99,12 @@ func TestReadGeneratedErrors(t *testing.T) {
 
 	_, err := coveragerules.ReadGenerated(ctx, "../testdata/bad_generated_rules")
 
-	assert.ErrorContains(t, err,
-		fmt.Sprintf("failed to unmarshal JSON in %s", filepath.FromSlash("../testdata/bad_generated_rules/test.txt")))
+	assert.That(t, err, should.ErrLike(fmt.Sprintf("failed to unmarshal JSON in %s",
+		filepath.FromSlash("../testdata/bad_generated_rules/test.txt"))))
 }
 
 func TestGenerateCoverageRuleBqRowSchema(t *testing.T) {
 	_, err := coveragerules.GenerateCoverageRuleBqRowSchema()
 	// Just assert error is nil, it is difficult to validate the entire schema.
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 }

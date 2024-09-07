@@ -5,11 +5,12 @@
 package branch
 
 import (
-	"reflect"
 	"regexp"
 	"testing"
 
-	"infra/cros/internal/assert"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
+
 	mv "infra/cros/internal/chromeosversion"
 	"infra/cros/internal/repo"
 )
@@ -89,18 +90,18 @@ func TestBranchExist(t *testing.T) {
 
 	// Passing branch
 	exist, err := BranchExists(pattern, "1234.12", "firmware", passing)
-	assert.BoolsEqual(t, exist, false)
-	assert.NilError(t, err)
+	assert.That(t, exist, should.Equal(false))
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Major collision
 	exist, err = BranchExists(pattern, "1234.12", "firmware", majorCollision)
-	assert.BoolsEqual(t, exist, true)
-	assert.ErrorContains(t, err, "Major version collision on branch")
+	assert.That(t, exist, should.Equal(true))
+	assert.That(t, err, should.ErrLike("Major version collision on branch"))
 
 	// Duplicate branch name
 	exist, err = BranchExists(pattern, "1234.12", "firmware", duplicateName)
-	assert.BoolsEqual(t, exist, true)
-	assert.NilError(t, err)
+	assert.That(t, exist, should.Equal(true))
+	assert.That(t, err, should.ErrLike(nil))
 
 }
 
@@ -109,14 +110,14 @@ func TestProjectBranchName(t *testing.T) {
 	c := Client{
 		WorkingManifest: manifest,
 	}
-	assert.StringsEqual(t, c.projectBranchName("mybranch", manifest.Projects[0], ""), "mybranch")
-	assert.StringsEqual(t, c.projectBranchName("mybranch", manifest.Projects[1], ""), "mybranch-factory-100")
-	assert.StringsEqual(t, c.projectBranchName("mybranch", manifest.Projects[2], ""), "mybranch-101")
-	assert.StringsEqual(t, c.projectBranchName("mybranch", manifest.Projects[6], ""), "mybranch-myfactory-2.6")
-	assert.StringsEqual(t, c.projectBranchName("mybranch", manifest.Projects[7], ""), "mybranch")
-	assert.StringsEqual(t, c.projectBranchName("mybranch", manifest.Projects[9], ""), "mybranch-quz100")
-	assert.StringsEqual(t, c.projectBranchName("mybranch", manifest.Projects[10], ""), "mybranch-quz200")
-	assert.StringsEqual(t, c.projectBranchName("mybranch", manifest.Projects[11], ""), "mybranch")
+	assert.That(t, c.projectBranchName("mybranch", manifest.Projects[0], ""), should.Equal("mybranch"))
+	assert.That(t, c.projectBranchName("mybranch", manifest.Projects[1], ""), should.Equal("mybranch-factory-100"))
+	assert.That(t, c.projectBranchName("mybranch", manifest.Projects[2], ""), should.Equal("mybranch-101"))
+	assert.That(t, c.projectBranchName("mybranch", manifest.Projects[6], ""), should.Equal("mybranch-myfactory-2.6"))
+	assert.That(t, c.projectBranchName("mybranch", manifest.Projects[7], ""), should.Equal("mybranch"))
+	assert.That(t, c.projectBranchName("mybranch", manifest.Projects[9], ""), should.Equal("mybranch-quz100"))
+	assert.That(t, c.projectBranchName("mybranch", manifest.Projects[10], ""), should.Equal("mybranch-quz200"))
+	assert.That(t, c.projectBranchName("mybranch", manifest.Projects[11], ""), should.Equal("mybranch"))
 }
 
 func TestProjectBranchName_withOriginal(t *testing.T) {
@@ -124,15 +125,15 @@ func TestProjectBranchName_withOriginal(t *testing.T) {
 	c := Client{
 		WorkingManifest: manifest,
 	}
-	assert.StringsEqual(t, c.projectBranchName("mybranch", manifest.Projects[3], "oldbranch"), "mybranch-factory-100")
-	assert.StringsEqual(t, c.projectBranchName("mybranch", manifest.Projects[4], "oldbranch"), "mybranch-factory-101")
-	assert.StringsEqual(t, c.projectBranchName("mybranch", manifest.Projects[6], "oldbranch"), "mybranch-myfactory-2.6")
+	assert.That(t, c.projectBranchName("mybranch", manifest.Projects[3], "oldbranch"), should.Equal("mybranch-factory-100"))
+	assert.That(t, c.projectBranchName("mybranch", manifest.Projects[4], "oldbranch"), should.Equal("mybranch-factory-101"))
+	assert.That(t, c.projectBranchName("mybranch", manifest.Projects[6], "oldbranch"), should.Equal("mybranch-myfactory-2.6"))
 }
 
 func TestCanBranchProject(t *testing.T) {
 	manifest := canBranchTestManifest
-	assert.Assert(t, canBranchProject(manifest, manifest.Projects[0]))
-	assert.Assert(t, !canBranchProject(manifest, manifest.Projects[1]))
+	assert.That(t, canBranchProject(manifest, manifest.Projects[0]), should.BeTrue)
+	assert.That(t, !canBranchProject(manifest, manifest.Projects[1]), should.BeTrue)
 }
 
 var branchesTestManifest = repo.Manifest{
@@ -163,7 +164,7 @@ func TestProjectBranches(t *testing.T) {
 	}
 
 	branchNames := c.ProjectBranches("mybranch", "oldbranch")
-	assert.Assert(t, reflect.DeepEqual(expected, branchNames))
+	assert.That(t, expected, should.Match(branchNames))
 }
 
 func TestGetBranchesByPath(t *testing.T) {
@@ -175,7 +176,7 @@ func TestGetBranchesByPath(t *testing.T) {
 		"foo/": "foo-branch",
 		"bar/": "bar-branch",
 	}
-	assert.Assert(t, reflect.DeepEqual(getBranchesByPath(branches), branchMap))
+	assert.That(t, getBranchesByPath(branches), should.Match(branchMap))
 }
 
 func TestWhichVersionShouldBump_successPatch(t *testing.T) {
@@ -187,8 +188,8 @@ func TestWhichVersionShouldBump_successPatch(t *testing.T) {
 	}
 
 	component, err := WhichVersionShouldBump(vinfo)
-	assert.NilError(t, err)
-	assert.StringsEqual(t, string(component), string(mv.Patch))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, component, should.Equal(mv.Patch))
 }
 
 func TestWhichVersionShouldBump_successBranch(t *testing.T) {
@@ -200,12 +201,12 @@ func TestWhichVersionShouldBump_successBranch(t *testing.T) {
 	}
 
 	component, err := WhichVersionShouldBump(vinfo)
-	assert.NilError(t, err)
-	assert.StringsEqual(t, string(component), string(mv.Branch))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, component, should.Equal(mv.Branch))
 }
 
 func TestNewBranchName_Custom(t *testing.T) {
-	assert.StringsEqual(t, NewBranchName(mv.VersionInfo{}, "custom-name", "", false, false, false, false), "custom-name")
+	assert.That(t, NewBranchName(mv.VersionInfo{}, "custom-name", "", false, false, false, false), should.Equal("custom-name"))
 }
 
 var vinfo = mv.VersionInfo{
@@ -216,17 +217,17 @@ var vinfo = mv.VersionInfo{
 }
 
 func TestNewBranchName_Release(t *testing.T) {
-	assert.StringsEqual(t, NewBranchName(vinfo, "", "", true, false, false, false), "release-R77-123.1.B")
+	assert.That(t, NewBranchName(vinfo, "", "", true, false, false, false), should.Equal("release-R77-123.1.B"))
 }
 
 func TestNewBranchName_Factory(t *testing.T) {
-	assert.StringsEqual(t, NewBranchName(vinfo, "", "foo", false, true, false, false), "factory-foo-123.1.B")
+	assert.That(t, NewBranchName(vinfo, "", "foo", false, true, false, false), should.Equal("factory-foo-123.1.B"))
 }
 
 func TestNewBranchName_Firmware(t *testing.T) {
-	assert.StringsEqual(t, NewBranchName(vinfo, "", "", false, false, true, false), "firmware-123.1.B")
+	assert.That(t, NewBranchName(vinfo, "", "", false, false, true, false), should.Equal("firmware-123.1.B"))
 }
 
 func TestNewBranchName_Stabilize(t *testing.T) {
-	assert.StringsEqual(t, NewBranchName(vinfo, "", "", false, false, false, true), "stabilize-123.1.B")
+	assert.That(t, NewBranchName(vinfo, "", "", false, false, false, true), should.Equal("stabilize-123.1.B"))
 }

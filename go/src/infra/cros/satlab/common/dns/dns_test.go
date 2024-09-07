@@ -6,15 +6,23 @@ package dns
 
 import (
 	"context"
-	"reflect"
 	"strings"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
+	"go.chromium.org/luci/common/testing/registry"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
 	"infra/cros/satlab/common/utils/executor"
 )
+
+func init() {
+	// ensureRecordCall has unexported fields we want to compare with
+	// should.Match.
+	registry.RegisterCmpOption(cmp.AllowUnexported(ensureRecordCall{}))
+}
 
 func TestReadHostsToIPMapShouldSuccess(t *testing.T) {
 	t.Parallel()
@@ -42,9 +50,7 @@ func TestReadHostsToIPMapShouldSuccess(t *testing.T) {
 	expectedResult["192.168.231.137"] = "satlab-0wgtfqin1846803b-host5"
 	expectedResult["192.168.231.222"] = "satlab-0wgtfqin1846803b-host12"
 
-	if diff := cmp.Diff(res, expectedResult); diff != "" {
-		t.Errorf("Expected: %v, got: %v", expectedResult, res)
-	}
+	assert.That(t, res, should.Match(expectedResult))
 }
 
 func TestReadHostsToHostMapShouldSuccess(t *testing.T) {
@@ -75,9 +81,7 @@ func TestReadHostsToHostMapShouldSuccess(t *testing.T) {
 	expectedResult["satlab-0wgtfqin1846803b-host11"] = "192.168.231.222"
 	expectedResult["satlab-0wgtfqin1846803b-host12"] = "192.168.231.222"
 
-	if diff := cmp.Diff(res, expectedResult); diff != "" {
-		t.Errorf("Expected: %v, got: %v", expectedResult, res)
-	}
+	assert.That(t, res, should.Match(expectedResult))
 }
 
 // TestMakeNewContent tests updating lines in a DNS file
@@ -216,10 +220,7 @@ func TestDeleteRecord(t *testing.T) {
 	if err != nil {
 		t.Errorf("unexpected err %+v", err)
 	}
-	// cmp.Diff needs us to export a way to compare maps, so we stick with reflect here
-	if !reflect.DeepEqual(expectedRecordEnsurerCalls, recordEnsurerCalls) {
-		t.Errorf("unexpected diff in calls to ensure record. got: %+v, diff: %+v", recordEnsurerCalls[0], expectedRecordEnsurerCalls)
-	}
+	assert.That(t, recordEnsurerCalls, should.Match(expectedRecordEnsurerCalls))
 }
 
 func Test_IPToHostShouldSuccess(t *testing.T) {
@@ -249,7 +250,5 @@ func Test_IPToHostShouldSuccess(t *testing.T) {
 		InvalidAddresses: []string{"192.168.231.1"},
 	}
 
-	if diff := cmp.Diff(res, expected); diff != "" {
-		t.Errorf("unexpected diff: %v\n", diff)
-	}
+	assert.That(t, res, should.Match(expected))
 }

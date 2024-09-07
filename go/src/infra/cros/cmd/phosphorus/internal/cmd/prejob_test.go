@@ -6,11 +6,12 @@ package cmd
 
 import (
 	"fmt"
-	"reflect"
 	"testing"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/phosphorus"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestSoftwareDefaults(t *testing.T) {
@@ -230,9 +231,7 @@ func TestWhichFirmwareLabelsToProvision(t *testing.T) {
 	}
 	for _, c := range cases {
 		r := whichFirmwareLabelsToProvision(c.RODesired, c.RWDesired, c.ROFound, c.RWFound)
-		if !reflect.DeepEqual(r, c.Expected) {
-			t.Errorf("Expected %v, but got %v", c.Expected, r)
-		}
+		assert.That(t, r, should.Match(c.Expected))
 	}
 }
 

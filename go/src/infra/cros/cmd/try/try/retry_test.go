@@ -11,8 +11,9 @@ import (
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/chromiumos"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
 	bb "infra/cros/lib/buildbucket"
 )
@@ -20,12 +21,12 @@ import (
 func TestValidate_retryRim(t *testing.T) {
 	t.Parallel()
 	r := retryRun{}
-	assert.ErrorContains(t, r.validate(), "--bbid")
+	assert.That(t, r.validate(), should.ErrLike("--bbid"))
 
 	r = retryRun{
 		originalBBID: "123",
 	}
-	assert.NilError(t, r.validate())
+	assert.That(t, r.validate(), should.ErrLike(nil))
 }
 
 const (
@@ -188,7 +189,7 @@ func doOrchestratorRetryTestRun(t *testing.T, tc *retryTestConfig) {
 	t.Helper()
 	propsFile, err := os.CreateTemp("", "input_props")
 	defer os.Remove(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	bbid := "8794230068334833057"
 	expectedBucket := "chromeos/staging"
@@ -257,35 +258,35 @@ func doOrchestratorRetryTestRun(t *testing.T, tc *retryTestConfig) {
 		},
 	}
 	ret := r.Run(nil, nil, nil)
-	assert.IntsEqual(t, ret, Success)
+	assert.That(t, ret, should.Equal(Success))
 
 	properties, err := bb.ReadStructFromFile(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	checkpointProps := properties.GetFields()["$chromeos/checkpoint"].GetStructValue()
 
-	assert.Assert(t, checkpointProps.GetFields()["retry"].GetBoolValue())
+	assert.That(t, checkpointProps.GetFields()["retry"].GetBoolValue(), should.BeTrue)
 
 	signingProps := properties.GetFields()["$chromeos/signing"].GetStructValue()
-	assert.Assert(t, signingProps.GetFields()["ignore_already_exists_errors"].GetBoolValue())
+	assert.That(t, signingProps.GetFields()["ignore_already_exists_errors"].GetBoolValue(), should.BeTrue)
 
 	originalBuildBBID := checkpointProps.GetFields()["original_build_bbid"].GetStringValue()
-	assert.StringsEqual(t, originalBuildBBID, bbid)
+	assert.That(t, originalBuildBBID, should.Equal(bbid))
 
 	execSteps := checkpointProps.GetFields()["exec_steps"].GetStructValue().GetFields()["steps"].GetListValue().AsSlice()
-	assert.IntsEqual(t, len(execSteps), 1)
-	assert.IntsEqual(t, int(execSteps[0].(float64)), int(pb.RetryStep_RUN_FAILED_CHILDREN.Number()))
+	assert.That(t, len(execSteps), should.Equal(1))
+	assert.That(t, int(execSteps[0].(float64)), should.Equal(int(pb.RetryStep_RUN_FAILED_CHILDREN.Number())))
 
 	builderExecSteps := checkpointProps.GetFields()["builder_exec_steps"].GetStructValue()
 	_, exists := builderExecSteps.GetFields()["staging-eve-release-main"]
-	assert.Assert(t, !exists)
+	assert.That(t, !exists, should.BeTrue)
 
 	zorkExecSteps := builderExecSteps.GetFields()["staging-zork-release-main"].GetStructValue().GetFields()["steps"].GetListValue().AsSlice()
-	assert.IntsEqual(t, len(zorkExecSteps), 1)
-	assert.IntsEqual(t, int(zorkExecSteps[0].(float64)), int(pb.RetryStep_DEBUG_SYMBOLS.Number()))
+	assert.That(t, len(zorkExecSteps), should.Equal(1))
+	assert.That(t, int(zorkExecSteps[0].(float64)), should.Equal(int(pb.RetryStep_DEBUG_SYMBOLS.Number())))
 
 	supportedBuild, exists := properties.GetFields()["$chromeos/cros_try"].GetStructValue().GetFields()["supported_build"]
-	assert.Assert(t, exists && supportedBuild.GetBoolValue())
+	assert.That(t, exists && supportedBuild.GetBoolValue(), should.BeTrue)
 }
 
 func TestRetry_dryRun(t *testing.T) {
@@ -316,7 +317,7 @@ func doChildRetryTestRun(t *testing.T, tc *childRetryTestConfig) {
 	t.Helper()
 	propsFile, err := os.CreateTemp("", "input_props")
 	defer os.Remove(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	expectedBucket := "chromeos/staging"
 	expectedBuilder := tc.builderName
@@ -361,9 +362,9 @@ func doChildRetryTestRun(t *testing.T, tc *childRetryTestConfig) {
 	}
 	ret := r.Run(nil, nil, nil)
 	if !tc.expectError {
-		assert.IntsEqual(t, ret, Success)
+		assert.That(t, ret, should.Equal(Success))
 	} else {
-		assert.IntsNotEqual(t, ret, Success)
+		assert.That(t, ret, should.NotMatch(Success))
 		return
 	}
 
@@ -372,21 +373,21 @@ func doChildRetryTestRun(t *testing.T, tc *childRetryTestConfig) {
 	}
 
 	properties, err := bb.ReadStructFromFile(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	checkpointProps := properties.GetFields()["$chromeos/checkpoint"].GetStructValue()
 
-	assert.Assert(t, checkpointProps.GetFields()["retry"].GetBoolValue())
+	assert.That(t, checkpointProps.GetFields()["retry"].GetBoolValue(), should.BeTrue)
 
 	originalBuildBBID := checkpointProps.GetFields()["original_build_bbid"].GetStringValue()
-	assert.StringsEqual(t, originalBuildBBID, tc.bbid)
+	assert.That(t, originalBuildBBID, should.Equal(tc.bbid))
 
 	execSteps := checkpointProps.GetFields()["exec_steps"].GetStructValue().GetFields()["steps"].GetListValue().AsSlice()
-	assert.IntsEqual(t, len(execSteps), 1)
-	assert.IntsEqual(t, int(execSteps[0].(float64)), int(tc.expectedExecStep.Number()))
+	assert.That(t, len(execSteps), should.Equal(1))
+	assert.That(t, int(execSteps[0].(float64)), should.Equal(int(tc.expectedExecStep.Number())))
 
 	supportedBuild, exists := properties.GetFields()["$chromeos/cros_try"].GetStructValue().GetFields()["supported_build"]
-	assert.Assert(t, exists && supportedBuild.GetBoolValue())
+	assert.That(t, exists && supportedBuild.GetBoolValue(), should.BeTrue)
 }
 
 func TestRetry_childBuilder_fullRun(t *testing.T) {
@@ -499,7 +500,7 @@ func TestRetry_childBuilder_previousRetries(t *testing.T) {
 
 	propsFile, err := os.CreateTemp("", "input_props")
 	defer os.Remove(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	originalBBID := "8794230068334833058"
 	previousRetryBBID := "8794230068334833059"
@@ -541,17 +542,17 @@ func TestRetry_childBuilder_previousRetries(t *testing.T) {
 		},
 	}
 	ret := r.Run(nil, nil, nil)
-	assert.IntsEqual(t, ret, Success)
+	assert.That(t, ret, should.Equal(Success))
 
 	properties, err := bb.ReadStructFromFile(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	checkpointProps := properties.GetFields()["$chromeos/checkpoint"].GetStructValue()
 
-	assert.Assert(t, checkpointProps.GetFields()["retry"].GetBoolValue())
+	assert.That(t, checkpointProps.GetFields()["retry"].GetBoolValue(), should.BeTrue)
 
 	originalBuildBBID := checkpointProps.GetFields()["original_build_bbid"].GetStringValue()
-	assert.StringsEqual(t, originalBuildBBID, previousRetryBBID)
+	assert.That(t, originalBuildBBID, should.Equal(previousRetryBBID))
 }
 
 const (
@@ -797,7 +798,7 @@ func Test_DirectEntry(t *testing.T) {
 	t.Parallel()
 	propsFile, err := os.CreateTemp("", "input_props")
 	defer os.Remove(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	bbid := "8794230068334833058"
 	expectedBucket := "chromeos/staging"
@@ -839,22 +840,22 @@ func Test_DirectEntry(t *testing.T) {
 	}
 	retryClient := &Client{}
 	newBBID, err := retryClient.DoRetry(retryOpts)
-	assert.NilError(t, err)
-	assert.StringsEqual(t, newBBID, "123456789")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, newBBID, should.Equal("123456789"))
 
 	properties, err := bb.ReadStructFromFile(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	checkpointProps := properties.GetFields()["$chromeos/checkpoint"].GetStructValue()
 
-	assert.Assert(t, checkpointProps.GetFields()["retry"].GetBoolValue())
+	assert.That(t, checkpointProps.GetFields()["retry"].GetBoolValue(), should.BeTrue)
 
 	originalBuildBBID := checkpointProps.GetFields()["original_build_bbid"].GetStringValue()
-	assert.StringsEqual(t, originalBuildBBID, bbid)
+	assert.That(t, originalBuildBBID, should.Equal(bbid))
 
 	execSteps := checkpointProps.GetFields()["exec_steps"].GetStructValue().GetFields()["steps"].GetListValue().AsSlice()
-	assert.IntsEqual(t, len(execSteps), 1)
-	assert.IntsEqual(t, int(execSteps[0].(float64)), int(pb.RetryStep_DEBUG_SYMBOLS.Number()))
+	assert.That(t, len(execSteps), should.Equal(1))
+	assert.That(t, int(execSteps[0].(float64)), should.Equal(int(pb.RetryStep_DEBUG_SYMBOLS.Number())))
 }
 
 const (
@@ -911,7 +912,7 @@ func doPaygenTest(t *testing.T, tc *paygenTestConfig) {
 	t.Helper()
 	propsFile, err := os.CreateTemp("", "input_props")
 	defer os.Remove(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	f := &cmd.FakeCommandRunnerMulti{
 		CommandRunners: []cmd.FakeCommandRunner{
@@ -945,14 +946,14 @@ func doPaygenTest(t *testing.T, tc *paygenTestConfig) {
 		},
 	}
 	ret := r.Run(nil, nil, nil)
-	assert.IntsEqual(t, ret, Success)
+	assert.That(t, ret, should.Equal(Success))
 
 	properties, err := bb.ReadStructFromFile(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Check that we haven't set any checkpoint properties.
 	_, exists := properties.GetFields()["$chromeos/checkpoint"]
-	assert.Assert(t, !exists)
+	assert.That(t, !exists, should.BeTrue)
 }
 
 func TestRetry_paygenOrch(t *testing.T) {

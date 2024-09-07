@@ -14,8 +14,6 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
-
-	"infra/cros/internal/assert"
 )
 
 // Matches the sample host info file at test_data/host_info.json.
@@ -58,7 +56,7 @@ func TestSetCrosVersion(t *testing.T) {
 func TestReadHostInfoFile(t *testing.T) {
 	wantHostInfo := testHostInfo
 	gotHostInfo, err := readHostInfoFile("test_data/host_info.json")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	if diff := cmp.Diff(wantHostInfo, gotHostInfo); diff != "" {
 		t.Fatalf("unexpected diff (%s)", diff)
 	}
@@ -68,16 +66,16 @@ func TestWriteHostInfoFile(t *testing.T) {
 	tmpDir := "hostinfo_tmp_dir"
 	tmpDir, err := ioutil.TempDir("", tmpDir)
 	defer os.RemoveAll(tmpDir)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	tmpPath := filepath.Join(tmpDir, "host_info.json")
 	err = ioutil.WriteFile(tmpPath, []byte{}, 0644)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	wantData, err := ioutil.ReadFile("test_data/host_info.json")
-	assert.NilError(t, err)
-	assert.NilError(t, writeHostInfoFile(tmpPath, testHostInfo))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, writeHostInfoFile(tmpPath, testHostInfo), should.ErrLike(nil))
 	gotData, err := ioutil.ReadFile(tmpPath)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	if diff := cmp.Diff(wantData, gotData); diff != "" {
 		t.Fatalf("unexpected diff (%s)", diff)
 	}
@@ -92,7 +90,7 @@ func TestProvisionURLToPkgStagingURL(t *testing.T) {
 	}
 	gotPkgStagingURL, err := convertToPkgStagingURL(
 		rawProvisionURL, "nami-release/R91-13894.0.0")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	diff := cmp.Diff(wantPkgStagingURL, gotPkgStagingURL)
 	if diff != "" {
 		t.Fatalf("unexpected diff (%s)", diff)

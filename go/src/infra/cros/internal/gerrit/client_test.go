@@ -10,7 +10,6 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
-	"reflect"
 	"strings"
 	"testing"
 
@@ -19,8 +18,9 @@ import (
 	gitpb "go.chromium.org/luci/common/proto/git"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/common/proto/gitiles/mock_gitiles"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/shared"
 )
 
@@ -55,22 +55,22 @@ func testDownloadFileFromGitilesSetUp(t *testing.T) Client {
 func TestDownloadFileFromGitiles(t *testing.T) {
 	gc := testDownloadFileFromGitilesSetUp(t)
 	contents, err := gc.DownloadFileFromGitiles(context.Background(), "host", "chromeos/foo", "HEAD", "bar.xml", shared.NoRetryOpts)
-	assert.NilError(t, err)
-	assert.StringsEqual(t, contents, "foobar!")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, contents, should.Equal("foobar!"))
 }
 
 func TestDownloadFileFromGitilesToPath(t *testing.T) {
 	tmpDir, err := ioutil.TempDir("", "TestDownlaodFileFromGitilesToPath")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	outputPath := filepath.Join(tmpDir, "output")
 
 	gc := testDownloadFileFromGitilesSetUp(t)
 	err = gc.DownloadFileFromGitilesToPath(context.Background(), "host", "chromeos/foo", "HEAD", "bar.xml", outputPath, shared.NoRetryOpts)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	got, err := ioutil.ReadFile(outputPath)
-	assert.NilError(t, err)
-	assert.StringsEqual(t, "foobar!", string(got))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, "foobar!", should.Equal(string(got)))
 }
 
 func TestFetchFilesFromGitiles_success(t *testing.T) {
@@ -263,9 +263,9 @@ func TestBranches(t *testing.T) {
 	}
 	m, err := gc.Branches(context.Background(), host, project)
 
-	assert.NilError(t, err)
-	assert.StringsEqual(t, m["refs/heads/foo"], "deadbeef")
-	assert.StringsEqual(t, m["refs/heads/bar"], "beefcafe")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, m["refs/heads/foo"], should.Equal("deadbeef"))
+	assert.That(t, m["refs/heads/bar"], should.Equal("beefcafe"))
 }
 func TestProjects(t *testing.T) {
 	ctl := gomock.NewController(t)
@@ -290,8 +290,8 @@ func TestProjects(t *testing.T) {
 	}
 	got, err := gc.Projects(context.Background(), host)
 
-	assert.NilError(t, err)
-	assert.Assert(t, reflect.DeepEqual(got, projects))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, got, should.Match(projects))
 }
 
 func TestList(t *testing.T) {
@@ -324,8 +324,8 @@ func TestList(t *testing.T) {
 	}
 	got, err := gc.ListFiles(context.Background(), host, "project", "main", "path/to/files")
 
-	assert.NilError(t, err)
-	assert.Assert(t, reflect.DeepEqual(got, files))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, got, should.Match(files))
 }
 
 const logJSON = `)]}'
@@ -372,7 +372,7 @@ func TestGetFileLog(t *testing.T) {
 	commits, err := gc.GetFileLog(ctx,
 		strings.TrimPrefix(server.URL, "http://"), "chromiumos/foo",
 		"refs/heads/branch", "path/to/file")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	expectedCommits := []Commit{
 		{
@@ -392,7 +392,7 @@ func TestGetFileLog(t *testing.T) {
 			Message: "commit message\n\nfoo",
 		},
 	}
-	assert.Assert(t, reflect.DeepEqual(commits, expectedCommits))
+	assert.That(t, commits, should.Match(expectedCommits))
 }
 
 const relatedChangeJSON = `)]}'
@@ -425,7 +425,7 @@ func TestGetRelatedChanges(t *testing.T) {
 		}
 		w.WriteHeader(http.StatusOK)
 		_, err := w.Write([]byte(relatedChangeJSON))
-		assert.NilError(t, err)
+		assert.That(t, err, should.ErrLike(nil))
 	}))
 	defer server.Close()
 
@@ -435,8 +435,8 @@ func TestGetRelatedChanges(t *testing.T) {
 		authedClient: &http.Client{},
 	}
 	changes, err := gc.GetRelatedChanges(ctx, server.URL, 4279218)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	expectedChanges := []Change{{ChangeNumber: 4279218, RevisionNumber: 1, Project: "chromiumos/third_party/kernel"}, {ChangeNumber: 4279217, RevisionNumber: 1, Project: "chromiumos/third_party/kernel"}}
-	assert.Assert(t, reflect.DeepEqual(changes, expectedChanges))
+	assert.That(t, changes, should.Match(expectedChanges))
 }

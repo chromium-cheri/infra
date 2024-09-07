@@ -9,10 +9,11 @@ import (
 	"io/ioutil"
 	"os"
 	"path/filepath"
-	"reflect"
 	"testing"
 
-	"infra/cros/internal/assert"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
+
 	"infra/cros/internal/cmd"
 	"infra/cros/internal/git"
 	"infra/cros/internal/manifestutil"
@@ -63,7 +64,7 @@ func TestRepairManifest_success(t *testing.T) {
 	err := xml.Unmarshal([]byte(originalManifest), &c.WorkingManifest)
 	c.WorkingManifest.ResolveImplicitLinks()
 
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Mock out loadManifestFromFile
 	loadManifestFromFileRaw = func(path string) ([]byte, error) {
@@ -74,24 +75,24 @@ func TestRepairManifest_success(t *testing.T) {
 	}
 
 	manifestRaw, err := c.repairManifest(manifestRepo, "fake_path", branchPathMap)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	manifest := repo.Manifest{}
-	assert.NilError(t, xml.Unmarshal(manifestRaw, &manifest))
+	assert.That(t, xml.Unmarshal(manifestRaw, &manifest), should.ErrLike(nil))
 	// repairManifest deletes revision attr on <default>
-	assert.StringsEqual(t, manifest.Default.Revision, "")
+	assert.That(t, manifest.Default.Revision, should.Equal(""))
 	// repairManifest deletes revision attr on <remote>
 	for _, remote := range manifest.Remotes {
-		assert.StringsEqual(t, remote.Revision, "")
+		assert.That(t, remote.Revision, should.Equal(""))
 	}
 	// repairManifest properly sets revision on branched projects.
-	assert.StringsEqual(t, manifest.Projects[0].Revision, "refs/heads/branch")
-	assert.StringsEqual(t, manifest.Projects[1].Revision, "refs/heads/branch")
+	assert.That(t, manifest.Projects[0].Revision, should.Equal("refs/heads/branch"))
+	assert.That(t, manifest.Projects[1].Revision, should.Equal("refs/heads/branch"))
 	// repairManifest properly sets revision on pinned projects.
-	assert.StringsEqual(t, manifest.Projects[2].Revision, "123")
+	assert.That(t, manifest.Projects[2].Revision, should.Equal("123"))
 	// repairManifest properly sets revision on ToT projects.
-	assert.StringsEqual(t, manifest.Projects[3].Revision, "refs/heads/default")
-	assert.StringsEqual(t, manifest.Projects[4].Revision, "refs/heads/tot")
+	assert.That(t, manifest.Projects[3].Revision, should.Equal("refs/heads/default"))
+	assert.That(t, manifest.Projects[4].Revision, should.Equal("refs/heads/tot"))
 
 	// Check that manifest is otherwise unmodified.
 	expectedManifest := `
@@ -120,7 +121,7 @@ func TestRepairManifest_success(t *testing.T) {
 	 	</project>
 	 </manifest>
 	`
-	assert.StringsEqual(t, string(manifestRaw), expectedManifest)
+	assert.That(t, string(manifestRaw), should.Equal(expectedManifest))
 }
 
 func TestRepairManifestsOnDisk(t *testing.T) {
@@ -168,7 +169,7 @@ func TestRepairManifestsOnDisk(t *testing.T) {
 	tmpDir := "manifestrepotest_tmp_dir"
 	tmpDir, err := ioutil.TempDir("", tmpDir)
 	defer os.RemoveAll(tmpDir)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	manifests := make(map[string]*repo.Manifest)
 	manifests["default.xml"] = &defaultManifest
@@ -192,7 +193,7 @@ func TestRepairManifestsOnDisk(t *testing.T) {
 		// Write manifest.
 		path := filepath.Join(tmpDir, manifestName)
 		manifestPath[manifestName] = path
-		assert.NilError(t, manifest.Write(path))
+		assert.That(t, manifest.Write(path), should.ErrLike(nil))
 	}
 
 	fooProject := fullManifest.Projects[0]
@@ -204,20 +205,17 @@ func TestRepairManifestsOnDisk(t *testing.T) {
 		WorkingManifest: fullManifest,
 	}
 	err = c.RepairManifestsOnDisk(manifestRepo, branchMap)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	// Read repaired manifests from disk, check expectations.
 	defaultManifestMap, err := manifestutil.LoadManifestTreeFromFile(manifestPath["default.xml"])
 
-	assert.NilError(t, err)
-	assert.Assert(t,
-		reflect.DeepEqual(expectedFullManifest, *defaultManifestMap["full.xml"]))
-	assert.Assert(t,
-		reflect.DeepEqual(defaultManifest, *defaultManifestMap["default.xml"]))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, expectedFullManifest, should.Match(*defaultManifestMap["full.xml"]))
+	assert.That(t, defaultManifest, should.Match(*defaultManifestMap["default.xml"]))
 
 	officialManifestMap, err := manifestutil.LoadManifestTreeFromFile(manifestPath["official.xml"])
-	assert.NilError(t, err)
-	assert.Assert(t,
-		reflect.DeepEqual(officialManifest, *officialManifestMap["official.xml"]))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, officialManifest, should.Match(*officialManifestMap["official.xml"]))
 
 	git.CommandRunnerImpl = cmd.RealCommandRunner{}
 }

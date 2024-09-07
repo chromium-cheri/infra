@@ -13,8 +13,9 @@ import (
 	"testing"
 
 	lgerrit "go.chromium.org/luci/common/api/gerrit"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/gerrit"
 	"infra/cros/internal/repo"
 	rh "infra/cros/internal/repoharness"
@@ -84,7 +85,7 @@ func (f *fakeFirestoreClient) writeFirestoreData(_ context.Context, branch strin
 	if !ok {
 		f.t.Fatalf("unexpected call to writeFirestoreData for branch %s", branch)
 	}
-	assert.Assert(f.t, reflect.DeepEqual(expected, bm))
+	assert.That(f.t, bm, should.Match(expected))
 }
 
 func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject, *fakeFirestoreClient, gerrit.Client) {
@@ -106,7 +107,7 @@ func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject, *fakeFirestoreClien
 	}
 	harness := &rh.RepoHarness{}
 	err := harness.Initialize(config)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	remoteManifestProject := rh.GetRemoteProject(config.Manifest.Projects[0])
 	// foo and bar
@@ -127,25 +128,25 @@ func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject, *fakeFirestoreClien
 		// Create appropriate branches and files in our sentinel repository,
 		// manifest-internal.
 		if branch != "main" {
-			assert.NilError(t, harness.CreateRemoteRef(remoteManifestProject, branch, ""))
+			assert.That(t, harness.CreateRemoteRef(remoteManifestProject, branch, ""), should.ErrLike(nil))
 		}
 		referenceManifest := rh.File{
 			Name:     "default.xml",
 			Contents: []byte(fmt.Sprintf(referenceManifestXML, branch, fetchLocation)),
 		}
 		branchSHAs[branch], err = harness.AddFile(remoteManifestProject, branch, referenceManifest)
-		assert.NilError(t, err)
+		assert.That(t, err, should.ErrLike(nil))
 
 		for _, project := range projects {
 			remoteProject := rh.GetRemoteProject(project)
 			// Create corresponding branches in project directories.
 			if branch != "main" {
-				assert.NilError(t, harness.CreateRemoteRef(remoteProject, branch, ""))
+				assert.That(t, harness.CreateRemoteRef(remoteProject, branch, ""), should.ErrLike(nil))
 			}
 			// Create local_manifest.xml files in appropriate branches.
 			if branch != ignoreBranch {
 				_, err = harness.AddFile(remoteProject, branch, localManifestFile)
-				assert.NilError(t, err)
+				assert.That(t, err, should.ErrLike(nil))
 			}
 		}
 	}
@@ -206,7 +207,7 @@ func TestBranchLocalManifests(t *testing.T) {
 	defer harness.Teardown()
 
 	checkout, err := harness.Checkout(remoteManifestProject, "main", "default.xml")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	ctx := context.Background()
 	b := localManifestBrancher{
@@ -216,7 +217,7 @@ func TestBranchLocalManifests(t *testing.T) {
 		push:                 true,
 		workerCount:          2,
 	}
-	assert.NilError(t, b.BranchLocalManifests(ctx, fsClient, gerritClient))
+	assert.That(t, b.BranchLocalManifests(ctx, fsClient, gerritClient), should.ErrLike(nil))
 
 	checkBranches := map[string]bool{
 		"release-R90-13816.B": true,
@@ -230,11 +231,11 @@ func TestBranchLocalManifests(t *testing.T) {
 		}
 
 		project, err := manifest.GetProjectByName("foo")
-		assert.NilError(t, err)
+		assert.That(t, err, should.ErrLike(nil))
 
 		localManifest, err := harness.ReadCheckoutFile(
 			project, branch, "local_manifest.xml")
-		assert.NilError(t, err)
+		assert.That(t, err, should.ErrLike(nil))
 
 		var expected string
 		if branched, ok := checkBranches[branch]; branched && ok {
@@ -242,7 +243,7 @@ func TestBranchLocalManifests(t *testing.T) {
 		} else {
 			expected = fmt.Sprintf(localManifestXML, "main")
 		}
-		assert.StringsEqual(t, string(localManifest), expected)
+		assert.That(t, string(localManifest), should.Equal(expected))
 	}
 }
 
@@ -251,10 +252,10 @@ func TestBranchLocalManifestsDryRun(t *testing.T) {
 	r, remoteManifestProject, fsClient, gerritClient := setUp(t)
 	defer r.Teardown()
 
-	assert.NilError(t, r.SnapshotRemotes())
+	assert.That(t, r.SnapshotRemotes(), should.ErrLike(nil))
 
 	checkout, err := r.Checkout(remoteManifestProject, "main", "default.xml")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	ctx := context.Background()
 	b := localManifestBrancher{
@@ -264,8 +265,8 @@ func TestBranchLocalManifestsDryRun(t *testing.T) {
 		push:                 false,
 		workerCount:          1,
 	}
-	assert.NilError(t, b.BranchLocalManifests(ctx, fsClient, gerritClient))
-	assert.NilError(t, r.AssertNoRemoteDiff())
+	assert.That(t, b.BranchLocalManifests(ctx, fsClient, gerritClient), should.ErrLike(nil))
+	assert.That(t, r.AssertNoRemoteDiff(), should.ErrLike(nil))
 }
 
 func TestBranchLocalManifests_specificBranches(t *testing.T) {
@@ -275,7 +276,7 @@ func TestBranchLocalManifests_specificBranches(t *testing.T) {
 
 	branch := "stabilize-13851.B"
 	checkout, err := harness.Checkout(remoteManifestProject, branch, "default.xml")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	ctx := context.Background()
 	b := localManifestBrancher{
@@ -285,16 +286,16 @@ func TestBranchLocalManifests_specificBranches(t *testing.T) {
 		push:                 true,
 		workerCount:          2,
 	}
-	assert.NilError(t, b.BranchLocalManifests(ctx, fsClient, gerritClient))
+	assert.That(t, b.BranchLocalManifests(ctx, fsClient, gerritClient), should.ErrLike(nil))
 
 	manifest := harness.Manifest()
 	project, err := manifest.GetProjectByName("foo")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	localManifest, err := harness.ReadCheckoutFile(
 		project, branch, "local_manifest.xml")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	expected := fmt.Sprintf(localManifestXML, branch)
-	assert.StringsEqual(t, string(localManifest), expected)
+	assert.That(t, string(localManifest), should.Equal(expected))
 }

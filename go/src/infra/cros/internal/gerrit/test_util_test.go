@@ -6,9 +6,10 @@ package gerrit
 import (
 	"testing"
 
-	gitilespb "go.chromium.org/luci/common/proto/gitiles"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/internal/assert"
+	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 )
 
 func TestDownloadFileRequestMatcher(t *testing.T) {
@@ -29,8 +30,8 @@ func TestDownloadFileRequestMatcher(t *testing.T) {
 		Path:       "bar",
 		Committish: "HEAD^1",
 	}
-	assert.Assert(t, matcher.Matches(a))
-	assert.Assert(t, !matcher.Matches(b))
+	assert.That(t, matcher.Matches(a), should.BeTrue)
+	assert.That(t, !matcher.Matches(b), should.BeTrue)
 }
 func TestRefsRequestMatcher(t *testing.T) {
 	req := &gitilespb.RefsRequest{
@@ -46,8 +47,8 @@ func TestRefsRequestMatcher(t *testing.T) {
 	b := &gitilespb.RefsRequest{
 		Project: "chromeos/manifest-versions",
 	}
-	assert.Assert(t, matcher.Matches(a))
-	assert.Assert(t, !matcher.Matches(b))
+	assert.That(t, matcher.Matches(a), should.BeTrue)
+	assert.That(t, !matcher.Matches(b), should.BeTrue)
 }
 
 func TestListFilesRequestMatcher(t *testing.T) {
@@ -67,6 +68,6 @@ func TestListFilesRequestMatcher(t *testing.T) {
 		Project:    "chromeos/manifest-versions",
 		Committish: "refs/heads",
 	}
-	assert.Assert(t, matcher.Matches(a))
-	assert.Assert(t, !matcher.Matches(b))
+	assert.That(t, matcher.Matches(a), should.BeTrue)
+	assert.That(t, !matcher.Matches(b), should.BeTrue)
 }

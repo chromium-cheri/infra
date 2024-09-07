@@ -14,6 +14,8 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	dut_api "go.chromium.org/chromiumos/config/go/test/lab/api"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
 	"infra/cros/cmd/common_lib/common"
 )
@@ -480,14 +482,8 @@ func TestAssignHardware(t *testing.T) {
 		{"1"},
 	}
 
-	if !reflect.DeepEqual(solverData.finalAssignments[selectedDevice], expected1) {
-		t.Fatalf("incorrect hw assignments1")
-	}
-
-	if !reflect.DeepEqual(solverData.finalAssignments[selectedDevice2], expected2) {
-		t.Fatalf("incorrect hw assignments2")
-	}
-
+	assert.That(t, solverData.finalAssignments[selectedDevice], should.Match(expected1))
+	assert.That(t, solverData.finalAssignments[selectedDevice2], should.Match(expected2))
 }
 
 // TODO; once HWRequirements is deprecated; remove this test.
@@ -1248,16 +1244,8 @@ func TestOldFlattenEqMap(t *testing.T) {
 		if !ok {
 			t.Fatalf("class missing from lookup map")
 		}
-		found := false
-
-		for _, given := range []*api.SwarmingDefinition{SwarmingDef0, SwarmingDef1, SwarmingDef2} {
-			if reflect.DeepEqual(value.oldReq.HwDefinition[0], given) {
-				found = true
-			}
-		}
-		if !found {
-			t.Fatalf("HW definition missing from flattened eq map")
-		}
+		assert.That(t, []*api.SwarmingDefinition{SwarmingDef0, SwarmingDef1, SwarmingDef2},
+			should.ContainMatch(value.oldReq.HwDefinition[0]))
 	}
 
 	// Test a third class properly flattens into the first class, but not the second
@@ -1285,16 +1273,9 @@ func TestOldFlattenEqMap(t *testing.T) {
 		if !ok {
 			t.Fatalf("class missing from lookup map")
 		}
-		found := false
 
-		for _, given := range []*api.SwarmingDefinition{SwarmingDef0, SwarmingDef1, SwarmingDef2, SwarmingDef3} {
-			if reflect.DeepEqual(value.oldReq.HwDefinition[0], given) {
-				found = true
-			}
-		}
-		if !found {
-			t.Fatalf("HW definition missing from flattened eq map")
-		}
+		assert.That(t, []*api.SwarmingDefinition{SwarmingDef0, SwarmingDef1, SwarmingDef2, SwarmingDef3},
+			should.ContainMatch(value.oldReq.HwDefinition[0]))
 	}
 
 }
@@ -1310,16 +1291,8 @@ func TestFlattenEqMap(t *testing.T) {
 			if !ok {
 				t.Fatalf("class missing from lookup map")
 			}
-			found := false
 
-			for _, given := range truth {
-				if reflect.DeepEqual(value.req.SchedulingUnits[0].PrimaryTarget.SwarmingDef, given) {
-					found = true
-				}
-			}
-			if !found {
-				t.Fatalf("HW definition missing from flattened eq map")
-			}
+			assert.That(t, truth, should.ContainMatch(value.req.SchedulingUnits[0].PrimaryTarget.SwarmingDef))
 		}
 	}
 
@@ -1492,16 +1465,12 @@ func TestAddBoardModelToDims(t *testing.T) {
 	dims := []string{"one"}
 	expected := []string{"one", "label-board:foo", "label-model:bar"}
 	dims = append(dims, common.GetBoardModelDims(vars.HwDef001SU)...)
-	if !reflect.DeepEqual(dims, expected) {
-		t.Fatalf("mismatch. Expected %s got %s", dims, expected)
-	}
+	assert.That(t, dims, should.Match(expected))
 
 	newDims := []string{"ready"}
 	newDims = append(newDims, common.GetBoardModelDims(vars.HwDef001SUWHW1Companion)...)
 	expected = []string{"ready", "label-board:foo", "label-model:bar", "label-board:foo_2", "label-model:bar_2"}
-	if !reflect.DeepEqual(newDims, expected) {
-		t.Fatalf("mismatch. Expected %s got %s", expected, newDims)
-	}
+	assert.That(t, newDims, should.Match(expected))
 }
 
 // TODO; once HWRequirements is deprecated; remove `target`

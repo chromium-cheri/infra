@@ -12,8 +12,6 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
-
-	"infra/cros/internal/assert"
 )
 
 func TestFindInPathParents(t *testing.T) {
@@ -25,59 +23,59 @@ func TestFindInPathParents(t *testing.T) {
 
 	// FindInPathParents finds test_data/a/b/hello.txt.
 	res = FindInPathParents(target_path, start_path, end_path, PathExists)
-	assert.Assert(t, strings.HasSuffix(res, "test_data/a/b/hello.txt"))
+	assert.That(t, strings.HasSuffix(res, "test_data/a/b/hello.txt"), should.BeTrue)
 	// FindInPathParents finds test_data/a/b/hello.txt when given a filepath
 	// as a starting path.
 
 	full_path := "test_data/a/b/hello.txt"
 	res = FindInPathParents(target_path, full_path, end_path, PathExists)
-	assert.Assert(t, strings.HasSuffix(res, "test_data/a/b/hello.txt"))
+	assert.That(t, strings.HasSuffix(res, "test_data/a/b/hello.txt"), should.BeTrue)
 
 	// FileInPathParents does not find test_data/a/b/hello.txt when passed
 	// DirExists (which checks for directories)
 	res = FindInPathParents(target_path, start_path, end_path, DirExists)
-	assert.StringsEqual(t, res, "")
+	assert.That(t, res, should.Equal(""))
 
 	// FileInPathParents finds directory test_data/a/b/my_dir.
 	target_path = "my_dir"
 	res = FindInPathParents(target_path, start_path, end_path, DirExists)
-	assert.Assert(t, strings.HasSuffix(res, "test_data/a/b/my_dir"))
+	assert.That(t, strings.HasSuffix(res, "test_data/a/b/my_dir"), should.BeTrue)
 
 	// FileInPathParents finds file goodbye.txt with path my_dir/goodbye.txt.
 	target_path = "my_dir/goodbye.txt"
 	res = FindInPathParents(target_path, start_path, end_path, PathExists)
-	assert.Assert(t, strings.HasSuffix(res, "test_data/a/b/my_dir/goodbye.txt"))
+	assert.That(t, strings.HasSuffix(res, "test_data/a/b/my_dir/goodbye.txt"), should.BeTrue)
 
 	// FileInPathParents does not find file goodbye.txt because the path
 	// does not exist off of any parent directory of start_path.
 	target_path = "goodbye.txt"
 	res = FindInPathParents(target_path, start_path, end_path, PathExists)
-	assert.StringsEqual(t, res, "")
+	assert.That(t, res, should.Equal(""))
 
 	// FindInPathParents does not find foo.txt because it stops looking at
 	// end_path.
 	target_path = "foo.txt"
 	res = FindInPathParents(target_path, start_path, end_path, PathExists)
-	assert.Assert(t, strings.HasSuffix(res, "test_data/a/foo.txt"))
+	assert.That(t, strings.HasSuffix(res, "test_data/a/foo.txt"), should.BeTrue)
 	res = FindInPathParents(target_path, start_path, "test_data/a/b", PathExists)
-	assert.StringsEqual(t, res, "")
+	assert.That(t, res, should.Equal(""))
 }
 
 func TestResolveHomeRelPath(t *testing.T) {
 	usr, err := user.Current()
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	got, err := ResolveHomeRelPath("~")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, got, usr.HomeDir)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, got, should.Equal(usr.HomeDir))
 
 	got, err = ResolveHomeRelPath("~/foo")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, got, filepath.Join(usr.HomeDir, "foo"))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, got, should.Equal(filepath.Join(usr.HomeDir, "foo")))
 
 	got, err = ResolveHomeRelPath("foo/~/foo")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, got, "foo/~/foo")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, got, should.Equal("foo/~/foo"))
 }
 
 func TestRecursiveChmod(t *testing.T) {

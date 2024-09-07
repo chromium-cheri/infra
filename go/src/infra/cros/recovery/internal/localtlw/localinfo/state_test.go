@@ -5,8 +5,10 @@
 package localinfo
 
 import (
-	"reflect"
 	"testing"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 // Test that Dumping and Loading a localDUTState struct returns an identical struct.
@@ -30,9 +32,7 @@ func TestMarshalAndUnmarshal(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Error unmarshal data: %s", err)
 	}
-	if !reflect.DeepEqual(got, lds) {
-		t.Errorf("Got %v, expected %v", got, lds)
-	}
+	assert.That(t, got, should.Match(lds))
 }
 
 // Test that Dumping and Loading a localDutState struct that has empty map values for both
@@ -52,7 +52,5 @@ func TestMarshalAndUnmarshalEmptyValue(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Error unmarshal data: %s", err)
 	}
-	if !reflect.DeepEqual(got, lds) {
-		t.Errorf("Got %v, expected %v", got, lds)
-	}
+	assert.That(t, got, should.Match(lds))
 }

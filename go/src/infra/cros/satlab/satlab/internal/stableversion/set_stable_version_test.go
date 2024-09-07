@@ -9,10 +9,12 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"reflect"
 	"testing"
 
 	"infra/cros/recovery/models"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 // TestWriteLocalStableVersion tests stable version file creation
@@ -53,9 +55,7 @@ func TestWriteLocalStableVersion(t *testing.T) {
 	rv2 := &models.RecoveryVersion{}
 	_ = json.Unmarshal([]byte(savedRecoveryVersion), rv2)
 
-	if !reflect.DeepEqual(rv, rv2) {
-		t.Errorf("Recovery version saved incorrectly")
-	}
+	assert.That(t, rv, should.Match(rv2))
 }
 
 func TestValidateBoardModelArgs(t *testing.T) {

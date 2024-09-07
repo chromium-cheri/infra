@@ -6,7 +6,8 @@ package try
 import (
 	"testing"
 
-	"infra/cros/internal/assert"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestValidate_tryRunBase(t *testing.T) {
@@ -16,7 +17,7 @@ func TestValidate_tryRunBase(t *testing.T) {
 		patches:    []string{"crrev.com/c/1234567"},
 	}
 	err := r.validate()
-	assert.ErrorContains(t, err, "only supported for staging")
+	assert.That(t, err, should.ErrLike("only supported for staging"))
 
 	r = tryRunBase{
 		branch:     "release-R106.15054.B",
@@ -24,5 +25,5 @@ func TestValidate_tryRunBase(t *testing.T) {
 		patches:    []string{"crrev.com/foo/1234567"},
 	}
 	err = r.validate()
-	assert.ErrorContains(t, err, "invalid patch")
+	assert.That(t, err, should.ErrLike("invalid patch"))
 }

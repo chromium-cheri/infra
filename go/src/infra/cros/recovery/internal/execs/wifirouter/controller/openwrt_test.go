@@ -6,12 +6,13 @@ package controller
 
 import (
 	"context"
-	"reflect"
 	"testing"
 
 	"github.com/google/uuid"
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func randomUUID() string {
@@ -85,9 +86,7 @@ func TestOpenWrtRouterController_selectImageByUUID(t *testing.T) {
 				t.Errorf("SelectImageByUUID() error = %v, wantErr %v", err, tt.wantErr)
 				return
 			}
-			if !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("SelectImageByUUID() got = %v, want %v", got, tt.want)
-			}
+			assert.That(t, got, should.Match(tt.want))
 		})
 	}
 }
@@ -140,9 +139,7 @@ func TestOpenWrtRouterController_selectCurrentImage(t *testing.T) {
 				t.Errorf("SelectCurrentImage() error = %v, wantErr %v", err, tt.wantErr)
 				return
 			}
-			if !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("SelectCurrentImage() got = %v, want %v", got, tt.want)
-			}
+			assert.That(t, got, should.Match(tt.want))
 		})
 	}
 }
@@ -195,9 +192,7 @@ func TestOpenWrtRouterController_selectNextImage(t *testing.T) {
 				t.Errorf("SelectNextImage() error = %v, wantErr %v", err, tt.wantErr)
 				return
 			}
-			if !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("SelectNextImage() got = %v, want %v", got, tt.want)
-			}
+			assert.That(t, got, should.Match(tt.want))
 		})
 	}
 }
@@ -323,9 +318,7 @@ func TestOpenWrtRouterController_selectImageByCrosReleaseVersion(t *testing.T) {
 				t.Errorf("SelectImageByCrosReleaseVersion() error = %v, wantErr %v", err, tt.wantErr)
 				return
 			}
-			if !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("SelectImageByCrosReleaseVersion() got = %v, want %v", got, tt.want)
-			}
+			assert.That(t, got, should.Match(tt.want))
 		})
 	}
 }
@@ -457,9 +450,7 @@ func TestOpenWrtRouterController_selectImageForDut(t *testing.T) {
 				t.Errorf("SelectImageForDut() error = %v, wantErr %v", err, tt.wantErr)
 				return
 			}
-			if !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("SelectImageForDut() got = %v, want %v", got, tt.want)
-			}
+			assert.That(t, got, should.Match(tt.want))
 		})
 	}
 }

@@ -5,8 +5,10 @@
 package dutprep
 
 import (
-	"reflect"
 	"testing"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestSortActions(t *testing.T) {
@@ -29,9 +31,6 @@ func TestSortActions(t *testing.T) {
 	}
 
 	for _, c := range cases {
-		got := SortActions(c.in)
-		if !reflect.DeepEqual(got, c.want) {
-			t.Errorf("Incorrect SortActions(%v): got %v, want %v", c.in, got, c.want)
-		}
+		assert.That(t, SortActions(c.in), should.Match(c.want))
 	}
 }

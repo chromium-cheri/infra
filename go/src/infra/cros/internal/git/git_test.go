@@ -9,14 +9,14 @@ import (
 	"fmt"
 	"io/ioutil"
 	"path/filepath"
-	"reflect"
 	"regexp"
 	"strings"
 	"testing"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
-	"infra/cros/internal/util"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestRunGit_success(t *testing.T) {
@@ -27,44 +27,46 @@ func TestRunGit_success(t *testing.T) {
 	}
 
 	output, err := RunGit("myrepo", []string{"log"})
-	assert.NilError(t, err)
-	assert.StringsEqual(t, output.Stdout, "success")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, output.Stdout, should.Equal("success"))
 }
 
 func TestRunGit_error(t *testing.T) {
+	fe := errors.New("failed to run log")
+
 	CommandRunnerImpl = cmd.FakeCommandRunner{
 		ExpectedDir: "myrepo",
 		ExpectedCmd: []string{"git", "log"},
 		Stdout:      "I don't feel so go--",
 		Stderr:      "sudden death",
 		FailCommand: true,
-		FailError:   errors.New("failed to run log"),
+		FailError:   fe,
 	}
 
 	output, err := RunGit("myrepo", []string{"log"})
-	assert.Assert(t, err != nil)
-	assert.StringsEqual(t, output.Stderr, "sudden death")
+	assert.That(t, err, should.ErrLike(fe))
+	assert.That(t, output.Stderr, should.Equal("sudden death"))
 }
 
 func TestStripRefsHead(t *testing.T) {
-	assert.StringsEqual(t, StripRefsHead("refs/heads/foo"), "foo")
-	assert.StringsEqual(t, StripRefsHead("foo"), "foo")
+	assert.That(t, StripRefsHead("refs/heads/foo"), should.Equal("foo"))
+	assert.That(t, StripRefsHead("foo"), should.Equal("foo"))
 }
 
 func TestStripRefs(t *testing.T) {
-	assert.StringsEqual(t, StripRefs("refs/remotes/origin/foo"), "foo")
-	assert.StringsEqual(t, StripRefs("refs/heads/foo"), "foo")
-	assert.StringsEqual(t, StripRefs("foo"), "foo")
+	assert.That(t, StripRefs("refs/remotes/origin/foo"), should.Equal("foo"))
+	assert.That(t, StripRefs("refs/heads/foo"), should.Equal("foo"))
+	assert.That(t, StripRefs("foo"), should.Equal("foo"))
 }
 
 func TestNormalizeRef(t *testing.T) {
-	assert.StringsEqual(t, NormalizeRef("refs/heads/foo"), "refs/heads/foo")
-	assert.StringsEqual(t, NormalizeRef("foo"), "refs/heads/foo")
+	assert.That(t, NormalizeRef("refs/heads/foo"), should.Equal("refs/heads/foo"))
+	assert.That(t, NormalizeRef("foo"), should.Equal("refs/heads/foo"))
 }
 
 func TestIsSHA(t *testing.T) {
-	assert.Assert(t, IsSHA("4f4fad584e9c2735af5131f15b697376a3327de5"))
-	assert.Assert(t, !IsSHA("refs/heads/master"))
+	assert.That(t, IsSHA("4f4fad584e9c2735af5131f15b697376a3327de5"), should.BeTrue)
+	assert.That(t, !IsSHA("refs/heads/master"), should.BeTrue)
 }
 
 func TestGetCurrentBranch_success(t *testing.T) {
@@ -75,14 +77,14 @@ func TestGetCurrentBranch_success(t *testing.T) {
 		ExpectedDir: fakeGitRepo,
 		Stdout:      fakeGitData,
 	}
-	assert.StringsEqual(t, GetCurrentBranch(fakeGitRepo), "current-branch")
+	assert.That(t, GetCurrentBranch(fakeGitRepo), should.Equal("current-branch"))
 }
 
 func TestGetCurrentBranch_failure(t *testing.T) {
 	CommandRunnerImpl = cmd.FakeCommandRunner{
 		FailCommand: true,
 	}
-	assert.StringsEqual(t, GetCurrentBranch("project"), "")
+	assert.That(t, GetCurrentBranch("project"), should.Equal(""))
 }
 
 func TestMatchBranchName_success(t *testing.T) {
@@ -100,17 +102,13 @@ func TestMatchBranchName_success(t *testing.T) {
 
 	expectedMatches := []string{"refs/heads/foo", "refs/heads/foobar"}
 	branches, err := MatchBranchName(fakeGitRepo, regexp.MustCompile("Foo"))
-	assert.NilError(t, err)
-	if !reflect.DeepEqual(expectedMatches, branches) {
-		t.Fatalf("branches mismatch: got %v, expected %v", branches, expectedMatches)
-	}
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, expectedMatches, should.Match(branches))
 
 	expectedMatches = []string{"refs/heads/foo"}
 	branches, err = MatchBranchName(fakeGitRepo, regexp.MustCompile("Foo$"))
-	assert.NilError(t, err)
-	if !reflect.DeepEqual(expectedMatches, branches) {
-		t.Fatalf("branches mismatch: got %v, expected %v", branches, expectedMatches)
-	}
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, expectedMatches, should.Match(branches))
 }
 
 func TestMatchBranchNameWithNamespace_success(t *testing.T) {
@@ -130,10 +128,8 @@ func TestMatchBranchNameWithNamespace_success(t *testing.T) {
 	pattern := regexp.MustCompile("FOO")
 	namespace := regexp.MustCompile("refs/heads/")
 	branches, err := MatchBranchNameWithNamespace(fakeGitRepo, pattern, namespace)
-	assert.NilError(t, err)
-	if !reflect.DeepEqual(expectedMatches, branches) {
-		t.Fatalf("branches mismatch: got %v, expected %v", branches, expectedMatches)
-	}
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, expectedMatches, should.Match(branches))
 }
 
 func TestGetRepoRevision(t *testing.T) {
@@ -144,8 +140,8 @@ func TestGetRepoRevision(t *testing.T) {
 		Stdout:      sha,
 	}
 	res, err := GetGitRepoRevision("project", "")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, res, sha)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, res, should.Equal(sha))
 }
 
 func TestIsReachable_true(t *testing.T) {
@@ -159,8 +155,8 @@ func TestIsReachable_true(t *testing.T) {
 	}
 
 	ok, err := IsReachable(fakeGitRepo, toRef, fromRef)
-	assert.NilError(t, err)
-	assert.Assert(t, ok)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, ok, should.BeTrue)
 }
 
 func TestIsReachable_false(t *testing.T) {
@@ -176,22 +172,22 @@ func TestIsReachable_false(t *testing.T) {
 	}
 
 	ok, err := IsReachable(fakeGitRepo, toRef, fromRef)
-	assert.NilError(t, err)
-	assert.Assert(t, !ok)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, ok, should.BeFalse)
 }
 
 func TestIsReachable_self(t *testing.T) {
 	CommandRunnerImpl = cmd.RealCommandRunner{}
 	tmpDir := t.TempDir()
 	// Create repo.
-	assert.NilError(t, Init(tmpDir, false))
+	assert.That(t, Init(tmpDir, false), should.ErrLike(nil))
 	// Make commit.
 	commit, err := CommitEmpty(tmpDir, "empty commit")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	// Check that a SHA is reachable from itself.
 	ok, err := IsReachable(tmpDir, commit, commit)
-	assert.NilError(t, err)
-	assert.Assert(t, ok)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, ok, should.BeTrue)
 }
 
 func TestCreateBranch(t *testing.T) {
@@ -202,7 +198,7 @@ func TestCreateBranch(t *testing.T) {
 		ExpectedDir: fakeGitRepo,
 		ExpectedCmd: []string{"git", "checkout", "-B", branchName},
 	}
-	assert.NilError(t, CreateBranch(fakeGitRepo, branchName))
+	assert.That(t, CreateBranch(fakeGitRepo, branchName), should.ErrLike(nil))
 }
 
 func TestCreateTrackingBranch(t *testing.T) {
@@ -228,7 +224,7 @@ func TestCreateTrackingBranch(t *testing.T) {
 	}
 
 	err := CreateTrackingBranch(fakeGitRepo, branchName, remoteRef)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 }
 
 func TestCommitAll(t *testing.T) {
@@ -254,8 +250,8 @@ func TestCommitAll(t *testing.T) {
 	}
 
 	commit, err := CommitAll(fakeGitRepo, commitMsg)
-	assert.NilError(t, err)
-	assert.StringsEqual(t, commit, "abcde12345")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, commit, should.Equal("abcde12345"))
 }
 
 func TestCommitEmpty(t *testing.T) {
@@ -277,8 +273,8 @@ func TestCommitEmpty(t *testing.T) {
 	}
 
 	commit, err := CommitEmpty(fakeGitRepo, commitMsg)
-	assert.NilError(t, err)
-	assert.StringsEqual(t, commit, "abcde12345")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, commit, should.Equal("abcde12345"))
 }
 
 func TestPushRef(t *testing.T) {
@@ -297,7 +293,7 @@ func TestPushRef(t *testing.T) {
 	}
 
 	err := PushRef(fakeGitRepo, localRef, remoteRef, DryRun(), Force())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 }
 
 func TestInit(t *testing.T) {
@@ -307,7 +303,7 @@ func TestInit(t *testing.T) {
 		ExpectedDir: fakeGitRepo,
 		ExpectedCmd: []string{"git", "init"},
 	}
-	assert.NilError(t, Init(fakeGitRepo, false))
+	assert.That(t, Init(fakeGitRepo, false), should.ErrLike(nil))
 }
 
 func TestInit_bare(t *testing.T) {
@@ -317,7 +313,7 @@ func TestInit_bare(t *testing.T) {
 		ExpectedDir: fakeGitRepo,
 		ExpectedCmd: []string{"git", "init", "--bare"},
 	}
-	assert.NilError(t, Init(fakeGitRepo, true))
+	assert.That(t, Init(fakeGitRepo, true), should.ErrLike(nil))
 }
 
 func TestGetRemotes(t *testing.T) {
@@ -329,8 +325,8 @@ func TestGetRemotes(t *testing.T) {
 		Stdout:      "origin\ncros\n",
 	}
 	remotes, err := GetRemotes(fakeGitRepo)
-	assert.NilError(t, err)
-	assert.StringArrsEqual(t, remotes, []string{"origin", "cros"})
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, remotes, should.Match([]string{"origin", "cros"}))
 }
 
 func TestGetRemoteHostAndProject(t *testing.T) {
@@ -343,9 +339,9 @@ func TestGetRemoteHostAndProject(t *testing.T) {
 	}
 
 	host, project, err := GetRemoteHostAndProject(fakeGitRepo)
-	assert.NilError(t, err)
-	assert.StringsEqual(t, "chromium.googlesource.com", host)
-	assert.StringsEqual(t, "chromiumos/project1", project)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, "chromium.googlesource.com", should.Equal(host))
+	assert.That(t, "chromiumos/project1", should.Equal(project))
 }
 
 func TestGetRemoteHostAndProjectMalformedURL(t *testing.T) {
@@ -358,7 +354,7 @@ func TestGetRemoteHostAndProjectMalformedURL(t *testing.T) {
 	}
 
 	_, _, err := GetRemoteHostAndProject(fakeGitRepo)
-	assert.ErrorContains(t, err, `url "https://badurl" did not match regex`)
+	assert.That(t, err, should.ErrLike(`url "https://badurl" did not match regex`))
 }
 
 func TestGetRepoRelativePath(t *testing.T) {
@@ -371,8 +367,8 @@ func TestGetRepoRelativePath(t *testing.T) {
 	}
 
 	relativePath, err := GetRepoRelativePath(fakeGitRepo, "./test.txt")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, "a/b/test.txt", relativePath)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, "a/b/test.txt", should.Equal(relativePath))
 }
 
 func TestGetRepoRelativePathMissingFile(t *testing.T) {
@@ -386,7 +382,7 @@ func TestGetRepoRelativePathMissingFile(t *testing.T) {
 	}
 
 	_, err := GetRepoRelativePath(fakeGitRepo, "./test.txt")
-	assert.ErrorContains(t, err, "`git ls-files ./test.txt` failed, is ./test.txt part of the index or working tree?")
+	assert.That(t, err, should.ErrLike("`git ls-files ./test.txt` failed, is ./test.txt part of the index or working tree?"))
 }
 
 func TestAddRemote(t *testing.T) {
@@ -398,26 +394,26 @@ func TestAddRemote(t *testing.T) {
 		ExpectedDir: fakeGitRepo,
 		ExpectedCmd: []string{"git", "remote", "add", remoteName, remoteLoc},
 	}
-	assert.NilError(t, AddRemote(fakeGitRepo, remoteName, remoteLoc))
+	assert.That(t, AddRemote(fakeGitRepo, remoteName, remoteLoc), should.ErrLike(nil))
 }
 
 func TestCheckout(t *testing.T) {
 	CommandRunnerImpl = cmd.RealCommandRunner{}
 	tmpDir := t.TempDir()
 	// Create repo.
-	assert.NilError(t, Init(tmpDir, false))
+	assert.That(t, Init(tmpDir, false), should.ErrLike(nil))
 	// Create first branch.
-	assert.NilError(t, CreateBranch(tmpDir, "branch1"))
+	assert.That(t, CreateBranch(tmpDir, "branch1"), should.ErrLike(nil))
 	// In order for the ref to be created, need to commit something.
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(tmpDir, "foo"), []byte("foo"), 0644))
+	assert.That(t, ioutil.WriteFile(filepath.Join(tmpDir, "foo"), []byte("foo"), 0644), should.ErrLike(nil))
 	_, err := CommitAll(tmpDir, "init commit")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	// Create second branch (will switch to this branch).
-	assert.NilError(t, CreateBranch(tmpDir, "branch2"))
+	assert.That(t, CreateBranch(tmpDir, "branch2"), should.ErrLike(nil))
 	// Try checking out a nonexistent branch.
-	assert.ErrorContains(t, Checkout(tmpDir, "branch3"), "did not match any")
+	assert.That(t, Checkout(tmpDir, "branch3"), should.ErrLike("did not match any"))
 	// Try checking out the first branch.
-	assert.NilError(t, Checkout(tmpDir, "branch1"))
+	assert.That(t, Checkout(tmpDir, "branch1"), should.ErrLike(nil))
 }
 
 func TestCherryPick(t *testing.T) {
@@ -425,29 +421,29 @@ func TestCherryPick(t *testing.T) {
 	CommandRunnerImpl = cmd.RealCommandRunner{}
 	tmpDir := t.TempDir()
 	// Create repo.
-	assert.NilError(t, Init(tmpDir, false))
+	assert.That(t, Init(tmpDir, false), should.ErrLike(nil))
 
 	// Create first branch.
-	assert.NilError(t, CreateBranch(tmpDir, "branch1"))
+	assert.That(t, CreateBranch(tmpDir, "branch1"), should.ErrLike(nil))
 
 	// Create two commits on the first branch.
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(tmpDir, "foo"), []byte("foo"), 0644))
+	assert.That(t, ioutil.WriteFile(filepath.Join(tmpDir, "foo"), []byte("foo"), 0644), should.ErrLike(nil))
 	sha1, err := CommitAll(tmpDir, "commit1")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(tmpDir, "bar"), []byte("bar"), 0644))
+	assert.That(t, ioutil.WriteFile(filepath.Join(tmpDir, "bar"), []byte("bar"), 0644), should.ErrLike(nil))
 	sha2, err := CommitAll(tmpDir, "commit2")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Create second branch based off the first commit (will switch to this branch).
-	assert.NilError(t, Checkout(tmpDir, sha1))
-	assert.NilError(t, CreateBranch(tmpDir, "branch2"))
+	assert.That(t, Checkout(tmpDir, sha1), should.ErrLike(nil))
+	assert.That(t, CreateBranch(tmpDir, "branch2"), should.ErrLike(nil))
 
 	// Cherry pick the second commit to the branch.
-	assert.NilError(t, CherryPick(ctx, tmpDir, sha2))
+	assert.That(t, CherryPick(ctx, tmpDir, sha2), should.ErrLike(nil))
 
 	// Cherry picking a non-existent commit returns an error.
-	assert.ErrorContains(t, CherryPick(ctx, tmpDir, "badsha"), "failed to cherry pick: fatal: bad revision 'badsha'")
+	assert.That(t, CherryPick(ctx, tmpDir, "badsha"), should.ErrLike("failed to cherry pick: fatal: bad revision 'badsha'"))
 }
 
 func TestMerge(t *testing.T) {
@@ -455,42 +451,42 @@ func TestMerge(t *testing.T) {
 	CommandRunnerImpl = cmd.RealCommandRunner{}
 	tmpDir := t.TempDir()
 	// Create repo.
-	assert.NilError(t, Init(tmpDir, false))
+	assert.That(t, Init(tmpDir, false), should.ErrLike(nil))
 
 	// Create first branch.
-	assert.NilError(t, CreateBranch(tmpDir, "branch1"))
+	assert.That(t, CreateBranch(tmpDir, "branch1"), should.ErrLike(nil))
 
 	// Create three commits on the first branch.
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(tmpDir, "foo"), []byte("foo"), 0644))
+	assert.That(t, ioutil.WriteFile(filepath.Join(tmpDir, "foo"), []byte("foo"), 0644), should.ErrLike(nil))
 	sha1, err := CommitAll(tmpDir, "commit1")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(tmpDir, "bar"), []byte("bar"), 0644))
+	assert.That(t, ioutil.WriteFile(filepath.Join(tmpDir, "bar"), []byte("bar"), 0644), should.ErrLike(nil))
 	sha2, err := CommitAll(tmpDir, "commit2")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(tmpDir, "baz"), []byte("baz"), 0644))
+	assert.That(t, ioutil.WriteFile(filepath.Join(tmpDir, "baz"), []byte("baz"), 0644), should.ErrLike(nil))
 	sha3, err := CommitAll(tmpDir, "commit3")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Create second branch based off the first commit (will switch to this branch).
-	assert.NilError(t, Checkout(tmpDir, sha1))
-	assert.NilError(t, CreateBranch(tmpDir, "branch2"))
+	assert.That(t, Checkout(tmpDir, sha1), should.ErrLike(nil))
+	assert.That(t, CreateBranch(tmpDir, "branch2"), should.ErrLike(nil))
 
 	// Merge the second commit to the branch.
-	assert.NilError(t, Merge(ctx, tmpDir, sha2))
+	assert.That(t, Merge(ctx, tmpDir, sha2), should.ErrLike(nil))
 
 	// Create a new commit on the second branch that conflicts with the third
 	// commit on the first branch.
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(tmpDir, "baz"), []byte("other"), 0644))
+	assert.That(t, ioutil.WriteFile(filepath.Join(tmpDir, "baz"), []byte("other"), 0644), should.ErrLike(nil))
 	_, err = CommitAll(tmpDir, "commit3 conflict")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Merging commit3 returns an error.
-	assert.ErrorContains(t, Merge(ctx, tmpDir, sha3), "failed to merge")
+	assert.That(t, Merge(ctx, tmpDir, sha3), should.ErrLike("failed to merge"))
 
 	// Abort the merge.
-	assert.NilError(t, MergeAbort(ctx, tmpDir))
+	assert.That(t, MergeAbort(ctx, tmpDir), should.ErrLike(nil))
 }
 
 func TestDeleteBranch_success(t *testing.T) {
@@ -498,19 +494,19 @@ func TestDeleteBranch_success(t *testing.T) {
 	tmpDir := t.TempDir()
 	branchName := "newbranch"
 	// Create repo.
-	assert.NilError(t, Init(tmpDir, false))
+	assert.That(t, Init(tmpDir, false), should.ErrLike(nil))
 	// Create master branch.
-	assert.NilError(t, CreateBranch(tmpDir, "master"))
+	assert.That(t, CreateBranch(tmpDir, "master"), should.ErrLike(nil))
 	// In order for the ref to be created, need to commit something.
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(tmpDir, "foo"), []byte("foo"), 0644))
+	assert.That(t, ioutil.WriteFile(filepath.Join(tmpDir, "foo"), []byte("foo"), 0644), should.ErrLike(nil))
 	_, err := CommitAll(tmpDir, "init commit")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	// Create branch to be deleted.
-	assert.NilError(t, CreateBranch(tmpDir, branchName))
+	assert.That(t, CreateBranch(tmpDir, branchName), should.ErrLike(nil))
 	// Switch back to master.
-	assert.NilError(t, Checkout(tmpDir, "master"))
+	assert.That(t, Checkout(tmpDir, "master"), should.ErrLike(nil))
 	err = DeleteBranch(tmpDir, branchName, true)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 }
 
 func TestDeleteBranch_inBranch(t *testing.T) {
@@ -518,9 +514,9 @@ func TestDeleteBranch_inBranch(t *testing.T) {
 	tmpDir := t.TempDir()
 	branchName := "newbranch"
 	// Create repo.
-	assert.NilError(t, Init(tmpDir, false))
+	assert.That(t, Init(tmpDir, false), should.ErrLike(nil))
 	// Create branch.
-	assert.NilError(t, CreateBranch(tmpDir, branchName))
+	assert.That(t, CreateBranch(tmpDir, branchName), should.ErrLike(nil))
 	err := DeleteBranch(tmpDir, branchName, true)
 	switch {
 	case err == nil:
@@ -537,23 +533,23 @@ func TestDeleteBranch_unmerged(t *testing.T) {
 	tmpDir := t.TempDir()
 	branchName := "newbranch"
 	// Create repo.
-	assert.NilError(t, Init(tmpDir, false))
+	assert.That(t, Init(tmpDir, false), should.ErrLike(nil))
 	// Create master branch.
-	assert.NilError(t, CreateBranch(tmpDir, "master"))
+	assert.That(t, CreateBranch(tmpDir, "master"), should.ErrLike(nil))
 	// In order for the ref to be created, need to commit something.
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(tmpDir, "foo"), []byte("foo"), 0644))
+	assert.That(t, ioutil.WriteFile(filepath.Join(tmpDir, "foo"), []byte("foo"), 0644), should.ErrLike(nil))
 	_, err := CommitAll(tmpDir, "init commit")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	// Create test branch.
-	assert.NilError(t, CreateBranch(tmpDir, branchName))
+	assert.That(t, CreateBranch(tmpDir, branchName), should.ErrLike(nil))
 	// Make a change to branch.
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(tmpDir, "bar"), []byte("bar"), 0644))
+	assert.That(t, ioutil.WriteFile(filepath.Join(tmpDir, "bar"), []byte("bar"), 0644), should.ErrLike(nil))
 	_, err = CommitAll(tmpDir, "init commit")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	// Switch back to master.
-	assert.NilError(t, Checkout(tmpDir, "master"))
+	assert.That(t, Checkout(tmpDir, "master"), should.ErrLike(nil))
 	// Should not be able to delete.
-	assert.ErrorContains(t, DeleteBranch(tmpDir, branchName, false), "fully merged")
+	assert.That(t, DeleteBranch(tmpDir, branchName, false), should.ErrLike("fully merged"))
 }
 
 func TestClone(t *testing.T) {
@@ -564,13 +560,13 @@ func TestClone(t *testing.T) {
 		ExpectedDir: "foo",
 		ExpectedCmd: []string{"git", "clone", remote, "bar"},
 	}
-	assert.NilError(t, Clone(remote, dest))
+	assert.That(t, Clone(remote, dest), should.ErrLike(nil))
 
 	CommandRunnerImpl = cmd.FakeCommandRunner{
 		ExpectedDir: "foo",
 		ExpectedCmd: []string{"git", "clone", remote, "bar", "--depth", "10"},
 	}
-	assert.NilError(t, Clone(remote, dest, Depth(10)))
+	assert.That(t, Clone(remote, dest, Depth(10)), should.ErrLike(nil))
 }
 
 func TestFetch(t *testing.T) {
@@ -582,13 +578,13 @@ func TestFetch(t *testing.T) {
 		ExpectedDir: "foo",
 		ExpectedCmd: []string{"git", "fetch", remote, refspec},
 	}
-	assert.NilError(t, Fetch(gitRepo, remote, refspec))
+	assert.That(t, Fetch(gitRepo, remote, refspec), should.ErrLike(nil))
 
 	CommandRunnerImpl = cmd.FakeCommandRunner{
 		ExpectedDir: "foo",
 		ExpectedCmd: []string{"git", "fetch", remote, refspec, "--depth", "10"},
 	}
-	assert.NilError(t, Fetch(gitRepo, remote, refspec, Depth(10)))
+	assert.That(t, Fetch(gitRepo, remote, refspec, Depth(10)), should.ErrLike(nil))
 }
 
 func TestRemoteBranches(t *testing.T) {
@@ -596,35 +592,37 @@ func TestRemoteBranches(t *testing.T) {
 	local := t.TempDir()
 	remote := t.TempDir()
 	// Create repos.
-	assert.NilError(t, Init(local, false))
-	assert.NilError(t, Init(remote, false))
+	assert.That(t, Init(local, false), should.ErrLike(nil))
+	assert.That(t, Init(remote, false), should.ErrLike(nil))
 	// Create local master branch.
-	assert.NilError(t, CreateBranch(local, "master"))
+	assert.That(t, CreateBranch(local, "master"), should.ErrLike(nil))
 	// In order for the ref to be created, need to commit something.
-	assert.NilError(t, ioutil.WriteFile(filepath.Join(local, "foo"), []byte("foo"), 0644))
+	assert.That(t, ioutil.WriteFile(filepath.Join(local, "foo"), []byte("foo"), 0644), should.ErrLike(nil))
 	_, err := CommitAll(local, "init commit")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	// Add remote.
-	assert.NilError(t, AddRemote(local, "remote", remote))
+	assert.That(t, AddRemote(local, "remote", remote), should.ErrLike(nil))
 	// Create remote branches.
 	remoteRef := RemoteRef{
 		Remote: "remote",
 		Ref:    "foo",
 	}
 
-	assert.NilError(t, PushRef(local, "HEAD", remoteRef, Force()))
+	assert.That(t, PushRef(local, "HEAD", remoteRef, Force()), should.ErrLike(nil))
 	remoteRef.Ref = "bar"
-	assert.NilError(t, PushRef(local, "HEAD", remoteRef, Force()))
+	assert.That(t, PushRef(local, "HEAD", remoteRef, Force()), should.ErrLike(nil))
 
 	branches, err := RemoteBranches(local, "remote")
-	assert.NilError(t, err)
-	assert.Assert(t, util.UnorderedEqual(branches, []string{"foo", "bar"}))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, branches, should.Contain("foo"))
+	assert.That(t, branches, should.Contain("bar"))
+	assert.That(t, len(branches), should.Equal(2))
 	ok, err := RemoteHasBranch(local, "remote", "foo")
-	assert.NilError(t, err)
-	assert.Assert(t, ok)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, ok, should.BeTrue)
 	ok, err = RemoteHasBranch(local, "remote", "baz")
-	assert.NilError(t, err)
-	assert.Assert(t, !ok)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, ok, should.BeFalse)
 }
 
 func TestResolveRemoteSymbolicRef(t *testing.T) {
@@ -636,8 +634,8 @@ func TestResolveRemoteSymbolicRef(t *testing.T) {
 		Stdout:      "ref: refs/heads/main\tHEAD\n5f6803b100bb3cd0f534e96e88c91373e8ed1c44\tHEAD\n",
 	}
 	ref, err := ResolveRemoteSymbolicRef("foo", remote, "HEAD")
-	assert.NilError(t, err)
-	assert.StringsEqual(t, ref, "refs/heads/main")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, ref, should.Equal("refs/heads/main"))
 }
 
 func TestForceOpt(t *testing.T) {
@@ -655,15 +653,15 @@ func TestForceOpt(t *testing.T) {
 		ExpectedCmd: []string{"git", "push", remoteRef.Remote, pushStr, "--force"},
 	}
 
-	assert.NilError(t, PushRef(fakeGitRepo, localRef, remoteRef, Force()))
+	assert.That(t, PushRef(fakeGitRepo, localRef, remoteRef, Force()), should.ErrLike(nil))
 
 	CommandRunnerImpl = cmd.FakeCommandRunner{
 		ExpectedDir: fakeGitRepo,
 		ExpectedCmd: []string{"git", "push", remoteRef.Remote, pushStr},
 	}
 
-	assert.NilError(t, PushRef(fakeGitRepo, localRef, remoteRef, ForceIf(false)))
-	assert.NilError(t, PushRef(fakeGitRepo, localRef, remoteRef))
+	assert.That(t, PushRef(fakeGitRepo, localRef, remoteRef, ForceIf(false)), should.ErrLike(nil))
+	assert.That(t, PushRef(fakeGitRepo, localRef, remoteRef), should.ErrLike(nil))
 }
 
 func TestDryRunOpt(t *testing.T) {
@@ -681,15 +679,15 @@ func TestDryRunOpt(t *testing.T) {
 		ExpectedCmd: []string{"git", "push", remoteRef.Remote, pushStr, "--dry-run"},
 	}
 
-	assert.NilError(t, PushRef(fakeGitRepo, localRef, remoteRef, DryRun()))
+	assert.That(t, PushRef(fakeGitRepo, localRef, remoteRef, DryRun()), should.ErrLike(nil))
 
 	CommandRunnerImpl = cmd.FakeCommandRunner{
 		ExpectedDir: fakeGitRepo,
 		ExpectedCmd: []string{"git", "push", remoteRef.Remote, pushStr},
 	}
 
-	assert.NilError(t, PushRef(fakeGitRepo, localRef, remoteRef, DryRunIf(false)))
-	assert.NilError(t, PushRef(fakeGitRepo, localRef, remoteRef))
+	assert.That(t, PushRef(fakeGitRepo, localRef, remoteRef, DryRunIf(false)), should.ErrLike(nil))
+	assert.That(t, PushRef(fakeGitRepo, localRef, remoteRef), should.ErrLike(nil))
 }
 
 func TestNoTagsOpts(t *testing.T) {
@@ -701,13 +699,13 @@ func TestNoTagsOpts(t *testing.T) {
 		ExpectedDir: "foo",
 		ExpectedCmd: []string{"git", "fetch", remote, refspec},
 	}
-	assert.NilError(t, Fetch(gitRepo, remote, refspec, NoTagsIf(false)))
+	assert.That(t, Fetch(gitRepo, remote, refspec, NoTagsIf(false)), should.ErrLike(nil))
 
 	CommandRunnerImpl = cmd.FakeCommandRunner{
 		ExpectedDir: "foo",
 		ExpectedCmd: []string{"git", "fetch", remote, refspec, "--no-tags"},
 	}
-	assert.NilError(t, Fetch(gitRepo, remote, refspec, NoTags()))
+	assert.That(t, Fetch(gitRepo, remote, refspec, NoTags()), should.ErrLike(nil))
 }
 
 func TestRefs(t *testing.T) {
@@ -728,6 +726,6 @@ func TestRefs(t *testing.T) {
 	}
 
 	refMap, err := Refs("foo")
-	assert.NilError(t, err)
-	assert.Assert(t, reflect.DeepEqual(expectedRefMap, refMap))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, expectedRefMap, should.Match(refMap))
 }

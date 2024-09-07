@@ -3,7 +3,6 @@ package computemapping_test
 import (
 	"context"
 	"errors"
-	"reflect"
 	"sort"
 	"testing"
 	"time"
@@ -13,8 +12,9 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/chromiumos/config/go/test/plan"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
 	"infra/cros/internal/gerrit"
 	"infra/cros/internal/git"
@@ -204,13 +204,7 @@ func TestComputeProjectMappingInfos(t *testing.T) {
 		sort.Strings(expectedAffectedFiles[i])
 		sort.Strings(pmi.AffectedFiles)
 
-		if !reflect.DeepEqual(expectedAffectedFiles[i], pmi.AffectedFiles) {
-			t.Errorf(
-				"computeProjectMappingInfos returned affectedFiles %v, expected %v",
-				pmi.AffectedFiles,
-				expectedAffectedFiles[i],
-			)
-		}
+		assert.That(t, pmi.AffectedFiles, should.Match(expectedAffectedFiles[i]))
 	}
 }
 
@@ -256,7 +250,7 @@ func TestComputeProjectMappingInfosBadDirmd(t *testing.T) {
 		t.Fatalf("expected error from computeProjectMappingInfos(%v)", changeRevs)
 	}
 
-	assert.ErrorContains(t, err, "failed to read DIR_METADATA")
+	assert.That(t, err, should.ErrLike("failed to read DIR_METADATA"))
 }
 
 func TestComputeMergeFailsCherryPickSucceeds(t *testing.T) {
@@ -369,13 +363,7 @@ func TestComputeMergeFailsCherryPickSucceeds(t *testing.T) {
 		sort.Strings(expectedAffectedFiles[i])
 		sort.Strings(pmi.AffectedFiles)
 
-		if !reflect.DeepEqual(expectedAffectedFiles[i], pmi.AffectedFiles) {
-			t.Errorf(
-				"computeProjectMappingInfos returned affectedFiles %v, expected %v",
-				pmi.AffectedFiles,
-				expectedAffectedFiles[i],
-			)
-		}
+		assert.That(t, pmi.AffectedFiles, should.Match(expectedAffectedFiles[i]))
 	}
 }
 
@@ -492,13 +480,7 @@ func TestComputeProjectMappingInfosShallowCloneFails(t *testing.T) {
 			sort.Strings(expectedAffectedFiles[i])
 			sort.Strings(pmi.AffectedFiles)
 
-			if !reflect.DeepEqual(expectedAffectedFiles[i], pmi.AffectedFiles) {
-				t.Errorf(
-					"computeProjectMappingInfos returned affectedFiles %v, expected %v",
-					pmi.AffectedFiles,
-					expectedAffectedFiles[i],
-				)
-			}
+			assert.That(t, pmi.AffectedFiles, should.Match(expectedAffectedFiles[i]))
 		}
 	}
 }

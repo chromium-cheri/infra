@@ -5,8 +5,10 @@
 package cros
 
 import (
-	"reflect"
 	"testing"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func Test_ChromeOSReleaseVersion_String(t *testing.T) {
@@ -186,9 +188,7 @@ func Test_ParseChromeOSReleaseVersion(t *testing.T) {
 				t.Errorf("ParseChromeOSReleaseVersion() error = %v, wantErr %v", err, tt.wantErr)
 				return
 			}
-			if !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("ParseChromeOSReleaseVersion() got = %v, want %v", got, tt.want)
-			}
+			assert.That(t, got, should.Match(tt.want))
 		})
 	}
 }
@@ -275,9 +275,7 @@ func TestParseReleaseVersionFromBuilderPath(t *testing.T) {
 				t.Errorf("ParseReleaseVersionFromBuilderPath() error = %v, wantErr %v", err, tt.wantErr)
 				return
 			}
-			if !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("ParseReleaseVersionFromBuilderPath() got = %v, want %v", got, tt.want)
-			}
+			assert.That(t, got, should.Match(tt.want))
 		})
 	}
 }

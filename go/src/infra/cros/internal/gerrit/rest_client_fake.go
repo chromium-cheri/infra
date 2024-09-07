@@ -9,7 +9,8 @@ import (
 	"io/ioutil"
 	"testing"
 
-	"infra/cros/internal/assert"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 type FakeAPIClient struct {
@@ -37,7 +38,7 @@ func (g *FakeAPIClient) DownloadFileFromGitiles(project, branch, path string) (s
 func (g *FakeAPIClient) DownloadFileFromGitilesToPath(project, branch, path, saveToPath string) error {
 	data, _ := g.DownloadFileFromGitiles(project, branch, path)
 
-	assert.NilError(g.T, ioutil.WriteFile(saveToPath, []byte(data), 0644))
+	assert.That(g.T, ioutil.WriteFile(saveToPath, []byte(data), 0644), should.ErrLike(nil))
 	return nil
 }
 

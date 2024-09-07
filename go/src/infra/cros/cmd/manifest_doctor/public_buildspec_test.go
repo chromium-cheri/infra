@@ -14,8 +14,9 @@ import (
 
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/common/proto/gitiles/mock_gitiles"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/gerrit"
 	"infra/cros/internal/gs"
 )
@@ -124,7 +125,7 @@ func TestPublicBuildspec(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreatePublicBuildspecs(context.Background(), f, nil))
+	assert.That(t, b.CreatePublicBuildspecs(context.Background(), f, nil), should.ErrLike(nil))
 }
 
 func TestPublicBuildspecDryRun(t *testing.T) {
@@ -152,7 +153,7 @@ func TestPublicBuildspecDryRun(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreatePublicBuildspecs(context.Background(), f, nil))
+	assert.That(t, b.CreatePublicBuildspecs(context.Background(), f, nil), should.ErrLike(nil))
 }
 
 func TestPublicBuildspecNoAnnotations(t *testing.T) {
@@ -205,7 +206,7 @@ func TestPublicBuildspecNoAnnotations(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreatePublicBuildspecs(context.Background(), f, gc))
+	assert.That(t, b.CreatePublicBuildspecs(context.Background(), f, gc), should.ErrLike(nil))
 
 }
 
@@ -259,7 +260,7 @@ func TestPublicBuildspecFallbackRemotes(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreatePublicBuildspecs(context.Background(), f, gc))
+	assert.That(t, b.CreatePublicBuildspecs(context.Background(), f, gc), should.ErrLike(nil))
 }
 
 func TestPublicBuildspecNoAnnotations_missingAtToT(t *testing.T) {
@@ -308,7 +309,7 @@ func TestPublicBuildspecNoAnnotations_missingAtToT(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.ErrorContains(t, b.CreatePublicBuildspecs(context.Background(), f, gc), "could not get public status")
+	assert.That(t, b.CreatePublicBuildspecs(context.Background(), f, gc), should.ErrLike("could not get public status"))
 }
 
 func legacyTest(t *testing.T, externalList []string, externalDownloads map[string]string,
@@ -412,7 +413,7 @@ func TestPublicBuildspecLegacy(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreatePublicBuildspecs(context.Background(), f, gc))
+	assert.That(t, b.CreatePublicBuildspecs(context.Background(), f, gc), should.ErrLike(nil))
 }
 
 // Check that dry run doesn't upload anything.
@@ -427,7 +428,7 @@ func TestPublicBuildspecLegacy_DryRun(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreatePublicBuildspecs(context.Background(), f, gc))
+	assert.That(t, b.CreatePublicBuildspecs(context.Background(), f, gc), should.ErrLike(nil))
 }
 
 // When we're reading from legacy (git) and the public buildspec already
@@ -451,7 +452,7 @@ func TestPublicBuildspecLegacy_ExternalExists(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreatePublicBuildspecs(context.Background(), f, gc))
+	assert.That(t, b.CreatePublicBuildspecs(context.Background(), f, gc), should.ErrLike(nil))
 }
 
 // Check that dry run doesn't upload anything.
@@ -470,5 +471,5 @@ func TestPublicBuildspecLegacy_ExternalExists_DryRun(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreatePublicBuildspecs(context.Background(), f, gc))
+	assert.That(t, b.CreatePublicBuildspecs(context.Background(), f, gc), should.ErrLike(nil))
 }

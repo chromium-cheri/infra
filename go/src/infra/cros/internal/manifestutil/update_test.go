@@ -10,7 +10,6 @@ import (
 	"io/ioutil"
 	"testing"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/osutils"
 	"infra/cros/internal/repo"
 )
@@ -18,22 +17,22 @@ import (
 func TestGetSetDelAttr(t *testing.T) {
 	tag := `<default foo="123" bar="456" baz="789" />`
 
-	assert.StringsEqual(t, getAttr(tag, "foo"), "123")
-	assert.StringsEqual(t, getAttr(tag, "bar"), "456")
-	assert.StringsEqual(t, getAttr(tag, "baz"), "789")
+	assert.That(t, getAttr(tag, should.Equal("foo"), "123"))
+	assert.That(t, getAttr(tag, should.Equal("bar"), "456"))
+	assert.That(t, getAttr(tag, should.Equal("baz"), "789"))
 
-	assert.StringsEqual(t, setAttr(tag, "foo", "000"), `<default foo="000" bar="456" baz="789" />`)
-	assert.StringsEqual(t, setAttr(tag, "bar", "000"), `<default foo="123" bar="000" baz="789" />`)
-	assert.StringsEqual(t, setAttr(tag, "baz", "000"), `<default foo="123" bar="456" baz="000" />`)
+	assert.That(t, setAttr(tag, should.Equal("foo", "000"), `<default foo="000" bar="456" baz="789" />`))
+	assert.That(t, setAttr(tag, should.Equal("bar", "000"), `<default foo="123" bar="000" baz="789" />`))
+	assert.That(t, setAttr(tag, should.Equal("baz", "000"), `<default foo="123" bar="456" baz="000" />`))
 
-	assert.StringsEqual(t, delAttr(tag, "foo"), `<default bar="456" baz="789" />`)
-	assert.StringsEqual(t, delAttr(tag, "bar"), `<default foo="123" baz="789" />`)
-	assert.StringsEqual(t, delAttr(tag, "baz"), `<default foo="123" bar="456" />`)
+	assert.That(t, delAttr(tag, should.Equal("foo"), `<default bar="456" baz="789" />`))
+	assert.That(t, delAttr(tag, should.Equal("bar"), `<default foo="123" baz="789" />`))
+	assert.That(t, delAttr(tag, should.Equal("baz"), `<default foo="123" bar="456" />`))
 }
 
 func TestUpdateManifestElements(t *testing.T) {
 	input, err := ioutil.ReadFile("test_data/update/pre.xml")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	referenceManifest := &repo.Manifest{
 		Default: repo.Default{
@@ -62,10 +61,10 @@ func TestUpdateManifestElements(t *testing.T) {
 	}
 
 	got, err := UpdateManifestElements(referenceManifest, input)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	expected, err := ioutil.ReadFile("test_data/update/post.xml")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	if string(got) != string(expected) {
 		t.Fatalf("mismatch on UpdateManifestElements(...)\ngot:%v\n\nexpected:%v\n\n", string(got), string(expected))
 	}
@@ -73,7 +72,7 @@ func TestUpdateManifestElements(t *testing.T) {
 
 func TestUpdateManifestElementsInFile(t *testing.T) {
 	tmpFile, cleanup, err := osutils.CreateTmpCopy("test_data/update/pre.xml")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	defer cleanup()
 
 	referenceManifest := &repo.Manifest{
@@ -103,14 +102,14 @@ func TestUpdateManifestElementsInFile(t *testing.T) {
 	}
 
 	changed, err := UpdateManifestElementsInFile(tmpFile, referenceManifest)
-	assert.NilError(t, err)
-	assert.Assert(t, changed)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, changed, should.BeTrue)
 
 	expected, err := ioutil.ReadFile("test_data/update/post.xml")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	got, err := ioutil.ReadFile(tmpFile)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	if string(got) != string(expected) {
 		t.Fatalf("mismatch on UpdateManifestElementsInFile(...)\ngot:%v\n\nexpected:%v\n\n", string(got), string(expected))
@@ -119,7 +118,7 @@ func TestUpdateManifestElementsInFile(t *testing.T) {
 
 func TestUpdateManifestElements_extraneous(t *testing.T) {
 	input, err := ioutil.ReadFile("test_data/update/pre.xml")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	referenceManifest := &repo.Manifest{
 		Remotes: []repo.Remote{
@@ -130,7 +129,7 @@ func TestUpdateManifestElements_extraneous(t *testing.T) {
 	}
 
 	_, err = UpdateManifestElements(referenceManifest, input)
-	assert.ErrorContains(t, err, "contained remote(s)")
+	assert.That(t, err, should.ErrLike("contained remote(s)"))
 
 	referenceManifest = &repo.Manifest{
 		Projects: []repo.Project{
@@ -141,10 +140,10 @@ func TestUpdateManifestElements_extraneous(t *testing.T) {
 	}
 
 	_, err = UpdateManifestElements(referenceManifest, input)
-	assert.ErrorContains(t, err, "contained project(s)")
+	assert.That(t, err, should.ErrLike("contained project(s)"))
 
 	input, err = ioutil.ReadFile("test_data/update/no_default.xml")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	referenceManifest = &repo.Manifest{
 		Default: repo.Default{
 			RemoteName: "foo",
@@ -153,12 +152,12 @@ func TestUpdateManifestElements_extraneous(t *testing.T) {
 	}
 
 	_, err = UpdateManifestElements(referenceManifest, input)
-	assert.ErrorContains(t, err, "contained default")
+	assert.That(t, err, should.ErrLike("contained default"))
 }
 
 func TestUpdateManifestElementsStrict(t *testing.T) {
 	input, err := ioutil.ReadFile("test_data/update/pre.xml")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	referenceManifest := &repo.Manifest{
 		Default: repo.Default{
@@ -187,10 +186,10 @@ func TestUpdateManifestElementsStrict(t *testing.T) {
 	}
 
 	got, err := UpdateManifestElementsStrict(referenceManifest, input)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	expected, err := ioutil.ReadFile("test_data/update/post_strict.xml")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	if string(got) != string(expected) {
 		t.Fatalf("mismatch on UpdateManifestElementsStrict(...)\ngot:%v\n\nexpected:%v\n\n", string(got), string(expected))
 	}

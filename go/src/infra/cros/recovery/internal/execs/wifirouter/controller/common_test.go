@@ -12,6 +12,8 @@ import (
 	"github.com/golang/mock/gomock"
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
 	"infra/cros/recovery/internal/execs/wifirouter/ssh"
 	"infra/cros/recovery/internal/execs/wifirouter/ssh/mocks"
@@ -205,9 +207,7 @@ func Test_replaceInvalidWifiRouterFeatures(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			replaceInvalidWifiRouterFeatures(tt.featuresInitial)
-			if !reflect.DeepEqual(tt.featuresInitial, tt.featuresAfter) {
-				t.Errorf("replaceInvalidWifiRouterFeatures() got = %v, want %v", tt.featuresInitial, tt.featuresAfter)
-			}
+			assert.That(t, tt.featuresInitial, should.Match(tt.featuresAfter))
 		})
 	}
 }
@@ -270,9 +270,7 @@ func Test_removeDuplicateWifiRouterFeatures(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := removeDuplicateWifiRouterFeatures(tt.featuresArg); !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("removeDuplicateWifiRouterFeatures() = %v, want %v", got, tt.want)
-			}
+			assert.That(t, removeDuplicateWifiRouterFeatures(tt.featuresArg), should.Match(tt.want))
 		})
 	}
 }
@@ -355,9 +353,7 @@ func Test_SortWifiRouterFeaturesByName(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			SortWifiRouterFeaturesByName(tt.featuresInitial)
-			if !reflect.DeepEqual(tt.featuresInitial, tt.featuresAfter) {
-				t.Errorf("SortWifiRouterFeaturesByName() got = %v, want %v", tt.featuresInitial, tt.featuresAfter)
-			}
+			assert.That(t, tt.featuresInitial, should.Match(tt.featuresAfter))
 		})
 	}
 }

@@ -2,8 +2,10 @@ package autotest
 
 import (
 	"bytes"
-	"reflect"
 	"testing"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestWriteKeyvals(t *testing.T) {
@@ -18,7 +20,5 @@ func TestWriteKeyvals(t *testing.T) {
 	}
 	exp := "foo=bar\n"
 	s := b.String()
-	if !reflect.DeepEqual(s, exp) {
-		t.Errorf("Got %#v, expected %#v", s, exp)
-	}
+	assert.That(t, s, should.Match(exp))
 }

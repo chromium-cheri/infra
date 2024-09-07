@@ -7,11 +7,13 @@ package flagx
 import (
 	"flag"
 	"io/ioutil"
-	"reflect"
 	"testing"
 
 	"infra/cros/cmd/lucifer/internal/autotest/atutil"
 	"infra/cros/cmd/lucifer/internal/autotest/dutprep"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 // Check that not passing the flag keeps the default nil value, which
@@ -39,10 +41,7 @@ func TestCommaListParseWithSingleItem(t *testing.T) {
 	if err := fs.Parse([]string{"-list", "foo"}); err != nil {
 		t.Fatalf("Parse returned error: %s", err)
 	}
-	exp := []string{"foo"}
-	if !reflect.DeepEqual(s, exp) {
-		t.Errorf("Unexpected Comma list value: got %#v, expected %#v", s, exp)
-	}
+	assert.That(t, s, should.Match([]string{"foo"}))
 }
 
 // Check that passing a string with commas parses to a corresponding
@@ -55,10 +54,7 @@ func TestCommaListParseWithManyItems(t *testing.T) {
 	if err := fs.Parse([]string{"-list", "foo,bar,spam"}); err != nil {
 		t.Fatalf("Parse returned error: %s", err)
 	}
-	exp := []string{"foo", "bar", "spam"}
-	if !reflect.DeepEqual(s, exp) {
-		t.Errorf("Unexpected Comma list value: got %#v, expected %#v", s, exp)
-	}
+	assert.That(t, s, should.Match([]string{"foo", "bar", "spam"}))
 }
 
 // Check that task strings get parsed to the correct AdminTaskType.
@@ -127,9 +123,7 @@ func TestParseJSONMap(t *testing.T) {
 			t.Errorf("Parse returned an error for %s: %s", c.arg, err)
 			continue
 		}
-		if !reflect.DeepEqual(m, c.expected) {
-			t.Errorf("Parsing %s, got %#v, expected %#v", c.arg, m, c.expected)
-		}
+		assert.That(t, m, should.Match(c.expected))
 	}
 }
 
@@ -144,9 +138,7 @@ func TestDeployActionListParseWithManyItems(t *testing.T) {
 		t.Fatalf("Parse returned error: %s", err)
 	}
 	exp := []dutprep.Action{dutprep.StageUSB, dutprep.InstallTestImage}
-	if !reflect.DeepEqual(a, exp) {
-		t.Errorf("Unexpected action list value: got %s, expected %s", a, exp)
-	}
+	assert.That(t, a, should.Match(exp))
 }
 
 func testFlagSet() *flag.FlagSet {

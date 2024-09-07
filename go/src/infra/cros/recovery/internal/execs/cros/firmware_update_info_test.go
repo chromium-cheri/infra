@@ -2,12 +2,13 @@ package cros
 
 import (
 	"context"
-	"reflect"
 	"strings"
 	"testing"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 var availableRWFirmwareTests = []struct {
@@ -201,9 +202,7 @@ func TestParseFirmwareManifest(t *testing.T) {
 			if (actualErr == nil && tt.expectedErr != nil) || (actualErr != nil && tt.expectedErr == nil) {
 				t.Errorf("Expected error %q, but got %q", tt.expectedErr, actualErr)
 			}
-			if !reflect.DeepEqual(actualModelFirmware, tt.expectedModelFirmware) {
-				t.Errorf("Expected modelFirmware struct: %+v, but got: %+v", tt.expectedModelFirmware, actualModelFirmware)
-			}
+			assert.That(t, actualModelFirmware, should.Match(tt.expectedModelFirmware))
 		})
 	}
 }

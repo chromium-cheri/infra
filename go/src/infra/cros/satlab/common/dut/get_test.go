@@ -9,13 +9,14 @@ import (
 	"errors"
 	"fmt"
 	"os/exec"
-	"reflect"
 	"strings"
 	"testing"
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
 	"infra/cros/satlab/common/paths"
 	"infra/cros/satlab/common/utils/executor"
@@ -72,9 +73,7 @@ func TestMakeGetShivasFlags(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := makeGetDUTShivasFlags(tt.getCmd); !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("makeGetShivasFlags() = %v, want %v", got, tt.want)
-			}
+			assert.That(t, makeGetDUTShivasFlags(tt.getCmd), should.Match(tt.want))
 		})
 	}
 }

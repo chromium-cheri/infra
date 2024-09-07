@@ -12,11 +12,13 @@ import (
 	"path/filepath"
 	"testing"
 
-	"infra/cros/internal/assert"
 	mv "infra/cros/internal/chromeosversion"
 	"infra/cros/internal/git"
 	"infra/cros/internal/repo"
 	rh "infra/cros/internal/repoharness"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 var testManifest repo.Manifest = repo.Manifest{
@@ -74,7 +76,7 @@ func testInitialize(t *testing.T, config *CrosRepoHarnessConfig) {
 	harness := &CrosRepoHarness{}
 	defer harness.Teardown()
 	err := harness.Initialize(config)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 }
 
 func TestInitializeSimple(t *testing.T) {
@@ -100,7 +102,7 @@ func TestInitialize_badVersionProject(t *testing.T) {
 	harness := &CrosRepoHarness{}
 	defer harness.Teardown()
 	err := harness.Initialize(config)
-	assert.ErrorContains(t, err, "does not exist")
+	assert.That(t, err, should.ErrLike("does not exist"))
 }
 
 func TestSetVersion(t *testing.T) {
@@ -109,7 +111,7 @@ func TestSetVersion(t *testing.T) {
 	r := &CrosRepoHarness{}
 	defer r.Teardown()
 	err := r.Initialize(&config)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	versionFileName := "version.sh"
 	version := mv.VersionInfo{
@@ -119,23 +121,23 @@ func TestSetVersion(t *testing.T) {
 		PatchNumber:       4,
 		VersionFile:       versionFileName,
 	}
-	assert.NilError(t, r.SetVersion("", version))
+	assert.That(t, r.SetVersion("", version), should.ErrLike(nil))
 
 	// Test that version file was written correctly.
 	harnessRoot := r.Harness.HarnessRoot()
 	tmpRepo, err := ioutil.TempDir(harnessRoot, "test_harness_test")
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	versionProject := rh.GetRemoteProject(*r.versionProject)
 	versionProjectPath := filepath.Join(harnessRoot, versionProject.RemoteName, versionProject.ProjectName)
 
-	assert.NilError(t, git.Clone(versionProjectPath, tmpRepo))
+	assert.That(t, git.Clone(versionProjectPath, tmpRepo), should.ErrLike(nil))
 	// Explicitly checkout main to avoid COIL issues with bots.
-	assert.NilError(t, git.Checkout(tmpRepo, "main"))
+	assert.That(t, git.Checkout(tmpRepo, "main"), should.ErrLike(nil))
 	contents, err := ioutil.ReadFile(filepath.Join(tmpRepo, versionFileName))
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	vinfo, err := mv.ParseVersionInfo(contents)
-	assert.NilError(t, err)
-	assert.Assert(t, mv.VersionsEqual(vinfo, version))
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, mv.VersionsEqual(vinfo, version), should.BeTrue)
 }
 
 func TestAssertCrosBranches_true(t *testing.T) {
@@ -148,23 +150,23 @@ func TestAssertCrosBranches_true(t *testing.T) {
 	r := &CrosRepoHarness{}
 	defer r.Teardown()
 	err := r.Initialize(config)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	crosBranchName := "mybranch"
 	// Set up CrOS branch.
 	// Create appropriate refs for non-pinned/tot projects.
 	// chromiumos/project
-	assert.NilError(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[0]), crosBranchName, ""))
+	assert.That(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[0]), crosBranchName, ""), should.ErrLike(nil))
 	// chromiumos/multicheckout-a
-	assert.NilError(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[3]), crosBranchName+"-multicheckout-a", ""))
+	assert.That(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[3]), crosBranchName+"-multicheckout-a", ""), should.ErrLike(nil))
 	// chromiumos/multicheckout-b
-	assert.NilError(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[4]), crosBranchName+"-multicheckout-b", ""))
+	assert.That(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[4]), crosBranchName+"-multicheckout-b", ""), should.ErrLike(nil))
 
-	assert.NilError(t, r.AssertCrosBranches([]string{crosBranchName}))
+	assert.That(t, r.AssertCrosBranches([]string{crosBranchName}), should.ErrLike(nil))
 
 	// Also test AssertCrosBranchesMissing
-	assert.NilError(t, r.AssertCrosBranchesMissing([]string{"bad"}))
-	assert.ErrorContains(t, r.AssertCrosBranchesMissing([]string{crosBranchName}), "mismatch")
+	assert.That(t, r.AssertCrosBranchesMissing([]string{"bad"}), should.ErrLike(nil))
+	assert.That(t, r.AssertCrosBranchesMissing([]string{crosBranchName}), should.ErrLike("mismatch"))
 }
 
 func TestAssertCrosBranches_false(t *testing.T) {
@@ -177,17 +179,17 @@ func TestAssertCrosBranches_false(t *testing.T) {
 	r := &CrosRepoHarness{}
 	defer r.Teardown()
 	err := r.Initialize(config)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	crosBranchName := "mybranch"
 	// Set up CrOS branch.
 	// Create appropriate refs for non-pinned/tot projects.
 	// chromiumos/project
-	assert.NilError(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[0]), crosBranchName, ""))
+	assert.That(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[0]), crosBranchName, ""), should.ErrLike(nil))
 	// chromiumos/multicheckout-a
 	// Don't add suffix to branch name (this will result in an invalid CrOS branch).
-	assert.NilError(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[3]), crosBranchName, ""))
-	assert.ErrorContains(t, r.AssertCrosBranches([]string{crosBranchName}), "mismatch")
+	assert.That(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[3]), crosBranchName, ""), should.ErrLike(nil))
+	assert.That(t, r.AssertCrosBranches([]string{crosBranchName}), should.ErrLike("mismatch"))
 }
 
 func TestAssertCrosBranchFromManifest_true(t *testing.T) {
@@ -200,21 +202,21 @@ func TestAssertCrosBranchFromManifest_true(t *testing.T) {
 	r := &CrosRepoHarness{}
 	defer r.Teardown()
 	err := r.Initialize(config)
-	assert.NilError(t, err)
-	assert.NilError(t, r.Harness.SnapshotRemotes())
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, r.Harness.SnapshotRemotes(), should.ErrLike(nil))
 
 	crosBranchName := "mybranch"
 	// Set up CrOS branch. We create the new refs from the corresponding main refs so
 	// that the new branch WILL descend from the manifest.
 	// Create appropriate refs for non-pinned/tot projects.
 	// chromiumos/project
-	assert.NilError(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[0]), crosBranchName, "refs/heads/main"))
+	assert.That(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[0]), crosBranchName, "refs/heads/main"), should.ErrLike(nil))
 	// chromiumos/multicheckout-a
-	assert.NilError(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[3]), crosBranchName+"-multicheckout-a", "refs/heads/multicheckout-a"))
+	assert.That(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[3]), crosBranchName+"-multicheckout-a", "refs/heads/multicheckout-a"), should.ErrLike(nil))
 	// chromiumos/multicheckout-b
-	assert.NilError(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[4]), crosBranchName+"-multicheckout-b", "refs/heads/multicheckout-b"))
+	assert.That(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[4]), crosBranchName+"-multicheckout-b", "refs/heads/multicheckout-b"), should.ErrLike(nil))
 
-	assert.NilError(t, r.AssertCrosBranchFromManifest(manifest, crosBranchName, ""))
+	assert.That(t, r.AssertCrosBranchFromManifest(manifest, crosBranchName, ""), should.ErrLike(nil))
 }
 
 func TestAssertCrosBranchFromManifest_false(t *testing.T) {
@@ -227,8 +229,8 @@ func TestAssertCrosBranchFromManifest_false(t *testing.T) {
 	r := &CrosRepoHarness{}
 	defer r.Teardown()
 	err := r.Initialize(config)
-	assert.NilError(t, err)
-	assert.NilError(t, r.Harness.SnapshotRemotes())
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, r.Harness.SnapshotRemotes(), should.ErrLike(nil))
 
 	crosBranchName := "mybranch"
 
@@ -238,13 +240,13 @@ func TestAssertCrosBranchFromManifest_false(t *testing.T) {
 	// their set revisions.
 
 	// chromiumos/project
-	assert.NilError(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[0]), crosBranchName, "refs/heads/main"))
+	assert.That(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[0]), crosBranchName, "refs/heads/main"), should.ErrLike(nil))
 	// chromiumos/multicheckout-a
-	assert.NilError(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[3]), crosBranchName+"-multicheckout-a", "refs/heads/main"))
+	assert.That(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[3]), crosBranchName+"-multicheckout-a", "refs/heads/main"), should.ErrLike(nil))
 	// chromiumos/multicheckout-b
-	assert.NilError(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[4]), crosBranchName+"-multicheckout-b", "refs/heads/main"))
+	assert.That(t, r.Harness.CreateRemoteRef(rh.GetRemoteProject(manifest.Projects[4]), crosBranchName+"-multicheckout-b", "refs/heads/main"), should.ErrLike(nil))
 
-	assert.ErrorContains(t, r.AssertCrosBranchFromManifest(manifest, crosBranchName, ""), "does not descend")
+	assert.That(t, r.AssertCrosBranchFromManifest(manifest, should.ErrLike(crosBranchName, ""), "does not descend"))
 }
 
 func TestAssertCrosVersion(t *testing.T) {
@@ -253,7 +255,7 @@ func TestAssertCrosVersion(t *testing.T) {
 	r := &CrosRepoHarness{}
 	defer r.Teardown()
 	err := r.Initialize(&config)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	versionFileName := "version.sh"
 	version := mv.VersionInfo{
@@ -263,12 +265,12 @@ func TestAssertCrosVersion(t *testing.T) {
 		PatchNumber:       4,
 		VersionFile:       versionFileName,
 	}
-	assert.NilError(t, r.SetVersion("", version))
+	assert.That(t, r.SetVersion("", version), should.ErrLike(nil))
 
-	assert.NilError(t, r.AssertCrosVersion("main", version))
+	assert.That(t, r.AssertCrosVersion("main", version), should.ErrLike(nil))
 	// Wrong version.
 	version.ChromeBranch = 5
-	assert.ErrorContains(t, r.AssertCrosVersion("main", version), "version mismatch")
+	assert.That(t, r.AssertCrosVersion("main", should.ErrLike(version), "version mismatch"))
 }
 
 func TestAssertNoDefaultRevisions(t *testing.T) {
@@ -279,7 +281,7 @@ func TestAssertNoDefaultRevisions(t *testing.T) {
 			{Name: "remote"},
 		},
 	}
-	assert.NilError(t, AssertNoDefaultRevisions(manifest))
+	assert.That(t, AssertNoDefaultRevisions(manifest), should.ErrLike(nil))
 
 	manifest = repo.Manifest{
 		Default: repo.Default{
@@ -289,7 +291,7 @@ func TestAssertNoDefaultRevisions(t *testing.T) {
 			{Name: "remote"},
 		},
 	}
-	assert.ErrorContains(t, AssertNoDefaultRevisions(manifest), "<default>")
+	assert.That(t, AssertNoDefaultRevisions(manifest), should.ErrLike("<default>"))
 
 	manifest = repo.Manifest{
 		Default: repo.Default{},
@@ -297,7 +299,7 @@ func TestAssertNoDefaultRevisions(t *testing.T) {
 			{Name: "remote", Revision: "foo"},
 		},
 	}
-	assert.ErrorContains(t, AssertNoDefaultRevisions(manifest), "<remote>")
+	assert.That(t, AssertNoDefaultRevisions(manifest), should.ErrLike("<remote>"))
 }
 
 func TestAssertProjectRevisionsMatchBranch(t *testing.T) {
@@ -309,7 +311,7 @@ func TestAssertProjectRevisionsMatchBranch(t *testing.T) {
 	r := &CrosRepoHarness{}
 	defer r.Teardown()
 	err := r.Initialize(&config)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	manifest := r.Harness.Manifest()
 	// Deep copy projects so that we can change manifest without changing r.Harness.manifest
@@ -320,7 +322,7 @@ func TestAssertProjectRevisionsMatchBranch(t *testing.T) {
 	for _, project := range manifest.GetPinnedProjects() {
 		repoPath := r.Harness.GetRemotePath(rh.GetRemoteProject(*project))
 		mainSha, err := git.GetGitRepoRevision(repoPath, project.Revision)
-		assert.NilError(t, err)
+		assert.That(t, err, should.ErrLike(nil))
 		project.Revision = mainSha
 	}
 	// Also, to pretend that main is a proper CrOS branch, we need to adjust
@@ -329,8 +331,8 @@ func TestAssertProjectRevisionsMatchBranch(t *testing.T) {
 		project.Revision = git.NormalizeRef("main-" + git.StripRefs(project.Revision))
 	}
 
-	assert.NilError(t, r.AssertProjectRevisionsMatchBranch(manifest, "main", ""))
-	assert.Assert(t, r.AssertProjectRevisionsMatchBranch(manifest, "foo", "") != nil)
+	assert.That(t, r.AssertProjectRevisionsMatchBranch(manifest, "main", ""), should.ErrLike(nil))
+	assert.That(t, r.AssertProjectRevisionsMatchBranch(manifest, "foo", "") != nil, should.BeTrue)
 }
 
 func TestAssertManifestProjectRepaired(t *testing.T) {
@@ -346,12 +348,12 @@ func TestAssertManifestProjectRepaired(t *testing.T) {
 	r := &CrosRepoHarness{}
 	defer r.Teardown()
 	err := r.Initialize(&config)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	// Set up new branch. We have to actually do this because of pinned projects.
 	newBranch := "newbranch"
 	manifestProject := rh.GetRemoteProject(DefaultManifestProject)
-	assert.NilError(t, r.Harness.CreateRemoteRef(manifestProject, newBranch, "main"))
+	assert.That(t, r.Harness.CreateRemoteRef(manifestProject, newBranch, "main"), should.ErrLike(nil))
 
 	manifest := r.Harness.Manifest()
 	// Deep copy projects so that we can change manifest without changing r.Harness.manifest
@@ -361,9 +363,9 @@ func TestAssertManifestProjectRepaired(t *testing.T) {
 	for _, project := range manifest.GetPinnedProjects() {
 		pinnedProject := rh.GetRemoteProject(*project)
 		repoPath := r.Harness.GetRemotePath(pinnedProject)
-		assert.NilError(t, r.Harness.CreateRemoteRef(pinnedProject, newBranch, project.Revision))
+		assert.That(t, r.Harness.CreateRemoteRef(pinnedProject, newBranch, project.Revision), should.ErrLike(nil))
 		mainSha, err := git.GetGitRepoRevision(repoPath, newBranch)
-		assert.NilError(t, err)
+		assert.That(t, err, should.ErrLike(nil))
 		project.Revision = mainSha
 	}
 	for _, project := range manifest.GetSingleCheckoutProjects() {
@@ -381,15 +383,15 @@ func TestAssertManifestProjectRepaired(t *testing.T) {
 
 	// Write manifest to file.
 	manifestData, err := xml.Marshal(manifest)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 	manifestFile := rh.File{
 		Name:     "manifest.xml",
 		Contents: []byte(manifestData),
 	}
 	_, err = r.Harness.AddFile(manifestProject, newBranch, manifestFile)
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
-	assert.NilError(t, r.AssertManifestProjectRepaired(manifestProject, newBranch, []string{"manifest.xml"}))
+	assert.That(t, r.AssertManifestProjectRepaired(manifestProject, newBranch, []string{"manifest.xml"}), should.ErrLike(nil))
 }
 
 const foo = `
@@ -479,12 +481,12 @@ func TestAssertCommentsPersist(t *testing.T) {
 	sourceManifestFiles := map[string]string{
 		"foo.xml": foo,
 	}
-	assert.NilError(t, r.AssertCommentsPersist(rh.RemoteProject{}, "", sourceManifestFiles))
+	assert.That(t, r.AssertCommentsPersist(rh.RemoteProject{}, "", sourceManifestFiles), should.ErrLike(nil))
 
 	sourceManifestFiles = map[string]string{
 		"foo.xml": bar,
 	}
-	assert.ErrorContains(t, r.AssertCommentsPersist(rh.RemoteProject{}, "", sourceManifestFiles), "This comment will be lost")
+	assert.That(t, r.AssertCommentsPersist(rh.RemoteProject{}, should.ErrLike("", sourceManifestFiles), "This comment will be lost"))
 }
 
 func TestAssertMinimalManifestChanges(t *testing.T) {
@@ -500,10 +502,10 @@ func TestAssertMinimalManifestChanges(t *testing.T) {
 	expectedManifestFiles := map[string]string{
 		"foo.xml": foo,
 	}
-	assert.NilError(t, r.AssertMinimalManifestChanges(rh.RemoteProject{}, "", expectedManifestFiles))
+	assert.That(t, r.AssertMinimalManifestChanges(rh.RemoteProject{}, "", expectedManifestFiles), should.ErrLike(nil))
 
 	expectedManifestFiles = map[string]string{
 		"foo.xml": bar,
 	}
-	assert.ErrorContains(t, r.AssertMinimalManifestChanges(rh.RemoteProject{}, "", expectedManifestFiles), "mismatch")
+	assert.That(t, r.AssertMinimalManifestChanges(rh.RemoteProject{}, should.ErrLike("", expectedManifestFiles), "mismatch"))
 }

@@ -13,9 +13,10 @@ import (
 	"time"
 
 	lgs "go.chromium.org/luci/common/gcloud/gs"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 
-	"infra/cros/internal/assert"
 	gerrit "infra/cros/internal/gerrit"
 	"infra/cros/internal/gs"
 )
@@ -231,7 +232,7 @@ func TestCreateProjectBuildspec(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreateBuildspecs(f, gc))
+	assert.That(t, b.CreateBuildspecs(f, gc), should.ErrLike(nil))
 }
 func TestCreateProjectBuildspecDryRun(t *testing.T) {
 	t.Parallel()
@@ -254,7 +255,7 @@ func TestCreateProjectBuildspecDryRun(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreateBuildspecs(f, gc))
+	assert.That(t, b.CreateBuildspecs(f, gc), should.ErrLike(nil))
 }
 
 // Specifically test 96 to check that the tool properly accounts for the
@@ -279,7 +280,7 @@ func TestCreateProjectBuildspecToT(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreateBuildspecs(f, gc))
+	assert.That(t, b.CreateBuildspecs(f, gc), should.ErrLike(nil))
 }
 
 func TestCreateProjectBuildspecForce(t *testing.T) {
@@ -304,7 +305,7 @@ func TestCreateProjectBuildspecForce(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreateBuildspecs(f, gc))
+	assert.That(t, b.CreateBuildspecs(f, gc), should.ErrLike(nil))
 }
 func TestCreateProjectBuildspecExistsNoForce(t *testing.T) {
 	t.Parallel()
@@ -329,7 +330,7 @@ func TestCreateProjectBuildspecExistsNoForce(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreateBuildspecs(f, gc))
+	assert.That(t, b.CreateBuildspecs(f, gc), should.ErrLike(nil))
 }
 
 func TestCreateProjectBuildspecMultiple(t *testing.T) {
@@ -369,7 +370,7 @@ func TestCreateProjectBuildspecMultiple(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreateBuildspecs(f, gc))
+	assert.That(t, b.CreateBuildspecs(f, gc), should.ErrLike(nil))
 }
 
 func TestCreateProjectBuildspecMultipleProgram(t *testing.T) {
@@ -420,7 +421,7 @@ func TestCreateProjectBuildspecMultipleProgram(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreateBuildspecs(f, gc))
+	assert.That(t, b.CreateBuildspecs(f, gc), should.ErrLike(nil))
 }
 
 func TestCreateProjectBuildspecMultipleProgram_MissingGSBucket(t *testing.T) {
@@ -472,7 +473,7 @@ func TestCreateProjectBuildspecMultipleProgram_MissingGSBucket(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreateBuildspecs(f, gc))
+	assert.That(t, b.CreateBuildspecs(f, gc), should.ErrLike(nil))
 }
 
 func TestCreateProjectBuildspecOtherRepos(t *testing.T) {
@@ -496,7 +497,7 @@ func TestCreateProjectBuildspecOtherRepos(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.NilError(t, b.CreateBuildspecs(f, gc))
+	assert.That(t, b.CreateBuildspecs(f, gc), should.ErrLike(nil))
 }
 
 func TestIgnoreReleaseSnapshotBranch(t *testing.T) {
@@ -517,5 +518,5 @@ func TestIgnoreReleaseSnapshotBranch(t *testing.T) {
 		internalBuildspecsGSBucket: internalBuildspecsGSBucketDefault,
 		externalBuildspecsGSBucket: externalBuildspecsGSBucketDefault,
 	}
-	assert.ErrorContains(t, b.CreateBuildspecs(f, gc), "release branch for R91 was not found")
+	assert.That(t, b.CreateBuildspecs(f, gc), should.ErrLike("release branch for R91 was not found"))
 }

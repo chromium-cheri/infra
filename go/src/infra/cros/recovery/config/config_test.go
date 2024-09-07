@@ -8,11 +8,12 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"reflect"
 	"strings"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 	"google.golang.org/protobuf/types/known/durationpb"
 )
 
@@ -357,9 +358,7 @@ func TestCreateMissingActions(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			createMissingActions(tt.inPlan, tt.inActions)
-			if !reflect.DeepEqual(tt.inPlan, tt.outPlan) {
-				t.Errorf("case %q: did not updated in expecteds struct", tt.name)
-			}
+			assert.That(t, tt.inPlan, should.Match(tt.outPlan))
 		})
 	}
 }

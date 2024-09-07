@@ -6,14 +6,15 @@ package try
 import (
 	"fmt"
 	"os"
-	"reflect"
 	"strings"
 	"testing"
 
-	"infra/cros/internal/assert"
 	"infra/cros/internal/cmd"
 	"infra/cros/internal/gerrit"
 	bb "infra/cros/lib/buildbucket"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 // TestGetReleaseOrchestratorName tests getReleaseOrchestratorName.
@@ -48,6 +49,7 @@ func TestGetReleaseOrchestratorName(t *testing.T) {
 
 func TestGetReleaseBuilderNames(t *testing.T) {
 	t.Parallel()
+
 	for i, testCase := range []struct {
 		staging      bool
 		branch       string
@@ -59,16 +61,16 @@ func TestGetReleaseBuilderNames(t *testing.T) {
 		{false, "release-R106.15054.B", []string{"eve", "kevin-kernelnext"}, []string{"eve-release-R106.15054.B", "kevin-kernelnext-release-R106.15054.B"}},
 		{true, "release-R106.15054.B", []string{"eve", "kevin-kernelnext"}, []string{"staging-eve-release-R106.15054.B", "staging-kevin-kernelnext-release-R106.15054.B"}},
 	} {
-		r := releaseRun{
-			tryRunBase: tryRunBase{
-				branch:       testCase.branch,
-				production:   !testCase.staging,
-				buildTargets: testCase.buildTargets,
-			},
-		}
-		if actual := r.getReleaseBuilderNames(); !reflect.DeepEqual(actual, testCase.expected) {
-			t.Errorf("#%d: Incorrect release builder names: got %s; want %s", i, actual, testCase.expected)
-		}
+		t.Run(fmt.Sprintf(`case %d`, i), func(t *testing.T) {
+			r := releaseRun{
+				tryRunBase: tryRunBase{
+					branch:       testCase.branch,
+					production:   !testCase.staging,
+					buildTargets: testCase.buildTargets,
+				},
+			}
+			assert.That(t, r.getReleaseBuilderNames(), should.Match(testCase.expected))
+		})
 	}
 }
 
@@ -81,7 +83,7 @@ func TestValidate_releaseRun(t *testing.T) {
 		},
 		skipPaygen: true,
 	}
-	assert.ErrorContains(t, r.validate(), "not supported for production")
+	assert.That(t, r.validate(), should.ErrLike("not supported for production"))
 }
 
 func TestValidate_stabilizeRun(t *testing.T) {
@@ -92,7 +94,7 @@ func TestValidate_stabilizeRun(t *testing.T) {
 			production: false,
 		},
 	}
-	assert.NilError(t, r.validate())
+	assert.That(t, r.validate(), should.ErrLike(nil))
 
 	r = releaseRun{
 		tryRunBase: tryRunBase{
@@ -100,7 +102,7 @@ func TestValidate_stabilizeRun(t *testing.T) {
 			production: true,
 		},
 	}
-	assert.NilError(t, r.validate())
+	assert.That(t, r.validate(), should.ErrLike(nil))
 }
 
 type runTestConfig struct {
@@ -131,7 +133,7 @@ func doTestRun(t *testing.T, tc *runTestConfig) {
 	t.Helper()
 	propsFile, err := os.CreateTemp("", "input_props")
 	defer os.Remove(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	var expectedBucket string
 	expectedBuilder := tc.expectedOrch
@@ -197,31 +199,31 @@ func doTestRun(t *testing.T, tc *runTestConfig) {
 	}
 	ret := r.Run(nil, nil, nil)
 	if tc.failChildCheck {
-		assert.IntsEqual(t, ret, CmdError)
+		assert.That(t, ret, should.Equal(CmdError))
 		return
 	} else {
-		assert.IntsEqual(t, ret, Success)
+		assert.That(t, ret, should.Equal(Success))
 	}
 
 	properties, err := bb.ReadStructFromFile(propsFile.Name())
-	assert.NilError(t, err)
+	assert.That(t, err, should.ErrLike(nil))
 
 	if len(tc.buildTargets) > 0 {
 		if len(tc.buildTargets) != len(tc.expectedChildren) {
 			t.Fatalf("len(buildTargets) != len(expectedChildren), invalid test")
 		}
 		child_builds := properties.GetFields()["$chromeos/orch_menu"].GetStructValue().GetFields()["child_builds"].GetListValue().AsSlice()
-		assert.StringArrsEqual(t, interfaceSliceToStr(child_builds), tc.expectedChildren)
+		assert.That(t, interfaceSliceToStr(child_builds), should.Match(tc.expectedChildren))
 	} else {
 		_, exists := properties.GetFields()["$chromeos/orch_menu"].GetStructValue().GetFields()["child_builds"]
-		assert.Assert(t, !exists)
+		assert.That(t, !exists, should.BeTrue)
 	}
 
 	skipPaygen, exists := properties.GetFields()["$chromeos/orch_menu"].GetStructValue().GetFields()["skip_paygen"]
 	if !tc.skipPaygen {
-		assert.Assert(t, !exists)
+		assert.That(t, !exists, should.BeTrue)
 	} else {
-		assert.Assert(t, exists && skipPaygen.GetBoolValue())
+		assert.That(t, exists && skipPaygen.GetBoolValue(), should.BeTrue)
 	}
 
 	shouldOverrideChannels, exists := properties.GetFields()["$chromeos/cros_infra_config"].GetStructValue().GetFields()["should_override_release_channels"]
@@ -233,30 +235,30 @@ func doTestRun(t *testing.T, tc *runTestConfig) {
 		if len(channelOverrideList) != len(tc.expectedChannelOverride) {
 			t.Fatalf("len(channelOverride) != len(expectedChannelOverride), invalid test")
 		}
-		assert.Assert(t, exists && shouldOverrideChannels.GetBoolValue())
-		assert.StringArrsEqual(t, interfaceSliceToStr(overrideChannels), tc.expectedChannelOverride)
+		assert.That(t, exists && shouldOverrideChannels.GetBoolValue(), should.BeTrue)
+		assert.That(t, interfaceSliceToStr(overrideChannels), should.Match(tc.expectedChannelOverride))
 	} else {
-		assert.Assert(t, !exists)
+		assert.That(t, !exists, should.BeTrue)
 	}
 
 	noPublicBuild, exists := properties.GetFields()["$chromeos/orch_menu"].GetStructValue().GetFields()["schedule_public_build"]
-	assert.Assert(t, exists && !noPublicBuild.GetBoolValue())
+	assert.That(t, exists && !noPublicBuild.GetBoolValue(), should.BeTrue)
 
 	disable_build_plan_pruning, exists := properties.GetFields()["$chromeos/build_plan"].GetStructValue().GetFields()["disable_build_plan_pruning"]
 	if len(tc.patches) > 0 {
-		assert.Assert(t, disable_build_plan_pruning.GetBoolValue())
+		assert.That(t, disable_build_plan_pruning.GetBoolValue(), should.BeTrue)
 	} else {
-		assert.Assert(t, !exists)
+		assert.That(t, !exists, should.BeTrue)
 	}
 
 	use_prod_tests := properties.GetFields()["$chromeos/cros_test_plan"].GetStructValue().GetFields()["use_prod_config"].GetBoolValue()
-	assert.Assert(t, use_prod_tests)
+	assert.That(t, use_prod_tests, should.BeTrue)
 
 	supportedBuild, exists := properties.GetFields()["$chromeos/cros_try"].GetStructValue().GetFields()["supported_build"]
-	assert.Assert(t, exists && supportedBuild.GetBoolValue())
+	assert.That(t, exists && supportedBuild.GetBoolValue(), should.BeTrue)
 
 	buildFailuresFatal, exists := properties.GetFields()["build_failures_fatal"]
-	assert.Assert(t, exists && buildFailuresFatal.GetBoolValue())
+	assert.That(t, exists && buildFailuresFatal.GetBoolValue(), should.BeTrue)
 }
 
 func TestRun_dryrun(t *testing.T) {

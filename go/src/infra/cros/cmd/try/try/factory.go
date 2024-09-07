@@ -41,6 +41,12 @@ func GetCmdFactory(authOpts auth.Options) *subcommands.Command {
 // factoryRun tracks relevant info for a given `try factory` run.
 type factoryRun struct {
 	tryRunBase
+
+	// propsFile, if set, will be used to write properties to in Run.
+	//
+	// Run will close propsFile as a side-effect.
+	//
+	// Otherwise a temporary file will be created and deleted.
 	propsFile *os.File
 }
 
