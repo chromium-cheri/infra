@@ -22,6 +22,30 @@
       },
       "revId": "28b5bab68eb215fcf71003677c76e00deb0d81dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894671e0_546728a0",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-09-09T20:49:46Z",
+      "side": 1,
+      "message": "child builds of a LED build are not themselves LED builds, so that should work.",
+      "parentUuid": "5a2e5897_e7c6b32a",
+      "range": {
+        "startLine": 384,
+        "startChar": 1,
+        "endLine": 386,
+        "endChar": 2
+      },
+      "revId": "28b5bab68eb215fcf71003677c76e00deb0d81dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
