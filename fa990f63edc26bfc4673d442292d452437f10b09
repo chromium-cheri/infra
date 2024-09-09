@@ -268,6 +268,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78311452_45ab4dbc",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2024-09-09T20:56:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b9c5601_f867104e",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 50
+      },
+      "revId": "fa990f63edc26bfc4673d442292d452437f10b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfb2e03d_80188154",
