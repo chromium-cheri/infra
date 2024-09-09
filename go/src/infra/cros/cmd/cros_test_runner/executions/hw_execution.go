@@ -380,6 +380,11 @@ func validateDeadline(ctx context.Context, deadline *timestamppb.Timestamp) erro
 // given outer context is cancelled, sending a BB CancelBuild request for this
 // build if the parent build has ended.
 func watchParentBuild(outerCtx context.Context, ownBuild *buildbucketpb.Build) error {
+	// Don't watch parent builds for LED jobs.
+	if led := ownBuild.GetInfra().GetLed(); led != nil {
+		return nil
+	}
+
 	innerCtx := context.Background()
 	parentBBID, err := getParentBBID(ownBuild)
 	if err != nil {
