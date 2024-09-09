@@ -484,14 +484,6 @@ SPECS.update({
             ],
         ),
         SourceOrPrebuilt(
-            'cryptography',
-            '43.0.0',
-            pyversions=['py3'],
-            packaged=(),
-            patch_version='chromium.1',
-            default=False,
-        ),
-        SourceOrPrebuilt(
             'debugpy',
             '1.5.1',
             only_plat=[
@@ -1826,6 +1818,7 @@ SPECS.update({
         ),
         UniversalSource('configparser', '3.5.0'),
         UniversalSource('crontab', '0.22.0'),
+        UniversalSource('cryptography', '43.0.0', pyversions=['py3']),
         UniversalSource('distlib', '0.3.0', pyversions=['py3']),
         UniversalSource('distlib', '0.3.7', pyversions=['py3']),
         UniversalSource('docopt', '0.6.2'),
