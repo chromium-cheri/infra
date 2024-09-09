@@ -22,6 +22,30 @@
       },
       "revId": "22efc2597b51a81b916456be6daa732032d863b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc18a09_b6a0b6cb",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_Depfile_AsOutput/out/siso/build.ninja",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-09T02:39:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcb2caf4_70a707ab",
+      "range": {
+        "startLine": 6,
+        "startChar": 79,
+        "endLine": 6,
+        "endChar": 80
+      },
+      "revId": "22efc2597b51a81b916456be6daa732032d863b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
