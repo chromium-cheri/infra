@@ -2191,12 +2191,12 @@ wheel: <
 * *windows-x86-py3.11*
 * *windows-x86-py3.8*
 
-### 43.0.0.chromium.1
+### 43.0.0
 
 ```protobuf
 wheel: <
   name: "infra/python/wheels/cryptography/${vpython_platform}"
-  version: "version:43.0.0.chromium.1"
+  version: "version:43.0.0"
 >
 ```
 
