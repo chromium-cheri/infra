@@ -70,6 +70,24 @@
       "parentUuid": "c9e4aeb1_3ba9628f",
       "revId": "53de96dd98aa1fc0362e37e042d0aff3340a1878",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e22aa91_ac578127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-09T19:08:23Z",
+      "side": 1,
+      "message": "My main concern is that the status code 303 usually is for PUT, POST or DELETE. Here the request is GET, so it\u0027s a little weird. Also, there\u0027s no client option to control the response that just returns the symlink file as it is.\n\nMaybe we can hold this change and revisit if we have strong enough requirements in the future.",
+      "parentUuid": "d7e91bab_267f7f82",
+      "revId": "53de96dd98aa1fc0362e37e042d0aff3340a1878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
