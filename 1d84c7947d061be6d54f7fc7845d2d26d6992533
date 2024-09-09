@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9eb8d36_e20c89d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551929
+      },
+      "writtenOn": "2024-09-09T19:31:16Z",
+      "side": 1,
+      "message": "Not reverting https://crrev.com/c/5797654 since we\u0027re using that renameDirectory function elsewhere.",
+      "revId": "1d84c7947d061be6d54f7fc7845d2d26d6992533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
