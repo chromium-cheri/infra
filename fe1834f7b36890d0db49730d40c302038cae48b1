@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a49496f_87186d41",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/constants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-09-10T18:39:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bc60c10_a3f81e8d",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "fe1834f7b36890d0db49730d40c302038cae48b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2a70efa_b90917a4",
@@ -38,6 +62,30 @@
       "writtenOn": "2024-09-10T18:08:23Z",
       "side": 1,
       "message": "can we check if we have something similar in common_lib/common? I seem to remember something like this already existing",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "fe1834f7b36890d0db49730d40c302038cae48b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54496eb_0c12d921",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/foil-filter/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-09-10T18:39:22Z",
+      "side": 1,
+      "message": "Yep, found one in file.go, good catch",
+      "parentUuid": "f2a70efa_b90917a4",
       "range": {
         "startLine": 76,
         "startChar": 5,
