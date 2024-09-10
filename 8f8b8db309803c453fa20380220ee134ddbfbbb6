@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0958646_46061121",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/get_cost_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-09-10T22:37:24Z",
+      "side": 1,
+      "message": "should alert failure if noUFS is specified and !\u003d (len(hints) !\u003d 0)",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11ac93e8_39c31095",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/get_cost_result.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "\tif len(hints) !\u003d 0 \u0026\u0026 c.name !\u003d \"\" {\n\t\treturn errors.New(\"cannot specify both hints and hostname\")\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f8b8db309803c453fa20380220ee134ddbfbbb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
