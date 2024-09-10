@@ -33,6 +33,41 @@
       "message": "Love the idea.  I\u0027ll let a real swe do the review though.  Thanks!",
       "revId": "8c0e4ad3e8fd29184da0042ac5fb2690d9418a7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fe9d9d_4a5466c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-09-10T21:38:46Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem great either. It\u0027s very indirect.",
+      "parentUuid": "669143dd_4b538bc5",
+      "revId": "8c0e4ad3e8fd29184da0042ac5fb2690d9418a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5611e4c1_a4f4b8cb",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-09-10T21:38:46Z",
+      "side": 1,
+      "message": "The name is also used as the container\u0027s working dir. The working dir contains the bot and its isolated cache. An isolated cache can grow up to 50gb.\n\nSo best case, this leads to a one-time 2x explosion of disk space usage on the bots. Is anything going to clean it up?\n\nAnd worst case, a device will flip between these two conditionals in its lifetime (depending on usb hub flakiness), flip-flopping between two different work dirs.",
+      "revId": "8c0e4ad3e8fd29184da0042ac5fb2690d9418a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
