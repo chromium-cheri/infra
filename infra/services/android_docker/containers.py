@@ -22,7 +22,10 @@ class AndroidContainerDescriptor(containers.ContainerDescriptorBase):
 
   @property
   def name(self):
-    return 'android_%s' % self._device.serial
+    if self._device_name is not None:
+      return 'android_%s_%s' % (self._device.serial, self._device_name)
+    else:
+      return 'android_%s' % self._device.serial
 
   @property
   def shutdown_file(self):
@@ -35,14 +38,21 @@ class AndroidContainerDescriptor(containers.ContainerDescriptorBase):
   @property
   def hostname(self):
     this_host = socket.gethostname().split('.')[0]
-    if self._device.physical_port is not None:
-      return '%s--device%d' % (this_host, self._device.physical_port)
+    if self._device_name is not None:
+      return '%s--%s' % (this_host, self._device_name)
     else:
       return '%s--%s' % (this_host, self._device.serial)
 
   @property
   def device(self):
     return self._device
+
+  @property
+  def _device_name(self):
+    if self._device.physical_port is not None:
+      return 'device%d' % self._device.physical_port
+    else:
+      return None
 
   def log_started(self):
     logging.debug('Launched new container (%s) for device %s.',
