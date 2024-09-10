@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f11bc75_25c8c93b",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-09-10T22:47:31Z",
+      "side": 1,
+      "message": "nit: constants should be all uppercases",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 50
+      },
+      "revId": "1c1eedbbe1d8ce6ca0d2a474fe05828123d46596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

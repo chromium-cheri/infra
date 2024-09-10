@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bfb7004_8d5360c5",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-09-10T22:47:31Z",
+      "side": 1,
+      "message": "I think we will need this other func (formURL, GetHTTPClient) to be used in CTPv2 and TR to call other endpoints.. can these be generalized more and put into common_lib/common so that all the packages can use them?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 1
+      },
+      "revId": "7c94e2908066213bdbb0f12738b048609a233cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
