@@ -16,6 +16,7 @@ import (
 
 	"cloud.google.com/go/storage"
 	goavro "github.com/linkedin/goavro/v2"
+	"golang.org/x/exp/slices"
 	"sigs.k8s.io/yaml"
 
 	"infra/appengine/chromium_build_stats/ninjalog/assets"
@@ -53,7 +54,6 @@ var timeNow = time.Now
 func toAVRO(info *NinjaLog) (map[string]interface{}, error) {
 	weightedTime := WeightedTime(info.Steps)
 	steps := Dedup(info.Steps)
-
 	buildID := info.Metadata.BuildID
 	if buildID == 0 {
 		// Set random number if buildID is not set.
@@ -77,11 +77,22 @@ func toAVRO(info *NinjaLog) (map[string]interface{}, error) {
 	}
 
 	buildConfigs := make([]map[string]interface{}, 0, len(info.Metadata.BuildConfigs))
+	// Old data do not have ExplicitBuildConfigKeys in the metadata.
+	// In that case, it is better to not set `explicit=false`, which might be wrong.
+	hasExplicitKeys := len(info.Metadata.ExplicitBuildConfigKeys) > 0
 	for k, v := range info.Metadata.BuildConfigs {
-		buildConfigs = append(buildConfigs, map[string]interface{}{
-			"key":   k,
-			"value": v,
-		})
+		if hasExplicitKeys {
+			buildConfigs = append(buildConfigs, map[string]interface{}{
+				"key":      k,
+				"value":    v,
+				"explicit": slices.Contains(info.Metadata.ExplicitBuildConfigKeys, k),
+			})
+		} else {
+			buildConfigs = append(buildConfigs, map[string]interface{}{
+				"key":   k,
+				"value": v,
+			})
+		}
 	}
 
 	// Configuring order is matter for same key.

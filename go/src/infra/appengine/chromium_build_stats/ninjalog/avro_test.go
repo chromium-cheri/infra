@@ -56,8 +56,18 @@ func TestToAVRO(t *testing.T) {
 		t.Fatalf("got err %v, want nil", err)
 	}
 	if diff := cmp.Diff(map[string]interface{}{
-		"user":               string("bob@google.com"),
-		"build_configs":      []map[string]interface{}{},
+		"user": string("bob@google.com"),
+		"build_configs": []map[string]any{
+			{"key": string("enable_nacl"), "value": string("false"), "explicit": bool(false)},
+			{"key": string("host_cpu"), "value": string("\"x64\""), "explicit": bool(false)},
+			{"key": string("host_os"), "value": string("\"linux\""), "explicit": bool(false)},
+			{"key": string("is_component_build"), "value": string("true"), "explicit": bool(false)},
+			{"key": string("is_debug"), "value": string("false"), "explicit": bool(true)},
+			{"key": string("symbol_level"), "value": string("-1"), "explicit": bool(false)},
+			{"key": string("target_cpu"), "value": string("\"\""), "explicit": bool(false)},
+			{"key": string("target_os"), "value": string("\"\""), "explicit": bool(false)},
+			{"key": string("use_goma"), "value": string("true"), "explicit": bool(true)},
+		},
 		"build_id":           int64(12345),
 		"invocation_id":      "6dc52b4f-fdf9-4017-b542-8c6cf296677d",
 		"exit_code":          int(1),
