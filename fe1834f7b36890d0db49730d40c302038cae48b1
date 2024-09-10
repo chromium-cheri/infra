@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc60c10_a3f81e8d",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/constants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-09-10T18:08:23Z",
+      "side": 1,
+      "message": "\u003e ST1003: const GceMinCpuPlatform should be GceMinCPUPlatform\n\nnit",
+      "parentUuid": "f16281f9_1e8cba11",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "fe1834f7b36890d0db49730d40c302038cae48b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a70efa_b90917a4",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/foil-filter/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-09-10T18:08:23Z",
+      "side": 1,
+      "message": "can we check if we have something similar in common_lib/common? I seem to remember something like this already existing",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "fe1834f7b36890d0db49730d40c302038cae48b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
