@@ -7,6 +7,7 @@ package commands
 import (
 	"context"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/maruel/subcommands"
@@ -33,6 +34,7 @@ var GetCostResultCommand *subcommands.Command = &subcommands.Command{
 		c.commonFlags.Register(&c.Flags)
 		c.Flags.StringVar(&c.name, "name", "", "hostname of a DUT")
 		c.Flags.BoolVar(&c.lax, "lax", false, "whether to forgive missing cost entries")
+		c.Flags.StringVar(&c.hints, "hints", "", "if provided, do not talk to UFS and instead use hints to generate the cost estimate. Comma-delimited.")
 		return c
 	},
 }
@@ -42,8 +44,9 @@ type getCostResultCommand struct {
 	authFlags   authcli.Flags
 	commonFlags site.CommonFlags
 
-	name string
-	lax  bool
+	name  string
+	lax   bool
+	hints string
 }
 
 // Run is the main entrypoint to the ping.
@@ -78,10 +81,13 @@ func (c *getCostResultCommand) innerRun(ctx context.Context, a subcommands.Appli
 			PerRPCTimeout: 30 * time.Second,
 		},
 	}
+	hints := strings.Split(c.hints, ",")
 	fleetCostClient := fleetcostAPI.NewFleetCostPRPCClient(prpcClient)
 	resp, err := fleetCostClient.GetCostResult(ctx, &fleetcostAPI.GetCostResultRequest{
 		Hostname:              c.name,
 		ForgiveMissingEntries: c.lax,
+		NoUfs:                 len(hints) != 0,
+		AnalysisHint:          hints,
 	})
 	if err != nil {
 		c.commonFlags.VerboseLog(a, "RPC call failed.")
