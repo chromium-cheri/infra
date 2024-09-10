@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3419dd75_875e13b5",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/avro.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-10T08:40:55Z",
+      "side": 1,
+      "message": "I think you can use standard package for Contains?",
+      "range": {
+        "startLine": 19,
+        "startChar": 19,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "41c19579fb8e3760bd225dd113d0db6839e10fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fce7e3c5_7e10a501",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/avro.go",
         "patchSetId": 5
