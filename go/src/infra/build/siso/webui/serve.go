@@ -175,10 +175,10 @@ func (s *WebuiServer) renderBuildView(wr http.ResponseWriter, r *http.Request, t
 		data["outdirShort"] = outdirShort
 		var knownRevs []string
 		for _, m := range outdirInfo.metrics {
-			if rev == m.rev {
-				data["currentRevMtime"] = m.mtime.Format(time.RFC3339)
+			if rev == m.Rev {
+				data["currentRevMtime"] = m.Mtime.Format(time.RFC3339)
 			}
-			knownRevs = append(knownRevs, m.rev)
+			knownRevs = append(knownRevs, m.Rev)
 		}
 		data["revs"] = knownRevs
 	}

@@ -170,6 +170,60 @@ html, body {
 
 /* Steps page. */
 
+.revs-timeline {
+    list-style: none;
+    margin: 0 0 10px;
+    padding: 0;
+}
+.revs-timeline li {
+    position: relative;
+}
+.revs-timeline li a {
+    position: relative;
+    display: block;
+    padding: 4px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: var(--md-sys-typescale-label-medium-weight);
+}
+.revs-timeline li .rev-info {
+    padding: 4px 20px 10px;
+}
+
+.revs-timeline li.current {
+}
+.revs-timeline li.current a {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    z-index: 998;
+}
+.revs-timeline li.current:before {
+    background: #fff;
+    z-index: 999;
+}
+
+.revs-timeline li:before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--md-sys-color-outline);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-5px);
+    left: 4px;
+}
+
+.revs-timeline li:not(:last-child):after {
+    content: '';
+    width: 2px;
+    height: 100%;
+    background: var(--md-sys-color-outline);
+    position: absolute;
+    left: 8px;
+    top: 9px;
+}
+
 .data-table-filter {
     position: sticky;
     top: 12px;
