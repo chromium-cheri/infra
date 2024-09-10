@@ -16,6 +16,24 @@
       "message": "is this covered by https://crrev.com/c/5849308?",
       "revId": "c822b01a705b3138d9b364d54e6e969c53956ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f961c7fe_3005e007",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-09-10T21:03:47Z",
+      "side": 1,
+      "message": "It is not, they are similar, the other CL is passing the result dir to the post process container while this is for cros publish.",
+      "parentUuid": "c7f6ee35_d4bcf012",
+      "revId": "c822b01a705b3138d9b364d54e6e969c53956ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
