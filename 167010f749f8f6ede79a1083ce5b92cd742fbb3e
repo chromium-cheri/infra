@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f51571e_361ffe92",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-10T22:36:35Z",
+      "side": 1,
+      "message": "Yes. In order to get the number of devices connected to the labstation (which affects the price of a servo)\n\nI can refactor this too, but it is too much for one CL.",
+      "parentUuid": "b31e2f05_4537daba",
+      "range": {
+        "startLine": 85,
+        "startChar": 52,
+        "endLine": 85,
+        "endChar": 75
+      },
+      "revId": "167010f749f8f6ede79a1083ce5b92cd742fbb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ca48900_6e7f3b97",
         "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
         "patchSetId": 1
