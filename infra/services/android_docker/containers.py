@@ -22,7 +22,11 @@ class AndroidContainerDescriptor(containers.ContainerDescriptorBase):
 
   @property
   def name(self):
-    return 'android_%s' % self._device.serial
+    if self._device.physical_port is not None:
+      return 'android_%s_device%d' % (self._device.serial,
+                                      self._device.physical_port)
+    else:
+      return 'android_%s' % self._device.serial
 
   @property
   def shutdown_file(self):

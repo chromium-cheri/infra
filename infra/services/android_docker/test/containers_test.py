@@ -38,7 +38,11 @@ class TestAndroidContainerDescriptor(unittest.TestCase):
         FakeDevice('serial123', 1))
 
   def test_name(self):
-    self.assertEqual(self.desc.name, 'android_serial123')
+    self.assertEqual(self.desc.name, 'android_serial123_device1')
+
+  def test_name_without_port(self):
+    desc = containers.AndroidContainerDescriptor(FakeDevice('serial123', None))
+    self.assertEqual(desc.name, 'android_serial123')
 
   @mock.patch('socket.gethostname')
   def test_hostname_with_port(self, mock_gethostname):
