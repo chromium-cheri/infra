@@ -5,6 +5,7 @@
 package ninjalog
 
 import (
+	"bytes"
 	"testing"
 	"time"
 
@@ -130,5 +131,26 @@ func TestToAVRO(t *testing.T) {
 		},
 	}, got); diff != "" {
 		t.Errorf("ToAVRO(%v) mismatch (-want +got):\n%s", info, diff)
+	}
+}
+
+func TestWriteAvro(t *testing.T) {
+	nlog := &NinjaLog{
+		Filename: ".ninja_log",
+		Start:    1,
+		Steps:    stepsTestCase,
+		Metadata: metadataTestCase,
+	}
+	var b bytes.Buffer
+	err := writeAvro(nlog, &b)
+	if err != nil {
+		t.Errorf("writeAvro()=%v, want <nil>", err)
+	}
+
+	// Old data do not have ExplicitBuildConfigKeys.
+	nlog.Metadata.ExplicitBuildConfigKeys = nil
+	err = writeAvro(nlog, &b)
+	if err != nil {
+		t.Errorf("writeAvro()=%v, want <nil>", err)
 	}
 }
