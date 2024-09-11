@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b4ec7f_95c65a73",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-09-11T19:14:18Z",
+      "side": 1,
+      "message": "If we want to enable filtering/indexing on the new fields, we\u0027ll have to add them here (and thus to DataStore as new columns)",
+      "fixSuggestions": [
+        {
+          "fixId": "88105d49_dd1a208d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/model/inventory/ownership.go",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "\tPool          string                `gae:\"pool\"`\n\tSecurityLevel string                `gae:\"security_level\"`\n\tSwarmingServer string                `gae:\"swarming_server\"`\n\tCustomer      string                `gae:\"customer\"`\n"
+            }
+          ]
+        }
+      ],
+      "revId": "925000dacdb347497e6ffb7504a7d7b468b1340d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
