@@ -40,6 +40,30 @@
       ],
       "revId": "95d3bbf3f27639179e28134d5bb9c185c1438193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8004803e_a978707c",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-09-11T04:27:18Z",
+      "side": 1,
+      "message": "Ah, but as just discussed, this will likely end up with two copies of `m`, the one that `append(metricsData.stepMetrics, m)` creates, and `m` (which stays alive, as you take its address and add it to the two maps)...\n\nMaybe we should turn `stepMetrics` into a `[]*build.StepMetric`? I\u0027m not sure what\u0027s considered the most canonical or best practice way in Go here, though.",
+      "parentUuid": "b6f9cba4_d55972dc",
+      "range": {
+        "startLine": 110,
+        "startChar": 41,
+        "endLine": 110,
+        "endChar": 96
+      },
+      "revId": "95d3bbf3f27639179e28134d5bb9c185c1438193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
