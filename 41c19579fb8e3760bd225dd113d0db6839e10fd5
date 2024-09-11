@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05960781_0dbb933f",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/avro.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-11T01:58:13Z",
+      "side": 1,
+      "message": "Switched it to use a map.",
+      "parentUuid": "3419dd75_875e13b5",
+      "range": {
+        "startLine": 19,
+        "startChar": 19,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "41c19579fb8e3760bd225dd113d0db6839e10fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fce7e3c5_7e10a501",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c39ee17_a72fb20d",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/avro.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-11T01:58:13Z",
+      "side": 1,
+      "message": "Yeah, I think so.",
+      "parentUuid": "7b6f95ec_f94f240a",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 81
+      },
+      "revId": "41c19579fb8e3760bd225dd113d0db6839e10fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d34446f0_8eb3ac91",
@@ -108,6 +156,24 @@
       "writtenOn": "2024-09-11T00:25:05Z",
       "side": 1,
       "message": "better to use convert slice to map once, and use map lookup here?\n(depends on size of ExplicitBuildConfigKeys though)",
+      "revId": "41c19579fb8e3760bd225dd113d0db6839e10fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8deb71_d24a5487",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/avro.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-11T01:58:13Z",
+      "side": 1,
+      "message": "Yeah, using a map would be much more efficient.\n\nN*K vs N+K where N is the number of GN args and K is the number of explicit args. N is about 1000, K is about 5-10(?)",
+      "parentUuid": "d34446f0_8eb3ac91",
       "revId": "41c19579fb8e3760bd225dd113d0db6839e10fd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -129,6 +195,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30f3471_d033e2d4",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/avro_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-11T01:58:13Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem necessary except int64.",
+      "parentUuid": "4301d341_cf526264",
+      "revId": "41c19579fb8e3760bd225dd113d0db6839e10fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc81e60d_0cb67c14",
@@ -142,6 +226,24 @@
       "writtenOn": "2024-09-11T00:25:05Z",
       "side": 1,
       "message": "`use_goma` was deprecated ? :-)",
+      "revId": "41c19579fb8e3760bd225dd113d0db6839e10fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22a2c868_ca7417df",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-11T01:58:13Z",
+      "side": 1,
+      "message": "Yeah, I keep it just for fun 😊",
+      "parentUuid": "cc81e60d_0cb67c14",
       "revId": "41c19579fb8e3760bd225dd113d0db6839e10fd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
