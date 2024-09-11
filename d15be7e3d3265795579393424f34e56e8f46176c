@@ -51,6 +51,24 @@
       "parentUuid": "4a1e9ea6_f5a93b13",
       "revId": "d15be7e3d3265795579393424f34e56e8f46176c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "870b4f85_0cedfeb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-11T17:13:25Z",
+      "side": 1,
+      "message": "env variable is just a raw idea and we probably need something else for AMT case. Drone try do not store ay custom data but satlab is aloowed to do so.if the long tern plan to use devices in the main-labs then we need proper solution for that. UFS can be place to store but we need first get security review for that and understand if we have other alternatives. probably cl is not the best place to talk about that, so feel free schedule a chats for that.",
+      "parentUuid": "82fc6ae6_a0c6126c",
+      "revId": "d15be7e3d3265795579393424f34e56e8f46176c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
