@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98429a55_ed18a554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-11T17:08:06Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "9cbd9ea58fd2267b3d00ea16a92da7b11b141b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba7d70a6_7ca34bd4",
@@ -19,6 +36,181 @@
         "startChar": 0,
         "endLine": 195,
         "endChar": 82
+      },
+      "revId": "9cbd9ea58fd2267b3d00ea16a92da7b11b141b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183d68cb_455a7ad5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-11T17:08:06Z",
+      "side": 1,
+      "message": "please add it to the code",
+      "parentUuid": "ba7d70a6_7ca34bd4",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 82
+      },
+      "revId": "9cbd9ea58fd2267b3d00ea16a92da7b11b141b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a79044_26e7665b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-11T17:08:06Z",
+      "side": 1,
+      "message": "q: do we have any profile identifier to print it to the logs?",
+      "range": {
+        "startLine": 212,
+        "startChar": 35,
+        "endLine": 212,
+        "endChar": 36
+      },
+      "revId": "9cbd9ea58fd2267b3d00ea16a92da7b11b141b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adfa7a41_e87c6017",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-11T17:08:06Z",
+      "side": 1,
+      "message": "please move it outside the loop.",
+      "range": {
+        "startLine": 221,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 84
+      },
+      "revId": "9cbd9ea58fd2267b3d00ea16a92da7b11b141b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3efcbb1_4fb02cae",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-11T17:08:06Z",
+      "side": 1,
+      "message": "nits: please inline to avoid shadow the err variable.",
+      "range": {
+        "startLine": 226,
+        "startChar": 3,
+        "endLine": 227,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5a3f518d_7a4de6c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+              "range": {
+                "startLine": 226,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif err :\u003d cellular.ConnectToDefaultService(ctx, runner, waitTimeout); err \u003d\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9cbd9ea58fd2267b3d00ea16a92da7b11b141b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca3d0c7_9556febf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-11T17:08:06Z",
+      "side": 1,
+      "message": "i think %w missed to print provided value.",
+      "range": {
+        "startLine": 231,
+        "startChar": 56,
+        "endLine": 231,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2498ae0d_314884ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+              "range": {
+                "startLine": 231,
+                "startChar": 0,
+                "endLine": 232,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlog.Infof(ctx, \"Failed connection attempt, resetting modem: %v\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9cbd9ea58fd2267b3d00ea16a92da7b11b141b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c737e6_8c7d80ad",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-11T17:08:06Z",
+      "side": 1,
+      "message": "i think we missed `%q` somewhere in the string to print iccid.",
+      "range": {
+        "startLine": 237,
+        "startChar": 45,
+        "endLine": 237,
+        "endChar": 52
       },
       "revId": "9cbd9ea58fd2267b3d00ea16a92da7b11b141b11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
