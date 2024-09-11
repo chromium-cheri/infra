@@ -69,6 +69,81 @@
       },
       "revId": "41c19579fb8e3760bd225dd113d0db6839e10fd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6f95ec_f94f240a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/avro.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-11T00:25:05Z",
+      "side": 1,
+      "message": "I think most users we care would set at least `use_remoteexec\u003dtrue` ?",
+      "parentUuid": "2988069a_7781820f",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 81
+      },
+      "revId": "41c19579fb8e3760bd225dd113d0db6839e10fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34446f0_8eb3ac91",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/avro.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-11T00:25:05Z",
+      "side": 1,
+      "message": "better to use convert slice to map once, and use map lookup here?\n(depends on size of ExplicitBuildConfigKeys though)",
+      "revId": "41c19579fb8e3760bd225dd113d0db6839e10fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4301d341_cf526264",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/avro_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-11T00:25:05Z",
+      "side": 1,
+      "message": "need explicit type for these values?",
+      "revId": "41c19579fb8e3760bd225dd113d0db6839e10fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc81e60d_0cb67c14",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-11T00:25:05Z",
+      "side": 1,
+      "message": "`use_goma` was deprecated ? :-)",
+      "revId": "41c19579fb8e3760bd225dd113d0db6839e10fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
