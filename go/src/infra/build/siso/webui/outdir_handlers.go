@@ -52,7 +52,7 @@ type buildMetrics struct {
 	// buildMetrics contains build.StepMetric related to overall build e.g. regenerate ninja files.
 	buildMetrics []build.StepMetric
 	// StepMetrics contains build.StepMetric related to ninja executions.
-	StepMetrics []build.StepMetric
+	StepMetrics []*build.StepMetric
 	// stepByStepID keys step ID to *build.StepMetric for faster lookup.
 	stepByStepID map[string]*build.StepMetric
 	// stepByOutput keys output to *build.StepMetric for faster lookup.
@@ -84,7 +84,7 @@ func loadBuildMetrics(metricsPath string) (*buildMetrics, error) {
 	metricsData := &buildMetrics{
 		Mtime:        stat.ModTime(),
 		buildMetrics: []build.StepMetric{},
-		StepMetrics:  []build.StepMetric{},
+		StepMetrics:  []*build.StepMetric{},
 		stepByStepID: make(map[string]*build.StepMetric),
 		stepByOutput: make(map[string]*build.StepMetric),
 		ruleCounts:   make(map[string]int),
@@ -106,9 +106,9 @@ func loadBuildMetrics(metricsPath string) (*buildMetrics, error) {
 			// The last build metric found has the actual build duration.
 			metricsData.buildDuration = m.Duration
 		} else if m.StepID != "" {
-			metricsData.StepMetrics = append(metricsData.StepMetrics, m)
-			metricsData.stepByStepID[m.StepID] = &metricsData.StepMetrics[len(metricsData.StepMetrics)-1]
-			metricsData.stepByOutput[m.Output] = &metricsData.StepMetrics[len(metricsData.StepMetrics)-1]
+			metricsData.StepMetrics = append(metricsData.StepMetrics, &m)
+			metricsData.stepByStepID[m.StepID] = &m
+			metricsData.stepByOutput[m.Output] = &m
 			metricsData.lastStepID = m.StepID
 		} else {
 			return nil, fmt.Errorf("unexpected metric found %v", m)
@@ -522,7 +522,7 @@ func (s *WebuiServer) handleOutdirListSteps(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
-	var filteredSteps []build.StepMetric
+	var filteredSteps []*build.StepMetric
 	switch view {
 	case "criticalPath":
 		sortSupported = false
@@ -534,7 +534,7 @@ func (s *WebuiServer) handleOutdirListSteps(w http.ResponseWriter, r *http.Reque
 				break
 			}
 			step := metrics.stepByStepID[critStepID]
-			filteredSteps = append(filteredSteps, *step)
+			filteredSteps = append(filteredSteps, step)
 			// TODO(b/349287453): add some sort of error to indicate if prev step was not found
 			critStepID = step.PrevStepID
 		}
@@ -557,15 +557,15 @@ func (s *WebuiServer) handleOutdirListSteps(w http.ResponseWriter, r *http.Reque
 		}
 		switch sortBy {
 		case "ready":
-			slices.SortFunc(filteredSteps, func(a, b build.StepMetric) int {
+			slices.SortFunc(filteredSteps, func(a, b *build.StepMetric) int {
 				return cmp.Compare(a.Ready, b.Ready)
 			})
 		case "duration":
-			slices.SortFunc(filteredSteps, func(a, b build.StepMetric) int {
+			slices.SortFunc(filteredSteps, func(a, b *build.StepMetric) int {
 				return cmp.Compare(a.Duration, b.Duration)
 			})
 		case "completion":
-			slices.SortFunc(filteredSteps, func(a, b build.StepMetric) int {
+			slices.SortFunc(filteredSteps, func(a, b *build.StepMetric) int {
 				return cmp.Compare(a.Ready+a.Duration, b.Ready+b.Duration)
 			})
 		default:
