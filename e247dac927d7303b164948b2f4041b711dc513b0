@@ -22,6 +22,30 @@
       },
       "revId": "e247dac927d7303b164948b2f4041b711dc513b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "961f0a0c_b0c8d3d4",
+        "filename": "go/src/infra/build/siso/hashfs/osfs/osfs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-11T01:34:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74073e2f_950adb64",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 9
+      },
+      "revId": "e247dac927d7303b164948b2f4041b711dc513b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
