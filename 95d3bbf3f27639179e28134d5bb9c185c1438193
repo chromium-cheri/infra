@@ -64,6 +64,30 @@
       },
       "revId": "95d3bbf3f27639179e28134d5bb9c185c1438193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fbd2d1d_30bf5737",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-09-11T04:29:19Z",
+      "side": 1,
+      "message": "Let\u0027s solve this in a followup refactor.",
+      "parentUuid": "8004803e_a978707c",
+      "range": {
+        "startLine": 110,
+        "startChar": 41,
+        "endLine": 110,
+        "endChar": 96
+      },
+      "revId": "95d3bbf3f27639179e28134d5bb9c185c1438193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
