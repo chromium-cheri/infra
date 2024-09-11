@@ -154,8 +154,16 @@ func GetOwnershipIndexedFieldName(input string) (string, error) {
 	// CommitSh is not stored in the datastore but can be part of the filter map and will be used to directly fetch the configs at that particular commit
 	case util.CommittishFilterName:
 		field = CommitSh
+	case util.PoolFilterName:
+		field = "pool"
+	case util.SecurityLevelFilterName:
+		field = "security_level"
+	case util.SwarmingInstanceFilterName:
+		field = "swarming_server"
+	case util.CustomerFilterName:
+		field = "customer"
 	default:
-		return "", status.Errorf(codes.InvalidArgument, "Invalid field name %s - field name for host are assettype", input)
+		return "", status.Errorf(codes.InvalidArgument, "Invalid field name %s - field name for host are assettype/pool/securitylevel/swarminginstance/customer", input)
 	}
 	return field, nil
 }
