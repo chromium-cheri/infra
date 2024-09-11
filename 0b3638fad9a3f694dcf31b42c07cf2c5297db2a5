@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "344c563c_eeb93fb7",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/get_cost_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-09-11T18:40:43Z",
+      "side": 1,
+      "message": "change it to include something like \"name can be empty, you will need to specify hints to describe the criterials of a DUT to calculate the cost....\"",
+      "range": {
+        "startLine": 36,
+        "startChar": 42,
+        "endLine": 36,
+        "endChar": 59
+      },
+      "revId": "0b3638fad9a3f694dcf31b42c07cf2c5297db2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ecb0384_d0452ed1",
         "filename": "go/src/infra/cros/fleetcost/internal/commands/get_cost_result.go",
         "patchSetId": 5
