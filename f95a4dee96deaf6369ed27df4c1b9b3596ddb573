@@ -22,6 +22,30 @@
       },
       "revId": "f95a4dee96deaf6369ed27df4c1b9b3596ddb573",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75de6f6a_53f25f99",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/avro_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-11T06:37:29Z",
+      "side": 1,
+      "message": "That\u0027s nice.",
+      "parentUuid": "0bf709f8_f41bf902",
+      "range": {
+        "startLine": 165,
+        "startChar": 5,
+        "endLine": 165,
+        "endChar": 6
+      },
+      "revId": "f95a4dee96deaf6369ed27df4c1b9b3596ddb573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
