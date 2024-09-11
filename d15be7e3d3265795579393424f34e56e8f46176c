@@ -16,6 +16,23 @@
       "message": "why not store it on the drone or enviroments?\n\nstoring it in UFS will be exposed in the logs.",
       "revId": "d15be7e3d3265795579393424f34e56e8f46176c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f96b370_28bb00aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-11T02:15:11Z",
+      "side": 1,
+      "message": "i think to store it in UFS we need security review and more detail why we doing it. i did not found it in go/flex-amt-enabled-repair",
+      "revId": "d15be7e3d3265795579393424f34e56e8f46176c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
