@@ -34,6 +34,144 @@
       "parentUuid": "16ab09c5_c5e68275",
       "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4cd0b0a_bdf916a2",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4717,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-11T00:52:52Z",
+      "side": 1,
+      "message": "nit: not needed as that is verification.",
+      "range": {
+        "startLine": 4717,
+        "startChar": 3,
+        "endLine": 4717,
+        "endChar": 49
+      },
+      "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa294fb1_f434e2b4",
+        "filename": "go/src/infra/cros/recovery/config/cros_fingerprint_mcu_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-11T00:52:52Z",
+      "side": 1,
+      "message": "wrong location. that need to stay in `recovery/internal/execs/cros/` folder.",
+      "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef3206b_bff2dfbc",
+        "filename": "go/src/infra/cros/recovery/config/cros_fingerprint_mcu_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-11T00:52:52Z",
+      "side": 1,
+      "message": "nits: that is single used command so you can make it a const in side the function.",
+      "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "404c6265_31047081",
+        "filename": "go/src/infra/cros/recovery/config/cros_fingerprint_mcu_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-11T00:52:52Z",
+      "side": 1,
+      "message": "please use `info.GetExecTimeout()` as it can be configured per action\n\nanother option is use args and read default timeout from with timeout which can be adjusted later by configs. \n```\nactionArgs :\u003d info.GetActionArgs(ctx)\ntimeout :\u003d actionArgs.AsDuration(ctx, \"timeout\", 600, time.Second)\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11918787_76e2db78",
+        "filename": "go/src/infra/cros/recovery/config/cros_fingerprint_mcu_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-11T00:52:52Z",
+      "side": 1,
+      "message": "probably better use %q as if value emty or has empty spaces it will be flaged in the logs.",
+      "range": {
+        "startLine": 40,
+        "startChar": 42,
+        "endLine": 40,
+        "endChar": 44
+      },
+      "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "138e360b_e58f8ce4",
+        "filename": "go/src/infra/cros/recovery/config/cros_fingerprint_mcu_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-11T00:52:52Z",
+      "side": 1,
+      "message": "q: can the value be empty string?",
+      "fixSuggestions": [
+        {
+          "fixId": "94cb9dbf_a579cc33",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_fingerprint_mcu_execs.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\tif fingerprintMcu \u003d\u003d \"\" {\n\t\treturn errors.Reason(\"collect fingerprint_mcu: empty value\").Err()\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
