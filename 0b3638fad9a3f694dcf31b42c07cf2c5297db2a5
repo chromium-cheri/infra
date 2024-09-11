@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ff98de_79732410",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/get_cost_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-11T18:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "344c563c_eeb93fb7",
+      "range": {
+        "startLine": 36,
+        "startChar": 42,
+        "endLine": 36,
+        "endChar": 59
+      },
+      "revId": "0b3638fad9a3f694dcf31b42c07cf2c5297db2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ecb0384_d0452ed1",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-11T18:28:34Z",
       "side": 1,
       "message": "to double check, you don\u0027t need to give a name if you give the hints? that seems weird...",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 40
+      },
+      "revId": "0b3638fad9a3f694dcf31b42c07cf2c5297db2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba934dc8_a63fef67",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/get_cost_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-11T18:47:48Z",
+      "side": 1,
+      "message": "Yes. For now, yes. The hints are an alternative to the name to get the cost of a resource that doesn\u0027t exist.",
+      "parentUuid": "0ecb0384_d0452ed1",
       "range": {
         "startLine": 86,
         "startChar": 4,
