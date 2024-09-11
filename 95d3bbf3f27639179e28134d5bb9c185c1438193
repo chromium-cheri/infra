@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f9cba4_d55972dc",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-09-11T04:21:18Z",
+      "side": 1,
+      "message": "I think this index math works fine, but could we just use `\u0026m` here? :D",
+      "range": {
+        "startLine": 110,
+        "startChar": 41,
+        "endLine": 110,
+        "endChar": 96
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0cbcb1d2_452dbf43",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/webui/outdir_handlers.go",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tmetricsData.stepByStepID[m.StepID] \u003d \u0026m\n\t\t\tmetricsData.stepByOutput[m.Output] \u003d \u0026m\n"
+            }
+          ]
+        }
+      ],
+      "revId": "95d3bbf3f27639179e28134d5bb9c185c1438193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
