@@ -33,6 +33,24 @@
       "message": "i think to store it in UFS we need security review and more detail why we doing it. i did not found it in go/flex-amt-enabled-repair",
       "revId": "d15be7e3d3265795579393424f34e56e8f46176c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82fc6ae6_a0c6126c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548757
+      },
+      "writtenOn": "2024-09-11T16:06:47Z",
+      "side": 1,
+      "message": "Thank you for your response. Do you know of any examples of storing on drone/env that I can look at, I\u0027m not familiar with those methods.",
+      "parentUuid": "4a1e9ea6_f5a93b13",
+      "revId": "d15be7e3d3265795579393424f34e56e8f46176c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
