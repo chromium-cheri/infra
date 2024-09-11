@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "441e4f43_3391b9de",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/calculate_os_cost.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-09-11T23:38:04Z",
+      "side": 1,
+      "message": "can you add the TODO bug for refactoring?",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "54612dfb6a29ca395cbe6620585cf3b702a7da61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
