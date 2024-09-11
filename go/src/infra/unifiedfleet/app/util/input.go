@@ -140,6 +140,10 @@ var (
 	GPNFilterName                  string = "gpn"
 	AssetType                      string = "assettype"
 	CommittishFilterName           string = "commitsh"
+	PoolFilterName                 string = "pool"
+	SecurityLevelFilterName        string = "securitylevel"
+	SwarmingInstanceFilterName     string = "swarminginstance"
+	CustomerFilterName             string = "customer"
 	HiveFilterName                 string = "hive"
 )
 

@@ -13,6 +13,7 @@ import (
 
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/grpc/prpc"
 
 	"infra/cmd/shivas/cmdhelp"
@@ -46,6 +47,10 @@ Gets the ownership data and prints the output in the user-specified format.`,
 		c.Flags.IntVar(&c.pageSize, "n", 0, cmdhelp.ListPageSizeDesc)
 		c.Flags.BoolVar(&c.keysOnly, "keys", false, cmdhelp.KeysOnlyText)
 		c.Flags.StringVar(&c.commitsh, "commitsh", "", "Commitsh to get ownership configs at a particular commit. Only one commitsh can be specified.")
+		c.Flags.Var(flag.StringSlice(&c.pools), "pool", "Name(s) of a pool to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.securityLevels), "security-level", "Name(s) of a security level to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.swarmingInstances), "swarming", "Name(s) of a swarming server to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.customers), "customer", "Name(s) of a customer to filter by. Can be specified multiple times.")
 
 		return c
 	},
@@ -62,7 +67,11 @@ type getOwnershipData struct {
 	keysOnly bool
 
 	// Filters
-	commitsh string
+	commitsh          string
+	pools             []string
+	securityLevels    []string
+	swarmingInstances []string
+	customers         []string
 }
 
 func (c *getOwnershipData) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -141,6 +150,10 @@ func (c *getOwnershipData) getSingleWithHostName(ctx context.Context, ic ufsAPI.
 func (c *getOwnershipData) formatFilters() []string {
 	filters := make([]string, 0)
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.CommittishFilterName, []string{c.commitsh})...)
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.PoolFilterName, c.pools)...)
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.SecurityLevelFilterName, c.securityLevels)...)
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.SwarmingInstanceFilterName, c.swarmingInstances)...)
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.CustomerFilterName, c.customers)...)
 	return filters
 }
 
