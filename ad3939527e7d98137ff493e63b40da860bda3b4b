@@ -16,6 +16,24 @@
       "message": "I can\u0027t quite figure out what to make of the linux x64 error. If you\u0027re able to help me take a loot I\u0027d greatly appreciate it.",
       "revId": "ad3939527e7d98137ff493e63b40da860bda3b4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41497270_5d6f315a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333748
+      },
+      "writtenOn": "2024-09-12T07:36:52Z",
+      "side": 1,
+      "message": "Looks like I was able to fix it.",
+      "parentUuid": "063829a1_72a2da44",
+      "revId": "ad3939527e7d98137ff493e63b40da860bda3b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
