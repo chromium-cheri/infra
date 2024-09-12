@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2beb73_97672f63",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-12T03:16:52Z",
+      "side": 1,
+      "message": "such case should fail?",
+      "parentUuid": "678294bd_7f69afc4",
+      "revId": "830a247ef82cad3d35de30b10a77c9e77349dfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aef30ccb_eac6018b",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Hmm, I don\u0027t understand your comment. Could you elaborate?",
       "parentUuid": "aef30ccb_eac6018b",
+      "revId": "830a247ef82cad3d35de30b10a77c9e77349dfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c49cd4_6592b6a9",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-12T03:16:52Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/build/siso/auth/cred/cred.go#70\n\nmaybe, we should have LUCIAuth2 or so in Options and set it in AuthOpts (and not set LUCIAuth2 in casCred) and try LUCIAuth2 if LUCIAuth failed and LUCIAuth2 is set.",
+      "parentUuid": "98b65920_afa8eec5",
       "revId": "830a247ef82cad3d35de30b10a77c9e77349dfae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
