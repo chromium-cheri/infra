@@ -326,7 +326,7 @@ func (c *run) upload(ctx context.Context, execRoot string, hashFS *hashfs.HashFS
 	for i := 0; i < len(fnames); i++ {
 		fname := fnames[i]
 		pathname := filepath.ToSlash(filepath.Join(c.dir, fname))
-		if strings.HasSuffix(pathname, "/") {
+		if strings.HasSuffix(fname, "/") {
 			clog.Infof(ctx, "expand dir %s", pathname)
 			fsys := hashFS.FileSystem(ctx, filepath.Join(execRoot, pathname))
 			err := fs.WalkDir(fsys, ".", func(path string, d fs.DirEntry, err error) error {
