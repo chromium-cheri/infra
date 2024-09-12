@@ -22,6 +22,30 @@
       },
       "revId": "770a25c821cb6a4dcbb8e5bb8982cb660cb106d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeabef47_a12277ea",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/enrollment_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-12T16:41:32Z",
+      "side": 0,
+      "message": "yes, to match to validator. I am not TPM dev and if you think that is right check then we need add it to the isEnrollmentInCleanStateExec first to keep it here.",
+      "parentUuid": "9ddd5fcd_e68422e6",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 72
+      },
+      "revId": "770a25c821cb6a4dcbb8e5bb8982cb660cb106d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
