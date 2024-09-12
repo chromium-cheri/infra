@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "678294bd_7f69afc4",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-12T02:44:52Z",
+      "side": 1,
+      "message": "I tried that. But it returns \"\" when you forget to specify `-cas_instance` option.",
+      "parentUuid": "d020a49b_418904f4",
+      "revId": "830a247ef82cad3d35de30b10a77c9e77349dfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aef30ccb_eac6018b",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-12T02:40:56Z",
       "side": 1,
       "message": "we might want to disable fallback to context scope in New?",
+      "revId": "830a247ef82cad3d35de30b10a77c9e77349dfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b65920_afa8eec5",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-12T02:44:52Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t understand your comment. Could you elaborate?",
+      "parentUuid": "aef30ccb_eac6018b",
       "revId": "830a247ef82cad3d35de30b10a77c9e77349dfae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
