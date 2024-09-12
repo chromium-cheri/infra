@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ddd5fcd_e68422e6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/enrollment_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1441652
+      },
+      "writtenOn": "2024-09-12T08:29:51Z",
+      "side": 0,
+      "message": "Was this check intentionally removed? How we will know that TPM was cleaned?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 72
+      },
+      "revId": "770a25c821cb6a4dcbb8e5bb8982cb660cb106d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
