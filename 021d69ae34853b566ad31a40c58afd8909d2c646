@@ -16,6 +16,23 @@
       "message": "wait",
       "revId": "021d69ae34853b566ad31a40c58afd8909d2c646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f562e943_f905b92e",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-12T03:55:54Z",
+      "side": 1,
+      "message": "\u003d\u003d 0 always fail in NewAuthenticator?",
+      "revId": "021d69ae34853b566ad31a40c58afd8909d2c646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
