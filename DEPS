@@ -28,15 +28,15 @@ deps = {
 
   "luci":
      "{chromium_git}/infra/luci/luci-py@" +
-     "32499fc351cb3527e7743418245b8ddd35a334ef",
+     "9573acacca0dd91e4dd5ad6704c595f3762ade35",
 
   "go/src/go.chromium.org/luci":
      "{chromium_git}/infra/luci/luci-go@" +
-     "1c6696e6b9efca91a5ede0f43ee683496a400d6b",
+     "b91a84543d01decb572bda52688758c78af42282",
 
   "go/src/go.chromium.org/chromiumos/config":
      "{chromium_git}/chromiumos/config@" +
-     "cd197ed0a4a9bc11e25ba3139ce825b89a1eee54",
+     "399411475e230c50ce4a71a1323494dfb7f9ec8b",
 
   "go/src/go.chromium.org/chromiumos/infra/proto":
      "{chromium_git}/chromiumos/infra/proto@" +
