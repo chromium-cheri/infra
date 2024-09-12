@@ -16,6 +16,24 @@
       "message": "Is this minutes?",
       "revId": "af5ffead8012dec7622cc5b7206cb0a2acbecf02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1e5eb5_e6ee8441",
+        "filename": "infra/config/generated/cr-buildbucket-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-12T00:19:36Z",
+      "side": 1,
+      "message": "It should be seconds. But this config should not matter much for our experiment.",
+      "parentUuid": "00b7db1d_1034d53b",
+      "revId": "af5ffead8012dec7622cc5b7206cb0a2acbecf02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
