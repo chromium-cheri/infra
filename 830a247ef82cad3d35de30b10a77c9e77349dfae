@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a01372bd_c6ddbeb8",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-12T03:40:26Z",
+      "side": 1,
+      "message": "I prefer `UpdateProjectID` to keep consistent with other places.",
+      "parentUuid": "3a1f0af5_28be373c",
+      "revId": "830a247ef82cad3d35de30b10a77c9e77349dfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aef30ccb_eac6018b",
