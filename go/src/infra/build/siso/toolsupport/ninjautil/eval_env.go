@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"io"
 	"sort"
-	"strings"
+	"sync"
 )
 
 // Env implementations provide a scope for looking up bindings.
@@ -18,80 +18,103 @@ import (
 type Env interface {
 	// Look up the binding in the environment.
 	Lookup(string) string
-}
-
-type tokenStrType int
-
-const (
-	tokenStrLiteral = iota
-	tokenStrVariable
-)
-
-type tokenStr struct {
-	t tokenStrType
-	s []byte
+	lookup([]byte) string
 }
 
 // EvalString represents a sequence of Ninja literals or variables which can be
 // evaluated in an Env.
 // TODO(b/267409605): Add tests for EvalString methods.
 type EvalString struct {
-	s []tokenStr
+	s       []byte
+	literal bool
 }
 
 // Evaluate evaluates the eval string in the env.
 func (e EvalString) Evaluate(env Env) []byte {
-	if len(e.s) == 1 && e.s[0].t == tokenStrLiteral {
-		return e.s[0].s
-	}
 	var buf bytes.Buffer
-	for _, t := range e.s {
-		switch t.t {
-		case tokenStrLiteral:
-			buf.Write(t.s)
-		case tokenStrVariable:
-			buf.WriteString(env.Lookup(string(t.s)))
+	return e.evaluate(&buf, env)
+}
+
+func (e EvalString) evaluate(buf *bytes.Buffer, env Env) []byte {
+	if e.literal {
+		return e.s
+	}
+	var pos int
+	buf.Reset()
+	nonLiterals := nonLiteralChar
+loop:
+	// TODO(b/267409605): Add test coverage for path=true.
+	for {
+		cur := e.s[pos:]
+		if len(cur) == 0 {
+			break
 		}
+		if i := matchLiteral(nonLiterals, cur); i > 0 {
+			buf.Write(cur[:i])
+			pos += i
+			continue
+		}
+		if bytes.HasPrefix(cur, []byte("\r\n")) {
+			break loop
+		}
+		if cur[0] == '\n' {
+			break loop
+		}
+		// TODO(b/267409605): Ensure all cases have test coverage.
+		switch cur[0] {
+		case ' ', ':', '|':
+			buf.Write(cur[:1])
+			pos++
+			continue
+		}
+		if bytes.HasPrefix(cur, []byte("$$")) {
+			buf.Write(cur[1:2])
+			pos += 2
+			continue
+		}
+		if bytes.HasPrefix(cur, []byte("$ ")) {
+			buf.Write(cur[1:2])
+			pos += 2
+			continue
+		}
+		if bytes.HasPrefix(cur, []byte("$\r\n")) {
+			pos += 3
+			for pos < len(e.s) && e.s[pos] == ' ' {
+				pos++
+			}
+			continue
+		}
+		if bytes.HasPrefix(cur, []byte("$\n")) {
+			pos += 2
+			for pos < len(e.s) && e.s[pos] == ' ' {
+				pos++
+			}
+			continue
+		}
+		if bytes.HasPrefix(cur, []byte("$:")) {
+			buf.Write(cur[1:2])
+			pos += 2
+			continue
+		}
+		if i, simple, ok := matchVarref(cur); ok {
+			var varname []byte
+			if simple {
+				varname = cur[1:1]
+			} else {
+				varname = cur[2 : i-1]
+			}
+			buf.WriteString(env.lookup(varname))
+			pos += i
+			continue
+		}
+		break
 	}
 	return buf.Bytes()
 }
 
 // RawString returns a raw string of eval string.
 func (e EvalString) RawString() string {
-	var sb strings.Builder
-	for _, t := range e.s {
-		switch t.t {
-		case tokenStrLiteral:
-			if bytes.ContainsAny(t.s, "$\r\n") {
-				var cr bool
-				for _, ch := range t.s {
-					switch ch {
-					case '$', '\n':
-						if ch == '\n' && cr {
-							cr = false
-							sb.Write([]byte{'$', '\r', '\n'})
-							continue
-						}
-						cr = false
-						sb.Write([]byte{'$', ch})
-						continue
-					case '\r':
-						cr = true
-						continue
-					}
-					cr = false
-					sb.WriteByte(ch)
-				}
-				continue
-			}
-			sb.Write(t.s)
-		case tokenStrVariable:
-			sb.Write([]byte("${"))
-			sb.Write(t.s)
-			sb.Write([]byte("}"))
-		}
-	}
-	return sb.String()
+	return string(e.s)
 }
 
 func parseEvalString(in string) (EvalString, error) {
@@ -104,38 +127,9 @@ func (e EvalString) empty() bool {
 	return len(e.s) == 0
 }
 
-func (e *EvalString) addLiteral(p []byte) {
-	e.s = append(e.s, tokenStr{t: tokenStrLiteral, s: p})
-}
-
-func (e *EvalString) addVar(p []byte) {
-	e.s = append(e.s, tokenStr{t: tokenStrVariable, s: p})
-}
-
 // String returns parsed eval string.
 func (e EvalString) String() string {
-	var sb strings.Builder
-	literal := false
-	for _, t := range e.s {
-		switch t.t {
-		case tokenStrLiteral:
-			if !literal {
-				sb.WriteString("[")
-			}
-			sb.Write(t.s)
-			literal = true
-		case tokenStrVariable:
-			if literal {
-				sb.WriteString("]")
-				literal = false
-			}
-			fmt.Fprintf(&sb, "[$%s]", t.s)
-		}
-	}
-	if literal {
-		sb.WriteString("]")
-	}
-	return sb.String()
+	return string(e.s)
 }
 
 // rule represents a build rule.
@@ -172,41 +166,69 @@ func (r *rule) hasBinding(key string) bool {
 	return ok
 }
 
+type bindingValue struct {
+	mu sync.Mutex
+	e  EvalString
+	s  string
+	ok bool
+}
+
 // BindingEnv is an implementation of the Env interface which holds mappings of
 // binding names to values, and a pointer to a parent BindingEnv.
 // TODO(b/267409605): Add tests for BindingEnv methods.
 type BindingEnv struct {
-	bindings map[string]string
-	parent   *BindingEnv
+	mu       sync.Mutex
+	bindings map[string]*bindingValue
+
+	parent *BindingEnv
 }
 
 func newBindingEnv(parent *BindingEnv) *BindingEnv {
 	return &BindingEnv{
-		bindings: make(map[string]string),
+		bindings: make(map[string]*bindingValue),
 		parent:   parent,
 	}
 }
 
+func (b *BindingEnv) lookupBinding(key []byte) (string, bool) {
+	v, ok := b.bindings[string(key)]
+	if ok {
+		v.mu.Lock()
+		defer v.mu.Unlock()
+		if v.ok {
+			return v.s, true
+		}
+		v.s = string(v.e.Evaluate(b))
+		v.ok = true
+		return v.s, true
+	}
+	return "", false
+}
+
 // Lookup looks up key in the binding env.
 func (b *BindingEnv) Lookup(key string) string {
-	v, ok := b.bindings[key]
+	return b.lookup([]byte(key))
+}
+
+func (b *BindingEnv) lookup(key []byte) string {
+	s, ok := b.lookupBinding(key)
 	if ok {
-		return v
+		return s
 	}
 	if b.parent != nil {
-		return b.parent.Lookup(key)
+		return b.parent.lookup(key)
 	}
 	return ""
 }
 
 // addBinding adds binding to the binding env.
-func (b *BindingEnv) addBinding(key, val string) {
-	b.bindings[key] = val
+func (b *BindingEnv) addBinding(key string, val EvalString) {
+	b.bindings[key] = &bindingValue{e: val}
 }
 
 // lookupWithFallback looks up binding env and fallback to v in env if not found.
 func (b *BindingEnv) lookupWithFallback(key string, v EvalString, env Env) string {
-	val, ok := b.bindings[key]
+	val, ok := b.lookupBinding([]byte(key))
 	if ok {
 		return val
 	}
@@ -234,7 +256,8 @@ func (b *BindingEnv) Print(w io.Writer) {
 	}
 	sort.Strings(keys)
 	for _, k := range keys {
-		fmt.Fprintf(w, "%s = %s\n", escapeNinjaToken(k), escapeNinjaValue(b.bindings[k]))
+		v, _ := b.lookupBinding([]byte(k))
+		fmt.Fprintf(w, "%s = %s\n", escapeNinjaToken(k), escapeNinjaValue(v))
 	}
 	fmt.Fprintln(w)
 }
