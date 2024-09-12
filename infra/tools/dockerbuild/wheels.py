@@ -732,6 +732,15 @@ SPECS.update({
             skip_auditwheel=True,
         ),
         SourceOrPrebuilt(
+            'graphlib-backport',
+            '1.1.0',
+            skip_plat=list(
+                sorted(
+                    set(build_platform.ALL_MAC)
+                    | set(build_platform.ALL_PY311)))),
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
             'greenlet',
             '0.4.15',
             packaged=(),
