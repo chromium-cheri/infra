@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81047100_c2df728c",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-12T04:02:20Z",
+      "side": 1,
+      "message": "we don\u0027t use instance for project name.\n\ninstance is short instance name (e.g. default_instance), or full qualified (projects/\u003cproject\u003e/instances/\u003cinstance\u003e)",
+      "revId": "f701b49fafe4af82ba470ad763c7753bb1b09713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
