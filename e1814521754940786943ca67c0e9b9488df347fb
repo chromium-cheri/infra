@@ -16,6 +16,24 @@
       "message": "if err !\u003d nil \u0026\u0026 len(opts.FallbackLUCIAuth.Scopes) \u003e 0 {\n\n?",
       "revId": "e1814521754940786943ca67c0e9b9488df347fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d5ddec_5451c9e2",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-12T03:54:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df492293_82521595",
+      "revId": "e1814521754940786943ca67c0e9b9488df347fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
