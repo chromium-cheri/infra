@@ -116,6 +116,30 @@
       },
       "revId": "e07e9e3a3732ec4abe971c04a1ac74b40d4f949a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f6f4ad_8ae50881",
+        "filename": "go/src/infra/build/siso/auth/cred/cred_helper_linux.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-12T07:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a502095b_8a7d8c41",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "e07e9e3a3732ec4abe971c04a1ac74b40d4f949a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
