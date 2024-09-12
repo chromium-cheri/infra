@@ -5,10 +5,15 @@
 package main
 
 import (
+	"log"
+	"os"
 	"testing"
 )
 
-// To be removed later with specific UTs
-func TestUpdateTestCases_FetchBuildsNumber(t *testing.T) {
-	FetchBuildsNumber()
+func TestUpdateTestCases_GetLatestGreenBuildNumber(t *testing.T) {
+	bn, err := GetLatestGreenBuildNumber(log.New(os.Stdout, "", 0))
+	if err != nil {
+		t.Errorf("No err expected. Found %v\n", err)
+	}
+	t.Logf("Found build number :%d", bn)
 }
