@@ -159,6 +159,24 @@
       "parentUuid": "93c49cd4_6592b6a9",
       "revId": "830a247ef82cad3d35de30b10a77c9e77349dfae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2ee58c_6fa56f42",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-12T06:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d4231e1_6fd633bd",
+      "revId": "830a247ef82cad3d35de30b10a77c9e77349dfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
