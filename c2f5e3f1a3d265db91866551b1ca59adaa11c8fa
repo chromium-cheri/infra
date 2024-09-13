@@ -16,6 +16,24 @@
       "message": "Better to add test for this?",
       "revId": "c2f5e3f1a3d265db91866551b1ca59adaa11c8fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56c7eeb_6e5498ea",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-13T07:04:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b9dab4d_67b74567",
+      "revId": "c2f5e3f1a3d265db91866551b1ca59adaa11c8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
