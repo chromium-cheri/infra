@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6c61b2_ec6756a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-13T18:49:00Z",
+      "side": 1,
+      "message": "Unfortunately, the Change-Id hook was not installed in my chrome-infra repo, so this change is moved to crrev.com/c/5860802 which has a Change-Id",
+      "revId": "2228698eb73dce52400f9741f589d7f7e200d0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

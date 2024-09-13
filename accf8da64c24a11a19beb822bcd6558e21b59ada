@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8182cfb1_6968be30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-13T18:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4563ecc8_1ae06c8e",
+      "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4cd0b0a_bdf916a2",
@@ -49,6 +67,30 @@
       "writtenOn": "2024-09-11T00:52:52Z",
       "side": 1,
       "message": "nit: not needed as that is verification.",
+      "range": {
+        "startLine": 4717,
+        "startChar": 3,
+        "endLine": 4717,
+        "endChar": 49
+      },
+      "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f4f302_ea66411f",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4717,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-13T18:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4cd0b0a_bdf916a2",
       "range": {
         "startLine": 4717,
         "startChar": 3,
@@ -76,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6535d2_56cef937",
+        "filename": "go/src/infra/cros/recovery/config/cros_fingerprint_mcu_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-13T18:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa294fb1_f434e2b4",
+      "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aef3206b_bff2dfbc",
@@ -89,6 +149,24 @@
       "writtenOn": "2024-09-11T00:52:52Z",
       "side": 1,
       "message": "nits: that is single used command so you can make it a const in side the function.",
+      "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a16016_9e4ef51c",
+        "filename": "go/src/infra/cros/recovery/config/cros_fingerprint_mcu_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-13T18:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aef3206b_bff2dfbc",
       "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56461355_475d52af",
+        "filename": "go/src/infra/cros/recovery/config/cros_fingerprint_mcu_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-13T18:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "404c6265_31047081",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11918787_76e2db78",
@@ -129,6 +231,30 @@
       "writtenOn": "2024-09-11T00:52:52Z",
       "side": 1,
       "message": "probably better use %q as if value emty or has empty spaces it will be flaged in the logs.",
+      "range": {
+        "startLine": 40,
+        "startChar": 42,
+        "endLine": 40,
+        "endChar": 44
+      },
+      "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ead77a_54fd8dbc",
+        "filename": "go/src/infra/cros/recovery/config/cros_fingerprint_mcu_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-13T18:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11918787_76e2db78",
       "range": {
         "startLine": 40,
         "startChar": 42,
@@ -170,6 +296,24 @@
           ]
         }
       ],
+      "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520d62f0_e8a9b88a",
+        "filename": "go/src/infra/cros/recovery/config/cros_fingerprint_mcu_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-13T18:49:00Z",
+      "side": 1,
+      "message": "Duts which do not have fingerprint will return nothing when fingerprint board is queried. In the latest patchset, I have changed this to set `fingerprintMcu \u003d None` \n\n\n\nHere is an example from a Dedede board which doesn\u0027t have fingerprint:\n```\nlantis-rev2 ~ # cros_config /fingerprint board\nlantis-rev2 ~ # cros_config /fingerprint board\n```",
+      "parentUuid": "138e360b_e58f8ce4",
       "revId": "accf8da64c24a11a19beb822bcd6558e21b59ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
