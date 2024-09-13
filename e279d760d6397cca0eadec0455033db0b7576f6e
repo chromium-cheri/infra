@@ -94,6 +94,30 @@
       },
       "revId": "e279d760d6397cca0eadec0455033db0b7576f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "906204a0_de0b142b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt/amt_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-13T16:55:02Z",
+      "side": 1,
+      "message": "no benefit to keep it in PARIS. as I try to avoid to keep any logic in conversion of the data. if you want to keep it in the paris then the state need to be set always even when device does not have amt.",
+      "parentUuid": "e49e3259_5ea8f7cc",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 11
+      },
+      "revId": "e279d760d6397cca0eadec0455033db0b7576f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
