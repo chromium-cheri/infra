@@ -34,6 +34,24 @@
       "parentUuid": "87b42785_d4659b70",
       "revId": "f156d79ec39d941e50f33afd09e1a47b2137b220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88ebddf_10d1dad2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-13T18:40:11Z",
+      "side": 1,
+      "message": "after state changed once from UNKNON to something else, no api is allowed to change it back to UNKNON.",
+      "parentUuid": "0586978c_e23a29db",
+      "revId": "f156d79ec39d941e50f33afd09e1a47b2137b220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
