@@ -10,7 +10,6 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"reflect"
 	"runtime"
 	"strconv"
 	"time"
@@ -135,30 +134,30 @@ func (p *ManifestParser) parse(ctx context.Context, l *lexer) ([]string, error) 
 			return nil, err
 		}
 		if log.V(5) {
-			clog.Infof(ctx, "token %T %q", tok, tok)
+			clog.Infof(ctx, "token %s %q", tok.t, tok.s)
 		}
-		switch tok := tok.(type) {
-		case tokenPool:
+		switch tok.t {
+		case tokenTypePool:
 			err := p.parsePool()
 			if err != nil {
 				return nil, err
 			}
-		case tokenBuild:
+		case tokenTypeBuild:
 			err := p.parseEdge(&fstate)
 			if err != nil {
 				return nil, err
 			}
-		case tokenRule:
+		case tokenTypeRule:
 			err := p.parseRule()
 			if err != nil {
 				return nil, err
 			}
-		case tokenDefault:
+		case tokenTypeDefault:
 			err := p.parseDefault(&fstate)
 			if err != nil {
 				return nil, err
 			}
-		case tokenIdent:
+		case tokenTypeIdent:
 			l.Back()
 			name, letval, err := p.parseLet()
 			if err != nil {
@@ -169,14 +168,14 @@ func (p *ManifestParser) parse(ctx context.Context, l *lexer) ([]string, error) 
 			p.env.addBinding(name, val)
 
 			// .ninja files may be included, either as part of a new scope, or in the current scope.
-		case tokenInclude:
+		case tokenTypeInclude:
 			// Using the `include` keyword includes in the current scope, similar to a C #include statement.
 			// need to parse serially.
 			err := p.parseFileInclude(ctx)
 			if err != nil {
 				return nil, err
 			}
-		case tokenSubninja:
+		case tokenTypeSubninja:
 			// Using the `subninja` keyword includes in a new scope, that is, variables and rules may be used
 			// from the current .ninja files, however its scope won't affect the parent .ninja file.
 			// can parse concurrently.
@@ -186,17 +185,17 @@ func (p *ManifestParser) parse(ctx context.Context, l *lexer) ([]string, error) 
 			}
 			path := string(s.Evaluate(p.env))
 			subninjas = append(subninjas, path)
-			err = p.expectToken(tokenNewline{})
+			err = p.expectToken(tokenTypeNewline)
 			if err != nil {
 				return nil, err
 			}
 
-		case tokenEOF:
+		case tokenTypeEOF:
 			p.state.mergeFileState(&fstate)
 			return subninjas, nil
-		case tokenNewline:
+		case tokenTypeNewline:
 		default:
-			return nil, l.errorf("unexpected %T %q", tok, tok)
+			return nil, l.errorf("unexpected %s %q", tok.t, tok.s)
 		}
 	}
 }
@@ -215,7 +214,7 @@ func (p *ManifestParser) parsePool() error {
 	if err != nil {
 		return err
 	}
-	err = p.expectToken(tokenNewline{})
+	err = p.expectToken(tokenTypeNewline)
 	if err != nil {
 		return err
 	}
@@ -224,7 +223,7 @@ func (p *ManifestParser) parsePool() error {
 		return p.lexer.errorf("duplicate pool %q", name)
 	}
 	depth := -1
-	for p.lexer.Peek(tokenIndent{}) {
+	for p.lexer.Peek(tokenTypeIndent) {
 		key, value, err := p.parseLet()
 		if err != nil {
 			return err
@@ -282,7 +281,7 @@ func (p *ManifestParser) parseEdge(fstate *fileState) error {
 		}
 	}
 	implicitOuts := 0
-	if p.lexer.Peek(tokenPipe{}) {
+	if p.lexer.Peek(tokenTypePipe) {
 		for {
 			out, err := p.lexer.Path()
 			if err != nil {
@@ -300,7 +299,7 @@ func (p *ManifestParser) parseEdge(fstate *fileState) error {
 	}
 
 	// Output list should be followed by a colon.
-	err = p.expectToken(tokenColon{})
+	err = p.expectToken(tokenTypeColon)
 	if err != nil {
 		return err
 	}
@@ -330,7 +329,7 @@ func (p *ManifestParser) parseEdge(fstate *fileState) error {
 
 	// Implicit dependencies come after the single pipe `|`.
 	implicit := 0
-	if p.lexer.Peek(tokenPipe{}) {
+	if p.lexer.Peek(tokenTypePipe) {
 		for {
 			in, err := p.lexer.Path()
 			if err != nil {
@@ -346,7 +345,7 @@ func (p *ManifestParser) parseEdge(fstate *fileState) error {
 
 	// Order-only dependencies come after the double pipe `||`.
 	orderOnly := 0
-	if p.lexer.Peek(tokenPipe2{}) {
+	if p.lexer.Peek(tokenTypePipe2) {
 		for {
 			in, err := p.lexer.Path()
 			if err != nil {
@@ -361,7 +360,7 @@ func (p *ManifestParser) parseEdge(fstate *fileState) error {
 	}
 
 	var validations []EvalString
-	if p.lexer.Peek(tokenPipeAt{}) {
+	if p.lexer.Peek(tokenTypePipeAt) {
 		for {
 			v, err := p.lexer.Path()
 			if err != nil {
@@ -374,13 +373,13 @@ func (p *ManifestParser) parseEdge(fstate *fileState) error {
 		}
 	}
 
-	err = p.expectToken(tokenNewline{})
+	err = p.expectToken(tokenTypeNewline)
 	if err != nil {
 		return err
 	}
 
 	// If there is an indented block directly after the `build` line, start reading variables.
-	hasIndent := p.lexer.Peek(tokenIndent{})
+	hasIndent := p.lexer.Peek(tokenTypeIndent)
 	env := newBindingEnv(p.env)
 	for hasIndent {
 		key, val, err := p.parseLet()
@@ -388,7 +387,7 @@ func (p *ManifestParser) parseEdge(fstate *fileState) error {
 			return err
 		}
 		env.addBinding(key, string(val.Evaluate(env)))
-		hasIndent = p.lexer.Peek(tokenIndent{})
+		hasIndent = p.lexer.Peek(tokenTypeIndent)
 	}
 
 	// Finished parsing.
@@ -441,7 +440,7 @@ func (p *ManifestParser) parseRule() error {
 	if err != nil {
 		return p.lexer.errorf("expected rule name")
 	}
-	err = p.expectToken(tokenNewline{})
+	err = p.expectToken(tokenTypeNewline)
 	if err != nil {
 		return err
 	}
@@ -450,7 +449,7 @@ func (p *ManifestParser) parseRule() error {
 		return p.lexer.errorf("duplicate rule %q", name)
 	}
 	rule := newRule(name.String())
-	for p.lexer.Peek(tokenIndent{}) {
+	for p.lexer.Peek(tokenTypeIndent) {
 		key, value, err := p.parseLet()
 		if err != nil {
 			return err
@@ -494,7 +493,7 @@ func (p *ManifestParser) parseDefault(fstate *fileState) error {
 			break
 		}
 	}
-	return p.expectToken(tokenNewline{})
+	return p.expectToken(tokenTypeNewline)
 }
 
 func (p *ManifestParser) parseLet() (string, EvalString, error) {
@@ -503,7 +502,7 @@ func (p *ManifestParser) parseLet() (string, EvalString, error) {
 	if err != nil {
 		return "", EvalString{}, p.lexer.errorf("expected vairable name: %v", err)
 	}
-	err = p.expectToken(tokenEq{})
+	err = p.expectToken(tokenTypeEq)
 	if err != nil {
 		return "", EvalString{}, err
 	}
@@ -538,20 +537,20 @@ func (p *ManifestParser) parseFileInclude(ctx context.Context) error {
 		clog.Infof(ctx, "include %s %s", path, time.Since(start))
 	}
 
-	err = p.expectToken(tokenNewline{})
+	err = p.expectToken(tokenTypeNewline)
 	if err != nil {
 		return err
 	}
 	return nil
 }
 
-func (p *ManifestParser) expectToken(want token) error {
+func (p *ManifestParser) expectToken(want tokenType) error {
 	got, err := p.lexer.Next()
 	if err != nil {
 		return err
 	}
-	if reflect.TypeOf(got) != reflect.TypeOf(want) {
-		return p.lexer.errorf("expected %T, got %T (%s)", want, got, got)
+	if got.t != want {
+		return p.lexer.errorf("expected %T, got %s (%q)", want, got.t, got.s)
 	}
 	return nil
 }
