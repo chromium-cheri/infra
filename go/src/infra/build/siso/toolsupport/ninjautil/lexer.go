@@ -7,7 +7,6 @@ package ninjautil
 import (
 	"bytes"
 	"fmt"
-	"reflect"
 	"sync"
 )
 
@@ -21,32 +20,77 @@ type lexer struct {
 	pos   int
 }
 
-type token interface{ token() }
+type token struct {
+	t tokenType
+	s []byte
+}
 
-type tokenString []byte
+type tokenType int
 
-func (t tokenString) String() string { return string(t) }
-func (tokenString) token()           {}
+const (
+	tokenTypeUnknown tokenType = iota
+	tokenTypeEOF
+	tokenTypeNewline
+	tokenTypeIndent
+	tokenTypePool
+	tokenTypeBuild
+	tokenTypeRule
+	tokenTypeDefault
+	tokenTypeEq
+	tokenTypeColon
+	tokenTypePipe
+	tokenTypePipe2
+	tokenTypePipeAt
+	tokenTypeInclude
+	tokenTypeSubninja
+	tokenTypeIdent
+)
 
-type tokenNewline struct{ tokenString }
-type tokenIndent struct{ tokenString }
-type tokenPool struct{ tokenString }
-type tokenBuild struct{ tokenString }
-type tokenRule struct{ tokenString }
-type tokenDefault struct{ tokenString }
-type tokenEq struct{ tokenString }
-type tokenColon struct{ tokenString }
-type tokenPipe2 struct{ tokenString }
-type tokenPipeAt struct{ tokenString }
-type tokenPipe struct{ tokenString }
-type tokenInclude struct{ tokenString }
-type tokenSubninja struct{ tokenString }
-type tokenIdent struct{ tokenString }
+func (t tokenType) String() string {
+	switch t {
+	case tokenTypeUnknown:
+		return "<unknown>"
+	case tokenTypeEOF:
+		return "<EOF>"
+	case tokenTypeNewline:
+		return "<Newline>"
+	case tokenTypeIndent:
+		return "<Indent>"
+	case tokenTypePool:
+		return "pool"
+	case tokenTypeBuild:
+		return "build"
+	case tokenTypeRule:
+		return "rule"
+	case tokenTypeDefault:
+		return "default"
+	case tokenTypeEq:
+		return "="
+	case tokenTypeColon:
+		return ":"
+	case tokenTypePipe:
+		return "|"
+	case tokenTypePipe2:
+		return "||"
+	case tokenTypePipeAt:
+		return "|@"
+	case tokenTypeInclude:
+		return "include"
+	case tokenTypeSubninja:
+		return "subninja"
+	case tokenTypeIdent:
+		return "<ident>"
+	default:
+		return fmt.Sprintf("<%d>", int(t))
+	}
+}
 
-type tokenEOF struct{}
-
-func (tokenEOF) token()         {}
-func (tokenEOF) String() string { return "<EOF>" }
+func (t token) String() string {
+	if t.t == tokenTypeEOF {
+		return "<EOF>"
+	}
+	return string(t.s)
+}
 
 type lexerError struct {
 	lexer *lexer
@@ -201,88 +245,88 @@ loop:
 		s = l.pos
 		cur := l.buf[l.pos:]
 		if len(cur) == 0 {
-			return tokenEOF{}, nil
+			return token{t: tokenTypeEOF}, nil
 		}
 		if i := matchComment(cur); i > 0 {
 			l.pos += i
 			continue
 		}
 		if i := matchNewline(cur); i > 0 {
-			t = tokenNewline{tokenString(cur[:i])}
+			t = token{t: tokenTypeNewline, s: cur[:i]}
 			l.pos += i
 			break loop
 		}
 		if i := matchIndent(cur); i > 0 {
-			t = tokenIndent{tokenString(cur[:i])}
+			t = token{t: tokenTypeIndent, s: cur[:i]}
 			l.pos += i
 			break loop
 		}
 		// TODO(b/254182269): Consider defining these known keywords.
 		if i := matchKeyword(cur, []byte("build")); i > 0 {
-			t = tokenBuild{tokenString(cur[:i])}
+			t = token{t: tokenTypeBuild, s: cur[:i]}
 			l.pos += i
 			break loop
 		}
 		if i := matchKeyword(cur, []byte("pool")); i > 0 {
-			t = tokenPool{tokenString(cur[:i])}
+			t = token{t: tokenTypePool, s: cur[:i]}
 			l.pos += i
 			break loop
 		}
 		if i := matchKeyword(cur, []byte("rule")); i > 0 {
-			t = tokenRule{tokenString(cur[:i])}
+			t = token{t: tokenTypeRule, s: cur[:i]}
 			l.pos += i
 			break loop
 		}
 		if i := matchKeyword(cur, []byte("default")); i > 0 {
-			t = tokenDefault{tokenString(cur[:i])}
+			t = token{t: tokenTypeDefault, s: cur[:i]}
 			l.pos += i
 			break loop
 		}
 		if bytes.HasPrefix(cur, []byte("=")) {
-			t = tokenEq{tokenString(cur[:len("=")])}
+			t = token{t: tokenTypeEq, s: cur[:len("=")]}
 			l.pos += len("=")
 			break loop
 		}
 		if bytes.HasPrefix(cur, []byte(":")) {
-			t = tokenColon{tokenString(cur[:len(":")])}
+			t = token{t: tokenTypeColon, s: cur[:len(":")]}
 			l.pos += len(":")
 			break loop
 		}
 		if bytes.HasPrefix(cur, []byte("||")) {
-			t = tokenPipe2{tokenString(cur[:len("||")])}
+			t = token{t: tokenTypePipe2, s: cur[:len("||")]}
 			l.pos += len("||")
 			break loop
 		}
 		if bytes.HasPrefix(cur, []byte("|@")) {
-			t = tokenPipeAt{tokenString(cur[:len("|@")])}
+			t = token{t: tokenTypePipeAt, s: cur[:len("|@")]}
 			l.pos += len("|@")
 			break loop
 		}
 		if bytes.HasPrefix(cur, []byte("|")) {
-			t = tokenPipe{tokenString(cur[:len("|")])}
+			t = token{t: tokenTypePipe, s: cur[:len("|")]}
 			l.pos += len("|")
 			break loop
 		}
 		if i := matchKeyword(cur, []byte("include")); i > 0 {
-			t = tokenInclude{tokenString(cur[:i])}
+			t = token{t: tokenTypeInclude, s: cur[:i]}
 			l.pos += i
 			break loop
 		}
 		if i := matchKeyword(cur, []byte("subninja")); i > 0 {
-			t = tokenSubninja{tokenString(cur[:i])}
+			t = token{t: tokenTypeSubninja, s: cur[:i]}
 			l.pos += i
 			break loop
 		}
 		if i := matchVarname(cur); i > 0 {
-			t = tokenIdent{tokenString(cur[:i])}
+			t = token{t: tokenTypeIdent, s: cur[:i]}
 			l.pos += i
 			break loop
 		}
-		return nil, l.errorf("unknown token")
+		return token{t: tokenTypeUnknown}, l.errorf("unknown token")
 	}
 	l.last = s
-	switch t.(type) {
-	case tokenNewline, tokenEOF:
+	switch t.t {
+	case tokenTypeNewline, tokenTypeEOF:
 	default:
 		l.eatWhitespace()
 	}
@@ -295,27 +339,28 @@ func (l *lexer) Back() {
 
 // Peek returns true if the next token matches the given token,
 // without advancing the current position.
-func (l *lexer) Peek(t token) bool {
+func (l *lexer) Peek(t tokenType) bool {
 	next, err := l.Next()
 	if err != nil {
 		return false
 	}
-	if reflect.TypeOf(next) == reflect.TypeOf(t) {
+	if next.t == t {
 		return true
 	}
 	l.Back()
 	return false
 }
 
-func (l *lexer) Ident() (tokenIdent, error) {
-	var t tokenIdent
+func (l *lexer) Ident() (token, error) {
+	var t token
 	s := l.pos
 	cur := l.buf[l.pos:]
 	if len(cur) == 0 {
+		t = token{t: tokenTypeEOF}
 		return t, l.errorf("EOF")
 	}
 	if i := matchVarname(cur); i > 0 {
-		t = tokenIdent{tokenString(cur[:i])}
+		t = token{t: tokenTypeIdent, s: cur[:i]}
 		l.pos += i
 		l.last = s
 		l.eatWhitespace()
