@@ -22,6 +22,30 @@
       },
       "revId": "fba10fbbf4642df396d8c2ffbf4f67968aaf1281",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea70f32_81231bf3",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_PhonyDirty/out/siso/build.ninja",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-13T04:19:39Z",
+      "side": 1,
+      "message": "it is ok to have any other input file.\njust to make sure non-first file is also propagate mtime to phony.\ne.g.\n```\nbuild android_clang_arm/phony/third_party/zlib/zlib.inputs $\n : phony $\n  ../../build/config/unsafe_buffers_paths.txt $\n  ../../chrome/android/profiles/afdo.prof\n```",
+      "parentUuid": "b4a321e8_a88798cd",
+      "range": {
+        "startLine": 8,
+        "startChar": 34,
+        "endLine": 8,
+        "endChar": 66
+      },
+      "revId": "fba10fbbf4642df396d8c2ffbf4f67968aaf1281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
