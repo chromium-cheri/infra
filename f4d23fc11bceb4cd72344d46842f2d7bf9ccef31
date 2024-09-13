@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c58f35c_334fc771",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-13T21:00:43Z",
+      "side": 1,
+      "message": "Please split exec from config changes (2 cls), so config changes can be tested before merge.",
+      "revId": "f4d23fc11bceb4cd72344d46842f2d7bf9ccef31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37424ebc_daf3fa49",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4714,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-13T21:00:43Z",
+      "side": 1,
+      "message": "nits: not necessary as the action executed when devices is already up.",
+      "range": {
+        "startLine": 4712,
+        "startChar": 3,
+        "endLine": 4714,
+        "endChar": 5
+      },
+      "revId": "f4d23fc11bceb4cd72344d46842f2d7bf9ccef31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "546c2e11_65dc1587",
