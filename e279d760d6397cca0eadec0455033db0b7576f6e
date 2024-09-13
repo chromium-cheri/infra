@@ -118,6 +118,30 @@
       },
       "revId": "e279d760d6397cca0eadec0455033db0b7576f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b533cc_a2416335",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt/amt_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-09-13T16:58:31Z",
+      "side": 1,
+      "message": "Ack. Will abandon this and revert the proto CL I merged. I think it should be okay because the newly added state was never used by anything.",
+      "parentUuid": "906204a0_de0b142b",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 11
+      },
+      "revId": "e279d760d6397cca0eadec0455033db0b7576f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
