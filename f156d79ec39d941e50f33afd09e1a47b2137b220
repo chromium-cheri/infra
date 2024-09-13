@@ -16,6 +16,24 @@
       "message": "i think that is good to keep it for now.",
       "revId": "f156d79ec39d941e50f33afd09e1a47b2137b220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0586978c_e23a29db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-09-13T18:38:47Z",
+      "side": 1,
+      "message": "Okay will keep it. I was originally going to use this state to mean that `peripheral-amt` has been added to the DUT but the health check (which is in PARIS) has not had a chance to run yet. I was just planning to have shivas set the state to `UNKNON`, like [bluetooth peer does](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go), but could use this state instead so we have a bit more granularity.",
+      "parentUuid": "87b42785_d4659b70",
+      "revId": "f156d79ec39d941e50f33afd09e1a47b2137b220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
