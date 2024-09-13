@@ -163,9 +163,8 @@ func (p *ManifestParser) parse(ctx context.Context, l *lexer) ([]string, error) 
 			if err != nil {
 				return nil, err
 			}
-			val := string(letval.Evaluate(p.env))
 			// TODO(ukai): check ninja version if name == "ninja_required_version"
-			p.env.addBinding(name, val)
+			p.env.addBinding(name, letval)
 
 			// .ninja files may be included, either as part of a new scope, or in the current scope.
 		case tokenTypeInclude:
@@ -386,7 +385,7 @@ func (p *ManifestParser) parseEdge(fstate *fileState) error {
 		if err != nil {
 			return err
 		}
-		env.addBinding(key, string(val.Evaluate(env)))
+		env.addBinding(key, val)
 		hasIndent = p.lexer.Peek(tokenTypeIndent)
 	}
 
@@ -403,9 +402,10 @@ func (p *ManifestParser) parseEdge(fstate *fileState) error {
 		}
 		edge.pool = pool
 	}
+	var buf bytes.Buffer
 	edge.outputs = make([]*Node, 0, len(outs))
 	for _, out := range outs {
-		path := bytes.TrimPrefix(out.Evaluate(env), []byte("./"))
+		path := bytes.TrimPrefix(out.evaluate(&buf, env), []byte("./"))
 		if !p.state.addOut(edge, path) {
 			return p.lexer.errorf("multiple rules generate %s", path)
 		}
@@ -413,14 +413,14 @@ func (p *ManifestParser) parseEdge(fstate *fileState) error {
 	edge.implicitOuts = implicitOuts
 	edge.inputs = make([]*Node, 0, len(ins))
 	for _, in := range ins {
-		path := bytes.TrimPrefix(in.Evaluate(env), []byte("./"))
+		path := bytes.TrimPrefix(in.evaluate(&buf, env), []byte("./"))
 		p.state.addIn(edge, path)
 	}
 	edge.implicitDeps = implicit
 	edge.orderOnlyDeps = orderOnly
 
 	for _, v := range validations {
-		path := bytes.TrimPrefix(v.Evaluate(env), []byte("./"))
+		path := bytes.TrimPrefix(v.evaluate(&buf, env), []byte("./"))
 		p.state.addValidation(edge, path)
 	}
 	return nil

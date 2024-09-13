@@ -31,7 +31,7 @@ func TestLexerVarValue(t *testing.T) {
 	if err != nil {
 		t.Errorf("parseEvalString(%q)=_ %v; want nil error", s, err)
 	}
-	if diff := cmp.Diff(v, v2, cmp.AllowUnexported(EvalString{}, tokenStr{})); diff != "" {
+	if diff := cmp.Diff(v, v2, cmp.AllowUnexported(EvalString{})); diff != "" {
 		t.Errorf("parse raw string diff -want +got:\n%s", diff)
 	}
 }
@@ -54,7 +54,7 @@ func TestLexerVarValue_Escapes(t *testing.T) {
 	if err != nil {
 		t.Errorf("parseEvalString(%q)=_ %v; want nil error", s, err)
 	}
-	if diff := cmp.Diff(v, v2, cmp.AllowUnexported(EvalString{}, tokenStr{})); diff != "" {
+	if diff := cmp.Diff(v, v2, cmp.AllowUnexported(EvalString{})); diff != "" {
 		t.Errorf("parse raw string diff -want +got:\n%s", diff)
 	}
 }

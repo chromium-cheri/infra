@@ -7,7 +7,6 @@ package ninjautil
 import (
 	"bytes"
 	"fmt"
-	"sync"
 )
 
 // Reference:
@@ -225,11 +224,14 @@ func (l *lexer) eatWhitespace() {
 		if len(cur) == 0 {
 			return
 		}
-		if bytes.HasPrefix(cur, []byte("$\r\n")) {
+		if cur[0] != '$' {
+			return
+		}
+		if bytes.HasPrefix(cur[1:], []byte("\r\n")) {
 			l.pos += 3
 			continue
 		}
-		if bytes.HasPrefix(cur, []byte("$\n")) {
+		if bytes.HasPrefix(cur[1:], []byte("\n")) {
 			l.pos += 2
 			continue
 		}
@@ -385,7 +387,7 @@ func init() {
 	}
 }
 
-func matchLiteral(buf []byte) int {
+func matchLiteral(nonLiteralChar charmap, buf []byte) int {
 	for i, ch := range buf {
 		if nonLiteralChar.contains(ch) {
 			return i
@@ -432,106 +434,86 @@ func matchVarref(buf []byte) (n int, simple, ok bool) {
 
 }
 
-var esbufPool = sync.Pool{
-	New: func() any {
-		return &EvalString{
-			s: make([]tokenStr, 0, 32),
-		}
-	},
-}
-
 func (l *lexer) evalString(path bool) (EvalString, error) {
-	esbuf := *(esbufPool.Get().(*EvalString))
-	defer func() {
-		esbufPool.Put(&esbuf)
-	}()
-	esbuf.s = esbuf.s[:0]
-	var s int
+	literal := true
+	var p int
+	s := l.pos
+	nonLiterals := nonLiteralChar
 loop:
 	// TODO(b/267409605): Add test coverage for path=true.
 	for {
-		s = l.pos
+		p = l.pos
 		cur := l.buf[l.pos:]
 		if len(cur) == 0 {
 			return EvalString{}, l.errorf("unexpected EOF")
 		}
-		if i := matchLiteral(cur); i > 0 {
-			esbuf.addLiteral(cur[:i])
-			l.pos += i
-			continue
-		}
-		if bytes.HasPrefix(cur, []byte("\r\n")) {
-			if !path {
-				l.pos += len("\r\n")
+
+		// TODO(b/267409605): Ensure all cases have test coverage.
+		switch cur[0] {
+		case '\r':
+			if bytes.HasPrefix(cur[1:], []byte("\n")) {
+				if !path {
+					l.pos += len("\r\n")
+				}
+				break loop
 			}
-			break loop
-		}
-		if cur[0] == '\n' {
+		case '\n':
 			if !path {
 				l.pos++
 			}
 			break loop
-		}
-		// TODO(b/267409605): Ensure all cases have test coverage.
-		switch cur[0] {
 		case ' ', ':', '|':
 			if !path {
-				esbuf.addLiteral(cur[:1])
+				literal = false
 				l.pos++
 				continue
 			}
 			break loop
-		}
-		if bytes.HasPrefix(cur, []byte("$$")) {
-			esbuf.addLiteral(cur[1:2])
-			l.pos += 2
-			continue
-		}
-		if bytes.HasPrefix(cur, []byte("$ ")) {
-			esbuf.addLiteral(cur[1:2])
-			l.pos += 2
-			continue
-		}
-		if bytes.HasPrefix(cur, []byte("$\r\n")) {
-			l.pos += 3
-			for l.pos < len(l.buf) && l.buf[l.pos] == ' ' {
-				l.pos++
+		case '$':
+			literal = false
+			if len(cur) == 1 {
+				return EvalString{}, l.errorf("lexing error")
 			}
-			continue
-		}
-		if bytes.HasPrefix(cur, []byte("$\n")) {
-			l.pos += 2
-			for l.pos < len(l.buf) && l.buf[l.pos] == ' ' {
-				l.pos++
+			switch cur[1] {
+			case '$', ' ', ':':
+				l.pos += 2
+				continue
+			case '\n':
+				l.pos += 2
+				for l.pos < len(l.buf) && l.buf[l.pos] == ' ' {
+					l.pos++
+				}
+				continue
+			case '\r':
+				if len(cur) > 2 && cur[2] == '\n' {
+					l.pos += 3
+					for l.pos < len(l.buf) && l.buf[l.pos] == ' ' {
+						l.pos++
+					}
+					continue
+				}
+				return EvalString{}, l.errorf("lexing error")
 			}
-			continue
-		}
-		if bytes.HasPrefix(cur, []byte("$:")) {
-			esbuf.addLiteral(cur[1:2])
-			l.pos += 2
-			continue
-		}
-		if i, simple, ok := matchVarref(cur); ok {
-			if simple {
-				esbuf.addVar(cur[1:i])
-			} else {
-				esbuf.addVar(cur[2 : i-1])
+			if i, _, ok := matchVarref(cur); ok {
+				l.pos += i
+				continue
 			}
-			l.pos += i
-			continue
-		}
-		if cur[0] == '$' {
 			return EvalString{}, l.errorf("bad $-escape")
+		default:
+			if i := matchLiteral(nonLiterals, cur); i > 0 {
+				l.pos += i
+				continue
+			}
+			return EvalString{}, l.errorf("lexing error")
 		}
-		return EvalString{}, l.errorf("lexing error")
 	}
-	l.last = s
+	l.last = p
 	if path {
 		l.eatWhitespace()
 	}
 	e := EvalString{
-		s: make([]tokenStr, len(esbuf.s)),
+		s:       l.buf[s:p],
+		literal: literal,
 	}
-	copy(e.s, esbuf.s)
 	return e, nil
 }

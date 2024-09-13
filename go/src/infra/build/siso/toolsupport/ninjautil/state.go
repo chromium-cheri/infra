@@ -5,6 +5,7 @@
 package ninjautil
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"hash/maphash"
@@ -351,7 +352,10 @@ func (s *State) PhonyNodes() []*Node {
 
 // AddBinding adds bindings.
 func (s *State) AddBinding(name, value string) {
-	s.bindings.addBinding(name, value)
+	s.bindings.addBinding(name, EvalString{
+		s:       []byte(value),
+		literal: true,
+	})
 }
 
 // LookupBinding looks up binding.
@@ -368,7 +372,7 @@ func (s *State) Filenames() []string {
 // https://github.com/pcc/ninja/commit/05cddede820a641a1d7793d7f90423e0cf63c3b3.
 // This is the lock free hash table from path to node mapping.
 
-const bigMapArraySize = 1 << 20
+const bigMapArraySize = 16 << 20
 
 type bigMap struct {
 	seed  maphash.Seed
@@ -384,7 +388,7 @@ func (bm *bigMap) node(key []byte) *Node {
 		head := slot.Load()
 		search = head
 		for search != nil {
-			if search.path == string(key) {
+			if bytes.Equal([]byte(search.path), key) {
 				return search
 			}
 			search = search.next

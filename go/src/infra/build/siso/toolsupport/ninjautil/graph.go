@@ -99,6 +99,10 @@ type edgeEnv struct {
 	recursive   bool
 }
 
+func (e *edgeEnv) lookup(key []byte) string {
+	return e.Lookup(string(key))
+}
+
 func (e *edgeEnv) Lookup(key string) string {
 	sep := " "
 	// Handle special in/out keys.
@@ -300,7 +304,8 @@ func (e *Edge) Print(w io.Writer) {
 	}
 	sort.Strings(bindings)
 	for _, k := range bindings {
-		fmt.Fprintf(w, "  %s = %s\n", escapeNinjaToken(k), escapeNinjaValue(e.env.bindings[k]))
+		v, _ := e.env.lookupBinding([]byte(k))
+		fmt.Fprintf(w, "  %s = %s\n", escapeNinjaToken(k), escapeNinjaValue(v))
 	}
 }
 
