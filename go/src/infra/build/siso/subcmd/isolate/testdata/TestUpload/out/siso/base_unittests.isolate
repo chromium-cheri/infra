@@ -1,0 +1,10 @@
+{
+  "variables": {
+    "files": [
+      "../../testing/test_runner.py",
+      "../../testing/data/input1.txt",
+      "../../testing/data/input2.txt",
+      "pyproto/proto.py"
+    ]
+  }
+}
