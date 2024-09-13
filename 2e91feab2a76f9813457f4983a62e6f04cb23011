@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96afeebd_ddd4b35e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2024-09-13T20:45:03Z",
+      "side": 1,
+      "message": "As we chatted I put the start servod just in recovery mode and stopped the servod after the settings have been changed.\n\nMy understanding is you would like some other changes to only do this for Dolos - if you can comment in where to add that I will make that change.",
+      "revId": "2e91feab2a76f9813457f4983a62e6f04cb23011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
