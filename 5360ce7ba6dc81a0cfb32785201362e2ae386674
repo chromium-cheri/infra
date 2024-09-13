@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c41f31f6_8dcdcd00",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/e2e_isolate_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-13T06:27:44Z",
+      "side": 1,
+      "message": "buildDir should be \"out/siso\" (relative to dir, not absolute dir?)",
+      "fixSuggestions": [
+        {
+          "fixId": "ab58d9b2_66008874",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/isolate/e2e_isolate_test.go",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "\t_, err :\u003d upload(ctx, dir, \"out/siso\", hfs, cl, target)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5360ce7ba6dc81a0cfb32785201362e2ae386674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d172d77_6d129fe9",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/e2e_isolate_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-13T06:27:44Z",
+      "side": 1,
+      "message": "check what files are uploaded?",
+      "revId": "5360ce7ba6dc81a0cfb32785201362e2ae386674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f059dec_2ea75c34",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-13T06:27:44Z",
+      "side": 1,
+      "message": ", execRoot, buildDir string,",
+      "revId": "5360ce7ba6dc81a0cfb32785201362e2ae386674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
