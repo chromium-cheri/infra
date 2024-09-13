@@ -22,6 +22,30 @@
       },
       "revId": "6a09f5d6c0b85753b3f557153892ba069f25b7c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b99b704_8071026d",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/ccd/ccd_open_cmd.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1567877
+      },
+      "writtenOn": "2024-09-13T15:35:35Z",
+      "side": 1,
+      "message": "Added necessary packages to satlab/common/utils as there is no maintained alternative for goexpect. Please let me know if it\u0027s acceptable.",
+      "parentUuid": "c63dd804_8b51ca26",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "6a09f5d6c0b85753b3f557153892ba069f25b7c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
