@@ -70,6 +70,30 @@
       },
       "revId": "e279d760d6397cca0eadec0455033db0b7576f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e49e3259_5ea8f7cc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt/amt_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-09-13T16:38:41Z",
+      "side": 1,
+      "message": "Thanks for the clarification. If `amtManager` is nil that can mean one of two things:\n* The DUT never had `peripheral-amt`.\n* `peripheral-amt` was recently removed from the DUT.\n\nCan you think of any other cases? In the first case we do not want to do anything to a peripheral that was never added. In the second case we just want the AMT-related labels to get removed from swarming. Based on what you are saying it sound like we should do that in shivas.\n\nIs there any benefit in keeping a PARIS change like this one? It seems to me like it would either be a no-op or would potentially add the AMT manager to DUTs that should not have it.",
+      "parentUuid": "952a3a7c_492399bf",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 11
+      },
+      "revId": "e279d760d6397cca0eadec0455033db0b7576f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
