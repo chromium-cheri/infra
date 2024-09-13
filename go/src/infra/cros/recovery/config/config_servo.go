@@ -65,6 +65,8 @@ func servoPreDeployPlan() *Plan {
 			"Has enough free disk space",
 			"Servo_v4(p1) main present",
 			"All servo's fw updated",
+			"Start servod daemon",
+			"Servo Poweron Default Set",
 		},
 		Actions: servoPlanActions(),
 	}

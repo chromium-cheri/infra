@@ -277,6 +277,239 @@ plans:
                     - Make sure servod daemon is not running on servo-host.
                     - If container then run without daemon.
                     - If daemon is running it will be stopped.
+        - name: Start servod daemon (time:'2m0s')
+          exec_name: servo_host_servod_init
+          docs:
+            - Start servod daemon on servo-host
+          dependencies:
+            - name: Device is SSHable (ALWAYS_RUN) (time:'15s')
+              exec_name: cros_ssh
+              docs:
+                - Verify that device is reachable by SSH.
+                - Limited to 15 seconds.
+              dependencies:
+                - name: Set state:NO_SSH (ALWAYS_RUN)
+                  exec_name: servo_set_servo_state
+                  exec_args:
+                    - state:NO_SSH
+              recoveries:
+                - name: Wait for labstation to load (time:'2m0s')
+                  exec_name: cros_ssh
+                  docs:
+                    - Sometimes we can try to connect when labstation is the middle of reboot, so we wait.
+                    - Labstation is expected to complete the reboot within 2 minutes.
+            - name: Set state:SERVO_HOST_ISSUE (ALWAYS_RUN)
+              exec_name: servo_set_servo_state
+              exec_args:
+                - state:SERVO_HOST_ISSUE
+          recoveries:
+            - name: Reboot servo device (RUN_ONCE) (time:'1m10s')
+              exec_name: servo_reboot
+              exec_args:
+                - reboot_timeout:30
+                - wait_timeout:30
+              docs:
+                - Reboot servo device via servodtool
+              dependencies:
+                - name: Device is SSHable (ALWAYS_RUN) (time:'15s')
+                  exec_name: cros_ssh
+                  docs:
+                    - Verify that device is reachable by SSH.
+                    - Limited to 15 seconds.
+                  dependencies:
+                    - name: Set state:NO_SSH (ALWAYS_RUN)
+                      exec_name: servo_set_servo_state
+                      exec_args:
+                        - state:NO_SSH
+                - name: Stop servod (Allow to fail) (ALWAYS_RUN)
+                  exec_name: servo_host_servod_stop
+                  docs:
+                    - Stop the servod daemon.
+                    - Allowed to fail as can be run when servod is not running.
+                  dependencies:
+                    - name: Save UART capture (Allow to fail)
+                      exec_name: servod_save_uart_capture
+                      dependencies:
+                        - name: Stop UART capture (Allow to fail)
+                          exec_name: servod_stop_uart_capture
+            - name: Stop servod and request to use recovery-mode for servod (RUN_ONCE)
+              exec_name: sample_pass
+              docs:
+                - This recovery action to made adjust how we start servod.
+                - Specify to start servod with REC_MODE=1.
+              dependencies:
+                - name: Specify to use REC_MODE=1 for servo (RUN_ONCE)
+                  exec_name: servo_create_flag_to_use_recovery_mode
+                  docs:
+                    - Create a file to specify use REC_MODE=1 when start servod.
+                - name: Stop servod (Allow to fail) (ALWAYS_RUN)
+                  exec_name: servo_host_servod_stop
+                  docs:
+                    - Stop the servod daemon.
+                    - Allowed to fail as can be run when servod is not running.
+                  dependencies:
+                    - name: Save UART capture (Allow to fail)
+                      exec_name: servod_save_uart_capture
+                      dependencies:
+                        - name: Stop UART capture (Allow to fail)
+                          exec_name: servod_stop_uart_capture
+            - name: Stop servod (Allow to fail) (ALWAYS_RUN)
+              exec_name: servo_host_servod_stop
+              docs:
+                - Stop the servod daemon.
+                - Allowed to fail as can be run when servod is not running.
+              dependencies:
+                - name: Save UART capture (Allow to fail)
+                  exec_name: servod_save_uart_capture
+                  dependencies:
+                    - name: Stop UART capture (Allow to fail)
+                      exec_name: servod_stop_uart_capture
+            - name: Reset EC from DUT and stop (ALWAYS_RUN)
+              exec_name: sample_pass
+              docs:
+                - Try to reset EC from DUT side to wake CR50 up and then stop the servod.
+              conditions:
+                - name: DUT is SSHable (ALWAYS_RUN) (time:'15s')
+                  exec_name: cros_ssh_dut
+                  docs:
+                    - verify if DUT is SSH-able
+                - name: is_servo_type_ccd
+                  exec_name: is_servo_type_ccd
+              dependencies:
+                - name: cros_reset_ec (ALWAYS_RUN)
+                  exec_name: cros_reset_ec
+                  exec_args:
+                    - wait_timeout:30
+                  docs:
+                    - Try to reset EC from DUT side by running connads wake up the device as it will trigger recovering ec, cr50, and other fw.
+                  dependencies:
+                    - name: DUT is SSHable (ALWAYS_RUN) (time:'15s')
+                      exec_name: cros_ssh_dut
+                      docs:
+                        - verify if DUT is SSH-able
+                - name: Stop servod (Allow to fail) (ALWAYS_RUN)
+                  exec_name: servo_host_servod_stop
+                  docs:
+                    - Stop the servod daemon.
+                    - Allowed to fail as can be run when servod is not running.
+                  dependencies:
+                    - name: Save UART capture (Allow to fail)
+                      exec_name: servod_save_uart_capture
+                      dependencies:
+                        - name: Stop UART capture (Allow to fail)
+                          exec_name: servod_stop_uart_capture
+            - name: Reflash Cr50 fw and stop (RUN_ONCE)
+              exec_name: sample_pass
+              docs:
+                - Try to reflash cr50 firmware and reboot AP from DUT side to wake it up.
+              conditions:
+                - name: DUT is SSHable (ALWAYS_RUN) (time:'15s')
+                  exec_name: cros_ssh_dut
+                  docs:
+                    - verify if DUT is SSH-able
+                - name: is_servo_type_ccd
+                  exec_name: is_servo_type_ccd
+                - name: Is reflash Cr50 was done more 24 hours ago
+                  exec_name: sample_fail
+                  docs:
+                    - Verify that it is time when we can try to re-flash fw on cr50 (H1).
+                    - Re-flashing limited to once per once per day to avoid over-flashing the device.
+                  conditions:
+                    - name: Is reflash Cr50 was done within 24 hours
+                      exec_name: metrics_found_at_last_time
+                      exec_args:
+                        - metrics_kind:cr50_flash
+                        - time_frame_hours:24
+                      docs:
+                        - Confirm that no cr50 reflash action has occurred in the past 24 hours.
+              dependencies:
+                - name: Reflash Cr50 fw on DUT (RUN_ONCE) (time:'2m30s')
+                  exec_name: cros_reflash_cr50_fw
+                  exec_args:
+                    - flash_timeout:120
+                    - wait_timeout:30
+                  docs:
+                    - Try to reflash cr50 firmware and reboot AP from DUT side to wake it up.
+                    - Reboot after the fw flash is successful.
+                  dependencies:
+                    - name: DUT is SSHable (ALWAYS_RUN) (time:'15s')
+                      exec_name: cros_ssh_dut
+                      docs:
+                        - verify if DUT is SSH-able
+                - name: Stop servod (Allow to fail) (ALWAYS_RUN)
+                  exec_name: servo_host_servod_stop
+                  docs:
+                    - Stop the servod daemon.
+                    - Allowed to fail as can be run when servod is not running.
+                  dependencies:
+                    - name: Save UART capture (Allow to fail)
+                      exec_name: servod_save_uart_capture
+                      dependencies:
+                        - name: Stop UART capture (Allow to fail)
+                          exec_name: servod_stop_uart_capture
+            - name: Reset GSC from DUT and stop servod (RUN_ONCE)
+              exec_name: sample_pass
+              docs:
+                - Try to reset GSC from DUT side to wake it up.
+              conditions:
+                - name: DUT is SSHable (ALWAYS_RUN) (time:'15s')
+                  exec_name: cros_ssh_dut
+                  docs:
+                    - verify if DUT is SSH-able
+                - name: Is servo_v4(p1) used with type-c connector
+                  exec_name: servo_check_servod_control
+                  exec_args:
+                    - command:root.dut_connection_type
+                    - expected_string_value:type-c
+                  docs:
+                    - Verify whether servo_V4(p1) device is connect to DUT using Type-C connection.
+              dependencies:
+                - name: Reset GSC on DUT (Allow to fail) (RUN_ONCE)
+                  exec_name: cros_run_command
+                  exec_args:
+                    - host:dut
+                    - command:trunks_send --raw 80010000000c200000000013
+                  docs:
+                    - Try to reflash cr50 firmware and reboot AP from DUT side to wake it up.
+                    - The command recommended by cr50 team http://b/241161724#comment24.
+                    - Reboot after the fw flash is successful.
+                  conditions:
+                    - name: DUT is SSHable (ALWAYS_RUN) (time:'15s')
+                      exec_name: cros_ssh_dut
+                      docs:
+                        - verify if DUT is SSH-able
+                - name: Stop servod (Allow to fail) (ALWAYS_RUN)
+                  exec_name: servo_host_servod_stop
+                  docs:
+                    - Stop the servod daemon.
+                    - Allowed to fail as can be run when servod is not running.
+                  dependencies:
+                    - name: Save UART capture (Allow to fail)
+                      exec_name: servod_save_uart_capture
+                      dependencies:
+                        - name: Stop UART capture (Allow to fail)
+                          exec_name: servod_stop_uart_capture
+            - name: Create request to reboot labstation (ALWAYS_RUN)
+              exec_name: sample_fail
+              docs:
+                - Try to create reboot flag file request.
+                - The action always fails as Servo will be fixed after reboot.
+              conditions:
+                - name: Is labstation
+                  exec_name: servo_host_is_labstation
+                  docs:
+                    - Condition to check if the servohost is a labstation.
+              dependencies:
+                - name: cros_create_reboot_request
+                  exec_name: cros_create_reboot_request
+        - name: Servo Poweron Default Set (Allow to fail)
+          exec_name: servo_set_poweron_defaults
+          docs:
+            - Configure servo to have correct default config values on power on
+            - Set direction to servo-host ( current and default ) if Dolos configured for testbed.
+          conditions:
+            - name: is_servo_v4p1
+              exec_name: is_servo_v4p1
     - name: dolos (Allow to fail)
       criticalactions:
         - name: Set dolos state:DOLOS_NOT_PRESENT (ALWAYS_RUN)

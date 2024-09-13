@@ -91,6 +91,88 @@ plans:
             - name: Update all servo's firmware ('servo_update_servo_firmware') (RUN_ONCE) (time:'10m0s')
               dependencies:
                 - name: Stop servod daemon on servo-host ('servo_host_servod_init') (time:'6m0s')
+        - name: Start servod daemon ('servo_host_servod_init') (time:'2m0s')
+          dependencies:
+            - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+              dependencies:
+                - name: Set state:NO_SSH ('servo_set_servo_state') (ALWAYS_RUN)
+              recoveries:
+                - name: Wait for labstation to load ('cros_ssh') (time:'2m0s')
+            - name: Set state:SERVO_HOST_ISSUE ('servo_set_servo_state') (ALWAYS_RUN)
+          recoveries:
+            - name: Reboot servo device ('servo_reboot') (RUN_ONCE) (time:'1m10s')
+              dependencies:
+                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                  dependencies:
+                    - name: Set state:NO_SSH ('servo_set_servo_state') (ALWAYS_RUN)
+                - name: Stop servod (Allow to fail) ('servo_host_servod_stop') (ALWAYS_RUN)
+                  dependencies:
+                    - name: Save UART capture (Allow to fail) ('servod_save_uart_capture')
+                      dependencies:
+                        - name: Stop UART capture (Allow to fail) ('servod_stop_uart_capture')
+            - name: Stop servod and request to use recovery-mode for servod ('sample_pass') (RUN_ONCE)
+              dependencies:
+                - name: Specify to use REC_MODE=1 for servo ('servo_create_flag_to_use_recovery_mode') (RUN_ONCE)
+                - name: Stop servod (Allow to fail) ('servo_host_servod_stop') (ALWAYS_RUN)
+                  dependencies:
+                    - name: Save UART capture (Allow to fail) ('servod_save_uart_capture')
+                      dependencies:
+                        - name: Stop UART capture (Allow to fail) ('servod_stop_uart_capture')
+            - name: Stop servod (Allow to fail) ('servo_host_servod_stop') (ALWAYS_RUN)
+              dependencies:
+                - name: Save UART capture (Allow to fail) ('servod_save_uart_capture')
+                  dependencies:
+                    - name: Stop UART capture (Allow to fail) ('servod_stop_uart_capture')
+            - name: Reset EC from DUT and stop ('sample_pass') (ALWAYS_RUN)
+              conditions:
+                - name: DUT is SSHable ('cros_ssh_dut') (ALWAYS_RUN) (time:'15s')
+                - name: is_servo_type_ccd
+              dependencies:
+                - name: cros_reset_ec (ALWAYS_RUN)
+                  dependencies:
+                    - name: DUT is SSHable ('cros_ssh_dut') (ALWAYS_RUN) (time:'15s')
+                - name: Stop servod (Allow to fail) ('servo_host_servod_stop') (ALWAYS_RUN)
+                  dependencies:
+                    - name: Save UART capture (Allow to fail) ('servod_save_uart_capture')
+                      dependencies:
+                        - name: Stop UART capture (Allow to fail) ('servod_stop_uart_capture')
+            - name: Reflash Cr50 fw and stop ('sample_pass') (RUN_ONCE)
+              conditions:
+                - name: DUT is SSHable ('cros_ssh_dut') (ALWAYS_RUN) (time:'15s')
+                - name: is_servo_type_ccd
+                - name: Is reflash Cr50 was done more 24 hours ago ('sample_fail')
+                  conditions:
+                    - name: Is reflash Cr50 was done within 24 hours ('metrics_found_at_last_time')
+              dependencies:
+                - name: Reflash Cr50 fw on DUT ('cros_reflash_cr50_fw') (RUN_ONCE) (time:'2m30s')
+                  dependencies:
+                    - name: DUT is SSHable ('cros_ssh_dut') (ALWAYS_RUN) (time:'15s')
+                - name: Stop servod (Allow to fail) ('servo_host_servod_stop') (ALWAYS_RUN)
+                  dependencies:
+                    - name: Save UART capture (Allow to fail) ('servod_save_uart_capture')
+                      dependencies:
+                        - name: Stop UART capture (Allow to fail) ('servod_stop_uart_capture')
+            - name: Reset GSC from DUT and stop servod ('sample_pass') (RUN_ONCE)
+              conditions:
+                - name: DUT is SSHable ('cros_ssh_dut') (ALWAYS_RUN) (time:'15s')
+                - name: Is servo_v4(p1) used with type-c connector ('servo_check_servod_control')
+              dependencies:
+                - name: Reset GSC on DUT (Allow to fail) ('cros_run_command') (RUN_ONCE)
+                  conditions:
+                    - name: DUT is SSHable ('cros_ssh_dut') (ALWAYS_RUN) (time:'15s')
+                - name: Stop servod (Allow to fail) ('servo_host_servod_stop') (ALWAYS_RUN)
+                  dependencies:
+                    - name: Save UART capture (Allow to fail) ('servod_save_uart_capture')
+                      dependencies:
+                        - name: Stop UART capture (Allow to fail) ('servod_stop_uart_capture')
+            - name: Create request to reboot labstation ('sample_fail') (ALWAYS_RUN)
+              conditions:
+                - name: Is labstation ('servo_host_is_labstation')
+              dependencies:
+                - name: cros_create_reboot_request
+        - name: Servo Poweron Default Set (Allow to fail) ('servo_set_poweron_defaults')
+          conditions:
+            - name: is_servo_v4p1
     - name: dolos (Allow to fail)
       criticalactions:
         - name: Set dolos state:DOLOS_NOT_PRESENT ('dolos_set_dolos_state') (ALWAYS_RUN)
