@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63f3bd0e_3706b697",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_mcu_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-13T18:52:17Z",
+      "side": 1,
+      "message": "comment from [previous cl](https://chromium-review.googlesource.com/c/infra/infra/+/5842599/comment/138e360b_e58f8ce4/):\n\nDuts which do not have fingerprint will return nothing when fingerprint board is queried. In the latest patchset, I have changed this to set fingerprintMcu \u003d None\n\nHere is an example from a Dedede board which doesn\u0027t have fingerprint:\n```\nlantis-rev2 ~ # cros_config /fingerprint board\nlantis-rev2 ~ # cros_config /fingerprint board\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c8424309_6938d33b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_mcu_execs.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "\t// Duts which do not have fingerprint will return nothing when fingerprint\n\t// board\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f4d23fc11bceb4cd72344d46842f2d7bf9ccef31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
