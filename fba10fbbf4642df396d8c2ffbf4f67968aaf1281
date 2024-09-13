@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a321e8_a88798cd",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_PhonyDirty/out/siso/build.ninja",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-13T04:17:22Z",
+      "side": 1,
+      "message": "nit: does this need to be a Siso config? If not, it would be less confusing to have another random file.",
+      "range": {
+        "startLine": 8,
+        "startChar": 34,
+        "endLine": 8,
+        "endChar": 66
+      },
+      "revId": "fba10fbbf4642df396d8c2ffbf4f67968aaf1281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
