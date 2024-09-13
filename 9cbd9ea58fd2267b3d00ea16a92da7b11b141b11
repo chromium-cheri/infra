@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fefc81f5_5665987a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-09-13T18:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "183d68cb_455a7ad5",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 82
+      },
+      "revId": "9cbd9ea58fd2267b3d00ea16a92da7b11b141b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67a79044_26e7665b",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee7db03_1b7f46d8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-09-13T18:23:23Z",
+      "side": 1,
+      "message": "Updated, the only thing we really have in this case is the SIM slot number.",
+      "parentUuid": "67a79044_26e7665b",
+      "range": {
+        "startLine": 212,
+        "startChar": 35,
+        "endLine": 212,
+        "endChar": 36
+      },
+      "revId": "9cbd9ea58fd2267b3d00ea16a92da7b11b141b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adfa7a41_e87c6017",
@@ -101,6 +149,30 @@
       "writtenOn": "2024-09-11T17:08:06Z",
       "side": 1,
       "message": "please move it outside the loop.",
+      "range": {
+        "startLine": 221,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 84
+      },
+      "revId": "9cbd9ea58fd2267b3d00ea16a92da7b11b141b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01a39c1_d76d3521",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-09-13T18:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adfa7a41_e87c6017",
       "range": {
         "startLine": 221,
         "startChar": 2,
@@ -152,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b19648_a787f6c4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-09-13T18:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3efcbb1_4fb02cae",
+      "range": {
+        "startLine": 226,
+        "startChar": 3,
+        "endLine": 227,
+        "endChar": 18
+      },
+      "revId": "9cbd9ea58fd2267b3d00ea16a92da7b11b141b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dca3d0c7_9556febf",
@@ -193,6 +289,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a226d5_aac5ce12",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-09-13T18:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dca3d0c7_9556febf",
+      "range": {
+        "startLine": 231,
+        "startChar": 56,
+        "endLine": 231,
+        "endChar": 63
+      },
+      "revId": "9cbd9ea58fd2267b3d00ea16a92da7b11b141b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27c737e6_8c7d80ad",
@@ -206,6 +326,30 @@
       "writtenOn": "2024-09-11T17:08:06Z",
       "side": 1,
       "message": "i think we missed `%q` somewhere in the string to print iccid.",
+      "range": {
+        "startLine": 237,
+        "startChar": 45,
+        "endLine": 237,
+        "endChar": 52
+      },
+      "revId": "9cbd9ea58fd2267b3d00ea16a92da7b11b141b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63cbf115_98aad4e9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-09-13T18:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27c737e6_8c7d80ad",
       "range": {
         "startLine": 237,
         "startChar": 45,
