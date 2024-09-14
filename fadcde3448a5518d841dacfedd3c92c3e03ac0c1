@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2103077_7789caf9",
+        "filename": "go/src/infra/unifiedfleet/app/model/datastore/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-09-14T04:00:04Z",
+      "side": 1,
+      "message": "yes if data consistency is very important as it\u0027s a non-atomic operation.\n\nIn this case I don\u0027t put it in a transaction, as it\u0027s ok to partially delete the device config.",
+      "parentUuid": "fa5f81ed_99f97724",
+      "revId": "fadcde3448a5518d841dacfedd3c92c3e03ac0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d108f60a_e202a4f0",
@@ -49,6 +67,30 @@
       "side": 1,
       "message": "\u003e type assertion on error will fail on wrapped errors. Use errors.As to check for specific errors\n\nPlease fix.",
       "parentUuid": "991071de_c810e8b6",
+      "range": {
+        "startLine": 540,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 0
+      },
+      "revId": "fadcde3448a5518d841dacfedd3c92c3e03ac0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d08e2f_53d3980d",
+        "filename": "go/src/infra/unifiedfleet/app/model/datastore/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-09-14T04:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d108f60a_e202a4f0",
       "range": {
         "startLine": 540,
         "startChar": 0,
