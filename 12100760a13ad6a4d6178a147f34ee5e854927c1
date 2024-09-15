@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5b5d66_d7fef6fb",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/indicator_attribute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-09-15T00:40:45Z",
+      "side": 1,
+      "message": "add comment",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "102f8ca1_b0b7b97b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/indicator_attribute.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "\t// IndicatorType is the type of indicator that this attribute represents.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "12100760a13ad6a4d6178a147f34ee5e854927c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a768851_0f1e3f4a",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/indicator_attribute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-09-15T00:40:45Z",
+      "side": 1,
+      "message": "errMsg, this name is confusing",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e5e7d6c4_acb4049d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/indicator_attribute.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "// String produces a human-readable string for error messages.\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/costserver/controller/indicator_attribute.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "func (attribute *indicatorAttribute) String() string {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "12100760a13ad6a4d6178a147f34ee5e854927c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a190d0d_7fa7a8f7",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/get_cost_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-09-15T00:40:45Z",
+      "side": 1,
+      "message": "can merge",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "12100760a13ad6a4d6178a147f34ee5e854927c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
