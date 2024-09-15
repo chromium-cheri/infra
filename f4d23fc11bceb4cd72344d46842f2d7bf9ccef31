@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b36004_244d9f3d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_mcu_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-15T20:42:28Z",
+      "side": 1,
+      "message": "I agree. However, the previous CL\u0027s all set up fingerprintMcu, so I have changed this command to query the fingerprint chip instead.",
+      "parentUuid": "546c2e11_65dc1587",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "f4d23fc11bceb4cd72344d46842f2d7bf9ccef31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63f3bd0e_3706b697",
