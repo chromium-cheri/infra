@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83538373_e54dc8a5",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-09-15T07:05:10Z",
+      "side": 1,
+      "message": "since the data structure is exactly the same, it should be backward compatible with the existing data in Database.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "4833adc7f0dc9802a5e9734b90861d6f62875592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
