@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b62656eb_50af70ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-15T20:55:55Z",
+      "side": 1,
+      "message": "Created crrev.com/c/5862595",
+      "parentUuid": "3c58f35c_334fc771",
+      "revId": "f4d23fc11bceb4cd72344d46842f2d7bf9ccef31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37424ebc_daf3fa49",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-09-13T21:00:43Z",
       "side": 1,
       "message": "nits: not necessary as the action executed when devices is already up.",
+      "range": {
+        "startLine": 4712,
+        "startChar": 3,
+        "endLine": 4714,
+        "endChar": 5
+      },
+      "revId": "f4d23fc11bceb4cd72344d46842f2d7bf9ccef31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "275a6740_883a66fa",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4714,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-15T20:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37424ebc_daf3fa49",
       "range": {
         "startLine": 4712,
         "startChar": 3,
@@ -142,6 +184,30 @@
           ]
         }
       ],
+      "revId": "f4d23fc11bceb4cd72344d46842f2d7bf9ccef31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71dabf55_6c6dfc6d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_mcu_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-15T20:55:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "63f3bd0e_3706b697",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
       "revId": "f4d23fc11bceb4cd72344d46842f2d7bf9ccef31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
