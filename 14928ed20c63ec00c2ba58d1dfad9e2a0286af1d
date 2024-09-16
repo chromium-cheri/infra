@@ -22,6 +22,30 @@
       },
       "revId": "14928ed20c63ec00c2ba58d1dfad9e2a0286af1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e9b2f2_9e1a8078",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-09-16T22:10:55Z",
+      "side": 1,
+      "message": "All previous actions have `AllowFailAfterRecovery:true` so we should still run this even if they fail.",
+      "parentUuid": "d9c947bd_9348361d",
+      "range": {
+        "startLine": 1692,
+        "startChar": 4,
+        "endLine": 1692,
+        "endChar": 35
+      },
+      "revId": "14928ed20c63ec00c2ba58d1dfad9e2a0286af1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
