@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9c947bd_9348361d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-16T21:16:32Z",
+      "side": 1,
+      "message": "do we want to run it if previous actions fail?",
+      "range": {
+        "startLine": 1692,
+        "startChar": 4,
+        "endLine": 1692,
+        "endChar": 35
+      },
+      "revId": "14928ed20c63ec00c2ba58d1dfad9e2a0286af1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
