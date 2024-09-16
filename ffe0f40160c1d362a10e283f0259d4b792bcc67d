@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83428d28_6b1c1c69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-16T16:22:00Z",
+      "side": 1,
+      "message": "lgtm in general, but since this library doesn\u0027t work on windows, and our CI builds for all platforms, you\u0027ll likely need to use https://pkg.go.dev/cmd/go#hdr-Build_constraints to skip building this subcommand and its dependencies on Windows.\n\nE.g. add \"//go:build !windows\" to all copied *.go files that don\u0027t work on Windows and to ccd_open_cmd.go, and then add ccd_open_cmd_windows.go with \"//go:build windows\" that just returns an error saying that Windows is not supported.",
+      "revId": "ffe0f40160c1d362a10e283f0259d4b792bcc67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a114d2fb_0f1738cb",
+        "filename": "go/src/infra/cros/satlab/common/utils/expect/expect.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-16T16:22:00Z",
+      "side": 1,
+      "message": "Please add README.md files to all copied code with:\n\n1. Explanation why there were copied.\n2. Reference to where they were copied from (repo, exact commits).\n3. Textual description of what modifications were made (if any, e.g. \"formatted with gofmt\").\n\nThis is useful in case some digging into the git history is required.",
+      "revId": "ffe0f40160c1d362a10e283f0259d4b792bcc67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
