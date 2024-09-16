@@ -33,6 +33,24 @@
       "message": "Please add README.md files to all copied code with:\n\n1. Explanation why there were copied.\n2. Reference to where they were copied from (repo, exact commits).\n3. Textual description of what modifications were made (if any, e.g. \"formatted with gofmt\").\n\nThis is useful in case some digging into the git history is required.",
       "revId": "ffe0f40160c1d362a10e283f0259d4b792bcc67d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00340b85_9de6be76",
+        "filename": "go/src/infra/cros/satlab/common/utils/expect/expect.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1567877
+      },
+      "writtenOn": "2024-09-16T19:04:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a114d2fb_0f1738cb",
+      "revId": "ffe0f40160c1d362a10e283f0259d4b792bcc67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
