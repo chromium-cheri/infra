@@ -67,6 +67,30 @@
       ],
       "revId": "595fa8c21dbbeb57b0448c97788647345a139d98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f874e2_12d7f9d7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_mcu_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-16T21:47:20Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "95dc9282_42f6dd24",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 92
+      },
+      "revId": "595fa8c21dbbeb57b0448c97788647345a139d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
