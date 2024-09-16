@@ -13,7 +13,7 @@ import "google/api/field_behavior.proto";
 import "infra/unifiedfleet/api/v1/models/chromeos/lab/chromeos_device_id.proto";
 
 // This proto defines status labels in lab config of a DUT.
-// Next Tag: 34
+// Next Tag: 35
 message DutState {
   ChromeOSDeviceID id = 1;
   PeripheralState servo = 2;
@@ -69,6 +69,8 @@ message DutState {
   HardwareState cellular_modem_state = 17;
   PeripheralState starfish_state = 29;
   PeripheralState rpm_state = 12;
+  // Meta state identifying the state of the cellular information in UFS (identifies devices with missing/incomplete ufs information).
+  PeripheralState cellular_config_state = 34;
 
   // Record the last update timestamp of this MachineLSE (In UTC timezone)
   google.protobuf.Timestamp update_time = 10
@@ -123,7 +125,7 @@ message DutState {
   string fingerprint_mcu = 33;
 }
 
-// Next Tag: 35
+// Next Tag: 36
 enum PeripheralState {
   // Please keep for all unknown states.
   UNKNOWN = 0;
