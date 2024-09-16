@@ -645,6 +645,10 @@ message Cellular {
     string own_number = 5;
     // The state of the cellular network connection.
     State state = 6;
+    // The ICCID detected during repair.
+    string detected_iccid = 7;
+    // The OwnNumber detected during repair.
+    string detected_own_number = 8;
 
     // The allowed cellular connection states as reported by the modem.
     enum State {
@@ -693,6 +697,19 @@ message Cellular {
     // Does not apply to this device.
     STARFISH_STATE_NOT_APPLICABLE = 3;
   }
+
+  enum ConfigState {
+    CONFIG_STATE_UNSPECIFIED = 0;
+    // Config has all information populated as expected.
+    CONFIG_STATE_WORKING = 1;
+    // Config is missing critical information.
+    CONFIG_STATE_MISSING_CONFIG = 2;
+    // Config has information populated but is missing information.
+    CONFIG_STATE_WRONG_CONFIG = 3;
+  }
+
+  // Meta state about the state of the cellular config info stored in UFS.
+  ConfigState config_state = 8;
 }
 
 // Battery holds info about battery of the DUT.

@@ -456,7 +456,9 @@ func createDUTBluetooth(ds *ufslab.DutState, dc *ufsdevice.Config) *tlw.Bluetoot
 
 func createDUTCellular(ds *ufslab.DutState, p *ufslab.Peripherals, m *ufslab.ModemInfo, siOld []*ufslab.SIMInfo) *tlw.Cellular {
 	cellular := &tlw.Cellular{
-		ModemState:        convertHardwareState(ds.GetCellularModemState()),
+		ModemState: convertHardwareState(ds.GetCellularModemState()),
+		// Reset config state every time we perform a repair.
+		ConfigState:       tlw.Cellular_CONFIG_STATE_UNSPECIFIED,
 		StarfishState:     convertStarfishStates(ds.GetStarfishState()),
 		Carrier:           p.GetCarrier(),
 		SupportedCarriers: p.GetSupportedCarriers(),
@@ -478,12 +480,13 @@ func createDUTCellular(ds *ufslab.DutState, p *ufslab.Peripherals, m *ufslab.Mod
 		}
 		for j, pi := range si.GetProfileInfo() {
 			simInfo.ProfileInfos[j] = &tlw.Cellular_SIMProfileInfo{
-				Iccid:       pi.GetIccid(),
-				OwnNumber:   pi.GetOwnNumber(),
-				SimPin:      pi.GetSimPin(),
-				SimPuk:      pi.GetSimPuk(),
-				CarrierName: convertSIMProviders(pi.GetCarrierName()),
-				State:       convertSIMState(pi.GetState()),
+				Iccid:         pi.GetIccid(),
+				OwnNumber:     pi.GetOwnNumber(),
+				SimPin:        pi.GetSimPin(),
+				SimPuk:        pi.GetSimPuk(),
+				DetectedIccid: pi.GetIccid(),
+				CarrierName:   convertSIMProviders(pi.GetCarrierName()),
+				State:         convertSIMState(pi.GetState()),
 			}
 		}
 		cellular.SimInfos[i] = simInfo
@@ -656,6 +659,7 @@ func getUFSDutComponentStateFromSpecs(dutID string, dut *tlw.Dut) *ufslab.DutSta
 	state.WifiState = ufslab.HardwareState_HARDWARE_UNKNOWN
 	state.BluetoothState = ufslab.HardwareState_HARDWARE_UNKNOWN
 	state.CellularModemState = ufslab.HardwareState_HARDWARE_UNKNOWN
+	state.CellularConfigState = ufslab.PeripheralState_UNKNOWN
 	state.StarfishState = ufslab.PeripheralState_UNKNOWN
 	state.Chameleon = ufslab.PeripheralState_UNKNOWN
 	state.HmrState = ufslab.PeripheralState_UNKNOWN
@@ -711,6 +715,7 @@ func getUFSDutComponentStateFromSpecs(dutID string, dut *tlw.Dut) *ufslab.DutSta
 		if c := chromeos.GetCellular(); c != nil {
 			state.CellularModemState = convertHardwareStateToUFS(c.GetModemState())
 			state.StarfishState = convertStarfishStateToUFS(c.GetStarfishState())
+			state.CellularConfigState = convertConfigStateToUFS(c.GetConfigState())
 		}
 		if ch := chromeos.GetChameleon(); ch != nil {
 			for us, rs := range chameleonStates {

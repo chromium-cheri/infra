@@ -507,6 +507,31 @@ func convertStarfishStateToUFS(s tlw.Cellular_StarfishState) ufslab.PeripheralSt
 	return ufslab.PeripheralState_UNKNOWN
 }
 
+// configStates maps the ufs peripheral state to TLW topology state
+var configStates = map[ufslab.PeripheralState]tlw.Cellular_ConfigState{
+	ufslab.PeripheralState_WORKING:        tlw.Cellular_CONFIG_STATE_WORKING,
+	ufslab.PeripheralState_MISSING_CONFIG: tlw.Cellular_CONFIG_STATE_MISSING_CONFIG,
+	ufslab.PeripheralState_WRONG_CONFIG:   tlw.Cellular_CONFIG_STATE_WRONG_CONFIG,
+}
+
+// convertConfigStates converts UFS peripheral state to TLW topology state.
+func convertConfigStates(s ufslab.PeripheralState) tlw.Cellular_ConfigState {
+	if ns, ok := configStates[s]; ok {
+		return ns
+	}
+	return tlw.Cellular_CONFIG_STATE_UNSPECIFIED
+}
+
+// convertConfigStateToUFS TLW modem types to UFS SIM types
+func convertConfigStateToUFS(s tlw.Cellular_ConfigState) ufslab.PeripheralState {
+	for us, ls := range configStates {
+		if ls == s {
+			return us
+		}
+	}
+	return ufslab.PeripheralState_UNKNOWN
+}
+
 // simonnectionStates maps the ufs connection states to tlw connection states.
 var simStates = map[ufslab.SIMProfileInfo_State]tlw.Cellular_SIMProfileInfo_State{
 	ufslab.SIMProfileInfo_BROKEN:     tlw.Cellular_SIMProfileInfo_BROKEN,
