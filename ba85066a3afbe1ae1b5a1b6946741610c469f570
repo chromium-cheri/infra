@@ -33,6 +33,24 @@
       "message": "please remove empty line.",
       "revId": "ba85066a3afbe1ae1b5a1b6946741610c469f570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9915d231_658e27aa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt/amt_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-09-16T18:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e926f8c8_48e3c025",
+      "revId": "ba85066a3afbe1ae1b5a1b6946741610c469f570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
