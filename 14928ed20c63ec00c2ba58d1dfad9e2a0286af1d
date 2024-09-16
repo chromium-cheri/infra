@@ -46,6 +46,30 @@
       },
       "revId": "14928ed20c63ec00c2ba58d1dfad9e2a0286af1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17bd6ec3_ca2e2eaf",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-16T22:14:16Z",
+      "side": 1,
+      "message": "existed something in history is not a rule of right, i am ok for now. my main concern was that audit is depend to the data of previous action so, if that action fail then we should not to run it.",
+      "parentUuid": "03e9b2f2_9e1a8078",
+      "range": {
+        "startLine": 1692,
+        "startChar": 4,
+        "endLine": 1692,
+        "endChar": 35
+      },
+      "revId": "14928ed20c63ec00c2ba58d1dfad9e2a0286af1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
