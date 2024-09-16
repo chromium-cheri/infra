@@ -180,6 +180,11 @@ func otherPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 			appendDim(dims, "label-cellular_modem_state", state[hardwareStatePrefixLength:])
 		}
 	}
+	if topoState := p.GetCellularConfigState(); topoState != inventory.PeripheralState_UNKNOWN {
+		if state, ok := lab.PeripheralState_name[int32(topoState)]; ok {
+			dims["label-cellular_config_state"] = []string{state}
+		}
+	}
 	if peripheralCellularState := p.GetSimState(); peripheralCellularState != inventory.PeripheralState_UNKNOWN {
 		if state, ok := lab.PeripheralState_name[int32(peripheralCellularState)]; ok {
 			dims["label-sim_state"] = []string{state}
@@ -404,6 +409,14 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 		}
 		p.SimState = &state
 		delete(d, "label-sim_state")
+	}
+	if stateName, ok := getLastStringValue(d, "label-cellular_config_state"); ok {
+		state := inventory.PeripheralState_UNKNOWN
+		if sIndex, ok := lab.PeripheralState_value[strings.ToUpper(stateName)]; ok {
+			state = inventory.PeripheralState(sIndex)
+		}
+		p.CellularConfigState = &state
+		delete(d, "label-cellular_config_state")
 	}
 	if pwsStateName, ok := getLastStringValue(d, "label-peripheral_wifi_state"); ok {
 		pwsState := inventory.PeripheralState_UNKNOWN
