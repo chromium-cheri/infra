@@ -142,6 +142,30 @@
       },
       "revId": "e279d760d6397cca0eadec0455033db0b7576f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22fa48f_e0c20ecb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt/amt_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-09-16T17:55:44Z",
+      "side": 1,
+      "message": "As per our GVC I used the approach suggested in this thread so that DUTs without the AMT peripheral will get the `NOT_APPLICABLE` state.",
+      "parentUuid": "40b533cc_a2416335",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 11
+      },
+      "revId": "e279d760d6397cca0eadec0455033db0b7576f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
