@@ -33,6 +33,24 @@
       "message": "please remove empty line.",
       "revId": "c3e9ba928a2ee509695a03ecdf57cd6d2a007cb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0682a27_98695d7b",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-09-16T21:48:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d239c949_d7208543",
+      "revId": "c3e9ba928a2ee509695a03ecdf57cd6d2a007cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
