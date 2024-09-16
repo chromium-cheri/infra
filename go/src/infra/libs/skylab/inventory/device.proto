@@ -457,7 +457,7 @@ message HardwareCapabilities {
 //
 // Keep sorted by field names.
 //
-// NEXT TAG: 53
+// NEXT TAG: 54
 message Peripherals {
   reserved 32;
 
@@ -575,6 +575,8 @@ message Peripherals {
   // and is not populated directly in UFS.
   optional int32 working_sims = 49;
   optional PeripheralState rpm_state = 25;
+  // Meta state identifying the state of the cellular information in UFS (identifies devices with missing/incomplete ufs information).
+  optional PeripheralState cellular_config_state = 53;
 
   // The overall state of all btpeer peripherals in the testbed.
   // Sourced from unifiedfleet.api.v1.models.chromeos.lab.DutState.peripheral_btpeer_state.
