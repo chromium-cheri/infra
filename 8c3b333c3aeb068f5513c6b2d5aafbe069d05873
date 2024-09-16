@@ -1,0 +1,362 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e214502_8bb925df",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-16T23:28:34Z",
+      "side": 1,
+      "message": "s//Prepare to run/",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "812ad450_74ebc319",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Infof(ctx, \"Prepare to run adb command %q ...\", fullCmd)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79265235_d022a17b",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-16T23:28:34Z",
+      "side": 1,
+      "message": "I wonder if adbClient.ExecCommand respects ctx or not. If it respects, we don\u0027t need to use a goroutine here.",
+      "range": {
+        "startLine": 44,
+        "startChar": 36,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa38fda_4be768e8",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-16T23:28:34Z",
+      "side": 1,
+      "message": "We should ensure the goroutine created above to exit here.",
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4abea1f_49a82d67",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-16T23:28:34Z",
+      "side": 1,
+      "message": "please reword",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ae9368a_fd58d737",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Infof(ctx, \"ADB exec stop due to timeout: %s\", timeout)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c81dfd_ce3bb4c6",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-16T23:28:34Z",
+      "side": 1,
+      "message": "Do we always return an error?",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 60
+      },
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f7dcca_c2012238",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/cft_containers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-16T23:28:34Z",
+      "side": 1,
+      "message": "http://go/go-style/best-practices#string-concat-simple",
+      "fixSuggestions": [
+        {
+          "fixId": "eedead4c_8082f867",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cft/cft_containers.go",
+              "range": {
+                "startLine": 9,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cft/cft_containers.go",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "\treturn \"network-\" + dut.Name\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cft/cft_containers.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "\treturn \"adb-\" + dut.Name\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba14ce0_f3f9a8a2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-16T23:28:34Z",
+      "side": 1,
+      "message": "Move the variables closer to where it is used.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9f682f69_444df43f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "\targsMap :\u003d info.GetActionArgs(ctx)\n\tcommand :\u003d argsMap.AsString(ctx, \"command\", \"\")\n\targs :\u003d argsMap.AsStringSlice(ctx, \"args\", []string{})\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee01b682_5c8dea98",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-16T23:28:34Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 84,
+        "startChar": 35,
+        "endLine": 84,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9fb67983_f5dcb66f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\t// Minus 5 seconds as we expect 5 seconds to get container info.\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": "\t// Minus 5 seconds as we expect 5 seconds to get container info.\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "\t// Minus 5 seconds as we expect 5 seconds to get container info.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ef8fc3_eead233c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-16T23:28:34Z",
+      "side": 1,
+      "message": "Can we set the new deadline to `ctx`?",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 8
+      },
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f92c37b7_dd7cdbdc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-16T23:28:34Z",
+      "side": 1,
+      "message": "Please fix this INFO reported by Tip Prediction: AI Readability\n\nAnalyzer Description: Runs go/tip-prediction tool on the commit.\nOwner: peeps-genai-team@google.com\n\nAI Readability\n\nReview [go/go-style/decisions#indent-error-flow](http://go/go-style/decisions#indent-error-flow) - it may improve this code:\n\nHandle errors before proceeding with the rest of your code. This improves the readability of the code by enabling the reader to find the normal path quickly. This same logic applies to any block which tests a condition then ends in a terminal condition (e.g., `return`, `panic`, `log.Fatal`).\n\nWas this tip helpful? [Yes 👍](http://go/gerrit-tip-prediction-thumbs-up?title\u003d[Yes%20👍]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5867993%2F2) / [No 👎](http://go/gerrit-tip-prediction-thumbs-down?title\u003d[No%20👎]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5867993%2F2)\nWould you like to provide additional [feedback](http://go/gerrit-tip-prediction-feedback?title\u003d[Feedback]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5867993%2F2)?\nWant to opt out of Tip Predictions completely? [Opt out](http://go/gerrit-tip-prediction-optout)\nOther questions? Check out the [FAQs](http://go/gerrit-tip-prediction-faqs).",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 9
+      },
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
