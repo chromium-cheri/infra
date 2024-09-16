@@ -69,6 +69,8 @@ message DutState {
   HardwareState cellular_modem_state = 17;
   PeripheralState starfish_state = 29;
   PeripheralState rpm_state = 12;
+  // Meta state identifying the state of the cellular information in UFS (identifies devices with missing/incomplete ufs information).
+  PeripheralState cellular_config_state = 34;
 
   // Record the last update timestamp of this MachineLSE (In UTC timezone)
   google.protobuf.Timestamp update_time = 10
@@ -123,7 +125,7 @@ message DutState {
   string fingerprint_mcu = 33;
 }
 
-// Next Tag: 35
+// Next Tag: 37
 enum PeripheralState {
   // Please keep for all unknown states.
   UNKNOWN = 0;
@@ -207,6 +209,8 @@ enum PeripheralState {
   DOLOS_NO_COMMUNICATION = 33;
   // UART device is missing from the host.
   DOLOS_NOT_PRESENT = 34;
+
+  // UFS topology meta states.
 }
 
 
