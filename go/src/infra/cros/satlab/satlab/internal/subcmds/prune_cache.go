@@ -39,6 +39,7 @@ func cleanVolume() error {
 	if err != nil {
 		return err
 	}
+	cli.NegotiateAPIVersion(context.Background())
 
 	// Shell command to clean folder contents.
 	command := []string{"sh", "-c", "rm -rf /_data/*"}
