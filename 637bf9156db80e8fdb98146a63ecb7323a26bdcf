@@ -16,6 +16,52 @@
       "message": "led: http://ci.chromium.org/b/8736531785470850401/infra",
       "revId": "637bf9156db80e8fdb98146a63ecb7323a26bdcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5af84ce_28506f5c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-09-17T16:44:31Z",
+      "side": 1,
+      "message": "nit: simplify with:\n```\ndims \u003d slices.DeleteFunc(dims, func(dim *swarmingapi.SwarmingRpcsStringPair) bool {\n\treturn dim.Key \u003d\u003d \"dut_state\"\n})\n```",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 2
+      },
+      "revId": "637bf9156db80e8fdb98146a63ecb7323a26bdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e3926f_e751b5ff",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-09-17T16:44:31Z",
+      "side": 1,
+      "message": "This will look like: `[0xc000b22780 0xc000b227d0 0xc000b22820 0xc000b22870 0xc000b228c0 0xc000b22910 0xc000b22960 0xc000b229b0]`\n\nI don\u0027t know which logging would actually print this correctly, may just need to loop through and print",
+      "range": {
+        "startLine": 251,
+        "startChar": 54,
+        "endLine": 251,
+        "endChar": 78
+      },
+      "revId": "637bf9156db80e8fdb98146a63ecb7323a26bdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
