@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7e9d324_0ff5f370",
+        "filename": "go/src/infra/cros/recovery/ctr/containers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T16:38:19Z",
+      "side": 1,
+      "message": "service address is part of base error and it will be part of error if it failed.",
+      "parentUuid": "dddf5612_5d6c1135",
+      "range": {
+        "startLine": 74,
+        "startChar": 36,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "0fe3fbe370d89d8e1cc1902838ba228320752467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f082b19_70572984",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3da36f_6fbd85cb",
+        "filename": "go/src/infra/cros/recovery/ctr/containers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T16:38:19Z",
+      "side": 1,
+      "message": "that is part of error message in ConnectWithService. i try to avoid duplicate info in error message.",
+      "parentUuid": "1f082b19_70572984",
+      "range": {
+        "startLine": 78,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 67
+      },
+      "revId": "0fe3fbe370d89d8e1cc1902838ba228320752467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "238b7921_69120973",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-09-17T06:18:44Z",
       "side": 1,
       "message": "Nit: stops the CTR",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 16
+      },
+      "revId": "0fe3fbe370d89d8e1cc1902838ba228320752467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9055d8fd_cb139038",
+        "filename": "go/src/infra/cros/recovery/ctr/serviceinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "238b7921_69120973",
       "range": {
         "startLine": 96,
         "startChar": 8,
