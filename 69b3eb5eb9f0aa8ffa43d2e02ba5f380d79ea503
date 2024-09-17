@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3607ede1_e1abfad5",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T23:29:01Z",
+      "side": 1,
+      "message": "is return error only if err is not nil, otherwise it will return nil.",
+      "parentUuid": "df13b900_4288427f",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 71
+      },
+      "revId": "69b3eb5eb9f0aa8ffa43d2e02ba5f380d79ea503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "391cf158_a8bfccc0",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-09-17T18:53:27Z",
       "side": 1,
       "message": "I think this is an issue caused by us using the `timeout` parameter that we have to guess that it takes 5 seconds to get the container.\n\nWe can avoid this guessing game by using deadline, e.g.\n\n```\ndeadline :\u003d time.Now().Add(info.GetExecTimeout())\nctx, cancel \u003d context.WithDeadline(ctx, deadline)\ndefer cancel()\n...\n_, err \u003d  adb.ExecComand(ctx, adbClient, \"command to exec\")\n```",
+      "revId": "69b3eb5eb9f0aa8ffa43d2e02ba5f380d79ea503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b4b28a_7ebff041",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T23:29:01Z",
+      "side": 1,
+      "message": "5 seconds is just assummtion at this point as we did not run it in main lab. i think it will run in a few seconds only but giving a little backup time to be sure. please re-open if you think we need increase or reduce this time.\n\ni am not sure we can use deadline as it will requires create sepaarte function which will exit when context end or defer will not work and code will be more complicated.",
+      "parentUuid": "391cf158_a8bfccc0",
       "revId": "69b3eb5eb9f0aa8ffa43d2e02ba5f380d79ea503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa6b8c2_42f568ec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T23:29:01Z",
+      "side": 1,
+      "message": "i try to avoid print nil errors as it will polute logs and that is not nice.",
+      "parentUuid": "d86c89d2_d4be2543",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 2
+      },
+      "revId": "69b3eb5eb9f0aa8ffa43d2e02ba5f380d79ea503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27835d4f_ed10206b",
@@ -94,6 +160,24 @@
       "writtenOn": "2024-09-17T18:53:27Z",
       "side": 1,
       "message": "can we always log this?",
+      "revId": "69b3eb5eb9f0aa8ffa43d2e02ba5f380d79ea503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c30085_56eeac6c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T23:29:01Z",
+      "side": 1,
+      "message": "when we receive error there is not output. the  ShellCommand also print the outputs to the logs. that is mainly logs for now, later we can clean up it as we establish what is provision version we have.",
+      "parentUuid": "27835d4f_ed10206b",
       "revId": "69b3eb5eb9f0aa8ffa43d2e02ba5f380d79ea503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
