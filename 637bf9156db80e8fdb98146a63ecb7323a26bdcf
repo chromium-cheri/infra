@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86956f2f_1ee3e1d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-09-17T21:09:03Z",
+      "side": 1,
+      "message": "updated: http://screen/6gdAfXFuBjLGwRr",
+      "parentUuid": "1c0011ad_b14a50ce",
+      "revId": "637bf9156db80e8fdb98146a63ecb7323a26bdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5af84ce_28506f5c",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7681758_d7282b1a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-09-17T21:09:03Z",
+      "side": 1,
+      "message": "since looping is necessary to generate something that is loggable, keeping the loop",
+      "parentUuid": "a5af84ce_28506f5c",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 2
+      },
+      "revId": "637bf9156db80e8fdb98146a63ecb7323a26bdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65e3926f_e751b5ff",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-09-17T16:44:31Z",
       "side": 1,
       "message": "This will look like: `[0xc000b22780 0xc000b227d0 0xc000b22820 0xc000b22870 0xc000b228c0 0xc000b22910 0xc000b22960 0xc000b229b0]`\n\nI don\u0027t know which logging would actually print this correctly, may just need to loop through and print",
+      "range": {
+        "startLine": 251,
+        "startChar": 54,
+        "endLine": 251,
+        "endChar": 78
+      },
+      "revId": "637bf9156db80e8fdb98146a63ecb7323a26bdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e098742_60bc6415",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-09-17T21:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65e3926f_e751b5ff",
       "range": {
         "startLine": 251,
         "startChar": 54,
