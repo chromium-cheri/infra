@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c45a33b5_e547913f",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-09-17T00:01:44Z",
+      "side": 1,
+      "message": "Done. Added the total number of proto fields directly `proto.ProtoReflect().Descriptor().Fields().Len()`.",
+      "parentUuid": "94b3a54a_8149c0cb",
+      "revId": "195cb87aa9b0a805f5948e42f0e4ea1836183694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35a3cad4_56d648db",
@@ -67,6 +85,24 @@
           ]
         }
       ],
+      "revId": "195cb87aa9b0a805f5948e42f0e4ea1836183694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5048c82_5035ce91",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-09-17T00:01:44Z",
+      "side": 1,
+      "message": "Same here. Added the total number of proto fields directly `proto.ProtoReflect().Descriptor().Fields().Len()`.",
+      "parentUuid": "35a3cad4_56d648db",
       "revId": "195cb87aa9b0a805f5948e42f0e4ea1836183694",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
