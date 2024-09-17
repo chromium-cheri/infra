@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f4f7fc_d18a4a39",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T00:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e214502_8bb925df",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79265235_d022a17b",
@@ -67,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39d59b79_21d54790",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T00:26:29Z",
+      "side": 1,
+      "message": "not sure i understand the `respect` in this context. cl of the service is https://chromium-review.googlesource.com/c/chromiumos/platform/dev-util/+/5775223 and not sure it does anything regarding the context.",
+      "parentUuid": "79265235_d022a17b",
+      "range": {
+        "startLine": 44,
+        "startChar": 36,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1aa38fda_4be768e8",
         "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
         "patchSetId": 2
@@ -78,6 +126,24 @@
       "writtenOn": "2024-09-16T23:28:34Z",
       "side": 1,
       "message": "We should ensure the goroutine created above to exit here.",
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba3a9bf_a48360d0",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T00:26:29Z",
+      "side": 1,
+      "message": "if context exit first then it will cancel context and as result it will cancel request of the client and result received from it will not longer return. is there something particular?",
+      "parentUuid": "1aa38fda_4be768e8",
       "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "239ab2e9_bea0ffa0",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T00:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4abea1f_49a82d67",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 67
+      },
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09c81dfd_ce3bb4c6",
@@ -136,6 +226,30 @@
       "writtenOn": "2024-09-16T23:28:34Z",
       "side": 1,
       "message": "Do we always return an error?",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 60
+      },
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea6835a4_3e9901b2",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T00:26:29Z",
+      "side": 1,
+      "message": "Annotate return error only err is not nil.",
+      "parentUuid": "09c81dfd_ce3bb4c6",
       "range": {
         "startLine": 77,
         "startChar": 13,
@@ -201,6 +315,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "999101ac_0aa97ae0",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/cft_containers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T00:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89f7dcca_c2012238",
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ba14ce0_f3f9a8a2",
@@ -248,6 +380,30 @@
           ]
         }
       ],
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac5fd47_58f71b9d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T00:26:29Z",
+      "side": 1,
+      "message": "keep it here for easy reading of exec and see what args are used for adjustments. common rule in all execs.",
+      "parentUuid": "2ba14ce0_f3f9a8a2",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 55
+      },
       "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -336,6 +492,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53aae78_2a6c5ee7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T00:26:29Z",
+      "side": 1,
+      "message": "new context created inside the ExecCommand.",
+      "parentUuid": "93ef8fc3_eead233c",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 8
+      },
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f92c37b7_dd7cdbdc",
@@ -349,6 +529,30 @@
       "writtenOn": "2024-09-16T23:28:34Z",
       "side": 1,
       "message": "Please fix this INFO reported by Tip Prediction: AI Readability\n\nAnalyzer Description: Runs go/tip-prediction tool on the commit.\nOwner: peeps-genai-team@google.com\n\nAI Readability\n\nReview [go/go-style/decisions#indent-error-flow](http://go/go-style/decisions#indent-error-flow) - it may improve this code:\n\nHandle errors before proceeding with the rest of your code. This improves the readability of the code by enabling the reader to find the normal path quickly. This same logic applies to any block which tests a condition then ends in a terminal condition (e.g., `return`, `panic`, `log.Fatal`).\n\nWas this tip helpful? [Yes 👍](http://go/gerrit-tip-prediction-thumbs-up?title\u003d[Yes%20👍]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5867993%2F2) / [No 👎](http://go/gerrit-tip-prediction-thumbs-down?title\u003d[No%20👎]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5867993%2F2)\nWould you like to provide additional [feedback](http://go/gerrit-tip-prediction-feedback?title\u003d[Feedback]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5867993%2F2)?\nWant to opt out of Tip Predictions completely? [Opt out](http://go/gerrit-tip-prediction-optout)\nOther questions? Check out the [FAQs](http://go/gerrit-tip-prediction-faqs).",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 9
+      },
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945f6d94_d7eccea4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T00:26:29Z",
+      "side": 1,
+      "message": "else is exist as execution done as inline call to reduce shadow variable usage. extract it to the line out of if will force to reuse variable and possible mistakes in the code reading.",
+      "parentUuid": "f92c37b7_dd7cdbdc",
       "range": {
         "startLine": 145,
         "startChar": 2,
