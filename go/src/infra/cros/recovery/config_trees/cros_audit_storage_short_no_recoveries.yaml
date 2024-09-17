@@ -1,0 +1,19 @@
+plans:
+    - name: cros_audit
+      criticalactions:
+        - name: 'Set state: needs_repair (''dut_set_state'') (ALWAYS_RUN)'
+        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+        - name: DUT has correct cros image version ('cros_is_on_stable_version')
+          conditions:
+            - name: Is it first deployment task ('sample_fail') (ALWAYS_RUN)
+              conditions:
+                - name: Is HWID known ('dut_has_hwid') (ALWAYS_RUN)
+                - name: Is serial-number known ('dut_has_serial_number') (ALWAYS_RUN)
+            - name: Recovery version has OS image path ('has_stable_version_cros_image')
+              dependencies:
+                - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+            - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+          dependencies:
+            - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+        - name: Audit storage (SMART only) (Allow to fail) ('cros_audit_storage_smart')
+        - name: Audit device storage using badblocks (Allow to fail) ('cros_audit_storage_bad_blocks') (time:'1h40m0s')

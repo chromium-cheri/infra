@@ -134,23 +134,27 @@ func TestConfigTreeChanges(t *testing.T) {
 		cs := c
 		t.Run(cs.name, func(t *testing.T) {
 			t.Parallel()
-			testRun_ConfigTreeChanges(t, cs.name, cs.setupType, cs.taskName, cs.treeFilename, true)
+			testRun_ConfigTreeChanges(t, cs.name, cs.setupType, cs.taskName, cs.treeFilename, true, false)
 		})
 		t.Run(cs.name, func(t *testing.T) {
 			t.Parallel()
-			testRun_ConfigTreeChanges(t, cs.name, cs.setupType, cs.taskName, cs.treeFilename, false)
+			testRun_ConfigTreeChanges(t, cs.name, cs.setupType, cs.taskName, cs.treeFilename, true, true)
+		})
+		t.Run(cs.name, func(t *testing.T) {
+			t.Parallel()
+			testRun_ConfigTreeChanges(t, cs.name, cs.setupType, cs.taskName, cs.treeFilename, false, false)
 		})
 	}
 }
 
-func testRun_ConfigTreeChanges(t *testing.T, name string, setupType tlw.DUTSetupType, taskName buildbucket.TaskName, treeFilename string, shortVersion bool) {
+func testRun_ConfigTreeChanges(t *testing.T, name string, setupType tlw.DUTSetupType, taskName buildbucket.TaskName, treeFilename string, shortVersion, skipRecoveries bool) {
 	ctx := context.Background()
 	config, err := ParsedDefaultConfiguration(ctx, taskName, setupType)
 	if err != nil {
 		t.Errorf("TestConfigTreeChanges:%q -> fail to read configuration", name)
 		return
 	}
-	configTree := tree.ConvertConfiguration(config, shortVersion)
+	configTree := tree.ConvertConfiguration(config, shortVersion, skipRecoveries)
 	treeBytes, err := yaml.Marshal(configTree)
 	if err != nil {
 		t.Errorf("TestConfigTreeChanges:%q -> fail to convert configuration", name)
@@ -160,6 +164,9 @@ func testRun_ConfigTreeChanges(t *testing.T, name string, setupType tlw.DUTSetup
 	filename := treeFilename
 	if shortVersion {
 		filename += "_short"
+	}
+	if skipRecoveries {
+		filename += "_no_recoveries"
 	}
 	treeFilepath := filepath.Join("config_trees", filename+".yaml")
 	if createTreeFileIfNotExist {

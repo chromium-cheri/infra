@@ -17,7 +17,7 @@ type Configuration struct {
 }
 
 // ConvertConfiguration converts Configuration to a tree representation.
-func ConvertConfiguration(configuration *config.Configuration, shortVersion bool) *Configuration {
+func ConvertConfiguration(configuration *config.Configuration, shortVersion, skipRecoveries bool) *Configuration {
 	c := &Configuration{}
 	for _, planName := range configuration.GetPlanNames() {
 		if planName == config.PlanClosing {
@@ -25,10 +25,10 @@ func ConvertConfiguration(configuration *config.Configuration, shortVersion bool
 			continue
 		}
 		p := configuration.GetPlans()[planName]
-		c.Plans = append(c.Plans, ConvertPlan(planName, p, shortVersion))
+		c.Plans = append(c.Plans, ConvertPlan(planName, p, shortVersion, skipRecoveries))
 	}
 	if p, ok := configuration.GetPlans()[config.PlanClosing]; ok {
-		c.Plans = append(c.Plans, ConvertPlan(config.PlanClosing, p, shortVersion))
+		c.Plans = append(c.Plans, ConvertPlan(config.PlanClosing, p, shortVersion, skipRecoveries))
 	}
 	return c
 }
@@ -43,20 +43,26 @@ type Plan struct {
 
 // planConverter holds data to convert actions of single plan.
 type planConverter struct {
-	srcPlan *config.Plan
+	srcPlan        *config.Plan
+	shortVersion   bool
+	skipRecoveries bool
 }
 
 // ConvertPlan converts Plan to a tree representation.
-func ConvertPlan(name string, plan *config.Plan, shortVersion bool) *Plan {
+func ConvertPlan(name string, plan *config.Plan, shortVersion, skipRecoveries bool) *Plan {
 	p := &Plan{
 		Name: name,
 	}
 	if plan.GetAllowFail() {
 		p.Name = fmt.Sprintf("%s (Allow to fail)", p.Name)
 	}
-	converter := &planConverter{srcPlan: plan}
+	converter := &planConverter{
+		srcPlan:        plan,
+		shortVersion:   shortVersion,
+		skipRecoveries: skipRecoveries,
+	}
 	for _, actionName := range plan.GetCriticalActions() {
-		p.CriticalActions = append(p.CriticalActions, converter.convertAcion(actionName, false, shortVersion))
+		p.CriticalActions = append(p.CriticalActions, converter.convertAcion(actionName, false))
 	}
 	return p
 }
@@ -80,7 +86,7 @@ type Action struct {
 	Recoveries []*Action `yaml:"recoveries,omitempty"`
 }
 
-func (t *planConverter) convertAcion(name string, excludeRecoveries, shortVersion bool) *Action {
+func (t *planConverter) convertAcion(name string, excludeRecoveries bool) *Action {
 	action, ok := t.srcPlan.GetActions()[name]
 	if !ok {
 		return nil
@@ -89,7 +95,7 @@ func (t *planConverter) convertAcion(name string, excludeRecoveries, shortVersio
 	if action.GetAllowFailAfterRecovery() {
 		a.Name = fmt.Sprintf("%s (Allow to fail)", a.Name)
 	}
-	if shortVersion {
+	if t.shortVersion {
 		if name != action.GetExecName() {
 			a.Name = fmt.Sprintf("%s ('%s')", a.Name, action.GetExecName())
 		}
@@ -100,20 +106,20 @@ func (t *planConverter) convertAcion(name string, excludeRecoveries, shortVersio
 	if action.GetExecTimeout() != nil {
 		a.Name = fmt.Sprintf("%s (time:'%s')", a.Name, action.GetExecTimeout().AsDuration().String())
 	}
-	if !shortVersion {
+	if !t.shortVersion {
 		a.Docs = action.GetDocs()
 		a.ExecName = action.GetExecName()
 		a.ExecArgs = action.GetExecExtraArgs()
 	}
 	for _, actionName := range action.GetConditions() {
-		a.Conditions = append(a.Conditions, t.convertAcion(actionName, true, shortVersion))
+		a.Conditions = append(a.Conditions, t.convertAcion(actionName, true))
 	}
 	for _, actionName := range action.GetDependencies() {
-		a.Dependencies = append(a.Dependencies, t.convertAcion(actionName, excludeRecoveries || false, shortVersion))
+		a.Dependencies = append(a.Dependencies, t.convertAcion(actionName, excludeRecoveries || false))
 	}
-	if !excludeRecoveries {
+	if !(t.skipRecoveries || excludeRecoveries) {
 		for _, actionName := range action.GetRecoveryActions() {
-			a.Recoveries = append(a.Recoveries, t.convertAcion(actionName, true, shortVersion))
+			a.Recoveries = append(a.Recoveries, t.convertAcion(actionName, true))
 		}
 	}
 	return a

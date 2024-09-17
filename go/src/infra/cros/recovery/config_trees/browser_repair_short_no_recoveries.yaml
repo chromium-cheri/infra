@@ -1,0 +1,37 @@
+plans:
+    - name: cros
+      criticalactions:
+        - name: 'Set state: repair_failed (''dut_set_state'') (RUN_ONCE)'
+        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+        - name: Ensure firmware is in good state ('cros_is_firmware_in_good_state')
+          conditions:
+            - name: dut_is_not_browser_legacy_duts
+          dependencies:
+            - name: Internal storage is responsive ('cros_is_file_system_writable')
+              dependencies:
+                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+        - name: RO Firmware validations without servo ('cros_is_on_ro_firmware_stable_version')
+          conditions:
+            - name: dut_is_not_browser_legacy_duts
+            - name: has_stable_version_fw_version
+            - name: has_stable_version_fw_image
+        - name: Has repair-request for re-provision ('dut_has_any_repair_requests')
+        - name: Update provisioned info ('cros_update_provision_info') (ALWAYS_RUN)
+        - name: 'Set state: ready (''dut_set_state'') (RUN_ONCE)'
+          dependencies:
+            - name: All repair-requests resolved ('dut_has_no_repair_requests')
+            - name: Reset DUT-state reason ('dut_reset_state_reason')
+    - name: close (Allow to fail)
+      criticalactions:
+        - name: Update DUT state for failures more than threshold ('dut_set_state_reason')
+          conditions:
+            - name: DUT state is repair_failed ('dut_state_match')
+            - name: Failure count above threshold ('metrics_check_task_failures')
+              conditions:
+                - name: Servo-host known ('dut_servo_host_present')
+            - name: Failure count above threshold (Servo-less) ('metrics_check_task_failures')
+              conditions:
+                - name: No Servo-host ('sample_fail')
+                  conditions:
+                    - name: Servo-host known ('dut_servo_host_present')
+            - name: 'Set state: needs_manual_repair (Allow to fail) (''dut_set_state'') (ALWAYS_RUN)'
