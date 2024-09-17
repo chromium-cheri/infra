@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f946b77c_a9e75189",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-17T17:48:15Z",
+      "side": 1,
+      "message": "IIUC, your concern is we need to always need to calculate a new timeout when we call this function. If true, I think the root reason is we don\u0027t use the context in the right way that we always set timeout instead of *deadline*. In other words, if we can set the deadline properly in the parent function, we don\u0027t need to calculate/guess the timeout in each sub-function.\n\nRegard deadline vs timeout, we refer this post https://guxi.me/posts/timeout-vs-deadline/",
+      "parentUuid": "bf5fa227_5ccde062",
+      "range": {
+        "startLine": 29,
+        "startChar": 70,
+        "endLine": 29,
+        "endChar": 91
+      },
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1354aecb_8e319ce4",
         "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
         "patchSetId": 3
