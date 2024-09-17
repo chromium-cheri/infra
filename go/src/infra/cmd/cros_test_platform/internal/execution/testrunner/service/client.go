@@ -241,14 +241,22 @@ func (c *clientImpl) ValidateArgs(ctx context.Context, args *request.Args) (botE
 		err = errors.Annotate(err, "validate dependencies").Err()
 		return
 	}
-	botExists, err = c.swarmingClient.BotExists(ctx, dims)
+	// Take out dut_state dim before checking bot availability
+	dimsWithoutDutState := []*swarmingapi.SwarmingRpcsStringPair{}
+	for _, dim := range dims {
+		if dim.Key != "dut_state" {
+			dimsWithoutDutState = append(dimsWithoutDutState, dim)
+		}
+	}
+	logging.Infof(ctx, "Checking if bot exists for dims: %v", dimsWithoutDutState)
+	botExists, err = c.swarmingClient.BotExists(ctx, dimsWithoutDutState)
 	if err != nil {
 		err = errors.Annotate(err, "validate dependencies").Err()
 		return
 	}
 	if !botExists {
 		rejectedTaskDims = []types.TaskDimKeyVal{}
-		for _, dim := range dims {
+		for _, dim := range dimsWithoutDutState {
 			rejectedTaskDims = append(rejectedTaskDims, types.TaskDimKeyVal{Key: dim.Key, Val: dim.Value})
 		}
 		// sort by key, then by val
