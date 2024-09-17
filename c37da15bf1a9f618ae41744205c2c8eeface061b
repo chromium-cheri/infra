@@ -16,6 +16,24 @@
       "message": "```suggestion\n\tcli, err :\u003d client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())\n```",
       "revId": "c37da15bf1a9f618ae41744205c2c8eeface061b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "716c5847_883b9f37",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/prune_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1562797
+      },
+      "writtenOn": "2024-09-17T21:26:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "502dc35a_853b35e2",
+      "revId": "c37da15bf1a9f618ae41744205c2c8eeface061b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
