@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1789dd8a_66739882",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/indicator_attribute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-17T17:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a5b5d66_d7fef6fb",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "12100760a13ad6a4d6178a147f34ee5e854927c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a768851_0f1e3f4a",
@@ -93,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "715c328d_1eddd007",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/indicator_attribute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-17T17:37:17Z",
+      "side": 1,
+      "message": "I\u0027m going to keep the name `FriendlyString`. The name and its rationale are documented. It\u0027s not the same as an error message, it\u0027s just a string that\u0027s supposed to be readable-but-not-lossless that is used in error messages, but is not itself an error message.",
+      "parentUuid": "3a768851_0f1e3f4a",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "12100760a13ad6a4d6178a147f34ee5e854927c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a190d0d_7fa7a8f7",
@@ -106,6 +154,30 @@
       "writtenOn": "2024-09-15T00:40:45Z",
       "side": 1,
       "message": "can merge",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "12100760a13ad6a4d6178a147f34ee5e854927c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2827cea_d5cce2c4",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/get_cost_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-17T17:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a190d0d_7fa7a8f7",
       "range": {
         "startLine": 34,
         "startChar": 1,
