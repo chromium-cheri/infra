@@ -18,7 +18,7 @@ func TestUpdateTestCases_extractBuildNumberFromResponse(t *testing.T) {
 			}
 		]
 	}`
-	buildNumber, err := extractBuildNumberFromResponse(jsonResponse)
+	buildNumber, err := extractBuildNumber(jsonResponse)
 	if err != nil {
 		t.Errorf("extractBuildNumberFromResponse() error = %v", err)
 	}
