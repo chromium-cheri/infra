@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df3365a4_33fadcab",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/indicator_attribute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-17T17:51:43Z",
+      "side": 1,
+      "message": "Okay. I changed it to `String` and `IndicatorToString`. No more `FriendlyString` identifier in the codebase.",
+      "parentUuid": "1013cffe_64a83432",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "12100760a13ad6a4d6178a147f34ee5e854927c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a190d0d_7fa7a8f7",
         "filename": "go/src/infra/cros/fleetcost/internal/costserver/get_cost_result.go",
         "patchSetId": 2
