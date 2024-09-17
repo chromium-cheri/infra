@@ -171,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7d656f_055d9a11",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T23:33:47Z",
+      "side": 1,
+      "message": "timeout param is just optimization of the code as it reduce complexity when the same approach used in multiple places. also calling the same call with several deadlines in the same function is creating complexity of the code or inforce you to set global deadline for all calls together. As i explain offline set timeout per call improve timing and cleanest if the code where it called as the code simplified and create a wrapper to reduce human mistakes when code is duplicated.\n\nsetting hard-coded value of time out is not applicable in this case as we do not hard code what command and arguments it will run so it can be something fast or slow.\n\nplease re-open of we can discuss it offline and address new correction in following cls.",
+      "parentUuid": "758c84d9_8493e83f",
+      "range": {
+        "startLine": 29,
+        "startChar": 70,
+        "endLine": 29,
+        "endChar": 91
+      },
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1354aecb_8e319ce4",
