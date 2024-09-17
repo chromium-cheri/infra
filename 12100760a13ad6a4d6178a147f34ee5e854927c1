@@ -143,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1013cffe_64a83432",
+        "filename": "go/src/infra/cros/fleetcost/internal/costserver/controller/indicator_attribute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-09-17T17:38:54Z",
+      "side": 1,
+      "message": "then readableErrorMsg",
+      "parentUuid": "715c328d_1eddd007",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "12100760a13ad6a4d6178a147f34ee5e854927c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a190d0d_7fa7a8f7",
         "filename": "go/src/infra/cros/fleetcost/internal/costserver/get_cost_result.go",
         "patchSetId": 2
