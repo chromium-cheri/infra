@@ -35,10 +35,12 @@ type prune_base struct {
 
 // Cleaning cache memory for Artifact downloader.
 func cleanVolume() error {
+	ctx:= context.Background()
 	cli, err := client.NewClientWithOpts(client.FromEnv)
 	if err != nil {
 		return err
 	}
+	cli.NegotiateAPIVersion(ctx)
 
 	// Shell command to clean folder contents.
 	command := []string{"sh", "-c", "rm -rf /_data/*"}
