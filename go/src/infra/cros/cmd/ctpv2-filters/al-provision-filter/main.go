@@ -4,21 +4,14 @@
 package main
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
+	ants "infra/cros/cmd/cft/clients"
 	"io"
 	"log"
-	"net/http"
-	"net/url"
 	"os"
 	"os/user"
 	"strconv"
-	"time"
-
-	"cloud.google.com/go/compute/metadata"
-	"golang.org/x/oauth2"
-	"golang.org/x/oauth2/google"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	server "go.chromium.org/chromiumos/test/ctpv2/common/server_template"
@@ -43,48 +36,8 @@ func guessUnixHomeDir() string {
 	return ""
 }
 
-// fetchCredentials fetched the credentials required to access Andoif one platform apis
-func fetchCredentials() (*google.Credentials, error) {
-	// Read the service account JSON key file
-	var serviceAccountJSONPath string
-	if metadata.OnGCE() {
-		serviceAccountJSONPath = gceServiceAccountJSONPath
-	} else {
-		serviceAccountJSONPath = guessUnixHomeDir() + ".config/gcloud/application_default_credentials.json"
-	}
-	jsonData, err := os.ReadFile(serviceAccountJSONPath)
-	if err != nil {
-		return nil, fmt.Errorf("failed to read key file: %w", err)
-	}
-	creds, err := google.CredentialsFromJSON(context.Background(), jsonData, cloudPlatformScope, androidBuildInternalScope)
-	if err != nil {
-		return nil, err
-		// log.Printf("Error loading credentials: %s\n", err)
-	}
-	return creds, nil
-}
-
-// getAuthorizedHTTP creates an authorized HTTP client with OAuth2 credentials.
-func getAuthorizedHTTP(credentials *oauth2.TokenSource, timeout time.Duration) (*http.Client, error) {
-	client := &http.Client{
-		Timeout: timeout,
-		Transport: &oauth2.Transport{
-			Source: *credentials,
-			Base:   &http.Transport{},
-		},
-	}
-	return client, nil
-}
-
-// formURL forms a URL with the given base URL and query parameters
-func formURLForBuildAPI(board string) (string, error) {
-	// Parse the base URL
-	parsedURL, err := url.Parse(androidBuildInternalBuildsEndpoint)
-	if err != nil {
-		return "", fmt.Errorf("invalid base URL: %w", err)
-	}
-	query := parsedURL.Query()
-
+// getResponseFromAndroidBuildAPI makes a GET call to the Android API endpoint.
+func getResponseFromAndroidBuildAPI(board string, client *ants.ABClient, log *log.Logger) (string, error) {
 	queryParams := map[string]string{
 		"buildType":   "submitted",
 		"branch":      "git_main-al-dev",
@@ -93,29 +46,7 @@ func formURLForBuildAPI(board string) (string, error) {
 		"successful":  "true",
 		"target":      board + "-trunk_staging-userdebug",
 	}
-
-	// Add query params
-	for key, value := range queryParams {
-		query.Set(key, value)
-	}
-
-	parsedURL.RawQuery = query.Encode()
-
-	return parsedURL.String(), nil
-}
-
-// getResponseFromAndroidBuildAPI makes a GET call to the Android API endpoint.
-func getResponseFromAndroidBuildAPI(board string, client *http.Client, log *log.Logger) (string, error) {
-	requestURL, err := formURLForBuildAPI(board)
-	if err != nil {
-		return "", fmt.Errorf("error forming URL: %w", err)
-	}
-	log.Printf("Request URL: %s", requestURL)
-	req, err := http.NewRequest("GET", requestURL, nil)
-	if err != nil {
-		return "", fmt.Errorf("error creating GET request: %w", err)
-	}
-	resp, err := client.Do(req)
+	resp, err := client.GetBuildInformation(queryParams)
 	if err != nil {
 		return "", fmt.Errorf("error making GET request: %w", err)
 	}
@@ -157,7 +88,7 @@ func extractBuildNumberFromResponse(resp string) (int, error) {
 		return 0, fmt.Errorf("unable to parse build information")
 	}
 
-	// Extract the build number and assert it as a float64
+	// Extract the build number and assert it as a string
 	buildIDStr, ok := buildInfo["buildId"].(string)
 	if !ok {
 		return 0, fmt.Errorf("unable to find or parse 'buildId'")
@@ -175,15 +106,12 @@ func extractBuildNumberFromResponse(resp string) (int, error) {
 
 // GetLatestGreenBuildNumber calls the android one platform api to get latest build version
 func GetLatestGreenBuildNumber(board string, log *log.Logger) (int, error) {
-	creds, err := fetchCredentials()
+	androidClient, err := ants.NewAndroidBuildClient(guessUnixHomeDir(), log)
 	if err != nil {
-		return 0, fmt.Errorf("error fetching credentials: %w", err)
+		return 0, err
 	}
-	httpClient, err := getAuthorizedHTTP(&creds.TokenSource, 100*time.Second)
-	if err != nil {
-		return 0, fmt.Errorf("failed to create authorized HTTP client: %w", err)
-	}
-	resp, err := getResponseFromAndroidBuildAPI(board, httpClient, log)
+
+	resp, err := getResponseFromAndroidBuildAPI(board, androidClient, log)
 	if err != nil {
 		return 0, fmt.Errorf("failed to get response from api: %w", err)
 	}
@@ -196,7 +124,6 @@ func GetLatestGreenBuildNumber(board string, log *log.Logger) (int, error) {
 }
 
 func executor(req *api.InternalTestplan, log *log.Logger) (*api.InternalTestplan, error) {
-
 	// TODO: update internal test plan accordingly and pass in board value
 	latestGreenBuild, err := GetLatestGreenBuildNumber("", log)
 	if err != nil {
@@ -206,7 +133,6 @@ func executor(req *api.InternalTestplan, log *log.Logger) (*api.InternalTestplan
 	log.Printf("Latest green build number: %d\n", latestGreenBuild)
 
 	return req, nil
-
 }
 
 func main() {
