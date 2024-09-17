@@ -6,7 +6,9 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"flag"
 	"fmt"
+	"infra/cros/cmd/common_lib/common"
 	"io"
 	"log"
 	"net/http"
@@ -31,6 +33,12 @@ const (
 	androidBuildInternalBuildsEndpoint = "https://androidbuildinternal.googleapis.com/android/internal/build/v3/builds"
 	gceServiceAccountJSONPath          = "/creds/service_accounts/service-account-chromeos.json"
 )
+
+// ALProvisionRequestUpdater struct stores
+type ALProvisionRequestUpdater struct {
+	ProvisionPath   string
+	ProvisionBinary string
+}
 
 func guessUnixHomeDir() string {
 	if v := os.Getenv("HOME"); v != "" {
@@ -195,25 +203,50 @@ func GetLatestGreenBuildNumber(board string, log *log.Logger) (int, error) {
 
 }
 
-func executor(req *api.InternalTestplan, log *log.Logger) (*api.InternalTestplan, error) {
-
-	// TODO: update internal test plan accordingly and pass in board value
-	latestGreenBuild, err := GetLatestGreenBuildNumber("", log)
+func (pru *ALProvisionRequestUpdater) executor(req *api.InternalTestplan, log *log.Logger) (*api.InternalTestplan, error) {
+	log.Println("Executing AL provision Filter - Updates provision request.")
+	dockerKeyFile, err := common.LocateFile([]string{common.LabDockerKeyFileLocation, common.VmLabDockerKeyFileLocation})
 	if err != nil {
-		log.Printf("Error getting latest green build number: %v", err)
-		return req, nil
+		log.Println(fmt.Errorf("unable to locate dockerKeyFile: %w", err))
 	}
-	log.Printf("Latest green build number: %d\n", latestGreenBuild)
+
+	pru.ProvisionPath, err = processContainerPath(context.Background(), dockerKeyFile, pru.ProvisionPath, "foil-provision")
+	if err != nil {
+		return req, err
+	}
+
+	if err := GenerateDynamicProvisionUpdates(req, pru, log); err != nil {
+		log.Printf("Error while generating dynamic updates, %s", err)
+		return req, err
+	}
+	log.Println("Finished generating dyanmic updates.")
 
 	return req, nil
 
 }
 
+func processContainerPath(ctx context.Context, creds, path, firestoreName string) (processedPath string, err error) {
+	switch path {
+	case common.LabelProd, common.LabelStaging:
+		testContainer, err := common.FetchFilterFromFirestore(ctx, creds, path, firestoreName)
+		if err != nil {
+			return "", fmt.Errorf("failed to fetch %s, %w", firestoreName, err)
+		}
+		processedPath, err = common.CreateImagePath(testContainer.GetContainerInfo().GetContainer())
+	default:
+		processedPath = path
+	}
+
+	return
+}
+
 func main() {
-	err := server.Server(executor, binName)
+	provisionRequestUpdater := &ALProvisionRequestUpdater{}
+	fs := flag.NewFlagSet("Run Al provision filter", flag.ExitOnError)
+	fs.StringVar(&provisionRequestUpdater.ProvisionPath, "prov-path", common.LabelProd, "SHA256 value for provision container")
+	err := server.ServerWithFlagSet(fs, provisionRequestUpdater.executor, "request-updater")
 	if err != nil {
 		os.Exit(2)
 	}
-
 	os.Exit(0)
 }
