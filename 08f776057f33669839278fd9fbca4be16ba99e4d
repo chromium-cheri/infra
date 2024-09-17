@@ -1,0 +1,289 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36f19ce_51c75ba1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-17T00:41:40Z",
+      "side": 1,
+      "message": "Thanks for the change. It can even more cleaner if we can remove the timeout parameter completely and fully rely on ctx.",
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ece0491_cc4c486b",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-17T00:41:40Z",
+      "side": 1,
+      "message": "Suggest to remove this parameter. Instead, we just rely on `ctx` which can set the timeout. In this way, we also don\u0027t need to create a new `ctx` in this function (L38, L39).",
+      "range": {
+        "startLine": 29,
+        "startChar": 70,
+        "endLine": 29,
+        "endChar": 91
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4db9f2f3_372503a4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "func ExecCommand(ctx context.Context, adbClient api.ADBServiceClient, command string, args ...string) (response ADBResponse, rErr error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "func ShellCommand(ctx context.Context, adbClient api.ADBServiceClient, args ...string) (ADBResponse, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "\tres, err :\u003d ExecCommand(ctx, adbClient, \"shell\", args...)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1354aecb_8e319ce4",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-17T00:41:40Z",
+      "side": 1,
+      "message": "Same w/ above.",
+      "range": {
+        "startLine": 52,
+        "startChar": 71,
+        "endLine": 52,
+        "endChar": 92
+      },
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e287914_08c9f36d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-17T00:41:40Z",
+      "side": 1,
+      "message": "Please move these 3 lines to L83.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eef1f152_6807bd35",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "\targsMap :\u003d info.GetActionArgs(ctx)\n\tcommand :\u003d argsMap.AsString(ctx, \"command\", \"\")\n\targs :\u003d argsMap.AsStringSlice(ctx, \"args\", []string{})\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b18f59_f53a0d95",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-17T00:41:40Z",
+      "side": 1,
+      "message": "Please create a new ctx here and set the new timeout to it. Then just pass it to adb.ExecCommand.",
+      "fixSuggestions": [
+        {
+          "fixId": "7b67a21f_5736edb6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\t// Minus 5 seconds as we expect 5 seconds to get container info. And set new timeout.\n\tnewCtx, cancel :\u003d context.WithTimeout(ctx, info.GetExecTimeout()-(5*time.Second))\n\tdefer cancel()\n\t_, err \u003d adb.ExecCommand(newCtx, adbClient, newCtx.Deadline().Sub(time.Now()), command, args...)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "\t// Minus 5 seconds as we expect 5 seconds to get container info. And set new timeout.\n\tnewCtx, cancel :\u003d context.WithTimeout(ctx, info.GetExecTimeout()-(5*time.Second))\n\tdefer cancel()\n\t_, err \u003d adb.ShellCommand(newCtx, adbClient, newCtx.Deadline().Sub(time.Now()), \"settings\", \"put\", \"global\", \"stay_on_while_plugged_in\", \"3\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "592c0e05_b75bd9dd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-17T00:41:40Z",
+      "side": 1,
+      "message": "Please create a new ctx with the new timeout.",
+      "fixSuggestions": [
+        {
+          "fixId": "2e8cf352_082d42ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": "\tctx, cancel :\u003d context.WithTimeout(ctx, timeout)\n\tdefer cancel()\n\tif res, err :\u003d adb.ShellCommand(ctx, adbClient, 0, \"getprop\", \"ro.build.version.release\"); err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "\tif res, err :\u003d adb.ShellCommand(ctx, adbClient, 0, \"getprop\", \"ro.build.version.sdk\"); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c8d6bf8_6a7be51e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-17T00:41:40Z",
+      "side": 1,
+      "message": "Please fix this INFO reported by Tip Prediction: AI Readability\n\nAnalyzer Description: Runs go/tip-prediction tool on the commit.\nOwner: peeps-genai-team@google.com\n\nAI Readability\n\nReview [go/go-style/decisions#indent-error-flow](http://go/go-style/decisions#indent-error-flow) - it may improve this code:\n\nHandle errors before proceeding with the rest of your code. This improves the readability of the code by enabling the reader to find the normal path quickly. This same logic applies to any block which tests a condition then ends in a terminal condition (e.g., `return`, `panic`, `log.Fatal`).\n\nWas this tip helpful? [Yes 👍](http://go/gerrit-tip-prediction-thumbs-up?title\u003d[Yes%20👍]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5867993%2F3) / [No 👎](http://go/gerrit-tip-prediction-thumbs-down?title\u003d[No%20👎]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5867993%2F3)\nWould you like to provide additional [feedback](http://go/gerrit-tip-prediction-feedback?title\u003d[Feedback]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5867993%2F3)?\nWant to opt out of Tip Predictions completely? [Opt out](http://go/gerrit-tip-prediction-optout)\nOther questions? Check out the [FAQs](http://go/gerrit-tip-prediction-faqs).",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 9
+      },
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
