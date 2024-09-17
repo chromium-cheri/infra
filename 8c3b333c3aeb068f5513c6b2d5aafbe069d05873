@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2b6e68_d4416b3e",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T00:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39d59b79_21d54790",
+      "range": {
+        "startLine": 44,
+        "startChar": 36,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aa38fda_4be768e8",
@@ -144,6 +168,24 @@
       "side": 1,
       "message": "if context exit first then it will cancel context and as result it will cancel request of the client and result received from it will not longer return. is there something particular?",
       "parentUuid": "1aa38fda_4be768e8",
+      "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b2190a5_326e1479",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T00:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ba3a9bf_a48360d0",
       "revId": "8c3b333c3aeb068f5513c6b2d5aafbe069d05873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
