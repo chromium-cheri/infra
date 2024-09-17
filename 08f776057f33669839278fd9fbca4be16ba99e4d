@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf5fa227_5ccde062",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T01:35:21Z",
+      "side": 1,
+      "message": "if we not create  context here then we will create it where we call it, which will have more place. this param simplify that and incapsulate logic in one place.\n\n\nif the client finction will have only a single call then it can be understandable to create it there. but it will increase count of place with the same logic.  Usage of timeout is allowed to reduce duplication of the code and also simplify code when we need call several exec calls as part of a single exec.",
+      "parentUuid": "6ece0491_cc4c486b",
+      "range": {
+        "startLine": 29,
+        "startChar": 70,
+        "endLine": 29,
+        "endChar": 91
+      },
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1354aecb_8e319ce4",
         "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
         "patchSetId": 3
@@ -112,6 +136,30 @@
       "writtenOn": "2024-09-17T00:41:40Z",
       "side": 1,
       "message": "Same w/ above.",
+      "range": {
+        "startLine": 52,
+        "startChar": 71,
+        "endLine": 52,
+        "endChar": 92
+      },
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff284b9_90885e63",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T01:35:21Z",
+      "side": 1,
+      "message": "same as above. will take care it when resolved above comment.",
+      "parentUuid": "1354aecb_8e319ce4",
       "range": {
         "startLine": 52,
         "startChar": 71,
@@ -173,6 +221,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4516c9e3_496a11e6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T01:35:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e287914_08c9f36d",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 55
+      },
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42b18f59_f53a0d95",
@@ -214,6 +286,24 @@
           ]
         }
       ],
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d38e73_76515483",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T01:35:21Z",
+      "side": 1,
+      "message": "same as first comment. let resolve it here and talk in the first comment.",
+      "parentUuid": "42b18f59_f53a0d95",
       "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -263,6 +353,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe42b29c_1c52082b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T01:35:21Z",
+      "side": 1,
+      "message": "same as above.",
+      "parentUuid": "592c0e05_b75bd9dd",
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c8d6bf8_6a7be51e",
@@ -276,6 +384,30 @@
       "writtenOn": "2024-09-17T00:41:40Z",
       "side": 1,
       "message": "Please fix this INFO reported by Tip Prediction: AI Readability\n\nAnalyzer Description: Runs go/tip-prediction tool on the commit.\nOwner: peeps-genai-team@google.com\n\nAI Readability\n\nReview [go/go-style/decisions#indent-error-flow](http://go/go-style/decisions#indent-error-flow) - it may improve this code:\n\nHandle errors before proceeding with the rest of your code. This improves the readability of the code by enabling the reader to find the normal path quickly. This same logic applies to any block which tests a condition then ends in a terminal condition (e.g., `return`, `panic`, `log.Fatal`).\n\nWas this tip helpful? [Yes 👍](http://go/gerrit-tip-prediction-thumbs-up?title\u003d[Yes%20👍]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5867993%2F3) / [No 👎](http://go/gerrit-tip-prediction-thumbs-down?title\u003d[No%20👎]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5867993%2F3)\nWould you like to provide additional [feedback](http://go/gerrit-tip-prediction-feedback?title\u003d[Feedback]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5867993%2F3)?\nWant to opt out of Tip Predictions completely? [Opt out](http://go/gerrit-tip-prediction-optout)\nOther questions? Check out the [FAQs](http://go/gerrit-tip-prediction-faqs).",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 9
+      },
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5f5aa2_afc30db6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-17T01:35:21Z",
+      "side": 1,
+      "message": "explain in previous filed comment.",
+      "parentUuid": "0c8d6bf8_6a7be51e",
       "range": {
         "startLine": 145,
         "startChar": 2,
