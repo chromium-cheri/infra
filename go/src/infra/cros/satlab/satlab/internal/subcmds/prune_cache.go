@@ -35,10 +35,12 @@ type prune_base struct {
 
 // Cleaning cache memory for Artifact downloader.
 func cleanVolume() error {
+	ctx:= context.Background()
 	cli, err := client.NewClientWithOpts(client.FromEnv)
 	if err != nil {
-		return err
+		return (err)
 	}
+	cli.NegotiateAPIVersion(ctx)
 
 	// Shell command to clean folder contents.
 	command := []string{"sh", "-c", "rm -rf /_data/*"}
@@ -96,7 +98,7 @@ func (c *prune_base) Run(a subcommands.Application, args []string, env subcomman
 	}
 	if r {
 		if err := cleanVolume(); err != nil {
-			fmt.Printf("Error creating Docker Client: %s.\n", err)
+			fmt.Printf("Error Docker creating Client: %s.\n", err)
 			return 1
 		}
 	}
