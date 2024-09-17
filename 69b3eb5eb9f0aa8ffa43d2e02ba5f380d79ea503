@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df13b900_4288427f",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-17T18:53:27Z",
+      "side": 1,
+      "message": "Do we always return an error?\n\nI saw many cases like this in the CL, are they intentional? If so, at least we should document it in the function comment.",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 71
+      },
+      "revId": "69b3eb5eb9f0aa8ffa43d2e02ba5f380d79ea503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "391cf158_a8bfccc0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-17T18:53:27Z",
+      "side": 1,
+      "message": "I think this is an issue caused by us using the `timeout` parameter that we have to guess that it takes 5 seconds to get the container.\n\nWe can avoid this guessing game by using deadline, e.g.\n\n```\ndeadline :\u003d time.Now().Add(info.GetExecTimeout())\nctx, cancel \u003d context.WithDeadline(ctx, deadline)\ndefer cancel()\n...\n_, err \u003d  adb.ExecComand(ctx, adbClient, \"command to exec\")\n```",
+      "revId": "69b3eb5eb9f0aa8ffa43d2e02ba5f380d79ea503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86c89d2_d4be2543",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-17T18:53:27Z",
+      "side": 1,
+      "message": "It\u0027s a little easier to overlook that some log a line but others return an error. Can we change it to something like:\n```\n_, err:\u003dadb.ExecCommand(ctx, ..., \"ignoreable command\")\nlog.Debugf(ctx, \"adb command result: %s\", err) // always log regardless error or not.\nif _, err:\u003d adb.ExecCommand(ctx, ..., \"critical command\"); err!\u003dnil{\n    return errors.Annotate(err, \"....\").Err()\n}\n```",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 2
+      },
+      "revId": "69b3eb5eb9f0aa8ffa43d2e02ba5f380d79ea503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27835d4f_ed10206b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-17T18:53:27Z",
+      "side": 1,
+      "message": "can we always log this?",
+      "revId": "69b3eb5eb9f0aa8ffa43d2e02ba5f380d79ea503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

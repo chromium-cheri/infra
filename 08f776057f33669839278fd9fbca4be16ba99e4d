@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "758c84d9_8493e83f",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-09-17T18:53:27Z",
+      "side": 1,
+      "message": "Per offline discussion, I am ok w/ this timeout parameter. But please add additional comment to this function to explain what will happen if the caller set timeout to both `ctx` and `timeout`, and if there\u0027s a way to skip this `timeout` parameter.\n\nBut generally, I am not a fan of setting timeout to sub-functions in this way. My suggestions are:\n1. Either we only use the deadline in the parent function, e.g. 60 sec. So there\u0027s flexibility for sub-functions to run longer than expected in case of networking hiccups. \n2. Or, if we do expect the sub-functions should return very quickly, e.g. 1 sec, and don\u0027t want to until the deadline of the parent function. We can hard code a reasonable timeout value in the sub-function.\n\nIn general, timeout/deadline is just a way to ensure we can exit cleanly in the worst cases, so the easier it is to understand is the better, especially we should avoid a complex calculation for timeout in code.",
+      "parentUuid": "f946b77c_a9e75189",
+      "range": {
+        "startLine": 29,
+        "startChar": 70,
+        "endLine": 29,
+        "endChar": 91
+      },
+      "revId": "08f776057f33669839278fd9fbca4be16ba99e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1354aecb_8e319ce4",
         "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
         "patchSetId": 3
