@@ -2116,6 +2116,7 @@ func nextDir(ctx context.Context, d *directory, pe pathElements, elem string) (*
 				clog.Warningf(ctx, "readlink %s: %v", fullname, err)
 				return nil, "", false
 			}
+			target = filepath.Clean(target) // target may end with '/'.
 			lready := make(chan bool, 1)
 			lready <- true
 			newDent := &entry{

@@ -13,6 +13,7 @@ import (
 	"io"
 	"io/fs"
 	"os"
+	"path/filepath"
 	"runtime"
 	"time"
 
@@ -150,6 +151,7 @@ func (ofs *OSFS) Readlink(ctx context.Context, name string) (string, error) {
 	if dur := time.Since(started); dur > 1*time.Minute {
 		logSlow(ctx, name, dur, err)
 	}
+	target = filepath.Clean(target) // target may end with '/'.
 	return target, err
 }
 

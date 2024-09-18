@@ -300,6 +300,7 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 					dirty.Store(true)
 					return nil
 				}
+				t = filepath.Clean(t) // target may end with '/'.
 				if t != e.target {
 					clog.Warningf(gctx, "invalidate %s %s: target:%q->%q", ftype, ent.Name, e.target, t)
 					ninvalidate.Add(1)
