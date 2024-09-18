@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a402a8c9_4a01781a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2024-09-18T23:25:21Z",
+      "side": 1,
+      "message": "Couldn\u0027t figure out why `git rev-parse HEAD` errors?",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 65
+      },
+      "revId": "312e1f464eaf0648a5361140a0ee8a8cc5b58c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
