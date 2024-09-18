@@ -18,6 +18,7 @@ func CrosRepairConfig() *Configuration {
 			PlanServo,
 			PlanBluetoothPeer,
 			PlanWifiRouter,
+			PlanCrOSBase,
 			PlanCrOS,
 			PlanChameleon,
 			PlanHMR,
@@ -26,6 +27,7 @@ func CrosRepairConfig() *Configuration {
 		},
 		Plans: map[string]*Plan{
 			PlanServo:         setAllowFail(servoRepairPlan(), true),
+			PlanCrOSBase:      setAllowFail(crosBasePlan(), false),
 			PlanCrOS:          setAllowFail(crosRepairPlan(false), false),
 			PlanChameleon:     setAllowFail(chameleonPlan(), true),
 			PlanBluetoothPeer: setAllowFail(btpeerRepairPlan(), true),

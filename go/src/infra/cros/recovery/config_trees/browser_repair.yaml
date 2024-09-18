@@ -13,7 +13,7 @@ plans:
             - Verify that device is reachable by SSH.
             - Limited to 15 seconds.
           recoveries:
-            - name: Power cycle DUT by RPM and wait (ALWAYS_RUN)
+            - name: Power cycle DUT by RPM and wait for ping (ALWAYS_RUN)
               exec_name: sample_pass
               docs:
                 - Perform RPM cycle and wait to device to boot back.
@@ -49,7 +49,7 @@ plans:
                     - Verify that device is reachable by SSH.
                     - Limited to 15 seconds.
                   recoveries:
-                    - name: Power cycle DUT by RPM and wait (ALWAYS_RUN)
+                    - name: Power cycle DUT by RPM and wait for ping (ALWAYS_RUN)
                       exec_name: sample_pass
                       docs:
                         - Perform RPM cycle and wait to device to boot back.
@@ -642,6 +642,10 @@ plans:
                         - requests:UPDATE_USBKEY_IMAGE
                       docs:
                         - Remove UPDATE_USBKEY_IMAGE from repair-requests.
+                - name: Mark as Chrome based OS (ALWAYS_RUN)
+                  exec_name: cros_set_as_chrome_based
+                  docs:
+                    - Mark DUT as Chrome based.
                 - name: Boot DUT in recovery and install from USB-drive (no storage check) (ALWAYS_RUN) (time:'2h13m20s')
                   exec_name: cros_install_in_recovery_mode
                   exec_args:
@@ -747,6 +751,10 @@ plans:
                             - name: Setup has servo info
                               exec_name: dut_servo_host_present
               dependencies:
+                - name: Mark as Chrome based OS (ALWAYS_RUN)
+                  exec_name: cros_set_as_chrome_based
+                  docs:
+                    - Mark DUT as Chrome based.
                 - name: Flash EC (FW) by servo (allowed failed) (Allow to fail) (time:'1h50m0s')
                   exec_name: cros_update_fw_with_fw_image_by_servo
                   exec_args:
@@ -1084,6 +1092,10 @@ plans:
                           docs:
                             - Check that DUT is a Flex board
               dependencies:
+                - name: Mark as Chrome based OS (ALWAYS_RUN)
+                  exec_name: cros_set_as_chrome_based
+                  docs:
+                    - Mark DUT as Chrome based.
                 - name: Servo USB-Key needs to be reflashed
                   exec_name: sample_pass
                   docs:
@@ -1598,6 +1610,10 @@ plans:
                       dependencies:
                         - name: Setup has servo info
                           exec_name: dut_servo_host_present
+                    - name: Mark as Chrome based OS (ALWAYS_RUN)
+                      exec_name: cros_set_as_chrome_based
+                      docs:
+                        - Mark DUT as Chrome based.
                     - name: Run install after boot from USB-drive (ALWAYS_RUN) (time:'20m0s')
                       exec_name: cros_run_chromeos_install_command_after_boot_usbdrive
                       docs:
