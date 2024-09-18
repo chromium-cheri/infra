@@ -50,6 +50,24 @@
       "message": "note: it would not be always ok to clean path (there is a case need to preserve /../), but it would be ok for isolate case.",
       "revId": "4baa8c362d3d966ca3c927ee0917b74177db93c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b91cdc5e_c4d11b24",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-18T08:38:30Z",
+      "side": 1,
+      "message": "another edge case is that symlink target ends with /, but actual target is file.\n\n```\n$ echo foo \u003e foo\n$ ln -s foo/ bar\n$ cat bar\ncat: bar: Not a directory\n```",
+      "parentUuid": "733f4bd7_a0624db2",
+      "revId": "4baa8c362d3d966ca3c927ee0917b74177db93c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
