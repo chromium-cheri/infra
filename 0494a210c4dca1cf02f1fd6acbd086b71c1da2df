@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0828984_a7791883",
+        "filename": "3pp/nvidia_rtx_4050_notebook_drivers/pull_current_nvidia_drivers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2024-09-18T14:28:01Z",
+      "side": 1,
+      "message": "```suggestion\n# https://www.nvidia.com/en-us/geforce/drivers/\n```",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 43
+      },
+      "revId": "0494a210c4dca1cf02f1fd6acbd086b71c1da2df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
