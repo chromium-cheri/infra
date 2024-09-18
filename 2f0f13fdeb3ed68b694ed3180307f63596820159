@@ -16,6 +16,24 @@
       "message": "what is the port by default, can the port be different from model to model? may be set port value?",
       "revId": "2f0f13fdeb3ed68b694ed3180307f63596820159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e3d6fb_12ec91af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-09-18T11:52:18Z",
+      "side": 1,
+      "message": "See the (accidentally repeated) comment [here](https://chromium-review.googlesource.com/c/infra/infra/+/5870151/comments/2b30201a_4a5149d8): the port is always `16922` when using unsecure TCP/IP and is `16993` when using TLS.",
+      "parentUuid": "c404fc56_e6311fff",
+      "revId": "2f0f13fdeb3ed68b694ed3180307f63596820159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
