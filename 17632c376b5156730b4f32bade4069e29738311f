@@ -34,6 +34,24 @@
       "parentUuid": "0c4a5956_a7c797fb",
       "revId": "17632c376b5156730b4f32bade4069e29738311f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e864cd60_43e54785",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-09-18T17:43:09Z",
+      "side": 1,
+      "message": "I ran ./gen.sh and I guess all clients are generated in androidbuildinternal-gen",
+      "parentUuid": "0c4a5956_a7c797fb",
+      "revId": "17632c376b5156730b4f32bade4069e29738311f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
