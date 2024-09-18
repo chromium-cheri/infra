@@ -16,6 +16,24 @@
       "message": "since this also trims whitespace, should have some tests which demonstrate that",
       "revId": "4e94d7a7d79bce04f4be0b04e6aabc32c488844e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84030676_6c2499e5",
+        "filename": "go/src/infra/cros/fleetcost/internal/utils/utils_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-18T23:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13c7fefc_d8e7fa8a",
+      "revId": "4e94d7a7d79bce04f4be0b04e6aabc32c488844e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
