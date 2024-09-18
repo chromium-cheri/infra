@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33581d7a_5db56887",
+        "filename": "go/src/infra/build/siso/reapi/reapitest/reapitest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-18T02:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "015bddc8_6e9ae81f",
+      "revId": "087ea43b6d4075327efaccbe88d3d6408338b92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e45cc61a_e3c1262d",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51add840_f5356a20",
+        "filename": "go/src/infra/build/siso/reapi/reapitest/reapitest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-18T02:10:02Z",
+      "side": 1,
+      "message": "fixed this function to work for both with and without \"/\" suffix.",
+      "parentUuid": "e45cc61a_e3c1262d",
+      "revId": "087ea43b6d4075327efaccbe88d3d6408338b92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec3366e3_6511e101",
@@ -84,6 +120,24 @@
       "writtenOn": "2024-09-18T01:35:22Z",
       "side": 1,
       "message": "os.WriteFile\n\nor close *File",
+      "revId": "087ea43b6d4075327efaccbe88d3d6408338b92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f953d65c_123672c1",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/e2e_isolate_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-18T02:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec3366e3_6511e101",
       "revId": "087ea43b6d4075327efaccbe88d3d6408338b92a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
