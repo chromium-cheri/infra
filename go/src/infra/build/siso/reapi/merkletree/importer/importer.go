@@ -50,6 +50,7 @@ func (Importer) Import(ctx context.Context, dir string, ds *digest.Store) (diges
 			if err != nil {
 				return err
 			}
+			target = filepath.Clean(target) // target may end with '/'.
 			if log.V(3) {
 				clog.Infof(ctx, "add symlink %s ->%s", name, target)
 			}
