@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21eac97_2a62a8a1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-09-18T20:45:57Z",
+      "side": 1,
+      "message": "Typo: reflash",
+      "range": {
+        "startLine": 494,
+        "startChar": 26,
+        "endLine": 494,
+        "endChar": 32
+      },
+      "revId": "1eae338e921909b0028322f782aac8b2eb79d5ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56d5123_be80b155",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-09-18T20:45:57Z",
+      "side": 1,
+      "message": "should this be REFLASH_FW?",
+      "range": {
+        "startLine": 496,
+        "startChar": 14,
+        "endLine": 496,
+        "endChar": 31
+      },
+      "revId": "1eae338e921909b0028322f782aac8b2eb79d5ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7893e3e_cb1887a2",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-09-18T20:45:57Z",
+      "side": 1,
+      "message": "please remove commented code or add a TODO if they will be removed later.",
+      "range": {
+        "startLine": 502,
+        "startChar": 3,
+        "endLine": 507,
+        "endChar": 8
+      },
+      "revId": "1eae338e921909b0028322f782aac8b2eb79d5ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
