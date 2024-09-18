@@ -149,5 +149,30 @@ func TestUpload(t *testing.T) {
 		}
 	}
 
+	// Dir symlinks that should exist.
+	for _, f := range []string{
+		"testing/data/dir_with_dir_symlink/symlink",
+		"testing/data/dir_with_dir_symlink/symlink_with_slash",
+	} {
+		n, err := tree.LookupSymlinkNode(ctx, f)
+		if err != nil {
+			t.Errorf("%q does not exist in the CAS tree. err=%v", f, err)
+		}
+		wantTarget := "../linked_dir"
+		if n.Target != wantTarget {
+			t.Errorf("symlink target of %q was %q, want %q", f, n.Target, wantTarget)
+		}
+	}
+
+	// Symlinks that should exist.
+	for _, f := range []string{
+		"testing/data/dir_with_symlink/symlink",
+	} {
+		_, err := tree.LookupSymlinkNode(ctx, f)
+		if err != nil {
+			t.Errorf("%q does not exist in the CAS tree. err=%v", f, err)
+		}
+	}
+
 	// TODO: b/364131303 - Add a test case for CAS to CAS stream without output files.
 }
