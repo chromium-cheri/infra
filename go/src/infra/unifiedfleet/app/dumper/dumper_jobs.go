@@ -36,7 +36,7 @@ var Jobs = []*cron.CronTab{
 	{
 		// Dump change events to BQ
 		Name:     "ufs.change_event.BqDump",
-		Time:     10 * time.Minute,
+		Time:     200 * 365 * 24 * time.Hour, // TODO: Snoozing temporarily to root cause b/367855737
 		TrigType: cron.EVERY,
 		Job:      dumpChangeEvent,
 	},
