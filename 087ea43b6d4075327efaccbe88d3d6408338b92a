@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015bddc8_6e9ae81f",
+        "filename": "go/src/infra/build/siso/reapi/reapitest/reapitest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-18T01:35:22Z",
+      "side": 1,
+      "message": "remove?",
+      "fixSuggestions": [
+        {
+          "fixId": "b8c46dde_3e63faf1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/reapi/reapitest/reapitest.go",
+              "range": {
+                "startLine": 276,
+                "startChar": 0,
+                "endLine": 277,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "087ea43b6d4075327efaccbe88d3d6408338b92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45cc61a_e3c1262d",
+        "filename": "go/src/infra/build/siso/reapi/reapitest/reapitest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-18T01:35:22Z",
+      "side": 1,
+      "message": "dirnode is parent dir of name (as it traverse to path.Dir(name)) if name is not ended with / ?\n\nbetter to document, or make sure name should end with /, or so?",
+      "fixSuggestions": [
+        {
+          "fixId": "51a66641_3f5bb307",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/reapi/reapitest/reapitest.go",
+              "range": {
+                "startLine": 261,
+                "startChar": 0,
+                "endLine": 262,
+                "endChar": 0
+              },
+              "replacement": "// LookupDirectoryNode looks up a directory node by name from the tree. The name\n// should be a directory name ended with \"/\".\n"
+            }
+          ]
+        }
+      ],
+      "revId": "087ea43b6d4075327efaccbe88d3d6408338b92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3366e3_6511e101",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/e2e_isolate_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-18T01:35:22Z",
+      "side": 1,
+      "message": "os.WriteFile\n\nor close *File",
+      "revId": "087ea43b6d4075327efaccbe88d3d6408338b92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
