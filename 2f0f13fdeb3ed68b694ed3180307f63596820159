@@ -34,6 +34,23 @@
       "parentUuid": "c404fc56_e6311fff",
       "revId": "2f0f13fdeb3ed68b694ed3180307f63596820159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99d6658a_9a8ba031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-18T16:19:38Z",
+      "side": 1,
+      "message": "LGTM % comment in https://chromium-review.googlesource.com/c/infra/infra/+/5870151",
+      "revId": "2f0f13fdeb3ed68b694ed3180307f63596820159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
