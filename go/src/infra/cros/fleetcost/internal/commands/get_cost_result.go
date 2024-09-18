@@ -8,7 +8,6 @@ import (
 	"context"
 	"fmt"
 	"net/http"
-	"strings"
 	"time"
 
 	"github.com/maruel/subcommands"
@@ -21,6 +20,7 @@ import (
 	"infra/cmdsupport/cmdlib"
 	fleetcostAPI "infra/cros/fleetcost/api/rpc"
 	"infra/cros/fleetcost/internal/site"
+	"infra/cros/fleetcost/internal/utils"
 )
 
 // GetCostResultCommand pings UFS via the fleet cost service.
@@ -82,9 +82,12 @@ func (c *getCostResultCommand) innerRun(ctx context.Context, a subcommands.Appli
 			PerRPCTimeout: 30 * time.Second,
 		},
 	}
-	hints := strings.Split(c.hints, ",")
-	if (len(hints) == 0) == (c.name != "") {
+	hints := utils.SplitComma(c.hints)
+	if (len(hints) == 0) && (c.name == "") {
 		return fmt.Errorf("at least one hint (%q given) or name (%q given) must be provided", c.hints, c.name)
+	}
+	if (len(hints) != 0) && (c.name != "") {
+		return fmt.Errorf("at most one hint (%q given) or one name (%q given) can be provided", c.hints, c.name)
 	}
 	fleetCostClient := fleetcostAPI.NewFleetCostPRPCClient(prpcClient)
 	resp, err := fleetCostClient.GetCostResult(ctx, &fleetcostAPI.GetCostResultRequest{
@@ -92,6 +95,7 @@ func (c *getCostResultCommand) innerRun(ctx context.Context, a subcommands.Appli
 		ForgiveMissingEntries: c.lax,
 		NoUfs:                 len(hints) != 0,
 		AnalysisHint:          hints,
+		ForceUpdate:           true,
 	})
 	if err != nil {
 		c.commonFlags.VerboseLog(a, "RPC call failed.")
