@@ -13,4 +13,10 @@ message Inputs {
 
   // URL of git repo of downstream project 
   string destination_url = 2;
+
+  // Comma separated list of source projects
+  string source_packages = 3;
+
+  // Comma separated list of destination projects
+  string destination_packages = 4;
 }
