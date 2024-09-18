@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d457c5ee_b4bb2e32",
+        "filename": "go/src/infra/build/siso/webui/base.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-09-18T09:10:27Z",
+      "side": 1,
+      "message": "nit: let\u0027s rename this variable to \"helper\"\n```suggestion\n      // Use a helper element to HTML escape the log.\n      let helper \u003d document.createElement(\u0027div\u0027);\n      helper.textContent \u003d `URL: ${responseURL}\\nTitle: ${errorTitle}\\nMessage: ${errorMessage}`;\n      // Get a unique number for identifying the log to copy to clipboard.\n      let nowNumeric \u003d new Date().valueOf();\n      showErrorModal(\n        \u0027Failed to process request\u0027,\n        `Error log:\n          \u003cclipboard-copy for\u003d\"copy-error${nowNumeric}\"\u003e\n            \u003cmd-icon-button\u003e\n              \u003cmd-icon\u003econtent_copy\u003c/md-icon\u003e\n            \u003c/md-icon-button\u003e\n          \u003c/clipboard-copy\u003e\n          \u003cpre\u003e\u003ccode id\u003d\"copy-error${nowNumeric}\" class\u003d\"error-log\"\u003e${helper.innerHTML}\u003c/code\u003e\u003c/pre\u003e\n          \u003cp\u003ePlease \u003ca href\u003d\"https://issues.chromium.org/issues/new?component\u003d1456832\" target\u003d\"_blank\"\u003efile an issue\u003c/a\u003e if this seems unexpected.\u003c/p\u003e`);\n    });\n```",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 0
+      },
+      "revId": "b47f0ef3c3a2702bb3be4c1265aaa157f4a9b8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
