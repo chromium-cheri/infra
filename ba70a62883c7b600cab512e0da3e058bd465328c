@@ -16,6 +16,24 @@
       "message": "Though this works, we will have to keep updating this for other android services. Can we do http://cs/h/chromium/infra/infra_superproject/+/main:infra_internal/go/src/infra_internal/third_party/googleapis/ in infra repo instead? That includes the whole API and is generated automatically\n\nAlso, it can be used like this - http://cs/h/chromium/infra/infra_superproject/+/main:infra_internal/go/src/infra_internal/appengine/testhaus/internal/services/androidbuild/service.go",
       "revId": "ba70a62883c7b600cab512e0da3e058bd465328c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc6bce2_cf303184",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-09-18T17:38:35Z",
+      "side": 1,
+      "message": "YEs we are doing that as well. https://chromium-review.googlesource.com/c/infra/infra/+/5874259",
+      "parentUuid": "561f61c9_1dedb10a",
+      "revId": "ba70a62883c7b600cab512e0da3e058bd465328c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
