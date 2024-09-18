@@ -16,6 +16,24 @@
       "message": "what is the port by default, can the port be different from model to model? may be set port value?",
       "revId": "937e623c5dd0c3fecafa7d3d057aea1689562974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ca96ad_456ef5a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-09-18T11:46:44Z",
+      "side": 1,
+      "message": "The port is fixed and is either `16992` for non-TLS connections or `16993` when using TLS (Intel docs are [here](https://software.intel.com/sites/manageability/AMT_Implementation_and_Reference_Guide/default.htm)). The plan is to start using TLS universally so once all this is tested I will flip the default value of `UseTls` to true.",
+      "parentUuid": "2b30201a_4a5149d8",
+      "revId": "937e623c5dd0c3fecafa7d3d057aea1689562974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
