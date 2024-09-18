@@ -33,6 +33,24 @@
       "message": "HTTP client works, but go APIery client would give better control and readability for issuing different requests. The infra repo can also benefit from having a common ANTS API go client. \n\nSome references if you want to pursue that path.\n\n1. Testhaus Ref: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra_internal/go/src/infra_internal/appengine/testhaus/internal/services/androidbuild/service.go\n\n2. Golang APIery client for one platform api was created, you can basically just reuse this (copy gen cmd and generate it within infra repo): https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra_internal/go/src/infra_internal/third_party/googleapis/README.md\n\n3. We are using Testhaus SA to authenticate: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra_internal/go/src/infra_internal/appengine/testhaus/internal/services/androidbuild/service.go;l\u003d68;bpv\u003d1,  here is how Jonathan requested Testhaus SA to be added to the allowlist it: b/356229733",
       "revId": "c21093498596b4520b808c939ca0e1e8c1f5ba62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75db01f_3d3e13d6",
+        "filename": "go/src/infra/cros/cmd/cft/clients/ants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-09-18T17:10:50Z",
+      "side": 1,
+      "message": "Thanks Amir. I will check with the CTP team if we can import this instead.",
+      "parentUuid": "4ce3af21_792194a0",
+      "revId": "c21093498596b4520b808c939ca0e1e8c1f5ba62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
