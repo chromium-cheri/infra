@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4a5956_a7c797fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-09-18T17:39:54Z",
+      "side": 1,
+      "message": "This adds gensupport but not the client for AB API. Should we be running ./gen.sh to generate the client as well?\n\nIf you are doing this in a later CL, update the commit msg.",
+      "revId": "17632c376b5156730b4f32bade4069e29738311f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
