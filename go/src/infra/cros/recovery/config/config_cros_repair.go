@@ -291,6 +291,28 @@ func crosRepairActions() map[string]*Action {
 			},
 			RunControl: RunControl_ALWAYS_RUN,
 		},
+		"Place REIMAGE_BY_USBKEY repair-requests": {
+			Docs: []string{
+				"Place repair-request: reimage the DUT from USB.",
+				"The request will be applied when plan restarted and reached action to address it.",
+			},
+			ExecName: "dut_add_repair_requests",
+			ExecExtraArgs: []string{
+				"requests:REIMAGE_BY_USBKEY",
+			},
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Place REFLASH_FW repair-requests": {
+			Docs: []string{
+				"Place repair-request: reflash firmware of the DUT.",
+				"The request will be applied when plan restarted and reached action to address it.",
+			},
+			ExecName: "dut_add_repair_requests",
+			ExecExtraArgs: []string{
+				"requests:REFLASH_FW",
+			},
+			RunControl: RunControl_ALWAYS_RUN,
+		},
 		"Audit storage (SMART only)": {
 			Docs: []string{
 				"Quick audit internal storage by reading SMART data.",
@@ -469,6 +491,21 @@ func crosRepairActions() map[string]*Action {
 				"Install OS in DEV mode, with force to DEV-mode",
 			},
 		},
+		"Has repair-request for reflsh-firmware by USB-key": {
+			Docs: []string{
+				"Check if REIMAGE_BY_USBKEY repair-request is present.",
+			},
+			ExecName: "dut_has_any_repair_requests",
+			ExecExtraArgs: []string{
+				"requests:REFLASH_FW",
+			},
+			// RecoveryActions: []string{
+			// 	"Install OS in recovery mode by booting from servo USB-drive (no storage check)",
+			// 	"Install OS in recovery mode by booting from servo USB-drive (with FW update)",
+			// 	"Install OS in recovery mode by booting from servo USB-drive (Flex with AMT)",
+			// 	"Install OS in DEV mode, with force to DEV-mode",
+			// },
+		},
 		"Remove PROVISION repair-request": {
 			Docs: []string{
 				"Remove a PROVISION repair-request.",
@@ -498,6 +535,17 @@ func crosRepairActions() map[string]*Action {
 			ExecName: "dut_remove_repair_requests",
 			ExecExtraArgs: []string{
 				"requests:UPDATE_USBKEY_IMAGE",
+			},
+			RunControl:    RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Remove REFLASH_FW repair-request": {
+			Docs: []string{
+				"Remove REFLASH_FW repair-requests.",
+			},
+			ExecName: "dut_remove_repair_requests",
+			ExecExtraArgs: []string{
+				"requests:REFLASH_FW",
 			},
 			RunControl:    RunControl_ALWAYS_RUN,
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
