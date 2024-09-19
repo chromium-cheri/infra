@@ -46,6 +46,30 @@
       },
       "revId": "312e1f464eaf0648a5361140a0ee8a8cc5b58c10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2939e47c_42c6aa90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2024-09-19T18:32:39Z",
+      "side": 1,
+      "message": "I see. The rev-parse is part of the api.git.checkout() function https://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:recipes/recipe_modules/git/api.py;l\u003d295;drc\u003d6ba67afd6fb7718743af91b847ddf1907f3ee9a6 \n\nIs this error happening on all callers of this function then?",
+      "parentUuid": "02f496fc_b210b1cc",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 65
+      },
+      "revId": "312e1f464eaf0648a5361140a0ee8a8cc5b58c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
