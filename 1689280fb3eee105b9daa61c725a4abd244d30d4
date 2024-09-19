@@ -67,6 +67,30 @@
       ],
       "revId": "1689280fb3eee105b9daa61c725a4abd244d30d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7393a11e_88b9a9f2",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_scopes.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-19T19:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00397816_f138cbde",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 69
+      },
+      "revId": "1689280fb3eee105b9daa61c725a4abd244d30d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
