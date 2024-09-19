@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed8a2cc6_a40a47cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-09-19T19:44:21Z",
+      "side": 1,
+      "message": "SGTM % nit",
+      "revId": "1689280fb3eee105b9daa61c725a4abd244d30d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00397816_f138cbde",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_scopes.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-09-19T19:44:21Z",
+      "side": 1,
+      "message": "Should we use `FromScope` to validate here?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "62a9bbf6_2b4b37e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_scopes.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "\tif _, err :\u003d FromScope(ctx, dut); err !\u003d nil {\n\t\treturn err\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_scopes.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Debugf(ctx, \"ADB client saved to the scope context\")\n\treturn nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1689280fb3eee105b9daa61c725a4abd244d30d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
