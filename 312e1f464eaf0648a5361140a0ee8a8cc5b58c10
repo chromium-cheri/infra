@@ -70,6 +70,47 @@
       },
       "revId": "312e1f464eaf0648a5361140a0ee8a8cc5b58c10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acb7aaf2_49709856",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-09-19T20:36:13Z",
+      "side": 1,
+      "message": "It does happen if you use checkout with file_name; and no previous checkout is done.\n\n`git checkout` has two distinct operations:\n* checkout to a branch\n* restore a file from a branch\n\nThe recipe should not do `rev-parse HEAD` since that will not tell if a file is successfully restored. However, we can\u0027t skip that step, since `git clean -fdx` could remove restored file.\n\nThere\u0027s also a significant risk to change that recipe...\n\nI suggest we do branch checkout, let worktree be fully populated. If we need to optimize performance, we can figure something out (e.g. use the gitiles recipe https://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:recipes/recipe_modules/gitiles/api.py;l\u003d130;drc\u003d642a989069adfd499e516e7ca5a797d4dbf5441e)",
+      "parentUuid": "2939e47c_42c6aa90",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 65
+      },
+      "revId": "312e1f464eaf0648a5361140a0ee8a8cc5b58c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c292c6b_794de9dd",
+        "filename": "recipes/recipes/gcs_dep_autoroller.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-09-19T20:36:13Z",
+      "side": 1,
+      "message": "remove this",
+      "revId": "312e1f464eaf0648a5361140a0ee8a8cc5b58c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
