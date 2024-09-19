@@ -42,13 +42,10 @@ var ioProps = build.RegisterSplitProperty[*steps.CTPv2BinaryBuildInput, *steps.C
 var ctrInputVersion = build.RegisterInputProperty[*protos.CipdVersionInfo](common.HwTestCtrInputPropertyName)
 var ctpv2InputVersion = build.RegisterInputProperty[*protos.CipdVersionInfo](common.HwTestCtpv2InputPropertyName)
 
-// TODO : Re-structure different execution flow properly later.
-// LuciBuildExecution represents build executions.
 func LuciBuildExecution() {
 	build.Main(
 		func(ctx context.Context, args []string, st *build.State) error {
 			input := ioProps.GetInput(ctx)
-
 			log.SetFlags(log.LstdFlags | log.Lshortfile | log.Lmsgprefix)
 			logging.Infof(ctx, "have input %v", input)
 			ctrCipdInfo := ctrInputVersion.GetInput(ctx)
@@ -66,7 +63,6 @@ func LuciBuildExecution() {
 				st.SetSummaryMarkdown(err.Error())
 				resp.ErrorSummaryMarkdown = err.Error()
 			}
-
 			ioProps.SetOutput(ctx, resp)
 			return err
 		},
