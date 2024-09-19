@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0805f700_f6f4aa21",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-19T17:51:36Z",
+      "side": 1,
+      "message": "@fancl - This is actually being called with identical properties as the 3pp recipe - none of the inputs line up with input proto currently 😞",
+      "revId": "22661d03ff1e2001e92c082851a51741604ebf8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
