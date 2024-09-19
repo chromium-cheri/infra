@@ -16,7 +16,6 @@ import (
 	"cloud.google.com/go/bigquery"
 	"cloud.google.com/go/civil"
 	"google.golang.org/grpc/codes"
-	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/protowalk"
@@ -27,6 +26,7 @@ import (
 	"go.chromium.org/luci/server/auth/rpcacl"
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/encryptedcookies"
+
 	// Store auth sessions in the datastore.
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 	"go.chromium.org/luci/server/gaeemulation"
@@ -230,8 +230,12 @@ type coverageServer struct {
 	CronClient CoverageCronClient
 }
 
+var gpdcrWalker = protowalk.MakeWalker[*api.GetProjectDefaultConfigRequest](
+	protowalk.RequiredProcessor{},
+)
+
 func (covServer *coverageServer) GetProjectDefaultConfig(ctx context.Context, req *api.GetProjectDefaultConfigRequest) (*api.GetProjectDefaultConfigResponse, error) {
-	if err := validateRequest(ctx, req); err != nil {
+	if err := checkResults(ctx, gpdcrWalker.Execute(req)); err != nil {
 		return nil, appstatus.Errorf(codes.InvalidArgument, "%s", err.Error())
 	}
 
@@ -360,8 +364,12 @@ func updatePresubmitData(ctx context.Context) error {
 	return nil
 }
 
+var umtrWalker = protowalk.MakeWalker[*api.UpdateMetricsTableRequest](
+	protowalk.RequiredProcessor{},
+)
+
 func (s *testResourcesServer) UpdateMetricsTable(ctx context.Context, req *api.UpdateMetricsTableRequest) (*api.UpdateMetricsTableResponse, error) {
-	if err := validateRequest(ctx, req); err != nil {
+	if err := checkResults(ctx, umtrWalker.Execute(req)); err != nil {
 		return nil, appstatus.Errorf(codes.InvalidArgument, "%s", err.Error())
 	}
 	fromDate, err := civil.ParseDate(req.FromDate)
@@ -394,8 +402,12 @@ func (s *testResourcesServer) ListComponents(ctx context.Context, req *api.ListC
 	return resp, nil
 }
 
+var fdmrWalker = protowalk.MakeWalker[*api.FetchDirectoryMetricsRequest](
+	protowalk.RequiredProcessor{},
+)
+
 func (s *testResourcesServer) FetchDirectoryMetrics(ctx context.Context, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error) {
-	if err := validateRequest(ctx, req); err != nil {
+	if err := checkResults(ctx, fdmrWalker.Execute(req)); err != nil {
 		return nil, appstatus.Errorf(codes.InvalidArgument, "%s", err.Error())
 	}
 	resp, err := s.Client.FetchDirectoryMetrics(ctx, req)
@@ -405,8 +417,12 @@ func (s *testResourcesServer) FetchDirectoryMetrics(ctx context.Context, req *ap
 	return resp, nil
 }
 
+var ftmrWalker = protowalk.MakeWalker[*api.FetchTestMetricsRequest](
+	protowalk.RequiredProcessor{},
+)
+
 func (s *testResourcesServer) FetchTestMetrics(ctx context.Context, req *api.FetchTestMetricsRequest) (*api.FetchTestMetricsResponse, error) {
-	if err := validateRequest(ctx, req); err != nil {
+	if err := checkResults(ctx, ftmrWalker.Execute(req)); err != nil {
 		return nil, appstatus.Errorf(codes.InvalidArgument, "%s", err.Error())
 	}
 	resp, err := s.Client.FetchMetrics(ctx, req)
@@ -416,12 +432,12 @@ func (s *testResourcesServer) FetchTestMetrics(ctx context.Context, req *api.Fet
 	return resp, nil
 }
 
-func validateRequest(ctx context.Context, req proto.Message) error {
-	if procRes := protowalk.Fields(req, &protowalk.RequiredProcessor{}); procRes != nil {
-		if resStrs := procRes.Strings(); len(resStrs) > 0 {
+func checkResults(ctx context.Context, results protowalk.Results) error {
+	if results != nil {
+		if resStrs := results.Strings(); len(resStrs) > 0 {
 			logging.Infof(ctx, strings.Join(resStrs, ". "))
 		}
-		if err := procRes.Err(); err != nil {
+		if err := results.Err(); err != nil {
 			return err
 		}
 	}
