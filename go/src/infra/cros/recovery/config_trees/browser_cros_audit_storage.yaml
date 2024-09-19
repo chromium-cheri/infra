@@ -241,6 +241,10 @@ plans:
                         - requests:UPDATE_USBKEY_IMAGE
                       docs:
                         - Remove UPDATE_USBKEY_IMAGE from repair-requests.
+                - name: Mark as Chrome based OS (ALWAYS_RUN)
+                  exec_name: cros_set_as_chrome_based
+                  docs:
+                    - Mark DUT as Chrome based.
                 - name: Boot DUT in recovery and install from USB-drive (no storage check) (ALWAYS_RUN) (time:'2h13m20s')
                   exec_name: cros_install_in_recovery_mode
                   exec_args:
@@ -443,6 +447,8 @@ plans:
               docs:
                 - The goal to force update fingerprint fw when devices booted from USB-stick
               conditions:
+                - name: Is Chrome based (ALWAYS_RUN)
+                  exec_name: cros_is_chrome_based
                 - name: Is a Chromebook (RUN_ONCE)
                   exec_name: dut_check_board
                   exec_args:
@@ -678,6 +684,10 @@ plans:
                         - requests:UPDATE_USBKEY_IMAGE
                       docs:
                         - Remove UPDATE_USBKEY_IMAGE from repair-requests.
+                - name: Mark as Chrome based OS (ALWAYS_RUN)
+                  exec_name: cros_set_as_chrome_based
+                  docs:
+                    - Mark DUT as Chrome based.
                 - name: Boot DUT in recovery and install from USB-drive (ALWAYS_RUN) (time:'2h13m20s')
                   exec_name: cros_install_in_recovery_mode
                   exec_args:
@@ -791,6 +801,10 @@ plans:
                           docs:
                             - Check that DUT is a Flex board
               dependencies:
+                - name: Mark as Chrome based OS (ALWAYS_RUN)
+                  exec_name: cros_set_as_chrome_based
+                  docs:
+                    - Mark DUT as Chrome based.
                 - name: Servo USB-Key needs to be reflashed
                   exec_name: sample_pass
                   docs:
@@ -1225,6 +1239,10 @@ plans:
                   dependencies:
                     - name: Setup has servo info
                       exec_name: dut_servo_host_present
+                - name: Mark as Chrome based OS (ALWAYS_RUN)
+                  exec_name: cros_set_as_chrome_based
+                  docs:
+                    - Mark DUT as Chrome based.
                 - name: Run install after boot from USB-drive (ALWAYS_RUN) (time:'20m0s')
                   exec_name: cros_run_chromeos_install_command_after_boot_usbdrive
                   docs:
@@ -1604,6 +1622,10 @@ plans:
                             - requests:UPDATE_USBKEY_IMAGE
                           docs:
                             - Remove UPDATE_USBKEY_IMAGE from repair-requests.
+                    - name: Mark as Chrome based OS (ALWAYS_RUN)
+                      exec_name: cros_set_as_chrome_based
+                      docs:
+                        - Mark DUT as Chrome based.
                     - name: Boot DUT in recovery and install from USB-drive (no storage check) (ALWAYS_RUN) (time:'2h13m20s')
                       exec_name: cros_install_in_recovery_mode
                       exec_args:
@@ -1806,6 +1828,8 @@ plans:
                   docs:
                     - The goal to force update fingerprint fw when devices booted from USB-stick
                   conditions:
+                    - name: Is Chrome based (ALWAYS_RUN)
+                      exec_name: cros_is_chrome_based
                     - name: Is a Chromebook (RUN_ONCE)
                       exec_name: dut_check_board
                       exec_args:
@@ -2041,6 +2065,10 @@ plans:
                             - requests:UPDATE_USBKEY_IMAGE
                           docs:
                             - Remove UPDATE_USBKEY_IMAGE from repair-requests.
+                    - name: Mark as Chrome based OS (ALWAYS_RUN)
+                      exec_name: cros_set_as_chrome_based
+                      docs:
+                        - Mark DUT as Chrome based.
                     - name: Boot DUT in recovery and install from USB-drive (ALWAYS_RUN) (time:'2h13m20s')
                       exec_name: cros_install_in_recovery_mode
                       exec_args:
@@ -2154,6 +2182,10 @@ plans:
                               docs:
                                 - Check that DUT is a Flex board
                   dependencies:
+                    - name: Mark as Chrome based OS (ALWAYS_RUN)
+                      exec_name: cros_set_as_chrome_based
+                      docs:
+                        - Mark DUT as Chrome based.
                     - name: Servo USB-Key needs to be reflashed
                       exec_name: sample_pass
                       docs:
@@ -2588,6 +2620,10 @@ plans:
                       dependencies:
                         - name: Setup has servo info
                           exec_name: dut_servo_host_present
+                    - name: Mark as Chrome based OS (ALWAYS_RUN)
+                      exec_name: cros_set_as_chrome_based
+                      docs:
+                        - Mark DUT as Chrome based.
                     - name: Run install after boot from USB-drive (ALWAYS_RUN) (time:'20m0s')
                       exec_name: cros_run_chromeos_install_command_after_boot_usbdrive
                       docs:
@@ -2893,6 +2929,10 @@ plans:
                       dependencies:
                         - name: Setup has servo info
                           exec_name: dut_servo_host_present
+                    - name: Mark as Chrome based OS (ALWAYS_RUN)
+                      exec_name: cros_set_as_chrome_based
+                      docs:
+                        - Mark DUT as Chrome based.
                     - name: Run install after boot from USB-drive (ALWAYS_RUN) (time:'20m0s')
                       exec_name: cros_run_chromeos_install_command_after_boot_usbdrive
                       docs:
@@ -3127,6 +3167,10 @@ plans:
                       dependencies:
                         - name: Setup has servo info
                           exec_name: dut_servo_host_present
+                    - name: Mark as Chrome based OS (ALWAYS_RUN)
+                      exec_name: cros_set_as_chrome_based
+                      docs:
+                        - Mark DUT as Chrome based.
                     - name: Run install after boot from USB-drive (ALWAYS_RUN) (time:'20m0s')
                       exec_name: cros_run_chromeos_install_command_after_boot_usbdrive
                       docs:
@@ -3427,6 +3471,10 @@ plans:
                       dependencies:
                         - name: Setup has servo info
                           exec_name: dut_servo_host_present
+                    - name: Mark as Chrome based OS (ALWAYS_RUN)
+                      exec_name: cros_set_as_chrome_based
+                      docs:
+                        - Mark DUT as Chrome based.
                     - name: Run install after boot from USB-drive (ALWAYS_RUN) (time:'20m0s')
                       exec_name: cros_run_chromeos_install_command_after_boot_usbdrive
                       docs:
@@ -3501,6 +3549,9 @@ plans:
             - Quick audit internal storage by reading SMART data.
             - The check updates storage state.
             - The check is not critical as update storage state.
+          conditions:
+            - name: Is Chrome based (ALWAYS_RUN)
+              exec_name: cros_is_chrome_based
         - name: Audit device storage using badblocks (Allow to fail) (time:'1h40m0s')
           exec_name: cros_audit_storage_bad_blocks
           exec_args:
@@ -3509,3 +3560,6 @@ plans:
             - ro_badblocks_timeout:3600
           docs:
             - Use the badblocks command to audit the storage on the DUT
+          conditions:
+            - name: Is Chrome based (ALWAYS_RUN)
+              exec_name: cros_is_chrome_based
