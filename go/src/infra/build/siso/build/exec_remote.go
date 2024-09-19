@@ -45,7 +45,7 @@ func (b *Builder) execRemote(ctx context.Context, step *Step) error {
 				step.metrics.RemoteRetry++
 			}
 			reExecStarted := time.Now()
-			step.metrics.ActionStartTime = IntervalMetric(reExecStarted.Sub(b.start))
+			step.metrics.ExecStartTime = IntervalMetric(reExecStarted.Sub(b.start))
 			ctx = reapi.NewContext(ctx, &rpb.RequestMetadata{
 				ActionId:                step.cmd.ID,
 				ToolInvocationId:        b.id,
@@ -104,7 +104,7 @@ func (b *Builder) execRemoteCache(ctx context.Context, step *Step) error {
 	defer span.Close(nil)
 	err := b.cacheSema.Do(ctx, func(ctx context.Context) error {
 		start := time.Now()
-		step.metrics.ActionStartTime = IntervalMetric(start.Sub(b.start))
+		step.metrics.ExecStartTime = IntervalMetric(start.Sub(b.start))
 		err := b.cache.GetActionResult(ctx, step.cmd)
 		if err != nil {
 			return err
