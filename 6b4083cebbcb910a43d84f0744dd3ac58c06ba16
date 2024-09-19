@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca8aec19_c4041f43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-19T21:00:08Z",
+      "side": 1,
+      "message": "Applied patch and got error when testing:\n\n```\ninternal/localtlw/dutinfo/dutinfo.go:551:16: ds.GetFingerprintFirmware undefined (type *\"infra/unifiedfleet/api/v1/models/chromeos/lab\".DutState has no field or method GetFingerprintFirmware)\ninternal/localtlw/dutinfo/dutinfo.go:774:37: chromeos.GetFingerprint undefined (type *tlw.ChromeOS has no field or method GetFingerprint)\ninternal/localtlw/dutinfo/dutinfo.go:775:35: chromeos.GetFingerprint undefined (type *tlw.ChromeOS has no field or method GetFingerprint)\ninternal/localtlw/dutinfo/dutinfo.go:776:38: chromeos.GetFingerprint undefined (type *tlw.ChromeOS has no field or method GetFingerprint)\ninternal/internal/localtlw/dutinfo/dutinfo.go:551:16: ds.GetFingerprintFirmware undefined (type *\"infra/unifiedfleet/api/v1/models/chromeos/lab\".DutState has no field or method GetFingerprintFirmware)\ninternal/localtlw/dutinfo/dutinfo.go:774:37: chromeos.GetFingerprint undefined (type *tlw.ChromeOS has no field or method GetFingerprint)\ninternal/localtlw/dutinfo/dutinfo.go:775:35: chromeos.GetFingerprint undefined (type *tlw.ChromeOS has no field or method GetFingerprint)\ninternal/localtlw/dutinfo/dutinfo.go:776:38: chromeos.GetFingerprint undefined (type *tlw.ChromeOS has no field or method GetFingerprint)\ninternal/localtlw/dutinfo/dutinfo.go:777:9: state.FingerprintFirmware undefined (type *\"infra/unifiedfleet/api/v1/models/chromeos/lab\".DutState has no field or method FingerprintFirmware)\ninternal/localtlw/dutinfo/dutinfo.go:777:40: chromeos.GetFingerprint undefined (type *tlw.ChromeOS has no field or method GetFingerprint)\nlocaltlw/dutinfo/dutinfo.go:777:9: state.FingerprintFirmware undefined (type *\"infra/unifiedfleet/api/v1/models/chromeos/lab\".DutState has no field or method FingerprintFirmware)\ninternal/localtlw/dutinfo/dutinfo.go:777:40: chromeos.GetFingerprint undefined (type *tlw.ChromeOS has no field or method GetFingerprint)\n```\n\n\nDo I need to manually define \"chromeos.GetFingerprint\" or did I miss a generated file somewhere?",
+      "revId": "6b4083cebbcb910a43d84f0744dd3ac58c06ba16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
