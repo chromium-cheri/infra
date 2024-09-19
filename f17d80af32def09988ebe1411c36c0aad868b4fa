@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b057eb7_24789e02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-09-19T21:42:15Z",
+      "side": 1,
+      "message": "When we ask folks to use new DEPS autoroller, they should also check if they also define all those conditional variables.",
+      "revId": "f17d80af32def09988ebe1411c36c0aad868b4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
