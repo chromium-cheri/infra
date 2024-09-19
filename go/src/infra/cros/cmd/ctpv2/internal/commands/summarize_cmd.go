@@ -8,18 +8,23 @@ import (
 	"context"
 	"fmt"
 	"sort"
+	"strconv"
 	"strings"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	common_proto "go.chromium.org/chromiumos/infra/proto/go/test_platform/common"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
+	ctppb "go.chromium.org/chromiumos/infra/proto/go/test_platform/v2"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
 	"google.golang.org/protobuf/proto"
 
 	"infra/cros/cmd/common_lib/common"
 	"infra/cros/cmd/common_lib/interfaces"
+	"infra/cros/cmd/common_lib/tools/outputprops"
 	"infra/cros/cmd/common_lib/tools/suitelimits"
 	"infra/cros/cmd/ctpv2/data"
 )
@@ -156,7 +161,25 @@ func (cmd *SummarizeCmd) Execute(ctx context.Context) error {
 	cmd.ExecuteResponses = ToExecuteResponses(resultsMap)
 	common.WriteProtoToStepLog(ctx, step, cmd.ExecuteResponses, "output_properties")
 
+	// This map will get written to the sub build's output props once we are
+	// done collecting the pass fail count per request in the run.
+	summaryPassFailMap := &ctppb.SummaryMap{
+		Summaries: map[string]*ctppb.Items{},
+	}
+
 	for _, suite := range suiteKeys {
+		// Track the pass fail count of the tests in the given suite.
+		passCount := 0
+		failCount := 0
+
+		// TODO(juahurta): Only track the last attempt. In the future we do want
+		// to count the results if the test was retried.
+		if _, ok := summaryPassFailMap.Summaries[suite]; !ok {
+			summaryPassFailMap.Summaries[suite] = &ctppb.Items{
+				Items: []*ctppb.Item{},
+			}
+		}
+
 		var suiteErr error
 		testResults := cmd.AllTestResults[suite]
 		step, ctx := build.StartStep(ctx, suite)
@@ -177,7 +200,37 @@ func (cmd *SummarizeCmd) Execute(ctx context.Context) error {
 		}
 		// This will make sure the suite step is red only when there is failure within that suite run
 		suiteErr = err
+
+		// Reach into the result and grab the verdict out to add up all the
+		// results.
+		for _, result := range testResults {
+			for _, result := range result.Results.GetAutotestResults() {
+				for _, testCase := range result.GetTestCases() {
+					logging.Infof(ctx, "TestCaseName `%s`, verdict `%s`", testCase.GetName(), testCase.GetVerdict().String())
+					if testCase.GetVerdict() == skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS {
+						passCount += 1
+					} else {
+						failCount += 1
+					}
+				}
+			}
+		}
+
+		// Add the pass/fail counts to the summary as key:value pairs.
+		passItem := &ctppb.Item{
+			Key:   "pass",
+			Value: strconv.FormatInt(int64(passCount), 10),
+		}
+		failItem := &ctppb.Item{
+			Key:   "fail",
+			Value: strconv.FormatInt(int64(failCount), 10),
+		}
+		summaryPassFailMap.Summaries[suite].Items = append(summaryPassFailMap.Summaries[suite].GetItems(), passItem)
+		summaryPassFailMap.Summaries[suite].Items = append(summaryPassFailMap.Summaries[suite].GetItems(), failItem)
 	}
+
+	// // Write the pass/fail summary map to the sub-build's output properties.
+	outputprops.CTPv2PassFail.SetOutput(ctx, summaryPassFailMap)
 
 	// we don't want the build to fail for this step
 	return nil
