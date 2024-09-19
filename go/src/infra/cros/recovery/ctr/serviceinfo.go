@@ -32,6 +32,7 @@ type ServiceInfo interface {
 	GetNetwork(ctx context.Context, name string) (Network, error)
 	CreateContainer(ctx context.Context, req *api.StartTemplatedContainerRequest) (BaseContainer, error)
 	GetContainer(ctx context.Context, name string) (BaseContainer, error)
+	StopContainer(ctx context.Context, name string) error
 	IsUp() bool
 }
 
@@ -165,6 +166,16 @@ func (c *serviceInfoImpl) GetContainer(ctx context.Context, name string) (BaseCo
 		ci:   c,
 	}
 	return container, errors.Reason("get container: probably not created yet").Err()
+}
+
+// GetContainer create requested container.
+func (c *serviceInfoImpl) StopContainer(ctx context.Context, name string) error {
+	if err := c.ctr.StopContainer(ctx, name); err != nil {
+		return errors.Annotate(err, "service address").Err()
+	}
+	// Clear the cache if it is listed there.
+	delete(c.containerCache, name)
+	return nil
 }
 
 // GetContainer create a requested container.
