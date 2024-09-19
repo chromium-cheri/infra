@@ -14,6 +14,7 @@ import (
 
 	"infra/cros/cmd/common_lib/common"
 	"infra/cros/cmd/common_lib/tools/crostoolrunner"
+	"infra/cros/internal/env"
 	"infra/cros/recovery/dev"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/scopes"
@@ -264,8 +265,13 @@ func (c *serviceInfoImpl) gcloudAuth(ctx context.Context) error {
 	}
 	// File is not available at workstation, so we do not use it for local run.
 	dockerFileLocation := "/creds/service_accounts/skylab-drone.json"
-	useDockerKey := !dev.IsActive(ctx)
-	if !useDockerKey {
+	useDockerKey := true
+	if env.IsCloudBot() {
+		useDockerKey = false
+		dockerFileLocation = "/creds/service_accounts/skylab-drone.json"
+	} else if dev.IsActive(ctx) {
+		// for local run
+		useDockerKey = false
 		dockerFileLocation = ""
 	}
 	res, err := c.ctr.GcloudAuth(ctx, dockerFileLocation, useDockerKey)
