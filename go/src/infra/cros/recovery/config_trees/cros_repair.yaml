@@ -48375,9 +48375,6 @@ plans:
                 - Quick audit internal storage by reading SMART data.
                 - The check updates storage state.
                 - The check is not critical as update storage state.
-              conditions:
-                - name: Is Chrome based (ALWAYS_RUN)
-                  exec_name: cros_is_chrome_based
             - name: Audit wifi (Allow to fail)
               exec_name: cros_audit_wifi
               docs:
