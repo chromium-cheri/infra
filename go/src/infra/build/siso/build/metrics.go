@@ -98,8 +98,10 @@ type StepMetric struct {
 	// TODO: set in reproxy mode too
 	DepsScanTime IntervalMetric `json:"depsscan,omitempty"`
 
-	// RunTime, QueueTime and ExecTime are measured by the execution
+	// RunTime, QueueTime, ExecStartTime and ExecTime are measured by the execution
 	// strategies in execution metadata of result.
+	// Interval between ActionStartTime and ActionEndTime wraps the execution strategy,
+	// these values should not be set by the execution strategy.
 
 	// ActionStartTime is the time it took since build start until
 	// the action starts execution.
@@ -111,6 +113,10 @@ type StepMetric struct {
 	// the action.
 	// TODO: set in reproxy mode too
 	QueueTime IntervalMetric `json:"queue,omitempty"`
+	// ExecStartTime is the time it took since build start until
+	// the execution strategy started the process. If there was retries,
+	// then this is the latest attempt.
+	ExecStartTime IntervalMetric `json:"exec_start,omitempty"`
 	// ExecTime is the time measured from the execution strategy starting
 	// the process until the process exited.
 	ExecTime IntervalMetric `json:"exec,omitempty"`
