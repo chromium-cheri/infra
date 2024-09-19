@@ -415,7 +415,7 @@ func (c *cmdBundle) run(ctx context.Context) error {
 						fspec := fetchSpec{spec.revision, specref}
 						resolvedSpecs, err := repo.resolveSpec(ctx, fspec)
 						if err != nil {
-							err = errors.Annotate(err, "resolving git spec: %+v", fspec).Err()
+							err = errors.Annotate(err, "resolving git speca: %+v", fspec).Err()
 							chSpec <- func() error {
 								return err
 							}
