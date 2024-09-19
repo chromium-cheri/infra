@@ -18,6 +18,7 @@ import (
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"go.chromium.org/luci/luciexe/build"
+	"go.chromium.org/luci/luciexe/build/properties"
 
 	"infra/tools/pkgbuild/pkg/spec"
 	"infra/tools/pkgbuild/pkg/stdenv"
@@ -26,6 +27,9 @@ import (
 const envEnableLuciexe = "PKGBUILD_ENABLE_LUCIEXE"
 
 func main() {
+	// TODO: This is being called with the unknown field "force_build".
+	inputProps := build.RegisterInputProperty[*Input]("", properties.OptIgnoreUnknownFields())
+
 	ctx := context.Background()
 	actions.NewReexecRegistry().Intercept(ctx)
 
@@ -43,9 +47,8 @@ func main() {
 	}
 
 	if os.Getenv(envEnableLuciexe) != "" {
-		var input Input
-		build.Main(&input, nil, nil, func(ctx context.Context, userArgs []string, state *build.State) error {
-			proto.Merge(app.Input, &input) // Merge with default values
+		build.Main(func(ctx context.Context, userArgs []string, state *build.State) error {
+			proto.Merge(app.Input, inputProps.GetInput(ctx)) // Merge with default values
 			app.BuildID = state.Build().Id
 			return Main(ctx, app, userArgs)
 		})
