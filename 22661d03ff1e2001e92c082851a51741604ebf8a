@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b60ef71_ad22b561",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-09-19T17:58:39Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with chromium/cr_builder_value or cr_builder_health, so adding on reviewers who are.",
+      "revId": "22661d03ff1e2001e92c082851a51741604ebf8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb34e5d4_3e8bd925",
