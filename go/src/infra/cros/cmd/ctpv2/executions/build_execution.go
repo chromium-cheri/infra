@@ -26,6 +26,7 @@ import (
 	"infra/cros/cmd/common_lib/analytics"
 	"infra/cros/cmd/common_lib/common"
 	"infra/cros/cmd/common_lib/tools/crostoolrunner"
+	"infra/cros/cmd/common_lib/tools/outputprops"
 	"infra/cros/cmd/common_lib/tools/suitelimits"
 	"infra/cros/cmd/cros_test_runner/protos"
 	"infra/cros/cmd/ctpv2/data"
@@ -49,7 +50,7 @@ func LuciBuildExecution() {
 	// feeding the test results to upstream.
 	var writeOutputProps func(*steps.CTPv2BinaryBuildOutput)
 	var mergeOutputProps func(*steps.CTPv2BinaryBuildOutput)
-
+	outputprops.InitCTPv2PassFailNamespace()
 	build.Main(input, &writeOutputProps, &mergeOutputProps,
 		func(ctx context.Context, args []string, st *build.State) error {
 			log.SetFlags(log.LstdFlags | log.Lshortfile | log.Lmsgprefix)
