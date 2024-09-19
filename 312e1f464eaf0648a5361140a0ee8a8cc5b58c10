@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b04361_026e21a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2024-09-19T21:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acb7aaf2_49709856",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 65
+      },
+      "revId": "312e1f464eaf0648a5361140a0ee8a8cc5b58c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c292c6b_794de9dd",
@@ -109,6 +133,24 @@
       "writtenOn": "2024-09-19T20:36:13Z",
       "side": 1,
       "message": "remove this",
+      "revId": "312e1f464eaf0648a5361140a0ee8a8cc5b58c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0e2984_ef1f62f0",
+        "filename": "recipes/recipes/gcs_dep_autoroller.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2024-09-19T21:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c292c6b_794de9dd",
       "revId": "312e1f464eaf0648a5361140a0ee8a8cc5b58c10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
