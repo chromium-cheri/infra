@@ -22,6 +22,30 @@
       },
       "revId": "312e1f464eaf0648a5361140a0ee8a8cc5b58c10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f496fc_b210b1cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-09-19T18:19:19Z",
+      "side": 1,
+      "message": "That is because you never actually checked out any branches in the repository, and HEAD points to an non-existed branch.\n\n```\ngit checkout -f FETCH_HEAD -- DEPS\n```\nrestores DEPS file, but doesn\u0027t change HEAD to FETCH_HEAD commit.\n\nWhat you can do is use normal git checkout, e.g.\n\n```\ngit reset -f FETCH_HEAD\n```\n\nor you can use rev-parse on FETCH_HEAD instead of HEAD.\n\n```\ngit rev-parse FETCH_HEAD\n```\n\nI think using rev-parse FETCH_HEAD is acceptable in this case.",
+      "parentUuid": "a402a8c9_4a01781a",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 65
+      },
+      "revId": "312e1f464eaf0648a5361140a0ee8a8cc5b58c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
