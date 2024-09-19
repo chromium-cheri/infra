@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9bda8d_932da585",
+        "filename": "go/src/infra/cros/fleetcost/internal/commands/get_cost_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-09-19T19:59:50Z",
+      "side": 1,
+      "message": "This should be a flag instead of hardcode, it is a valid use case to use CLI to get cached result.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd80f24c_2839566a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/get_cost_result.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "\t\tc.Flags.BoolVar(\u0026c.forceUpdate, \"force-update\", false, \"whether to force update the cache\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/get_cost_result.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "\tforceUpdate bool\n"
+            },
+            {
+              "path": "go/src/infra/cros/fleetcost/internal/commands/get_cost_result.go",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "\t\tForceUpdate:           c.forceUpdate,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "67c7a15ea283cbc900f86c2ef387e7c8dfeaab02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
