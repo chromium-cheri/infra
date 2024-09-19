@@ -207,7 +207,9 @@ func adaptUfsDutToTLWDut(data *ufspb.ChromeOSDeviceData) (*tlw.Dut, error) {
 			GpuId:               ds.GetGpuId(),
 			AmtManager:          createDUTAMTManager(p, ds),
 			Camera:              createDUTCamera(ds),
+			FingerprintBoard:    ds.GetFingerprintBoard(),
 			FingerprintMcu:      ds.GetFingerprintMcu(),
+			FingerprintSensor:   ds.GetFingerprintSensor(),
 		},
 		ExtraAttributes: map[string][]string{
 			tlw.ExtraAttributePools: dut.GetPools(),
@@ -667,7 +669,6 @@ func getUFSDutComponentStateFromSpecs(dutID string, dut *tlw.Dut) *ufslab.DutSta
 	state.FwEcTarget = ""
 	state.GpuId = ""
 	state.AmtManagerState = ufslab.PeripheralState_UNKNOWN
-	state.FingerprintMcu = ""
 
 	// Update states for present components.
 	if chromeos := dut.GetChromeos(); chromeos != nil {
@@ -763,7 +764,9 @@ func getUFSDutComponentStateFromSpecs(dutID string, dut *tlw.Dut) *ufslab.DutSta
 		}
 
 		state.CameraState = convertHardwareStateToUFS(chromeos.GetCamera().GetState())
+		state.FingerprintBoard = chromeos.GetFingerprintBoard()
 		state.FingerprintMcu = chromeos.GetFingerprintMcu()
+		state.FingerprintSensor = chromeos.GetFingerprintSensor()
 
 	} else if devboard := dut.GetDevBoard(); devboard != nil {
 		if s := devboard.GetServo(); s != nil {

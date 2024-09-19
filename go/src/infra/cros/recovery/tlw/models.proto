@@ -834,7 +834,7 @@ message Camera {
 }
 
 // Chrome OS specific DUT details
-// NEXT TAG: 37
+// NEXT TAG: 39
 message ChromeOS {
   // Is OS based on Android.
   // If not then based on Chrome.
@@ -966,8 +966,14 @@ message ChromeOS {
   // Camera info
   Camera camera = 35;
 
+  // Fingerprint Board
+  string fingerprint_board = 36;
+
   // Fingerprint MCU
-  string fingerprint_mcu = 36;
+  string fingerprint_mcu = 37;
+
+  // Fingerprint Sensor
+  string fingerprint_sensor = 38;
 }
 
 // TestbedCapability specifies whether the testbed can execute certain tests.
