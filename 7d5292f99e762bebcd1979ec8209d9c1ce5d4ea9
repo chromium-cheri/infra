@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027b6c68_e517efb5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-19T20:41:56Z",
+      "side": 1,
+      "message": "q: can we wrap it as new fingerprint with all details required for that.",
+      "range": {
+        "startLine": 210,
+        "startChar": 3,
+        "endLine": 212,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8e228ca3_059552f0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+              "range": {
+                "startLine": 210,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tFingerprint:         createDUTFingerprint(ds),\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+              "range": {
+                "startLine": 547,
+                "startChar": 0,
+                "endLine": 547,
+                "endChar": 0
+              },
+              "replacement": "\nfunc createDUTFingerprint(ds *ufslab.DutState) *tlw.Fingerprint {\n\treturn \u0026tlw.Fingerprint{\n\t\tBoard:    ds.GetFingerprintBoard(),\n\t\tMcu:      ds.GetFingerprintMcu(),\n\t\tSensor:   ds.GetFingerprintSensor(),\n\t\tFirmware: ds.GetFingerprintFirmware(),\n\t}\n}\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+              "range": {
+                "startLine": 767,
+                "startChar": 0,
+                "endLine": 770,
+                "endChar": 0
+              },
+              "replacement": "\t\tstate.FingerprintBoard \u003d chromeos.GetFingerprint().GetBoard()\n\t\tstate.FingerprintMcu \u003d chromeos.GetFingerprint().GetMcu()\n\t\tstate.FingerprintSensor \u003d chromeos.GetFingerprint().GetSensor()\n\t\tstate.FingerprintFirmware \u003d chromeos.GetFingerprint().GetFirmware()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d5292f99e762bebcd1979ec8209d9c1ce5d4ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
