@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b9ad71e_7dae1835",
+        "filename": "go/src/infra/device_manager/internal/jobs/ufs_importer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-09-19T18:50:52Z",
+      "side": 1,
+      "message": "\u003e Error return value of `deviceModel.SetDutIDFromLabels` is not checked\n\nInteresting that this could error. When does that happen? Anyway, might be worth checking.",
+      "parentUuid": "23d45789_534a5879",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 0
+      },
+      "revId": "0b75b6d12f251dbc38a3d4cb57bafcb518178955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
