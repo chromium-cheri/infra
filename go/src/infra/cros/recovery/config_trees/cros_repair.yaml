@@ -9963,9 +9963,6 @@ plans:
                   docs:
                     - Verify that device is reachable by SSH.
                     - Limited to 15 seconds.
-                  conditions:
-                    - name: Is Chrome based (ALWAYS_RUN)
-                      exec_name: cros_is_chrome_based
               dependencies:
                 - name: Enable verbose shill logs (Allow to fail)
                   exec_name: cros_set_verbose_shill_logs
@@ -9979,9 +9976,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -11336,9 +11330,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -12693,9 +12684,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -14050,9 +14038,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -15407,9 +15392,6 @@ plans:
                   docs:
                     - Verify that device is reachable by SSH.
                     - Limited to 15 seconds.
-                  conditions:
-                    - name: Is Chrome based (ALWAYS_RUN)
-                      exec_name: cros_is_chrome_based
                 - name: Confirm log collection info does not exist
                   exec_name: cros_confirm_file_not_exists
                   exec_args:
@@ -15455,9 +15437,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                 - name: Collect logs from DUT on /sys/fs/pstore/* (Allow to fail) (RUN_ONCE)
                   exec_name: cros_copy_to_logs
                   exec_args:
@@ -15476,9 +15455,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                 - name: Collect dmesg (Allow to fail) (RUN_ONCE)
                   exec_name: cros_dmesg
                   exec_args:
@@ -15493,9 +15469,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                 - name: Collect crash dumps (Allow to fail) (RUN_ONCE)
                   exec_name: cros_collect_crash_dumps
                   exec_args:
@@ -15511,17 +15484,11 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
             - name: Device is SSHable (ALWAYS_RUN) (time:'15s')
               exec_name: cros_ssh
               docs:
                 - Verify that device is reachable by SSH.
                 - Limited to 15 seconds.
-              conditions:
-                - name: Is Chrome based (ALWAYS_RUN)
-                  exec_name: cros_is_chrome_based
               recoveries:
                 - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                   exec_name: sample_pass
@@ -16871,9 +16838,6 @@ plans:
                 - publish:true
               docs:
                 - Read bootid and public to config scope.
-              conditions:
-                - name: Is Chrome based (ALWAYS_RUN)
-                  exec_name: cros_is_chrome_based
               recoveries:
                 - name: Sleep 1s (Allow to fail) (ALWAYS_RUN)
                   exec_name: sample_sleep
@@ -16883,9 +16847,6 @@ plans:
               exec_name: cros_uptime_print
               docs:
                 - Print uptime of the DUT.
-              conditions:
-                - name: Is Chrome based (ALWAYS_RUN)
-                  exec_name: cros_is_chrome_based
             - name: Verify access to cache (Allow to fail) (ALWAYS_RUN)
               exec_name: cache_download_check
               docs:
@@ -16897,9 +16858,6 @@ plans:
                   docs:
                     - Verify that device is reachable by SSH.
                     - Limited to 15 seconds.
-                  conditions:
-                    - name: Is Chrome based (ALWAYS_RUN)
-                      exec_name: cros_is_chrome_based
                 - name: Not Satlab device
                   exec_name: sample_fail
                   docs:
@@ -16931,9 +16889,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -18343,9 +18298,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -18358,9 +18310,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -18382,9 +18331,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -18397,9 +18343,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -18419,9 +18362,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -18806,9 +18746,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -20218,9 +20155,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -20233,9 +20167,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -20257,9 +20188,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -20272,9 +20200,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -20294,9 +20219,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -20696,9 +20618,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -20711,9 +20630,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -20735,9 +20651,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -20750,9 +20663,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -20772,9 +20682,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -21175,9 +21082,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -21190,9 +21094,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -21214,9 +21115,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -21229,9 +21127,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -21251,9 +21146,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -21654,9 +21546,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -21669,9 +21558,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -21693,9 +21579,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -21708,9 +21591,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -21730,9 +21610,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -22128,9 +22005,6 @@ plans:
                   docs:
                     - Verify that device is reachable by SSH.
                     - Limited to 15 seconds.
-                  conditions:
-                    - name: Is Chrome based (ALWAYS_RUN)
-                      exec_name: cros_is_chrome_based
                   recoveries:
                     - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                       exec_name: sample_pass
@@ -23484,9 +23358,6 @@ plans:
                   docs:
                     - Verify that device is reachable by SSH.
                     - Limited to 15 seconds.
-                  conditions:
-                    - name: Is Chrome based (ALWAYS_RUN)
-                      exec_name: cros_is_chrome_based
               recoveries:
                 - name: Simple reboot to right kernel
                   exec_name: cros_kernel_priority_has_not_changed
@@ -23499,9 +23370,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Simple reboot (ALWAYS_RUN)
                       exec_name: cros_run_command
@@ -23517,9 +23385,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                     - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                       exec_name: cros_ssh
                       docs:
@@ -23590,9 +23455,6 @@ plans:
                   docs:
                     - Verify that device is reachable by SSH.
                     - Limited to 15 seconds.
-                  conditions:
-                    - name: Is Chrome based (ALWAYS_RUN)
-                      exec_name: cros_is_chrome_based
                   recoveries:
                     - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                       exec_name: sample_pass
@@ -24955,9 +24817,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -24970,9 +24829,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                       exec_name: cros_provision
@@ -25443,9 +25299,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -26855,9 +26708,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -26870,9 +26720,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -26894,9 +26741,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -26909,9 +26753,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -26931,9 +26772,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -27381,9 +27219,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -27396,9 +27231,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                       exec_name: cros_provision
@@ -28642,9 +28474,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -30054,9 +29883,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -30069,9 +29895,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -30093,9 +29916,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -30108,9 +29928,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -30130,9 +29947,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -30523,9 +30337,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -31935,9 +31746,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -31950,9 +31758,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                               exec_name: cros_provision
@@ -31974,9 +31779,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -31989,9 +31791,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail)
                               exec_name: cros_run_shell_command
@@ -32011,9 +31810,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                             - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                               exec_name: cros_ssh
                               docs:
@@ -32407,9 +32203,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -32422,9 +32215,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -32446,9 +32236,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -32461,9 +32248,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -32483,9 +32267,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -32959,9 +32740,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -32974,9 +32752,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                       exec_name: cros_provision
@@ -34220,9 +33995,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -35632,9 +35404,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -35647,9 +35416,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -35671,9 +35437,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -35686,9 +35449,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -35708,9 +35468,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -36101,9 +35858,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -37513,9 +37267,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -37528,9 +37279,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                               exec_name: cros_provision
@@ -37552,9 +37300,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -37567,9 +37312,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail)
                               exec_name: cros_run_shell_command
@@ -37589,9 +37331,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                             - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                               exec_name: cros_ssh
                               docs:
@@ -37985,9 +37724,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -38000,9 +37736,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -38024,9 +37757,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -38039,9 +37769,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -38061,9 +37788,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -38537,9 +38261,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -38552,9 +38273,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                       exec_name: cros_provision
@@ -38942,9 +38660,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -40354,9 +40069,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -40369,9 +40081,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -40393,9 +40102,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -40408,9 +40114,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -40430,9 +40133,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -40824,9 +40524,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
             - name: Check power sources
               exec_name: sample_pass
               docs:
@@ -40959,9 +40656,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -40974,9 +40668,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -40996,9 +40687,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -41424,9 +41112,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Shutdown DUT by SSH
                           exec_name: cros_run_command
                           exec_args:
@@ -41439,9 +41124,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                           exec_name: sample_sleep
                           exec_args:
@@ -41601,9 +41283,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -41616,9 +41295,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -41638,9 +41314,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -42057,9 +41730,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -42072,9 +41742,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                       exec_name: cros_provision
@@ -42096,9 +41763,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -42111,9 +41775,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Write factory-install-reset to file system (Allow to fail)
                       exec_name: cros_run_shell_command
@@ -42133,9 +41794,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                     - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                       exec_name: cros_ssh
                       docs:
@@ -42524,9 +42182,6 @@ plans:
                   docs:
                     - Verify that device is reachable by SSH.
                     - Limited to 15 seconds.
-                  conditions:
-                    - name: Is Chrome based (ALWAYS_RUN)
-                      exec_name: cros_is_chrome_based
                 - name: Is hwsec-ownership-id expected
                   exec_name: cros_is_on_expected_version
                   exec_args:
@@ -42539,9 +42194,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
             - name: Verify tpm_fwver is updated correctly
               exec_name: cros_match_dev_tpm_firmware_version
               docs:
@@ -42568,9 +42220,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -43980,9 +43629,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -43995,9 +43641,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -44019,9 +43662,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -44034,9 +43674,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -44056,9 +43693,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -44452,9 +44086,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -44467,9 +44098,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                       exec_name: cros_provision
@@ -44856,9 +44484,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -44871,9 +44496,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Write factory-install-reset to file system (Allow to fail)
                       exec_name: cros_run_shell_command
@@ -44893,9 +44515,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                     - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                       exec_name: cros_ssh
                       docs:
@@ -44937,9 +44556,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -46349,9 +45965,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -46364,9 +45977,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -46388,9 +45998,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -46403,9 +46010,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -46425,9 +46029,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -47204,9 +46805,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -48616,9 +48214,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -48631,9 +48226,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                               exec_name: cros_provision
@@ -48655,9 +48247,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -48670,9 +48259,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail)
                               exec_name: cros_run_shell_command
@@ -48692,9 +48278,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                             - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                               exec_name: cros_ssh
                               docs:
@@ -49088,9 +48671,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -49103,9 +48683,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -49127,9 +48704,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -49142,9 +48716,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -49164,9 +48735,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -49640,9 +49208,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -49655,9 +49220,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                       exec_name: cros_provision
@@ -49679,9 +49241,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -49694,9 +49253,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Write factory-install-reset to file system (Allow to fail)
                       exec_name: cros_run_shell_command
@@ -49716,9 +49272,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                     - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                       exec_name: cros_ssh
                       docs:
@@ -50123,9 +49676,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                 - name: Is a Chromebook (RUN_ONCE)
                   exec_name: dut_check_board
                   exec_args:
@@ -50186,9 +49736,6 @@ plans:
                 - Quick audit internal storage by reading SMART data.
                 - The check updates storage state.
                 - The check is not critical as update storage state.
-              conditions:
-                - name: Is Chrome based (ALWAYS_RUN)
-                  exec_name: cros_is_chrome_based
             - name: Audit wifi (Allow to fail)
               exec_name: cros_audit_wifi
               docs:
@@ -50199,9 +49746,6 @@ plans:
                   docs:
                     - Verify that device is reachable by SSH.
                     - Limited to 15 seconds.
-                  conditions:
-                    - name: Is Chrome based (ALWAYS_RUN)
-                      exec_name: cros_is_chrome_based
                   recoveries:
                     - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                       exec_name: sample_pass
@@ -51604,9 +51148,6 @@ plans:
                   docs:
                     - Verify that device is reachable by SSH.
                     - Limited to 15 seconds.
-                  conditions:
-                    - name: Is Chrome based (ALWAYS_RUN)
-                      exec_name: cros_is_chrome_based
                   recoveries:
                     - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                       exec_name: sample_pass
@@ -53039,9 +52580,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -54487,9 +54025,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -55933,9 +55468,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                               recoveries:
                                 - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                                   exec_name: sample_pass
@@ -57368,9 +56900,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -58799,9 +58328,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                               recoveries:
                                 - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                                   exec_name: sample_pass
@@ -60230,9 +59756,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -61599,9 +61122,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -63017,9 +62537,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -64386,9 +63903,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                               recoveries:
                                 - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                                   exec_name: sample_pass
@@ -65811,9 +65325,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -67201,9 +66712,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -68563,9 +68071,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -69935,9 +69440,6 @@ plans:
                   docs:
                     - Verify that device is reachable by SSH.
                     - Limited to 15 seconds.
-                  conditions:
-                    - name: Is Chrome based (ALWAYS_RUN)
-                      exec_name: cros_is_chrome_based
                   recoveries:
                     - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                       exec_name: sample_pass
@@ -71331,9 +70833,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -72743,9 +72242,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -72758,9 +72254,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                               exec_name: cros_provision
@@ -72782,9 +72275,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -72797,9 +72287,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail)
                               exec_name: cros_run_shell_command
@@ -72819,9 +72306,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                             - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                               exec_name: cros_ssh
                               docs:
@@ -73260,9 +72744,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                                 - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                                   exec_name: cros_provision
                                   docs:
@@ -73285,9 +72766,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                             - name: Disable software-controlled write-protect for 'ec' (Allow to fail) (ALWAYS_RUN) (time:'5m0s')
                               exec_name: cros_disable_fprom_write_protect
                               exec_args:
@@ -73300,9 +72778,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                         - name: Simple reboot (ALWAYS_RUN)
                           exec_name: cros_run_command
                           exec_args:
@@ -73317,9 +72792,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -73532,9 +73004,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -74944,9 +74413,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -74959,9 +74425,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                               exec_name: cros_provision
@@ -74983,9 +74446,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -74998,9 +74458,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail)
                               exec_name: cros_run_shell_command
@@ -75020,9 +74477,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                             - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                               exec_name: cros_ssh
                               docs:
@@ -75461,9 +74915,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                                 - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                                   exec_name: cros_provision
                                   docs:
@@ -75486,9 +74937,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                             - name: Disable software-controlled write-protect for 'ec' (Allow to fail) (ALWAYS_RUN) (time:'5m0s')
                               exec_name: cros_disable_fprom_write_protect
                               exec_args:
@@ -75501,9 +74949,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                         - name: Simple reboot (ALWAYS_RUN)
                           exec_name: cros_run_command
                           exec_args:
@@ -75518,9 +74963,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -75846,9 +75288,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -77258,9 +76697,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -77273,9 +76709,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -77297,9 +76730,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -77312,9 +76742,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -77334,9 +76761,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -77727,9 +77151,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -79139,9 +78560,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -79154,9 +78572,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                               exec_name: cros_provision
@@ -79178,9 +78593,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -79193,9 +78605,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail)
                               exec_name: cros_run_shell_command
@@ -79215,9 +78624,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                             - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                               exec_name: cros_ssh
                               docs:
@@ -79611,9 +79017,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -79626,9 +79029,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -79650,9 +79050,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -79665,9 +79062,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail)
                           exec_name: cros_run_shell_command
@@ -79687,9 +79081,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -80235,9 +79626,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -80250,9 +79638,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                       exec_name: cros_provision
@@ -80274,9 +79659,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -80289,9 +79671,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Write factory-install-reset to file system (Allow to fail)
                       exec_name: cros_run_shell_command
@@ -80311,9 +79690,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                     - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                       exec_name: cros_ssh
                       docs:
@@ -80729,9 +80105,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
                           docs:
@@ -80801,9 +80174,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -80816,9 +80186,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                       exec_name: cros_provision
@@ -80840,9 +80207,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -80855,9 +80219,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Write factory-install-reset to file system (Allow to fail)
                       exec_name: cros_run_shell_command
@@ -80877,9 +80238,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                     - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                       exec_name: cros_ssh
                       docs:
@@ -81204,9 +80562,6 @@ plans:
                   docs:
                     - Verify that device is reachable by SSH.
                     - Limited to 15 seconds.
-                  conditions:
-                    - name: Is Chrome based (ALWAYS_RUN)
-                      exec_name: cros_is_chrome_based
                   recoveries:
                     - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                       exec_name: sample_pass
@@ -82560,9 +81915,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
             - name: Verify system info
               exec_name: sample_pass
               conditions:
@@ -82601,9 +81953,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -84013,9 +83362,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -84028,9 +83374,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                               exec_name: cros_provision
@@ -84052,9 +83395,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -84067,9 +83407,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail)
                               exec_name: cros_run_shell_command
@@ -84089,9 +83426,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                             - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                               exec_name: cros_ssh
                               docs:
@@ -84493,9 +83827,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -84508,9 +83839,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -84544,9 +83872,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Set HWID of the DUT from inventory (time:'4m0s')
                           exec_name: cros_update_hwid_from_inventory_to_host
                           docs:
@@ -84565,9 +83890,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                             - name: Disable software-controlled write-protect for 'ec' (Allow to fail) (ALWAYS_RUN) (time:'5m0s')
                               exec_name: cros_disable_fprom_write_protect
                               exec_args:
@@ -84580,9 +83902,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                         - name: Simple reboot (ALWAYS_RUN)
                           exec_name: cros_run_command
                           exec_args:
@@ -84597,9 +83916,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Sleep 1s (Allow to fail) (ALWAYS_RUN)
                           exec_name: sample_sleep
                           exec_args:
@@ -84652,9 +83968,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -86064,9 +85377,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -86079,9 +85389,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                               exec_name: cros_provision
@@ -86103,9 +85410,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
@@ -86118,9 +85422,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail)
                               exec_name: cros_run_shell_command
@@ -86140,9 +85441,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                             - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                               exec_name: cros_ssh
                               docs:
@@ -86577,9 +85875,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                             - name: Disable software-controlled write-protect for 'ec' (Allow to fail) (ALWAYS_RUN) (time:'5m0s')
                               exec_name: cros_disable_fprom_write_protect
                               exec_args:
@@ -86592,9 +85887,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                         - name: Disables booting into DEV-mode (Allow to fail)
                           exec_name: cros_switch_to_secure_mode
                           docs:
@@ -86613,9 +85905,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ping
                           docs:
@@ -86645,9 +85934,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -86660,9 +85946,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -86714,9 +85997,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                     - name: Is HWID empty (ALWAYS_RUN)
                       exec_name: sample_fail
                       docs:
@@ -86773,9 +86053,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                     - name: Is serial-number empty (ALWAYS_RUN)
                       exec_name: sample_fail
                       docs:
@@ -86824,9 +86101,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                     - name: Is HWID known (ALWAYS_RUN)
                       exec_name: dut_has_hwid
                       docs:
@@ -86854,9 +86128,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Set HWID of the DUT from inventory (time:'4m0s')
                           exec_name: cros_update_hwid_from_inventory_to_host
                           docs:
@@ -86875,9 +86146,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                             - name: Disable software-controlled write-protect for 'ec' (Allow to fail) (ALWAYS_RUN) (time:'5m0s')
                               exec_name: cros_disable_fprom_write_protect
                               exec_args:
@@ -86890,9 +86158,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                         - name: Simple reboot (ALWAYS_RUN)
                           exec_name: cros_run_command
                           exec_args:
@@ -86907,9 +86172,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Sleep 1s (Allow to fail) (ALWAYS_RUN)
                           exec_name: sample_sleep
                           exec_args:
@@ -86948,9 +86210,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                     - name: Is serial-number known (ALWAYS_RUN)
                       exec_name: dut_has_serial_number
                       docs:
@@ -86981,9 +86240,6 @@ plans:
                   docs:
                     - Verify that device is reachable by SSH.
                     - Limited to 15 seconds.
-                  conditions:
-                    - name: Is Chrome based (ALWAYS_RUN)
-                      exec_name: cros_is_chrome_based
                   recoveries:
                     - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                       exec_name: sample_pass
@@ -88346,9 +87602,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Is crosid present
                       exec_name: cros_run_command
                       exec_args:
@@ -88367,9 +87620,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Simple reboot (ALWAYS_RUN)
                           exec_name: cros_run_command
@@ -88385,9 +87635,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -88412,9 +87659,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
@@ -88427,9 +87671,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                       dependencies:
                         - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                           exec_name: cros_provision
@@ -88451,9 +87692,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                         - name: Is a Chromebook (RUN_ONCE)
                           exec_name: dut_check_board
                           exec_args:
@@ -88492,9 +87730,6 @@ plans:
                               docs:
                                 - Verify that device is reachable by SSH.
                                 - Limited to 15 seconds.
-                              conditions:
-                                - name: Is Chrome based (ALWAYS_RUN)
-                                  exec_name: cros_is_chrome_based
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -88524,9 +87759,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -88539,9 +87771,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                       exec_name: cros_provision
@@ -88563,9 +87792,6 @@ plans:
                   docs:
                     - Verify that device is reachable by SSH.
                     - Limited to 15 seconds.
-                  conditions:
-                    - name: Is Chrome based (ALWAYS_RUN)
-                      exec_name: cros_is_chrome_based
                   recoveries:
                     - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                       exec_name: sample_pass
@@ -90032,9 +89258,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                     - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                       exec_name: cros_ssh
                       docs:
@@ -90080,9 +89303,6 @@ plans:
                   docs:
                     - Verify that device is reachable by SSH.
                     - Limited to 15 seconds.
-                  conditions:
-                    - name: Is Chrome based (ALWAYS_RUN)
-                      exec_name: cros_is_chrome_based
                 - name: Is crosid present
                   exec_name: cros_run_command
                   exec_args:
@@ -90101,9 +89321,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Simple reboot (ALWAYS_RUN)
                       exec_name: cros_run_command
@@ -90119,9 +89336,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                     - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                       exec_name: cros_ssh
                       docs:
@@ -90146,9 +89360,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -90161,9 +89372,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                       exec_name: cros_provision
@@ -90185,9 +89393,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Is a Chromebook (RUN_ONCE)
                       exec_name: dut_check_board
                       exec_args:
@@ -90226,9 +89431,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                     - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                       exec_name: cros_ssh
                       docs:
@@ -90288,9 +89490,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                 - name: Read Cr50 key ID (Allow to fail)
                   exec_name: cros_update_cr50_key_id_label
                   docs:
@@ -90321,9 +89520,6 @@ plans:
                                   docs:
                                     - Verify that device is reachable by SSH.
                                     - Limited to 15 seconds.
-                                  conditions:
-                                    - name: Is Chrome based (ALWAYS_RUN)
-                                      exec_name: cros_is_chrome_based
                 - name: Read if audio loopback present (Allow to fail)
                   exec_name: cros_update_audio_loopback_state_label
                   docs:
@@ -90361,9 +89557,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -91736,9 +90929,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -93093,9 +92283,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -94450,9 +93637,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                       recoveries:
                         - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                           exec_name: sample_pass
@@ -95807,9 +94991,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                           recoveries:
                             - name: Cold reset by servo and wait for ping (ALWAYS_RUN)
                               exec_name: sample_pass
@@ -97179,9 +96360,6 @@ plans:
                       docs:
                         - Verify that device is reachable by SSH.
                         - Limited to 15 seconds.
-                      conditions:
-                        - name: Is Chrome based (ALWAYS_RUN)
-                          exec_name: cros_is_chrome_based
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
@@ -97194,9 +96372,6 @@ plans:
                           docs:
                             - Verify that device is reachable by SSH.
                             - Limited to 15 seconds.
-                          conditions:
-                            - name: Is Chrome based (ALWAYS_RUN)
-                              exec_name: cros_is_chrome_based
                   dependencies:
                     - name: Call provision for DUT (ALWAYS_RUN) (time:'1h0m0s')
                       exec_name: cros_provision

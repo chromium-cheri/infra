@@ -2350,8 +2350,6 @@ plans:
                     - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
           recoveries:
             - name: Quick provision OS ('sample_pass')
               conditions:
@@ -2359,13 +2357,9 @@ plans:
                   dependencies:
                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
               dependencies:
                 - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                 - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -2596,8 +2590,6 @@ plans:
             - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
           dependencies:
             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-              conditions:
-                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
               recoveries:
                 - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                   conditions:
@@ -2999,21 +2991,15 @@ plans:
               conditions:
                 - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Is crosid present ('cros_run_command')
               recoveries:
                 - name: Repair by Reboot ('sample_pass') (ALWAYS_RUN)
                   conditions:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                 - name: Quick provision OS ('sample_pass')
                   conditions:
@@ -3021,21 +3007,15 @@ plans:
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Remove whitelabel_tag from vpd and reboot ('sample_pass') (ALWAYS_RUN)
                   conditions:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Delete whitelabel_tag from vpd ('cros_run_command') (ALWAYS_RUN)
@@ -3044,8 +3024,6 @@ plans:
                     - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
           recoveries:
             - name: Sleep 1s (Allow to fail) ('sample_sleep') (ALWAYS_RUN)
@@ -3055,13 +3033,9 @@ plans:
                   dependencies:
                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
               dependencies:
                 - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                 - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -3077,8 +3051,6 @@ plans:
             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
           dependencies:
             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-              conditions:
-                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
               recoveries:
                 - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                   conditions:
@@ -3483,13 +3455,9 @@ plans:
                   dependencies:
                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
               dependencies:
                 - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                 - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -3758,8 +3726,6 @@ plans:
             - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
           dependencies:
             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-              conditions:
-                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
               recoveries:
                 - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                   conditions:
@@ -4163,8 +4129,6 @@ plans:
             - name: Device not in MP Signed AP FW pool ('dut_not_in_pool')
           dependencies:
             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-              conditions:
-                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
               recoveries:
                 - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                   conditions:
@@ -4573,8 +4537,6 @@ plans:
                         - name: Setup has servo info ('dut_servo_host_present')
               dependencies:
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Collect HWID into inventory ('sample_pass') (RUN_ONCE)
                   dependencies:
                     - name: Read HWID from DUT ('cros_update_hwid_to_inventory') (ALWAYS_RUN)
@@ -4588,13 +4550,9 @@ plans:
                 - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Try to update FW from firmware image with factory mode (Allow to fail) ('cros_update_firmware_from_firmware_image') (ALWAYS_RUN) (time:'2h0m0s')
                   conditions:
                     - name: has_stable_version_fw_image
@@ -4615,8 +4573,6 @@ plans:
             - name: Update DUT firmware with factory mode and restart by host ('sample_pass') (ALWAYS_RUN)
               dependencies:
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Collect HWID into inventory ('sample_pass') (RUN_ONCE)
                   dependencies:
                     - name: Read HWID from DUT ('cros_update_hwid_to_inventory') (ALWAYS_RUN)
@@ -4630,13 +4586,9 @@ plans:
                 - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Try to update FW from firmware image with factory mode (Allow to fail) ('cros_update_firmware_from_firmware_image') (ALWAYS_RUN) (time:'2h0m0s')
                   conditions:
                     - name: has_stable_version_fw_image
@@ -4648,8 +4600,6 @@ plans:
                 - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
         - name: DUT has expected firmware version ('sample_pass') (ALWAYS_RUN)
           conditions:
@@ -4679,8 +4629,6 @@ plans:
                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
           dependencies:
             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-              conditions:
-                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
               recoveries:
                 - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                   conditions:
@@ -5099,25 +5047,17 @@ plans:
                             - name: DUT not on stable version ('cros_not_on_stable_version')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                 - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
                   conditions:
@@ -5188,25 +5128,17 @@ plans:
                             - name: DUT not on stable version ('cros_not_on_stable_version')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                 - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
                   conditions:
@@ -5319,9 +5251,11 @@ plans:
             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
             - name: Verify RPM config ('sample_pass')
               conditions:
+                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: 'RPM set state: MISSING_CONFIG (''set_rpm_state'')'
                 - name: RPM config present ('device_has_rpm_info')
               dependencies:
+                - name: Device is SSHable (simple) ('cros_ssh') (ALWAYS_RUN) (time:'15s')
                 - name: Audit RPM config (with battery) ('rpm_audit_with_battery') (time:'10m0s')
                   conditions:
                     - name: Battery is present on device ('cros_is_battery_present') (ALWAYS_RUN)
@@ -5365,8 +5299,6 @@ plans:
             - name: Read RO_VPD from DUT ('cros_update_ro_vpd_inventory')
               dependencies:
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   recoveries:
                     - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -5780,8 +5712,6 @@ plans:
                         - name: has_cellular_info
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -6214,8 +6144,6 @@ plans:
                         - name: has_cellular_info
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -7627,14 +7555,10 @@ plans:
               conditions:
                 - name: Is in cellular pool ('dut_is_in_pool_regex') (RUN_ONCE)
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
               dependencies:
                 - name: Enable verbose shill logs (Allow to fail) ('cros_set_verbose_shill_logs')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -8035,8 +7959,6 @@ plans:
                     - name: Is shill debug CLI present ('cros_is_tool_present')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -8437,8 +8359,6 @@ plans:
                 - name: Enable verbose ModemManager logs (Allow to fail) ('cros_set_verbose_mm_logs')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -8839,8 +8759,6 @@ plans:
                     - name: Is modem CLI present ('cros_is_tool_present')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -9241,8 +9159,6 @@ plans:
             - name: Collect logs and crashinfo (Allow to fail) ('sample_pass') (RUN_ONCE)
               conditions:
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Confirm log collection info does not exist ('cros_confirm_file_not_exists')
               dependencies:
                 - name: Create log collection info ('cros_create_log_collection_info') (RUN_ONCE)
@@ -9251,26 +9167,16 @@ plans:
                 - name: Collect logs from DUT on /var/log/* (Allow to fail) ('cros_copy_to_logs') (RUN_ONCE)
                   conditions:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Collect logs from DUT on /sys/fs/pstore/* (Allow to fail) ('cros_copy_to_logs') (RUN_ONCE)
                   conditions:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Collect dmesg (Allow to fail) ('cros_dmesg') (RUN_ONCE)
                   conditions:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Collect crash dumps (Allow to fail) ('cros_collect_crash_dumps') (RUN_ONCE)
                   conditions:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-              conditions:
-                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
               recoveries:
                 - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                   conditions:
@@ -9669,18 +9575,12 @@ plans:
                                 - name: Setup has servo info ('dut_servo_host_present')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
             - name: Read bootId ('cros_read_bootid')
-              conditions:
-                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
               recoveries:
                 - name: Sleep 1s (Allow to fail) ('sample_sleep') (ALWAYS_RUN)
             - name: Device Uptime (Allow to fail) ('cros_uptime_print')
-              conditions:
-                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
             - name: Verify access to cache (Allow to fail) ('cache_download_check') (ALWAYS_RUN)
               conditions:
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Not Satlab device ('sample_fail')
                   conditions:
                     - name: Is Satlab device ('dut_regex_name_match')
@@ -9691,8 +9591,6 @@ plans:
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -10115,33 +10013,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -10255,8 +10143,6 @@ plans:
                 - name: Kernel does not know issues ('cros_has_critical_kernel_error')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -10679,33 +10565,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -10824,33 +10700,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -10969,33 +10835,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -11114,33 +10970,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -11256,8 +11102,6 @@ plans:
                 - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
               dependencies:
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   recoveries:
                     - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -11658,20 +11502,14 @@ plans:
             - name: Verify if booted from priority kernel ('cros_kernel_priority_has_not_changed')
               conditions:
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
               recoveries:
                 - name: Simple reboot to right kernel ('cros_kernel_priority_has_not_changed')
                   conditions:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                 - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                   conditions:
@@ -11696,8 +11534,6 @@ plans:
                 - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
               dependencies:
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   recoveries:
                     - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -12102,13 +11938,9 @@ plans:
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -12253,8 +12085,6 @@ plans:
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -12677,33 +12507,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -12841,13 +12661,9 @@ plans:
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -13212,8 +13028,6 @@ plans:
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -13636,33 +13450,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -13778,8 +13582,6 @@ plans:
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -14202,33 +14004,23 @@ plans:
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Repair by powerwash ('sample_pass')
                           conditions:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                             - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -14346,33 +14138,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -14519,13 +14301,9 @@ plans:
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -14890,8 +14668,6 @@ plans:
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -15314,33 +15090,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -15456,8 +15222,6 @@ plans:
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -15880,33 +15644,23 @@ plans:
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Repair by powerwash ('sample_pass')
                           conditions:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                             - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -16024,33 +15778,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -16197,13 +15941,9 @@ plans:
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -16319,8 +16059,6 @@ plans:
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -16743,33 +16481,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -16884,8 +16612,6 @@ plans:
                 - name: Cleanup the enrollment state and wait for boot (Allow to fail) ('cros_enrollment_cleanup') (time:'10m0s')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
             - name: Check power sources ('sample_pass')
               conditions:
                 - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
@@ -16931,20 +16657,14 @@ plans:
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -17072,13 +16792,9 @@ plans:
                         - name: Disable factory settings on the DUT ('cros_run_command')
                           conditions:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Shutdown DUT by SSH ('cros_run_command')
                           conditions:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Sleep 60 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'1m10s')
                         - name: Set RPM OFF ('device_rpm_power_off') (ALWAYS_RUN)
                         - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
@@ -17129,20 +16845,14 @@ plans:
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -17266,33 +16976,23 @@ plans:
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Repair by powerwash ('sample_pass')
                   conditions:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                     - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -17406,13 +17106,9 @@ plans:
             - name: Read TPM ownership (Allow to fail) ('cros_run_command')
               conditions:
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Is hwsec-ownership-id expected ('cros_is_on_expected_version')
                   conditions:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
             - name: Verify tpm_fwver is updated correctly ('cros_match_dev_tpm_firmware_version')
               conditions:
                 - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
@@ -17420,8 +17116,6 @@ plans:
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -17844,33 +17538,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -17988,13 +17672,9 @@ plans:
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -18109,20 +17789,14 @@ plans:
                 - name: Repair by powerwash ('sample_pass')
                   conditions:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                     - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -18133,8 +17807,6 @@ plans:
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -18557,33 +18229,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -18813,8 +18475,6 @@ plans:
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -19237,33 +18897,23 @@ plans:
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Repair by powerwash ('sample_pass')
                           conditions:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                             - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -19381,33 +19031,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -19554,33 +19194,23 @@ plans:
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Repair by powerwash ('sample_pass')
                   conditions:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                     - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -19701,8 +19331,6 @@ plans:
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
               dependencies:
                 - name: Battery temperature below threshold (Allow to fail) ('servo_check_servod_control')
@@ -19719,13 +19347,9 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present')
                     - name: Servod has battery_tempc control ('servod_has')
             - name: Audit storage (SMART only) (Allow to fail) ('cros_audit_storage_smart')
-              conditions:
-                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
             - name: Audit wifi (Allow to fail) ('cros_audit_wifi')
               dependencies:
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   recoveries:
                     - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -20145,8 +19769,6 @@ plans:
             - name: Audit bluetooth (Allow to fail) ('cros_audit_bluetooth')
               dependencies:
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   recoveries:
                     - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -20576,8 +20198,6 @@ plans:
                         - name: has_cellular_info
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -21011,8 +20631,6 @@ plans:
                         - name: has_cellular_info
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -21445,8 +21063,6 @@ plans:
                             - name: has_cellular_info
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                               recoveries:
                                 - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                                   conditions:
@@ -21877,8 +21493,6 @@ plans:
                         - name: has_cellular_info
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -22307,8 +21921,6 @@ plans:
                             - name: has_cellular_info
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                               recoveries:
                                 - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                                   conditions:
@@ -22736,8 +22348,6 @@ plans:
                         - name: has_cellular_info
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -23142,8 +22752,6 @@ plans:
                         - name: has_cellular_info
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -23566,8 +23174,6 @@ plans:
                         - name: cros_has_mmcli
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -23972,8 +23578,6 @@ plans:
                             - name: has_cellular_info
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                               recoveries:
                                 - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                                   conditions:
@@ -24399,8 +24003,6 @@ plans:
                         - name: has_cellular_info
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -24809,8 +24411,6 @@ plans:
                 - name: Collect var/log/messages from DUT (Allow to fail) ('cros_copy_to_logs') (RUN_ONCE)
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -25211,8 +24811,6 @@ plans:
                 - name: Collect var/log/net.log from DUT (Allow to fail) ('cros_copy_to_logs') (RUN_ONCE)
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -25617,8 +25215,6 @@ plans:
                 - name: has_cellular_info
               dependencies:
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   recoveries:
                     - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -26029,8 +25625,6 @@ plans:
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -26453,33 +26047,23 @@ plans:
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Repair by powerwash ('sample_pass')
                           conditions:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                             - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -26610,25 +26194,17 @@ plans:
                                 - name: DUT not on stable version ('cros_not_on_stable_version')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                                 - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                                 - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
                       conditions:
@@ -26692,8 +26268,6 @@ plans:
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -27116,33 +26690,23 @@ plans:
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Repair by powerwash ('sample_pass')
                           conditions:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                             - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -27273,25 +26837,17 @@ plans:
                                 - name: DUT not on stable version ('cros_not_on_stable_version')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                                 - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                                 - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
                       conditions:
@@ -27393,8 +26949,6 @@ plans:
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -27817,33 +27371,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -27959,8 +27503,6 @@ plans:
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -28383,33 +27925,23 @@ plans:
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Repair by powerwash ('sample_pass')
                           conditions:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                             - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -28527,33 +28059,23 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Repair by powerwash ('sample_pass')
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -28725,33 +28247,23 @@ plans:
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Repair by powerwash ('sample_pass')
                   conditions:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                     - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -28876,8 +28388,6 @@ plans:
                         - name: DUT not on stable version ('cros_not_on_stable_version')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Erase RW VPD Keys ('cros_run_shell_command')
@@ -28896,33 +28406,23 @@ plans:
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Repair by powerwash ('sample_pass')
                   conditions:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                     - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -29010,8 +28510,6 @@ plans:
             - name: Verify RO_VPD data on DUT ('cros_match_ro_vpd_inventory')
               dependencies:
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   recoveries:
                     - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -29413,8 +28911,6 @@ plans:
                 - name: Restore RO_VPD on DUT ('cros_set_ro_vpd')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
             - name: Verify system info ('sample_pass')
               conditions:
                 - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
@@ -29427,8 +28923,6 @@ plans:
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -29851,33 +29345,23 @@ plans:
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Repair by powerwash ('sample_pass')
                           conditions:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                             - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -29996,13 +29480,9 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -30011,25 +29491,17 @@ plans:
                         - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
                         - name: Is HWID known ('dut_has_hwid') (ALWAYS_RUN)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Set HWID of the DUT from inventory ('cros_update_hwid_from_inventory_to_host') (time:'4m0s')
                           dependencies:
                             - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Sleep 1s (Allow to fail) ('sample_sleep') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                 - name: Verify that DUT is not in DEV mode ('cros_is_not_in_dev_mode')
@@ -30042,8 +29514,6 @@ plans:
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -30466,33 +29936,23 @@ plans:
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Repair by powerwash ('sample_pass')
                           conditions:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           dependencies:
                             - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
                             - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                             - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -30619,19 +30079,13 @@ plans:
                             - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Disables booting into DEV-mode (Allow to fail) ('cros_switch_to_secure_mode')
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Quick provision OS ('sample_pass')
@@ -30640,13 +30094,9 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -30661,8 +30111,6 @@ plans:
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Is HWID empty ('sample_fail') (ALWAYS_RUN)
                       conditions:
                         - name: Is HWID known ('dut_has_hwid') (ALWAYS_RUN)
@@ -30679,8 +30127,6 @@ plans:
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Is serial-number empty ('sample_fail') (ALWAYS_RUN)
                       conditions:
                         - name: Is serial-number known ('dut_has_serial_number') (ALWAYS_RUN)
@@ -30694,8 +30140,6 @@ plans:
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Is HWID known ('dut_has_hwid') (ALWAYS_RUN)
                   recoveries:
                     - name: Restore HWID from inventory ('cros_match_hwid_to_inventory')
@@ -30703,25 +30147,17 @@ plans:
                         - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
                         - name: Is HWID known ('dut_has_hwid') (ALWAYS_RUN)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Set HWID of the DUT from inventory ('cros_update_hwid_from_inventory_to_host') (time:'4m0s')
                           dependencies:
                             - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                             - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Sleep 1s (Allow to fail) ('sample_sleep') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                 - name: Match serial-number (Allow to fail) ('cros_match_serial_number_inventory')
@@ -30732,8 +30168,6 @@ plans:
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Is serial-number known ('dut_has_serial_number') (ALWAYS_RUN)
                   recoveries:
                     - name: Restore serial-number ('cros_restore_serial_number')
@@ -30742,8 +30176,6 @@ plans:
                 - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
               dependencies:
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   recoveries:
                     - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -31145,21 +30577,15 @@ plans:
                   conditions:
                     - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Is crosid present ('cros_run_command')
                   recoveries:
                     - name: Repair by Reboot ('sample_pass') (ALWAYS_RUN)
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Quick provision OS ('sample_pass')
                       conditions:
@@ -31167,21 +30593,15 @@ plans:
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Internal storage is responsive ('cros_is_file_system_writable')
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       dependencies:
                         - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                         - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Remove whitelabel_tag from vpd and reboot ('sample_pass') (ALWAYS_RUN)
                       conditions:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Delete whitelabel_tag from vpd ('cros_run_command') (ALWAYS_RUN)
@@ -31190,8 +30610,6 @@ plans:
                         - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                           dependencies:
                             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                              conditions:
-                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
               recoveries:
                 - name: Sleep 1s (Allow to fail) ('sample_sleep') (ALWAYS_RUN)
@@ -31201,21 +30619,15 @@ plans:
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: Collect gpu_id (Allow to fail) ('cros_collect_gpu_id') (ALWAYS_RUN)
               dependencies:
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   recoveries:
                     - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -31649,8 +31061,6 @@ plans:
                     - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Invalidate CBI cache ('cros_invalidate_cbi_cache')
                       dependencies:
@@ -31662,21 +31072,15 @@ plans:
               conditions:
                 - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                  conditions:
-                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Is crosid present ('cros_run_command')
               recoveries:
                 - name: Repair by Reboot ('sample_pass') (ALWAYS_RUN)
                   conditions:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                 - name: Quick provision OS ('sample_pass')
                   conditions:
@@ -31684,21 +31088,15 @@ plans:
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Remove whitelabel_tag from vpd and reboot ('sample_pass') (ALWAYS_RUN)
                   conditions:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Delete whitelabel_tag from vpd ('cros_run_command') (ALWAYS_RUN)
@@ -31707,8 +31105,6 @@ plans:
                     - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
             - name: Update special device labels ('sample_pass')
               dependencies:
@@ -31727,8 +31123,6 @@ plans:
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Read Cr50 key ID (Allow to fail) ('cros_update_cr50_key_id_label')
                   conditions:
                     - name: Is gsctool present on the host ('cros_run_shell_command')
@@ -31738,8 +31132,6 @@ plans:
                             - name: Internal storage is responsive ('cros_is_file_system_writable')
                               dependencies:
                                 - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                                  conditions:
-                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                 - name: Read if audio loopback present (Allow to fail) ('cros_update_audio_loopback_state_label')
                   conditions:
                     - name: Audio loopback state is not WORKING ('sample_fail')
@@ -31751,8 +31143,6 @@ plans:
                 - name: Update RO_VPD from DUT to Inventory ('cros_update_ro_vpd_inventory')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -32158,8 +31548,6 @@ plans:
                 - name: Disable verbose shill logs (Allow to fail) ('cros_set_verbose_shill_logs')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -32560,8 +31948,6 @@ plans:
                     - name: Is shill debug CLI present ('cros_is_tool_present')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -32962,8 +32348,6 @@ plans:
                 - name: Disable verbose ModemManager logs (Allow to fail) ('cros_set_verbose_mm_logs')
                   dependencies:
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                       recoveries:
                         - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -33364,8 +32748,6 @@ plans:
                     - name: Is modem CLI present ('cros_is_tool_present')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                           recoveries:
                             - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -33771,13 +33153,9 @@ plans:
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                      conditions:
-                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Internal storage is responsive ('cros_is_file_system_writable')
                       dependencies:
                         - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
-                          conditions:
-                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                   dependencies:
                     - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                     - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
