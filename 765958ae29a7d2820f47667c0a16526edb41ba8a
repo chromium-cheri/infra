@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be15fa5_19698f71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-20T19:38:51Z",
+      "side": 1,
+      "message": "LGTM % question",
+      "revId": "765958ae29a7d2820f47667c0a16526edb41ba8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac1d2ba6_1fe25df6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-20T19:38:51Z",
+      "side": 1,
+      "message": "q: can we reduce it to 1 and set 2 by config?",
+      "range": {
+        "startLine": 268,
+        "startChar": 59,
+        "endLine": 268,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a41fcd0c_c25919d8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 269,
+                "endChar": 0
+              },
+              "replacement": "\tconnectAttempts :\u003d argsMap.AsInt(ctx, \"connect_attempts\", 1)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "765958ae29a7d2820f47667c0a16526edb41ba8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
