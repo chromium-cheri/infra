@@ -2201,8 +2201,10 @@ wheel: <
 ```
 
 
+* *linux-arm64-py3.8*
 * *mac-x64-py3.11*
 * *mac-x64-py3.8*
+* *manylinux-x64-py3.8*
 * *windows-x64-py3.11*
 * *windows-x64-py3.8*
 * *windows-x86-py3.11*
