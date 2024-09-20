@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f3ab7e_a85533db",
+        "filename": "go/src/infra/tools/recipe_bundler/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-20T18:19:47Z",
+      "side": 1,
+      "message": "`errors.Annotate(err, \"%s\", out)`\n\nthe second argument in errors.Annotate is a format string. `errors.Annotate(err, string(out))` would produce wrong output if `out` happens to have `%s` or `%d` or whatever.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "21e74f436108e6f33ea84c7d12fdbdafc49bb4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
