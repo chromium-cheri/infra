@@ -34,6 +34,24 @@
       ],
       "revId": "50a0106f5aa0576e674fe0f912718bb78cb0a957",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0585a2bc_711d78f2",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-20T19:43:48Z",
+      "side": 1,
+      "message": "We can. Doing it as a separate CL is fine too.",
+      "parentUuid": "5a6ff0d1_950913a8",
+      "revId": "50a0106f5aa0576e674fe0f912718bb78cb0a957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
