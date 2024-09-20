@@ -254,6 +254,15 @@ func populateBuildInfo(
 		}
 	}
 
+	// Populate the board type.
+	labelPool := getSingleTagValue(botDims, "label-pool")
+	role := getSingleTagValue(botDims, "role")
+	if labelPool == "vm_pool" || role == "vmlab" {
+		buildInfo.BoardType = "VM"
+	} else {
+		buildInfo.BoardType = "HW"
+	}
+
 	populateBuildMetadata(ctx, buildInfo, sk, botDims, dut)
 }
 
