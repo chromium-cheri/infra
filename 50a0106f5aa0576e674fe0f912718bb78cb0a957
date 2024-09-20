@@ -52,6 +52,24 @@
       "parentUuid": "5a6ff0d1_950913a8",
       "revId": "50a0106f5aa0576e674fe0f912718bb78cb0a957",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3cf1582_51f0ef8c",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-09-20T20:10:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0585a2bc_711d78f2",
+      "revId": "50a0106f5aa0576e674fe0f912718bb78cb0a957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
