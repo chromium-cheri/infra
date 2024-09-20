@@ -166,18 +166,16 @@ default all
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			ctx := context.Background()
+			err := os.WriteFile("input", []byte(tc.input), 0644)
+			if err != nil {
+				t.Fatal(err)
+			}
 			state := NewState()
 			p := NewManifestParser(state)
-			_, err := p.parse(context.Background(),
-				&lexer{
-					fname: "input",
-					buf:   []byte(tc.input),
-				},
-			)
+			err = p.Load(ctx, "input")
 			if err != nil {
 				t.Fatalf("parse %v", err)
 			}
-			p.state.nodes, p.state.paths = p.state.nodeMap.freeze(ctx)
 			nodes, err := state.Targets(tc.args)
 			if gotErr := err != nil; gotErr != tc.wantErr {
 				t.Errorf("state.Targets(%q)=%q, %v; want %q; err=%t", tc.args, nodes, err, tc.want, tc.wantErr)
