@@ -33,6 +33,24 @@
       "message": "nits: not needed as empty by default.",
       "revId": "a26d6e2216acaf9a42c183d925dae6d36ef7e38a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f903efd_6dc9b02f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-20T19:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6239904f_a3121b57",
+      "revId": "a26d6e2216acaf9a42c183d925dae6d36ef7e38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
