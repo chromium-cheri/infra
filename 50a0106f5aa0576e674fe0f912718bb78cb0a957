@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a6ff0d1_950913a8",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-09-20T18:39:24Z",
+      "side": 1,
+      "message": "Do we want to make this more restrictive? ie. `^(cri)[0-9]{1,2}-[0-9]{1,2}$`\nb/308637642#comment2",
+      "fixSuggestions": [
+        {
+          "fixId": "65743ceb_b0f92cae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+              "range": {
+                "startLine": 515,
+                "startChar": 0,
+                "endLine": 516,
+                "endChar": 0
+              },
+              "replacement": "\tregexp.MustCompile(`^(cri)[0-9]{1,2}-[0-9]{1,2}$`),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "50a0106f5aa0576e674fe0f912718bb78cb0a957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
