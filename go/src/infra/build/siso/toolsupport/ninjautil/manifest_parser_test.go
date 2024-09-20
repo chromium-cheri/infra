@@ -6,6 +6,7 @@ package ninjautil
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -15,71 +16,80 @@ import (
 )
 
 func TestParser_Empty(t *testing.T) {
+	ctx := context.Background()
+	dir := t.TempDir()
+	err := os.WriteFile(filepath.Join(dir, "input"), nil, 0644)
+	if err != nil {
+		t.Fatal(err)
+	}
+
 	state := NewState()
 	p := NewManifestParser(state)
-	_, err := p.parse(context.Background(), &lexer{fname: "input"})
+	p.SetWd(dir)
+	err = p.Load(ctx, "input")
 	if err != nil {
 		t.Errorf("parse %v", err)
 	}
 }
 
 func TestParser_Rules(t *testing.T) {
-	state := NewState()
-	p := NewManifestParser(state)
-	_, err := p.parse(context.Background(),
-		&lexer{
-			fname: "input",
-			buf: []byte(`rule cat
+	ctx := context.Background()
+	dir := t.TempDir()
+	err := os.WriteFile(filepath.Join(dir, "input"), []byte(`
+rule cat
   command = cat $in > $out
 rule date
   command = date > $out
 build result: cat in_1.cc in-2.O
-`),
-		})
+`), 0644)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	state := NewState()
+	p := NewManifestParser(state)
+	p.SetWd(dir)
+	err = p.Load(ctx, "input")
 	if err != nil {
 		t.Errorf("parse %v", err)
 	}
-	rule, ok := p.rules.rules["cat"]
+	node, ok := state.LookupNodeByPath("result")
 	if !ok {
-		t.Errorf("missing cat rule %v", p.rules.rules)
+		t.Fatalf("missing result")
 	}
-	if rule.Name() != "cat" {
-		t.Errorf("rule.Name=%q; want=%q", rule.Name(), "cat")
-	}
-	cmd, ok := rule.Binding("command")
+	edge, ok := node.InEdge()
 	if !ok {
-		t.Errorf("rule cat missing command")
+		t.Fatalf("no inEdge for result")
 	}
-	want := "[cat ][$in][ > ][$out]"
-	if cmd.String() != want {
+	if edge.RuleName() != "cat" {
+		t.Errorf("RuleName=%q; want=%q", edge.RuleName(), "cat")
+	}
+	cmd := edge.RawBinding("command")
+	want := "cat $in > $out"
+	if cmd != want {
 		t.Errorf("rule cat command=%q; want=%q", cmd, want)
 	}
-	rule, ok = p.rules.rules["date"]
-	if !ok {
-		t.Errorf("missing date rule %v", p.rules.rules)
-	}
-	if rule.Name() != "date" {
-		t.Errorf("rule.Name=%q; want=%q", rule.Name(), "date")
-	}
-
 }
 
 func TestParser_Dupbuild_Error(t *testing.T) {
-	state := NewState()
-	p := NewManifestParser(state)
-	_, err := p.parse(context.Background(),
-		&lexer{
-			fname: "build.ninja",
-			buf: []byte(`
+	ctx := context.Background()
+	dir := t.TempDir()
+	err := os.WriteFile(filepath.Join(dir, "build.ninja"), []byte(`
 rule cat
   command = cat $in > $out
 build b: cat a
 build b: cat c
-`),
-		})
-	want := p.lexer.errorf("multiple rules generate b")
-	if err != want {
-		t.Errorf("p.parse() got: %v; want: %v", err, want)
+`), 0644)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state := NewState()
+	p := NewManifestParser(state)
+	p.SetWd(dir)
+	err = p.Load(ctx, "build.ninja")
+	var wantErr multipleRulesError
+	if !errors.As(err, &wantErr) {
+		t.Errorf("p.parse() got: %v; want: %v", err, wantErr)
 	}
 }
 
@@ -88,27 +98,15 @@ func TestParser_ConcurrentSubninja(t *testing.T) {
 	loaderConcurrency = 8
 	defer func() { loaderConcurrency = origLoaderConcurrency }()
 	ctx := context.Background()
+	dir := t.TempDir()
+
 	state := NewState()
 	p := NewManifestParser(state)
-	wd, err := os.Getwd()
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	dir := t.TempDir()
-	defer func() {
-		err = os.Chdir(wd)
-		if err != nil {
-			t.Fatal(err)
-		}
-	}()
-	err = os.Chdir(dir)
-	if err != nil {
-		t.Fatal(err)
-	}
+	p.SetWd(dir)
 
 	write := func(fname, content string) {
 		t.Helper()
+		fname = filepath.Join(dir, fname)
 		err := os.MkdirAll(filepath.Dir(fname), 0755)
 		if err != nil {
 			t.Fatal(err)
@@ -155,7 +153,7 @@ subninja %[1]s/i/build.ninja
 		write(fmt.Sprintf("%s/i/build.ninja", d), "")
 	}
 
-	err = p.Load(ctx, "build.ninja")
+	err := p.Load(ctx, "build.ninja")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -163,22 +161,22 @@ subninja %[1]s/i/build.ninja
 
 func TestParser_Validation(t *testing.T) {
 	ctx := context.Background()
-	state := NewState()
-	p := NewManifestParser(state)
-	_, err := p.parse(ctx,
-		&lexer{
-			fname: "input",
-			buf: []byte(`
+	dir := t.TempDir()
+	err := os.WriteFile(filepath.Join(dir, "input"), []byte(`
 rule cat
    command = cat $in > $out
 build foo: cat bar |@ baz baz2
-`),
-		})
+`), 0644)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state := NewState()
+	p := NewManifestParser(state)
+	p.SetWd(dir)
+	err = p.Load(ctx, "input")
 	if err != nil {
 		t.Errorf("parse %v", err)
 	}
-	p.state.nodes, p.state.paths = p.state.nodeMap.freeze(ctx)
-
 	node, ok := state.LookupNodeByPath("foo")
 	if !ok {
 		t.Fatalf("foo not found")
