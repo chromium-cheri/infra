@@ -65,13 +65,17 @@ var (
 		"addIntervals": func(a, b build.IntervalMetric) build.IntervalMetric {
 			return a + b
 		},
+		"trimPrefix": func(s, prefix string) string {
+			return strings.TrimPrefix(s, prefix)
+		},
 		"formatIntervalMetricTimestamp": func(i build.IntervalMetric) string {
 			d := time.Duration(i)
-			hour := int(d.Hours())
-			minute := int(d.Minutes()) % 60
+			minute := int(d.Minutes())
 			second := int(d.Seconds()) % 60
-			milli := d.Milliseconds() % 1000
-			return fmt.Sprintf("%02d:%02d:%02d.%03d", hour, minute, second, milli)
+			ms := d.Milliseconds() % 1000
+			// Reduce precision to 2 digits
+			ms = int64(math.Round(float64(ms) / 10))
+			return fmt.Sprintf("%2dm%02d.%02ds", minute, second, ms)
 		},
 		"formatIntervalMetricHuman": func(i build.IntervalMetric) string {
 			var sb strings.Builder
@@ -96,6 +100,25 @@ var (
 				fmt.Fprintf(&sb, "%d.%02dms", ms, us)
 			}
 			return sb.String()
+		},
+		"buildTimeHumanReadable": func(m *buildMetrics) (string, error) {
+			local, err := time.LoadLocation("Local")
+			if err != nil {
+				return "", fmt.Errorf("couldn't get local time location")
+			}
+			now := time.Now()
+			buildTimeLocal := m.Mtime.In(local)
+			nowY, nowM, nowD := now.Date()
+			buildY, buildM, buildD := buildTimeLocal.Date()
+			if buildY == nowY && buildM == nowM && buildD == nowD {
+				return buildTimeLocal.Format("Today 15:04"), nil
+			} else if buildY == nowY && buildM == nowM && buildD == (nowD-1) {
+				return buildTimeLocal.Format("Yesterday 15:04"), nil
+			} else if buildY == nowY ||
+				(buildY == nowY-1 && buildM > nowM) {
+				return buildTimeLocal.Format("Jan _2 15:04"), nil
+			}
+			return buildTimeLocal.Format("Jan _2 2006 15:04"), nil
 		},
 		"timeRFC3339": func(t time.Time) string {
 			return t.Format(time.RFC3339)
@@ -180,7 +203,7 @@ func (s *WebuiServer) renderBuildView(wr http.ResponseWriter, r *http.Request, t
 	// TODO(b/361461051): refactor rev so that it's not required as part of rendering pages in general.
 	rev := r.PathValue("rev")
 	if rev == "" {
-		rev = "latest"
+		rev = outdirInfo.latestRevID
 	}
 	data["outsubs"] = s.outsubs
 	data["versionID"] = s.sisoVersion
@@ -194,13 +217,14 @@ func (s *WebuiServer) renderBuildView(wr http.ResponseWriter, r *http.Request, t
 		data["outdirRevBaseURL"] = fmt.Sprintf("%s/builds/%s", outdirBaseURL, rev)
 		data["outroot"] = outdirInfo.outroot
 		data["outsub"] = outdirInfo.outsub
-		outdirShort := outdirInfo.path
+		outdirAbbrev := outdirInfo.path
 		// Showing the full path is too long in the webui so abbreviate home dir to ~.
 		// TODO(b/361703735): refactor https://chromium-review.googlesource.com/c/infra/infra/+/5804478/comment/dcfb372d_f21e4cc5/
 		if home, err := os.UserHomeDir(); err == nil {
-			outdirShort = strings.Replace(outdirShort, home, "~", 1)
+			outdirAbbrev = strings.Replace(outdirAbbrev, home, "~", 1)
 		}
-		data["outdirShort"] = outdirShort
+		data["outdirAbbrev"] = outdirAbbrev
+		data["outdirRel"] = outdirInfo.pathRel
 		data["revs"] = outdirInfo.metrics
 	}
 	err := tmpl.ExecuteTemplate(wr, "base", data)
@@ -303,9 +327,7 @@ func (s *WebuiServer) Serve() int {
 	//     /css/ matches "/css/", but /{outroot}/{outsub}/ doesn't.
 	//     /{outroot}/{outsub}/ matches "/outroot/outsub/", but /css/ doesn't.
 	outdirRouter := http.NewServeMux()
-	outdirRouter.HandleFunc("/{outroot}/{outsub}/", func(w http.ResponseWriter, r *http.Request) {
-		http.Redirect(w, r, fmt.Sprintf("%s/builds/latest/steps/", outdirBaseURL(r)), http.StatusTemporaryRedirect)
-	})
+	outdirRouter.HandleFunc("/{outroot}/{outsub}/", s.handleOutdirRoot)
 	outdirRouter.HandleFunc("/{outroot}/{outsub}/builds/{rev}/logs/", func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, fmt.Sprintf("%s/builds/%s/logs/.siso_config", outdirBaseURL(r), url.PathEscape(r.PathValue("rev"))), http.StatusTemporaryRedirect)
 	})

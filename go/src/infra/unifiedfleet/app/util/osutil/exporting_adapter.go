@@ -508,19 +508,24 @@ func setSimInfo(l *inventory.SchedulableLabels, sim []*chromeosLab.SIMInfo) {
 	for _, si := range sim {
 		for _, pi := range si.GetProfileInfo() {
 			state := pi.GetState()
-			if state == chromeosLab.SIMProfileInfo_UNSPECIFIED {
+			switch state {
+			case chromeosLab.SIMProfileInfo_UNSPECIFIED:
 				continue
+			case chromeosLab.SIMProfileInfo_WORKING:
+				count++
+			case chromeosLab.SIMProfileInfo_WRONG_CONFIG:
+				simState = inventory.PeripheralState_WRONG_CONFIG
+			default:
+				// Don't override WRONG_CONFIG with BROKEN.
+				if simState == inventory.PeripheralState_UNKNOWN {
+					simState = inventory.PeripheralState_BROKEN
+				}
 			}
-			if state != chromeosLab.SIMProfileInfo_WORKING {
-				simState = inventory.PeripheralState_BROKEN
-				continue
-			}
-			count++
 		}
 	}
 
 	// If we have at leasts one SIM and it is working then change from UNSPECIFIED to WORKING.
-	if count > 0 && simState != inventory.PeripheralState_BROKEN {
+	if count > 0 && simState == inventory.PeripheralState_UNKNOWN {
 		simState = inventory.PeripheralState_WORKING
 	}
 	p.WorkingSims = &count
@@ -570,9 +575,19 @@ func setGpuId(l *inventory.SchedulableLabels, s *chromeosLab.DutState) {
 	c.GpuId = &(s.GpuId)
 }
 
+func setFingerprintBoard(l *inventory.SchedulableLabels, s *chromeosLab.DutState) {
+	c := l.GetCapabilities()
+	c.FingerprintBoard = &(s.FingerprintBoard)
+}
+
 func setFingerprintMcu(l *inventory.SchedulableLabels, s *chromeosLab.DutState) {
 	c := l.GetCapabilities()
 	c.FingerprintMcu = &(s.FingerprintMcu)
+}
+
+func setFingerprintSensor(l *inventory.SchedulableLabels, s *chromeosLab.DutState) {
+	c := l.GetCapabilities()
+	c.FingerprintSensor = &(s.FingerprintSensor)
 }
 
 func setHardwareState(s chromeosLab.HardwareState) *inventory.HardwareState {
@@ -615,7 +630,9 @@ func setDutState(l *inventory.SchedulableLabels, s *chromeosLab.DutState) {
 	}
 	setCr50Configs(l, s)
 	setGpuId(l, s)
+	setFingerprintBoard(l, s)
 	setFingerprintMcu(l, s)
+	setFingerprintSensor(l, s)
 }
 
 // TODO(echoyang@): Add CBX branding
@@ -828,7 +845,9 @@ func adaptV2LabstationToV1DutSpec(data *ufspb.ChromeOSDeviceData, devConfig *dev
 		Carrier:             &carrierInvalid,
 		Detachablebase:      &falseValue,
 		Fingerprint:         &falseValue,
+		FingerprintBoard:    &emptyString,
 		FingerprintMcu:      &emptyString,
+		FingerprintSensor:   &emptyString,
 		Flashrom:            &falseValue,
 		GpuFamily:           &emptyString,
 		GpuId:               &emptyString,

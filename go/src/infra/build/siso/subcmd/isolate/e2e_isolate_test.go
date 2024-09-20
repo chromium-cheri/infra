@@ -9,6 +9,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 
 	"infra/build/siso/hashfs"
@@ -87,24 +88,100 @@ func TestUpload(t *testing.T) {
 	hfs, cleanup := setupBuildDir(ctx, t, dir, buildDir)
 	defer cleanup()
 
+	// Create .git dir manually.
+	err := os.MkdirAll(filepath.Join(dir, "testing", "data", ".git"), 0755)
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = os.WriteFile(filepath.Join(dir, "testing", "data", ".git", "config"), nil, 0755)
+	if err != nil {
+		t.Fatal(err)
+	}
+
 	fakere := &reapitest.Fake{}
 	cl := reapitest.New(ctx, t, fakere)
 
 	target := "base_unittests"
 	dg, err := upload(ctx, dir, buildDir, hfs, cl, target)
 	if err != nil {
-		t.Errorf("failed to upload. %v", err)
+		t.Fatalf("failed to upload. %v", err)
 	}
 	tree := reapitest.InputTree{CAS: fakere.CAS, Root: dg.Proto()}
 
+	// Files that should exist.
 	for _, f := range []string{
 		"testing/test_runner.py",
 		"testing/data/input1.txt",
 		"testing/data/input2.txt",
 		"testing/data/nested/input3.txt",
+		"testing/data/linked_dir/foo.txt",
+		"testing/data_withoutslash/input4.txt",
 		buildDir + "/pyproto/proto.py",
 	} {
 		_, err := tree.LookupFileNode(ctx, f)
+		if err != nil {
+			t.Errorf("%q does not exist in the CAS tree. err=%v", f, err)
+		}
+	}
+	// Files that should not exist.
+	for _, f := range []string{
+		"testing/data/__pycache__/foo.pyc",
+	} {
+		_, err := tree.LookupFileNode(ctx, f)
+		if err == nil {
+			t.Errorf("%q should not exist in the CAS tree.", f)
+		}
+	}
+
+	// Direcotires that should not exist.
+	for _, f := range []string{
+		"testing/data/.git",
+	} {
+		_, err := tree.LookupDirectoryNode(ctx, f)
+		if err == nil {
+			t.Errorf("%q should not exist in the CAS tree.", f)
+		}
+	}
+	// Direcotires that should exist.
+	for _, f := range []string{
+		"testing/data/__pycache__",
+	} {
+		_, err := tree.LookupDirectoryNode(ctx, f)
+		if err != nil {
+			t.Errorf("%q does not exist in the CAS tree. err=%v", f, err)
+		}
+	}
+
+	// Dir symlinks that should exist.
+
+	for _, f := range []string{
+		"testing/data/dir_with_dir_symlink/symlink",
+		"testing/data/dir_with_dir_symlink/symlink_with_slash",
+	} {
+		if runtime.GOOS == "windows" {
+			t.Skip("symlink is not available on Windows")
+			continue
+		}
+		n, err := tree.LookupSymlinkNode(ctx, f)
+		if err != nil {
+			t.Errorf("%q does not exist in the CAS tree. err=%v", f, err)
+			continue
+		}
+		wantTarget := "../linked_dir"
+		if n.Target != wantTarget {
+			t.Errorf("symlink target of %q was %q, want %q", f, n.Target, wantTarget)
+		}
+	}
+
+	// Symlinks that should exist.
+	for _, f := range []string{
+		"testing/data/dir_with_symlink/symlink",
+	} {
+		if runtime.GOOS == "windows" {
+			t.Skip("symlink is not available on Windows")
+			continue
+		}
+		_, err := tree.LookupSymlinkNode(ctx, f)
 		if err != nil {
 			t.Errorf("%q does not exist in the CAS tree. err=%v", f, err)
 		}

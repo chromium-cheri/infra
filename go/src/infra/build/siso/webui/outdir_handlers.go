@@ -30,10 +30,12 @@ const (
 
 type outdirInfo struct {
 	path         string
+	pathRel      string
 	manifestPath string
 	outroot      string
 	outsub       string
 	metrics      []*buildMetrics
+	latestRevID  string
 
 	mu            sync.Mutex
 	manifestMtime time.Time
@@ -115,6 +117,11 @@ func loadBuildMetrics(metricsPath string) (*buildMetrics, error) {
 		}
 	}
 
+	if len(metricsData.buildMetrics) == 0 || metricsData.buildMetrics[0].BuildID == "" {
+		return nil, fmt.Errorf("need at least one build_id in %s", metricsPath)
+	}
+	metricsData.Rev = metricsData.buildMetrics[0].BuildID
+
 	for _, metric := range metricsData.StepMetrics {
 		if metric.Action != "" {
 			metricsData.actionCounts[metric.Action]++
@@ -139,7 +146,7 @@ func loadOutdirInfo(execRoot, outdirPath, manifestPath string) (*outdirInfo, err
 
 	// Get path relative to execroot.
 	// TODO: support paths non-relative to execroot?
-	defaultOutdirExecRel, err := filepath.Rel(execRoot, outdirPath)
+	execRel, err := filepath.Rel(execRoot, outdirPath)
 	if err != nil {
 		return nil, fmt.Errorf("couldn't get outdir relative to execdir: %w", err)
 	}
@@ -151,7 +158,7 @@ func loadOutdirInfo(execRoot, outdirPath, manifestPath string) (*outdirInfo, err
 	}
 
 	// TODO(b/361703735): make sure this works on windows? https://chromium-review.googlesource.com/c/infra/infra/+/5803123/comment/502308d3_ac05bf91/
-	outroot, outsub := filepath.Split(defaultOutdirExecRel)
+	outroot, outsub := filepath.Split(execRel)
 	if outroot == "" || strings.Contains(outsub, "/") {
 		return nil, fmt.Errorf("outdir must match pattern `execroot/outroot/outsub`, others are not supported yet")
 	}
@@ -159,6 +166,7 @@ func loadOutdirInfo(execRoot, outdirPath, manifestPath string) (*outdirInfo, err
 
 	outdirInfo := &outdirInfo{
 		path:         outdirPath,
+		pathRel:      execRel,
 		manifestPath: manifestPath,
 		outroot:      outroot,
 		outsub:       outsub,
@@ -175,8 +183,8 @@ func loadOutdirInfo(execRoot, outdirPath, manifestPath string) (*outdirInfo, err
 		if err != nil {
 			return nil, fmt.Errorf("failed to load latest metrics: %w", err)
 		}
-		latestMetrics.Rev = "latest"
 		outdirInfo.metrics = append(outdirInfo.metrics, latestMetrics)
+		outdirInfo.latestRevID = latestMetrics.Rev
 	} else if !errors.Is(err, os.ErrNotExist) {
 		return nil, fmt.Errorf("failed to stat latest metrics: %w", err)
 	}
@@ -195,13 +203,10 @@ func loadOutdirInfo(execRoot, outdirPath, manifestPath string) (*outdirInfo, err
 			fmt.Fprintf(os.Stderr, "ignoring invalid %s\n", revPath)
 			continue
 		}
-		rev := matches[1]
-
 		revMetrics, err := loadBuildMetrics(revPath)
 		if err != nil {
 			return nil, fmt.Errorf("failed to load %s: %w", revPath, err)
 		}
-		revMetrics.Rev = rev
 		outdirInfo.metrics = append(outdirInfo.metrics, revMetrics)
 	}
 	return outdirInfo, nil
@@ -243,8 +248,24 @@ func (s *WebuiServer) handleOutdirReload(w http.ResponseWriter, r *http.Request)
 	s.outdirs[outdirInfo.path] = newOutdirInfo
 	s.mu.Unlock()
 
-	// Then redirect to steps page.
-	http.Redirect(w, r, fmt.Sprintf("%s/builds/latest/steps/", outdirBaseURL(r)), http.StatusTemporaryRedirect)
+	// Then redirect to root page.
+	http.Redirect(w, r, outdirBaseURL(r), http.StatusTemporaryRedirect)
+}
+
+// handleOutdirRoot redirects from outdir root URL to `./builds/{latestRev}/steps/`.
+func (s *WebuiServer) handleOutdirRoot(w http.ResponseWriter, r *http.Request) {
+	outdirInfo, err := s.ensureOutdirForRequest(r)
+	if err != nil {
+		s.renderBuildViewError(http.StatusNotFound, fmt.Sprintf("outdir failed to load for request %s: %v", r.URL, err), w, r, outdirInfo)
+		return
+	}
+
+	if outdirInfo.latestRevID == "" {
+		s.renderBuildViewError(http.StatusNotFound, "outdir has no metrics", w, r, outdirInfo)
+		return
+	}
+
+	http.Redirect(w, r, fmt.Sprintf("%s/builds/%s/steps/", outdirBaseURL(r), outdirInfo.latestRevID), http.StatusTemporaryRedirect)
 }
 
 func (s *WebuiServer) handleOutdirViewLog(w http.ResponseWriter, r *http.Request) {
@@ -533,10 +554,13 @@ func (s *WebuiServer) handleOutdirListSteps(w http.ResponseWriter, r *http.Reque
 			if critStepID == "" {
 				break
 			}
-			step := metrics.stepByStepID[critStepID]
-			filteredSteps = append(filteredSteps, step)
-			// TODO(b/349287453): add some sort of error to indicate if prev step was not found
-			critStepID = step.PrevStepID
+			if step, ok := metrics.stepByStepID[critStepID]; ok {
+				filteredSteps = append(filteredSteps, step)
+				critStepID = step.PrevStepID
+			} else {
+				// TODO(b/349287453): add some sort of error to indicate prev step was not found
+				break
+			}
 		}
 		slices.Reverse(filteredSteps)
 	default:
@@ -592,6 +616,9 @@ func (s *WebuiServer) handleOutdirListSteps(w http.ResponseWriter, r *http.Reque
 
 	pageFirst := 0
 	pageLast := pageCount - 1
+	if pageLast < 0 {
+		pageLast = 0
+	}
 	pageIndex := max(0, min(requestedPage, pageLast))
 	pageNext := min(pageIndex+1, pageLast)
 	pagePrev := max(0, pageIndex-1)

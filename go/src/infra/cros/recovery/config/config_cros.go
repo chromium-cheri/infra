@@ -14,6 +14,7 @@ func setAllowFail(p *Plan, allowFail bool) *Plan {
 func CrosRepairConfig() *Configuration {
 	return &Configuration{
 		PlanNames: []string{
+			PlanCrOSBase,
 			PlanDolos,
 			PlanServo,
 			PlanBluetoothPeer,
@@ -26,6 +27,7 @@ func CrosRepairConfig() *Configuration {
 		},
 		Plans: map[string]*Plan{
 			PlanServo:         setAllowFail(servoRepairPlan(), true),
+			PlanCrOSBase:      setAllowFail(crosBasePlan(basePlanTypeRepair), false),
 			PlanCrOS:          setAllowFail(crosRepairPlan(), false),
 			PlanChameleon:     setAllowFail(chameleonPlan(), true),
 			PlanBluetoothPeer: setAllowFail(btpeerRepairPlan(), true),
@@ -41,6 +43,7 @@ func CrosRepairConfig() *Configuration {
 func CrosRepairWithDeepRepairConfig() *Configuration {
 	return &Configuration{
 		PlanNames: []string{
+			PlanCrOSBase,
 			PlanDolos,
 			PlanServoDeepRepair,
 			PlanCrOSDeepRepair,
@@ -58,6 +61,7 @@ func CrosRepairWithDeepRepairConfig() *Configuration {
 			// We allow CrOSDeepRepair to fail(so the task continue) as some of actions in it may result to a later normal repair success.
 			PlanCrOSDeepRepair: setAllowFail(deepRepairCrosPlan(), true),
 			PlanServo:          setAllowFail(servoRepairPlan(), true),
+			PlanCrOSBase:       setAllowFail(crosBasePlan(basePlanTypeRepair), false),
 			PlanCrOS:           setAllowFail(crosRepairPlan(), false),
 			PlanChameleon:      setAllowFail(chameleonPlan(), true),
 			PlanBluetoothPeer:  setAllowFail(btpeerRepairPlan(), true),
@@ -73,9 +77,11 @@ func CrosRepairWithDeepRepairConfig() *Configuration {
 func CrosDeployConfig() *Configuration {
 	return &Configuration{
 		PlanNames: []string{
+			PlanCrOSBase,
 			PlanServoFwUpdate,
 			PlanDolos,
 			PlanServo,
+			PlanCrOSDeploy,
 			PlanCrOS,
 			PlanChameleon,
 			PlanBluetoothPeer,
@@ -87,7 +93,9 @@ func CrosDeployConfig() *Configuration {
 		Plans: map[string]*Plan{
 			PlanServo:         setAllowFail(servoRepairPlan(), false),
 			PlanServoFwUpdate: setAllowFail(servoPreDeployPlan(), false),
-			PlanCrOS:          setAllowFail(crosDeployPlan(), false),
+			PlanCrOSDeploy:    setAllowFail(crosDeployPlan(), false),
+			PlanCrOSBase:      setAllowFail(crosBasePlan(basePlanTypeDeploy), false),
+			PlanCrOS:          setAllowFail(crosRepairPlan(), false),
 			PlanChameleon:     setAllowFail(chameleonPlan(), true),
 			PlanBluetoothPeer: setAllowFail(btpeerRepairPlan(), true),
 			PlanWifiRouter:    setAllowFail(wifiRouterRepairPlan(), true),

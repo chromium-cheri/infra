@@ -10,104 +10,192 @@ import (
 
 func crosRepairPlan() *Plan {
 	return &Plan{
-		CriticalActions: crosRepairCriticalActions(false),
+		CriticalActions: crosRepairCriticalActions(),
 		Actions:         crosRepairActions(),
 	}
 }
 
-func crosRepairCriticalActions(isDeployment bool) []string {
-	isRepair := !isDeployment
-	var actions []string
-	if isRepair {
-		actions = append(actions,
-			"Set state: repair_failed",
-			"Enable verbose network logging for cellular DUTs",
-			"Collect logs and crashinfo",
-		)
-	}
-	actions = append(actions,
+func crosRepairCriticalActions() []string {
+	actions := []string{
 		"Mark labstation as servod is in-use",
 		"Has repair-request for re-image USB-key",
+		"Has repair-request for reflash-firmware",
 		"Has repair-request for re-image by USB-key",
+		"Mark as Android based on ADB",
 		"Device is pingable",
-		"Device is SSHable",
-		"Device Uptime",
-	)
-	if isRepair {
-		actions = append(actions, "Verify access to cache")
-	}
-	actions = append(actions,
-		"Read bootId",
-		"Verify internal storage",
-		"Set dev_boot_usb is enabled",
-		"Verify if booted from priority kernel",
-		"Verify rootfs is on fs-verity",
-		"Check KVM is enabled",
-		"Has repair-request for re-provision",
-		"Check if last provision was good",
-		"Python is present",
-		"Verify that device is not enrolled",
-		"Check power sources",
-		"Check TPM statuses",
-		"Read TPM ownership",
-		"Verify tpm_fwver is updated correctly",
-		"Verify tpm_kernver is updated correctly",
-		"Verify present of gsctool",
-		"Audit battery",
-		"Audit storage (SMART only)",
-		"Audit wifi",
-		"Audit bluetooth",
-		"Audit cellular",
-		"Audit cellular modem on non-cellular pools",
-		"Stop if DUT needs replacement",
-		"Firmware validations",
-		"Check if OS on required version for camerabox tablet",
-		"Check audio latency toolkit state",
-		"Collect audio beamforming type",
-		"Login UI is up",
-		"Can list RW VPD Keys",
-		"Verify keys of RW_VPD",
-		"Set VPD region:us",
-		"Check VPD has value for stable_device_secret_DO_NOT_SHARE",
-		"Verify RO_VPD sku_number",
-		"Verify RO_VPD dsm_calib",
-		"Verify RO_VPD data on DUT",
-		"Verify system info",
-		"Collect firmware target",
-		"Collect gpu_id",
-		"Update Servo NIC mac address",
-		"Backup CBI",
-		"Check CBI",
-		"Update provisioned info",
-		"Is crosid readable",
-		"Update special device labels",
-		"Collect dmesg logs from DUT",
-	)
-	if isRepair {
-		actions = append(actions, "Disable verbose network logging for cellular DUTs")
-	}
-	actions = append(actions,
-		"Verify bootId and compare",
+		"Chrome OS checks",
+		"Android OS checks",
 		"All repair-requests resolved",
 		"Reset DUT-state reason",
 		"Servo is in WORKING state",
 		"Set state: ready",
-	)
+	}
 	return actions
 }
 
 func crosRepairActions() map[string]*Action {
 	return map[string]*Action{
+		"Android OS checks": {
+			Docs: []string{
+				"Run DUT readiness checks for Android based DUTs.",
+			},
+			Conditions: []string{
+				"Is Andoid based",
+			},
+			Dependencies: []string{
+				"Android is accessable",
+				"ADB set Android as always awake",
+				"Read bootId",
+				"Device Uptime",
+			},
+			ExecName:      "sample_pass",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR},
+		},
+		"Chrome OS checks": {
+			Docs: []string{
+				"Run DUT readiness checks for Chrome based DUTs.",
+			},
+			Conditions: []string{
+				"Is Chrome based",
+			},
+			Dependencies: []string{
+				"Enable verbose network logging for cellular DUTs",
+				"Collect logs and crashinfo",
+				"Device is SSHable",
+				"Read bootId",
+				"Device Uptime",
+				"Verify access to cache",
+				"Set dev_boot_usb is enabled",
+				"Verify internal storage",
+				"Verify if booted from priority kernel",
+				"Verify rootfs is on fs-verity",
+				"Check KVM is enabled",
+				"Has repair-request for re-provision",
+				"Check if last provision was good",
+				"Python is present",
+				"Verify that device is not enrolled",
+				"Check power sources",
+				"Check TPM statuses",
+				"Read TPM ownership",
+				"Verify tpm_fwver is updated correctly",
+				"Verify tpm_kernver is updated correctly",
+				"Verify present of gsctool",
+				"Audit battery",
+				"Audit storage (SMART only)",
+				"Audit wifi",
+				"Audit bluetooth",
+				"Audit cellular",
+				"Audit cellular modem on non-cellular pools",
+				"Stop if DUT needs replacement",
+				"Firmware validations",
+				"Check if OS on required version for camerabox tablet",
+				"Check audio latency toolkit state",
+				"Collect audio beamforming type",
+				"Login UI is up",
+				"Can list RW VPD Keys",
+				"Verify keys of RW_VPD",
+				"Set VPD region:us",
+				"Check VPD has value for stable_device_secret_DO_NOT_SHARE",
+				"Verify RO_VPD sku_number",
+				"Verify RO_VPD dsm_calib",
+				"Verify RO_VPD data on DUT",
+				"Verify system info",
+				"Collect firmware target",
+				"Collect gpu_id",
+				"Update Servo NIC mac address",
+				"Backup CBI",
+				"Check CBI",
+				"Update provisioned info",
+				"Is crosid readable",
+				"Update special device labels",
+				"Collect dmesg logs from DUT",
+				"Disable verbose network logging for cellular DUTs",
+				"Verify bootId and compare",
+			},
+			ExecName:      "sample_pass",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR},
+		},
+		"Mark as Android based on ADB": {
+			Docs: []string{
+				"Mark DUT as Android, based on ADB responses.",
+			},
+			Conditions: []string{
+				"Is not cloudbot",
+				"Is Chrome based",
+			},
+			Dependencies: []string{
+				"ADB Connect DUT",
+			},
+			ExecName:               "cros_set_as_android_based",
+			AllowFailAfterRecovery: true,
+		},
+		"Is not cloudbot": {
+			Docs: []string{
+				"Check if the process doesn't run on cloudbot.",
+			},
+			ExecName: "env_is_not_cloudbot",
+		},
+		"Mark as Chrome based OS": {
+			Docs: []string{
+				"Mark DUT as Chrome based.",
+			},
+			ExecName:   "cros_set_as_chrome_based",
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"ADB Connect DUT": {
+			Docs: []string{
+				"Exec ADB connect to the DUT by ethernet on port 5555.",
+			},
+			ExecName: "ctr_adb_connect",
+		},
+		"Android is accessable": {
+			Docs: []string{
+				"Validate is Andoid OS is accessable by reading data from the host.",
+			},
+			Conditions: []string{
+				"Is Andoid based",
+			},
+			ExecName:    "cros_ssh",
+			ExecTimeout: &durationpb.Duration{Seconds: 15},
+			RunControl:  RunControl_ALWAYS_RUN,
+			RecoveryActions: []string{
+				"Cold reset by servo and wait for ping",
+				"Reset servo_v4.1 ethernet and wait for ping",
+				"Power cycle DUT by RPM and wait for ping",
+				"Force reimage to Chrome based OS",
+			},
+		},
+		"ADB set Android as always awake": {
+			Docs: []string{
+				"Set Android to be awake always.",
+			},
+			Conditions: []string{
+				"Is Andoid based",
+			},
+			ExecName: "ctr_make_awake_always",
+			RecoveryActions: []string{
+				"Cold reset by servo and wait for ping",
+				"Reset servo_v4.1 ethernet and wait for ping",
+				"Power cycle DUT by RPM and wait for ping",
+				"Force reimage to Chrome based OS",
+			},
+		},
+		"Is Andoid based": {
+			ExecName:      "cros_is_android_based",
+			RunControl:    RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR},
+		},
+		"Is Chrome based": {
+			ExecName:      "cros_is_chrome_based",
+			RunControl:    RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR},
+		},
 		"Mark labstation as servod is in-use": {
 			Docs: []string{
 				"Create lock file is_in_use.",
 			},
 			Conditions: []string{
-				"Setup has servo info",
-				"servo_host_is_labstation",
-			},
-			Dependencies: []string{
-				"Labstation is SSHable",
+				"Is labstation",
 			},
 			ExecName:               "cros_create_servo_in_use",
 			AllowFailAfterRecovery: true,
@@ -119,13 +207,21 @@ func crosRepairActions() map[string]*Action {
 				"Limited to 15 seconds.",
 			},
 			Dependencies: []string{
-				"servo_host_is_labstation",
+				"Is labstation",
 			},
 			ExecName: "cros_ssh",
 			ExecExtraArgs: []string{
 				"device_type:servo",
 			},
 			ExecTimeout:   &durationpb.Duration{Seconds: 15},
+			RunControl:    RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR},
+		},
+		"Is labstation": {
+			Docs: []string{
+				"Condition to check if the servohost is a labstation.",
+			},
+			ExecName:      "servo_host_is_labstation",
 			RunControl:    RunControl_ALWAYS_RUN,
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR},
 		},
@@ -142,17 +238,6 @@ func crosRepairActions() map[string]*Action {
 				"state:ready",
 			},
 			RunControl:    RunControl_RUN_ONCE,
-			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
-		},
-		"Set state: needs_repair": {
-			Docs: []string{
-				"The action set devices with state means that repair tsk did not success to recover the devices.",
-			},
-			ExecName: "dut_set_state",
-			ExecExtraArgs: []string{
-				"state:needs_repair",
-			},
-			RunControl:    RunControl_ALWAYS_RUN,
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Set state: repair_failed": {
@@ -177,34 +262,20 @@ func crosRepairActions() map[string]*Action {
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 			RunControl:    RunControl_RUN_ONCE,
 		},
-		"DUT has board info": {
-			ExecName:      "dut_has_board_name",
-			RunControl:    RunControl_RUN_ONCE,
-			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
-		},
-		"DUT has model info": {
-			ExecName:      "dut_has_model_name",
-			RunControl:    RunControl_RUN_ONCE,
-			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
-		},
 		"Device is pingable": {
 			Docs: []string{
 				"Verify that device is reachable by ping.",
 				"Limited to 15 seconds.",
-			},
-			Dependencies: []string{
-				"DUT has board info",
-				"DUT has model info",
 			},
 			ExecName: "cros_ping",
 			ExecTimeout: &durationpb.Duration{
 				Seconds: 15,
 			},
 			RecoveryActions: []string{
-				"Cold reset by servo and wait for SSH",
-				"Pulse GSC_RST_L with servo and wait for SSH",
-				"Reset servo_v4.1 ethernet and wait for SSH",
-				"Power cycle DUT by RPM and wait",
+				"Cold reset by servo and wait for ping",
+				"Pulse GSC_RST_L with servo and wait for ping",
+				"Reset servo_v4.1 ethernet and wait for ping",
+				"Power cycle DUT by RPM and wait for ping",
 				"Trigger kernel panic to reset the whole board and try ssh to DUT",
 				"Restore AC detection by EC console and wait for ping",
 				"Install OS in recovery mode by booting from servo USB-drive (no storage check)",
@@ -223,6 +294,17 @@ func crosRepairActions() map[string]*Action {
 				UploadPolicy: MetricsConfig_DEFAULT_UPLOAD_POLICY,
 			},
 		},
+		"Device is pingable (simple)": {
+			Docs: []string{
+				"Verify that device is reachable by ping.",
+				"Limited to 15 seconds.",
+			},
+			ExecName: "cros_ping",
+			ExecTimeout: &durationpb.Duration{
+				Seconds: 15,
+			},
+			RunControl: RunControl_ALWAYS_RUN,
+		},
 		"Device is SSHable": {
 			Docs: []string{
 				"Verify that device is reachable by SSH.",
@@ -231,8 +313,7 @@ func crosRepairActions() map[string]*Action {
 			ExecName:    "cros_ssh",
 			ExecTimeout: &durationpb.Duration{Seconds: 15},
 			RecoveryActions: []string{
-				// The DUT is pingable, so no need extra reboot actions.
-				"Cold reset by servo and wait for SSH",
+				"Cold reset by servo and wait for ping",
 				"Install OS in recovery mode by booting from servo USB-drive (no storage check)",
 				"Update FW from fw-image by servo and wait for boot",
 				"Update fingerpprint FW from USB drive",
@@ -245,6 +326,15 @@ func crosRepairActions() map[string]*Action {
 			MetricsConfig: &MetricsConfig{
 				UploadPolicy: MetricsConfig_DEFAULT_UPLOAD_POLICY,
 			},
+		},
+		"Device is SSHable (simple)": {
+			Docs: []string{
+				"Verify that device is reachable by SSH.",
+				"Limited to 15 seconds.",
+			},
+			ExecName:    "cros_ssh",
+			ExecTimeout: &durationpb.Duration{Seconds: 15},
+			RunControl:  RunControl_ALWAYS_RUN,
 		},
 		"Device Uptime": {
 			Docs: []string{
@@ -290,6 +380,62 @@ func crosRepairActions() map[string]*Action {
 				"requests:PROVISION",
 			},
 			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Place REIMAGE_BY_USBKEY repair-requests": {
+			Docs: []string{
+				"Place repair-request: reimage the DUT from USB.",
+				"The request will be applied when plan restarted and reached action to address it.",
+			},
+			ExecName: "dut_add_repair_requests",
+			ExecExtraArgs: []string{
+				"requests:REIMAGE_BY_USBKEY",
+			},
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Place REFLASH_FW repair-requests": {
+			Docs: []string{
+				"Place repair-request: reflash firmware of the DUT.",
+				"The request will be applied when plan restarted and reached action to address it.",
+			},
+			ExecName: "dut_add_repair_requests",
+			ExecExtraArgs: []string{
+				"requests:REFLASH_FW",
+			},
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Force reimage to Chrome based OS": {
+			Docs: []string{
+				"Mark DUT as Chrome based.",
+				"Place repair-request: reflash firmware of the DUT and re-image by USB-drive.",
+				"The request will be applied when plan restarted and reached action to address it.",
+			},
+			Conditions: []string{
+				"Is Andoid based",
+			},
+			Dependencies: []string{
+				"Mark as Chrome based OS",
+			},
+			ExecName: "dut_add_repair_requests",
+			ExecExtraArgs: []string{
+				"requests:REFLASH_FW,REIMAGE_BY_USBKEY",
+			},
+			RunControl: RunControl_ALWAYS_RUN,
+		},
+		"Audit storage": {
+			Docs: []string{
+				"Audit DUT internal storage.",
+			},
+			Conditions: []string{
+				"Is Chrome based",
+			},
+			Dependencies: []string{
+				"Device is SSHable (simple)",
+				// Just to be sure that audit executed on good OS version.
+				"DUT has correct cros image version",
+				"Audit storage (SMART only)",
+				"Audit device storage using badblocks",
+			},
+			ExecName: "sample_pass",
 		},
 		"Audit storage (SMART only)": {
 			Docs: []string{
@@ -421,7 +567,7 @@ func crosRepairActions() map[string]*Action {
 				Seconds: 15,
 			},
 			RecoveryActions: []string{
-				"Cold reset by servo and wait for SSH",
+				"Cold reset by servo and wait for ping",
 			},
 			AllowFailAfterRecovery: true,
 		},
@@ -469,6 +615,18 @@ func crosRepairActions() map[string]*Action {
 				"Install OS in DEV mode, with force to DEV-mode",
 			},
 		},
+		"Has repair-request for reflash-firmware": {
+			Docs: []string{
+				"Check if REFLASH_FW repair-request is present.",
+			},
+			ExecName: "dut_has_any_repair_requests",
+			ExecExtraArgs: []string{
+				"requests:REFLASH_FW",
+			},
+			RecoveryActions: []string{
+				"Update FW from fw-image by servo and wait for boot",
+			},
+		},
 		"Remove PROVISION repair-request": {
 			Docs: []string{
 				"Remove a PROVISION repair-request.",
@@ -498,6 +656,17 @@ func crosRepairActions() map[string]*Action {
 			ExecName: "dut_remove_repair_requests",
 			ExecExtraArgs: []string{
 				"requests:UPDATE_USBKEY_IMAGE",
+			},
+			RunControl:    RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Remove REFLASH_FW repair-request": {
+			Docs: []string{
+				"Remove REFLASH_FW repair-requests.",
+			},
+			ExecName: "dut_remove_repair_requests",
+			ExecExtraArgs: []string{
+				"requests:REFLASH_FW",
 			},
 			RunControl:    RunControl_ALWAYS_RUN,
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
@@ -559,8 +728,8 @@ func crosRepairActions() map[string]*Action {
 			ExecName: "cros_is_battery_chargable_or_good_level",
 			RecoveryActions: []string{
 				"Recover by disabling factory settings",
-				"Power cycle DUT by RPM and wait",
-				"Cold reset by servo and wait for SSH",
+				"Power cycle DUT by RPM and wait for ping",
+				"Cold reset by servo and wait for ping",
 				"Repair by powerwash",
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Install OS in DEV mode by USB-drive",
@@ -630,8 +799,8 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "cros_is_ac_power_connected",
 			RecoveryActions: []string{
-				"Power cycle DUT by RPM and wait",
-				"Cold reset by servo and wait for SSH",
+				"Power cycle DUT by RPM and wait for ping",
+				"Cold reset by servo and wait for ping",
 				"Repair by powerwash",
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Install OS in DEV mode by USB-drive",
@@ -850,7 +1019,7 @@ func crosRepairActions() map[string]*Action {
 			ExecName:    "cros_stop_start_ui",
 			ExecTimeout: &durationpb.Duration{Seconds: 45},
 			RecoveryActions: []string{
-				"Cold reset by servo and wait for SSH",
+				"Cold reset by servo and wait for ping",
 				"Quick provision OS",
 				"Repair by powerwash",
 				"Install OS in recovery mode by booting from servo USB-drive",
@@ -1333,13 +1502,13 @@ func crosRepairActions() map[string]*Action {
 				"Check battery on the DUT is normal and update battery hardware state accordingly.",
 			},
 			Conditions: []string{
+				//TODO(b:234761994, Flex device does not have charge_full file)
+				"Is a Chromebook",
 				"cros_is_battery_expected",
 				"cros_is_not_virtual_machine",
 				"Battery is expected on device",
 				"Battery is present on device",
 				"Internal storage is responsive",
-				//TODO(b:234761994, Flex device does not have charge_full file)
-				"Is a Chromebook",
 			},
 			Dependencies: []string{
 				"Battery temperature below threshold",
@@ -1404,7 +1573,11 @@ func crosRepairActions() map[string]*Action {
 				"Run badblocks to test USB-drive from DUT side.",
 				"Timeout is 1 hour.",
 			},
+			Conditions: []string{
+				"Is Chrome based",
+			},
 			Dependencies: []string{
+				"Device is SSHable (simple)",
 				"Servo state is working",
 				"Is servod running",
 				"Device NOT booted from USB-drive",
@@ -1433,7 +1606,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "cros_audit_wifi",
 			RecoveryActions: []string{
-				"Cold reset by servo and wait for SSH",
+				"Cold reset by servo and wait for ping",
 			},
 			AllowFailAfterRecovery: true,
 		},
@@ -1449,7 +1622,7 @@ func crosRepairActions() map[string]*Action {
 				"cmd_timeout:30",
 			},
 			RecoveryActions: []string{
-				"Cold reset by servo and wait for SSH",
+				"Cold reset by servo and wait for ping",
 			},
 			AllowFailAfterRecovery: true,
 		},
@@ -1573,7 +1746,7 @@ func crosRepairActions() map[string]*Action {
 				"wait_manager_when_expected:15",
 			},
 			RecoveryActions: []string{
-				"Cold reset by servo and wait for SSH",
+				"Cold reset by servo and wait for ping",
 			},
 			ExecTimeout: &durationpb.Duration{
 				Seconds: 180,
@@ -1664,6 +1837,18 @@ func crosRepairActions() map[string]*Action {
 			ExecName:               "cros_collect_supported_carriers",
 			AllowFailAfterRecovery: true,
 		},
+		"Audit cellular configuration": {
+			Docs: []string{
+				"Verifies that cellular configuration in UFS is complete and",
+				"matches what is detected on the DUT.",
+			},
+			Conditions: []string{
+				"Is in cellular pool",
+				"has_cellular_info",
+			},
+			ExecName:               "cros_audit_cellular_configuration",
+			AllowFailAfterRecovery: true,
+		},
 		"Audit cellular": {
 			Docs: []string{
 				"Audit cellular peripherals states and report metrics.",
@@ -1677,6 +1862,7 @@ func crosRepairActions() map[string]*Action {
 				"Update cellular modem labels if missing",
 				"Audit cellular network connection",
 				"Audit cellular starfish",
+				"Audit cellular configuration",
 				"Collect additional cellular labels",
 				"Collect var/log/messages from DUT",
 				"Collect var/log/net.log from DUT",
@@ -2014,7 +2200,7 @@ func crosRepairActions() map[string]*Action {
 				"paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted",
 			},
 			RecoveryActions: []string{
-				"Cold reset by servo and wait for SSH",
+				"Cold reset by servo and wait for ping",
 				"Quick provision OS",
 				"Repair by powerwash",
 				"Install OS in recovery mode by booting from servo USB-drive",
@@ -2031,7 +2217,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "cros_has_critical_kernel_error",
 			RecoveryActions: []string{
-				"Cold reset by servo and wait for SSH",
+				"Cold reset by servo and wait for ping",
 				"Quick provision OS",
 				"Repair by powerwash",
 				"Install OS in recovery mode by booting from servo USB-drive",
@@ -2447,8 +2633,8 @@ func crosRepairActions() map[string]*Action {
 				"TODO: (blocked by: b/221083688) Collect logs from a successfully repaired DUT.",
 			},
 			Conditions: []string{
-				"Is servod running",
 				"Is a Chromebook",
+				"Is servod running",
 			},
 			Dependencies: []string{
 				"Trigger kernel panic by servod",
@@ -2515,7 +2701,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"Setup has servo info",
-				"servo_host_is_labstation",
+				"Is labstation",
 			},
 			ExecName: "servo_main_device_is_gsc",
 		},
@@ -2583,7 +2769,7 @@ func crosRepairActions() map[string]*Action {
 			ExecTimeout:            &durationpb.Duration{Seconds: 300},
 			AllowFailAfterRecovery: true,
 		},
-		"Power cycle DUT by RPM and wait": {
+		"Power cycle DUT by RPM and wait for ping": {
 			Docs: []string{
 				"Perform RPM cycle and wait to device to boot back.",
 			},
@@ -2637,7 +2823,10 @@ func crosRepairActions() map[string]*Action {
 				"This action wraps the recovery action and waits for the device to come back online.",
 			},
 			Conditions: []string{
+				"Is a Chromebook",
 				"Is servod running",
+				"DUT has CrOS EC",
+				"cros_is_battery_expected",
 			},
 			Dependencies: []string{
 				"Servo recover AC power",
@@ -2714,14 +2903,16 @@ func crosRepairActions() map[string]*Action {
 				"DUT will be booted in recovery mode.",
 			},
 			Conditions: []string{
+				"Is Chrome based",
+				"Is a Chromebook",
 				"Recovery version has OS image path",
 				"Is servod running",
-				"Is a Chromebook",
 				"Is servo USB key detected",
 			},
 			Dependencies: []string{
 				"Servo USB-Key needs to be reflashed",
 				"Download stable version OS image to servo usbkey if necessary (allow fail)",
+				"Mark as Chrome based OS",
 				"Boot DUT in recovery and install from USB-drive",
 				"Wait to be SSHable (normal boot)",
 				"Remove REIMAGE_BY_USBKEY repair-request",
@@ -2742,6 +2933,7 @@ func crosRepairActions() map[string]*Action {
 				"Is servo USB key detected",
 			},
 			Dependencies: []string{
+				"Mark as Chrome based OS",
 				"Flash EC (FW) by servo (allowed failed)",
 				"Sleep 60 seconds",
 				"Disable software write protection via servo",
@@ -2751,6 +2943,7 @@ func crosRepairActions() map[string]*Action {
 				"Boot DUT in recovery and install from USB-drive",
 				"Wait to be SSHable (normal boot)",
 				"Remove REIMAGE_BY_USBKEY repair-request",
+				"Remove REFLASH_FW repair-request",
 			},
 			ExecName:   "sample_pass",
 			RunControl: RunControl_ALWAYS_RUN,
@@ -2761,6 +2954,7 @@ func crosRepairActions() map[string]*Action {
 				"DUT will be booted in recovery mode.",
 			},
 			Conditions: []string{
+				"Is Chrome based",
 				"Recovery version has OS image path",
 				"Is servod running",
 				"Is a Chromebook",
@@ -2769,6 +2963,7 @@ func crosRepairActions() map[string]*Action {
 			Dependencies: []string{
 				"Servo USB-Key needs to be reflashed",
 				"Download stable version OS image to servo usbkey if necessary (allow fail)",
+				"Mark as Chrome based OS",
 				"Boot DUT in recovery and install from USB-drive (no storage check)",
 				"Wait to be SSHable (normal boot)",
 				"Remove REIMAGE_BY_USBKEY repair-request",
@@ -2784,12 +2979,14 @@ func crosRepairActions() map[string]*Action {
 				"When DUT sees USB-key it will always try to boot from it.",
 			},
 			Conditions: []string{
+				"Is Chrome based",
 				"Is Flex device",
 				"Is servod running",
 				"Is servo USB key detected",
 				"Device has Intel AMT",
 			},
 			Dependencies: []string{
+				"Mark as Chrome based OS",
 				"Servo USB-Key needs to be reflashed",
 				"Download stable version OS image to servo usbkey if necessary (allow fail)",
 				"Direct USB-drive to DUT",
@@ -2906,13 +3103,15 @@ func crosRepairActions() map[string]*Action {
 				"This action installs the test image on DUT after booking the DUT in dev mode.",
 			},
 			Conditions: []string{
+				"Is Chrome based",
+				"Is a Chromebook",
 				"Recovery version has OS image path",
 				"Is servod running",
-				"Is a Chromebook",
 				"Is servo USB key detected",
 			},
 			Dependencies: []string{
 				"Boot DUT from USB in DEV mode",
+				"Mark as Chrome based OS",
 				"Run install after boot from USB-drive",
 				"Cold reset DUT by servo and wait to boot",
 				"Wait to be SSHable (normal boot)",
@@ -2962,21 +3161,20 @@ func crosRepairActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"Cold reset DUT by servo",
-				"Wait to be SSHable (normal boot)",
+				"Wait to be pingable (normal boot)",
 			},
 			ExecName: "sample_pass",
 		},
-		"Cold reset by servo and wait for SSH": {
+		"Cold reset by servo and wait for ping": {
 			Docs: []string{
 				"This repair action will use servod command to reset power_state on the DUT.",
-				"TODO: (blocked by: b/221083688) Collect logs from a successfully repaired DUT.",
 			},
 			Conditions: []string{
 				"Is servod running",
 			},
 			Dependencies: []string{
 				"Cold reset DUT by servo",
-				"Wait to be SSHable (normal boot)",
+				"Wait to be pingable (normal boot)",
 			},
 			ExecName:   "sample_pass",
 			RunControl: RunControl_ALWAYS_RUN,
@@ -2990,7 +3188,7 @@ func crosRepairActions() map[string]*Action {
 				"reverse:true",
 			},
 		},
-		"Pulse GSC_RST_L with servo and wait for SSH": {
+		"Pulse GSC_RST_L with servo and wait for ping": {
 			Docs: []string{
 				"This repair action call `gsc_reset:on sleep:1 gsc_reset:off` by servo.",
 				"The action works with servo_micro/c2d2 if gsc_reset present.",
@@ -3005,7 +3203,7 @@ func crosRepairActions() map[string]*Action {
 				"Assert GSC_RST_L by servo",
 				"Sleep 1 seconds",
 				"Deassert GSC_RST_L by servo",
-				"Wait to be SSHable (normal boot)",
+				"Wait to be pingable (normal boot)",
 			},
 			ExecName:   "sample_pass",
 			RunControl: RunControl_ALWAYS_RUN,
@@ -3460,16 +3658,18 @@ func crosRepairActions() map[string]*Action {
 				"actions into a single repair action.",
 			},
 			Conditions: []string{
+				"Is Chrome based",
+				"Is a Chromebook",
 				"Recovery version has firmware image path",
 				"Is servod running",
-				"Is a Chromebook",
 			},
 			Dependencies: []string{
 				"Flash EC (FW) by servo (allowed failed)",
 				"Sleep 60 seconds",
 				"Disable software write protection via servo",
 				"Flash AP (FW) with GBB 0x18 by servo",
-				"Wait to be SSHable (normal boot)",
+				"Wait to be pingable (normal boot)",
+				"Remove REFLASH_FW repair-request",
 			},
 			ExecName: "sample_pass",
 		},
@@ -3564,8 +3764,9 @@ func crosRepairActions() map[string]*Action {
 				"The goal to force update fingerprint fw when devices booted from USB-stick",
 			},
 			Conditions: []string{
-				"Is servod running",
+				"Is Chrome based",
 				"Is a Chromebook",
+				"Is servod running",
 				"Is servo USB key detected",
 			},
 			Dependencies: []string{
@@ -3693,11 +3894,13 @@ func crosRepairActions() map[string]*Action {
 				"Action is not critical as it updates own state.",
 			},
 			Conditions: []string{
+				"Is Chrome based",
 				// If rpm info is not provided then we just want to set a state and skip verification.
 				"RPM set state: MISSING_CONFIG",
 				"RPM config present",
 			},
 			Dependencies: []string{
+				"Device is SSHable (simple)",
 				"Audit RPM config (with battery)",
 				"Audit RPM config (without battery)",
 			},
@@ -3937,9 +4140,6 @@ func crosRepairActions() map[string]*Action {
 			Conditions: []string{
 				"Is a Chromebook",
 			},
-			Dependencies: []string{
-				"Device is SSHable",
-			},
 			ExecName: "cros_update_crossystem",
 			ExecExtraArgs: []string{
 				"command:dev_boot_usb",
@@ -4160,6 +4360,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			Conditions: []string{
 				"Is in cellular pool",
+				"Device is SSHable",
 			},
 			Dependencies: []string{
 				"Enable verbose shill logs",
@@ -4322,7 +4523,7 @@ func crosRepairActions() map[string]*Action {
 			ExecName: "cros_kernel_priority_has_not_changed",
 			RecoveryActions: []string{
 				"Simple reboot to right kernel",
-				"Cold reset by servo and wait for SSH",
+				"Cold reset by servo and wait for ping",
 			},
 		},
 		"Simple reboot to right kernel": {
@@ -4414,8 +4615,8 @@ func crosRepairActions() map[string]*Action {
 				"Logic establishe from b/277637455.",
 			},
 			Conditions: []string{
-				"Is servod running",
 				"Is a Chromebook",
+				"Is servod running",
 				"is_servo_type_ccd",
 				"DUT is G3/S5 powerstate",
 			},
@@ -4489,7 +4690,7 @@ func crosRepairActions() map[string]*Action {
 				"Install OS in DEV mode, with force to DEV-mode",
 			},
 		},
-		"Reset servo_v4.1 ethernet and wait for SSH": {
+		"Reset servo_v4.1 ethernet and wait for ping": {
 			Docs: []string{
 				"This repair action will reset servo ethernet power and wait for ssh, applicable to servo_v4.1 only",
 			},
@@ -4499,7 +4700,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"Reset servo_v4.1 ethernet power",
-				"Wait to be SSHable (normal boot)",
+				"Wait to be pingable (normal boot)",
 			},
 			ExecName:   "sample_pass",
 			RunControl: RunControl_ALWAYS_RUN,
@@ -4535,6 +4736,7 @@ func crosRepairActions() map[string]*Action {
 				"Flash AP (FW) and set GBB to 0x18 from fw-image by servo (without reboot)",
 				"Download stable version OS image to servo usbkey if necessary (allow fail)",
 				"Install OS in DEV mode by USB-drive",
+				"Remove REFLASH_FW repair-request",
 			},
 			ExecName: "sample_pass",
 		},
@@ -4567,7 +4769,6 @@ func crosRepairActions() map[string]*Action {
 				"Connection checked from the DUT.",
 			},
 			Conditions: []string{
-				"Device is SSHable",
 				"Not Satlab device",
 			},
 			ExecName:               "cache_download_check",
@@ -4628,6 +4829,7 @@ func crosRepairActions() map[string]*Action {
 				"Flash AP (FW) with GBB 0x18 by servo",
 				"Sleep 60 seconds",
 				"Install OS in DEV mode by USB-drive",
+				"Remove REFLASH_FW repair-request",
 			},
 			ExecName: "sample_pass",
 		},
@@ -4676,6 +4878,13 @@ func crosRepairActions() map[string]*Action {
 			ExecName:               "cros_collect_gpu_id",
 			AllowFailAfterRecovery: true,
 			RunControl:             RunControl_ALWAYS_RUN,
+		},
+		"Collect fingerprint_mcu": {
+			Docs: []string{
+				"Collect fingerprint_mcu from DUT from cros_config, add to UFS and recoveries's label FingerprintMcu.",
+			},
+			ExecName:               "cros_collect_fingerprint_mcu",
+			AllowFailAfterRecovery: true,
 		},
 		"Power-off the DUT using AMT": {
 			Docs: []string{

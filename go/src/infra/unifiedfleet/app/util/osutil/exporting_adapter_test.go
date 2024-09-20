@@ -240,7 +240,7 @@ var lse = ufspb.MachineLSE{
 											SimPuk:      "puk3",
 											CarrierName: chromeosLab.NetworkProvider_NETWORK_SPRINT,
 											OwnNumber:   "345678912",
-											State:       chromeosLab.SIMProfileInfo_NO_NETWORK,
+											State:       chromeosLab.SIMProfileInfo_WRONG_CONFIG,
 										},
 										{
 											Iccid:       "iccid4",
@@ -264,7 +264,7 @@ var lse = ufspb.MachineLSE{
 											SimPuk:      "puk6",
 											CarrierName: chromeosLab.NetworkProvider_NETWORK_POVO,
 											OwnNumber:   "678912345",
-											State:       chromeosLab.SIMProfileInfo_UNSPECIFIED,
+											State:       chromeosLab.SIMProfileInfo_BROKEN,
 										},
 										{
 											Iccid:       "iccid7",
@@ -323,7 +323,9 @@ var devUFSState = chromeosLab.DutState{
 	GpuId:                    "test_gpu_id",
 	AudioBeamforming:         "intelligo",
 	CameraState:              chromeosLab.HardwareState_HARDWARE_NORMAL,
+	FingerprintBoard:         "test_fingerprint_board",
 	FingerprintMcu:           "test_fingerprint_mcu",
+	FingerprintSensor:        "test_fingerprint_sensor",
 }
 
 var labstationMachine = ufspb.Machine{
@@ -540,7 +542,9 @@ common {
 			cbx_branding: CBX_BRANDING_UNSPECIFIED
 			detachablebase: true
 			fingerprint: true
+			fingerprint_board: "test_fingerprint_board"
 			fingerprint_mcu: "test_fingerprint_mcu"
+			fingerprint_sensor: "test_fingerprint_sensor"
 			form_factor: FORM_FACTOR_CHROMEBASE
 			gpu_family: "test_gpu"
 			gpu_id: "test_gpu_id"
@@ -708,7 +712,7 @@ common {
 			bluetooth_state: HARDWARE_NORMAL,
 			cellular_modem_state: HARDWARE_NORMAL
 			working_sims: 1
-			sim_state: BROKEN
+			sim_state: WRONG_CONFIG
 			starfish_state: BROKEN
 			wificell: true
 			router_802_11ax: true
@@ -783,7 +787,9 @@ common {
 			carrier: CARRIER_INVALID
 			detachablebase: false
 			fingerprint: false
+			fingerprint_board: "test_fingerprint_board"
 			fingerprint_mcu: "test_fingerprint_mcu"
+			fingerprint_sensor: "test_fingerprint_sensor"
 			flashrom: false
 			gpu_family: ""
 			gpu_id: "test_gpu_id"

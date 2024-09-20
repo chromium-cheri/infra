@@ -645,6 +645,10 @@ message Cellular {
     string own_number = 5;
     // The state of the cellular network connection.
     State state = 6;
+    // The ICCID detected during repair.
+    string detected_iccid = 7;
+    // The OwnNumber detected during repair.
+    string detected_own_number = 8;
 
     // The allowed cellular connection states as reported by the modem.
     enum State {
@@ -658,6 +662,8 @@ message Cellular {
       NO_NETWORK = 3;
       // The device is registered with a network provider, and data connections and messaging may be available for use.
       WORKING = 4;
+      // The configuration in UFS doesn't match what is on the SIM or is incomplete.
+      WRONG_CONFIG = 5;
     }
   }
 
@@ -799,6 +805,18 @@ message FirmwareInfo {
   string ap_target = 2;
 }
 
+// Fingerprint holds info about the fingerprint hw on the dut.
+message Fingerprint {
+  // Fingerprint Board
+  string board = 1;
+
+  // Fingerprint MCU
+  string mcu = 2;
+
+  // Fingerprint Sensor
+  string sensor = 3;
+}
+
 // AMTManager holds info about AMT management on the DUT.
 message AMTManager {
   // Hostname for the AMT management port.
@@ -816,6 +834,9 @@ message AMTManager {
   }
 
   State state = 2;
+
+  // Connect to AMT on port 16993 with TLS enabled.
+  bool use_tls = 3;
 }
 
 // Camera holds info about camera of the DUT
@@ -825,9 +846,11 @@ message Camera {
 }
 
 // Chrome OS specific DUT details
-// NEXT TAG: 37
+// NEXT TAG: 39
 message ChromeOS {
-  reserved 1;
+  // Is OS based on Android.
+  // If not then based on Chrome.
+  bool is_android_based = 1;
   // Board name of the DUT.
   string board = 2;
   // Model name of the DUT.
@@ -955,8 +978,8 @@ message ChromeOS {
   // Camera info
   Camera camera = 35;
 
-  // Fingerprint MCU
-  string fingerprint_mcu = 36;
+  // Fingerprint
+  Fingerprint fingerprint = 36;
 }
 
 // TestbedCapability specifies whether the testbed can execute certain tests.
@@ -1023,4 +1046,17 @@ message CallServodRequest {
 message CallServodResponse {
   chromiumos.config.api.test.xmlrpc.Value value = 1;
   bool fault = 2;
+}
+
+// RepairRequest describes different repair-requests.
+enum RepairRequest {
+	REPAIR_REQUEST_UNKNOWN = 0;
+  // Request to re-provision DUT.
+  REPAIR_REQUEST_PROVISION = 1;
+  // Request to reimage DUT by USB-key.
+  REPAIR_REQUEST_REIMAGE_BY_USBKEY = 2;
+  // Request to re-download image to USB-key.
+  REPAIR_REQUEST_UPDATE_USBKEY_IMAGE = 3;
+  // Request to re-flash firmware of the DUT.
+  REPAIR_REQUEST_REFLASH_FW = 4;
 }
