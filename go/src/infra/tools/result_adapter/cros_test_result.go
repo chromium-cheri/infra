@@ -229,6 +229,7 @@ func genTestResultTags(ctx context.Context, testRun *artifactpb.TestRun, testInv
 				tags = AppendTags(tags, "image", buildName)
 				tags = AppendTags(tags, "build", strings.Split(buildName, "/")[1])
 				tags = AppendTags(tags, "board", buildInfo.GetBoard())
+				tags = AppendTags(tags, "board_type", buildInfo.GetBoardType())
 
 				tags = configBuildMetaDataTags(tags, buildInfo.GetBuildMetadata())
 			}
