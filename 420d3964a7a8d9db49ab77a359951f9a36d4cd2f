@@ -16,6 +16,24 @@
       "message": "The snapshot is purely for analytics? Does it serve other loads?",
       "revId": "420d3964a7a8d9db49ab77a359951f9a36d4cd2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e465c693_a0862bfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-09-20T20:18:55Z",
+      "side": 1,
+      "message": "None that I know of. It was originally mean to be a part of database recovery system. But we never followed through on it",
+      "parentUuid": "f76dd771_16a973c3",
+      "revId": "420d3964a7a8d9db49ab77a359951f9a36d4cd2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
