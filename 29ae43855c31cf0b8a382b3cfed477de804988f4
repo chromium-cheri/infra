@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9891189d_44be5e16",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-21T00:05:12Z",
+      "side": 1,
+      "message": "\u003e \"Disbale\" is a possible misspelling of \"Disable\".\n\nPlease fix.",
+      "parentUuid": "388c4c7f_dbfb09ef",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "29ae43855c31cf0b8a382b3cfed477de804988f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d751de4_1ff74182",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-21T00:05:12Z",
+      "side": 1,
+      "message": "\u003e \"prepartion\" is a possible misspelling of \"preparation\".\n\nPlease fix.",
+      "parentUuid": "a268ce6a_c6cf7a14",
+      "range": {
+        "startLine": 47,
+        "startChar": 32,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "29ae43855c31cf0b8a382b3cfed477de804988f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
