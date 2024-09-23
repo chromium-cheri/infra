@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca2b0ee7_95240e08",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-09-23T00:25:11Z",
+      "side": 1,
+      "message": "nit: add comments to explain the logic behind the scene why these two labels matter.",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 47
+      },
+      "revId": "ae9cf9744ca682abd4711461cae2209afe50736d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
