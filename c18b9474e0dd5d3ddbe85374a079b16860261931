@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca022db_c74ebe25",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-09-23T00:28:20Z",
+      "side": 1,
+      "message": "You can use `buildInfo.BoardType` directly since the `buildInfo` is not nil here. \n\nIt\u0027s also fine to refactor a few other lines within the if block.",
+      "range": {
+        "startLine": 232,
+        "startChar": 52,
+        "endLine": 232,
+        "endChar": 66
+      },
+      "revId": "c18b9474e0dd5d3ddbe85374a079b16860261931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
