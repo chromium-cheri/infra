@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3939b0c5_8fe16e21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204579
+      },
+      "writtenOn": "2024-09-23T17:42:10Z",
+      "side": 1,
+      "message": "LGTM, maybe there\u0027s another arch_mapping for Mac arm64? It seems that mac arm64 works with \"sourceOrPrebuilt\". I tried to use your arch_mapping variables with the sourceOrPrebuilt, but that didn\u0027t work.",
+      "revId": "5df3592e705515c6a44e346185f8924402e47fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
