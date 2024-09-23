@@ -8657,6 +8657,18 @@ wheel: <
 
 * *universal*
 
+### 24.2.1
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/pyopenssl-py2_py3"
+  version: "version:24.2.1"
+>
+```
+
+
+* *universal*
+
 ## **pyparsing**
 
 ### 2.2.0
