@@ -22,6 +22,41 @@
       },
       "revId": "ae9cf9744ca682abd4711461cae2209afe50736d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34039917_c75c244f",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-09-23T20:51:44Z",
+      "side": 1,
+      "message": "nit: default to HW and remove the else",
+      "fixSuggestions": [
+        {
+          "fixId": "04c0eccb_07a52949",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+              "range": {
+                "startLine": 260,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "\tif labelPool \u003d\u003d \"vm_pool\" || role \u003d\u003d \"vmlab\" || role \u003d\u003d \"vm\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae9cf9744ca682abd4711461cae2209afe50736d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
