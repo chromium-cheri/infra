@@ -493,6 +493,9 @@ SPECS.update({
                 'mac-arm64-py3.11',
                 'mac-x64-py3.8',
                 'mac-x64-py3.11',
+                'manylinux-x64-py3.8',
+                'linux-arm64-py3.8',
+                'linux-arm64-py3.11',
                 'windows-x64-py3.8',
                 'windows-x64-py3.11',
                 'windows-x86-py3.8',
@@ -509,12 +512,16 @@ SPECS.update({
                         'cffi',
                         '1.15.1',
                         packaged=(),
-                        pyversions=['py2', 'py3'],
+                        pyversions=['py3'],
                         tpp_libs_cb=_CffiTppLibs,
                         patch_version='chromium.2',
                     )
                 ],
             ),
+            tpp_libs_cb=lambda w: [
+                TppLib('infra/3pp/static_libs/openssl',
+                       'version:2@1.1.1t.chromium.2')
+            ],
         ),
         SourceOrPrebuilt(
             'debugpy',
