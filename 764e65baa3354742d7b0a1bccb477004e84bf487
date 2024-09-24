@@ -16,6 +16,111 @@
       "message": "I\u0027m not doing anything here with the \"existing kzip\" path, since it\u0027s a bit harder to handle. Do you think we should?",
       "revId": "764e65baa3354742d7b0a1bccb477004e84bf487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69bbbbb7_25e1ff6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-09-24T18:19:14Z",
+      "side": 1,
+      "message": "\"Existing kzips\" pretty much means \"java kzip created from compile\" here since that\u0027s the only kzip we feed into package_index. I think it\u0027d be good to have since it goes into the final kzip, but we can handle it in a followup CL.\n\nyou could also consider modifying `kzipEntry` to include extra info for stats and do your processing here: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cmd/package_index/kzip.go;l\u003d362-371?q\u003d%22for%20entry%20:%3D%20range%20kzipEntryChannel%20%7B%22\u0026ss\u003dchromium\n\nall files that get written to the kzip (CUs and data files) go through the `kzipEntryChannel` so this could handle \"existing kzip\" units too",
+      "parentUuid": "b47f02ff_f349bfa1",
+      "revId": "764e65baa3354742d7b0a1bccb477004e84bf487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b36b25d6_95e357f1",
+        "filename": "go/src/infra/cmd/package_index/indexpack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-09-24T18:19:14Z",
+      "side": 1,
+      "message": "nit: maybe rename to statsMu for clarity?",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "facdc7bf_863c9a0f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/package_index/indexpack.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\tstatsMu sync.Mutex\n"
+            }
+          ]
+        }
+      ],
+      "revId": "764e65baa3354742d7b0a1bccb477004e84bf487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a315e8d_a8189a22",
+        "filename": "go/src/infra/cmd/package_index/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-09-24T18:19:14Z",
+      "side": 1,
+      "message": "I think it\u0027d be useful to print the # of required_inputs and # of sources instead of # files. those fields are what kythe looks at to validate issues, e.g. http://b/365654198",
+      "range": {
+        "startLine": 221,
+        "startChar": 46,
+        "endLine": 221,
+        "endChar": 52
+      },
+      "revId": "764e65baa3354742d7b0a1bccb477004e84bf487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d25bc66_faf1993f",
+        "filename": "go/src/infra/cmd/package_index/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-09-24T18:19:14Z",
+      "side": 1,
+      "message": "worth doing a logging.Warningf here?",
+      "range": {
+        "startLine": 231,
+        "startChar": 1,
+        "endLine": 231,
+        "endChar": 2
+      },
+      "revId": "764e65baa3354742d7b0a1bccb477004e84bf487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
