@@ -266,6 +266,20 @@ func (ip *indexPack) unitFileToKzipEntry(ctx context.Context,
 		}
 		kzipEntryChannel <- entry
 		logging.Debugf(ctx, "Writing compilation unit file %s", entry.path)
+
+		ip.mu.Lock()
+		ls, present := ip.stats[unitProto.VName.Language]
+		ls.numCompilationUnits++
+		if ls.filenames == nil {
+			ls.filenames = make(map[string]bool)
+		}
+		for _, f := range unitProto.GetSourceFile() {
+			ls.filenames[f] = true
+		}
+		if !present {
+			ip.stats[unitProto.VName.Language] = ls
+		}
+		ip.mu.Unlock()
 	}
 
 	return nil
