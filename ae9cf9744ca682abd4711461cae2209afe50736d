@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d0a1f58_f1a10132",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-09-24T17:27:31Z",
+      "side": 1,
+      "message": "Done. Removed the \"vm_pool\" condition since it is only needed for historical data",
+      "parentUuid": "ca2b0ee7_95240e08",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 47
+      },
+      "revId": "ae9cf9744ca682abd4711461cae2209afe50736d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34039917_c75c244f",
@@ -55,6 +79,24 @@
           ]
         }
       ],
+      "revId": "ae9cf9744ca682abd4711461cae2209afe50736d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f8bcda_8aec6a7d",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-09-24T17:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34039917_c75c244f",
       "revId": "ae9cf9744ca682abd4711461cae2209afe50736d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
