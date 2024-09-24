@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7846d8f4_37e53882",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-09-24T20:32:45Z",
+      "side": 1,
+      "message": "always making a new client? how many calls are we making a CTP? A few? if so no biggie. But if lots of calls probably want to re-use the client",
+      "range": {
+        "startLine": 37,
+        "startChar": 23,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "0c844ed1981e53769f8dec99aceab868838af1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e00f67_6a671a84",
+        "filename": "go/src/infra/cros/cmd/ctpv2/data/test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-09-24T20:32:45Z",
+      "side": 1,
+      "message": "please slap a warning/note on this. I plan to change this _soon_ to help with the module issue.",
+      "range": {
+        "startLine": 59,
+        "startChar": 52,
+        "endLine": 59,
+        "endChar": 65
+      },
+      "revId": "0c844ed1981e53769f8dec99aceab868838af1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3086170_9afcb7ca",
+        "filename": "go/src/infra/cros/cmd/ctpv2/executions/build_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-09-24T20:32:45Z",
+      "side": 1,
+      "message": "method this for better abstraction and readability",
+      "range": {
+        "startLine": 238,
+        "startChar": 19,
+        "endLine": 238,
+        "endChar": 108
+      },
+      "revId": "0c844ed1981e53769f8dec99aceab868838af1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "197566bc_78f39394",
+        "filename": "go/src/infra/cros/cmd/ctpv2/executions/build_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-09-24T20:32:45Z",
+      "side": 1,
+      "message": "nit abstract",
+      "range": {
+        "startLine": 241,
+        "startChar": 96,
+        "endLine": 241,
+        "endChar": 189
+      },
+      "revId": "0c844ed1981e53769f8dec99aceab868838af1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
