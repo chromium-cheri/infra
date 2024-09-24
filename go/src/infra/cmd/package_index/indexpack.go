@@ -6,7 +6,15 @@ package main
 
 import (
 	"context"
+	"sync"
 )
+
+type indexPackLanguageStats struct {
+	numCompilationUnits int
+	// Store the following in maps so they will be deduped.
+	requiredInputs map[string]bool
+	sourceFiles    map[string]bool
+}
 
 // indexPack contains the information necessary to assemble the kzip.
 type indexPack struct {
@@ -37,6 +45,12 @@ type indexPack struct {
 
 	// Used for logging.
 	ctx context.Context
+
+	// Accumulated stats about ths IndexPack, keyed by language.
+	stats map[string]indexPackLanguageStats
+
+	// Protects access to stats maps.
+	statsMu sync.Mutex
 }
 
 // newIndexPack initializes a new indexPack struct.
@@ -54,6 +68,7 @@ func newIndexPack(ctx context.Context, outputFile, rootPath, outDir, compDBPath,
 		buildConfig:           buildConfig,
 		clangTargetArch:       clangTargetArch,
 		ctx:                   ctx,
+		stats:                 make(map[string]indexPackLanguageStats),
 	}
 	ip.hashMaps = NewFileHashMap()
 	return ip
