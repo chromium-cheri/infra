@@ -3,6 +3,64 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fdf5f93_7d57832b",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/constants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-09-24T20:36:38Z",
+      "side": 1,
+      "message": "I\u0027d recommend using a Time constant for this. Looks like RFC3339 to me.\n\nhttps://pkg.go.dev/time#pkg-constants",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "61ba39aa_f0b044dc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/constants.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "\tATPSupportedTimeFormat                 \u003d time.RFC3339\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0c844ed1981e53769f8dec99aceab868838af1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31cb5f44_c485d8c3",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-09-24T20:36:38Z",
+      "side": 1,
+      "message": "Will only one message per run ever need to be published? Creating a client connection is considered an \"admin task\" by pub/sub and is hard capped at 100/s or 6000/min. At scale this can get hit surprisingly easy. I would recommend reusing the client and only cancelling once the builder is done. \n\nDocs:\nhttps://screenshot.googleplex.com/5vJskdoEpj26d6H\nhttp://cloud/pubsub/quotas",
+      "revId": "0c844ed1981e53769f8dec99aceab868838af1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7846d8f4_37e53882",
         "filename": "go/src/infra/cros/cmd/common_lib/common/pubsub.go",
         "patchSetId": 1
@@ -20,6 +78,23 @@
         "endLine": 37,
         "endChar": 32
       },
+      "revId": "0c844ed1981e53769f8dec99aceab868838af1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "979d2f09_12f74fa9",
+        "filename": "go/src/infra/cros/cmd/ctpv2/data/test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-09-24T20:36:38Z",
+      "side": 1,
+      "message": "I may be misunderstanding topLevelError but is it not possible to have some tests finish before a top level error happens? SuiteLimits for example.",
       "revId": "0c844ed1981e53769f8dec99aceab868838af1d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -89,6 +164,47 @@
         "endLine": 241,
         "endChar": 189
       },
+      "revId": "0c844ed1981e53769f8dec99aceab868838af1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a45e43_242515ad",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-09-24T20:36:38Z",
+      "side": 1,
+      "message": "nit. This is a bit hard to read. Can you just have 3 +\u003d statements instead?",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 196
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3f680849_8171ab00",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "\t\ttotalTestCount +\u003d currTestCount\n\t\ttotalFailedTestCount +\u003d currFailedTestCount\n\t\ttotalFailedTestRunCount +\u003d currFailedTestRunCount\n"
+            }
+          ]
+        }
+      ],
       "revId": "0c844ed1981e53769f8dec99aceab868838af1d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
