@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b0429b_79b7f46f",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-09-24T23:01:42Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "5f0df85a_0aab34cc",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 0
+      },
+      "revId": "db67b8861e7c459203971a8ebe94d2954608959b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8b35e45_eaf82c55",
@@ -66,6 +90,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45af3dd1_2c4b98c9",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-09-24T23:01:42Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b8b35e45_eaf82c55",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 0
+      },
+      "revId": "db67b8861e7c459203971a8ebe94d2954608959b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d61ddd6e_7869b207",
@@ -80,6 +128,30 @@
       "side": 1,
       "message": "\u003e S1002: should omit comparison to bool constant, can be simplified to `present`\n\nPlease fix.",
       "parentUuid": "ee4e15c4_9f16862a",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 0
+      },
+      "revId": "db67b8861e7c459203971a8ebe94d2954608959b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7934cbf_ec36c0ca",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-09-24T23:01:42Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d61ddd6e_7869b207",
       "range": {
         "startLine": 364,
         "startChar": 0,
