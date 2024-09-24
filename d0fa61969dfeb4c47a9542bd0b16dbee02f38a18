@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e964842_f104b8d5",
+        "filename": "go/src/infra/cmd/package_index/indexpack.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-09-24T22:17:58Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2c77fdfd_a5a95579",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/package_index/indexpack.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\t// Accumulated stats about the IndexPack, keyed by language.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d0fa61969dfeb4c47a9542bd0b16dbee02f38a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a18024_dc711acc",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2024-09-24T22:17:58Z",
+      "side": 1,
+      "message": "since we only update stats in the `range kzipEntryChannel` block, can we remove this and the `statsMu` field?",
+      "range": {
+        "startLine": 368,
+        "startChar": 1,
+        "endLine": 369,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "989576e6_2b87dfb4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/package_index/kzip.go",
+              "range": {
+                "startLine": 368,
+                "startChar": 0,
+                "endLine": 371,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d0fa61969dfeb4c47a9542bd0b16dbee02f38a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
