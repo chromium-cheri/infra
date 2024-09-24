@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ef7df49_b86c9fe7",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-24T22:01:35Z",
+      "side": 1,
+      "message": "Do we have `linux-arm64` or `windows-arm64` binaries? Do we have Linux arm64 or Windows arm64 infra bots?",
+      "range": {
+        "startLine": 110,
+        "startChar": 46,
+        "endLine": 110,
+        "endChar": 48
+      },
+      "revId": "71e4bce4f86cf970ee9f32f8200665944bec1339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
