@@ -16,6 +16,78 @@
       "message": "led testing:\n\nwithout fix: http://ci.chromium.org/b/8735883455371991761/infra\nwith fix: https://luci-milo.appspot.com/ui/p/chromeos/builders/test_runner.shadow/test_runner/b8735883506408890305/infra",
       "revId": "db67b8861e7c459203971a8ebe94d2954608959b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0df85a_0aab34cc",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-09-24T22:57:21Z",
+      "side": 1,
+      "message": "\u003e S1002: should omit comparison to bool constant, can be simplified to `present`\n\nPlease fix.",
+      "parentUuid": "266be26a_2101e935",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 0
+      },
+      "revId": "db67b8861e7c459203971a8ebe94d2954608959b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b35e45_eaf82c55",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-09-24T22:57:21Z",
+      "side": 1,
+      "message": "\u003e S1002: should omit comparison to bool constant, can be simplified to `present`\n\nPlease fix.",
+      "parentUuid": "acadff95_5258747d",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 0
+      },
+      "revId": "db67b8861e7c459203971a8ebe94d2954608959b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61ddd6e_7869b207",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-09-24T22:57:21Z",
+      "side": 1,
+      "message": "\u003e S1002: should omit comparison to bool constant, can be simplified to `present`\n\nPlease fix.",
+      "parentUuid": "ee4e15c4_9f16862a",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 0
+      },
+      "revId": "db67b8861e7c459203971a8ebe94d2954608959b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
