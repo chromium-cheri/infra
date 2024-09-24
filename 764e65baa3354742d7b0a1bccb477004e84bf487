@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5c2cdb_72da2f95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-09-24T21:48:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69bbbbb7_25e1ff6e",
+      "revId": "764e65baa3354742d7b0a1bccb477004e84bf487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b36b25d6_95e357f1",
@@ -73,6 +91,30 @@
           ]
         }
       ],
+      "revId": "764e65baa3354742d7b0a1bccb477004e84bf487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce36177d_403dfe4f",
+        "filename": "go/src/infra/cmd/package_index/indexpack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-09-24T21:48:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b36b25d6_95e357f1",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 3
+      },
       "revId": "764e65baa3354742d7b0a1bccb477004e84bf487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -124,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "596c077e_0f7ae51c",
+        "filename": "go/src/infra/cmd/package_index/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-09-24T21:48:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e347de58_ab8e213c",
+      "range": {
+        "startLine": 221,
+        "startChar": 46,
+        "endLine": 221,
+        "endChar": 52
+      },
+      "revId": "764e65baa3354742d7b0a1bccb477004e84bf487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d25bc66_faf1993f",
@@ -137,6 +203,30 @@
       "writtenOn": "2024-09-24T18:19:14Z",
       "side": 1,
       "message": "worth doing a logging.Warningf here?",
+      "range": {
+        "startLine": 231,
+        "startChar": 1,
+        "endLine": 231,
+        "endChar": 2
+      },
+      "revId": "764e65baa3354742d7b0a1bccb477004e84bf487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3adeb329_a0346cfe",
+        "filename": "go/src/infra/cmd/package_index/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-09-24T21:48:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d25bc66_faf1993f",
       "range": {
         "startLine": 231,
         "startChar": 1,
