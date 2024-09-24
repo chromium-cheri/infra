@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47f02ff_f349bfa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-09-24T15:33:28Z",
+      "side": 1,
+      "message": "I\u0027m not doing anything here with the \"existing kzip\" path, since it\u0027s a bit harder to handle. Do you think we should?",
+      "revId": "764e65baa3354742d7b0a1bccb477004e84bf487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
