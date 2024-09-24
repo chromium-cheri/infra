@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e347de58_ab8e213c",
+        "filename": "go/src/infra/cmd/package_index/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-09-24T19:13:29Z",
+      "side": 1,
+      "message": "What\u0027s the easiest way to dedup required_inputs? Do we need to compare the whole proto or just a specific field?",
+      "parentUuid": "4a315e8d_a8189a22",
+      "range": {
+        "startLine": 221,
+        "startChar": 46,
+        "endLine": 221,
+        "endChar": 52
+      },
+      "revId": "764e65baa3354742d7b0a1bccb477004e84bf487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d25bc66_faf1993f",
         "filename": "go/src/infra/cmd/package_index/main.go",
         "patchSetId": 3
