@@ -12,6 +12,8 @@ import (
 	"encoding/base64"
 	"fmt"
 	"log"
+	"strconv"
+	"strings"
 	"sync"
 
 	"cloud.google.com/go/bigquery"
@@ -231,6 +233,18 @@ func executeFiltersInLuciBuild(
 	executorCfg := configs.NewExecutorConfig(ctr, nil)
 	cmdCfg := configs.NewCommandConfig(executorCfg)
 
+	alStateInfo := &data.AlStateInfo{}
+	// TODO (azrahman:atp): change this when new field being populated from ATP is available
+	if req.IsAlRun && strings.Contains(strings.ToLower(req.GetSuiteRequest().GetTestSuite().GetName()), "atp") {
+		buildIdStr := strconv.FormatInt(buildState.Build().Id, 10)
+		// TODO (azrahman:atp): infer this from the new test job field; create a deep copy for current state
+		inputTestJob := &common.TestJobMessage{Id: buildIdStr, Runner: "CTP", TestJobState: "QUEUED", StartTimestamp: buildState.Build().CreateTime.AsTime().Format(common.ATPSupportedTimeFormat)}
+		testJobEventState := &common.TestJobEventMessage{TestJobId: buildIdStr, TestJob: inputTestJob, State: "QUEUED", Type: "STATE_CHANGED", ResultLinks: []string{"hello link", "this is crazy"}}
+		alStateInfo = &data.AlStateInfo{InputTestJob: inputTestJob, CurrentTestJob: inputTestJob, CurrentTestJobEvent: testJobEventState}
+	} else {
+		alStateInfo = nil
+	}
+
 	sk := &data.FilterStateKeeper{
 		CtpReq:             req,
 		Ctr:                ctr,
@@ -243,6 +257,7 @@ func executeFiltersInLuciBuild(
 		RequestKey:         reqKey,
 		DockerKeyFile:      dockerKeyFile,
 		CTPversion:         ctpVersion,
+		AlStateInfo:        alStateInfo,
 	}
 
 	nFilters := getTotalFilters(ctx, req, common.MakeDefaultFilters(ctx, req.GetSuiteRequest(), buildState.Build().Input.Experiments), common.DefaultKoffeeFilterNames)

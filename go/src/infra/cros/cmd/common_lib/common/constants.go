@@ -62,6 +62,7 @@ const (
 	OtherErrKey                            = "Other Error"
 	CTPBucket                              = "testplatform"
 	CTPBucketShadow                        = "testplatform.shadow"
+	ATPSupportedTimeFormat                 = "2006-01-02T15:04:05.000"
 	// SourceMetadataPath is the path in the build output directory that
 	// details the code sources compiled into the build. The path is
 	// specified relative to the root of the build output directory.
