@@ -16,6 +16,24 @@
       "message": "Add `OWNERS` file to `cft` directory.\n\n```\n# Do not inherit parents from top-level OWNERS\nset noparent\n\n# CrOS Infra Test Scheduling \u0026 Execution Team\ninclude chromiumos/owners:v1:/infra/OWNERS.tse\n\n# FTE Contributors\n```",
       "revId": "1a5bd137fa067be0d7f56100885233cff6c93c6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36cb6a28_e6da4794",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-09-24T17:37:01Z",
+      "side": 1,
+      "message": "unresolved",
+      "parentUuid": "fe681f25_d88f0d4e",
+      "revId": "1a5bd137fa067be0d7f56100885233cff6c93c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
