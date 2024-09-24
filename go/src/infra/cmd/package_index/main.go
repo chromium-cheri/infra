@@ -7,10 +7,12 @@ package main
 import (
 	"context"
 	"flag"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 	"sync"
+	"text/tabwriter"
 	"time"
 
 	"go.chromium.org/luci/common/data/stringset"
@@ -213,6 +215,20 @@ func main() {
 
 	// Write all data file and unit proto entries to kzip.
 	err = ip.writeToKzip(kzipEntryChannel)
+
+	// Print stats regardless of success.
+	tw := tabwriter.NewWriter(os.Stdout, 0, 0, 3, '-', tabwriter.AlignRight|tabwriter.Debug)
+	fmt.Fprintln(tw, "Language\tCompilationUnits\tFiles")
+	numUnits := 0
+	numFiles := 0
+	for l, st := range ip.stats {
+		nf := len(st.filenames)
+		fmt.Fprintf(tw, "%s\t%d\t%d\n", l, st.numCompilationUnits, nf)
+		numUnits += st.numCompilationUnits
+		numFiles += nf
+	}
+	fmt.Fprintf(tw, "Total\t%d\t%d\n", numUnits, numFiles)
+	_ = tw.Flush()
 	if err != nil {
 		panic(err)
 	}
