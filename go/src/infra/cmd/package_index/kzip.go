@@ -38,8 +38,10 @@ var corruptedCUSuffixes = []string{
 
 // kzipEntry stores the path to a file to be written in the kzip and its contents.
 type kzipEntry struct {
-	path    string
-	content []byte
+	path        string
+	content     []byte
+	cuLanguage  string   // The language, only set for compilation units.
+	cuFilenames []string // Files in the compilation unit.
 }
 
 // mergeExistingKzips iterates through files inside existingJavaKzipsPath
@@ -222,7 +224,7 @@ func (ip *indexPack) processExistingKzip(ctx context.Context, kzip string, kzipE
 			continue
 		}
 
-		kzipEntryChannel <- kzipEntry{filesDir + filepath.Base(file.Name), content}
+		kzipEntryChannel <- kzipEntry{filesDir + filepath.Base(file.Name), content, "", nil}
 		logging.Debugf(ctx, "Added %s from kzip", file.Name)
 
 		rc.Close()
@@ -313,7 +315,7 @@ func (ip *indexPack) dataFileToKzipEntry(ctx context.Context,
 			hashFname := filesDir + hash
 			logging.Debugf(ctx, "Including source file %s as %s for compilation", fname, hashFname)
 
-			kzipEntryChannel <- kzipEntry{hashFname, content}
+			kzipEntryChannel <- kzipEntry{hashFname, content, "", nil}
 		}
 	}
 
@@ -330,7 +332,7 @@ func indexedCompilationToKzipEntry(indexedCompilationProto *kpb.IndexedCompilati
 	}
 	hash := sha256.Sum256(content)
 	path := unitsDir + hex.EncodeToString(hash[:])
-	return kzipEntry{path, content}, nil
+	return kzipEntry{path, content, indexedCompilationProto.Unit.VName.Language, indexedCompilationProto.Unit.GetSourceFile()}, nil
 }
 
 // writeToKzip first creates the kzip file with the appropriate directory structure
@@ -358,6 +360,9 @@ func (ip *indexPack) writeToKzip(kzipEntryChannel <-chan kzipEntry) error {
 	}
 	defer w.Close()
 
+	ip.statsMu.Lock()
+	defer ip.statsMu.Unlock()
+
 	// Write kzip entries into kzip.
 	for entry := range kzipEntryChannel {
 		f, err := w.Create(entry.path)
@@ -367,6 +372,22 @@ func (ip *indexPack) writeToKzip(kzipEntryChannel <-chan kzipEntry) error {
 		_, err = f.Write(entry.content)
 		if err != nil {
 			return err
+		}
+
+		// Update stats.
+		if entry.cuLanguage == "" {
+			continue
+		}
+		ls, present := ip.stats[entry.cuLanguage]
+		ls.numCompilationUnits++
+		if ls.filenames == nil {
+			ls.filenames = make(map[string]bool)
+		}
+		for _, f := range entry.cuFilenames {
+			ls.filenames[f] = true
+		}
+		if !present {
+			ip.stats[entry.cuLanguage] = ls
 		}
 	}
 
