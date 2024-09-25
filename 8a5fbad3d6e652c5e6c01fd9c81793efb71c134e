@@ -51,6 +51,24 @@
       "parentUuid": "6f406a4c_3f0c8003",
       "revId": "8a5fbad3d6e652c5e6c01fd9c81793efb71c134e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc846197_01a5fe3e",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/amt_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-25T16:55:03Z",
+      "side": 1,
+      "message": "i am ok with merge.",
+      "parentUuid": "87a36e51_750e0068",
+      "revId": "8a5fbad3d6e652c5e6c01fd9c81793efb71c134e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
