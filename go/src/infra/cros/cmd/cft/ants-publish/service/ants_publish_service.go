@@ -8,6 +8,7 @@ package service
 import (
 	"context"
 	"fmt"
+	"log"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/config/go/test/api/metadata"
@@ -55,6 +56,7 @@ func NewAntsPublishService(req *api.PublishRequest) (*AntsPublishService, error)
 // UploadToAnts uploads test results to ResultDB.
 func (rps *AntsPublishService) UploadToAnts(ctx context.Context) error {
 	// TODO(srinivashegde): Implement this
+	log.Printf("Uploading to AnTS")
 	return nil
 }
 
