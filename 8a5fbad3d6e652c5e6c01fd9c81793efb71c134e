@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "818d53f5_1b17bbec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-25T16:18:10Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "8a5fbad3d6e652c5e6c01fd9c81793efb71c134e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f406a4c_3f0c8003",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/amt_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-25T16:18:10Z",
+      "side": 1,
+      "message": "nits: good to print client link for debug purpose.",
+      "revId": "8a5fbad3d6e652c5e6c01fd9c81793efb71c134e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
