@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd820b4_b18b26a1",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-09-25T07:47:33Z",
+      "side": 1,
+      "message": "@ukai@google.com Is there a better way to get the build start time in step.metrics.done without having to pass it to every call to it?\n\n(Marking as \"Resolved\" because I don\u0027t want to block this, but would be good to know, so that we could improve it later if you know a cleaner way.)",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 39
+      },
+      "revId": "8845b22bf035f4529b99c70fa74f3b1c1cb6c58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
