@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae47ad9_fce9162b",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-09-25T21:31:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "910fdfdb_f867ca23",
+      "revId": "a5289c49ed7dcdb670abce40bcd6d2aade6ab019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d30a2f44_d120be3a",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-25T19:25:21Z",
       "side": 1,
       "message": "Nit: Just have all the arguments on the their own line since you are putting one of them on its own line.",
+      "revId": "a5289c49ed7dcdb670abce40bcd6d2aade6ab019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7709108e_37376d80",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-09-25T21:31:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d30a2f44_d120be3a",
       "revId": "a5289c49ed7dcdb670abce40bcd6d2aade6ab019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
