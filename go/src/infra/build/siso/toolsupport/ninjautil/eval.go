@@ -1,0 +1,84 @@
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package ninjautil
+
+import (
+	"bytes"
+	"fmt"
+)
+
+type evalString struct {
+	// original string
+	v []byte
+
+	// number of escapes used in v.
+	esc int
+
+	// var references used in v.
+	varrefs []binding[*evalString]
+}
+
+// evalEnv is environment for evaluate.
+type evalEnv interface {
+	// lookupVar looks up var by name.
+	lookupVar([]byte) *evalString
+}
+
+type evalSetEnv interface {
+	evalEnv
+	setVar([]byte, *evalString)
+}
+
+// evaluate evaluates str in env.
+func evaluate(env evalEnv, buf *bytes.Buffer, val *evalString) ([]byte, error) {
+	if val == nil {
+		return nil, nil
+	}
+	if val.esc == 0 && len(val.varrefs) == 0 {
+		return val.v, nil
+	}
+	buf.Reset()
+	for i := 0; i < len(val.v); i++ {
+		if val.v[i] == '$' {
+			i++
+			if i == len(val.v) {
+				return nil, fmt.Errorf("invalid $-escape? %q", val.v)
+			}
+			switch val.v[i] {
+			case ' ', ':', '$', '\r', '\n': // escape
+				buf.WriteByte(val.v[i])
+				continue
+			}
+			var varname []byte
+			if val.v[i] == '{' {
+				j := bytes.IndexByte(val.v[i+1:], '}')
+				if j < 0 {
+					return nil, fmt.Errorf("unclosed ${ %q", val.v)
+				}
+				varname = val.v[i+1 : i+1+j]
+				i = i + 1 + j
+			} else if simpleVarnameChar.contains(val.v[i]) {
+				for j := 0; j < len(val.v[i:]); j++ {
+					if !simpleVarnameChar.contains(val.v[i+j]) {
+						varname = val.v[i : i+j]
+						i = i + j - 1
+						break
+					}
+				}
+
+			} else {
+				return nil, fmt.Errorf("invalid $-escape? %q", val.v)
+			}
+			if env == nil {
+				continue
+			}
+			v := env.lookupVar(varname)
+			evaluate(env, buf, v)
+			continue
+		}
+		buf.WriteByte(val.v[i])
+	}
+	return buf.Bytes(), nil
+}
