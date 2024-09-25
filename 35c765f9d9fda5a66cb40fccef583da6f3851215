@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a878c52_b991d4da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-25T17:02:58Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n\nPlease loop me in when you release this change to prod (after adding the v2 pubsub topic to all the projects code coverage supports), so I can discontinue Buildbucket v1 pubsub.",
+      "revId": "35c765f9d9fda5a66cb40fccef583da6f3851215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
