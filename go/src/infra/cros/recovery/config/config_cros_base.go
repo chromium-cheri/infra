@@ -4,6 +4,10 @@
 
 package config
 
+import (
+	"google.golang.org/protobuf/types/known/durationpb"
+)
+
 type basePlanType string
 
 const (
@@ -63,8 +67,23 @@ func crosBaseActions() map[string]*Action {
 			Dependencies: []string{
 				// Always first stop in case somethine left out from last run.
 				"Stop ADB container",
+				"Sleep 5 seconds",
 			},
 			ExecName: "ctr_start_adb_container",
+			ExecExtraArgs: []string{
+				"container_tag:otabekCLv3",
+				"artifact_dir:/tmp/adb-path",
+			},
+		},
+		"Sleep 5 seconds": {
+			ExecName: "sample_sleep",
+			ExecExtraArgs: []string{
+				"sleep:5",
+			},
+			ExecTimeout:            &durationpb.Duration{Seconds: 5},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Is not cloudbot": {
 			Docs: []string{
