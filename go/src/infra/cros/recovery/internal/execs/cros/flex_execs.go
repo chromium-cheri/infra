@@ -38,8 +38,9 @@ func getFlexAMTClient(info *execs.ExecInfo) (*amt.AMTClient, error) {
 	if hostname == "" {
 		return nil, errors.Reason("flex get AMT client: hostname is empty").Err()
 	}
+	useTLS := dut.GetChromeos().GetAmtManager().GetUseTls()
 	// b/353671548: Store the AMT password somewhere else.
-	return amt.NewAMTClient(hostname, "admin", "P@ssword1"), nil
+	return amt.NewAMTClient(hostname, "admin", "P@ssword1", useTLS), nil
 }
 
 // flexAMTKnownExec checks if AMT management details are present for the DUT.
