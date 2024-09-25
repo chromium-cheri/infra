@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66737c93_49bb8fcb",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-09-25T19:58:45Z",
+      "side": 1,
+      "message": "Made this %q in PS 3 because some skipped modules have less consistent module paths, so it helps to be able to clearly see where it starts and ends.",
+      "range": {
+        "startLine": 405,
+        "startChar": 61,
+        "endLine": 405,
+        "endChar": 63
+      },
+      "revId": "45d2f88e0643e8a68293d04e2d4a77d662067bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
