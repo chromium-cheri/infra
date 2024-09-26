@@ -6,6 +6,7 @@ package ninjautil
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -15,71 +16,181 @@ import (
 )
 
 func TestParser_Empty(t *testing.T) {
+	ctx := context.Background()
+	dir := t.TempDir()
+	err := os.WriteFile(filepath.Join(dir, "input"), nil, 0644)
+	if err != nil {
+		t.Fatal(err)
+	}
+
 	state := NewState()
 	p := NewManifestParser(state)
-	_, err := p.parse(context.Background(), &lexer{fname: "input"})
+	p.SetWd(dir)
+	err = p.Load(ctx, "input")
 	if err != nil {
-		t.Errorf("parse %v", err)
+		t.Errorf("Load %v", err)
 	}
 }
 
 func TestParser_Rules(t *testing.T) {
-	state := NewState()
-	p := NewManifestParser(state)
-	_, err := p.parse(context.Background(),
-		&lexer{
-			fname: "input",
-			buf: []byte(`rule cat
+	ctx := context.Background()
+	dir := t.TempDir()
+	err := os.WriteFile(filepath.Join(dir, "input"), []byte(`
+rule cat
   command = cat $in > $out
 rule date
   command = date > $out
 build result: cat in_1.cc in-2.O
-`),
-		})
+`), 0644)
 	if err != nil {
-		t.Errorf("parse %v", err)
-	}
-	rule, ok := p.rules.rules["cat"]
-	if !ok {
-		t.Errorf("missing cat rule %v", p.rules.rules)
-	}
-	if rule.Name() != "cat" {
-		t.Errorf("rule.Name=%q; want=%q", rule.Name(), "cat")
-	}
-	cmd, ok := rule.Binding("command")
-	if !ok {
-		t.Errorf("rule cat missing command")
-	}
-	want := "[cat ][$in][ > ][$out]"
-	if cmd.String() != want {
-		t.Errorf("rule cat command=%q; want=%q", cmd, want)
-	}
-	rule, ok = p.rules.rules["date"]
-	if !ok {
-		t.Errorf("missing date rule %v", p.rules.rules)
-	}
-	if rule.Name() != "date" {
-		t.Errorf("rule.Name=%q; want=%q", rule.Name(), "date")
+		t.Fatal(err)
 	}
 
+	state := NewState()
+	p := NewManifestParser(state)
+	p.SetWd(dir)
+	err = p.Load(ctx, "input")
+	if err != nil {
+		t.Fatalf("Load %v", err)
+	}
+	node, ok := state.LookupNodeByPath("result")
+	if !ok {
+		t.Fatalf("missing result")
+	}
+	edge, ok := node.InEdge()
+	if !ok {
+		t.Fatalf("no inEdge for result")
+	}
+	if edge.RuleName() != "cat" {
+		t.Errorf("RuleName=%q; want=%q", edge.RuleName(), "cat")
+	}
+	cmd := edge.RawBinding("command")
+	want := "cat $in > $out"
+	if cmd != want {
+		t.Errorf("rule cat command=%q; want=%q", cmd, want)
+	}
+}
+
+func TestParser_EscapedPath(t *testing.T) {
+	ctx := context.Background()
+	dir := t.TempDir()
+	err := os.WriteFile(filepath.Join(dir, "build.ninja"), []byte(`
+rule echo
+  command = echo $in > $out
+build $:all: phony out
+build out: echo foo$ bar $
+ bar$:baz
+`), 0644)
+	state := NewState()
+	p := NewManifestParser(state)
+	p.SetWd(dir)
+	err = p.Load(ctx, "build.ninja")
+	if err != nil {
+		t.Fatalf("Load %v", err)
+	}
+	node, ok := state.LookupNodeByPath(":all")
+	if !ok {
+		t.Fatalf("missing :all")
+	}
+	edge, ok := node.InEdge()
+	if !ok {
+		t.Fatalf("no inEdge for :all")
+	}
+	if edge.RuleName() != "phony" {
+		t.Errorf("RuleName=%q; want=%q", edge.RuleName(), "phony")
+	}
+	ins := edge.Inputs()
+	if len(ins) != 1 {
+		t.Fatalf("ins=%d; want=1", len(ins))
+	}
+	if ins[0].Path() != "out" {
+		t.Errorf("ins[0]=%q; want=%q", ins[0].Path(), "out")
+	}
+	edge, ok = ins[0].InEdge()
+	if !ok {
+		t.Fatalf("no inEdge for %q", ins[0].Path())
+	}
+	if edge.RuleName() != "echo" {
+		t.Errorf("RuleName=%q; want=%q", edge.RuleName(), "echo")
+	}
+	ins = edge.Inputs()
+	if len(ins) != 2 {
+		t.Fatalf("ins=%d; want=2", len(ins))
+	}
+	if ins[0].Path() != "foo bar" {
+		t.Errorf("ins[0]=%q; want=%q", ins[0].Path(), "foo bar")
+	}
+	if ins[1].Path() != "bar:baz" {
+		t.Errorf("ins[1]=%q; want=%q", ins[1].Path(), "bar:baz")
+	}
+}
+
+func TestParser_Binding(t *testing.T) {
+	ctx := context.Background()
+	dir := t.TempDir()
+	err := os.WriteFile(filepath.Join(dir, "build.ninja"), []byte(`
+rule gen_buildflags
+  rspfile = ${out}.rsp
+  rspcontent = -flags DCHECK_IS_CONFIGURABLE=false
+  command = python3 ../../build/write_buildflag_header.py --output ${out} --rulename //base$:debugging_buildflags --gen-dir gen --definitions ${rspfile}
+  restat = 1
+
+build gen/base/debug/debugging_buildflags.h $
+ : gen_buildflags $
+  | $
+    ../../build/write_buildflag_header.py
+`), 0644)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state := NewState()
+	p := NewManifestParser(state)
+	p.SetWd(dir)
+	err = p.Load(ctx, "build.ninja")
+	if err != nil {
+		t.Fatalf("Load %v", err)
+	}
+	node, ok := state.LookupNodeByPath("gen/base/debug/debugging_buildflags.h")
+	if !ok {
+		t.Fatalf("missing gen/base/debug/debugging_buildflags.h")
+	}
+	edge, ok := node.InEdge()
+	if !ok {
+		t.Fatalf("no inEdge for gen/base/debug/debugging_buildflags.h")
+	}
+	if edge.RuleName() != "gen_buildflags" {
+		t.Errorf("RuleName=%q; want=%q", edge.RuleName(), "gen_buildflags")
+	}
+	if got, want := edge.Binding("rspfile"), "gen/base/debug/debugging_buildflags.h.rsp"; got != want {
+		t.Errorf("rspfile=%q; want=%q", got, want)
+	}
+	if got, want := edge.Binding("rspcontent"), "-flags DCHECK_IS_CONFIGURABLE=false"; got != want {
+		t.Errorf("rspcontent=%q; want=%q", got, want)
+	}
+	if got, want := edge.Binding("command"), "python3 ../../build/write_buildflag_header.py --output gen/base/debug/debugging_buildflags.h --rulename //base:debugging_buildflags --gen-dir gen --definitions gen/base/debug/debugging_buildflags.h.rsp"; got != want {
+		t.Errorf("command=%q; want=%q", got, want)
+	}
 }
 
 func TestParser_Dupbuild_Error(t *testing.T) {
-	state := NewState()
-	p := NewManifestParser(state)
-	_, err := p.parse(context.Background(),
-		&lexer{
-			fname: "build.ninja",
-			buf: []byte(`
+	ctx := context.Background()
+	dir := t.TempDir()
+	err := os.WriteFile(filepath.Join(dir, "build.ninja"), []byte(`
 rule cat
   command = cat $in > $out
 build b: cat a
 build b: cat c
-`),
-		})
-	want := p.lexer.errorf("multiple rules generate b")
-	if err != want {
-		t.Errorf("p.parse() got: %v; want: %v", err, want)
+`), 0644)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state := NewState()
+	p := NewManifestParser(state)
+	p.SetWd(dir)
+	err = p.Load(ctx, "build.ninja")
+	var wantErr multipleRulesError
+	if !errors.As(err, &wantErr) {
+		t.Errorf("p.Load() got: %v; want: %v", err, wantErr)
 	}
 }
 
@@ -88,27 +199,15 @@ func TestParser_ConcurrentSubninja(t *testing.T) {
 	loaderConcurrency = 8
 	defer func() { loaderConcurrency = origLoaderConcurrency }()
 	ctx := context.Background()
+	dir := t.TempDir()
+
 	state := NewState()
 	p := NewManifestParser(state)
-	wd, err := os.Getwd()
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	dir := t.TempDir()
-	defer func() {
-		err = os.Chdir(wd)
-		if err != nil {
-			t.Fatal(err)
-		}
-	}()
-	err = os.Chdir(dir)
-	if err != nil {
-		t.Fatal(err)
-	}
+	p.SetWd(dir)
 
 	write := func(fname, content string) {
 		t.Helper()
+		fname = filepath.Join(dir, fname)
 		err := os.MkdirAll(filepath.Dir(fname), 0755)
 		if err != nil {
 			t.Fatal(err)
@@ -155,7 +254,7 @@ subninja %[1]s/i/build.ninja
 		write(fmt.Sprintf("%s/i/build.ninja", d), "")
 	}
 
-	err = p.Load(ctx, "build.ninja")
+	err := p.Load(ctx, "build.ninja")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -163,22 +262,22 @@ subninja %[1]s/i/build.ninja
 
 func TestParser_Validation(t *testing.T) {
 	ctx := context.Background()
-	state := NewState()
-	p := NewManifestParser(state)
-	_, err := p.parse(ctx,
-		&lexer{
-			fname: "input",
-			buf: []byte(`
+	dir := t.TempDir()
+	err := os.WriteFile(filepath.Join(dir, "input"), []byte(`
 rule cat
    command = cat $in > $out
 build foo: cat bar |@ baz baz2
-`),
-		})
+`), 0644)
 	if err != nil {
-		t.Errorf("parse %v", err)
+		t.Fatal(err)
 	}
-	p.state.nodes, p.state.paths = p.state.nodeMap.freeze(ctx)
-
+	state := NewState()
+	p := NewManifestParser(state)
+	p.SetWd(dir)
+	err = p.Load(ctx, "input")
+	if err != nil {
+		t.Errorf("Load %v", err)
+	}
 	node, ok := state.LookupNodeByPath("foo")
 	if !ok {
 		t.Fatalf("foo not found")
