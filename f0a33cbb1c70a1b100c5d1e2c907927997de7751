@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9160a6c_e8899545",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-26T06:20:37Z",
+      "side": 1,
+      "message": "not used, but copied from real use case.",
+      "parentUuid": "e0d9e6b5_531f6554",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 38
+      },
+      "revId": "f0a33cbb1c70a1b100c5d1e2c907927997de7751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cb16b02_3c30554e",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Then this coveres all cases in `TestParser_Binding_flags`?",
       "parentUuid": "991b3112_e96389aa",
+      "range": {
+        "startLine": 281,
+        "startChar": 25,
+        "endLine": 281,
+        "endChar": 33
+      },
+      "revId": "f0a33cbb1c70a1b100c5d1e2c907927997de7751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ba0a7d_718eb623",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-26T06:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "603d903c_5d2d3cf5",
       "range": {
         "startLine": 281,
         "startChar": 25,
