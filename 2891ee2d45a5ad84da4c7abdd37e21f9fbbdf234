@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31e6f7ef_04ff16f2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-26T18:34:07Z",
+      "side": 1,
+      "message": "Unfortunately, there have been fingerprint duts where the board retrieved from `cros_config` does not match the mcu and sensor. Rather than create a tast test which may not run on every dut, we can find the mismatched duts here.",
+      "parentUuid": "7075c5ba_b1b1edb1",
+      "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3eea3a7_4f1d9aa8",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-23T16:44:55Z",
       "side": 1,
       "message": "please add doc to explain data representation.",
+      "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b932434a_b8274c1b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-26T18:34:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3eea3a7_4f1d9aa8",
       "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -76,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e88fb8f_a531b8f3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-26T18:34:07Z",
+      "side": 1,
+      "message": "if we exit out after failing to find cros.Fingerprint, we will not find duts where cros_config shows no fingerprint, but an fpmcu+sensor exists.",
+      "parentUuid": "b8efdae3_963f46d5",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd7dff76_426b59af",
@@ -113,6 +173,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/recovery/internal/execs/cros` to fix this.\n\nPlease fix.",
       "parentUuid": "1c143dfb_4af7ceab",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc9ae410_baafb376",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-26T18:34:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a10e8f94_df4b0ba3",
       "range": {
         "startLine": 60,
         "startChar": 0,
