@@ -34,6 +34,24 @@
       ],
       "revId": "56760637c9fbf6883e2edccace36666173abc513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65fed2d_9647937f",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_base.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-26T17:21:52Z",
+      "side": 1,
+      "message": "usually stop command hold till container stopped. that was done only for testing and did not effected anything. removed.",
+      "parentUuid": "3100fb7f_c3373687",
+      "revId": "56760637c9fbf6883e2edccace36666173abc513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
