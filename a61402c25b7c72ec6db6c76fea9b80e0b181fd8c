@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e67cc9_886eab46",
+        "filename": "go/src/infra/build/siso/webui/_steps.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-26T06:19:50Z",
+      "side": 1,
+      "message": "Is it possible to use color names, instead of RGB values?\nhttps://developer.mozilla.org/en-US/docs/Web/CSS/named-color",
+      "range": {
+        "startLine": 170,
+        "startChar": 29,
+        "endLine": 170,
+        "endChar": 45
+      },
+      "revId": "a61402c25b7c72ec6db6c76fea9b80e0b181fd8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
