@@ -16,6 +16,30 @@
       "message": "When testing, I noticed that errors are \"forgiven\" for this action:\n\n```\nAction \"Collect fingerprint\": fail. Error: run action \"Collect fingerprint\" exec: run exec \"cros_collect_fingerprint\" with timeout 1m0s: collect fingerprint_sensor: runner: command \"ectool --name\u003dcros_fp fpinfo\" completed with exit code 1\n2024-09-26T13:49:12:00 DEBUG|             engine.go:302|       Action \"Collect fingerprint\": error ignored as action is allowed to fail.\n2024-09-26T13:49:14:00 DEBUG|             engine.go:196|       Action \"Collect fingerprint\": finished with error run action \"Collect fingerprint\": run action \"Collect fingerprint\" exec: run exec \"cros_collect_fingerprint\" with timeout 1m0s: collect fingerprint_sensor: runner: command \"ectool --name\u003dcros_fp fpinfo\" completed with exit code 1.\n```\n\nWill this error flag the device for further inspection? Where will this error ultimately appear?",
       "revId": "adb15670b07f6f04ce9317bdf8d4cd7bf2da9821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f3ca7a_408d3b9b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2024-09-26T20:19:12Z",
+      "side": 1,
+      "message": "\u003e ST1003: const fpcVendorId should be fpcVendorID\n\nPlease fix.",
+      "parentUuid": "398a33ef_458e94a2",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "adb15670b07f6f04ce9317bdf8d4cd7bf2da9821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
