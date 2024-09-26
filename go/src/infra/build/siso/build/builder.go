@@ -39,6 +39,7 @@ import (
 	"infra/build/siso/hashfs/osfs"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/iometrics"
+	"infra/build/siso/o11y/monitoring"
 	sisopprof "infra/build/siso/o11y/pprof"
 	"infra/build/siso/o11y/resultstore"
 	"infra/build/siso/o11y/trace"
@@ -796,6 +797,30 @@ func (b *Builder) recordMetrics(ctx context.Context, m StepMetric) {
 		return
 	}
 	fmt.Fprintf(b.metricsJSONWriter, "%s\n", mb)
+}
+
+func (b *Builder) recordCloudMonitoringActionMetrics(ctx context.Context, step *Step) {
+	// TODO: Upload action metrics even when it didn't complete due to interrupt, timeout, RBE error, local error.
+	ar, cached := step.cmd.ActionResult()
+	exitCode := ar.GetExitCode()
+	// Use the same status values with CommandResultStatus in remote-apis-sdks to
+	// be aligned with Reclient.
+	// https://github.com/bazelbuild/remote-apis-sdks/blob/f4821a2a072c44f9af83002cf7a272fff8223fa3/go/api/command/command.proto#L172
+	var status string
+	switch {
+	case cached:
+		status = "CACHE_HIT"
+	case exitCode != 0:
+		status = "NON_ZERO_EXIT"
+	case exitCode == 0:
+		status = "SUCCESS"
+	}
+	m := monitoring.ActionMetrics{
+		Latency:  float64(step.metrics.Duration) / 1e6,
+		ExitCode: exitCode,
+		Status:   status,
+	}
+	monitoring.ExportActionMetrics(ctx, m)
 }
 
 func (b *Builder) recordNinjaLogs(ctx context.Context, s *Step) {
