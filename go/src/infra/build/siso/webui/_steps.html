@@ -166,8 +166,22 @@ found in the LICENSE file. */}}
         <td>
           <svg height="20" class="step-timeline-bar">
             <rect x="{{divIntervalsScaled .Ready $buildDuration 100}}%" y="0"
+                width="{{divIntervalsScaled .Start $buildDuration 100}}%" height="20"
+                class="waiting-scheduler" />
+            <rect x="{{divIntervalsScaled (addIntervals .Ready .Start) $buildDuration 100}}%" y="0"
                 width="{{divIntervalsScaled .Duration $buildDuration 100}}%" height="20"
                 class="duration-interval" />
+            <rect x="{{divIntervalsScaled .ActionStartTime $buildDuration 100}}%" y="0"
+                width="{{divIntervalsScaled (subIntervals .ActionEndTime .ActionStartTime) $buildDuration 100}}%" height="20"
+                class="action-time" />
+            <rect x="{{divIntervalsScaled .ActionStartTime $buildDuration 100}}%" y="0"
+                width="{{divIntervalsScaled .RunTime $buildDuration 100}}%" height="20"
+                class="action-run-time" />
+            {{if .ExecStartTime}}
+            <rect x="{{divIntervalsScaled .ExecStartTime $buildDuration 100}}%" y="0"
+                width="{{divIntervalsScaled .ExecTime $buildDuration 100}}%" height="20"
+                style="fill: blueviolet" />
+            {{end}}
           </svg>
         </td>
       </tr>

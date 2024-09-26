@@ -439,7 +439,16 @@ td.remote-indicator {
     outline: 1px solid var(--md-sys-color-outline);
 }
 .step-timeline-bar .duration-interval {
-    fill: var(--md-sys-color-on-surface);
+    fill: rgb(48, 48, 48);
+}
+.step-timeline-bar .waiting-scheduler {
+    fill: rgb(50, 176, 73);
+}
+.step-timeline-bar .action-time {
+    fill: yellow;
+}
+.step-timeline-bar .action-run-time {
+    fill: rgb(223, 134, 30);
 }
 
 /* Individual step page. */
