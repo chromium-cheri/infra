@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0b110a_56d54ebf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-26T20:02:24Z",
+      "side": 1,
+      "message": "When testing, I noticed that errors are \"forgiven\" for this action:\n\n```\nAction \"Collect fingerprint\": fail. Error: run action \"Collect fingerprint\" exec: run exec \"cros_collect_fingerprint\" with timeout 1m0s: collect fingerprint_sensor: runner: command \"ectool --name\u003dcros_fp fpinfo\" completed with exit code 1\n2024-09-26T13:49:12:00 DEBUG|             engine.go:302|       Action \"Collect fingerprint\": error ignored as action is allowed to fail.\n2024-09-26T13:49:14:00 DEBUG|             engine.go:196|       Action \"Collect fingerprint\": finished with error run action \"Collect fingerprint\": run action \"Collect fingerprint\" exec: run exec \"cros_collect_fingerprint\" with timeout 1m0s: collect fingerprint_sensor: runner: command \"ectool --name\u003dcros_fp fpinfo\" completed with exit code 1.\n```\n\nWill this error flag the device for further inspection? Where will this error ultimately appear?",
+      "revId": "adb15670b07f6f04ce9317bdf8d4cd7bf2da9821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
