@@ -3,6 +3,87 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdf2b0e2_c9800b90",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2024-09-26T18:43:29Z",
+      "side": 1,
+      "message": "Rather than use `awk`, it would be nice to be able to parse out the fields directly. We do this in Tast: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/tast-tests/src/go.chromium.org/tast-tests/cros/remote/firmware/ectool.go;l\u003d46-59;drc\u003de9cc4d3e62d154a70fd38a63181c63fc31a0a604\n\nI\u0027m going to leave this AI suggested fix since it generated its own random `TODO`, which is hilarious.",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 89
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8610260b_59958f3f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+              "range": {
+                "startLine": 9,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "\t\"fmt\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "\tconst sensorCmd \u003d `ectool --name\u003dcros_fp fpinfo`\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "\tif !strings.Contains(sensor, \"Fingerprint sensor:\") {\n\t\treturn errors.Reason(\"collect fingerprint_sensor: no fingerprint sensor found\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "\tsensor \u003d strings.Split(sensor, \"Fingerprint sensor:\")[1]\n\tsensor \u003d strings.Split(sensor, \"\\n\")[0]\n\tsensor \u003d strings.TrimSpace(sensor)\n\t// Bit mask the last digit to be f to mask HWID.\n\tsensor \u003d sensor[:len(sensor)-1] + \"f\"\n\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "\treturn errors.Reason(\"Unexpected fingerprint hw/sw combo. Board: %s, Mcu:%s, Sensor: %s\", board, mcu, sensor).Err() // TODO(gregorynisbet): Add a test for this.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "30f26f040e9f813c917fd32f4923ccd3f433b9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91405bd1_59c38c5d",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
         "patchSetId": 5
