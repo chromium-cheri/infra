@@ -22,6 +22,30 @@
       },
       "revId": "f0a33cbb1c70a1b100c5d1e2c907927997de7751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97edcae7_149dd970",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-26T05:58:32Z",
+      "side": 1,
+      "message": "rule var can correctly look up var in file scope\ni.e. ${output_dir} etc in command.",
+      "parentUuid": "0cb16b02_3c30554e",
+      "range": {
+        "startLine": 281,
+        "startChar": 25,
+        "endLine": 281,
+        "endChar": 33
+      },
+      "revId": "f0a33cbb1c70a1b100c5d1e2c907927997de7751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
