@@ -26,6 +26,7 @@ import (
 
 	"cloud.google.com/go/logging"
 	"cloud.google.com/go/profiler"
+	"contrib.go.opencensus.io/exporter/stackdriver"
 	log "github.com/golang/glog"
 	"github.com/google/uuid"
 	"github.com/klauspost/cpuid/v2"
@@ -48,6 +49,7 @@ import (
 	"infra/build/siso/build/ninjabuild"
 	"infra/build/siso/hashfs"
 	"infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/monitoring"
 	"infra/build/siso/o11y/resultstore"
 	"infra/build/siso/o11y/trace"
 	"infra/build/siso/reapi"
@@ -143,6 +145,7 @@ type ninjaCmdRun struct {
 	enableResultstore  bool
 	// enableCPUProfiler bool
 	enableCloudProfiler      bool
+	enableCloudMonitoring    bool
 	cloudProfilerServiceName string
 	enableCloudTrace         bool
 	traceThreshold           time.Duration
@@ -544,9 +547,32 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 			spin.Stop(cerr)
 		}()
 	}
-
 	if c.enableCloudProfiler {
 		c.initCloudProfiler(ctx, projectID, credential)
+	}
+	if c.enableCloudMonitoring && c.reproxyAddr == "" {
+		// When using the builtin RBE client instead of Reclient, Siso sends metrics
+		// to Cloud monitoring. For now, keep using the same project, prefix etc with
+		// what Reclient uses, so that we can reuse the existing metrics pipeline and
+		// alerts.
+		// TODO: Migrate to the same projectID with RBE or chromium-build-stats.
+		monitoringProject := "chromium-reclient-metrics"
+		monitoringPrefix := "go.chromium.org"
+		// TODO: Support labels to upload LUCI project, bucket, builder etc.
+		e, err := c.initCloudMonitoring(ctx, monitoringProject, monitoringPrefix, projectID, credential)
+		defer func() {
+			spin.Start("finishing upload metrics to Cloud monitoring")
+			e.StopMetricsExporter()
+			e.Flush()
+			cerr := e.Close()
+			if cerr != nil {
+				clog.Warningf(ctx, "failed to close Cloud monitoring exporter: %v", cerr)
+			}
+			spin.Stop(cerr)
+		}()
+		if err != nil {
+			return stats, err
+		}
 	}
 	var traceExporter *trace.Exporter
 	if c.enableCloudTrace {
@@ -957,6 +983,7 @@ func (c *ninjaCmdRun) init() {
 	c.Flags.BoolVar(&c.enableCloudProfiler, "enable_cloud_profiler", false, "enable cloud profiler")
 	c.Flags.StringVar(&c.cloudProfilerServiceName, "cloud_profiler_service_name", "siso", "cloud profiler service name")
 	c.Flags.BoolVar(&c.enableCloudTrace, "enable_cloud_trace", false, "enable cloud trace")
+	c.Flags.BoolVar(&c.enableCloudMonitoring, "enable_cloud_monitoring", false, "enable cloud monitoring")
 
 	c.Flags.StringVar(&c.subtool, "t", "", "run a subtool (use '-t list' to list subtools)")
 	c.Flags.BoolVar(&c.cleandead, "cleandead", false, "clean built files that are no longer produced by the manifest")
@@ -1093,6 +1120,20 @@ func (c *ninjaCmdRun) initCloudTrace(ctx context.Context, projectID string, cred
 		clog.Errorf(ctx, "failed to start trace exporter: %v", err)
 	}
 	return traceExporter
+}
+
+func (c *ninjaCmdRun) initCloudMonitoring(ctx context.Context, projectID, prefix, rbeProjectID string, credential cred.Cred) (*stackdriver.Exporter, error) {
+	if err := monitoring.SetupViews(); err != nil {
+		return nil, err
+	}
+	return monitoring.NewExporter(
+		ctx,
+		projectID,
+		prefix,
+		c.version,
+		rbeProjectID,
+		credential.TokeSource(),
+	)
 }
 
 func (c *ninjaCmdRun) initLogDir(ctx context.Context) error {
