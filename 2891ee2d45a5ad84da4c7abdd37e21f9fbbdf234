@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "438db7f4_a12f9f4c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-26T20:00:12Z",
+      "side": 1,
+      "message": "This flow should run on all duts, so that duts without a fingerprint sensor are labeled:\n```\nfingerprint_board\u003dNONE\nfingerprint_mcu\u003dNONE\nfingerprint_sensor\u003dNONE\n```",
+      "parentUuid": "29a835ea_1318d900",
+      "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3eea3a7_4f1d9aa8",
