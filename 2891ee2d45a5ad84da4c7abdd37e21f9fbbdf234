@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d356e581_f1fc6105",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-26T18:38:49Z",
+      "side": 1,
+      "message": "yes, but it will creates additional dependency to code and update the list of devices supported by flow. if devices started expose something wrong then we probably need to fix it instead of hiding.\n\nor we try to reduce list of options for easy scheduling?",
+      "parentUuid": "31e6f7ef_04ff16f2",
+      "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3eea3a7_4f1d9aa8",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
         "patchSetId": 3
