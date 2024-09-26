@@ -39,6 +39,7 @@ import (
 	"infra/build/siso/hashfs/osfs"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/iometrics"
+	"infra/build/siso/o11y/monitoring"
 	sisopprof "infra/build/siso/o11y/pprof"
 	"infra/build/siso/o11y/resultstore"
 	"infra/build/siso/o11y/trace"
@@ -796,6 +797,11 @@ func (b *Builder) recordMetrics(ctx context.Context, m StepMetric) {
 		return
 	}
 	fmt.Fprintf(b.metricsJSONWriter, "%s\n", mb)
+}
+
+func (b *Builder) recordCloudMonitoringActionMetrics(ctx context.Context, m StepMetric) {
+	latency := float64(m.Duration) / 1e6
+	monitoring.ExportActionMetrics(ctx, latency)
 }
 
 func (b *Builder) recordNinjaLogs(ctx context.Context, s *Step) {
