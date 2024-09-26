@@ -22,6 +22,30 @@
       },
       "revId": "a61402c25b7c72ec6db6c76fea9b80e0b181fd8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb53a8c_3cec0ff9",
+        "filename": "go/src/infra/build/siso/webui/_steps.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-09-26T07:13:03Z",
+      "side": 1,
+      "message": "After offline discussion it\u0027s worth considering whether we can add more metrics and reconsider the colors from there.\n\nThere\u0027s no good matches in the named color list for the current colors, and a good IDE is capable of displaying the colors inline.",
+      "parentUuid": "b2e67cc9_886eab46",
+      "range": {
+        "startLine": 170,
+        "startChar": 29,
+        "endLine": 170,
+        "endChar": 45
+      },
+      "revId": "a61402c25b7c72ec6db6c76fea9b80e0b181fd8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
