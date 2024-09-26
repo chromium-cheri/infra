@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77fe9edd_7905afc4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-26T21:27:40Z",
+      "side": 1,
+      "message": "my question is about if new type of sensors will come in life. and if so, then it will increase extra code dependency which i try to avoid.",
+      "parentUuid": "438db7f4_a12f9f4c",
+      "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3eea3a7_4f1d9aa8",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
         "patchSetId": 3
@@ -251,6 +269,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "dd7dff76_426b59af",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 15
+      },
+      "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc55199_c0a9419d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-26T21:27:40Z",
+      "side": 1,
+      "message": "not sure if that is done? seems like you prefer `None`, wonder if keeping it in the same case with values will be applied.\nbased on line 97 probably set `NONE` or `UKNOWN` is better.",
+      "parentUuid": "dc2b8249_2c5125cc",
       "range": {
         "startLine": 54,
         "startChar": 11,
