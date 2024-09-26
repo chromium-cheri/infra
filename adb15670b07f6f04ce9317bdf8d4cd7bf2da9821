@@ -40,6 +40,30 @@
       },
       "revId": "adb15670b07f6f04ce9317bdf8d4cd7bf2da9821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9a7517_e9342b9c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-09-26T20:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61f3ca7a_408d3b9b",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "adb15670b07f6f04ce9317bdf8d4cd7bf2da9821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
