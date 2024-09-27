@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82261f27_e711bdf1",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-27T06:44:08Z",
+      "side": 1,
+      "message": "this append would be dangerous, as it may share backing array in other view.TagKeys, so may be overridden by next view.TagKeys ?",
+      "revId": "2519e1368e32d04ef92077f716e020ba9e9a1b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d36b6e_324d7963",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-27T06:44:08Z",
+      "side": 1,
+      "message": "order of range on map is flaky.\nis it ok?",
+      "revId": "2519e1368e32d04ef92077f716e020ba9e9a1b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

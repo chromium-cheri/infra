@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ffec54_71993248",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-27T06:44:08Z",
+      "side": 1,
+      "message": "setupViews is only called when \" c.enableCloudMonitoring \u0026\u0026 c.reproxyAddr \u003d\u003d \"\" \"\nbut export is unconditional?",
+      "parentUuid": "79d167f3_4a7237a1",
+      "revId": "419f2d310d1bda3726e84ac752717d84c9faf026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5aac4267_e6d6551c",
