@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83dbf6cb_169e2dcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 45
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T12:55:43Z",
+      "side": 1,
+      "message": "It would be helpful if it has a brief introductions about how the architecture changes and key contributions for the performance gain.",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "79f1302d90b731ffc5bc599c2f72c8fd15b2bbdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e349c771_569a935c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 45
