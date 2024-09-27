@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1ed722_55e2f0dc",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T07:38:18Z",
+      "side": 1,
+      "message": "Oh, I see. I couldn\u0027t reproduce the issue on this code. But I added `slices.Clone()` just in case.",
+      "parentUuid": "45046ca4_4712ee1f",
+      "revId": "2519e1368e32d04ef92077f716e020ba9e9a1b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03d36b6e_324d7963",
