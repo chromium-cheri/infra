@@ -1,0 +1,162 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d1d8d4_7ca48564",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/datastore/stableversion/recovery_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-27T21:50:48Z",
+      "side": 1,
+      "message": "to save",
+      "range": {
+        "startLine": 74,
+        "startChar": 52,
+        "endLine": 74,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7332114b_78d2722b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/datastore/stableversion/recovery_version.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "\tlogging.Infof(ctx, \"Found %d good version records to save!\", len(versionMap))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f69f5862584ff00fb41e54f962cd4636d9abefab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e640b20_1d84539c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/datastore/stableversion/recovery_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-27T21:50:48Z",
+      "side": 1,
+      "message": "Consider: doesn\u0027t exist anymore",
+      "range": {
+        "startLine": 84,
+        "startChar": 35,
+        "endLine": 84,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a4821b86_fc4f7bf6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/datastore/stableversion/recovery_version.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlogging.Infof(ctx, \"Version: %q doesn\u0027t exist anymore! Removing...\", key.String())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f69f5862584ff00fb41e54f962cd4636d9abefab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efab0a8a_7337e43e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/datastore/stableversion/recovery_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-27T21:50:48Z",
+      "side": 1,
+      "message": "Consider: Total records to update",
+      "range": {
+        "startLine": 94,
+        "startChar": 23,
+        "endLine": 94,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "88ecc7f3_23c76c38",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/datastore/stableversion/recovery_version.go",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Infof(ctx, \"Total records to update: %d!\", len(versionMap))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f69f5862584ff00fb41e54f962cd4636d9abefab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9418954a_3b9d7e7a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/datastore/stableversion/recovery_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-27T21:50:48Z",
+      "side": 1,
+      "message": "Consider removing the transaction since you\u0027re only touching one record.",
+      "fixSuggestions": [
+        {
+          "fixId": "7b1f4e78_454c01ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/datastore/stableversion/recovery_version.go",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif err :\u003d datastore.Put(ctx, \u0026StableVersionEntity{\n\t\t\t\tID:      key,\n\t\t\t\tVersion: v,\n\t\t\t}); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f69f5862584ff00fb41e54f962cd4636d9abefab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
