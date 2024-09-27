@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45bb6544_a9300137",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T01:46:18Z",
+      "side": 1,
+      "message": "Hmm, this isn\u0027t a good timing to send BuildMetrics because `Build()` may be called twice one for `gn gen` and another for the actual build. \nThe build latency should be e2e, including all overheads.",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 737,
+        "endChar": 66
+      },
+      "revId": "7caf4d11fcc9c1274daf4413e29c9addf269768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
