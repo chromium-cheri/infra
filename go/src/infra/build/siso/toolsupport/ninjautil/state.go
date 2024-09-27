@@ -7,15 +7,12 @@ package ninjautil
 import (
 	"context"
 	"fmt"
-	"hash/maphash"
 	"os"
 	"path/filepath"
 	"sort"
 	"strings"
 	"sync"
-	"sync/atomic"
 
-	"infra/build/siso/o11y/clog"
 	"infra/build/siso/scandeps"
 )
 
@@ -26,7 +23,7 @@ var (
 	consolePool = newPool("console", 1)
 	// The phony rule is used to "alias" targets to another name. We implement this as a "rule" that just takes
 	// the specified targets as inputs, produces no outputs, runs no command.
-	phonyRule = newRule("phony")
+	phonyRule = &rule{name: "phony"}
 )
 
 // A Pool limits the number of concurrently running actions.
@@ -59,12 +56,10 @@ type State struct {
 
 	// Paths map from target name (or pathname used in build's inputs/outputs) to *Node.
 	// bigMap is used during parse, and freeze it in nodes, paths.
-	nodeMap bigMap
+	nodeMap *bigMap
 	nodes   []*Node
-	paths   map[string]*Node
 
-	// Bindings contains all rules and variables defined in this scope.
-	bindings *BindingEnv
+	scope *scope
 
 	mu sync.Mutex // protects edges, defaults, filenames
 
@@ -78,12 +73,9 @@ type State struct {
 
 // NewState creates new state.
 func NewState() *State {
-	bindings := newBindingEnv(nil)
 	s := &State{
-		nodeMap: bigMap{
-			seed: maphash.MakeSeed(),
-		},
-		bindings: bindings,
+		nodeMap: newBigMap(),
+		scope:   newScope(nil),
 	}
 	s.pools.Store("", defaultPool)
 	s.pools.Store("console", consolePool)
@@ -96,7 +88,11 @@ func (s *State) addPool(pool *Pool) {
 
 // LookupPool looks up pool.
 func (s *State) LookupPool(poolName string) (*Pool, bool) {
-	p, ok := s.pools.Load(poolName)
+	return s.lookupPool([]byte(poolName))
+}
+
+func (s *State) lookupPool(poolName []byte) (*Pool, bool) {
+	p, ok := s.pools.Load(string(poolName))
 	if !ok {
 		return nil, false
 	}
@@ -115,15 +111,6 @@ func (s *State) Pools() map[string]*Pool {
 	return m
 }
 
-// node returns a node.
-func (s *State) node(path []byte) *Node {
-	return s.nodeMap.node(path)
-}
-
-func (s *State) nodeByPath(path string) (*Node, bool) {
-	return s.nodeMap.lookup(path)
-}
-
 // NumNodes returns a number of nodes.
 func (s *State) NumNodes() int {
 	return len(s.nodes)
@@ -139,30 +126,8 @@ func (s *State) LookupNode(id int) (*Node, bool) {
 
 // LookupNodeByPath returns a node.
 func (s *State) LookupNodeByPath(path string) (*Node, bool) {
-	n, ok := s.paths[path]
+	n, ok := s.nodeMap.lookup(path)
 	return n, ok
-}
-
-func (s *State) addIn(edge *Edge, path []byte) {
-	n := s.node(path)
-	edge.inputs = append(edge.inputs, n)
-	n.addOutEdge(edge)
-}
-
-func (s *State) addOut(edge *Edge, path []byte) bool {
-	// Nodes can only have one incoming edge
-	n := s.node(path)
-	if !n.setInEdge(edge) {
-		return false
-	}
-	edge.outputs = append(edge.outputs, n)
-	return true
-}
-
-func (s *State) addValidation(edge *Edge, path []byte) {
-	n := s.node(path)
-	edge.validations = append(edge.validations, n)
-	n.addValidationOutEdge(edge)
 }
 
 // AllNodes returns all nodes.
@@ -351,86 +316,10 @@ func (s *State) PhonyNodes() []*Node {
 
 // AddBinding adds bindings.
 func (s *State) AddBinding(name, value string) {
-	s.bindings.addBinding(name, value)
-}
-
-// LookupBinding looks up binding.
-func (s *State) LookupBinding(name string) string {
-	return s.bindings.Lookup(name)
+	s.scope.setVar([]byte(name), evalString{v: []byte(value)})
 }
 
 // Filenames returns files parsed by the parser (e.g. build.ninja and its subninja etc.)
 func (s *State) Filenames() []string {
 	return s.filenames
-}
-
-// bigMap is originally designed by
-// https://github.com/pcc/ninja/commit/05cddede820a641a1d7793d7f90423e0cf63c3b3.
-// This is the lock free hash table from path to node mapping.
-
-const bigMapArraySize = 1 << 20
-
-type bigMap struct {
-	seed  maphash.Seed
-	nodes [bigMapArraySize]atomic.Pointer[Node] // *Node
-}
-
-func (bm *bigMap) node(key []byte) *Node {
-	h := maphash.Bytes(bm.seed, key)
-	slot := &bm.nodes[h&(bigMapArraySize-1)]
-	var newHead *Node
-	var search *Node
-	for {
-		head := slot.Load()
-		search = head
-		for search != nil {
-			if search.path == string(key) {
-				return search
-			}
-			search = search.next
-		}
-		if newHead == nil {
-			newHead = &Node{path: string(key)}
-		}
-		newHead.next = head
-		if slot.CompareAndSwap(head, newHead) {
-			return newHead
-		}
-	}
-}
-
-func (bm *bigMap) lookup(key string) (*Node, bool) {
-	h := maphash.Bytes(bm.seed, []byte(key))
-	node := bm.nodes[h&(bigMapArraySize-1)].Load()
-	for node != nil {
-		if node.path == key {
-			return node, true
-		}
-		node = node.next
-	}
-	return nil, false
-}
-
-func (bm *bigMap) freeze(ctx context.Context) ([]*Node, map[string]*Node) {
-	nodes := []*Node{nil} // 0: invalid target.
-	paths := make(map[string]*Node)
-	id := 1
-	clog.Infof(ctx, "freeze bigmap")
-	maxDepth := 0
-	for i := range bigMapArraySize {
-		n := bm.nodes[i].Load()
-		depth := 0
-		for n != nil {
-			n.id = id
-			id++
-			nodes = append(nodes, n)
-			paths[n.path] = n
-			n = n.next
-			depth++
-		}
-		maxDepth = max(depth, maxDepth)
-
-	}
-	clog.Infof(ctx, "nodes=%d max deps=%d", len(nodes), maxDepth)
-	return nodes, paths
 }
