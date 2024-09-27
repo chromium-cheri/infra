@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89d9a428_ab6ab96f",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T06:55:21Z",
+      "side": 1,
+      "message": "I probably don\u0027t understand your concern. Can you elaborate it a bit more?",
+      "parentUuid": "82261f27_e711bdf1",
+      "revId": "2519e1368e32d04ef92077f716e020ba9e9a1b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03d36b6e_324d7963",
         "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
         "patchSetId": 19
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-27T06:44:08Z",
       "side": 1,
       "message": "order of range on map is flaky.\nis it ok?",
+      "revId": "2519e1368e32d04ef92077f716e020ba9e9a1b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77ffb427_da37b8b6",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T06:55:21Z",
+      "side": 1,
+      "message": "I guess the order probably doesn\u0027t matter as the original code is already used by Reclient for a while.\nhttps://github.com/bazelbuild/reclient/blob/4d9d00de3f05c24ce2af03455243bed45e94a9fe/internal/pkg/monitoring/monitoring.go#L334",
+      "parentUuid": "03d36b6e_324d7963",
       "revId": "2519e1368e32d04ef92077f716e020ba9e9a1b11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
