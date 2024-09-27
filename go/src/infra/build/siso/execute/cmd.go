@@ -208,11 +208,16 @@ type Cmd struct {
 	actionDigest digest.Digest
 
 	actionResult *rpb.ActionResult
+
+	actionError error
+
 	// actionResult is cached result if cachedResult is true.
 	cachedResult bool
 
 	// reproxy remote fallback
 	remoteFallbackResult *rpb.ActionResult
+
+	remoteFallbackError error
 }
 
 // String returns an ID of the cmd.
