@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b923aaf5_d614c70a",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-27T07:53:15Z",
+      "side": 1,
+      "message": "need to export these stats vars?",
+      "revId": "40f5eddd373e4d1b55188f0bf85236322ba12360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2aac1d8_19afcee3",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-27T07:53:15Z",
+      "side": 1,
+      "message": "can set osFamilyKey and versionKey in keys?",
+      "revId": "40f5eddd373e4d1b55188f0bf85236322ba12360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bca7b2b_4c92b7ea",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-27T07:53:15Z",
+      "side": 1,
+      "message": "labelsKey ?",
+      "revId": "40f5eddd373e4d1b55188f0bf85236322ba12360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
