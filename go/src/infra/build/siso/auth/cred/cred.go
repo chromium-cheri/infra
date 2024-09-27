@@ -153,3 +153,8 @@ func (c Cred) ClientOptions() []option.ClientOption {
 		option.WithTokenSource(c.tokenSource),
 	}
 }
+
+// TokeSource returns oauth2.TokenSource.
+func (c Cred) TokeSource() oauth2.TokenSource {
+	return c.tokenSource
+}
