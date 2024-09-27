@@ -46,6 +46,30 @@
       },
       "revId": "7caf4d11fcc9c1274daf4413e29c9addf269768d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "433a5bdc_aa010ec4",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T05:44:18Z",
+      "side": 1,
+      "message": "It wants to measure e2e build time including rebuild manifest, startup/shutdown overhead. I moved the logic to subcmd/ninja.",
+      "parentUuid": "5ac640e9_e23b8ca6",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 737,
+        "endChar": 66
+      },
+      "revId": "7caf4d11fcc9c1274daf4413e29c9addf269768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "552daf7f_c5946cf2",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T05:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df883437_21f70821",
+      "revId": "9ae35354e45a961567365166cda111e011a96d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ad02553_d45527e2",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-27T03:36:54Z",
       "side": 1,
       "message": "put mutex on top of vars that it protects",
+      "revId": "9ae35354e45a961567365166cda111e011a96d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f322a6f0_28dc8816",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T05:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ad02553_d45527e2",
       "revId": "9ae35354e45a961567365166cda111e011a96d83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41284d06_daf658e9",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T05:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9b20c58_1c85993b",
+      "revId": "9ae35354e45a961567365166cda111e011a96d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a03fe983_32c8ff80",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-09-27T03:36:54Z",
       "side": 1,
       "message": "take client.Option[] ?",
+      "revId": "9ae35354e45a961567365166cda111e011a96d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9a6666f_289266d3",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T05:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a03fe983_32c8ff80",
       "revId": "9ae35354e45a961567365166cda111e011a96d83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c163529b_25287ff4",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T05:44:18Z",
+      "side": 1,
+      "message": "It seems that Reclient uses `generic_node`. And also it use RBE project as namespace and the location is hard-coded...",
+      "parentUuid": "453b8efb_1c780972",
+      "revId": "9ae35354e45a961567365166cda111e011a96d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbb3a9e0_2ece15d6",
         "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
         "patchSetId": 13
@@ -99,6 +189,24 @@
       "writtenOn": "2024-09-27T03:36:54Z",
       "side": 1,
       "message": "var m []tag.Mutator",
+      "revId": "9ae35354e45a961567365166cda111e011a96d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056dbe1d_a8327c37",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T05:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbb3a9e0_2ece15d6",
       "revId": "9ae35354e45a961567365166cda111e011a96d83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -133,6 +241,24 @@
       "writtenOn": "2024-09-27T03:36:54Z",
       "side": 1,
       "message": "pass credential.ClientOptions() ?",
+      "revId": "9ae35354e45a961567365166cda111e011a96d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "207dc3a7_c94bfad0",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T05:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd86fd87_e9ec2f1f",
       "revId": "9ae35354e45a961567365166cda111e011a96d83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
