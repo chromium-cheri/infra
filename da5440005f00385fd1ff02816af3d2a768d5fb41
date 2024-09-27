@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb1c73a_b1a61c09",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-09-27T01:27:49Z",
+      "side": 1,
+      "message": "nit: TokeSource -\u003e TokenSource",
+      "range": {
+        "startLine": 158,
+        "startChar": 14,
+        "endLine": 158,
+        "endChar": 24
+      },
+      "revId": "da5440005f00385fd1ff02816af3d2a768d5fb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e9eb98a_68d93338",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-09-27T01:27:49Z",
+      "side": 1,
+      "message": "I don\u0027t know if it\u0027s usual practice to rely on the internal representation of time.Duration for this kind of conversions. What about adding a `Milliseconds()` function to IntervalMetric like this?\n\n```\nfunc (i IntervalMetric) Milliseconds() int64 {\n\treturn time.Duration(i).Milliseconds()\n}\n```",
+      "range": {
+        "startLine": 822,
+        "startChar": 12,
+        "endLine": 822,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a3e09010_4cb82178",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/builder.go",
+              "range": {
+                "startLine": 822,
+                "startChar": 0,
+                "endLine": 823,
+                "endChar": 0
+              },
+              "replacement": "\t\tLatency:  step.metrics.Duration.Milliseconds(),\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/builder.go",
+              "range": {
+                "startLine": 835,
+                "startChar": 0,
+                "endLine": 836,
+                "endChar": 0
+              },
+              "replacement": "\t\tLatency: latency.Milliseconds(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "da5440005f00385fd1ff02816af3d2a768d5fb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c62740_5877a964",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-09-27T01:27:49Z",
+      "side": 1,
+      "message": "If `BuildLatency` uses seconds as its unit, why are we using milliseconds as the unit for `Latency` in `ActionMetrics` and `BuildMetrics`?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 149
+      },
+      "revId": "da5440005f00385fd1ff02816af3d2a768d5fb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "187dbbba_704f9eaa",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-09-27T01:27:49Z",
+      "side": 1,
+      "message": "Could we add a comment here that explains which unit of time this is in? (Also below for `BuildMetrics`)",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 17
+      },
+      "revId": "da5440005f00385fd1ff02816af3d2a768d5fb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
