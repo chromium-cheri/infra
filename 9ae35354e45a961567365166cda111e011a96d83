@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df883437_21f70821",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-27T03:36:54Z",
+      "side": 1,
+      "message": "unnecessary?",
+      "revId": "9ae35354e45a961567365166cda111e011a96d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad02553_d45527e2",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-27T03:36:54Z",
+      "side": 1,
+      "message": "put mutex on top of vars that it protects",
+      "revId": "9ae35354e45a961567365166cda111e011a96d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b20c58_1c85993b",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-27T03:36:54Z",
+      "side": 1,
+      "message": "var keys []tag.Key",
+      "revId": "9ae35354e45a961567365166cda111e011a96d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a03fe983_32c8ff80",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-27T03:36:54Z",
+      "side": 1,
+      "message": "take client.Option[] ?",
+      "revId": "9ae35354e45a961567365166cda111e011a96d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "453b8efb_1c780972",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-27T03:36:54Z",
+      "side": 1,
+      "message": "can\u0027t use https://pkg.go.dev/contrib.go.opencensus.io/exporter/stackdriver#DefaultMapResource \n\nand\nhttps://pkg.go.dev/go.opencensus.io/resource#Resource\n\n?",
+      "revId": "9ae35354e45a961567365166cda111e011a96d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb3a9e0_2ece15d6",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-27T03:36:54Z",
+      "side": 1,
+      "message": "var m []tag.Mutator",
+      "revId": "9ae35354e45a961567365166cda111e011a96d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78fbdd36_b21d06ba",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-27T03:36:54Z",
+      "side": 1,
+      "message": "set by flag?",
+      "revId": "9ae35354e45a961567365166cda111e011a96d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd86fd87_e9ec2f1f",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-27T03:36:54Z",
+      "side": 1,
+      "message": "pass credential.ClientOptions() ?",
+      "revId": "9ae35354e45a961567365166cda111e011a96d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
