@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0f0705_7b0c38bc",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T13:08:18Z",
+      "side": 1,
+      "message": "Isn\u0027t the file size too large to read  entirely and run `strings.Contains`? \nI think you need to read only the first lines.\n```\n❯ head out/siso/siso_metrics.json\n{\"build_id\":\"a9436e0e-d3cc-469c-ad0a-1d265c1331d0\",\"duration\":2.8333074}\n```",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 50
+      },
+      "revId": "ccebd9ec9bb9565be645b7eb510230ac1dcaab44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
