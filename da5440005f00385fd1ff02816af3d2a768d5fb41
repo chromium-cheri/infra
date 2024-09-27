@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c63892_28b818a1",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T02:28:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fb1c73a_b1a61c09",
+      "range": {
+        "startLine": 158,
+        "startChar": 14,
+        "endLine": 158,
+        "endChar": 24
+      },
+      "revId": "da5440005f00385fd1ff02816af3d2a768d5fb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e9eb98a_68d93338",
@@ -75,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e316180a_ed086eac",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T02:28:27Z",
+      "side": 1,
+      "message": "Other places do like `time.Duration(step.metrics.Duration).Milliseconds()`, which doesn\u0027t seem too bad because IntervalMetric is time.Duration originally.\n\nBut, the point is that this place needs a float value for latency metric to be aligned with the existing metric.\nSo I moved the monitoring metrics specific logic to monitoring package.",
+      "parentUuid": "7e9eb98a_68d93338",
+      "range": {
+        "startLine": 822,
+        "startChar": 12,
+        "endLine": 822,
+        "endChar": 48
+      },
+      "revId": "da5440005f00385fd1ff02816af3d2a768d5fb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1c62740_5877a964",
@@ -98,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f9b627c_c621569a",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T02:28:27Z",
+      "side": 1,
+      "message": "Ah, I missed that `BulidLatency` uses seconds. These metrics definitions come from Reclient.\nhttps://github.com/bazelbuild/reclient/blob/4d9d00de3f05c24ce2af03455243bed45e94a9fe/internal/pkg/monitoring/monitoring.go#L66-L79\n\nI can understand that milliseconds are too large for BuildLatency, though.\n\nFor whatever the reason, Siso needs to follow the existing metrics definitions.",
+      "parentUuid": "c1c62740_5877a964",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 149
+      },
+      "revId": "da5440005f00385fd1ff02816af3d2a768d5fb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "187dbbba_704f9eaa",
@@ -111,6 +183,30 @@
       "writtenOn": "2024-09-27T01:27:49Z",
       "side": 1,
       "message": "Could we add a comment here that explains which unit of time this is in? (Also below for `BuildMetrics`)",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 17
+      },
+      "revId": "da5440005f00385fd1ff02816af3d2a768d5fb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14355fed_2908cdb7",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T02:28:27Z",
+      "side": 1,
+      "message": "Removed the intermediate struts as they are confusing. I also moved the data conversion logic to monitoring package as much as possible because they are specific to Reclient metrics.",
+      "parentUuid": "187dbbba_704f9eaa",
       "range": {
         "startLine": 157,
         "startChar": 0,
