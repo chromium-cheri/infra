@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d167f3_4a7237a1",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T06:25:25Z",
+      "side": 1,
+      "message": "Probably not?",
+      "parentUuid": "5f3e310f_493ba037",
+      "revId": "419f2d310d1bda3726e84ac752717d84c9faf026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5aac4267_e6d6551c",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-27T06:06:46Z",
       "side": 1,
       "message": "mu sync.Mutex",
+      "revId": "419f2d310d1bda3726e84ac752717d84c9faf026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc76b98c_a571fb53",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T06:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aac4267_e6d6551c",
       "revId": "419f2d310d1bda3726e84ac752717d84c9faf026",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2641d6_8ef31a38",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T06:25:25Z",
+      "side": 1,
+      "message": "Currently, Reclient has `reclient_version`. So `siso_version` can be used to differetiate between Reclient and Siso\u0027s RBE client.",
+      "parentUuid": "6441f116_32b88c4d",
+      "revId": "419f2d310d1bda3726e84ac752717d84c9faf026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38c2c700_5f2c41a4",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "028c4c07_830242cf",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T06:25:25Z",
+      "side": 1,
+      "message": "Ah, my mistake.",
+      "parentUuid": "38c2c700_5f2c41a4",
+      "revId": "419f2d310d1bda3726e84ac752717d84c9faf026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e772e977_9fd15f25",
@@ -82,6 +154,24 @@
       "writtenOn": "2024-09-27T06:06:46Z",
       "side": 1,
       "message": "var m []tag.Mutator",
+      "revId": "419f2d310d1bda3726e84ac752717d84c9faf026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3a0b0bc_c977a0d2",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-09-27T06:25:25Z",
+      "side": 1,
+      "message": "I forgot to push the change.",
+      "parentUuid": "e772e977_9fd15f25",
       "revId": "419f2d310d1bda3726e84ac752717d84c9faf026",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
