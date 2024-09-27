@@ -39,6 +39,7 @@ import (
 	"infra/build/siso/hashfs/osfs"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/iometrics"
+	"infra/build/siso/o11y/monitoring"
 	sisopprof "infra/build/siso/o11y/pprof"
 	"infra/build/siso/o11y/resultstore"
 	"infra/build/siso/o11y/trace"
@@ -727,10 +728,13 @@ loop:
 	}
 	// metrics for full build session, without step_id etc.
 	var metrics StepMetric
+	duration := IntervalMetric(time.Since(b.start))
+	isErr := err != nil
 	metrics.BuildID = b.id
-	metrics.Duration = IntervalMetric(time.Since(b.start))
-	metrics.Err = err != nil
+	metrics.Duration = duration
+	metrics.Err = isErr
 	b.recordMetrics(ctx, metrics)
+	b.recordCloudMonitoringBuildMetrics(ctx, metrics.Duration, isErr)
 	clog.Infof(ctx, "%s finished: %v", name, err)
 	if b.rebuildManifest == "" && !ui.IsTerminal() && b.failureSummaryWriter != nil {
 		// non batch mode (ui.IsTerminal) may build last failed command
@@ -796,6 +800,42 @@ func (b *Builder) recordMetrics(ctx context.Context, m StepMetric) {
 		return
 	}
 	fmt.Fprintf(b.metricsJSONWriter, "%s\n", mb)
+}
+
+func (b *Builder) recordCloudMonitoringActionMetrics(ctx context.Context, step *Step) {
+	// TODO: Upload action metrics even if the action didn't complete due to interrupt, timeout, RBE error, local error etc.
+	ar, cached := step.cmd.ActionResult()
+	exitCode := ar.GetExitCode()
+	// Use the same status values with CommandResultStatus in remote-apis-sdks to
+	// be aligned with Reclient.
+	// https://github.com/bazelbuild/remote-apis-sdks/blob/f4821a2a072c44f9af83002cf7a272fff8223fa3/go/api/command/command.proto#L172
+	var status string
+	switch {
+	case cached:
+		status = "CACHE_HIT"
+	case exitCode != 0:
+		status = "NON_ZERO_EXIT"
+	case exitCode == 0:
+		status = "SUCCESS"
+	}
+	m := monitoring.ActionMetrics{
+		Latency:  float64(step.metrics.Duration) / 1e6,
+		ExitCode: exitCode,
+		Status:   status,
+	}
+	monitoring.ExportActionMetrics(ctx, m)
+}
+
+func (b *Builder) recordCloudMonitoringBuildMetrics(ctx context.Context, latency IntervalMetric, isErr bool) {
+	status := "SUCCESS"
+	if isErr {
+		status = "FAILURE"
+	}
+	m := monitoring.BuildMetrics{
+		Latency: float64(latency) / 1e6,
+		Status:  status,
+	}
+	monitoring.ExportBuildMetrics(ctx, m)
 }
 
 func (b *Builder) recordNinjaLogs(ctx context.Context, s *Step) {
