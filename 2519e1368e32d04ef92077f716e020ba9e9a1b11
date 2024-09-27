@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45046ca4_4712ee1f",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-27T07:00:47Z",
+      "side": 1,
+      "message": "https://go.dev/play/p/e8WlhT3zJfP\n\nit would depend how `append` allocates new backing array when it is full.",
+      "parentUuid": "89d9a428_ab6ab96f",
+      "revId": "2519e1368e32d04ef92077f716e020ba9e9a1b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03d36b6e_324d7963",
         "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
         "patchSetId": 19
