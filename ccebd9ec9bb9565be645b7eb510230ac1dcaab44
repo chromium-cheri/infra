@@ -22,6 +22,30 @@
       },
       "revId": "ccebd9ec9bb9565be645b7eb510230ac1dcaab44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e0a265d_4fdbecad",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-09-29T22:37:21Z",
+      "side": 1,
+      "message": "+1, I think it\u0027s fine to rely on the build_id being in the first few lines of the JSON file, so you could either use `bufio.Scanner`[1] to read the first ~10 lines of the file and abort if you can\u0027t find the string, or just read the first 4KB, which should be enough.\n\nOutside of the for-loop:\n\n```\n// Buffer to store the first 4KB of the files.\nfileContents :\u003d make([]byte, 4096)\n```\n\nThen for each file:\n\n```\n// Open the file.\nfile, err :\u003d os.Open(filename)\nif err !\u003d nil {\n    // TODO: log?\n    continue\n}\ndefer file.Close()  // OK to ignore error, because we\u0027re just reading.\n\n// Read the first 4096 bytes.\nn, err :\u003d file.Read(buffer)\nif err !\u003d nil \u0026\u0026 err !\u003d io.EOF {\n    // TODO: log?\n    continue\n}\n\n// Note the `:n`, so that if we read less than 4096 bytes, we don\u0027t accidentally\n// try to use bytes in the buffer from an earlier file.\nif strings.Contains(string(fileContents[:n]), revID) {\n    // ...\n```\n\n[1] Note that `bufio.Scanner` cannot handle lines longer than 65536 bytes by default, but I just checked my siso_metrics.json for the length of the longest line, and it seems we\u0027re very far from that:\n\n```\n$ wc -L siso_metrics.json\n1018 siso_metrics.json\n```",
+      "parentUuid": "4c0f0705_7b0c38bc",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 50
+      },
+      "revId": "ccebd9ec9bb9565be645b7eb510230ac1dcaab44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
