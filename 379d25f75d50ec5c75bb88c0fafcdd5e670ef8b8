@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e879c3e4_5106b1af",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-09-30T19:40:41Z",
+      "side": 1,
+      "message": "I think the task/job name is directly related to the builder name so we can rely on the `test_runner_gce` builder name for this. Both seem to be present in the RDB publish upload requests: https://screenshot.googleplex.com/94MxGU9nUKtZWaT",
+      "range": {
+        "startLine": 561,
+        "startChar": 0,
+        "endLine": 565,
+        "endChar": 64
+      },
+      "revId": "379d25f75d50ec5c75bb88c0fafcdd5e670ef8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
