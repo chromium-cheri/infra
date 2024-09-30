@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "477a07e0_e18969b3",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/bigmap.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-30T05:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d12edd9e_b77043b8",
+      "range": {
+        "startLine": 16,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dbb0071_701ff150",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-30T05:23:31Z",
       "side": 1,
       "message": "I think this comment is not necessary?",
+      "range": {
+        "startLine": 23,
+        "startChar": 45,
+        "endLine": 23,
+        "endChar": 53
+      },
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de77f0be_4efe0736",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/bigmap.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-30T05:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dbb0071_701ff150",
       "range": {
         "startLine": 23,
         "startChar": 45,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff8f3e3_eda5545e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/bigmap.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-30T05:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9be55fec_1aba583c",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec091925_627d7927",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-09-30T05:23:31Z",
       "side": 1,
       "message": "This does rather new or make?",
+      "range": {
+        "startLine": 52,
+        "startChar": 24,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0775e5d_25cc27e0",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/bigmap.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-30T05:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec091925_627d7927",
       "range": {
         "startLine": 52,
         "startChar": 24,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca43ec68_dd0391c8",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/binding.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-30T05:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7ece25c_8e63ef13",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 18
+      },
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2beaa90a_5b929973",
@@ -129,6 +249,24 @@
       "writtenOn": "2024-09-30T05:23:31Z",
       "side": 1,
       "message": "No need to check `p.buf[p.pos]`?",
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d39dc7ea_7b3bd80d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-30T05:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2beaa90a_5b929973",
       "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +288,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b76a74_8c118861",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-30T05:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "527ba329_4f812401",
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecfd835f_089769b2",
@@ -163,6 +319,24 @@
       "writtenOn": "2024-09-30T05:23:31Z",
       "side": 1,
       "message": "What is the difference between slab and arena?",
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0c3948_95d1174c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/slab.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-30T05:54:14Z",
+      "side": 1,
+      "message": "slab is just batch allocation with no limits.\n\narea is limited allocation.",
+      "parentUuid": "ecfd835f_089769b2",
       "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
