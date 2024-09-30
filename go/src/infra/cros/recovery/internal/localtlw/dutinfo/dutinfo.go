@@ -208,6 +208,7 @@ func adaptUfsDutToTLWDut(data *ufspb.ChromeOSDeviceData) (*tlw.Dut, error) {
 			AmtManager:          createDUTAMTManager(p, ds),
 			Camera:              createDUTCamera(ds),
 			Fingerprint:         createDUTFingerprint(ds),
+			VersionInfo:         createDUTVersionInfo(ds.GetVersionInfo()),
 		},
 		ExtraAttributes: map[string][]string{
 			tlw.ExtraAttributePools: dut.GetPools(),
@@ -291,12 +292,13 @@ func adaptUfsLabstationToTLWDut(data *ufspb.ChromeOSDeviceData) (*tlw.Dut, error
 			Phase:           make.GetDevicePhase().String()[len("PHASE_"):],
 			PowerSupplyType: tlw.ChromeOS_AC_ONLY,
 
-			Cr50Phase:  convertCr50Phase(ds.GetCr50Phase()),
-			Cr50KeyEnv: convertCr50KeyEnv(ds.GetCr50KeyEnv()),
-			DeviceSku:  machine.GetChromeosMachine().GetSku(),
-			DlmSkuId:   machine.GetChromeosMachine().GetDlmSkuId(),
-			Storage:    createDUTStorage(dc, ds),
-			RpmOutlet:  createRPMOutlet(l.GetRpm(), ds),
+			Cr50Phase:   convertCr50Phase(ds.GetCr50Phase()),
+			Cr50KeyEnv:  convertCr50KeyEnv(ds.GetCr50KeyEnv()),
+			DeviceSku:   machine.GetChromeosMachine().GetSku(),
+			DlmSkuId:    machine.GetChromeosMachine().GetDlmSkuId(),
+			Storage:     createDUTStorage(dc, ds),
+			RpmOutlet:   createRPMOutlet(l.GetRpm(), ds),
+			VersionInfo: createDUTVersionInfo(ds.GetVersionInfo()),
 		},
 		ExtraAttributes: map[string][]string{
 			tlw.ExtraAttributePools: l.GetPools(),
@@ -551,6 +553,15 @@ func createDUTFingerprint(ds *ufslab.DutState) *tlw.Fingerprint {
 	}
 }
 
+func createDUTVersionInfo(v *ufslab.VersionInfo) *tlw.VersionInfo {
+	return &tlw.VersionInfo{
+		Os:         v.GetOs(),
+		RwFirmware: v.GetRwFirmware(),
+		RoFirmware: v.GetRoFirmware(),
+		OsType:     convertVersionInfoOsType(v.GetOsType()),
+	}
+}
+
 func configHasFeature(dc *ufsdevice.Config, hf ufsdevice.Config_HardwareFeature) bool {
 	for _, f := range dc.GetHardwareFeatures() {
 		if f == hf {
@@ -773,6 +784,14 @@ func getUFSDutComponentStateFromSpecs(dutID string, dut *tlw.Dut) *ufslab.DutSta
 		state.FingerprintBoard = chromeos.GetFingerprint().GetBoard()
 		state.FingerprintMcu = chromeos.GetFingerprint().GetMcu()
 		state.FingerprintSensor = chromeos.GetFingerprint().GetSensor()
+		if v := chromeos.GetVersionInfo(); v != nil {
+			state.VersionInfo = &ufslab.VersionInfo{
+				Os:         v.GetOs(),
+				RwFirmware: v.GetRwFirmware(),
+				RoFirmware: v.GetRoFirmware(),
+				OsType:     convertVersionInfoOsTypeToUFS(v.GetOsType()),
+			}
+		}
 
 	} else if devboard := dut.GetDevBoard(); devboard != nil {
 		if s := devboard.GetServo(); s != nil {
