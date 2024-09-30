@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c498b706_0a7407fd",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/file_parser.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-30T01:32:54Z",
+      "side": 1,
+      "message": "\u003e Error return value of `f.Close` is not checked\n\nPlease fix.",
+      "parentUuid": "90b78275_129df119",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "90bd824f09a8d1aa8dcfcd1757c9e15e8483f987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead7b0b5_42905f99",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/file_parser.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-30T01:32:54Z",
+      "side": 1,
+      "message": "\u003e Error return value of `f.Close` is not checked\n\nPlease fix.",
+      "parentUuid": "82f4ee9f_b01de19e",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 0
+      },
+      "revId": "90bd824f09a8d1aa8dcfcd1757c9e15e8483f987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfc7038_f70d24cb",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-30T01:32:54Z",
+      "side": 1,
+      "message": "This length check can be merged with L146?",
+      "revId": "90bd824f09a8d1aa8dcfcd1757c9e15e8483f987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf5f3529_024ca707",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-30T01:32:54Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "90bd824f09a8d1aa8dcfcd1757c9e15e8483f987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
