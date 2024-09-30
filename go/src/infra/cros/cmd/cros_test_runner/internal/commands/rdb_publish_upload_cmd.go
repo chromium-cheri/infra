@@ -258,9 +258,10 @@ func populateBuildInfo(
 	buildInfo.BoardType = "HW"
 
 	// All bots running in the VM lab via test_runner_gce set the bot role to
-	// "vmlab".
+	// "vmlab" and their builder name contains "test_runner_gce" as a substring.
 	role := getSingleTagValue(botDims, "role")
-	if role == "vmlab" {
+	builderName := build.GetBuilder().GetBuilder()
+	if role == "vmlab" || strings.Contains(builderName, "test_runner_gce") {
 		buildInfo.BoardType = "VM"
 	}
 
