@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d44fd59_875bdfbd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-30T19:07:09Z",
+      "side": 1,
+      "message": "yes, right , main concert about update the table. please add todo to update it and instruction which team/group/component to ask to update it. If you are ok with that than i am good.",
+      "parentUuid": "31a82434_bd829c68",
+      "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3eea3a7_4f1d9aa8",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
         "patchSetId": 3
