@@ -3,6 +3,86 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a85befe_c44eb12e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-09-30T20:55:41Z",
+      "side": 1,
+      "message": "and -\u003e or?\n\nCan this solely rely on the builder name?",
+      "fixSuggestions": [
+        {
+          "fixId": "3ec2bd6d_f9c29c13",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+              "range": {
+                "startLine": 260,
+                "startChar": 0,
+                "endLine": 263,
+                "endChar": 0
+              },
+              "replacement": "\t// All bots running in the VM lab via test_runner_gce set their builder name\n\t// to contain \"test_runner_gce\" as a substring.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": "\tif strings.Contains(builderName, \"test_runner_gce\") {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "379d25f75d50ec5c75bb88c0fafcdd5e670ef8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1960f4ec_afb4af76",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-09-30T20:55:41Z",
+      "side": 1,
+      "message": "if the other fields are not relevant to the test, prefer to omit them to make the test more focused.",
+      "fixSuggestions": [
+        {
+          "fixId": "56eae175_51f5965a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd_test.go",
+              "range": {
+                "startLine": 532,
+                "startChar": 0,
+                "endLine": 540,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\t\tModemInfo: \u0026labapi.ModemInfo{},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "379d25f75d50ec5c75bb88c0fafcdd5e670ef8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e879c3e4_5106b1af",
         "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd_test.go",
         "patchSetId": 1
