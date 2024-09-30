@@ -166,18 +166,16 @@ default all
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			ctx := context.Background()
+			err := os.WriteFile("input", []byte(tc.input), 0644)
+			if err != nil {
+				t.Fatal(err)
+			}
 			state := NewState()
 			p := NewManifestParser(state)
-			_, err := p.parse(context.Background(),
-				&lexer{
-					fname: "input",
-					buf:   []byte(tc.input),
-				},
-			)
+			err = p.Load(ctx, "input")
 			if err != nil {
 				t.Fatalf("parse %v", err)
 			}
-			p.state.nodes, p.state.paths = p.state.nodeMap.freeze(ctx)
 			nodes, err := state.Targets(tc.args)
 			if gotErr := err != nil; gotErr != tc.wantErr {
 				t.Errorf("state.Targets(%q)=%q, %v; want %q; err=%t", tc.args, nodes, err, tc.want, tc.wantErr)
@@ -207,8 +205,9 @@ func TestBigMap(t *testing.T) {
 	for i := range 100 {
 		go func(r *result) {
 			defer wg.Done()
+			lm := bm.localNodeMap(32)
 			for range 1000 {
-				n := bm.node([]byte("foo"))
+				n := lm.node([]byte("foo"))
 				if n == nil {
 					t.Errorf("bm.node(%q)=nil; want non nil", "foo")
 					return
@@ -219,11 +218,11 @@ func TestBigMap(t *testing.T) {
 				if r.foo == nil {
 					r.foo = n
 				}
-				n = bm.node([]byte("foo"))
+				n = lm.node([]byte("foo"))
 				if n != r.foo {
 					t.Errorf("bm.node(%q)=%p; want %p", "foo", n, r.foo)
 				}
-				n = bm.node([]byte("bar"))
+				n = lm.node([]byte("bar"))
 				if n == nil {
 					t.Errorf("bm.node(%q)=nil; want non nil", "bar")
 					return
