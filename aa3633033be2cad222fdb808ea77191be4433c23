@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00eea6d2_eaaaa8ab",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-09-30T17:03:58Z",
+      "side": 1,
+      "message": "does this refer to luci invocation-id or ants one?",
+      "range": {
+        "startLine": 35,
+        "startChar": 41,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f9c669d1_118f90a6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"publishRequest.metadata.invocationId\": \"ants-invocation-id\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aa3633033be2cad222fdb808ea77191be4433c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e27b24_637c6836",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-09-30T17:03:58Z",
+      "side": 1,
+      "message": "should this be something else?",
+      "range": {
+        "startLine": 48,
+        "startChar": 77,
+        "endLine": 48,
+        "endChar": 87
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "862ed799_1a40b112",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\tapu.TestPath, err \u003d processContainerPath(ctx, dockerKeyFile, apu.TestPath, \"ants-publish-test\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aa3633033be2cad222fdb808ea77191be4433c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
