@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12edd9e_b77043b8",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/bigmap.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-30T05:23:31Z",
+      "side": 1,
+      "message": "Why not 1\u003c\u003c25?",
+      "range": {
+        "startLine": 16,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dbb0071_701ff150",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/bigmap.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-30T05:23:31Z",
+      "side": 1,
+      "message": "I think this comment is not necessary?",
+      "range": {
+        "startLine": 23,
+        "startChar": 45,
+        "endLine": 23,
+        "endChar": 53
+      },
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be55fec_1aba583c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/bigmap.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-30T05:23:31Z",
+      "side": 1,
+      "message": "Add explanation for this field?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec091925_627d7927",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/bigmap.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-30T05:23:31Z",
+      "side": 1,
+      "message": "This does rather new or make?",
+      "range": {
+        "startLine": 52,
+        "startChar": 24,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ece25c_8e63ef13",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/binding.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-30T05:23:31Z",
+      "side": 1,
+      "message": "value?",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 18
+      },
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2beaa90a_5b929973",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-30T05:23:31Z",
+      "side": 1,
+      "message": "No need to check `p.buf[p.pos]`?",
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527ba329_4f812401",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-30T05:23:31Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfd835f_089769b2",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/slab.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-30T05:23:31Z",
+      "side": 1,
+      "message": "What is the difference between slab and arena?",
+      "revId": "bcb2d8a1257f28f3a53cb69dee0c62ee4ca6cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
