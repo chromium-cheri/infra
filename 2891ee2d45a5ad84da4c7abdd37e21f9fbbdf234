@@ -182,6 +182,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "732e58e9_bcba6ff0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2024-09-30T19:09:55Z",
+      "side": 1,
+      "message": "\u003e  please add todo to update it and instruction which team/group/component to ask to update it. \n\nYes, this is no problem. @josienordrum@google.com, can you add that?",
+      "parentUuid": "7d44fd59_875bdfbd",
+      "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3eea3a7_4f1d9aa8",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
         "patchSetId": 3
