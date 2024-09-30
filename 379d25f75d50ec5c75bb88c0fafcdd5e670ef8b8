@@ -46,6 +46,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c775d1_4b931f30",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-09-30T21:15:59Z",
+      "side": 1,
+      "message": "Yes, I think so. Updated to rely on the builder name",
+      "parentUuid": "1a85befe_c44eb12e",
+      "revId": "379d25f75d50ec5c75bb88c0fafcdd5e670ef8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1960f4ec_afb4af76",
@@ -77,6 +95,24 @@
           ]
         }
       ],
+      "revId": "379d25f75d50ec5c75bb88c0fafcdd5e670ef8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd376d71_6fde2d5c",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-09-30T21:15:59Z",
+      "side": 1,
+      "message": "The test assertions distinguish between nil and empty structs so we need to explicitly declare them here. Removed other unnecessary fields",
+      "parentUuid": "1960f4ec_afb4af76",
       "revId": "379d25f75d50ec5c75bb88c0fafcdd5e670ef8b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
