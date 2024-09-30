@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c63871_d9bc1fec",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T16:29:18Z",
+      "side": 1,
+      "message": "so(m.created, shouldEqual, testTime) is correct fwiw (shouldequal does time.Time.Equal(a, b) in this case)",
+      "revId": "90f51ca6d4ea9e79ba498a91871dbce0b9ee72a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
