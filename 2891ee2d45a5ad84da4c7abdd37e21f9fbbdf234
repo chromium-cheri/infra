@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ef51383_97b0441d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2024-09-30T17:58:39Z",
+      "side": 1,
+      "message": "Otabek: Let me give some background on the problems we see and maybe you can give some additional suggestions on how we can handle it.\n\nThere are multiple \"sources of truth\" for fingerprint information for a given DUT: `cros_config`, `HWID`, and probing the fingerprint MCU on the DUT. We have seen issues where `cros_config` information for a given SKU is wrong. When that happens we want to be alerted so that `cros_config` can be updated/fixed.\n\nAs an example, let\u0027s say there is one `dochi` in the lab with incorrect `cros_config` information that says it has a fingerprint sensor, but it does not. What we will see is that some of our fingerprint Tast tests will fail because they will try to run fingerprint sensor tests on a device that doesn\u0027t have a fingerprint sensor. This leads to random noise and flakiness in our test results until we find and fix the incorrect DUT. However, since the tests are only sometimes run on the bad DUT, it takes a while to discover this and it can be missed when the tests start running correctly again on different DUTs due to scheduling changes. \n\nWhat we\u0027d like to do is immediately remove the DUT from the pool and generate a bug if we detect that it\u0027s configured incorrectly. That way our Tast tests will not be affected by the incorrect DUT and infra will be alerted that the DUT is configured incorrectly.\n\nSince recovery is guaranteed to run on a periodic basis for all DUTs, it seemed like a good place to put a check to make sure that the DUT is configured correctly. If returning an error can put the device into \"recovery failed\" mode, then it would also allow us to automatically remove the device from the pool.",
+      "parentUuid": "77fe9edd_7905afc4",
+      "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3eea3a7_4f1d9aa8",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
         "patchSetId": 3
