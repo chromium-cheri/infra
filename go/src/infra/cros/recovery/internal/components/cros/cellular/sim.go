@@ -18,6 +18,24 @@ import (
 	"infra/cros/recovery/tlw"
 )
 
+// SupportedFeaturesForCarrier returns a list of the features supported for an
+// individual cellular carrier.
+func SupportedFeaturesForCarrier(carrier tlw.Cellular_NetworkProvider) []tlw.Cellular_SIMProfileInfo_Feature {
+	switch carrier {
+	case tlw.Cellular_NETWORK_UNSPECIFIED, tlw.Cellular_NETWORK_UNSUPPORTED:
+		return []tlw.Cellular_SIMProfileInfo_Feature{}
+	case tlw.Cellular_NETWORK_ATT, tlw.Cellular_NETWORK_TMOBILE:
+		return []tlw.Cellular_SIMProfileInfo_Feature{
+			tlw.Cellular_SIMProfileInfo_FEATURE_LIVE_NETWORK,
+			tlw.Cellular_SIMProfileInfo_FEATURE_SMS,
+		}
+	default:
+		return []tlw.Cellular_SIMProfileInfo_Feature{
+			tlw.Cellular_SIMProfileInfo_FEATURE_LIVE_NETWORK,
+		}
+	}
+}
+
 // simInfo is a simplified version of the JSON output from ModemManager containing the SIM information.
 type simInfo struct {
 	SIM *struct {
