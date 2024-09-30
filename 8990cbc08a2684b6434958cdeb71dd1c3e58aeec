@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c7cfff_f5f5d619",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-30T22:13:05Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "8990cbc08a2684b6434958cdeb71dd1c3e58aeec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28cebd7_2406316c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-30T22:13:05Z",
+      "side": 1,
+      "message": "please update logic to \n```\nif info.GetDut().GetChromeOS().GetIsAndroidBased() || info.GetDut().GetAndroid() !\u003d nil {\ninfo.GetDut().GetVersionInfo().OsType \u003d tlw.VersionInfo_ANDROID\n}else {\ninfo.GetDut().GetVersionInfo().OsType \u003d tlw.VersionInfo_CHROMEOS\n}\n```\nis_android_based",
+      "range": {
+        "startLine": 39,
+        "startChar": 41,
+        "endLine": 39,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2c1ee036_327c2074",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "\tif info.GetDut().GetChromeOS().GetIsAndroidBased() || info.GetDut().GetAndroid() !\u003d nil {\n\t\tinfo.GetDut().GetVersionInfo().OsType \u003d tlw.VersionInfo_ANDROID\n\t} else {\n\t\tinfo.GetDut().GetVersionInfo().OsType \u003d tlw.VersionInfo_CHROMEOS\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8990cbc08a2684b6434958cdeb71dd1c3e58aeec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e825e534_3d9e5795",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-30T22:13:05Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "8990cbc08a2684b6434958cdeb71dd1c3e58aeec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
