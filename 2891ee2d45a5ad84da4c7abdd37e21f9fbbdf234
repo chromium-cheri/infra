@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c92cc74_480c07f8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-30T18:17:50Z",
+      "side": 1,
+      "message": "Thanks Tom for background knowledge.\n\nplease correct me if i understood your goal right:\n1) Find bad DUTs\n2) fix them if possible or exclude\n\nI understand that you know what data is correct. If that is right then exposing the DUT data will allow to create dashboard to flag incorrect data based on expectation and real data on the DUT. \n\nWhat do you think about exposing the data and find bad DUTs and try to fix them?",
+      "parentUuid": "8ef51383_97b0441d",
+      "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3eea3a7_4f1d9aa8",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
         "patchSetId": 3

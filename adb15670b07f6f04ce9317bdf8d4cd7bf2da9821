@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b739bd90_68f22de8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-30T18:17:50Z",
+      "side": 1,
+      "message": "if action has `AllowFailAfterRecovery: true` then it will allows to fail action and continue with following actions. that is non critical action. we still can collect stats of the action and see which DUT failed to run an action",
+      "parentUuid": "0f0b110a_56d54ebf",
+      "revId": "adb15670b07f6f04ce9317bdf8d4cd7bf2da9821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61f3ca7a_408d3b9b",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
         "patchSetId": 7
