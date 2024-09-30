@@ -19,6 +19,7 @@ type CommonFlags struct {
 	local   bool
 	dev     bool
 	verbose bool
+	address string
 }
 
 // Register the common flags.
@@ -26,6 +27,7 @@ func (fl *CommonFlags) Register(f *flag.FlagSet) {
 	f.BoolVar(&fl.local, "local", false, "talk to the local project.")
 	f.BoolVar(&fl.dev, "dev", false, "use the dev cloud run project")
 	f.BoolVar(&fl.verbose, "verbose", false, "log verbosely")
+	f.StringVar(&fl.address, "address", "", "a host:port address, \"\" by default")
 }
 
 // HTTP returns whether to use HTTP or HTTPS (default).
@@ -41,6 +43,8 @@ func (fl *CommonFlags) Prod() bool {
 // Host returns the host to contact.
 func (fl *CommonFlags) Host() (string, error) {
 	switch {
+	case fl.address != "":
+		return fl.address, nil
 	case fl.dev && !fl.local:
 		return "fleet-cost-dev-see5vh56pa-uc.a.run.app", nil
 	case !fl.dev && fl.local:
