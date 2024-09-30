@@ -46,6 +46,30 @@
       },
       "revId": "ccebd9ec9bb9565be645b7eb510230ac1dcaab44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08022904_fd2e9dbb",
+        "filename": "go/src/infra/build/siso/webui/outdir_handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-09-30T02:40:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e0a265d_4fdbecad",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 50
+      },
+      "revId": "ccebd9ec9bb9565be645b7eb510230ac1dcaab44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
