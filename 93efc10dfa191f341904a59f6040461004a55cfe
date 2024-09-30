@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3838b2cb_472e1b90",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-09-30T17:48:00Z",
+      "side": 1,
+      "message": "I think we need add it next to ProvisionedInfo of the DUT as provision labels populated for all type of devices.",
+      "revId": "93efc10dfa191f341904a59f6040461004a55cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
