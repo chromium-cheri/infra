@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc2ebcb9_93d7fff7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 54
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-09-30T08:15:07Z",
+      "side": 1,
+      "message": "Is it possible to have separate CLs for utility structs like arena/bigmap/slab etc?\nIt is easier to review smaller CLs for those sources.",
+      "revId": "8e807aec7b8353385f426c668e9667092264bfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
