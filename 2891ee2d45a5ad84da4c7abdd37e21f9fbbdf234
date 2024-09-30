@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31a82434_bd829c68",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2024-09-30T18:49:21Z",
+      "side": 1,
+      "message": "\u003e What do you think about exposing the data and find bad DUTs and try to fix them?\n\nI think we\u0027ll have two problems with that:\n\n1) We need to create the dashboard and keep the query up-to-date.\n2) Someone has to actually look at the dashboard and proactively poke people to remove/fix the bad DUTs.\n\nMy main concern is (2). We already spend a lot of [sheriffing](http://shortn/_oFb1KnGUYp) time doing this, but there are a lot of other tasks that sheriffs have to do, so it either is accidentally skipped or we never get a response. Both of those make me want to automate the process.\n\nIs your concern that we have to keep this table up-to-date as we add new sensors/MCUs? FWIW, we don\u0027t do that too often right now.",
+      "parentUuid": "4c92cc74_480c07f8",
+      "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3eea3a7_4f1d9aa8",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
         "patchSetId": 3
