@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb58d238_c5e1ddeb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-09-30T22:46:25Z",
+      "side": 1,
+      "message": "Synced offline, will address it in a follow-up CL as needs a bit more refactor.",
+      "parentUuid": "e28cebd7_2406316c",
+      "range": {
+        "startLine": 39,
+        "startChar": 41,
+        "endLine": 39,
+        "endChar": 65
+      },
+      "revId": "8990cbc08a2684b6434958cdeb71dd1c3e58aeec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e825e534_3d9e5795",
@@ -72,6 +96,24 @@
       "writtenOn": "2024-09-30T22:13:05Z",
       "side": 1,
       "message": "same as above",
+      "revId": "8990cbc08a2684b6434958cdeb71dd1c3e58aeec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fb834bc_13cb1bad",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-09-30T22:46:25Z",
+      "side": 1,
+      "message": "Synced offline, will address it in a follow-up CL as needs a bit more refactor.",
+      "parentUuid": "e825e534_3d9e5795",
       "revId": "8990cbc08a2684b6434958cdeb71dd1c3e58aeec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
