@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f0e55a_3c5d89d1",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/file_parser.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-30T01:46:29Z",
+      "side": 1,
+      "message": "ok, I think it\u0027s not meaningful to check err of closing file for reading, though.",
+      "parentUuid": "c498b706_0a7407fd",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "90bd824f09a8d1aa8dcfcd1757c9e15e8483f987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ead7b0b5_42905f99",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e Error return value of `f.Close` is not checked\n\nPlease fix.",
       "parentUuid": "82f4ee9f_b01de19e",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 0
+      },
+      "revId": "90bd824f09a8d1aa8dcfcd1757c9e15e8483f987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2b6c7a_62164580",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/file_parser.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-30T01:46:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ead7b0b5_42905f99",
       "range": {
         "startLine": 129,
         "startChar": 0,
@@ -66,6 +114,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4bdfafb_95939d54",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-30T01:46:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecfc7038_f70d24cb",
+      "revId": "90bd824f09a8d1aa8dcfcd1757c9e15e8483f987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf5f3529_024ca707",
@@ -79,6 +145,24 @@
       "writtenOn": "2024-09-30T01:32:54Z",
       "side": 1,
       "message": "ditto",
+      "revId": "90bd824f09a8d1aa8dcfcd1757c9e15e8483f987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01fb61f5_ee8c7994",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-09-30T01:46:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf5f3529_024ca707",
       "revId": "90bd824f09a8d1aa8dcfcd1757c9e15e8483f987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
