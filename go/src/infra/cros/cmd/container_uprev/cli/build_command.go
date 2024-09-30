@@ -8,6 +8,7 @@ package cli
 import (
 	"flag"
 	"log"
+	"strings"
 
 	"infra/cros/cmd/container_uprev/executions"
 )
@@ -27,8 +28,7 @@ func NewBuildCommand() *BuildCommand {
 }
 
 func (cc *BuildCommand) Is(group string) bool {
-	// Always true since this is the last option.
-	return true
+	return strings.HasPrefix(group, "build")
 }
 
 func (cc *BuildCommand) Name() string {
