@@ -70,6 +70,30 @@
       },
       "revId": "00bff9843bcc5cce70252c8a14c6e4e5c816e615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d817822d_7540a87f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-01T17:38:49Z",
+      "side": 1,
+      "message": "if something failed then list will be empty.",
+      "parentUuid": "21e10cff_fdc8e3ce",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "00bff9843bcc5cce70252c8a14c6e4e5c816e615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
