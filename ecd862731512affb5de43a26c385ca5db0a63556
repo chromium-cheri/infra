@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a44b11_9bc35e5e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/arena.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-10-01T09:49:39Z",
+      "side": 1,
+      "message": "Should we panic here if reserve gets called twice on the same arena?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "ecd862731512affb5de43a26c385ca5db0a63556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
