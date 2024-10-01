@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8173b13_4b4d9e36",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/arena.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-01T05:14:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d50223_007b8255",
+      "range": {
+        "startLine": 13,
+        "startChar": 21,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "22dcaecedfc81e366f0d47049bd4338bf1b91a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a447354_ca06379c",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d868fb47_f3b5bdb7",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/arena.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-01T05:14:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a447354_ca06379c",
+      "range": {
+        "startLine": 25,
+        "startChar": 31,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "22dcaecedfc81e366f0d47049bd4338bf1b91a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4beb84fa_04ce54ce",
@@ -84,6 +132,30 @@
       "writtenOn": "2024-10-01T05:12:24Z",
       "side": 1,
       "message": "of size n?",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "22dcaecedfc81e366f0d47049bd4338bf1b91a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c01c98_31494dc3",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/arena.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-01T05:14:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4beb84fa_04ce54ce",
       "range": {
         "startLine": 34,
         "startChar": 24,
