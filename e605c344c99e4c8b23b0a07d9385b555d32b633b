@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994a1091_9ec6a606",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-01T00:41:55Z",
+      "side": 1,
+      "message": "I\u0027m curious why",
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a3803e_7596e569",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-01T00:41:55Z",
+      "side": 1,
+      "message": "weird wrap?",
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e502b9_faf261e9",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-01T00:41:55Z",
+      "side": 1,
+      "message": "if this is not implemented and unused, I would replace this with:\n\n```\nreserved 5;\nreserved \"subdir\";\n```\n?",
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0ba596_1a1a288a",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-01T00:41:55Z",
+      "side": 1,
+      "message": "??? why did this change? Is this on purpose?",
+      "range": {
+        "startLine": 77,
+        "startChar": 53,
+        "endLine": 78,
+        "endChar": 28
+      },
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1406205f_b6b5dbbf",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-01T00:41:55Z",
+      "side": 1,
+      "message": "same re: reserved",
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18805a25_d254b007",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-01T00:41:55Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12697466_5415ecb1",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-01T00:41:55Z",
+      "side": 1,
+      "message": "typo: invalidate?",
+      "range": {
+        "startLine": 305,
+        "startChar": 14,
+        "endLine": 305,
+        "endChar": 15
+      },
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0f89de_5e0e2654",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-01T00:41:55Z",
+      "side": 1,
+      "message": "the original purpose of this was to add package definitions where the builder didn\u0027t have write access to the \u0027real\u0027 package.\n\nUploading without version tag is fine, but I think this is representing something different (i.e. we don\u0027t know if the package is usable yet - it can go in experimental until we think the package works, then moved to the real prefix. This way the real prefix will only ever have uploads which plausibly work)",
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0cd091_9aaddff1",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-01T00:41:55Z",
+      "side": 1,
+      "message": "when was this added? did the adding CL have clues?",
+      "range": {
+        "startLine": 528,
+        "startChar": 35,
+        "endLine": 528,
+        "endChar": 36
+      },
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
