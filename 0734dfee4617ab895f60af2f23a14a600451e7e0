@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e97e58_18aec747",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-10-01T00:53:01Z",
+      "side": 0,
+      "message": "Should we keep the existing checking condition, or is it covered by the new checking condition?",
+      "range": {
+        "startLine": 262,
+        "startChar": 1,
+        "endLine": 263,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "50e00189_b187d178",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+              "range": {
+                "startLine": 263,
+                "startChar": 0,
+                "endLine": 264,
+                "endChar": 0
+              },
+              "replacement": "\tif strings.Contains(builderName, \"test_runner_gce\") || strings.Contains(builderName, \"skylab-drone-server\") {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0734dfee4617ab895f60af2f23a14a600451e7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
