@@ -33,6 +33,24 @@
       "message": "seems the case when expected is nil but got error is missed.",
       "revId": "00bad14d33fc02062a9204d4cbe71600d12515b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f94d463_56827fd5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt/amt_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-10-01T20:24:08Z",
+      "side": 1,
+      "message": "Good catch, thanks. I will fix.",
+      "parentUuid": "ffe39763_f4fd087f",
+      "revId": "00bad14d33fc02062a9204d4cbe71600d12515b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
