@@ -16,6 +16,24 @@
       "message": "LGTM % i though that you want to collect features for all sims as it will give better visibility what can be done and as result simplify scheduling.",
       "revId": "1abcd9092777b1aada567ba5a5c5984d89ea7efc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6bad4a_80ecaadd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-10-01T18:53:11Z",
+      "side": 1,
+      "message": "We\u0027re collecting the features for all SIMs, but there\u0027s a few times where carriers override the underlying SIM profile info.\n\nUltimately I think we will need to unify the `Carrier` and `NetworkProvider` enums so we don\u0027t need to treat them separately.",
+      "parentUuid": "9f4badb1_0ad72dc9",
+      "revId": "1abcd9092777b1aada567ba5a5c5984d89ea7efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
