@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab664d9e_6e18ed35",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/slab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-01T05:39:08Z",
+      "side": 1,
+      "message": "Then better to leave such explanation as comment?",
+      "parentUuid": "bd7cd69d_8e69d9da",
+      "revId": "e21fb6fa69a2796d161b0a6f2abc46da088b6268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a1884ed_ef4aed08",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/slab.go",
         "patchSetId": 1
