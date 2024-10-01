@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a203a622_48f16353",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-01T16:37:07Z",
+      "side": 1,
+      "message": "what is different between these 2 values? If something is undetectable then profile of sim will be broken, right?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "00bff9843bcc5cce70252c8a14c6e4e5c816e615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
