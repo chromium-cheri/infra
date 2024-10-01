@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c6e452_69c9ab2b",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-01T18:58:57Z",
+      "side": 1,
+      "message": "just simplify the logic  and collect all feature and set as the last and sort  them\n```\nvar features []inventory.Peripherals_SIMFeature\nfor _, si :\u003d range sim {\n\tfor _, pi :\u003d range si.GetProfileInfo() {\n\t\tfor _, f :\u003d range pi.GetFeatures() {\n\t\t\tfeatures \u003d append(features, inventory.Peripherals_SIMFeature(f))\n\t\t}\n\t}\n}\nsort.Sort(features)\np.SimFeatures \u003d features\n```\n\nyou can also merge it to the loop above.",
+      "range": {
+        "startLine": 536,
+        "startChar": 1,
+        "endLine": 547,
+        "endChar": 2
+      },
+      "revId": "833045988401ec849914dcdf4679ebcf795b414f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
