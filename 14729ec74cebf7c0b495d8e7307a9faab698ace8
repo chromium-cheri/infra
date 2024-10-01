@@ -69,6 +69,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca46ac7_2e18e90d",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-01T23:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c49f42a7_2a3bd2cd",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "14729ec74cebf7c0b495d8e7307a9faab698ace8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "268be529_0e0e524b",
@@ -106,6 +130,30 @@
           ]
         }
       ],
+      "revId": "14729ec74cebf7c0b495d8e7307a9faab698ace8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba58f30a_81be5e94",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-01T23:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "268be529_0e0e524b",
+      "range": {
+        "startLine": 48,
+        "startChar": 18,
+        "endLine": 48,
+        "endChar": 26
+      },
       "revId": "14729ec74cebf7c0b495d8e7307a9faab698ace8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
