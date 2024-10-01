@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "340a3d8a_86a6c868",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-10-01T23:34:09Z",
+      "side": 1,
+      "message": "I expected to find (and delete) \"Collect fingerprint_mcu\" action from this list, but I don\u0027t see it.  \n\nAdded in crrev.com/c/5862595/3/go/src/infra/cros/recovery/config/config_cros_repair.go",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 26
+      },
+      "revId": "50b7fbedf035b0d8ff7aedb88f90c031407457f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e95104e_05d42fe0",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 4921,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-10-01T23:34:09Z",
+      "side": 1,
+      "message": "Will infra still file bugs on failing duts if this is set to \"true\" ?",
+      "range": {
+        "startLine": 4921,
+        "startChar": 26,
+        "endLine": 4921,
+        "endChar": 33
+      },
+      "revId": "50b7fbedf035b0d8ff7aedb88f90c031407457f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
