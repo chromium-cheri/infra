@@ -12,6 +12,8 @@ import (
 
 	"golang.org/x/exp/slices"
 
+	androidlib "infra/cros/cmd/common_lib/android_api"
+
 	buildapi "go.chromium.org/chromiumos/config/go/build/api"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
@@ -52,8 +54,21 @@ var (
 	}
 )
 
+func callABIWorkUnit(ctx context.Context) {
+	s, err := androidlib.NewAndroidBuildService(ctx, androidlib.SERVICEACCOUNT)
+	if err != nil {
+
+	}
+	resp, err := s.WorkUnitService.Get("I33100010316254391")
+	if err != nil {
+		logging.Infof(ctx, "Err while making call: %s", err)
+	}
+	logging.Infof(ctx, "Response: %s", resp)
+}
+
 // MakeDefaultFilters sets/appends proper default filters; in their required order.
 func MakeDefaultFilters(ctx context.Context, suiteReq *api.SuiteRequest, experiments []string) []string {
+	callABIWorkUnit(ctx)
 	hwFilter := ""
 	if suiteReq.GetDddSuite() {
 		hwFilter = TtcpContainerName
