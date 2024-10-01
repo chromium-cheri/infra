@@ -15,6 +15,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/cmd/common_lib/common"
+	"infra/cros/cmd/container_uprev/internal/gsutil"
 )
 
 var (
@@ -128,6 +129,19 @@ func GetConfigs() []*UprevConfig {
 			Name: "adb-base",
 			CIPDPackages: []*CIPDPackage{
 				NewCIPDPackage("chromiumos/infra/base-adb/${platform}"),
+			},
+			Prepper: func(ctx context.Context, dir string) error {
+				fileNames := []string{
+					"gs://chromeos-arc-images/builds/git_udc_release-static_sdk_tools/9594652/aapt",
+					"gs://chromeos-arc-images/builds/git_udc_release-static_sdk_tools/9594652/aapt2",
+					"gs://chromeos-arc-images/builds/git_udc_release-static_sdk_tools/9594652/adb",
+				}
+				for _, fn := range fileNames {
+					if err := gsutil.DowloadFile(ctx, fn, dir); err != nil {
+						return errors.Annotate(err, "prepper: download %q", fn).Err()
+					}
+				}
+				return nil
 			},
 		},
 	}
