@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf843fe_39c6293f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/slab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-01T05:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab664d9e_6e18ed35",
+      "revId": "e21fb6fa69a2796d161b0a6f2abc46da088b6268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a1884ed_ef4aed08",
