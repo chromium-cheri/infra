@@ -69,6 +69,30 @@
       },
       "revId": "71219149c23d896ea189e56481b07874948dc948",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e5c7b34_4010ff9d",
+        "filename": "go/src/infra/cros/cmd/container_uprev/cli/build_command.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-10-01T15:31:44Z",
+      "side": 1,
+      "message": "No can do, Luci\u0027s sub_build recipe expects/inserts positional arguments directly after the binary call",
+      "parentUuid": "bd02f465_c9ce5527",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "71219149c23d896ea189e56481b07874948dc948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
