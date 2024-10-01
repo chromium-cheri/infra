@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51427683_f7567eaf",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/sim.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-01T19:05:03Z",
+      "side": 1,
+      "message": "do we have any better option to determine features per sim card? if not maybe we need set this data where we keep list of providers to avoid decouple the code?",
+      "revId": "2874813fa2572c030fd390a2b23db1111832e282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
