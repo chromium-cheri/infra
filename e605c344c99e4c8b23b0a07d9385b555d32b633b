@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae992f92_e72aa61a",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-10-01T01:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64a3803e_7596e569",
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19e502b9_faf261e9",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-10-01T00:41:55Z",
       "side": 1,
       "message": "if this is not implemented and unused, I would replace this with:\n\n```\nreserved 5;\nreserved \"subdir\";\n```\n?",
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e2df79_e752124d",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-10-01T01:39:00Z",
+      "side": 1,
+      "message": "Fuchsia and chromium may still use subdir. We will remove all deprecated fields after they are migrated to pkgbuild.",
+      "parentUuid": "19e502b9_faf261e9",
       "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a537d243_0a371f38",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-10-01T01:39:00Z",
+      "side": 1,
+      "message": "Yes (from rollout doc): Create.Source.unpack_archive is implemented, but the pruning behavior changed. Now we won’t try to prune directories. Instead when there is only a single directory under the current working directory after unpacking, we will change the working directory to it, repeating until there are multiple files. This should have an equivalent effect compared to the old implementation without actually affecting the directory structure.",
+      "parentUuid": "5a0ba596_1a1a288a",
+      "range": {
+        "startLine": 77,
+        "startChar": 53,
+        "endLine": 78,
+        "endChar": 28
+      },
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1406205f_b6b5dbbf",
         "filename": "recipes/recipe_modules/support_3pp/spec.proto",
         "patchSetId": 3
@@ -88,6 +148,24 @@
       "writtenOn": "2024-10-01T00:41:55Z",
       "side": 1,
       "message": "same re: reserved",
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88f46a3_06d26f97",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-10-01T01:39:00Z",
+      "side": 1,
+      "message": "As explained above, we will remove all deprecated fields after fuchsia and chromium are migrated to pkgbuild.",
+      "parentUuid": "1406205f_b6b5dbbf",
       "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba15171_eba9f005",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-10-01T01:39:00Z",
+      "side": 1,
+      "message": "see above :)",
+      "parentUuid": "18805a25_d254b007",
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12697466_5415ecb1",
@@ -122,6 +218,30 @@
       "writtenOn": "2024-10-01T00:41:55Z",
       "side": 1,
       "message": "typo: invalidate?",
+      "range": {
+        "startLine": 305,
+        "startChar": 14,
+        "endLine": 305,
+        "endChar": 15
+      },
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab028d5_ac5c4e8e",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-10-01T01:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12697466_5415ecb1",
       "range": {
         "startLine": 305,
         "startChar": 14,
@@ -151,6 +271,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bdb0130_6b14f04b",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-10-01T01:39:00Z",
+      "side": 1,
+      "message": "I think the part not clear to me is that this feature is package level. If builder doesn\u0027t have write access, it can set cipd to dev server (which I use during testing).",
+      "parentUuid": "0c0f89de_5e0e2654",
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f0cd091_9aaddff1",
         "filename": "recipes/recipe_modules/support_3pp/spec.proto",
         "patchSetId": 3
@@ -162,6 +300,30 @@
       "writtenOn": "2024-10-01T00:41:55Z",
       "side": 1,
       "message": "when was this added? did the adding CL have clues?",
+      "range": {
+        "startLine": 528,
+        "startChar": 35,
+        "endLine": 528,
+        "endChar": 36
+      },
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b963ca4_6d7a2f67",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-10-01T01:39:00Z",
+      "side": 1,
+      "message": "It\u0027s used in chromium/src https://chromium-review.googlesource.com/c/chromium/src/+/4298031. I think my wording is a little confusing, this field is not deprecated but not used by infra 3pp packages. We will implement it if it\u0027s required by chromium. I will update the comment to make it clear.",
+      "parentUuid": "5f0cd091_9aaddff1",
       "range": {
         "startLine": 528,
         "startChar": 35,
