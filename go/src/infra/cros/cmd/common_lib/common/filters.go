@@ -37,7 +37,7 @@ var (
 	// Default shas for backwards compatibility
 	defaultTTCPSha                    = "134c1f9f6d582771437b2b7678df05159583b437ff9eb85ae15dbaaf77708094"
 	defaultPreProcessFilterSha        = "8cd110f391e6c82c93cbd7f4f5e383b27b743928f6e67fb0bc879ed64c447b0d"
-	defaultAutoVMTestShifterFilterSha = "6de8ac982dc1851b90937126bf854a410f2d737bcdd9972b4007f7d89a39133d"
+	defaultAutoVMTestShifterFilterSha = "e1b14589aaa8fe45b753eb37e85d5f0f4740475f95529d8af8f3bcfd2437adb5"
 	prodShas                          = map[string]string{
 		TtcpContainerName:                    defaultTTCPSha,
 		PreProcessFilterContainerName:        defaultPreProcessFilterSha,
