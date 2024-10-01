@@ -104,7 +104,7 @@ func TestCalculateIndicators(t *testing.T) {
 						ProblemSpecs: []ProblemSpec{
 							{
 								Name:       "Unhealthy",
-								PeriodDays: 7,
+								PeriodDays: 5,
 								Score:      UNHEALTHY_SCORE,
 								Thresholds: Thresholds{
 									FailRate: AverageThresholds{Average: 0.2},
@@ -112,7 +112,33 @@ func TestCalculateIndicators(t *testing.T) {
 							},
 							{
 								Name:       "Low Value",
-								PeriodDays: 7,
+								PeriodDays: 5,
+								Score:      LOW_VALUE_SCORE,
+								Thresholds: Thresholds{
+									FailRate: AverageThresholds{Average: 0.9},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		"short-period-project": {
+			BucketSpecs: map[string]BuilderSpecs{
+				"bucket": {
+					"existant-builder": BuilderSpec{
+						ProblemSpecs: []ProblemSpec{
+							{
+								Name:       "Unhealthy",
+								PeriodDays: 1,
+								Score:      UNHEALTHY_SCORE,
+								Thresholds: Thresholds{
+									FailRate: AverageThresholds{Average: 0.2},
+								},
+							},
+							{
+								Name:       "Low Value",
+								PeriodDays: 2,
 								Score:      LOW_VALUE_SCORE,
 								Thresholds: Thresholds{
 									FailRate: AverageThresholds{Average: 0.9},
@@ -351,6 +377,38 @@ func TestCalculateIndicators(t *testing.T) {
 		assert.Loosely(t, len(rowsWithIndicators), should.Equal(1))
 
 		assert.Loosely(t, rowsWithIndicators[0].HealthScore, should.Equal(LOW_VALUE_SCORE))
+	},
+	)
+
+	ftt.Run("Low Value & Healthy --> Unhealthy", t, func(t *ftt.Test) {
+		ctx := context.Background()
+		rowsWithHealthScores := []Row{{
+			Project:     "short-period-project",
+			Bucket:      "bucket",
+			Builder:     existantBuilder,
+			HealthScore: LOW_VALUE_SCORE,
+			Date: civil.Date{
+				Year:  2024,
+				Month: time.January,
+				Day:   5,
+			}, // makes the short-period-buider unhealthy
+		}, {
+			Project:     "short-period-project",
+			Bucket:      "bucket",
+			Builder:     existantBuilder,
+			HealthScore: HEALTHY_SCORE,
+			Date: civil.Date{
+				Year:  2024,
+				Month: time.January,
+				Day:   4,
+			}, // makes it not become low value
+		}}
+
+		rowsWithIndicators, err := calculateIndicators(ctx, &input, rowsWithHealthScores, srcConfig)
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, len(rowsWithIndicators), should.Equal(1))
+
+		assert.Loosely(t, rowsWithIndicators[0].HealthScore, should.Equal(UNHEALTHY_SCORE))
 	},
 	)
 }
