@@ -16,6 +16,41 @@
       "message": "Initial framework for the ants-publish-filter.",
       "revId": "5e75a6a9ffa91ffdbf5741390a63fd02e4f9cb6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3beff651_d2fdf635",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-01T00:10:17Z",
+      "side": 1,
+      "message": "When changing \"ants-publish\" to \"foil-test\" trv2 will pick up the container name.",
+      "fixSuggestions": [
+        {
+          "fixId": "18afd486_bd98ce53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "\tapu.TestPath, err \u003d processContainerPath(ctx, dockerKeyFile, apu.TestPath, \"foil-test\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5e75a6a9ffa91ffdbf5741390a63fd02e4f9cb6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
