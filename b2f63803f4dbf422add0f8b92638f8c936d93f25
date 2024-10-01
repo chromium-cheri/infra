@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "944410f6_77ec034f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-01T18:40:27Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "b2f63803f4dbf422add0f8b92638f8c936d93f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd7e17e_872b285f",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-01T18:40:27Z",
+      "side": 1,
+      "message": "please add Unknown also as it will shows that it should or not appeared in the final list.",
+      "revId": "b2f63803f4dbf422add0f8b92638f8c936d93f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
