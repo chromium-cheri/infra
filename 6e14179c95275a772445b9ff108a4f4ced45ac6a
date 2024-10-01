@@ -16,6 +16,24 @@
       "message": "hmmmm....I though this is fixed...",
       "revId": "6e14179c95275a772445b9ff108a4f4ced45ac6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c961c663_5442eda1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-10-01T13:39:32Z",
+      "side": 1,
+      "message": "Ok...it\u0027s fixed :( IIUC vpython3 unexpectedly picked a spec on builders. Now failures are caused by git.savannah.gnu.org which I expect will come back later.",
+      "parentUuid": "f229a367_200f3ce9",
+      "revId": "6e14179c95275a772445b9ff108a4f4ced45ac6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
