@@ -22,6 +22,30 @@
       },
       "revId": "00bff9843bcc5cce70252c8a14c6e4e5c816e615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e10cff_fdc8e3ce",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-10-01T16:40:29Z",
+      "side": 1,
+      "message": "UNSPECIFIED is just reserving the unset/0 value. It should never really be used.\n\nINVALID means that the feature doesn\u0027t map to any known enum in the proto. Could only really happen if there\u0027s somehow a mismatch in the enums somewhere.",
+      "parentUuid": "a203a622_48f16353",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "00bff9843bcc5cce70252c8a14c6e4e5c816e615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
