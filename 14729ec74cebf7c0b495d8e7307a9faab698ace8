@@ -16,6 +16,224 @@
       "message": "Would like to commit this as the initial ants-publish-filter framework.",
       "revId": "14729ec74cebf7c0b495d8e7307a9faab698ace8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c49f42a7_2a3bd2cd",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-01T22:33:28Z",
+      "side": 1,
+      "message": "not needed as metadata includes any metadata not just ants",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "18112782_c921be57",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": "\tmetadata \"go.chromium.org/chromiumos/config/go/test/api/metadata\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "\tpublishMetadata, _ :\u003d anypb.New(\u0026metadata.PublishAntsMetadata{})\n"
+            }
+          ]
+        }
+      ],
+      "revId": "14729ec74cebf7c0b495d8e7307a9faab698ace8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "268be529_0e0e524b",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-01T22:33:28Z",
+      "side": 1,
+      "message": "workunit",
+      "range": {
+        "startLine": 48,
+        "startChar": 18,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8b687c16_838345e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tValue: \"parent-workunit-id\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "14729ec74cebf7c0b495d8e7307a9faab698ace8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46327b3_aacd8175",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-01T22:33:28Z",
+      "side": 1,
+      "message": "how will it know to populate other fields or even the metadata fields? Seems like we are setting this to empty struct?",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e548214f_edef1b9b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "\tpublishMetadata, _ :\u003d anypb.New(\u0026antsmetadata.PublishAntsMetadata{\n\t\tInvocationId: \"ants-invocation-id\",\n\t\tParentWorkUnitId: \"parent-workunti-id\",\n\t\tAccountId: \"account-id\",\n\t})\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "14729ec74cebf7c0b495d8e7307a9faab698ace8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fda591c_8fb1cf51",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-01T22:33:28Z",
+      "side": 1,
+      "message": "should we also include the other fields here as we are defining the publish request here?",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9053b238_00e392b8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "\tpublishMetadata, _ :\u003d anypb.New(\u0026antsmetadata.PublishAntsMetadata{\n\t\tInvocationId: \"ants-invocation-id\",\n\t\tParentWorkUnitId: \"parent-workunti-id\",\n\t\tAccountId: \"account-id\",\n\t})\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "14729ec74cebf7c0b495d8e7307a9faab698ace8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e47165_358f9b01",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-01T22:33:28Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/cmd/ctpv2-filters/ants-publish-filter` to fix this.\n\nPlease fix.",
+      "parentUuid": "356870ca_ed7fc179",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "14729ec74cebf7c0b495d8e7307a9faab698ace8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
