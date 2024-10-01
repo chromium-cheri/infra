@@ -22,6 +22,30 @@
       },
       "revId": "833045988401ec849914dcdf4679ebcf795b414f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de289fde_11b6a1e0",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-10-01T20:57:07Z",
+      "side": 1,
+      "message": "Move it into the above loop, we\u0027re not really worried about the ordering of the features here but want to avoid duplicates since there might be multiple SIMs with the same features.",
+      "parentUuid": "d3c6e452_69c9ab2b",
+      "range": {
+        "startLine": 536,
+        "startChar": 1,
+        "endLine": 547,
+        "endChar": 2
+      },
+      "revId": "833045988401ec849914dcdf4679ebcf795b414f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
