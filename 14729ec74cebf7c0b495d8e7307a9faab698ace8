@@ -211,6 +211,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ba85674_d74adbad",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-01T23:57:48Z",
+      "side": 1,
+      "message": "TBD",
+      "parentUuid": "e46327b3_aacd8175",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 19
+      },
+      "revId": "14729ec74cebf7c0b495d8e7307a9faab698ace8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4fda591c_8fb1cf51",
         "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
         "patchSetId": 9
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/cmd/ctpv2-filters/ants-publish-filter` to fix this.\n\nPlease fix.",
       "parentUuid": "356870ca_ed7fc179",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "14729ec74cebf7c0b495d8e7307a9faab698ace8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae0edd6_806e3e36",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-01T23:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4e47165_358f9b01",
       "range": {
         "startLine": 16,
         "startChar": 0,
