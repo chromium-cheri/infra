@@ -530,6 +530,20 @@ func setSimInfo(l *inventory.SchedulableLabels, sim []*chromeosLab.SIMInfo) {
 	}
 	p.WorkingSims = &count
 	p.SimState = &simState
+
+	// Process sim features
+	p.SimFeatures = nil
+	seen := make(map[chromeosLab.SIMProfileInfo_Feature]bool)
+	for _, si := range sim {
+		for _, pi := range si.GetProfileInfo() {
+			for _, f := range pi.GetFeatures() {
+				if !seen[f] {
+					seen[f] = true
+					p.SimFeatures = append(p.SimFeatures, inventory.Peripherals_SIMFeature(f))
+				}
+			}
+		}
+	}
 }
 
 func setDutStateHelper(s chromeosLab.PeripheralState) *bool {
