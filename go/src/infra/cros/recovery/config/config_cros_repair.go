@@ -103,6 +103,7 @@ func crosRepairActions() map[string]*Action {
 				"Verify system info",
 				"Collect firmware target",
 				"Collect gpu_id",
+				"Collect fingerprint",
 				"Update Servo NIC mac address",
 				"Backup CBI",
 				"Check CBI",
@@ -4911,6 +4912,13 @@ func crosRepairActions() map[string]*Action {
 			ExecName:               "cros_collect_gpu_id",
 			AllowFailAfterRecovery: true,
 			RunControl:             RunControl_ALWAYS_RUN,
+		},
+		"Collect fingerprint": {
+			Docs: []string{
+				"Collect fingerprintBoard, fingerprintMcu, and fingerprintSensor, verify they match cros_config fingerprint board, and add to UFS and recoveries's fingerprint labels.",
+			},
+			ExecName:               "cros_collect_fingerprint",
+			AllowFailAfterRecovery: false,
 		},
 		"Collect fingerprint_mcu": {
 			Docs: []string{
