@@ -198,6 +198,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62a0b9d3_bbc53097",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-10-01T21:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "732e58e9_bcba6ff0",
+      "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3eea3a7_4f1d9aa8",
@@ -383,6 +401,30 @@
       "side": 1,
       "message": "not sure if that is done? seems like you prefer `None`, wonder if keeping it in the same case with values will be applied.\nbased on line 97 probably set `NONE` or `UKNOWN` is better.",
       "parentUuid": "dc2b8249_2c5125cc",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 15
+      },
+      "revId": "2891ee2d45a5ad84da4c7abdd37e21f9fbbdf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57574541_c7c8b469",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-10-01T21:48:54Z",
+      "side": 1,
+      "message": "It comes out as `NONE` because we use string.toUpper() function when assigning",
+      "parentUuid": "3bc55199_c0a9419d",
       "range": {
         "startLine": 54,
         "startChar": 11,
