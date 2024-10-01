@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3fb2ec_b5575539",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/slab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-01T05:30:31Z",
+      "side": 1,
+      "message": "Why is this check necessary?",
+      "revId": "e21fb6fa69a2796d161b0a6f2abc46da088b6268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a1884ed_ef4aed08",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/slab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-01T05:30:31Z",
+      "side": 1,
+      "message": "This is \u0027\u003e\u0027?",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "e21fb6fa69a2796d161b0a6f2abc46da088b6268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
