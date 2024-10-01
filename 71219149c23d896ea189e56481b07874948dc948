@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "110fd91a_122421be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-01T16:53:52Z",
+      "side": 1,
+      "message": "Doe luci provide word `build` when call the cli? just to be sure, if yes then any command can be last one.",
+      "revId": "71219149c23d896ea189e56481b07874948dc948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d197fe92_a75636a8",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-09-30T23:24:46Z",
       "side": 1,
       "message": "Place before BuildCommand",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "71219149c23d896ea189e56481b07874948dc948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9c08ee_02cca38d",
+        "filename": "go/src/infra/cros/cmd/container_uprev/cli/abstract_command.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-01T16:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d197fe92_a75636a8",
       "range": {
         "startLine": 41,
         "startChar": 2,
@@ -85,6 +126,30 @@
       "side": 1,
       "message": "No can do, Luci\u0027s sub_build recipe expects/inserts positional arguments directly after the binary call",
       "parentUuid": "bd02f465_c9ce5527",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "71219149c23d896ea189e56481b07874948dc948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d522d965_ce422ff0",
+        "filename": "go/src/infra/cros/cmd/container_uprev/cli/build_command.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-01T16:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e5c7b34_4010ff9d",
       "range": {
         "startLine": 31,
         "startChar": 1,
