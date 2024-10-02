@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "745a9f5b_fc21bd49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-10-02T16:26:15Z",
+      "side": 1,
+      "message": "This will not work for non classic projects as is.\n\nThere are two parts to this:\n\n1. CFT side: it will work as long as results and invocation are published to rdb\n\n2. Testhaus side: data pipeline need to construct invocation metadata table to link parent invocation to logs url (rdb only stored logs url in child inv) which is currently only set up for ChromeOS in Testhaus.",
+      "parentUuid": "068d9fd1_6a36952b",
+      "revId": "d5b687fb032564a39a721e7577e0d6487f15cac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c762220_5b1d8837",
@@ -32,6 +50,30 @@
       "side": 1,
       "message": "\u003e ineffectual assignment to err\n\nPlease fix.",
       "parentUuid": "d85d249f_7b504236",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "d5b687fb032564a39a721e7577e0d6487f15cac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "174a8e5d_f502063c",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-10-02T16:26:15Z",
+      "side": 1,
+      "message": "Not confident that the `err` is actually ineffective here as it is referenced down for error checking and never re-assigned after this block. Since the change is not touching that part, leaving it as is.",
+      "parentUuid": "5c762220_5b1d8837",
       "range": {
         "startLine": 76,
         "startChar": 0,
