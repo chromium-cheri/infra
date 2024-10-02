@@ -5,6 +5,7 @@
 package ninjautil
 
 import (
+	"bytes"
 	"context"
 	"hash/maphash"
 	"sync/atomic"
@@ -12,19 +13,50 @@ import (
 	"infra/build/siso/o11y/clog"
 )
 
+const bigMapArraySize = 1 << 25
+
 // bigMap is originally designed by
 // https://github.com/pcc/ninja/commit/05cddede820a641a1d7793d7f90423e0cf63c3b3.
 // This is the lock free hash table from path to node mapping.
-
-const bigMapArraySize = 1 << 20
-
 type bigMap struct {
 	seed  maphash.Seed
-	nodes [bigMapArraySize]atomic.Pointer[Node] // *Node
+	nodes [bigMapArraySize]atomic.Pointer[Node]
+	n     atomic.Int64 // number of Node inserted.
 }
 
-func (bm *bigMap) node(key []byte) *Node {
-	h := maphash.Bytes(bm.seed, key)
+func newBigMap() *bigMap {
+	return &bigMap{
+		seed: maphash.MakeSeed(),
+	}
+}
+
+type localNodeMap struct {
+	bm    *bigMap
+	nodes slab[Node]
+}
+
+func (bm *bigMap) localNodeMap(n int) *localNodeMap {
+	lm := &localNodeMap{
+		bm:    bm,
+		nodes: newSlab[Node](max(n, 8)),
+	}
+	return lm
+}
+
+func (lm *localNodeMap) node(key []byte) *Node {
+	h := maphash.Bytes(lm.bm.seed, key)
+	n := lm.bm.node(h, key, lm)
+	return n
+}
+
+func (lm *localNodeMap) new(key []byte) *Node {
+	n := lm.nodes.new()
+	n.path = string(key)
+	return n
+}
+
+// node returns *Node for key.
+func (bm *bigMap) node(h uint64, key []byte, lm *localNodeMap) *Node {
 	slot := &bm.nodes[h&(bigMapArraySize-1)]
 	var newHead *Node
 	var search *Node
@@ -32,21 +64,26 @@ func (bm *bigMap) node(key []byte) *Node {
 		head := slot.Load()
 		search = head
 		for search != nil {
-			if search.path == string(key) {
+			if bytes.Equal([]byte(search.path), key) {
+				if newHead != nil {
+					lm.nodes.unnew()
+				}
 				return search
 			}
 			search = search.next
 		}
 		if newHead == nil {
-			newHead = &Node{path: string(key)}
+			newHead = lm.new(key)
 		}
 		newHead.next = head
 		if slot.CompareAndSwap(head, newHead) {
+			bm.n.Add(1)
 			return newHead
 		}
 	}
 }
 
+// lookup returns *Node for key if exists.
 func (bm *bigMap) lookup(key string) (*Node, bool) {
 	h := maphash.Bytes(bm.seed, []byte(key))
 	node := bm.nodes[h&(bigMapArraySize-1)].Load()
@@ -59,9 +96,10 @@ func (bm *bigMap) lookup(key string) (*Node, bool) {
 	return nil, false
 }
 
-func (bm *bigMap) freeze(ctx context.Context) ([]*Node, map[string]*Node) {
-	nodes := []*Node{nil} // 0: invalid target.
-	paths := make(map[string]*Node)
+// freeze freezes bigMap as []*Node, and assign sequence id in *Node.
+func (bm *bigMap) freeze(ctx context.Context) []*Node {
+	nodes := make([]*Node, 0, bm.n.Load()+1)
+	nodes = append(nodes, nil) // 0: invalid target.
 	id := 1
 	clog.Infof(ctx, "freeze bigmap")
 	maxDepth := 0
@@ -72,13 +110,11 @@ func (bm *bigMap) freeze(ctx context.Context) ([]*Node, map[string]*Node) {
 			n.id = id
 			id++
 			nodes = append(nodes, n)
-			paths[n.path] = n
 			n = n.next
 			depth++
 		}
 		maxDepth = max(depth, maxDepth)
-
 	}
 	clog.Infof(ctx, "nodes=%d max deps=%d", len(nodes), maxDepth)
-	return nodes, paths
+	return nodes
 }
