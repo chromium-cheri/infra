@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a2480c_d0fbc27e",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-10-02T23:18:35Z",
+      "side": 1,
+      "message": "Adds risk for silently failing if credsFilePath is malformed. Error message just says failed to read key file. Also fetchCredentialsFromJSON is unexported, it\u0027s only being called from  FetchCredentials which has default JSON path so it may never likely enter else condition here.\nI\u0027m thinking since we only have two accounts gce which exists and satlab, so should we add another runType instead for satlab. CONTAINER_GCE and CONTAINER_SATLAB",
+      "revId": "f8db0ac761e2dc5219d2186e2c96cbb3b3655224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
