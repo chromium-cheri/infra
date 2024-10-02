@@ -94,6 +94,30 @@
       },
       "revId": "38ea97f0e6edcdec0193365cfab1bbc65a222c15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17bdd5e5_7b193d3f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-10-02T07:06:33Z",
+      "side": 1,
+      "message": "Surprisingly, it seems to be faster (when wrapping it in a closure):\n\n```\n$ go test . \u0026\u0026 go test -bench .\nok  \tgithub.com/philwo/go-benchmarks\t0.019s\ngoos: darwin\ngoarch: arm64\npkg: github.com/philwo/go-benchmarks\ncpu: Apple M2 Ultra\nBenchmarkIndexBytesAny-24                    \t50747736\t        23.36 ns/op\nBenchmarkIndexBytesAnyIndexFuncDirect-24     \t12743683\t        93.54 ns/op\nBenchmarkIndexBytesAnyIndexFuncWrapped-24    \t54417345\t        22.21 ns/op\nBenchmarkSkipBytesAny-24                     \t51949456\t        23.30 ns/op\nBenchmarkSkipBytesAnyIndexFunc-24            \t54437094\t        22.03 ns/op\nPASS\nok  \tgithub.com/philwo/go-benchmarks\t6.203s\n```\n\nhttps://github.com/philwo/go-benchmarks/tree/main",
+      "parentUuid": "14dfc70f_885257f2",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 16
+      },
+      "revId": "38ea97f0e6edcdec0193365cfab1bbc65a222c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
