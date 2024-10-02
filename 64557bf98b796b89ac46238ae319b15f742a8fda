@@ -22,6 +22,30 @@
       },
       "revId": "64557bf98b796b89ac46238ae319b15f742a8fda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad6843f1_8af4b13b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/binding.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-02T05:43:23Z",
+      "side": 1,
+      "message": "this list is not ordered by pos (as chunk runs concurrently), and may find value at later pos (i.e. shadowed later)",
+      "parentUuid": "d28690dd_7c931558",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 3
+      },
+      "revId": "64557bf98b796b89ac46238ae319b15f742a8fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
