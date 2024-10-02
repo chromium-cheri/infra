@@ -235,6 +235,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21795c89_6d7eace9",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-02T01:05:17Z",
+      "side": 1,
+      "message": "just add a to-do for now and we can fix it in later CLs",
+      "parentUuid": "3ba85674_d74adbad",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 19
+      },
+      "revId": "14729ec74cebf7c0b495d8e7307a9faab698ace8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4fda591c_8fb1cf51",
         "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
         "patchSetId": 9
