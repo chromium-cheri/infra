@@ -142,6 +142,30 @@
       },
       "revId": "38ea97f0e6edcdec0193365cfab1bbc65a222c15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06059f8c_4cd03aa9",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-10-02T07:30:18Z",
+      "side": 1,
+      "message": "Fixed, but it\u0027s still faster (except when it immediately matches at the first character of the string):\n\n```\nok  \tgithub.com/philwo/go-benchmarks\t0.024s\ngoos: darwin\ngoarch: arm64\npkg: github.com/philwo/go-benchmarks\ncpu: Apple M2 Ultra\nBenchmarkIndexBytesAny-24                                 \t51002155\t        23.24 ns/op\nBenchmarkIndexBytesAnyDoesntContain-24                    \t50088610\t        24.02 ns/op\nBenchmarkIndexBytesAnyImmediateHit-24                     \t1000000000\t         1.197 ns/op\nBenchmarkIndexBytesAnyIndexFuncDirect-24                  \t13096927\t        91.40 ns/op\nBenchmarkIndexBytesAnyIndexFuncDirectDoesntContain-24     \t12655518\t        94.36 ns/op\nBenchmarkIndexBytesAnyIndexFuncDirectImmediateHit-24      \t490879358\t         2.458 ns/op\nBenchmarkIndexBytesAnyIndexFuncWrapped-24                 \t54509527\t        22.04 ns/op\nBenchmarkIndexBytesAnyIndexFuncWrappedDoesntContain-24    \t51553311\t        22.80 ns/op\nBenchmarkIndexBytesAnyIndexFuncWrappedImmediateHit-24     \t625441933\t         1.914 ns/op\nPASS\nok  \tgithub.com/philwo/go-benchmarks\t11.617s\n\nok  \tgithub.com/philwo/go-benchmarks\t0.013s\ngoos: linux\ngoarch: amd64\npkg: github.com/philwo/go-benchmarks\ncpu: AMD Ryzen Threadripper PRO 3995WX 64-Cores     \nBenchmarkIndexBytesAny-128                                  \t47714817\t        25.27 ns/op\nBenchmarkIndexBytesAnyDoesntContain-128                     \t44515806\t        27.26 ns/op\nBenchmarkIndexBytesAnyImmediateHit-128                      \t1000000000\t         1.025 ns/op\nBenchmarkIndexBytesAnyIndexFuncDirect-128                   \t15786864\t        75.32 ns/op\nBenchmarkIndexBytesAnyIndexFuncDirectDoesntContain-128      \t15742936\t        76.07 ns/op\nBenchmarkIndexBytesAnyIndexFuncDirectImmediateHit-128       \t348945354\t         3.306 ns/op\nBenchmarkIndexBytesAnyIndexFuncWrapped-128                  \t51606722\t        22.93 ns/op\nBenchmarkIndexBytesAnyIndexFuncWrappedDoesntContain-128     \t49247053\t        24.29 ns/op\nBenchmarkIndexBytesAnyIndexFuncWrappedImmediateHit-128      \t496932770\t         2.267 ns/op\nPASS\nok  \tgithub.com/philwo/go-benchmarks\t15.527s\n```",
+      "parentUuid": "8d4d0a06_584b64cb",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 16
+      },
+      "revId": "38ea97f0e6edcdec0193365cfab1bbc65a222c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
