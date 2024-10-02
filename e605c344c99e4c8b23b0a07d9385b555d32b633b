@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04492e35_61a8ab68",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-10-02T05:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "638c6c7e_b701926f",
+      "range": {
+        "startLine": 77,
+        "startChar": 53,
+        "endLine": 78,
+        "endChar": 28
+      },
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1406205f_b6b5dbbf",
@@ -307,6 +331,24 @@
       "side": 1,
       "message": "I think the part not clear to me is that this feature is package level. If builder doesn\u0027t have write access, it can set cipd to dev server (which I use during testing).",
       "parentUuid": "0c0f89de_5e0e2654",
+      "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50070946_fffe1ea5",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-10-02T05:14:46Z",
+      "side": 1,
+      "message": "Discussed offline. We will keep the per-package level experimental mode since experimental/ prefix could help BCID determine this is a testing package.",
+      "parentUuid": "4bdb0130_6b14f04b",
       "revId": "e605c344c99e4c8b23b0a07d9385b555d32b633b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
