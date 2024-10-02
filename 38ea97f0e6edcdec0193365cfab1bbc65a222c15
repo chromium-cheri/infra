@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f056f9d4_1d00c143",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-10-02T06:37:35Z",
+      "side": 1,
+      "message": "Just curious, could we use slices.IndexFunc here?",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 16
+      },
+      "revId": "38ea97f0e6edcdec0193365cfab1bbc65a222c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
