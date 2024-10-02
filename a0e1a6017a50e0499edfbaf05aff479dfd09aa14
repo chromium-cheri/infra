@@ -22,6 +22,30 @@
       },
       "revId": "a0e1a6017a50e0499edfbaf05aff479dfd09aa14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e651b48_9d402b4b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-02T02:09:28Z",
+      "side": 1,
+      "message": "yeah, localize access and expect better cpu cache usage.",
+      "parentUuid": "5319b3de_79350072",
+      "range": {
+        "startLine": 510,
+        "startChar": 37,
+        "endLine": 510,
+        "endChar": 51
+      },
+      "revId": "a0e1a6017a50e0499edfbaf05aff479dfd09aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
