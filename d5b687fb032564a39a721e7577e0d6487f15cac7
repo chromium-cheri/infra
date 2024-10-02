@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "068d9fd1_6a36952b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-10-02T00:03:58Z",
+      "side": 1,
+      "message": "This works for AL and non classic project as well?",
+      "revId": "d5b687fb032564a39a721e7577e0d6487f15cac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c762220_5b1d8837",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-10-02T00:03:58Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to err\n\nPlease fix.",
+      "parentUuid": "d85d249f_7b504236",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "d5b687fb032564a39a721e7577e0d6487f15cac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
