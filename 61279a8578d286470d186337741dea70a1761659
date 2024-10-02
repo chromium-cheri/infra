@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4828332_d95eef6b",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-02T05:15:02Z",
+      "side": 1,
+      "message": "\u003e ST1020: comment on exported method SetRemoteFallbackError should be of the form \"SetRemoteFallbackError ...\"\n\nPlease fix.",
+      "parentUuid": "e8b1336e_f035505d",
+      "range": {
+        "startLine": 662,
+        "startChar": 0,
+        "endLine": 662,
+        "endChar": 0
+      },
+      "revId": "61279a8578d286470d186337741dea70a1761659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b5e588_c5c7af36",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-02T05:15:02Z",
+      "side": 1,
+      "message": "\u003e SA4005: ineffective assignment to field Cmd.remoteFallbackError\n\nPlease fix.",
+      "parentUuid": "84ac0bcc_d1a33dbe",
+      "range": {
+        "startLine": 664,
+        "startChar": 0,
+        "endLine": 664,
+        "endChar": 0
+      },
+      "revId": "61279a8578d286470d186337741dea70a1761659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
