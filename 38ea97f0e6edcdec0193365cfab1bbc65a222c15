@@ -166,6 +166,30 @@
       },
       "revId": "38ea97f0e6edcdec0193365cfab1bbc65a222c15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e791f5f_262d4475",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-02T07:37:05Z",
+      "side": 1,
+      "message": "then prefer keep current code (less abstraction).",
+      "parentUuid": "06059f8c_4cd03aa9",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 16
+      },
+      "revId": "38ea97f0e6edcdec0193365cfab1bbc65a222c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
