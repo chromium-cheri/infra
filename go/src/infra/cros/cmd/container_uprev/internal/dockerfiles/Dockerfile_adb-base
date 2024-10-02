@@ -2,8 +2,26 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-FROM us-docker.pkg.dev/cros-registry/base-images/ubuntu:ubuntuProd
-RUN apt-get update \
-    && apt-get install -y curl
+FROM us-docker.pkg.dev/cros-registry/base-images/ubuntu:ubuntuProd_baseADB
+# FROM ubuntu:24.04
+RUN apt-get update
+RUN apt-get install -y curl
 
+# RUN apt-get install -y android-tools
+# RUN apt-get install bash
+
+# Replace to internal tools
+# COPY aapt /usr/bin/aapt
+# COPY aapt2 /usr/bin/aapt2
+# COPY adb /usr/bin/adb
 COPY base-adb /usr/bin/
+
+
+# Create a directory for ADB Keys.
+RUN mkdir /root/.android
+# COPY arc.adb_key /root/.android
+
+RUN chmod 700 /root/.android
+# RUN chmod 750 /usr/bin/adb
+# RUN chmod 750 /usr/bin/aapt
+# RUN chmod 750 /usr/bin/aapt2
