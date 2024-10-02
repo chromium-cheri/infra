@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f6754c5_f864b3bb",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-10-02T17:30:38Z",
+      "side": 1,
+      "message": "upstream always adds gs:// prefix to the GCS URL, so it should never throw an error. Though it would be nice to have error checks, mainly was trying to keep the changes minimal and similar to the existing flow.",
+      "parentUuid": "e5712c06_2fa793e8",
+      "revId": "d5b687fb032564a39a721e7577e0d6487f15cac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c762220_5b1d8837",
@@ -133,6 +151,30 @@
       "side": 1,
       "message": "I think the `crosTestRunnerRequest, err :\u003d ...` declaration in line 74 overrides the `err` variable that is checked down. In order for the assignment to be effective we might want to declare `crosTestRunnerRequest` as a separate `var` and avoid using the `:\u003d` operator",
       "parentUuid": "174a8e5d_f502063c",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "d5b687fb032564a39a721e7577e0d6487f15cac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6385aeca_116e1751",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-10-02T17:30:38Z",
+      "side": 1,
+      "message": "oh good catch, you are right the `:\u003d` assignment overrides the `err`!",
+      "parentUuid": "cccdf9ae_e7de05db",
       "range": {
         "startLine": 76,
         "startChar": 0,
