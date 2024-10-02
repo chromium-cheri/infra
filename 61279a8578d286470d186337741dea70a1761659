@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb41c45_39d0e2c4",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-02T05:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4828332_d95eef6b",
+      "range": {
+        "startLine": 662,
+        "startChar": 0,
+        "endLine": 662,
+        "endChar": 0
+      },
+      "revId": "61279a8578d286470d186337741dea70a1761659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7b5e588_c5c7af36",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e SA4005: ineffective assignment to field Cmd.remoteFallbackError\n\nPlease fix.",
       "parentUuid": "84ac0bcc_d1a33dbe",
+      "range": {
+        "startLine": 664,
+        "startChar": 0,
+        "endLine": 664,
+        "endChar": 0
+      },
+      "revId": "61279a8578d286470d186337741dea70a1761659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d8b2b8_dbd6bd08",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-02T05:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7b5e588_c5c7af36",
       "range": {
         "startLine": 664,
         "startChar": 0,
