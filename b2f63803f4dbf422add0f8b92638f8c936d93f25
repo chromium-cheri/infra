@@ -33,6 +33,24 @@
       "message": "please add Unknown also as it will shows that it should or not appeared in the final list.",
       "revId": "b2f63803f4dbf422add0f8b92638f8c936d93f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05792afa_4a933722",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-10-02T18:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcd7e17e_872b285f",
+      "revId": "b2f63803f4dbf422add0f8b92638f8c936d93f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
