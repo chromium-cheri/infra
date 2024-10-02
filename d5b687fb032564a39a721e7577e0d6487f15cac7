@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c3131b_e9fd1d67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-10-02T19:30:02Z",
+      "side": 1,
+      "message": "So for AL via classic this should still work though, right?",
+      "parentUuid": "745a9f5b_fc21bd49",
+      "revId": "d5b687fb032564a39a721e7577e0d6487f15cac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5712c06_2fa793e8",
