@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff6afd8_d3e10c15",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-02T09:32:53Z",
+      "side": 1,
+      "message": "I want to migrate the metrics project to the siso project by default as other o11y services later. -metrics_project will be used only for overriding the project. \nI added TODO for this.",
+      "parentUuid": "37d7e2c1_77e2ddc5",
+      "revId": "30044ccda5f5f420011e76cb46e366ab6f9706f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b46bbc37_b1654ba8",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-02T09:11:42Z",
       "side": 1,
       "message": "cloud project ID ?",
+      "revId": "30044ccda5f5f420011e76cb46e366ab6f9706f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8179487d_2cd74b80",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-02T09:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b46bbc37_b1654ba8",
       "revId": "30044ccda5f5f420011e76cb46e366ab6f9706f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
