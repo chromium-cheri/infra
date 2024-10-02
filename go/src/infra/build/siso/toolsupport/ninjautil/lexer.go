@@ -495,6 +495,16 @@ loop:
 	return e, nil
 }
 
+// indexBytesAny returns offset in buf where the byte is in charmap.
+func indexBytesAny(buf []byte, cm charmap) int {
+	for i, ch := range buf {
+		if cm.contains(ch) {
+			return i
+		}
+	}
+	return len(buf)
+}
+
 // skipBytesAny returns offset in buf where the byte is not in charmap.
 func skipBytesAny(buf []byte, cm charmap) int {
 	for i, ch := range buf {
