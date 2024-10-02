@@ -38,6 +38,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5712c06_2fa793e8",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-10-02T16:39:41Z",
+      "side": 1,
+      "message": "could this throw an index out of range error? i.e. is it possible that both params are empty?",
+      "fixSuggestions": [
+        {
+          "fixId": "3efb849e_dabd5bcd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "\tif invocationName \u003d\u003d \"\" \u0026\u0026 gcsURL \u003d\u003d \"\" {\n\t\treturn \"\"\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d5b687fb032564a39a721e7577e0d6487f15cac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c762220_5b1d8837",
         "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
         "patchSetId": 2
@@ -74,6 +109,30 @@
       "side": 1,
       "message": "Not confident that the `err` is actually ineffective here as it is referenced down for error checking and never re-assigned after this block. Since the change is not touching that part, leaving it as is.",
       "parentUuid": "5c762220_5b1d8837",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "d5b687fb032564a39a721e7577e0d6487f15cac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cccdf9ae_e7de05db",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-10-02T16:39:41Z",
+      "side": 1,
+      "message": "I think the `crosTestRunnerRequest, err :\u003d ...` declaration in line 74 overrides the `err` variable that is checked down. In order for the assignment to be effective we might want to declare `crosTestRunnerRequest` as a separate `var` and avoid using the `:\u003d` operator",
+      "parentUuid": "174a8e5d_f502063c",
       "range": {
         "startLine": 76,
         "startChar": 0,
