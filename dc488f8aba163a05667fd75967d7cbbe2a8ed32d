@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee6a275_d715b465",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1575692
+      },
+      "writtenOn": "2024-10-02T09:53:37Z",
+      "side": 1,
+      "message": "Could you add a unit test for just this function?",
+      "revId": "dc488f8aba163a05667fd75967d7cbbe2a8ed32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f2cbc41_d8292e10",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1575692
+      },
+      "writtenOn": "2024-10-02T09:53:37Z",
+      "side": 1,
+      "message": "An alternative could be: from \u003d from.AddDate(0, 0, 1)\nI\u0027m fine with either way",
+      "revId": "dc488f8aba163a05667fd75967d7cbbe2a8ed32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
