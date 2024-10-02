@@ -70,6 +70,30 @@
       },
       "revId": "64557bf98b796b89ac46238ae319b15f742a8fda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0e3a74_6eebaf2e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/binding.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-02T06:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53498649_e7b1ed39",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 3
+      },
+      "revId": "64557bf98b796b89ac46238ae319b15f742a8fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
