@@ -257,6 +257,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f3ca6b0_fb8b40ed",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-02T20:36:46Z",
+      "side": 1,
+      "message": "The publish request has a TestResponse field but not sure if we need to populate it in the filter.",
+      "parentUuid": "21795c89_6d7eace9",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 19
+      },
+      "revId": "14729ec74cebf7c0b495d8e7307a9faab698ace8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fda591c_8fb1cf51",
@@ -304,6 +328,30 @@
           ]
         }
       ],
+      "revId": "14729ec74cebf7c0b495d8e7307a9faab698ace8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f9c9e7_dafd3903",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-02T20:36:46Z",
+      "side": 1,
+      "message": "Will only add the P0 fields for now.",
+      "parentUuid": "4fda591c_8fb1cf51",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 14
+      },
       "revId": "14729ec74cebf7c0b495d8e7307a9faab698ace8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
