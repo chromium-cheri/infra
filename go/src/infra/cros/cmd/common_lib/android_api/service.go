@@ -48,8 +48,8 @@ type AndroidBuildAPIOptions struct {
 
 // NewAndroidBuildService returns a new service which is used to interact with the android build api.
 // It initializes the build client depending on rt RunType(environment SA, container or local)
-func NewAndroidBuildService(ctx context.Context, rt RunType) (*Service, error) {
-	creds, err := FetchCredentials(rt)
+func NewAndroidBuildService(ctx context.Context, rt RunType, credsFilePath string) (*Service, error) {
+	creds, err := FetchCredentials(rt, credsFilePath)
 	if err != nil {
 		return nil, err
 	}

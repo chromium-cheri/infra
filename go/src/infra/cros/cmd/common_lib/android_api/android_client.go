@@ -51,7 +51,7 @@ func (rt RunType) String() string {
 // The rt parameter specifies the environment, determining whether the client is used on a bot with an attached Service Account (SA),
 // within a container, or in a local environment.
 func GetAndroidOnePlatformClient(rt RunType) (*http.Client, error) {
-	creds, err := FetchCredentials(rt)
+	creds, err := FetchCredentials(rt, gceServiceAccountJSONPath)
 	if err != nil {
 		return nil, fmt.Errorf("error fetching credentials: %w", err)
 	}
@@ -75,12 +75,12 @@ func getAuthorizedHTTP(credentials *oauth2.TokenSource, timeout time.Duration) (
 }
 
 // FetchCredentials fetches creds for authentication.
-func FetchCredentials(rt RunType) (*google.Credentials, error) {
+func FetchCredentials(rt RunType, credsFilePath string) (*google.Credentials, error) {
 	switch rt {
 	case LOCAL:
-		return fetchCredentialsFromJSON(true)
+		return fetchCredentialsFromJSON(true, credsFilePath)
 	case CONTAINER:
-		return fetchCredentialsFromJSON(false)
+		return fetchCredentialsFromJSON(false, credsFilePath)
 	case SERVICEACCOUNT:
 		return fetchDefaultCredentialsFromSA()
 	default:
@@ -104,13 +104,18 @@ func fetchDefaultCredentialsFromSA() (*google.Credentials, error) {
 // This function is designed to work within containers, where credentials are typically mounted by Drone inside the container.
 // When running locally, the function will use the local gcloud Service Account keyfile.
 // NOTE: If the local run fails, ensure that you have logged in with gcloud and have the necessary scopes.
-func fetchCredentialsFromJSON(localRun bool) (*google.Credentials, error) {
+func fetchCredentialsFromJSON(localRun bool, credsFilePath string) (*google.Credentials, error) {
 	// Read the service account JSON key file
 	var serviceAccountJSONPath string
 	if localRun {
 		serviceAccountJSONPath = guessUnixHomeDir() + "/.config/gcloud/application_default_credentials.json"
 	} else {
-		serviceAccountJSONPath = gceServiceAccountJSONPath
+		if credsFilePath == "" {
+			serviceAccountJSONPath = gceServiceAccountJSONPath
+		} else {
+			serviceAccountJSONPath = credsFilePath
+		}
+
 	}
 	jsonData, err := os.ReadFile(serviceAccountJSONPath)
 	if err != nil {
