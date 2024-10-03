@@ -169,6 +169,29 @@
       },
       "revId": "628a5f24a11b5161a74676dd572e3666d6f3d5af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b034fa67_83dbd2b1",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/nodemap.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T05:09:44Z",
+      "side": 1,
+      "message": "nit: It\u0027s better to add this comment to the other `node()` at L46, which calls this one.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 30
+      },
+      "revId": "628a5f24a11b5161a74676dd572e3666d6f3d5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
