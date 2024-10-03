@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c480175_82e9155b",
+        "filename": "go/src/infra/fleetconsole/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-03T19:42:02Z",
+      "side": 1,
+      "message": "I am going to land this change for now, without the makefile, later I\u0027ll raise a CL to add one and you can test it out.\n\nIncidentally, if there\u0027s a pre-existing project that you like developing on, I can copy its conventions and apply them here.",
+      "parentUuid": "f8a64a05_378a0074",
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6cee982_8b731eb3",
