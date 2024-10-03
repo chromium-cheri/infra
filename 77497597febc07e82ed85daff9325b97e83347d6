@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f20d650_9f027850",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T07:38:21Z",
+      "side": 1,
+      "message": "maybe not.\n(and it would slow down for small many ninja file case, e.g. chromium)",
+      "parentUuid": "fdb2cb84_0507d0f3",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "77497597febc07e82ed85daff9325b97e83347d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c207ab02_73b0cb86",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75abc07d_94c1934c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T07:38:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c207ab02_73b0cb86",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 40
+      },
+      "revId": "77497597febc07e82ed85daff9325b97e83347d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88a94a6e_03b75762",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-10-03T07:30:19Z",
       "side": 1,
       "message": "`\u003e` would be an invalid case?",
+      "range": {
+        "startLine": 93,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 8
+      },
+      "revId": "77497597febc07e82ed85daff9325b97e83347d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a44736d_0f0fa6c6",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T07:38:21Z",
+      "side": 1,
+      "message": "yeah",
+      "parentUuid": "88a94a6e_03b75762",
       "range": {
         "startLine": 93,
         "startChar": 7,
