@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd5dac29_94e0beab",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T08:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7324621b_fedf8186",
+      "range": {
+        "startLine": 360,
+        "startChar": 17,
+        "endLine": 360,
+        "endChar": 30
+      },
+      "revId": "4211f3779bba50ac5a39697258e6fd6d9e0b3531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77a1c271_405ebb6c",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-03T07:59:26Z",
       "side": 1,
       "message": "What are these TODOs?",
+      "range": {
+        "startLine": 498,
+        "startChar": 0,
+        "endLine": 501,
+        "endChar": 36
+      },
+      "revId": "4211f3779bba50ac5a39697258e6fd6d9e0b3531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64dbf07c_74b9918b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T08:02:28Z",
+      "side": 1,
+      "message": "see https://chromium-review.googlesource.com/c/infra/infra/+/5876000 for the goal state.\n\nwe can\u0027t enable this now, since it requires changes in *Edge, etc.",
+      "parentUuid": "77a1c271_405ebb6c",
       "range": {
         "startLine": 498,
         "startChar": 0,
