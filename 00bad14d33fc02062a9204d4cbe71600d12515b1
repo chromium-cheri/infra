@@ -104,6 +104,24 @@
       "parentUuid": "26dac9ec_0be1223e",
       "revId": "00bad14d33fc02062a9204d4cbe71600d12515b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc015f1_389994ab",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt/amt_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-10-03T17:28:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c19c972a_5caf2b91",
+      "revId": "00bad14d33fc02062a9204d4cbe71600d12515b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
