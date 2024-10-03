@@ -46,6 +46,81 @@
       },
       "revId": "628a5f24a11b5161a74676dd572e3666d6f3d5af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28e4e19f_e389b965",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/nodemap.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T04:54:47Z",
+      "side": 1,
+      "message": "Can you add a comment to explain how nodeMap and localNodeMap are used?\n\n```\n// nodeMap is a concurrent node map that can lookup a node by key.\n// Nodes are stored in the slabs of localNodeMaps.\ntype nodeMap struct {\n}\n\n\n// localNodeMap is a node map for a chunk.\n// It has a reference to nodeMap to insert a new node.\n```\ntype localNodeMap struct {\n}\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dccf597b_7c6badfc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/nodemap.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "// nodeMap is a concurrent node map that can lookup a node by key.\n// Nodes are stored in the slabs of localNodeMaps.\n// This is originally designed by\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/nodemap.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "628a5f24a11b5161a74676dd572e3666d6f3d5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316b1a00_f3936297",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/nodemap.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T04:54:47Z",
+      "side": 1,
+      "message": "Ah, it\u0027s not just rename. Then, please update the CL comment?",
+      "parentUuid": "7c3a780d_04b6b568",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 12
+      },
+      "revId": "628a5f24a11b5161a74676dd572e3666d6f3d5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
