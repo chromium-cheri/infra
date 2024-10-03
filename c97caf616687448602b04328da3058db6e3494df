@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82c2beef_5b2b78af",
+        "filename": "go/src/infra/fleetconsole/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-03T18:43:24Z",
+      "side": 1,
+      "message": "Wait, this is surprising to see in Gitignore for me - don\u0027t we usually check in Makefiles? ie: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/unifiedfleet/Makefile",
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6cee982_8b731eb3",
         "filename": "go/src/infra/fleetconsole/.gitignore",
         "patchSetId": 3
@@ -50,6 +67,64 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb0f76f8_5e345925",
+        "filename": "go/src/infra/fleetconsole/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-03T18:43:24Z",
+      "side": 1,
+      "message": "Would it be possible to move built binaries into a separate folder? ie: an `out` folder for similar? I like being able to put built files in a single place because then it makes it really easy to do things like clean all  built files. \n\nI\u0027m a little bit worried about having these binaries with the same file names as the folders they\u0027re building because I feel like one of these days I\u0027ll accidentally delete the folder instead of the binary or something while trying to clean. \n\nThat said I\u0027m not super familiar with best practices here - Maybe @vadimsh has advice?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b7fc25_1eb3990c",
+        "filename": "go/src/infra/fleetconsole/cmd/consoleadmin/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-03T18:43:24Z",
+      "side": 1,
+      "message": "Cool idea! I hadn\u0027t thought of creating a CLI tool to test the API for the Fleet Console, but that will be something I can see being helpful in the long run.",
+      "fixSuggestions": [
+        {
+          "fixId": "7d3791cb_37f3315c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/cmd/consoleadmin/main.go",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "// application returns the console admin command line application.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13c12311_560cf551",
         "filename": "go/src/infra/fleetconsole/cmd/consoleadmin/main.go",
         "patchSetId": 3
@@ -91,6 +166,133 @@
         "endLine": 31,
         "endChar": 9
       },
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b00668_ca4b66ed",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-03T18:43:24Z",
+      "side": 1,
+      "message": "Should this be under a directory called cmd? I assume `cmd` means that filed in this directory are command line tools, so I\u0027d sort of expect the server code to be under a different directory since I don\u0027t see it as a CLI tool. \n\nSide context: I noticed this organization pattern was also used in eg. UFS like here https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/unifiedfleet/cmd/ufs-service/main.go, but I found this super confusing when. I was coding - I was wondering if this was like a weird legacy organization thing or if there was a reason for organizing code this way.",
+      "fixSuggestions": [
+        {
+          "fixId": "8475b7d9_c41fbb9c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/main.go",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright 2023 The Chromium Authors\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e790fc1_7fd0d849",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-03T18:43:24Z",
+      "side": 1,
+      "message": "Nit: fleet console?",
+      "range": {
+        "startLine": 5,
+        "startChar": 41,
+        "endLine": 5,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "af4f5d9c_ba9a1078",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/main.go",
+              "range": {
+                "startLine": 5,
+                "startChar": 0,
+                "endLine": 6,
+                "endChar": 0
+              },
+              "replacement": "// Package main is the entrypoint to the fleet console server.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31f19546_1243f65c",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-03T18:43:24Z",
+      "side": 1,
+      "message": "Maybe partially for my understanding - do we need gaeemulation if we\u0027re not using GAE?",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d6b97549_3495a280",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/main.go",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/main.go",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
       "revId": "c97caf616687448602b04328da3058db6e3494df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
