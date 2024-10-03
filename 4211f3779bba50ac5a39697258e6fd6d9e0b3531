@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7324621b_fedf8186",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T07:59:26Z",
+      "side": 1,
+      "message": "Can you add a comment for this function?",
+      "range": {
+        "startLine": 360,
+        "startChar": 17,
+        "endLine": 360,
+        "endChar": 30
+      },
+      "revId": "4211f3779bba50ac5a39697258e6fd6d9e0b3531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a1c271_405ebb6c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T07:59:26Z",
+      "side": 1,
+      "message": "What are these TODOs?",
+      "range": {
+        "startLine": 498,
+        "startChar": 0,
+        "endLine": 501,
+        "endChar": 36
+      },
+      "revId": "4211f3779bba50ac5a39697258e6fd6d9e0b3531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
