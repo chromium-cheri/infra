@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80241bdf_2800fc76",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/file_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T08:53:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad5562c9_e7d8e4e4",
+      "range": {
+        "startLine": 108,
+        "startChar": 33,
+        "endLine": 108,
+        "endChar": 34
+      },
+      "revId": "33c8c3b89226de114cccb943bee7853a931c1b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee568c2b_67f7cd49",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "33c8c3b89226de114cccb943bee7853a931c1b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e5a6f5_2f272668",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/file_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T08:53:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee568c2b_67f7cd49",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 26
+      },
       "revId": "33c8c3b89226de114cccb943bee7853a931c1b01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
