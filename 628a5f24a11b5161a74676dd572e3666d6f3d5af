@@ -192,6 +192,30 @@
       },
       "revId": "628a5f24a11b5161a74676dd572e3666d6f3d5af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c0675ee_283ea638",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/nodemap.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T05:12:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b034fa67_83dbd2b1",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 30
+      },
+      "revId": "628a5f24a11b5161a74676dd572e3666d6f3d5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
