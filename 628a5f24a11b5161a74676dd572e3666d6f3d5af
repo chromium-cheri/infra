@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7bfa0ac_09271aeb",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/nodemap.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T03:31:08Z",
+      "side": 1,
+      "message": "Can\u0027t this already replace the existing bigMap?",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 12
+      },
+      "revId": "628a5f24a11b5161a74676dd572e3666d6f3d5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
