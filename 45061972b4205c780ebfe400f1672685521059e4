@@ -34,6 +34,24 @@
       "parentUuid": "b56db359_14972a89",
       "revId": "45061972b4205c780ebfe400f1672685521059e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "245e197a_193671c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-03T21:09:54Z",
+      "side": 1,
+      "message": "going 50 -\u003e 3 seems a bit drastic. But I am guessing you are annoyed by the fact that this keeps retrying when it\u0027s bound to fail at the end.\n\napproving for now but pls know that, if there is any change in user experience, we may not increase this.",
+      "parentUuid": "4ead0589_98e51fb1",
+      "revId": "45061972b4205c780ebfe400f1672685521059e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
