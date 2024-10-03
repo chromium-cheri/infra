@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b667edfe_245d0062",
+        "filename": "go/src/infra/fleetconsole/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-03T18:56:30Z",
+      "side": 1,
+      "message": "Yeah, I am trying to move us away from checking in makefiles called `Makefile` because users can\u0027t customize them.\n\nI use `make` with no arguments as my development loop, so I try to make sure that the default target is reasonable (usually `go vet` then `go test` then building the relevant targets) and that it is ordered with the thing that is most likely to fail first.\n\nI suspect, though, that different users will want different things, and some people do not use `make` as their main development loop at all. \n\nWhat I\u0027ve started doing is adding a sample Makefile called `Makefile.sample` and then a project makefile that the user can `include` to get some of the predefined targets.",
+      "parentUuid": "82c2beef_5b2b78af",
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6cee982_8b731eb3",
         "filename": "go/src/infra/fleetconsole/.gitignore",
         "patchSetId": 3
