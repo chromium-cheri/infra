@@ -6,6 +6,7 @@ package androidapi
 
 import (
 	"context"
+	"sort"
 
 	"infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
 )
@@ -24,7 +25,7 @@ type WorkUnitServiceImpl struct {
 	client *androidbuildinternal.WorkunitService
 }
 
-// Get implmentation for workunits.
+// Get implementation for workunits.
 func (w *WorkUnitServiceImpl) Get(resourceID string) (*androidbuildinternal.WorkUnit, error) {
 	if w.client == nil {
 		return nil, errInit
@@ -35,7 +36,7 @@ func (w *WorkUnitServiceImpl) Get(resourceID string) (*androidbuildinternal.Work
 	return call.Do()
 }
 
-// Insert implmentation for workunits.
+// Insert implementation for workunits.
 func (w *WorkUnitServiceImpl) Insert(workunit *androidbuildinternal.WorkUnit) (*androidbuildinternal.WorkUnit, error) {
 	if w.client == nil {
 		return nil, errInit
@@ -46,7 +47,7 @@ func (w *WorkUnitServiceImpl) Insert(workunit *androidbuildinternal.WorkUnit) (*
 	return call.Do()
 }
 
-// Update implmentation for workunits.
+// Update implementation for workunits.
 func (w *WorkUnitServiceImpl) Update(resourceID string, workunit *androidbuildinternal.WorkUnit) (*androidbuildinternal.WorkUnit, error) {
 	if w.client == nil {
 		return nil, errInit
@@ -57,7 +58,7 @@ func (w *WorkUnitServiceImpl) Update(resourceID string, workunit *androidbuildin
 	return call.Do()
 }
 
-// Patch implmentation for workunits.
+// Patch implementation for workunits.
 func (w *WorkUnitServiceImpl) Patch(resourceID string, workunit *androidbuildinternal.WorkUnit) (*androidbuildinternal.WorkUnit, error) {
 	if w.client == nil {
 		return nil, errInit
@@ -68,7 +69,7 @@ func (w *WorkUnitServiceImpl) Patch(resourceID string, workunit *androidbuildint
 	return call.Do()
 }
 
-// List implmentation for workunits.
+// List implementation for workunits.
 func (w *WorkUnitServiceImpl) List(ctx context.Context, invocationID string, options AndroidBuildAPIOptions) (*androidbuildinternal.WorkUnitListResponse, error) {
 	if w.client == nil {
 		return nil, errInit
@@ -85,4 +86,93 @@ func (w *WorkUnitServiceImpl) List(ctx context.Context, invocationID string, opt
 	}
 
 	return call.MaxResults(maxResults).Do()
+}
+
+// WULayer is and enum signifying what WU layer type the node represents
+type WULayer int
+
+const (
+	TEST_JOB WULayer = iota
+	RUN
+	SHARD
+	ATTEMPT
+)
+
+// WorkUnitNode encapsulates an ATP WorkUnit and associated metadata to keep the
+// tree in memory in a sensible way. Struct fields are not exposed to keep
+// access of the tree limited to the exposed functions.
+type WorkUnitNode struct {
+	// workUnit contains the actual ATP Work Unit of the node.
+	workUnit *androidbuildinternal.WorkUnit
+
+	// layer describes the which stage in the tree this work unit represents
+	layer WULayer
+
+	// index is used to delineate which attempt the node represents of similar
+	// tree level. E.g. Attempt #1 or #2
+	index int
+
+	// parent is a pointer to the direct ancestor node.
+	parent *WorkUnitNode
+
+	// children is a list of all nodes that are decendants of this node.
+	children ChildNodes
+}
+
+func (w *WorkUnitNode) GetWorkUnit() *androidbuildinternal.WorkUnit {
+	return w.workUnit
+}
+func (w *WorkUnitNode) GetLayer() WULayer {
+	return w.layer
+}
+func (w *WorkUnitNode) GetIndex() int {
+	return w.index
+}
+func (w *WorkUnitNode) GetParent() *WorkUnitNode {
+	return w.parent
+}
+
+// GetChildren returns the sorted list of children.
+func (w *WorkUnitNode) GetChildren() ChildNodes {
+	sort.Sort(w.children)
+
+	return w.children
+}
+
+func NewWorkUnitNode(workUnit *androidbuildinternal.WorkUnit, nodeType WULayer, parent *WorkUnitNode) *WorkUnitNode {
+	return &WorkUnitNode{
+		workUnit: workUnit,
+		layer:    nodeType,
+		// Default to 0. If it is added to a ChildNodes list then get the index
+		// based on the order of insertion.
+		index:    0,
+		parent:   parent,
+		children: ChildNodes{},
+	}
+}
+
+// ChildNodes implements sort.Interface so that we can iterate according to the
+// node's index.
+type ChildNodes []*WorkUnitNode
+
+func (c ChildNodes) Len() int {
+	return c.Len()
+}
+
+func (c ChildNodes) Less(i, j int) bool {
+	return c[i].index > c[j].index
+}
+
+func (c ChildNodes) Swap(i, j int) {
+	c[i], c[j] = c[j], c[i]
+}
+
+func (c ChildNodes) Insert(node *WorkUnitNode) {
+	// Insert node into the list of child nodes
+	c = append(c, node)
+
+	// Set the index of the inserted node to the current length of the list post
+	// insertion. This will allow us differentiate which nodes came in what
+	// order.
+	node.index = c.Len()
 }
