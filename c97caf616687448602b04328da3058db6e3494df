@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72ddd55b_6b1e5c39",
+        "filename": "go/src/infra/fleetconsole/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-03T19:13:36Z",
+      "side": 1,
+      "message": "I\u0027m definitely someone who usually just uses whatever makefile a project provides - with the model you propose, will it still be easy for developers to have a shared set of aliases for common commands like building an app, running a test, deploying, etc? \n\nie: if someone doesn\u0027t want to do any extra personal makefile setup, can they still run something like `make dev`?",
+      "parentUuid": "b667edfe_245d0062",
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6cee982_8b731eb3",
         "filename": "go/src/infra/fleetconsole/.gitignore",
         "patchSetId": 3
@@ -204,6 +222,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c20f483_18091e28",
+        "filename": "go/src/infra/fleetconsole/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-03T19:13:36Z",
+      "side": 1,
+      "message": "Thanks for the context - I often remove binaries, but it\u0027s just to make sure I don\u0027t accidentally run an old binary, especially if there\u0027s eg a build error when building a new one. \n\nI don\u0027t feel super strongly about this as a bit of feedback - we can always change this later as needed. Feel free to make a change based on what I mentioned, no-op this, or otherwise resolve this comment however makes sense to you~",
+      "parentUuid": "76eed060_72549b40",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67b7fc25_1eb3990c",
         "filename": "go/src/infra/fleetconsole/cmd/consoleadmin/main.go",
         "patchSetId": 3
@@ -357,6 +399,24 @@
       "side": 1,
       "message": "`cmd` is for anything that has `func main() {...}`, i.e. anything that compiles into an executable binary.\n\nServers are executable binaries.",
       "parentUuid": "a6b00668_ca4b66ed",
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "272d2939_8f96d7dd",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-03T19:13:36Z",
+      "side": 1,
+      "message": "Thanks for explaining this pattern to me. Happy to keep it as is then.",
+      "parentUuid": "9c1284bd_2662b68c",
       "revId": "c97caf616687448602b04328da3058db6e3494df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
