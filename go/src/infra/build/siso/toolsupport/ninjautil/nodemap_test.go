@@ -21,7 +21,7 @@ func TestNodeMap(t *testing.T) {
 		foo, bar *Node
 	}
 	results := make([]result, 100)
-	for i := range 100 {
+	for i := range results {
 		go func(r *result) {
 			defer wg.Done()
 			lm := nm.localNodeMap(32)
@@ -72,7 +72,7 @@ func TestNodeMap(t *testing.T) {
 		}(&results[i])
 	}
 	wg.Wait()
-	for i := range 100 {
+	for i := range results {
 		if results[i].foo != results[0].foo {
 			t.Errorf("%d: foo=%p want=%p", i, results[i].foo, results[0].foo)
 		}
