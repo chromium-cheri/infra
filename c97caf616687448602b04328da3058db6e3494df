@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76eed060_72549b40",
+        "filename": "go/src/infra/fleetconsole/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-03T19:06:22Z",
+      "side": 1,
+      "message": "I have an enormous personal gitignore that I use to patch holes in gitignores from other places and make it so that `git add .` and rebasing and whatnot functions correctly in my environment.\n\nI never remove generated binaries.",
+      "parentUuid": "edcc676e_cbabd9fd",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67b7fc25_1eb3990c",
         "filename": "go/src/infra/fleetconsole/cmd/consoleadmin/main.go",
         "patchSetId": 3
