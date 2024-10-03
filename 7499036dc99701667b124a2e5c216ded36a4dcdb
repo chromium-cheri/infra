@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24553221_389c3c2f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/statement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-10-03T05:24:59Z",
+      "side": 1,
+      "message": "what does `v` stand for?",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "7499036dc99701667b124a2e5c216ded36a4dcdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
