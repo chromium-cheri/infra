@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ff3dfe_25c69613",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/bigmap_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T08:51:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e398de3d_7ddcb460",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "ac89fb7406530f8ee79db39b26180a2a9d705c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb5510d4_85258bc2",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-03T08:44:24Z",
       "side": 1,
       "message": "Better to iterate over results?",
+      "range": {
+        "startLine": 74,
+        "startChar": 16,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "ac89fb7406530f8ee79db39b26180a2a9d705c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67fb6b4_31b77387",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/bigmap_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T08:51:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb5510d4_85258bc2",
       "range": {
         "startLine": 74,
         "startChar": 16,
