@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f88620bf_eb1710e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-03T17:53:09Z",
+      "side": 1,
+      "message": "Thank you! One high level thought: I think it might be best to make this top level instead of using the cros folder because we want the Fleet Console UI to cover Android, CrOS and Browser use cases together (even if we\u0027re starting with CrOS for our MVP)",
+      "revId": "c9715d6cb73c27c4330072c3d65668e6498d07d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
