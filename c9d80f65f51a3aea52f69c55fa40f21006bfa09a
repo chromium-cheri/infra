@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18747926_1842f230",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/workunits.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-03T22:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c585ee28_8ac7cc35",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "revId": "c9d80f65f51a3aea52f69c55fa40f21006bfa09a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7920221_fa756299",
@@ -48,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b95966_d5efde1a",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/workunits.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-03T22:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7920221_fa756299",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "c9d80f65f51a3aea52f69c55fa40f21006bfa09a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "280cb186_47954935",
@@ -61,6 +109,30 @@
       "writtenOn": "2024-10-03T22:16:49Z",
       "side": 1,
       "message": "as discussed offline, enforcing layer restrictions here would be a nice to have",
+      "range": {
+        "startLine": 170,
+        "startChar": 19,
+        "endLine": 170,
+        "endChar": 26
+      },
+      "revId": "c9d80f65f51a3aea52f69c55fa40f21006bfa09a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b1dc034_63f1efc8",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/workunits.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-03T22:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "280cb186_47954935",
       "range": {
         "startLine": 170,
         "startChar": 19,
