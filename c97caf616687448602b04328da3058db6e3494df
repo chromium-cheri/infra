@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "879bc838_b077ec32",
+        "filename": "go/src/infra/fleetconsole/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-03T18:54:25Z",
+      "side": 1,
+      "message": "How about \n\n```\n./consoleadmin\n./fleetconsoleserver\n```\n\nthen?\n\nThe proposed gitignore rule looks weird and I\u0027m not sure all tools [1] would understand it correctly (but I haven\u0027t checked).\n\n[1]: https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/cmd/cloudbuildhelper/gitignore/\n\nBut as you prefer, it doesn\u0027t matter much.",
+      "parentUuid": "a7d52ecb_0ddb039c",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 14
+      },
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb0f76f8_5e345925",
         "filename": "go/src/infra/fleetconsole/.gitignore",
         "patchSetId": 3
@@ -78,6 +102,30 @@
       "writtenOn": "2024-10-03T18:43:24Z",
       "side": 1,
       "message": "Would it be possible to move built binaries into a separate folder? ie: an `out` folder for similar? I like being able to put built files in a single place because then it makes it really easy to do things like clean all  built files. \n\nI\u0027m a little bit worried about having these binaries with the same file names as the folders they\u0027re building because I feel like one of these days I\u0027ll accidentally delete the folder instead of the binary or something while trying to clean. \n\nThat said I\u0027m not super familiar with best practices here - Maybe @vadimsh has advice?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edcc676e_cbabd9fd",
+        "filename": "go/src/infra/fleetconsole/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-03T18:54:25Z",
+      "side": 1,
+      "message": "There\u0027s no established \"best practice\" because these binaries and all these makefiles are exclusively for developer\u0027s convenience. They aren\u0027t used in any production workflows.\n\nFor my project I personally don\u0027t even bother with \".gitignore\". I use \"go run main.go\" or manually avoid adding binaries to CLs.",
+      "parentUuid": "bb0f76f8_5e345925",
       "range": {
         "startLine": 4,
         "startChar": 0,
@@ -170,6 +218,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f216e9ea_2dc17a39",
+        "filename": "go/src/infra/fleetconsole/cmd/consoleadmin/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-03T18:54:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c64d0a0d_11c1c3c8",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6b00668_ca4b66ed",
@@ -201,6 +273,24 @@
           ]
         }
       ],
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c1284bd_2662b68c",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-03T18:54:25Z",
+      "side": 1,
+      "message": "`cmd` is for anything that has `func main() {...}`, i.e. anything that compiles into an executable binary.\n\nServers are executable binaries.",
+      "parentUuid": "a6b00668_ca4b66ed",
       "revId": "c97caf616687448602b04328da3058db6e3494df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -293,6 +383,30 @@
           ]
         }
       ],
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b77387_402867ae",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-03T18:54:25Z",
+      "side": 1,
+      "message": "This is stupid legacy name for Cloud Datastore library (it is exposed as https://go.chromium.org/luci/gae/service/datastore, which has `gae` in its name). It doesn\u0027t actually need GAE environment. One day it will be renamed....",
+      "parentUuid": "31f19546_1243f65c",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 43
+      },
       "revId": "c97caf616687448602b04328da3058db6e3494df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
