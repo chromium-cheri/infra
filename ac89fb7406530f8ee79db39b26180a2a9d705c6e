@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e398de3d_7ddcb460",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/bigmap_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-03T08:44:24Z",
+      "side": 1,
+      "message": "Better to iterate over results?",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "ac89fb7406530f8ee79db39b26180a2a9d705c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb5510d4_85258bc2",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/bigmap_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-03T08:44:24Z",
+      "side": 1,
+      "message": "Better to iterate over results?",
+      "range": {
+        "startLine": 74,
+        "startChar": 16,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "ac89fb7406530f8ee79db39b26180a2a9d705c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
