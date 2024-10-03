@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3bb987_38c238f2",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-10-03T07:14:54Z",
+      "side": 1,
+      "message": "What\u0027s that for?",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 12
+      },
+      "revId": "77497597febc07e82ed85daff9325b97e83347d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9170f90a_9e5dbf76",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-10-03T07:14:54Z",
+      "side": 1,
+      "message": "Same here?",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 15
+      },
+      "revId": "77497597febc07e82ed85daff9325b97e83347d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feeafd59_61eebc11",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-10-03T07:14:54Z",
+      "side": 1,
+      "message": "I don\u0027t understand what these TODOs mean. If you are planning on addressing them all in the next days, it\u0027s fine for me, but otherwise we should document in more detail what\u0027s still left to do here.",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 501,
+        "endChar": 48
+      },
+      "revId": "77497597febc07e82ed85daff9325b97e83347d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf504d5_b54e8f09",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-10-03T07:14:54Z",
+      "side": 1,
+      "message": "Could you add comments what these three cases are?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "77497597febc07e82ed85daff9325b97e83347d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
