@@ -46,6 +46,431 @@
       },
       "revId": "41a346e06e558d1b1f90b1b454313e5c8a9b2f66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d50da7_293a9b0a",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T03:20:27Z",
+      "side": 1,
+      "message": "This function doesn\u0027t seem to return an error.",
+      "range": {
+        "startLine": 62,
+        "startChar": 41,
+        "endLine": 62,
+        "endChar": 46
+      },
+      "revId": "41a346e06e558d1b1f90b1b454313e5c8a9b2f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "844c499b_72931ba5",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T03:20:27Z",
+      "side": 1,
+      "message": "nit: `p.pos +\u003d skipSpaces(...)`",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "54b3b2a2_f33feec6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "\tp.pos +\u003d skipSpaces(p.buf, p.pos, p.whitespaceChar)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41a346e06e558d1b1f90b1b454313e5c8a9b2f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5fc5965_ad116519",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T03:20:27Z",
+      "side": 1,
+      "message": "It doesn\u0027t only check the next char, but also moves the position forward.",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c6364f52_1b37a0db",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "// colon checks if next is \":\" and moves the position forward.\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "// pipe checks if next is \"|\" and moves the position forward.\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "// pipe2 checks if next is \"||\" and moves the position forward.\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "// pipeAt checks if next is \"|@\" and moves the position forward.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41a346e06e558d1b1f90b1b454313e5c8a9b2f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e1ee18_691281d3",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T03:20:27Z",
+      "side": 1,
+      "message": "same as above.",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 111,
+        "endChar": 14
+      },
+      "revId": "41a346e06e558d1b1f90b1b454313e5c8a9b2f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3f67df_1c4e966e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T03:20:27Z",
+      "side": 1,
+      "message": "nit: `p.pos +\u003d skipSpaces(...)`?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 11
+      },
+      "revId": "41a346e06e558d1b1f90b1b454313e5c8a9b2f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bedf4b71_651be32f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T03:20:27Z",
+      "side": 1,
+      "message": "same as above.",
+      "range": {
+        "startLine": 135,
+        "startChar": 9,
+        "endLine": 135,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "109719da_0be9943a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "// pipeOr checks if next is \"||\".\nfunc (p *pathParser) pipeOr() bool {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41a346e06e558d1b1f90b1b454313e5c8a9b2f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0792f6fc_f94a4951",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T03:20:27Z",
+      "side": 1,
+      "message": "nit: `p.pos +\u003d skipSpaces(...)`?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8906abfb_9e8a07c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "\tp.pos +\u003d skipSpaces(p.buf, p.pos, p.whitespaceChar)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "\tp.pos +\u003d skipSpaces(p.buf, p.pos, p.whitespaceChar)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "\tp.pos +\u003d skipSpaces(p.buf, p.pos, p.whitespaceChar)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "\tp.pos +\u003d skipSpaces(p.buf, p.pos, p.whitespaceChar)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41a346e06e558d1b1f90b1b454313e5c8a9b2f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73929dac_64ce45a1",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T03:20:27Z",
+      "side": 1,
+      "message": "same as above.",
+      "range": {
+        "startLine": 152,
+        "startChar": 10,
+        "endLine": 152,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bab0e4eb_c45d26a1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "// pipeOr checks if next is \"|\".\nfunc (p *pathParser) pipeOr() bool {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "// pipeOrOr checks if next is \"||\".\nfunc (p *pathParser) pipeOrOr() bool {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "// pipeOrAt checks if next is \"|@\".\nfunc (p *pathParser) pipeOrAt() bool {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41a346e06e558d1b1f90b1b454313e5c8a9b2f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed22fa79_1fa5f986",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T03:20:27Z",
+      "side": 1,
+      "message": "nit: `p.pos +\u003d skipSpaces(...)`?",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b7f1419e_dee18fe2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "\tp.pos +\u003d skipSpaces(p.buf, p.pos, p.whitespaceChar)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "\tp.pos +\u003d skipSpaces(p.buf, p.pos, p.whitespaceChar)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "\tp.pos +\u003d skipSpaces(p.buf, p.pos, p.whitespaceChar)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/paths.go",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "\tp.pos +\u003d skipSpaces(p.buf, p.pos, p.whitespaceChar)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41a346e06e558d1b1f90b1b454313e5c8a9b2f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
