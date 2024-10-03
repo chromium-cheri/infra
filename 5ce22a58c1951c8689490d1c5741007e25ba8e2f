@@ -16,6 +16,24 @@
       "message": "PTAL",
       "revId": "5ce22a58c1951c8689490d1c5741007e25ba8e2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef2910e0_ff47cd7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T01:25:26Z",
+      "side": 1,
+      "message": "@ukai@google.com I lost +1 when updating the patch. Can you take a look?",
+      "parentUuid": "742a3f7d_2dd1aba3",
+      "revId": "5ce22a58c1951c8689490d1c5741007e25ba8e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
