@@ -121,6 +121,54 @@
       },
       "revId": "628a5f24a11b5161a74676dd572e3666d6f3d5af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48246803_7037735d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/nodemap.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T05:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "316b1a00_f3936297",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 12
+      },
+      "revId": "628a5f24a11b5161a74676dd572e3666d6f3d5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2835f1f_df1295df",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/nodemap.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T05:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28e4e19f_e389b965",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "628a5f24a11b5161a74676dd572e3666d6f3d5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
