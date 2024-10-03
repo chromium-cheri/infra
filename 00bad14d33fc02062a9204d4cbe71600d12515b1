@@ -51,6 +51,24 @@
       "parentUuid": "ffe39763_f4fd087f",
       "revId": "00bad14d33fc02062a9204d4cbe71600d12515b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26dac9ec_0be1223e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt/amt_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-10-03T16:38:25Z",
+      "side": 1,
+      "message": "Actually I think we have that: on line #152 belonw.",
+      "parentUuid": "7f94d463_56827fd5",
+      "revId": "00bad14d33fc02062a9204d4cbe71600d12515b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
