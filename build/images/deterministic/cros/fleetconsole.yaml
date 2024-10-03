@@ -1,0 +1,23 @@
+# Automatically build the container for the Fleet cost service that will
+# eventually be used in cloud run.
+#
+# To test this config run:
+#    cloudbuildhelper build fleetcost.yaml
+#
+# For more information see:
+#    https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/images/#testing-changes-locally
+#
+# For the CL that added this file initally, see:
+#    https://chromium-review.googlesource.com/c/infra/infra/+/5038140
+
+name: fleetconsole
+extends: ../../base.yaml
+
+dockerfile: ../../../../go/src/infra/fleetconsole/cmd/fleetconsoleserver/Dockerfile
+deterministic: true
+
+sources:
+  - ../../../../go/src/infra/fleetconsole
+
+build:
+  - go_binary: infra/fleetconsole/cmd/fleetconsoleserver/fleetconsoleserver
