@@ -300,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc32847_0c737e3b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T02:26:13Z",
+      "side": 1,
+      "message": "It sounded like YAGNI because we don\u0027t need to care too much about the performance when the number of rules is \u003c8 (\u003dsmall project?). But a large project also could have only a small sets of rules. e.g. cxx, cc, link, solink, alink etc.",
+      "parentUuid": "7c45cee0_8445ba2c",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2443603a_ca58d985",
