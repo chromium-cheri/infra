@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f67275_56eafbd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-10-03T08:14:43Z",
+      "side": 1,
+      "message": "Adding jwata@ as local owner for go.mod version bumps. I discussed a while ago with Vadim and Robbie about this and they said it\u0027s fine for this kind of changes.",
+      "revId": "f42501274f2c7f7107efa5a6356086d1b6c413bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
