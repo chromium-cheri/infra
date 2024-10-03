@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad5562c9_e7d8e4e4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/file_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T08:51:09Z",
+      "side": 1,
+      "message": "in parallel",
+      "range": {
+        "startLine": 108,
+        "startChar": 33,
+        "endLine": 108,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "76aba7eb_9ab9f68d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/file_parser.go",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "// readFile reads a file of fname in parallel.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33c8c3b89226de114cccb943bee7853a931c1b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee568c2b_67f7cd49",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/file_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T08:51:09Z",
+      "side": 1,
+      "message": "\"adjust statement positions if there is any include in any chunk.\"",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cbaacc4d_88d3618d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/file_parser.go",
+              "range": {
+                "startLine": 298,
+                "startChar": 0,
+                "endLine": 298,
+                "endChar": 0
+              },
+              "replacement": "\t\t// adjust statement positions if there is any include in any chunk.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33c8c3b89226de114cccb943bee7853a931c1b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
