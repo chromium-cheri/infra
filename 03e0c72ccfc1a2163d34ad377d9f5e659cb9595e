@@ -1,0 +1,221 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b97f0860_1c11fb17",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T02:06:10Z",
+      "side": 1,
+      "message": "Should bigMap also be renamed to nodeMap as the both are big maps?",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 12
+      },
+      "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7f7aad_ac5cb19f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T02:06:10Z",
+      "side": 1,
+      "message": "Does `numBuckets` make more sense?",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "99a4e1cf_0f4b1019",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "\tfor numBuckets :\u003d 1; ; numBuckets \u003c\u003c\u003d 1 {\n\t\tif n/numBuckets \u003c 8 {\n\t\t\trm.rules \u003d make([]atomic.Pointer[rule], numBuckets)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bfc332f_0fb9bd34",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T02:06:10Z",
+      "side": 1,
+      "message": "Can you define `numRulesPerBucket` or add a comment?",
+      "range": {
+        "startLine": 97,
+        "startChar": 14,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "63c34fb2_2f31e579",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "\t\t// numRulesPerBucket is the number of rules per bucket.\n\t\t// We want to keep it small to avoid contention.\n\t\tconst numRulesPerBucket \u003d 8\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e73f017_edd1b255",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T02:06:10Z",
+      "side": 1,
+      "message": "Is this special handling for when the n is \u003c8? I feel it\u0027s not necessary.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "49fb3902_f00f33ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "\th :\u003d maphash.String(rm.seed, r.name)\n\tslot :\u003d \u0026rm.rules[h\u0026uint64(len(rm.rules)-1)]\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 147,
+                "endChar": 0
+              },
+              "replacement": "\th :\u003d maphash.Bytes(rm.seed, name)\n\tr :\u003d rm.rules[h\u0026uint64(len(rm.rules)-1)].Load()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2443603a_ca58d985",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T02:06:10Z",
+      "side": 1,
+      "message": "Is it necessary to reassign `r` to `newHead`?",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "563f6106_d3c5d05b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "\t\tif slot.CompareAndSwap(head, r) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
