@@ -410,6 +410,30 @@
       ],
       "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "563fce91_74d72b78",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T02:12:39Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "cbe37cd8_4b9bc304",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 0
+      },
+      "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
