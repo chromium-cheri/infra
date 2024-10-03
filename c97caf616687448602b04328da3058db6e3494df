@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb9eb37_fec8513b",
+        "filename": "go/src/infra/fleetconsole/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-03T23:30:46Z",
+      "side": 1,
+      "message": "Got it - moving forward SGTM - thanks for explaining. I\u0027ve used a variety of Makefiles but don\u0027t have strong opinions on which ones I liked or didn\u0027t liked. \n\n- The most familiar Makefile for me was probably Monorail\u0027s because I lived in it longest: \nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/appengine/monorail/Makefile;l\u003d1 \n- But for a service maintained by fleet team, it may make more sense to lift conventions used by related Makefiles like UFS\u0027\n\nI like Makefiles mainly as a way to easily track critical commands that need to be run for developing against an app in different circumstances. \n\nFor example, it\u0027s nice to know that if there\u0027s a change to how tests are run, most devs don\u0027t need to worry about it and can keep running `make test` or w/e. \n\nMy main concern with the pattern of copying a Makefile is that users might forget to update their Makefile if there\u0027s changes to the main sample Makefile. As long as there\u0027s an easy way to make sure your own local Makefile stays in sync with the sample file without having to manually copy changes, I think using the approach you mention to allow Makefile customization seems fine.",
+      "parentUuid": "2c480175_82e9155b",
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6cee982_8b731eb3",
