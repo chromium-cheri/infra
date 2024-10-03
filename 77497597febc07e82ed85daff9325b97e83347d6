@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a46f822_77d38aaf",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T07:18:45Z",
+      "side": 1,
+      "message": "will be added later\n(see https://chromium-review.googlesource.com/c/infra/infra/+/5876000 for the goal state)",
+      "parentUuid": "3a3bb987_38c238f2",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 12
+      },
+      "revId": "77497597febc07e82ed85daff9325b97e83347d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9170f90a_9e5dbf76",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-03T07:14:54Z",
       "side": 1,
       "message": "Same here?",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 15
+      },
+      "revId": "77497597febc07e82ed85daff9325b97e83347d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e98ebea_d3c9655b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T07:18:45Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "9170f90a_9e5dbf76",
       "range": {
         "startLine": 423,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d31978_c9997b04",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T07:18:45Z",
+      "side": 1,
+      "message": "see https://chromium-review.googlesource.com/c/infra/infra/+/5876000 for the goal state.\n\nthis change requires more changes in other area.",
+      "parentUuid": "feeafd59_61eebc11",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 501,
+        "endChar": 48
+      },
+      "revId": "77497597febc07e82ed85daff9325b97e83347d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdf504d5_b54e8f09",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-10-03T07:14:54Z",
       "side": 1,
       "message": "Could you add comments what these three cases are?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "77497597febc07e82ed85daff9325b97e83347d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f143544_49a493df",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T07:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdf504d5_b54e8f09",
       "range": {
         "startLine": 118,
         "startChar": 0,
