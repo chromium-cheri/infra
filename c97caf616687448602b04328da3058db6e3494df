@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7d52ecb_0ddb039c",
+        "filename": "go/src/infra/fleetconsole/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-03T18:41:37Z",
+      "side": 1,
+      "message": "I usually set up a project makefile that drops stuff in the root of the project.\n\nFor example, here\u0027s what I\u0027m using for this project (but not checking in so I don\u0027t need to maintain it forever and so other people can overrule it with their own automation and whatnot for local development)\n\n```\nGARBAGE :\u003d consoleadmin fleetconsoleserver\n\nbuild:\n        go build -o consoleadmin ./cmd/consoleadmin\n        go build -o fleetconsoleserver ./cmd/fleetconsoleserver/\n\nclean:\n        $(RM) $(GARBAGE)\n\nformat:\n        golangci-lint run --fix ./...\n```",
+      "parentUuid": "e6cee982_8b731eb3",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 14
+      },
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13c12311_560cf551",
         "filename": "go/src/infra/fleetconsole/cmd/consoleadmin/main.go",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-03T18:35:26Z",
       "side": 1,
       "message": "why does Web UI need a command line tool?\n\nCan\u0027t you just use .../rpcexplorer/ to test stuff?",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "c97caf616687448602b04328da3058db6e3494df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64d0a0d_11c1c3c8",
+        "filename": "go/src/infra/fleetconsole/cmd/consoleadmin/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-03T18:41:37Z",
+      "side": 1,
+      "message": "It is not exclusively a web UI. There is also going to be an RPC server in the backend.\n\nIn my experience debugging stuff, it is useful to have a command line tool for hitting an RPC for ergonomics and also to allow you to do something like the following, which is useful if you have a bug that shows up in the dev or prod environments but cannot be reproduced locally.\n\n```\nrepeat 9999 consoleadmin ...\n```",
+      "parentUuid": "13c12311_560cf551",
       "range": {
         "startLine": 31,
         "startChar": 5,
