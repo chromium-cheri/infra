@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86becba4_2b645e6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-03T23:54:28Z",
+      "side": 1,
+      "message": "LGTM with some nits",
+      "revId": "d20ba431c1482d8a9ad0205cecb17845da2c7905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9edbe236_7a3655dc",
+        "filename": "build/images/deterministic/cros/fleetconsole.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-03T23:54:28Z",
+      "side": 1,
+      "message": "Nit: Fleet console",
+      "range": {
+        "startLine": 1,
+        "startChar": 44,
+        "endLine": 1,
+        "endChar": 62
+      },
+      "revId": "d20ba431c1482d8a9ad0205cecb17845da2c7905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3deb26e_e400c943",
+        "filename": "build/images/deterministic/cros/fleetconsole.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-03T23:54:28Z",
+      "side": 1,
+      "message": "fleetcost.yaml -\u003e fleetconsole.yaml",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 42
+      },
+      "revId": "d20ba431c1482d8a9ad0205cecb17845da2c7905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf512855_a051d027",
+        "filename": "build/images/deterministic/cros/fleetconsole.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-03T23:54:28Z",
+      "side": 1,
+      "message": "Optional nit: Is this comment needed? I feel like someone could just look at the Git history to find the CL that added a file",
+      "revId": "d20ba431c1482d8a9ad0205cecb17845da2c7905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
