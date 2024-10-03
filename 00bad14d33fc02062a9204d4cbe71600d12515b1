@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3a289d1_622293f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-03T17:08:27Z",
+      "side": 1,
+      "message": "LGTM % nits, i am ok with current version also.",
+      "revId": "00bad14d33fc02062a9204d4cbe71600d12515b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffe39763_f4fd087f",
@@ -67,6 +84,24 @@
       "side": 1,
       "message": "Actually I think we have that: on line #152 belonw.",
       "parentUuid": "7f94d463_56827fd5",
+      "revId": "00bad14d33fc02062a9204d4cbe71600d12515b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19c972a_5caf2b91",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt/amt_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-03T17:08:27Z",
+      "side": 1,
+      "message": "right, missed. \n\nnits: seems error message can be better.\n\n```\nif actualErr \u003d\u003d nil \u0026\u0026 tt.expectedErr !\u003d nil {\n\tt.Errorf(\"%s: expected error %q, but passed\", tt.testName, tt.expectedErr)\n}\nif actualErr !\u003d nil \u0026\u0026 tt.expectedErr \u003d\u003d nil {\n\tt.Errorf(\"%s: not expected error but got %q\", tt.testName, actualErr)\n}\n```",
+      "parentUuid": "26dac9ec_0be1223e",
       "revId": "00bad14d33fc02062a9204d4cbe71600d12515b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
