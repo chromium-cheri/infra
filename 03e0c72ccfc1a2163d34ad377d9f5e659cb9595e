@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cba7456_d2a23ea4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T02:11:59Z",
+      "side": 1,
+      "message": "ok. in different CL.",
+      "parentUuid": "b97f0860_1c11fb17",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 12
+      },
+      "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff7f7aad_ac5cb19f",
@@ -65,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d177069_9493e977",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T02:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff7f7aad_ac5cb19f",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 9
+      },
+      "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bfc332f_0fb9bd34",
@@ -102,6 +150,30 @@
           ]
         }
       ],
+      "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa39b1fa_25d8a8aa",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T02:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bfc332f_0fb9bd34",
+      "range": {
+        "startLine": 97,
+        "startChar": 14,
+        "endLine": 97,
+        "endChar": 15
+      },
       "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -153,6 +225,30 @@
           ]
         }
       ],
+      "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c45cee0_8445ba2c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T02:11:59Z",
+      "side": 1,
+      "message": "it would reduce unnecessary maphash calculation when small.",
+      "parentUuid": "4e73f017_edd1b255",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
       "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -214,6 +310,30 @@
           ]
         }
       ],
+      "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e204f80d_c1681ad4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-03T02:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2443603a_ca58d985",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 13
+      },
       "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
