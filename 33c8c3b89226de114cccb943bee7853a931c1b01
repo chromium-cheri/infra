@@ -68,6 +68,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35b36057_040f35ef",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/file_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-10-03T08:56:48Z",
+      "side": 1,
+      "message": "comment seems ambiguous with parseFile?\nbetter to add note eg \"parses ninja file after loaded into buf\"?\n\nwhy is this func or parseFile not shared codepath with setupInChunk statementInclude? is it because this func is for top-level build.ninja?",
+      "range": {
+        "startLine": 156,
+        "startChar": 3,
+        "endLine": 156,
+        "endChar": 34
+      },
+      "revId": "33c8c3b89226de114cccb943bee7853a931c1b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee568c2b_67f7cd49",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/file_parser.go",
         "patchSetId": 1
