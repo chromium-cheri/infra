@@ -216,6 +216,57 @@
       ],
       "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe37cd8_4b9bc304",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-03T02:08:12Z",
+      "side": 1,
+      "message": "Same here. Is this optimization necessary?",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a38beabd_c0691fbe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "\th :\u003d maphash.String(rm.seed, r.name)\n\tslot :\u003d \u0026rm.rules[h\u0026uint64(len(rm.rules)-1)]\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 147,
+                "endChar": 0
+              },
+              "replacement": "\th :\u003d maphash.Bytes(rm.seed, name)\n\tr :\u003d rm.rules[h\u0026uint64(len(rm.rules)-1)].Load()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
