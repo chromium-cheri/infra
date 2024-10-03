@@ -22,6 +22,30 @@
       },
       "revId": "a2a340bcc3d6b003077dfd0cc8576e4a82577c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00641b7c_d8915952",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-10-03T08:59:25Z",
+      "side": 1,
+      "message": "Thank you for actually reading the diff of these CLs and noticing this! 😄\n\nYes, this is necessary because cloud.google.com/go/cloudsqlconn v1.12.0 -\u003e v1.12.1 increased the minimum version of this library to v5.7.1 in this change: https://github.com/GoogleCloudPlatform/cloud-sql-go-connector/compare/v1.12.0...v1.12.1#diff-33ef32bf6c23acb95f5902d7097b7a1d5128ca061167ec0716715b0b9eeaa5f6R9",
+      "parentUuid": "6c3ba70a_ad790034",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "a2a340bcc3d6b003077dfd0cc8576e4a82577c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
