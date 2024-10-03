@@ -51,6 +51,52 @@
       "message": "Need a stamp from someone.",
       "revId": "5ce22a58c1951c8689490d1c5741007e25ba8e2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef46d98_9a04cdcb",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-03T04:54:52Z",
+      "side": 1,
+      "message": "This is redundant paren?",
+      "range": {
+        "startLine": 179,
+        "startChar": 55,
+        "endLine": 179,
+        "endChar": 56
+      },
+      "revId": "5ce22a58c1951c8689490d1c5741007e25ba8e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fbe8b4d_04876b4e",
+        "filename": "go/src/infra/build/siso/o11y/monitoring/monitoring.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-03T04:54:52Z",
+      "side": 1,
+      "message": "This is redundant paren?",
+      "range": {
+        "startLine": 192,
+        "startChar": 55,
+        "endLine": 192,
+        "endChar": 57
+      },
+      "revId": "5ce22a58c1951c8689490d1c5741007e25ba8e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
