@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ae3102_08d103c3",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-03T00:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e921c360_35fd9d9b",
+      "range": {
+        "startLine": 133,
+        "startChar": 3,
+        "endLine": 145,
+        "endChar": 5
+      },
+      "revId": "c5f3a3349b79592ffd3c91f26c3382d44fdcb5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e2c78d3_a5be7d0f",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-01T19:06:06Z",
       "side": 1,
       "message": "Lets move to `infra/cros/cmd/common_lib/common` since this already looks generalized and could likely be used by others.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "c5f3a3349b79592ffd3c91f26c3382d44fdcb5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfcd591_3ec04f2a",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/gsutil/gsutil.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-03T00:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e2c78d3_a5be7d0f",
       "range": {
         "startLine": 1,
         "startChar": 0,
