@@ -180,6 +180,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0418263a_9bbfc4d2",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-10-03T02:12:12Z",
+      "side": 1,
+      "message": "Mhm, I find this loop a bit hard to read. What do you think about this version?\n\n```\n// Set bucketCount so that we\u0027ll have less than 8 items per bucket.\nbucketCount :\u003d 1\nfor n/bucketCount \u003e\u003d maxElementsPerBucket {\n    bucketCount \u003c\u003c\u003d 1 \n}\n\nrm.rules \u003d make([]atomic.Pointer[rule], bucketCount)\nreturn rm\n```",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "03e0c72ccfc1a2163d34ad377d9f5e659cb9595e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e73f017_edd1b255",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
         "patchSetId": 1
