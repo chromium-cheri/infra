@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fede8b27_fabc958e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T00:06:08Z",
+      "side": 1,
+      "message": "Is it really \"cros/...\"? I though it is supposed to be \"fleet\"?",
+      "revId": "420b2db7abbf62bd5c1304a33eb42cc5710387fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312d7ff5_84630e73",
+        "filename": "build/images/deterministic/cros/fleetconsole.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T00:06:08Z",
+      "side": 1,
+      "message": "Did you run it? Because I don\u0027t think it will work.",
+      "range": {
+        "startLine": 5,
+        "startChar": 5,
+        "endLine": 5,
+        "endChar": 45
+      },
+      "revId": "420b2db7abbf62bd5c1304a33eb42cc5710387fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aaa7155_f7fcefba",
+        "filename": "build/images/deterministic/cros/fleetconsole.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T00:06:08Z",
+      "side": 1,
+      "message": "Just \"infra/fleetconsole/cmd/fleetconsoleserver\". It\u0027s name of the go package to build.",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 75
+      },
+      "revId": "420b2db7abbf62bd5c1304a33eb42cc5710387fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
