@@ -16,6 +16,23 @@
       "message": "Require approval from owner in build/packages",
       "revId": "e9925e4ef2158827dcfe15d7ab68e29965a994de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6282e050_0d3c3b7e",
+        "filename": "build/packages/ants-publish-filter.yaml",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-10-04T07:33:19Z",
+      "side": 1,
+      "message": "missing newline at end of file",
+      "revId": "e9925e4ef2158827dcfe15d7ab68e29965a994de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
