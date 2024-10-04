@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97f9e4d_2e84494f",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-04T06:20:08Z",
+      "side": 1,
+      "message": "Oops... I probably copied from a wrong place...",
+      "parentUuid": "c0bd96fc_ee59aa36",
+      "revId": "190d57a7e08cbf42223767657b4b837d45102444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5615557_e1ecc904",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-04T06:03:03Z",
       "side": 1,
       "message": "time.Since(b.start)\n?",
+      "revId": "190d57a7e08cbf42223767657b4b837d45102444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d194832_afad6e9e",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-04T06:20:08Z",
+      "side": 1,
+      "message": "it should be time.Since()... and shouldn\u0027t be about endtime 😐",
+      "parentUuid": "e5615557_e1ecc904",
       "revId": "190d57a7e08cbf42223767657b4b837d45102444",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
