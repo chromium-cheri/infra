@@ -16,6 +16,23 @@
       "message": "Please REPTAL when you get a chance thank you",
       "revId": "ea09699c31a4645d7e46263de0006cb92414c1d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5510f3b4_f7d76d0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T00:27:41Z",
+      "side": 1,
+      "message": "lgtm assuming you verified \"cloudbuildhelper build ...\" works",
+      "revId": "ea09699c31a4645d7e46263de0006cb92414c1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
