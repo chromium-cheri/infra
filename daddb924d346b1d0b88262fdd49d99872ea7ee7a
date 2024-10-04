@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be912752_cb6a7d1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T22:26:12Z",
+      "side": 1,
+      "message": "Please check in generated files.",
+      "revId": "daddb924d346b1d0b88262fdd49d99872ea7ee7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77ea9443_641c71fe",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T22:26:12Z",
+      "side": 1,
+      "message": "This will become part of the public API of the service. The full grpc service name would be `fleetconsole.api.rpc.FleetConsole`. I feel like \"api.rpc\" is noise. Consider just `package fleetconsole;` to that the service name is `fleetconsole.FleeetConsole`.",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "daddb924d346b1d0b88262fdd49d99872ea7ee7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c55f435_2dcc433a",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T22:26:12Z",
+      "side": 1,
+      "message": "nit: del (just `;`)",
+      "range": {
+        "startLine": 13,
+        "startChar": 46,
+        "endLine": 14,
+        "endChar": 3
+      },
+      "revId": "daddb924d346b1d0b88262fdd49d99872ea7ee7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
