@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6629df_9abda00a",
+        "filename": "appengine/monorail/templates/404.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2024-10-04T23:02:10Z",
+      "side": 1,
+      "message": "Done\n\nModified the first paragraph to exclude some of the details that may be confusing to external users or users without context of the migration.",
+      "parentUuid": "8e4cde8d_39cf3593",
+      "revId": "abc59bfae8fdfe3d2301e041be3415af07394b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5424fd4_c962ac8f",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a549678d_94e129a1",
+        "filename": "appengine/monorail/templates/404.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2024-10-04T23:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5424fd4_c962ac8f",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 76
+      },
+      "revId": "abc59bfae8fdfe3d2301e041be3415af07394b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c353d9cc_3786aaf3",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-10-04T22:25:17Z",
       "side": 1,
       "message": "I\u0027d just omit PDEIO and call us \"Workflow team\" ... I don\u0027t think PDEIO as a name makes sense to most of our users internal or external.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 75
+      },
+      "revId": "abc59bfae8fdfe3d2301e041be3415af07394b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cbc3c27_5cae249f",
+        "filename": "appengine/monorail/templates/404.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2024-10-04T23:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c353d9cc_3786aaf3",
       "range": {
         "startLine": 31,
         "startChar": 0,
