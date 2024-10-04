@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5388f367_6c2af1db",
+        "filename": "go/src/infra/cros/cmd/cft/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-04T22:39:38Z",
+      "side": 1,
+      "message": "Would a warning be better here?  This could be the condition where this result is corrupted for some reason or a case where the module name is only present in the test results.",
+      "fixSuggestions": [
+        {
+          "fixId": "3c6e4e29_90eda20f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlog.Printf(\"error parsing testcaseID: %s\", err)\n\t\t\tcontinue\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3851db240b145972d6e5ca8b96266ef2c18b4c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad587c1e_bc59ed0a",
+        "filename": "go/src/infra/cros/cmd/cft/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-04T22:39:38Z",
+      "side": 1,
+      "message": "Should this just be \"unspecified\"?",
+      "revId": "3851db240b145972d6e5ca8b96266ef2c18b4c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
