@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "817147fb_24ac0122",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T22:50:01Z",
+      "side": 1,
+      "message": "use \"fleetconsole\" for the API and e.g. \"fleetconsole.model\" for the datastore \n\nproto package names do not need to match (and rarely do) go package names\n\nbut whatever, I\u0027m just saying that whatever proto package name you choose now will be very hard to change later because it will be part of the public API of the service (it will be part of the URLs the clients call).",
+      "parentUuid": "1cdab451_1640467c",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "daddb924d346b1d0b88262fdd49d99872ea7ee7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c55f435_2dcc433a",
         "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
         "patchSetId": 2
