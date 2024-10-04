@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3957ec_56d9122c",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/gen.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-04T22:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c76346a_81831bf3",
+      "range": {
+        "startLine": 8,
+        "startChar": 14,
+        "endLine": 8,
+        "endChar": 20
+      },
+      "revId": "2ae3f03345325cc967f1b637cb45eb65d90d59b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbe3c0df_66a8fe72",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-04T22:18:42Z",
       "side": 1,
       "message": "this is misleading, it will not work\nthese annotations are for One Platform APIs that have HTTP \u003d\u003e gRPC transcoder that understands these annotations\n\nwe don\u0027t have it (we have pRPC instead that works differently)",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 6
+      },
+      "revId": "2ae3f03345325cc967f1b637cb45eb65d90d59b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b131f8aa_2c71ff83",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-04T22:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbe3c0df_66a8fe72",
       "range": {
         "startLine": 16,
         "startChar": 4,
