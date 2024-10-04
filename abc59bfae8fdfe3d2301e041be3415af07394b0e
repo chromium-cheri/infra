@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e52ae17f_f096a4c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2024-10-04T22:00:35Z",
+      "side": 1,
+      "message": "+ajp to review the copy of the 404 page.\n\nTested at:\nhttps://68872-0e93393-tainted-dtu-disable-ui-dot-monorail-dev.appspot.com/\n\nExisting redirects continue to work:\nhttps://68872-0e93393-tainted-dtu-disable-ui-dot-monorail-dev.appspot.com/p/chromium\nhttps://68872-0e93393-tainted-dtu-disable-ui-dot-monorail-dev.appspot.com/p/pigweed/issues/detail?id\u003d305\n\nno_tracker_redirect no longer redirects:\nhttps://68872-0e93393-tainted-dtu-disable-ui-dot-monorail-dev.appspot.com/p/chromium?no_tracker_redirect\u003d1",
+      "revId": "abc59bfae8fdfe3d2301e041be3415af07394b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
