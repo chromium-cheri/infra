@@ -64,6 +64,30 @@
       },
       "revId": "0734dfee4617ab895f60af2f23a14a600451e7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92014894_987abf75",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/rdb_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-10-04T17:31:43Z",
+      "side": 0,
+      "message": "That\u0027s right.",
+      "parentUuid": "be7daf77_95e06ff4",
+      "range": {
+        "startLine": 262,
+        "startChar": 1,
+        "endLine": 263,
+        "endChar": 20
+      },
+      "revId": "0734dfee4617ab895f60af2f23a14a600451e7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
