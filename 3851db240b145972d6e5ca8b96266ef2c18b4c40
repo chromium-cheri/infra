@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1684c05d_41deea82",
+        "filename": "go/src/infra/cros/cmd/cft/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-04T22:45:59Z",
+      "side": 1,
+      "message": "The cases and behavior in those cases is currently undefined and hence I just return the error as the test case name is of unexpected format. Once we define the expected cases, we can modify this condition",
+      "parentUuid": "5388f367_6c2af1db",
+      "revId": "3851db240b145972d6e5ca8b96266ef2c18b4c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad587c1e_bc59ed0a",
@@ -49,6 +67,24 @@
       "writtenOn": "2024-10-04T22:39:38Z",
       "side": 1,
       "message": "Should this just be \"unspecified\"?",
+      "revId": "3851db240b145972d6e5ca8b96266ef2c18b4c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0118e6e9_f921a23c",
+        "filename": "go/src/infra/cros/cmd/cft/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-04T22:45:59Z",
+      "side": 1,
+      "message": "I picked it from the ants proto - http://google3/wireless/android/busytown/proto/test_result2.proto?l\u003d458",
+      "parentUuid": "ad587c1e_bc59ed0a",
       "revId": "3851db240b145972d6e5ca8b96266ef2c18b4c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
