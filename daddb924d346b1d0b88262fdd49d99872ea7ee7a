@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cdab451_1640467c",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-04T22:41:05Z",
+      "side": 1,
+      "message": "So, here\u0027s the thing.\n\nI am going to add a `fleetconsolemodels` in addition to `fleetconsolerpc` if we\u0027re going to add datastore in the future and I would like distinct go packages to correspond to distinct proto namespaces.\n\nHow reasonable does that seem on a scale from 1 to 10?",
+      "parentUuid": "77ea9443_641c71fe",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "daddb924d346b1d0b88262fdd49d99872ea7ee7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c55f435_2dcc433a",
         "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-04T22:26:12Z",
       "side": 1,
       "message": "nit: del (just `;`)",
+      "range": {
+        "startLine": 13,
+        "startChar": 46,
+        "endLine": 14,
+        "endChar": 3
+      },
+      "revId": "daddb924d346b1d0b88262fdd49d99872ea7ee7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9423da2f_ff8327ad",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-04T22:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c55f435_2dcc433a",
       "range": {
         "startLine": 13,
         "startChar": 46,
