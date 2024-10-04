@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9106a600_126af36c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-04T00:14:10Z",
+      "side": 1,
+      "message": "I don\u0027t remember what the exact naming convention is supposed to be. I gave it no prefix because the name `fleetconsole` is unique enough and it gets its own prefix in the infra tree.",
+      "parentUuid": "fede8b27_fabc958e",
+      "revId": "420b2db7abbf62bd5c1304a33eb42cc5710387fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "312d7ff5_84630e73",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0cec2c_9a8ffa7e",
+        "filename": "build/images/deterministic/cros/fleetconsole.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-04T00:14:10Z",
+      "side": 1,
+      "message": "\u003e Did you run it? Because I don\u0027t think it will work.\n\nI did not. I left myself a comment a year ago describing how to test this thing locally and then didn\u0027t do it. Wow.",
+      "parentUuid": "312d7ff5_84630e73",
+      "range": {
+        "startLine": 5,
+        "startChar": 5,
+        "endLine": 5,
+        "endChar": 45
+      },
+      "revId": "420b2db7abbf62bd5c1304a33eb42cc5710387fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aaa7155_f7fcefba",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-10-04T00:06:08Z",
       "side": 1,
       "message": "Just \"infra/fleetconsole/cmd/fleetconsoleserver\". It\u0027s name of the go package to build.",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 75
+      },
+      "revId": "420b2db7abbf62bd5c1304a33eb42cc5710387fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "367d7061_3e9e409f",
+        "filename": "build/images/deterministic/cros/fleetconsole.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-04T00:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aaa7155_f7fcefba",
       "range": {
         "startLine": 20,
         "startChar": 15,
