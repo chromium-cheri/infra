@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36cff305_0d9c4e17",
+        "filename": "build/images/deterministic/cros/fleetconsole.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-04T00:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9edbe236_7a3655dc",
+      "range": {
+        "startLine": 1,
+        "startChar": 44,
+        "endLine": 1,
+        "endChar": 62
+      },
+      "revId": "d20ba431c1482d8a9ad0205cecb17845da2c7905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3deb26e_e400c943",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dcb9448_860ef940",
+        "filename": "build/images/deterministic/cros/fleetconsole.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-04T00:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3deb26e_e400c943",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 42
+      },
+      "revId": "d20ba431c1482d8a9ad0205cecb17845da2c7905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf512855_a051d027",
@@ -77,6 +125,24 @@
       "writtenOn": "2024-10-03T23:54:28Z",
       "side": 1,
       "message": "Optional nit: Is this comment needed? I feel like someone could just look at the Git history to find the CL that added a file",
+      "revId": "d20ba431c1482d8a9ad0205cecb17845da2c7905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee2ead3_8713968d",
+        "filename": "build/images/deterministic/cros/fleetconsole.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-04T00:00:36Z",
+      "side": 1,
+      "message": "No. I added it for the cost service because setting up this pipeline was confusing, but I have not once looked at that comment.\n\nRemoved.",
+      "parentUuid": "cf512855_a051d027",
       "revId": "d20ba431c1482d8a9ad0205cecb17845da2c7905",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
