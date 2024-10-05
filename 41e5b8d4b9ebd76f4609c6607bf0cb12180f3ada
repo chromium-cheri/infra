@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d10763_af0e7f29",
+        "filename": "go/src/infra/tools/led/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-05T00:05:49Z",
+      "side": 1,
+      "message": "Actually wait. This is `FromSwarming` meaning `FromSwarmingV1`. It should be deleted. Maybe. If possible.",
+      "fixSuggestions": [
+        {
+          "fixId": "42fefc36_fb2dd0ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/led/main.go",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 168,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "41e5b8d4b9ebd76f4609c6607bf0cb12180f3ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
