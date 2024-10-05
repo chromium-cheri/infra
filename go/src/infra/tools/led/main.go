@@ -30,7 +30,6 @@ import (
 	structpb "github.com/golang/protobuf/ptypes/struct"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/led/job"
 	"go.chromium.org/luci/led/ledcli"
@@ -119,7 +118,7 @@ func (kitchenSupport) GenerateCommand(ctx context.Context, bb *job.Buildbucket) 
 	return append(ret, kitchenArgs.Dump()...), nil
 }
 
-func (kitchenSupport) FromSwarming(ctx context.Context, in *swarming.SwarmingRpcsNewTaskRequest, out *job.Buildbucket) error {
+func (kitchenSupport) FromSwarming(ctx context.Context, in *swarmingpb.NewTaskRequest, out *job.Buildbucket) error {
 	ts := in.TaskSlices[0]
 
 	var kitchenArgs cookflags.CookFlags
