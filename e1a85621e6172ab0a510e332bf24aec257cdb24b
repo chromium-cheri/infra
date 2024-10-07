@@ -22,6 +22,30 @@
       },
       "revId": "e1a85621e6172ab0a510e332bf24aec257cdb24b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "785742da_668c44bb",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-10-07T17:12:55Z",
+      "side": 1,
+      "message": "Is Mobly happening right now, think we are going to make changes in cros-test to support. Will be working on it next.",
+      "parentUuid": "9b1954c1_f5cedb21",
+      "range": {
+        "startLine": 295,
+        "startChar": 1,
+        "endLine": 297,
+        "endChar": 2
+      },
+      "revId": "e1a85621e6172ab0a510e332bf24aec257cdb24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
