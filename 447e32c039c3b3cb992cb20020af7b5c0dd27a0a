@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "005600b4_004afee4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 70
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-07T04:35:09Z",
+      "side": 1,
+      "message": "It\u0027s also worth mentioning that it evaluates the variable at lookup?",
+      "parentUuid": "e566eb98_f0a960cc",
+      "revId": "447e32c039c3b3cb992cb20020af7b5c0dd27a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a858873_0a5e70a7",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
         "patchSetId": 70
