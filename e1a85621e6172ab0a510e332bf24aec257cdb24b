@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b1954c1_f5cedb21",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-10-07T17:10:43Z",
+      "side": 1,
+      "message": "What happens in the case of mobly? I know it might not be the same format, but it does still fall under the `IsAlRun` boolean check.",
+      "range": {
+        "startLine": 295,
+        "startChar": 1,
+        "endLine": 297,
+        "endChar": 2
+      },
+      "revId": "e1a85621e6172ab0a510e332bf24aec257cdb24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
