@@ -34,6 +34,24 @@
       "parentUuid": "182f0e63_350ec51b",
       "revId": "0a01a0e48c4e726eedf7ab0e6a2e36b327a5a003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2ffa57_3314b182",
+        "filename": "build/packages/ants-publish-filter.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-10-07T19:32:05Z",
+      "side": 1,
+      "message": "oh, might be a gerrit UI issue then.\n\nActually, you do have one extra empty line.  Note that Vim doesn\u0027t show newline \"properly\".  In vscode, you should be able to use the arrow keys to check how many \"invisible\" newline characters there are.\n\nThere should be one newline character terminating each line (it\u0027s a line terminator not line separator).  The old one doesn\u0027t have any at the end.  The new one has two.\n\n(Sorry for the nitpick, this is just an odd/unfortunate artifact of legacy computing history)",
+      "parentUuid": "6b53e6e7_34802ddf",
+      "revId": "0a01a0e48c4e726eedf7ab0e6a2e36b327a5a003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
