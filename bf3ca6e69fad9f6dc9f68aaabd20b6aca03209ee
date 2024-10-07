@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb9f4f3_9215ecb5",
+        "filename": "go/src/infra/build/siso/subcmd/query/ide_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-07T09:21:59Z",
+      "side": 1,
+      "message": "Preallocate this?",
+      "range": {
+        "startLine": 421,
+        "startChar": 5,
+        "endLine": 421,
+        "endChar": 11
+      },
+      "revId": "bf3ca6e69fad9f6dc9f68aaabd20b6aca03209ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2009cee_3f68e591",
+        "filename": "go/src/infra/build/siso/subcmd/query/ide_analysis_java.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-07T09:21:59Z",
+      "side": 1,
+      "message": "Better to check this error too?",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 6
+      },
+      "revId": "bf3ca6e69fad9f6dc9f68aaabd20b6aca03209ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
