@@ -1,0 +1,138 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e566eb98_f0a960cc",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 70
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-07T04:33:35Z",
+      "side": 1,
+      "message": "Lookup looks up a variable by key.",
+      "fixSuggestions": [
+        {
+          "fixId": "2a696fe7_4515f4b7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "// Lookup looks up a variable by key.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "447e32c039c3b3cb992cb20020af7b5c0dd27a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a858873_0a5e70a7",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 70
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-07T04:33:35Z",
+      "side": 1,
+      "message": "Did the previous implementation has a bug?",
+      "range": {
+        "startLine": 74,
+        "startChar": 31,
+        "endLine": 74,
+        "endChar": 33
+      },
+      "revId": "447e32c039c3b3cb992cb20020af7b5c0dd27a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b82c1282_0dd35945",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 70
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-07T04:33:35Z",
+      "side": 1,
+      "message": "looks a binding",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "846d7e62_3caa47c1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "// lookupVar looks a binding in the rule.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "447e32c039c3b3cb992cb20020af7b5c0dd27a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b66f9d56_df7bbce6",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state_test.go",
+        "patchSetId": 70
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-07T04:33:35Z",
+      "side": 1,
+      "message": "Why does it become unnecessary to freeze?",
+      "fixSuggestions": [
+        {
+          "fixId": "2d046313_6e12cf80",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/state_test.go",
+              "range": {
+                "startLine": 177,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tstate.Freeze()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "447e32c039c3b3cb992cb20020af7b5c0dd27a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
