@@ -46,6 +46,30 @@
       },
       "revId": "e1a85621e6172ab0a510e332bf24aec257cdb24b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e56ca5_9f20921a",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-10-07T17:14:19Z",
+      "side": 1,
+      "message": "Not anywhere in prod yet, nor with trusted testers. As long I stay on a previous pinned version of CTRR i\u0027ll be fine, but good to keep in mind",
+      "parentUuid": "785742da_668c44bb",
+      "range": {
+        "startLine": 295,
+        "startChar": 1,
+        "endLine": 297,
+        "endChar": 2
+      },
+      "revId": "e1a85621e6172ab0a510e332bf24aec257cdb24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
