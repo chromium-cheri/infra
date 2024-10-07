@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68147b36_9b4bf6d7",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/graph.go",
+        "patchSetId": 70
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-07T04:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "005600b4_004afee4",
+      "revId": "447e32c039c3b3cb992cb20020af7b5c0dd27a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a858873_0a5e70a7",
@@ -67,6 +85,30 @@
       "writtenOn": "2024-10-07T04:33:35Z",
       "side": 1,
       "message": "Did the previous implementation has a bug?",
+      "range": {
+        "startLine": 74,
+        "startChar": 31,
+        "endLine": 74,
+        "endChar": 33
+      },
+      "revId": "447e32c039c3b3cb992cb20020af7b5c0dd27a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b6adc3_023e90b4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/lexer.go",
+        "patchSetId": 70
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-07T04:47:39Z",
+      "side": 1,
+      "message": "ninja doesn\u0027t treat tab as whitespace...\nhttps://github.com/ninja-build/ninja/blob/master/src/lexer.in.cc#L177\n\nwhich are a bug?",
+      "parentUuid": "7a858873_0a5e70a7",
       "range": {
         "startLine": 74,
         "startChar": 31,
@@ -118,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83994d55_d2a8a1ad",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/rule.go",
+        "patchSetId": 70
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-07T04:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b82c1282_0dd35945",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "447e32c039c3b3cb992cb20020af7b5c0dd27a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b66f9d56_df7bbce6",
@@ -149,6 +215,24 @@
           ]
         }
       ],
+      "revId": "447e32c039c3b3cb992cb20020af7b5c0dd27a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13258db_394a77ad",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state_test.go",
+        "patchSetId": 70
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-07T04:47:39Z",
+      "side": 1,
+      "message": "It\u0027s done in Load.\n\nfailed to remove it in https://chromium-review.googlesource.com/c/infra/infra/+/5904225",
+      "parentUuid": "b66f9d56_df7bbce6",
       "revId": "447e32c039c3b3cb992cb20020af7b5c0dd27a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
