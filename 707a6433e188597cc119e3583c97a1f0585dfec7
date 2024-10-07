@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f95c3a_1e4e9f65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-10-07T12:33:59Z",
+      "side": 1,
+      "message": "Hi Garry,\n\nPlease take a look. Here the labels are converted from Skylab to swarming for visibility and test configurations.\n\nThis CL I made a helper function to help make it easier to translate enum this should save a few if statements and make the code cleaner. Also the test(`convert_test.go`) for autotest is needed because the default value is false for some labels.\n\nBest,\nEugene.",
+      "revId": "707a6433e188597cc119e3583c97a1f0585dfec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
