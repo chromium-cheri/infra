@@ -16,6 +16,52 @@
       "message": "LED job:\nhttp://ci.chromium.org/b/8734616781686593105/infra\n\nATI invocation:\nI20800000136474294",
       "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74653d15_66be7c3b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-08T20:14:06Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 5
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c30c49_6128a0a0",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-08T20:14:06Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 414,
+        "startChar": 1,
+        "endLine": 435,
+        "endChar": 20
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
