@@ -111,17 +111,31 @@ for arg in args:
     modules.append(arg)
 
 if py3:
+  os.environ['PYTHONPATH'] = ''
   python_bin = sys.executable
   expect_tests_path = os.path.join(
       os.path.dirname(sys.executable), 'expect_tests')
 else:
-  if sys.platform == 'win32':
-    python_bin = os.path.join('ENV', 'Scripts', 'python')
-    expect_tests_path = os.path.join('ENV', 'Scripts', 'expect_tests')
-  else:
-    python_bin = os.path.join('ENV', 'bin', 'python')
-    expect_tests_path = os.path.join('ENV', 'bin', 'expect_tests')
-
+  os.environ['PYTHONPATH'] = os.path.join(INFRA_ROOT, 'expect_tests')
+  expect_tests_path = os.path.join(
+      INFRA_ROOT, 'expect_tests', 'scripts', 'expect_tests')
+  # We need a legacy python2.7 environment, so ensure we have vpython.
+  subprocess.run(
+      ['cipd', 'ensure', '-root', os.path.join(INFRA_ROOT, '.legacy-py2'),
+       '-ensure-file', '-'],
+      input=b'infra/tools/luci/vpython/${platform} git_revision:9c01a50642c8e86b36b3d1fe9b829bca9ffb8e47',
+      check=True,
+  )
+  vpyout = subprocess.run([
+    os.path.join(INFRA_ROOT, '.legacy-py2', 'vpython'),
+    '-c', 'import sys;sys.stdout.write(sys.executable)',
+  ], capture_output=True, encoding='utf-8')
+  if vpyout.returncode != 0:
+    sys.stderr.write(vpyout.stderr)
+    sys.stdout.write(vpyout.stdout)
+    vpyout.check_returncode()
+  python_bin = vpyout.stdout
+  expect_tests_path = os.path.join(os.path.dirname(python_bin), 'expect_tests')
 
 # Set up default list of packages/directories if none have been provided.
 if not modules:
@@ -149,12 +163,12 @@ if not modules:
       modules.append('appengine_module')
       modules.extend(get_modules_with_coveragerc('appengine'))
 
-os.environ['PYTHONPATH'] = ''
 os.chdir(INFRA_ROOT)
 if '--help' not in flags and '-h' not in flags:
   subprocess.check_call(
       ['python3', '-u',
-       os.path.join('bootstrap', 'remove_orphaned_pycs.py')])
+       os.path.join('bootstrap', 'remove_orphaned_pycs.py'),
+       'infra', 'appengine', 'packages', 'luci'])
 else:
   usage()
   sys.exit(subprocess.call([python_bin, expect_tests_path, command, '--help']))
