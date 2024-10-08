@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e23360_8998bfdc",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/tests_execution_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-10-08T19:26:14Z",
+      "side": 1,
+      "message": "Don\u0027t place these changes in the `tests_execution_cmd.go`, thats the non-dynamic execution path. It should be in `generic_tests_cmd.go`",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "6a66f2ae82f44c183875604a20cd17a918357f37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
