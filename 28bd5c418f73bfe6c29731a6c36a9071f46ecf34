@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540753c3_b47b44e8",
+        "filename": "DEPS",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-10-08T18:08:20Z",
+      "side": 1,
+      "message": "Would it be better to use the current version of `infra/tools/luci/vpython2.7` , instead of the `vpython` package that is no longer built? (though, `vpython2.7` is only built for linux-amd64)",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 60
+      },
+      "revId": "28bd5c418f73bfe6c29731a6c36a9071f46ecf34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
