@@ -8,12 +8,12 @@ import (
 	"errors"
 	"fmt"
 	"log"
-	"maps"
 	"os"
 	"path/filepath"
 
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/digest"
 	repb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
+	"github.com/puzpuzpuz/xsync/v3"
 	"golang.org/x/sync/singleflight"
 
 	"infra/build/kajiya/blobstore"
@@ -30,10 +30,13 @@ type TreeRepository struct {
 
 	// Synchronization mechanism to prevent multiple concurrent materializations of the same directory.
 	materializeSyncer singleflight.Group
+
+	// Map of directory digests to their corresponding directory messages.
+	dirs xsync.MapOf[digest.Digest, *repb.Directory]
 }
 
-// treeNode represents a node in a directory merkle tree.
-type treeNode struct {
+// TreeNode represents a node in a directory merkle tree.
+type TreeNode struct {
 	// The digest of the directory that contains the files and directories of this tree node.
 	Digest digest.Digest
 
@@ -58,22 +61,10 @@ func newTreeRepository(baseDir string, cas *blobstore.ContentAddressableStorage)
 
 // StageDirectory downloads the given directory from the CAS and writes it to
 // the given path. If the directory already exists, it is overwritten.
-func (t *TreeRepository) StageDirectory(dirDigest *repb.Digest, path string) error {
-	// Parse the directory digest.
-	d, err := digest.NewFromProto(dirDigest)
-	if err != nil {
-		return fmt.Errorf("failed to parse digest: %w", err)
-	}
-
-	// First, ensure that the directory tree has been materialized.
-	dirs, err := t.materializeDirectory(d)
-	if err != nil {
-		return fmt.Errorf("failed to materialize directory: %w", err)
-	}
-
+func (t *TreeRepository) StageDirectory(dirDigest digest.Digest, path string) error {
 	// Traverse the tree and copy files and directories.
-	stack := []*treeNode{{
-		Digest: d,
+	stack := []*TreeNode{{
+		Digest: dirDigest,
 		Path:   "",
 	}}
 
@@ -81,43 +72,42 @@ func (t *TreeRepository) StageDirectory(dirDigest *repb.Digest, path string) err
 		node := stack[len(stack)-1]
 		stack = stack[:len(stack)-1]
 
+		// Get the directory message from the repository.
+		dir, ok := t.dirs.Load(node.Digest)
+		if !ok {
+			return fmt.Errorf("directory not found in repository: %v", node.Digest)
+		}
+
 		// Copy the directory from our tree repository to the destination.
 		sourceDir := filepath.Join(t.baseDir, node.Digest.Hash)
 		destDir := filepath.Join(path, node.Path)
 
 		// Copy all files from the source directory to the destination directory.
-		dentries, err := os.ReadDir(sourceDir)
-		if err != nil {
-			return fmt.Errorf("failed to read directory: %w", err)
-		}
-		for _, d := range dentries {
-			srcPath := filepath.Join(sourceDir, d.Name())
-			destPath := filepath.Join(destDir, d.Name())
-			if d.IsDir() {
-				if err := os.Mkdir(destPath, 0755); err != nil {
-					return fmt.Errorf("failed to create directory: %w", err)
-				}
-			} else if d.Type()&os.ModeSymlink != 0 {
-				target, err := os.Readlink(srcPath)
-				if err != nil {
-					return fmt.Errorf("failed to read symlink target: %w", err)
-				}
-				if err := os.Symlink(target, destPath); err != nil {
-					return fmt.Errorf("failed to create symlink: %w", err)
-				}
-			} else {
-				if err := blobstore.FastCopy(srcPath, destPath); err != nil {
-					return fmt.Errorf("failed to create hardlink: %w", err)
-				}
+		for _, f := range dir.Files {
+			srcPath := filepath.Join(sourceDir, f.Name)
+			destPath := filepath.Join(destDir, f.Name)
+			if err := blobstore.FastCopy(srcPath, destPath); err != nil {
+				return fmt.Errorf("failed to copy file: %w", err)
 			}
 		}
 
-		// Add all children to the stack.
-		dir := dirs[node.Digest.Hash]
-		for _, child := range dir.Directories {
-			stack = append(stack, &treeNode{
-				Digest: digest.NewFromProtoUnvalidated(child.Digest),
-				Path:   filepath.Join(node.Path, child.Name),
+		// Copy all symlinks from the source directory to the destination directory.
+		for _, sl := range dir.Symlinks {
+			destPath := filepath.Join(destDir, sl.Name)
+			if err := os.Symlink(sl.Target, destPath); err != nil {
+				return fmt.Errorf("failed to create symlink: %w", err)
+			}
+		}
+
+		// Copy all subdirectories from the source directory to the destination directory.
+		for _, d := range dir.Directories {
+			destPath := filepath.Join(destDir, d.Name)
+			if err := os.Mkdir(destPath, 0755); err != nil {
+				return fmt.Errorf("failed to create directory: %w", err)
+			}
+			stack = append(stack, &TreeNode{
+				Digest: digest.NewFromProtoUnvalidated(d.Digest),
+				Path:   filepath.Join(node.Path, d.Name),
 			})
 		}
 	}
@@ -125,17 +115,16 @@ func (t *TreeRepository) StageDirectory(dirDigest *repb.Digest, path string) err
 	return nil
 }
 
-// materializeDirectory recursively materializes the given directory in the tree repository.
-func (t *TreeRepository) materializeDirectory(dirDigest digest.Digest) (map[string]*repb.Directory, error) {
-	dirs, err, _ := t.materializeSyncer.Do(dirDigest.Hash, func() (any, error) {
+// MaterializeDirectory returns the *repb.Directory for a given digest.Digest, ensuring that it is
+// materialized on disk.
+func (t *TreeRepository) MaterializeDirectory(dirDigest digest.Digest) (*repb.Directory, error) {
+	t.dirs.LoadOrCompute(dirDigest, func() *repb.Directory {
 		// Get the directory message from the CAS.
 		d := &repb.Directory{}
 		if err := t.cas.Proto(dirDigest, d); err != nil {
 			return nil, fmt.Errorf("failed to fetch directory proto: %w", err)
 		}
-
-		dirs := make(map[string]*repb.Directory)
-		dirs[dirDigest.Hash] = d
+		t.dirs.Store(dirDigest, d)
 
 		// Check if we already have the directory materialized on disk.
 		// If yes, we trust its contents and reuse it, instead of materializing it again.
@@ -148,7 +137,7 @@ func (t *TreeRepository) materializeDirectory(dirDigest digest.Digest) (map[stri
 				if err != nil {
 					return nil, fmt.Errorf("failed to parse subdirectory digest: %w", err)
 				}
-				subDirs, err := t.materializeDirectory(sdDigest)
+				err = t.MaterializeDirectory(sdDigest)
 				if err != nil {
 					var mberr *blobstore.MissingBlobsError
 					if errors.As(err, &mberr) {
@@ -157,12 +146,11 @@ func (t *TreeRepository) materializeDirectory(dirDigest digest.Digest) (map[stri
 					}
 					return nil, fmt.Errorf("failed to materialize subdirectory: %w", err)
 				}
-				maps.Copy(dirs, subDirs)
 			}
 			if len(missingBlobs) > 0 {
 				return nil, &blobstore.MissingBlobsError{Blobs: missingBlobs}
 			}
-			return dirs, nil
+			return nil, nil
 		}
 
 		// If we get to this point, it means that we actually have to materialize
@@ -207,8 +195,7 @@ func (t *TreeRepository) materializeDirectory(dirDigest digest.Digest) (map[stri
 			if err != nil {
 				return nil, fmt.Errorf("failed to parse subdirectory digest: %w", err)
 			}
-			subDirs, err := t.materializeDirectory(sdDigest)
-			if err != nil {
+			if err := t.MaterializeDirectory(sdDigest); err != nil {
 				var mberr *blobstore.MissingBlobsError
 				if errors.As(err, &mberr) {
 					missingBlobs = append(missingBlobs, mberr.Blobs...)
@@ -219,7 +206,6 @@ func (t *TreeRepository) materializeDirectory(dirDigest digest.Digest) (map[stri
 			if err = os.Mkdir(filepath.Join(tmpPath, sd.Name), 0755); err != nil {
 				return nil, fmt.Errorf("failed to create directory: %w", err)
 			}
-			maps.Copy(dirs, subDirs)
 		}
 
 		// Finally, set the directory properties. We have to do this after the files have been
@@ -252,12 +238,12 @@ func (t *TreeRepository) materializeDirectory(dirDigest digest.Digest) (map[stri
 
 		// If we moved the directory successfully, we don't need to delete it anymore.
 		tmpPath = ""
-		return dirs, nil
+		return nil, nil
 	})
 	if err != nil {
-		return nil, fmt.Errorf("failed to materialize subdirectory: %w", err)
+		return fmt.Errorf("failed to materialize subdirectory: %w", err)
 	}
-	return dirs.(map[string]*repb.Directory), nil
+	return nil
 }
 
 // materializeFile downloads the given file from the CAS and writes it to the given path.
