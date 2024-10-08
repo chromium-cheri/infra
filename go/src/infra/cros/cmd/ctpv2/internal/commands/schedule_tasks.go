@@ -8,6 +8,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	androidapi "infra/cros/cmd/common_lib/android_api"
 	"net/url"
 	"strings"
 	"sync"
@@ -158,16 +159,19 @@ func (cmd *ScheduleTasksCmd) extractDepsFromFilterStateKeeper(
 	cmd.Config = sk.Config
 	cmd.AlStateInfo = sk.AlStateInfo
 	// Assign scheduler
-	switch s := sk.Scheduler; s {
-	case api.SchedulerInfo_QSCHEDULER:
-		cmd.Scheduler = schedulers.NewDirectBBScheduler()
-	case api.SchedulerInfo_PRINT_REQUEST_ONLY:
-		cmd.Scheduler = schedulers.NewDryRunScheduler()
-	case api.SchedulerInfo_SCHEDUKE:
-		cmd.Scheduler = schedulers.NewSchedukeScheduler()
-	default:
-		return fmt.Errorf("cmd %q specified invalid scheduler type %s", cmd.GetCommandType(), s)
-	}
+	cmd.Scheduler = schedulers.NewDryRunScheduler()
+
+	// CLEAN: Remove test code from before merging code.
+	// switch s := sk.Scheduler; s {
+	// case api.SchedulerInfo_QSCHEDULER:
+	// 	cmd.Scheduler = schedulers.NewDirectBBScheduler()
+	// case api.SchedulerInfo_PRINT_REQUEST_ONLY:
+	// 	cmd.Scheduler = schedulers.NewDryRunScheduler()
+	// case api.SchedulerInfo_SCHEDUKE:
+	// 	cmd.Scheduler = schedulers.NewSchedukeScheduler()
+	// default:
+	// 	return fmt.Errorf("cmd %q specified invalid scheduler type %s", cmd.GetCommandType(), s)
+	// }
 
 	return nil
 }
@@ -270,12 +274,29 @@ func (cmd *ScheduleTasksCmd) Execute(ctx context.Context) error {
 	}
 	cmd.ObserveSchedulerSetupSuccess(ctx)
 
+	// If we are inside of an AL run that has built a WU tree then generate and
+	// insert a run node.
+	var runNode *androidapi.WorkUnitNode
+	if top := androidapi.WorkUnitTrees["test"]; top != nil {
+		// CLEAN: Remove test code from before merging code.
+		logging.Debugf(ctx, "top Parent %s-%s#%d: %+v\n", top.GetWorkUnit().Id, top.GetWorkUnit().Name, top.GetIndex(), top)
+
+		// Generate and insert the Run Node into the WU tree.
+		runNode, err = androidapi.NewWorkUnitNode(top.GetWorkUnit().Id, top.GetWorkUnit().InvocationId, androidapi.Run, top)
+		if err != nil {
+			return err
+		}
+
+		// CLEAN: Remove test code from before merging code.
+		logging.Debugf(ctx, "NEW RUN Node %s-%s#%d: %+v\n", runNode.GetWorkUnit().Id, runNode.GetWorkUnit().Name, runNode.GetIndex(), runNode)
+	}
+
 	// Todo: batch call
 	resultsChan := make(chan *data.TestResults)
 	wg := &sync.WaitGroup{}
 	for k, v := range cmd.BuildsMap {
 		wg.Add(1)
-		go cmd.ScheduleAndMonitor(ctx, k, v, wg, resultsChan, 0, dmc)
+		go cmd.ScheduleAndMonitor(ctx, k, v, wg, resultsChan, 0, dmc, runNode, nil)
 	}
 
 	go func() {
@@ -319,7 +340,7 @@ func formatBotListURL(dims []*buildbucketpb.RequestedDimension) (string, error) 
 	return swarmingURL.String(), nil
 }
 
-func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key string, buildReq *data.BuildRequest, wg *sync.WaitGroup, resultsChan chan<- *data.TestResults, retryNum int, dmc *dm.Client) error {
+func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key string, buildReq *data.BuildRequest, wg *sync.WaitGroup, resultsChan chan<- *data.TestResults, retryNum int, dmc *dm.Client, runNode, shardNode *androidapi.WorkUnitNode) error {
 	defer wg.Done()
 	var err error
 
@@ -366,25 +387,52 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 		return err
 	}
 
+	// Generate a shard node if there is a WU tree already in progress. This
+	// means that we are running inside an AL run. If we are passing in a shard
+	// node than that means we have one already made and are not wanting to add
+	// another child to the tree.
+	//
+	// NOTE: At the time of writing this section we only supported A single
+	// shard tree. If this changes then logic upstream will need to change so
+	// that we are calling ScheduleAndMonitor() once per shard.
+	if runNode != nil && shardNode == nil {
+		// CLEAN: Remove test code from before merging code.
+		logging.Debugf(ctx, "RUN Node Parent %s-%s#%d: %+v\n", runNode.GetWorkUnit().Id, runNode.GetWorkUnit().Name, runNode.GetIndex(), runNode)
+
+		// Generate and insert the Run Node into the WU tree.
+		shardNode, err = androidapi.NewWorkUnitNode(runNode.GetWorkUnit().Id, runNode.GetWorkUnit().InvocationId, androidapi.Shard, runNode)
+		if err != nil {
+			return err
+		}
+
+		// CLEAN: Remove test code from before merging code.
+		logging.Debugf(ctx, "SHARD Node %s-%s#%d: %+v\n", shardNode.GetWorkUnit().Id, shardNode.GetWorkUnit().Name, shardNode.GetIndex(), shardNode)
+	}
+
 	cmd.ObserveTrSchedulingStart(ctx, buildReq)
 
-	// BQ TODO log the request is in the scheduling tool (ie log the scheduke ID if possible?)
-	scheduledBuild, leaseID, err := cmd.Scheduler.ScheduleRequest(ctx, req, step)
-	if err != nil {
-		err = fmt.Errorf("error while scheduling req: %s", err)
-		cmd.ObserveTrSchedulingFail(ctx, buildReq, err.Error())
-		return setTopLevelError(ctx, step, result, resultsChan, err)
-	}
-	if leaseID != "" {
-		step.Log(fmt.Sprintf("Device Manager lease ID: %s", leaseID))
-	}
+	// // BQ TODO log the request is in the scheduling tool (ie log the scheduke ID if possible?)
+	// scheduledBuild, leaseID, err := cmd.Scheduler.ScheduleRequest(ctx, req, step)
+	// if err != nil {
+	// 	err = fmt.Errorf("error while scheduling req: %s", err)
+	// 	cmd.ObserveTrSchedulingFail(ctx, buildReq, err.Error())
+	// 	return setTopLevelError(ctx, step, result, resultsChan, err)
+	// }
+	// if leaseID != "" {
+	// 	step.Log(fmt.Sprintf("Device Manager lease ID: %s", leaseID))
+	// }
 
-	// Don't poll for build status if this is a dry-run.
-	dryRun := cmd.Scheduler.GetSchedulerType() == schedulers.DryRunSchedulerType
-	if dryRun {
-		step.SetSummaryMarkdown("Task launch skipped in dry-run mode")
-		return nil
-	}
+	// // Don't poll for build status if this is a dry-run.
+	// dryRun := cmd.Scheduler.GetSchedulerType() == schedulers.DryRunSchedulerType
+	// if dryRun {
+	// 	step.SetSummaryMarkdown("Task launch skipped in dry-run mode")
+	// 	return nil
+	// }
+
+	// CLEAN: Remove test code from before merging code.
+	leaseID := ""
+	scheduledBuild := &buildbucketpb.Build{Id: 8734625935286732193}
+	fmt.Println("test")
 
 	summaries := []string{}
 	if scheduledBuild != nil && scheduledBuild.GetId() != 0 {
@@ -435,6 +483,25 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	statusReq := &buildbucketpb.GetBuildStatusRequest{
 		Id: scheduledBuild.GetId(),
 	}
+
+	// If we are inside of an AL run that has built a WU tree then generate and
+	// insert an attempt node.
+	if shardNode != nil {
+		// CLEAN: Remove test code from before merging code.
+		logging.Debugf(ctx, "Shard Node Parent %s-%s#%d: %+v\n", shardNode.GetWorkUnit().Id, shardNode.GetWorkUnit().Name, shardNode.GetIndex(), shardNode)
+
+		attemptNode, err := androidapi.NewWorkUnitNode(shardNode.GetWorkUnit().Id, shardNode.GetWorkUnit().InvocationId, androidapi.Attempt, shardNode)
+		if err != nil {
+			return err
+		}
+
+		// CLEAN: Remove test code from before merging code.
+		logging.Debugf(ctx, "ATTEMPT Node %s-%s#%d: %+v\n", attemptNode.GetWorkUnit().Id, attemptNode.GetWorkUnit().Name, attemptNode.GetIndex(), attemptNode)
+
+	}
+
+	cmd.ObserveTrSchedulingStart(ctx, buildReq)
+
 	for {
 		buildInfo, err := CheckBuildInfoIfBuildEnded(ctx, statusReq, bbClient)
 		if err != nil || buildInfo == nil {
@@ -553,7 +620,7 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 				logging.Infof(ctx, "total retry left after current retry: %d", buildReq.SuiteInfo.GetSuiteRequest().GetRetryCount()-int64(retryNum))
 				// Schedule retry
 				wg.Add(1)
-				go cmd.ScheduleAndMonitor(rootCtx, newBuildReq.Key, newBuildReq, wg, resultsChan, retryNum+1, dmc)
+				go cmd.ScheduleAndMonitor(rootCtx, newBuildReq.Key, newBuildReq, wg, resultsChan, retryNum+1, dmc, runNode, shardNode)
 			}
 		}
 

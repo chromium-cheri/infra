@@ -86,3 +86,16 @@ func (w *WorkUnitServiceImpl) List(ctx context.Context, invocationID string, opt
 
 	return call.MaxResults(maxResults).Do()
 }
+
+// NewWorkUnit is a helper function to generate a new WorkUnit.
+func NewWorkUnit(parentWUId, invocationID, name string, childRunNumber, childShardNumber, childAttemptNumber int) *androidbuildinternal.WorkUnit {
+	return &androidbuildinternal.WorkUnit{
+		InvocationId:       invocationID,
+		ParentId:           parentWUId,
+		Name:               name,
+		State:              "RUNNING",
+		ChildRunNumber:     int64(childRunNumber),
+		ChildShardNumber:   int64(childShardNumber),
+		ChildAttemptNumber: int64(childAttemptNumber),
+	}
+}
