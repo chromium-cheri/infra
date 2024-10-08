@@ -7,25 +7,25 @@ package androidapi
 import (
 	"context"
 
-	"infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
+	antsqa "infra/cros/cmd/common_lib/ants-qa/androidbuildinternal/v3_qa_atp"
 )
 
 // TestResultService handles API calls related to testResults.
 type TestResultService interface {
-	Get(resourceID int64) (*androidbuildinternal.TestResult, error)
-	Insert(testResult *androidbuildinternal.TestResult) (*androidbuildinternal.TestResult, error)
-	BulkInsert(testResult *androidbuildinternal.TestResultBulkInsertRequest) (*androidbuildinternal.TestResultBulkInsertResponse, error)
-	Update(resourceID int64, testResult *androidbuildinternal.TestResult) (*androidbuildinternal.TestResult, error)
-	List(ctx context.Context, testResultID string, options AndroidBuildAPIOptions) (*androidbuildinternal.TestResultListResponse, error)
+	Get(resourceID int64) (*antsqa.TestResult, error)
+	Insert(testResult *antsqa.TestResult) (*antsqa.TestResult, error)
+	BulkInsert(testResult *antsqa.TestResultBulkInsertRequest) (*antsqa.TestResultBulkInsertResponse, error)
+	Update(resourceID int64, testResult *antsqa.TestResult) (*antsqa.TestResult, error)
+	List(ctx context.Context, testResultID string, options AndroidBuildAPIOptions) (*antsqa.TestResultListResponse, error)
 }
 
 // TestResultServiceImpl is the RPC implementation of TestResultService.
 type TestResultServiceImpl struct {
-	client *androidbuildinternal.TestresultService
+	client *antsqa.TestresultService
 }
 
 // Get implmentation for testResults.
-func (w *TestResultServiceImpl) Get(resourceID int64) (*androidbuildinternal.TestResult, error) {
+func (w *TestResultServiceImpl) Get(resourceID int64) (*antsqa.TestResult, error) {
 	if w.client == nil {
 		return nil, errInit
 	}
@@ -36,7 +36,7 @@ func (w *TestResultServiceImpl) Get(resourceID int64) (*androidbuildinternal.Tes
 }
 
 // Insert implementation for testResults.
-func (w *TestResultServiceImpl) Insert(testResult *androidbuildinternal.TestResult) (*androidbuildinternal.TestResult, error) {
+func (w *TestResultServiceImpl) Insert(testResult *antsqa.TestResult) (*antsqa.TestResult, error) {
 	if w.client == nil {
 		return nil, errInit
 	}
@@ -47,7 +47,7 @@ func (w *TestResultServiceImpl) Insert(testResult *androidbuildinternal.TestResu
 }
 
 // BulkInsert implementation for testResults.
-func (w *TestResultServiceImpl) BulkInsert(testResult *androidbuildinternal.TestResultBulkInsertRequest) (*androidbuildinternal.TestResultBulkInsertResponse, error) {
+func (w *TestResultServiceImpl) BulkInsert(testResult *antsqa.TestResultBulkInsertRequest) (*antsqa.TestResultBulkInsertResponse, error) {
 	if w.client == nil {
 		return nil, errInit
 	}
@@ -58,7 +58,7 @@ func (w *TestResultServiceImpl) BulkInsert(testResult *androidbuildinternal.Test
 }
 
 // Update implementation for testResults.
-func (w *TestResultServiceImpl) Update(resourceID int64, testResult *androidbuildinternal.TestResult) (*androidbuildinternal.TestResult, error) {
+func (w *TestResultServiceImpl) Update(resourceID int64, testResult *antsqa.TestResult) (*antsqa.TestResult, error) {
 	if w.client == nil {
 		return nil, errInit
 	}
@@ -69,7 +69,7 @@ func (w *TestResultServiceImpl) Update(resourceID int64, testResult *androidbuil
 }
 
 // List implmentation for testResults.
-func (w *TestResultServiceImpl) List(ctx context.Context, testResultID string, options AndroidBuildAPIOptions) (*androidbuildinternal.TestResultListResponse, error) {
+func (w *TestResultServiceImpl) List(ctx context.Context, testResultID string, options AndroidBuildAPIOptions) (*antsqa.TestResultListResponse, error) {
 	if w.client == nil {
 		return nil, errInit
 	}
