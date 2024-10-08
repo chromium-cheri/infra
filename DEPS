@@ -19,13 +19,6 @@ vars = {
 }
 
 deps = {
-  # Used to initiate bootstrapping.
-  #
-  # This commit resolves to tag "16.7.12".
-  "bootstrap/virtualenv-ext":
-     "{external_github}/pypa/virtualenv@" +
-     "fdfec65ff031997503fb409f365ee3aeb4c2c89f",
-
   "luci":
      "{chromium_git}/infra/luci/luci-py@" +
      "aca832bb54715cb586878a6c03a8944b544fadb4",
@@ -176,14 +169,6 @@ deps = {
 }
 
 hooks = [
-  {
-    "pattern": ".",
-    "condition": "'{infra_env_python}' != 'disabled'",
-    "action": [
-      Var("infra_env_python"), "-u", "./bootstrap/bootstrap.py",
-      "--deps_file", "bootstrap/deps.pyl", "ENV"
-    ],
-  },
 ]
 
 recursedeps = ['luci']

@@ -81,7 +81,7 @@
       "cipd",
       "create",
       "-pkg-def",
-      "[START_DIR]/recipes-py/infra/cipd/recipes-py.yaml",
+      "[START_DIR]/infra/cipd/recipes-py.yaml",
       "-hash-algo",
       "sha256",
       "-ref",
