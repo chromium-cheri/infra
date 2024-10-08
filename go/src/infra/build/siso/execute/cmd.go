@@ -200,6 +200,9 @@ type Cmd struct {
 	// running.  localexec only.
 	Console bool
 
+	// outfiles is outputs that are marked as outputs of the step.
+	outfiles map[string]bool
+
 	// preOutputEntries is update entries of outputs before execution.
 	preOutputEntries []hashfs.UpdateEntry
 
@@ -224,6 +227,13 @@ type Cmd struct {
 // String returns an ID of the cmd.
 func (c *Cmd) String() string {
 	return c.ID
+}
+
+func (c *Cmd) InitOutputs() {
+	c.outfiles = make(map[string]bool)
+	for _, out := range c.Outputs {
+		c.outfiles[out] = true
+	}
 }
 
 // AllInputs returns all inputs of the cmd.
@@ -659,21 +669,13 @@ func (c *Cmd) RemoteFallbackResult() (*rpb.ActionResult, error) {
 // if depfile is in output, its entry is in entries, not depEntries to have
 // cmdhash in the entry.
 func (c *Cmd) entriesFromResult(ctx context.Context, ds hashfs.DataSource, result *rpb.ActionResult) (entries, depEntries []merkletree.Entry) {
-	depfile := c.Depfile
-	for _, out := range c.Outputs {
-		if out == depfile {
-			depfile = ""
-			break
-		}
-	}
-
 	for _, f := range result.GetOutputFiles() {
 		if f.Digest == nil {
 			continue
 		}
 		fname := filepath.ToSlash(filepath.Join(c.Dir, f.Path))
 		d := digest.FromProto(f.Digest)
-		if fname == depfile {
+		if !c.outfiles[fname] {
 			depEntries = append(depEntries, merkletree.Entry{
 				Name:         fname,
 				Data:         digest.NewData(ds.Source(d, fname), d),
@@ -853,15 +855,29 @@ func (c *Cmd) computeOutputEntries(ctx context.Context, entries []hashfs.UpdateE
 
 // RecordOutputsFromLocal records cmd's outputs from local disk in hashfs.
 func (c *Cmd) RecordOutputsFromLocal(ctx context.Context, now time.Time) error {
-	if c.Depfile != "" {
-		entries := retrieveLocalOutputEntries(ctx, c.HashFS, c.ExecRoot, []string{c.Depfile})
+	var depfiles []string
+	if c.Depfile != "" && !c.outfiles[c.Depfile] {
+		depfiles = append(depfiles, c.Depfile)
+	}
+	for _, out := range c.Outputs {
+		if !c.outfiles[out] {
+			depfiles = append(depfiles, out)
+		}
+	}
+	if len(depfiles) > 0 {
+		entries := retrieveLocalOutputEntries(ctx, c.HashFS, c.ExecRoot, depfiles)
 		entries = c.computeOutputEntries(ctx, entries, c.Restat, now, nil)
 		err := c.HashFS.Update(ctx, c.ExecRoot, entries)
 		if err != nil {
 			return fmt.Errorf("failed to update hashfs from local[depfile]: %w", err)
 		}
 	}
-	entries := retrieveLocalOutputEntries(ctx, c.HashFS, c.ExecRoot, c.Outputs)
+	var outs []string
+	for out := range c.outfiles {
+		outs = append(outs, out)
+	}
+	sort.Strings(outs)
+	entries := retrieveLocalOutputEntries(ctx, c.HashFS, c.ExecRoot, outs)
 	entries = c.computeOutputEntries(ctx, entries, c.Restat, now, c.CmdHash)
 	err := c.HashFS.Update(ctx, c.ExecRoot, entries)
 	if err != nil {
