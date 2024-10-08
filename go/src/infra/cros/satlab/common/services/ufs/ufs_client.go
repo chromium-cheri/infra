@@ -21,6 +21,9 @@ import (
 	ufsApi "infra/unifiedfleet/api/v1/rpc"
 )
 
+const client = "satlab-common"
+const versionNumber = "0.0.1"
+
 // UFSClient interface provides subset of UFS methods relevant to Satlab CLI
 // not strictly necessary (could just use proto client directly) but makes it easier to test
 // add more methods if additional UFS reqs needed
@@ -64,7 +67,7 @@ func NewUFSClient(ctx context.Context, ufsService string, authFlags *authcli.Fla
 	return ufsApi.NewFleetPRPCClient(&prpc.Client{
 		C:       httpClient,
 		Host:    ufsService,
-		Options: site.DefaultPRPCOptions,
+		Options: site.ProdDefaultPRPCOptions(client, versionNumber),
 	}), nil
 
 }
@@ -84,7 +87,7 @@ func NewUFSClientWithDefaultOptions(ctx context.Context, ufsService string) (ufs
 	return ufsApi.NewFleetPRPCClient(&prpc.Client{
 		C:       c,
 		Host:    ufsService,
-		Options: site.DefaultPRPCOptions,
+		Options: site.ProdDefaultPRPCOptions(client, versionNumber),
 	}), nil
 
 }
