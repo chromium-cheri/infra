@@ -16,6 +16,24 @@
       "message": "This looks like overkill to me. I thought the CLI app was just a helper to avoid doing calls manually via prpc or RPC Explorer. If so, why does it need integration tests? There should be NO LOGIC inside this CLI app to test, other than trivial RPC wrappers. All logic will be in the RPC implementations (tested by the server tests) or in the Typescript client (tested via frontend tests or UI \u003c\u003d\u003e Backend integration tests we have no established technology to write in).",
       "revId": "e5f66860d802bb3ca22db8b168797425ad947903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8254343f_8c3d867b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-08T21:00:53Z",
+      "side": 1,
+      "message": "This is the best way I know to get test coverage for the command line tool, yes it will be simple, but I think it\u0027s the best alternative.",
+      "parentUuid": "1bb8d4c7_b3f5727e",
+      "revId": "e5f66860d802bb3ca22db8b168797425ad947903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
