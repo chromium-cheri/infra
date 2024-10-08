@@ -1,6 +1,6 @@
 # Python local environment:
 /.wheelcache
-/ENV
+/.legacy-py2
 
 # TODO(crbug/1002047): Have these auto-generated.
 /bootstrap/virtualenv-ext
