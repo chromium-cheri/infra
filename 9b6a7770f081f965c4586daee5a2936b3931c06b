@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f36df045_870d507d",
+        "filename": "test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-08T06:25:10Z",
+      "side": 1,
+      "message": "oop, this needs to revert",
+      "revId": "9b6a7770f081f965c4586daee5a2936b3931c06b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92697599_1ee57c98",
+        "filename": "test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-08T06:25:10Z",
+      "side": 1,
+      "message": "this prevents it from deleting a pyc in go/...",
+      "revId": "9b6a7770f081f965c4586daee5a2936b3931c06b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
