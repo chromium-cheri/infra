@@ -1,0 +1,10 @@
+#!/bin/bash
+
+subcommand="$(shift)"
+
+case "$subcommand" in
+  "")
+    ./shivas --help;;
+  *)
+    ./shivas "$subcommand" -local=true "$@";;
+esac
