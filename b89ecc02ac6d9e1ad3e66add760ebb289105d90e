@@ -16,6 +16,24 @@
       "message": "Does infra/tools/luci/vpython2.7/${platform} work? I\u0027m ok with using vpython but maybe we could try the vpython dedicated for this purpose. vpython2.7 is based on the implementation before cipkg.",
       "revId": "b89ecc02ac6d9e1ad3e66add760ebb289105d90e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c846e4_fe063226",
+        "filename": "test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-08T06:41:26Z",
+      "side": 1,
+      "message": "No - currently this is used on at least the windows builders, too (and the vpython2.7 pkg apparently is only for linux?)",
+      "parentUuid": "f2e20df1_55ea430e",
+      "revId": "b89ecc02ac6d9e1ad3e66add760ebb289105d90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
