@@ -4,11 +4,6 @@ vars = {
   "chromium_git": "https://chromium.googlesource.com",
   "external_github": "https://chromium.googlesource.com/external/github.com",
 
-  # This can be used to override the python used for generating the ENV python
-  # environment. This is only needed when developing or testing python 2.7
-  # appengine apps.
-  "infra_env_python": "disabled",
-  #
   # This is used during the transition phase of moving infra repos to git
   # submodules. To add new deps here check with the Chrome Source Team.
   "infra_superproject_checkout": False,
@@ -19,13 +14,6 @@ vars = {
 }
 
 deps = {
-  # Used to initiate bootstrapping.
-  #
-  # This commit resolves to tag "16.7.12".
-  "bootstrap/virtualenv-ext":
-     "{external_github}/pypa/virtualenv@" +
-     "fdfec65ff031997503fb409f365ee3aeb4c2c89f",
-
   "luci":
      "{chromium_git}/infra/luci/luci-py@" +
      "aca832bb54715cb586878a6c03a8944b544fadb4",
@@ -97,7 +85,7 @@ deps = {
   "cipd/gcloud": {
     'packages': [
       {
-        'package': 'infra/3pp/tools/gcloud/${{os=mac,linux}}-${{arch=amd64}}',
+        'package': 'infra/3pp/tools/gcloud/${{os=mac,linux}}-${{arch=amd64,arm64}}',
         'version': 'version:2@463.0.0.chromium.4',
       }
     ],
@@ -176,14 +164,6 @@ deps = {
 }
 
 hooks = [
-  {
-    "pattern": ".",
-    "condition": "'{infra_env_python}' != 'disabled'",
-    "action": [
-      Var("infra_env_python"), "-u", "./bootstrap/bootstrap.py",
-      "--deps_file", "bootstrap/deps.pyl", "ENV"
-    ],
-  },
 ]
 
 recursedeps = ['luci']
