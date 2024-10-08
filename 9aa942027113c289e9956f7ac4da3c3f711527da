@@ -1,0 +1,127 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be0d0fe_a6f73287",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-08T06:15:34Z",
+      "side": 1,
+      "message": "outfiles are output files of the step. If the files are marked, they are configured in the manifest.",
+      "range": {
+        "startLine": 203,
+        "startChar": 4,
+        "endLine": 203,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "47185ea3_dad6d3f3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/execute/cmd.go",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": "\t// outfiles are output files of the step. If the files are marked, they are\n\t// configured in the manifest.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9aa942027113c289e9956f7ac4da3c3f711527da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eafda068_78e5bdf3",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-08T06:15:34Z",
+      "side": 1,
+      "message": "Probably, it\u0027s worth renaming it to something else? e.g. extraEntries, unconfiguredEntries, etc.\n\nI think I can do that if you leave a TODO.",
+      "range": {
+        "startLine": 674,
+        "startChar": 111,
+        "endLine": 674,
+        "endChar": 121
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3113d63e_b1e170d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/execute/cmd.go",
+              "range": {
+                "startLine": 674,
+                "startChar": 0,
+                "endLine": 674,
+                "endChar": 0
+              },
+              "replacement": "// TODO: rename depEntries to something else.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9aa942027113c289e9956f7ac4da3c3f711527da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78e5313_b1f0b368",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-08T06:15:34Z",
+      "side": 1,
+      "message": "Do you want to sort like line 882?",
+      "range": {
+        "startLine": 871,
+        "startChar": 67,
+        "endLine": 871,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5e8432d9_f2e12796",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/execute/cmd.go",
+              "range": {
+                "startLine": 865,
+                "startChar": 0,
+                "endLine": 865,
+                "endChar": 0
+              },
+              "replacement": "\tsort.Strings(depfiles)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9aa942027113c289e9956f7ac4da3c3f711527da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
