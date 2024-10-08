@@ -2,16 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from recipe_engine.recipe_api import Property
-
-PYTHON_VERSION_COMPATIBILITY = 'PY2+3'
-
 DEPS = [
   'depot_tools/bot_update',
   'depot_tools/gclient',
   'recipe_engine/buildbucket',
   'recipe_engine/cipd',
-  'recipe_engine/path',
   'recipe_engine/properties',
 ]
 
@@ -27,7 +22,7 @@ def RunSteps(api):
   }
 
   api.cipd.create_from_yaml(
-      api.path.checkout_dir.joinpath('infra', 'cipd', 'recipes-py.yaml'),
+      bot_update_step.checkout_dir.joinpath('infra', 'cipd', 'recipes-py.yaml'),
       refs=['latest'],
       tags=tags)
 
