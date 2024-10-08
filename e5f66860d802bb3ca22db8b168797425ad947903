@@ -34,6 +34,24 @@
       "parentUuid": "1bb8d4c7_b3f5727e",
       "revId": "e5f66860d802bb3ca22db8b168797425ad947903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f8697c_81432ef4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-08T21:42:05Z",
+      "side": 1,
+      "message": "My instinct is similar to Vadim\u0027s here - since the CLI tool is mostly for testing, do we need tests for the tool used for testing? \n\nIf you think CLI testing will be super helpful, I don\u0027t feel strongly about avoiding doing this, but I think this is an area we shouldn\u0027t invest too much time in.",
+      "parentUuid": "8254343f_8c3d867b",
+      "revId": "e5f66860d802bb3ca22db8b168797425ad947903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
