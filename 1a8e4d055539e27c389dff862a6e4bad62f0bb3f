@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f73df21_924b2cc3",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-09T22:56:14Z",
+      "side": 1,
+      "message": "Not if we\u0027re just moving the file, at least according to the presubmit.",
+      "parentUuid": "ddc54f9f_c9d281ce",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "1a8e4d055539e27c389dff862a6e4bad62f0bb3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6024994f_ce1c31a8",
@@ -66,6 +90,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "419b047b_6f3edbfc",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-09T22:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6024994f_ce1c31a8",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "1a8e4d055539e27c389dff862a6e4bad62f0bb3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80bf667a_045db123",
@@ -80,6 +128,30 @@
       "side": 1,
       "message": "\u003e var `versionRegex` is unused\n\nPlease fix.",
       "parentUuid": "97415334_9638c451",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 0
+      },
+      "revId": "1a8e4d055539e27c389dff862a6e4bad62f0bb3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995762ef_9b92f537",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-09T22:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80bf667a_045db123",
       "range": {
         "startLine": 191,
         "startChar": 0,
