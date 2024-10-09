@@ -40,6 +40,30 @@
       ],
       "revId": "def7c5bbfa57aacd916dbdb14f89f10a49bb456a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b667fe1a_17f708b6",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-09T04:00:51Z",
+      "side": 1,
+      "message": "state might be broken, so may cause problem in next build?",
+      "parentUuid": "4cd389a0_bcdaf38c",
+      "range": {
+        "startLine": 759,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 13
+      },
+      "revId": "def7c5bbfa57aacd916dbdb14f89f10a49bb456a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
