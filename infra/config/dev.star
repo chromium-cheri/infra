@@ -337,7 +337,7 @@ adhoc_builder(
             {
                 "name": "hello",
                 "fake_step": {
-                    "duration_secs": 0,
+                    "duration_secs": 3600,
                 },
             },
         ],
