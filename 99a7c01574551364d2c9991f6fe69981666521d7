@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edaac1c0_8c013550",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-09T18:46:40Z",
+      "side": 1,
+      "message": "That may trigger an alert since the builds would run too long...\n\nLet\u0027s use `linux-rel-buildbucket` instead. And apply the previous changes on this builder there.",
+      "range": {
+        "startLine": 340,
+        "startChar": 37,
+        "endLine": 340,
+        "endChar": 41
+      },
+      "revId": "99a7c01574551364d2c9991f6fe69981666521d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
