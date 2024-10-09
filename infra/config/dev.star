@@ -194,7 +194,8 @@ def adhoc_builder(
         description_html = None,
         custom_metrics = None,
         execution_timeout = None,
-        max_concurrent_builds = None):
+        max_concurrent_builds = None,
+        triggering_policy = None):
     dims = {"os": os, "cpu": "x86-64", "pool": "luci.chromium.ci"}
     if extra_dims:
         dims.update(**extra_dims)
@@ -213,6 +214,7 @@ def adhoc_builder(
         custom_metrics = custom_metrics,
         execution_timeout = execution_timeout,
         max_concurrent_builds = max_concurrent_builds,
+        triggering_policy = triggering_policy,
     )
 
 adhoc_builder(
@@ -348,6 +350,9 @@ adhoc_builder(
         "luci.buildbucket.backend_alt": 0,
     },
     max_concurrent_builds = 2,
+    triggering_policy = scheduler.newest_first(
+        max_concurrent_invocations = 10,
+    ),
 )
 
 adhoc_builder(
