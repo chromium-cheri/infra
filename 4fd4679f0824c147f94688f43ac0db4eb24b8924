@@ -20,6 +20,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ce4b0d6_ddd07e3d",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-09T00:26:06Z",
+      "side": 1,
+      "message": "nit: i think intended name was antsqa.. but let\u0027s make it more generic as this encapsulates whole AB Api.. \n1. ab_prod\n2. ab_qa_atp\n3. ab_qa_treehugger\n4. ab_qa\n\nwe will have support for first 2 for now.",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad955954_855fb858",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-09T00:26:06Z",
+      "side": 1,
+      "message": "this is problematic.. this service won\u0027t work with prod api then?\nwill have to maintain different versions of InvocationService for each env to make this work\n\nsame goes for other places using atsqa",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 1
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b9e995_9a55f3ce",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/workunitds.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-09T00:26:06Z",
+      "side": 1,
+      "message": "this should be in FilterStateKeeper",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 46
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74653d15_66be7c3b",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
         "patchSetId": 5
@@ -43,6 +112,93 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f78add44_869cf30b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-09T00:26:06Z",
+      "side": 1,
+      "message": "this should be first step of suite request (existing AL status updte cmd)\n\nSee: https://lucid.app/lucidchart/915a1bb5-a87e-41bd-a6b7-628020c0866c/edit?page\u003d0_0\u0026invitationId\u003dinv_e3e946bf-5ede-4117-86ef-8351ba3189b5#",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 2
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b465f5_4c4bd192",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-09T00:26:06Z",
+      "side": 1,
+      "message": "we can do this before this step (part of AlStatusUpdate cmd) by using BuildsMap that has the shard info: http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/ctpv2/data/filter_statekeeper.go?l\u003d30\n\nthis way if we ever have multiple targets for same suite request (which ctpv2 supports but not current AL runs), it should just work.\n\nAlso, we should try to keep all the AL logic in one place-ish as much as possible. AlStatusUpdate Cmd should be that place and if we need to call that cmd more, we should.",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 40
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f6956e_efa102f4",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-09T00:26:06Z",
+      "side": 1,
+      "message": "nit: fix comment",
+      "range": {
+        "startLine": 402,
+        "startChar": 29,
+        "endLine": 402,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11701895_0fa3b6da",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+              "range": {
+                "startLine": 402,
+                "startChar": 0,
+                "endLine": 403,
+                "endChar": 0
+              },
+              "replacement": "\t\t// Generate and insert the Shard Node into the WU tree.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69c30c49_6128a0a0",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
         "patchSetId": 5
@@ -59,6 +215,52 @@
         "startChar": 1,
         "endLine": 435,
         "endChar": 20
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30c9e6a_b2ee7e3a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-09T00:26:06Z",
+      "side": 1,
+      "message": "we should do this before calling BuildBucket so that if bb fails/scheduke fails, we can update this",
+      "range": {
+        "startLine": 487,
+        "startChar": 1,
+        "endLine": 504,
+        "endChar": 0
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ec1b6e_962226cc",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-09T00:26:06Z",
+      "side": 1,
+      "message": "let\u0027s do this at the start of the execution and saves these info in FilterStateKeeper.AlStateInfo",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 1
       },
       "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
