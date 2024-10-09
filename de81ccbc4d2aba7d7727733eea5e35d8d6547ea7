@@ -179,6 +179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc58419a_34eb46d7",
+        "filename": "go/src/infra/cmd/shivas/dev-shivas",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-09T19:31:44Z",
+      "side": 1,
+      "message": "I redid this to make the `dev-shivas` wrapper as simple as possible. Now it just unconditionally adds `-local\u003dtrue` to the end of the arguments, which is mostly correct.\n\nAt some point we should consider just removing this shell script completely, you don\u0027t need it anymore to develop shivas since pointing it at the local UFS is now straightforward.",
+      "parentUuid": "7d15b090_f9998212",
+      "range": {
+        "startLine": 6,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "466a3fd8_3994257f",
         "filename": "go/src/infra/cmd/shivas/site/site.go",
         "patchSetId": 4
