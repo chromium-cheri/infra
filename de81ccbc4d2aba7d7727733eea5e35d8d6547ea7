@@ -273,6 +273,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0057708_1fac9f2f",
+        "filename": "go/src/infra/cmd/shivas/dev-shivas",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-09T21:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "338f37c8_933e9ef1",
+      "range": {
+        "startLine": 6,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "466a3fd8_3994257f",
@@ -386,6 +410,30 @@
       "side": 1,
       "message": "I understand. It might be okay to panic here though. We don\u0027t want both flags to be used together. That might send the wrong idea/intent. Besides, if some script/person is doing that it would be nice to catch this instead of ignoring it. WDYT?",
       "parentUuid": "619090e1_1629fb14",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 7
+      },
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39cab7c7_1487131a",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-09T21:26:38Z",
+      "side": 1,
+      "message": "panicking is not an amazing behavior, but it prevents us from being locked in to a really horrible API where we have to treat `-local -dev` as okay and a synonym for `-local`. I support this. +1 and Done.",
+      "parentUuid": "50508380_2f465a7b",
       "range": {
         "startLine": 41,
         "startChar": 3,
