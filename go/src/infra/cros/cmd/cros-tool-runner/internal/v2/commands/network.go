@@ -16,6 +16,7 @@ type NetworkCreate struct {
 
 func (c *NetworkCreate) Execute(ctx context.Context) (string, string, error) {
 	args := []string{"network", "create", c.Name}
+	args = append(args, "-o", "com.docker.network.driver.mtu=1450")
 	return execute(ctx, dockerCmd, args)
 }
 

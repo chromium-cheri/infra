@@ -7,6 +7,7 @@ package commands
 import (
 	"context"
 	"errors"
+	"strings"
 	"time"
 
 	"github.com/gofrs/flock"
@@ -25,6 +26,18 @@ func (c *DockerRun) compose() ([]string, error) {
 		return nil, errors.New("ContainerImage is mandatory")
 	}
 	args := []string{"run", "-d", "--rm", "--cap-add=NET_RAW"}
+	addExtraArg := false
+	for _, command := range c.StartCommand {
+		if strings.Contains(command, "cros-test") {
+			addExtraArg = true
+		}
+	}
+	if strings.Contains(c.ContainerImage, "foil-test") {
+		addExtraArg = true
+	}
+	if addExtraArg || strings.HasPrefix(c.Name, "cros-test") {
+		args = append(args, "--security-opt", "seccomp=unconfined")
+	}
 	if c.Name != "" {
 		args = append(args, "--name", c.Name)
 	}
