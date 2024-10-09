@@ -16,6 +16,167 @@
       "message": "How did you test this?",
       "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0528ea7_275b57eb",
+        "filename": "go/src/infra/cmd/shivas/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-10-09T15:08:43Z",
+      "side": 1,
+      "message": "Why do this? Why not make test and clean as prerequisite",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 14
+      },
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e17545_1d6b9b89",
+        "filename": "go/src/infra/cmd/shivas/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-10-09T15:08:43Z",
+      "side": 1,
+      "message": "Remove this too?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64acbacb_2a763875",
+        "filename": "go/src/infra/cmd/shivas/dev-shivas",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-10-09T15:08:43Z",
+      "side": 1,
+      "message": "This is not needed?",
+      "range": {
+        "startLine": 6,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466a3fd8_3994257f",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-10-09T15:08:43Z",
+      "side": 1,
+      "message": "Rename or fix and move the comment to Prod method above.",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d8d000f6_8022ad4a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/site/site.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "// Prod is the environment for prod.\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/site/site.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8ccfd4_014f8de1",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-10-09T15:08:43Z",
+      "side": 1,
+      "message": "What happens? If both of these flags are set?",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4d7115fa_0c43cc22",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/site/site.go",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "\tfl.BoolVar(\u0026f.local, \"local\", false, \"Run shivas in local environment.\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
