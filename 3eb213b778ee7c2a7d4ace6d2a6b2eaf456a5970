@@ -3,6 +3,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8454d1d6_ce3ebdda",
+        "filename": "go/src/infra/cros/satlab/common/services/ufs/ufs_client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-09T19:44:41Z",
+      "side": 1,
+      "message": "Note that naming the client is a small behavioral change, but I think it\u0027s a good one. This way RPCs to UFS originating in satlab will look different in the logs from ones originating in vanilla shivas.",
+      "fixSuggestions": [
+        {
+          "fixId": "13a09b9e_77ab34ab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/common/services/ufs/ufs_client.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "const client \u003d \"satlab-cli\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3eb213b778ee7c2a7d4ace6d2a6b2eaf456a5970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c806c6e6_8c162e7e",
         "filename": "go/src/infra/cros/satlab/common/services/ufs/ufs_client.go",
         "patchSetId": 6
