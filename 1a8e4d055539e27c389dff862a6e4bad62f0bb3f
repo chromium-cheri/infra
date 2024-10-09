@@ -1,0 +1,93 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc54f9f_c9d281ce",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-10-09T22:41:11Z",
+      "side": 1,
+      "message": "Should this be updated?",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "348388fc_ce124980",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/cmd/ufs-service/serverlib/serverlib.go",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright 2020 The Chromium Authors. All rights reserved.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1a8e4d055539e27c389dff862a6e4bad62f0bb3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6024994f_ce1c31a8",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-10-09T22:41:11Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "55eb3a7c_a3514c32",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "1a8e4d055539e27c389dff862a6e4bad62f0bb3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80bf667a_045db123",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-10-09T22:41:11Z",
+      "side": 1,
+      "message": "\u003e var `versionRegex` is unused\n\nPlease fix.",
+      "parentUuid": "97415334_9638c451",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 0
+      },
+      "revId": "1a8e4d055539e27c389dff862a6e4bad62f0bb3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
