@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0238d47d_ecf96f1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-09T19:09:13Z",
+      "side": 1,
+      "message": "locally. I build shivas and poked my local UFS and the dev project and the prod project.",
+      "parentUuid": "58d7885b_06a492d8",
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0528ea7_275b57eb",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-10-09T15:08:43Z",
       "side": 1,
       "message": "Why do this? Why not make test and clean as prerequisite",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 14
+      },
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db263c1f_04998efd",
+        "filename": "go/src/infra/cmd/shivas/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-09T19:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0528ea7_275b57eb",
       "range": {
         "startLine": 4,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79129c7d_1c529abf",
+        "filename": "go/src/infra/cmd/shivas/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-09T19:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4e17545_1d6b9b89",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64acbacb_2a763875",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-10-09T15:08:43Z",
       "side": 1,
       "message": "This is not needed?",
+      "range": {
+        "startLine": 6,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d15b090_f9998212",
+        "filename": "go/src/infra/cmd/shivas/dev-shivas",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-09T19:09:13Z",
+      "side": 1,
+      "message": "Yes it is. without it you run, `shivas \"\" -local\u003dtrue` when you run just `dev-shivas`.",
+      "parentUuid": "64acbacb_2a763875",
       "range": {
         "startLine": 6,
         "startChar": 1,
@@ -138,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "affdb7c7_36c8f4bf",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-09T19:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "466a3fd8_3994257f",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 7
+      },
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b8ccfd4_014f8de1",
@@ -175,6 +289,30 @@
           ]
         }
       ],
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3735384_0b08c6a6",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-09T19:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b8ccfd4_014f8de1",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 60
+      },
       "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
