@@ -16,6 +16,24 @@
       "message": "LGTM\n\nBut should we wait a bit to confirm an ended build can pop the next one to run?",
       "revId": "4470b49ce0f71dcddbd6ca9e4c12e6cb93c622a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e7d4e5_0c5d7b4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-10-09T20:31:29Z",
+      "side": 1,
+      "message": "I tested this with the previous builder. The basic flow seems to work as expected. I needed to increase the duration to test the special cases (increase and reset). However, the reset seems to work since the builderQueue datastore entity was removed after the max_concurrent_builds field was deleted from the config. \n\nWe can still wait to make sure everything works, I\u0027m okay with either.",
+      "parentUuid": "a50ed0a0_445da41e",
+      "revId": "4470b49ce0f71dcddbd6ca9e4c12e6cb93c622a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
