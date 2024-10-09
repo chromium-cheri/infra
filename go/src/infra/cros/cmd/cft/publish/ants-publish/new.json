@@ -1,0 +1,670 @@
+{
+      "buildbucket": {
+            "bbagent_args": {
+                  "build": {
+                        "builder": {
+                              "project": "chromeos",
+                              "bucket": "testplatform.shadow",
+                              "builder": "cros_test_platform"
+                        },
+                        "input": {
+                              "properties": {
+                                    "$chromeos/cros_build_api": {
+                                          "capture_stdout_stderr": true,
+                                          "publish_emerge_stats_to_bq": true
+                                    },
+                                    "$chromeos/cros_test_platform": {
+                                          "version": {
+                                                "cipd_label": "prod"
+                                          }
+                                    },
+                                    "$chromeos/cros_tool_runner": {
+                                          "version": {
+                                                "cipd_label": "prod"
+                                          }
+                                    },
+                                    "$chromeos/ctpv2": {
+                                          "version": {
+                                                "cipd_label": "prod"
+                                          }
+                                    },
+                                    "$chromeos/remoteexec": {
+                                          "enable_logs_upload": true,
+                                          "reproxy_cfg_file": "reproxy.cfg"
+                                    },
+                                    "$recipe_engine/led": {
+                                          "shadowed_bucket": "testplatform"
+                                    },
+                                    "$recipe_engine/resultdb/test_presentation": {
+                                          "column_keys": [
+                                                "v.build_target"
+                                          ],
+                                          "grouping_keys": [
+                                                "v.build_target"
+                                          ]
+                                    },
+                                    "config": {
+                                          "pubsub": {
+                                                "project": "chromeos-test-platform-data",
+                                                "topic": "result_flow_topic_ctp"
+                                          },
+                                          "result_flow_channel": {
+                                                "project": "chromeos-test-platform-data",
+                                                "topic": "result_flow_topic_ctp"
+                                          },
+                                          "skylab_isolate": {},
+                                          "skylab_swarming": {
+                                                "server": "https://chromeos-swarming.appspot.com/"
+                                          },
+                                          "skylab_worker": {
+                                                "log_dog_host": "luci-logdog.appspot.com",
+                                                "luci_project": "chromeos"
+                                          },
+                                          "test_runner": {
+                                                "bb_status_update_channel": {
+                                                      "project": "chromeos-test-platform-data",
+                                                      "topic": "bb_test_runner_prod"
+                                                },
+                                                "buildbucket": {
+                                                      "bucket": "test_runner",
+                                                      "builder": "test_runner",
+                                                      "host": "cr-buildbucket.appspot.com",
+                                                      "project": "chromeos"
+                                                }
+                                          }
+                                    },
+                                    "recipe": "test_platform/cros_test_platform",
+                                    "requests": {
+                                          "brya.adb": {
+                                                "params": {
+                                                      "decorations": {
+                                                            "tags": [
+                                                                  "build:brya-release/R129-15984.0.0",
+                                                                  "label-pool:foilTest",
+                                                                  "ctp-fwd-task-name:brya_adb",
+                                                                  "label-suite:wifi_perf",
+                                                                  "suite:wifi_perf",
+                                                                  "analytics_name:brya_adb",
+                                                                  "branch-trigger:DEV",
+                                                                  "label-board:brya",
+                                                                  "label-model:mithrax"
+                                                            ]
+                                                      },
+                                                      "freeformAttributes": {},
+                                                      "hardwareAttributes": {
+                                                            "model": "mithrax"
+                                                      },
+                                                      "metadata": {
+                                                            "containerMetadataUrl": "gs://chromeos-image-archive/brya-release/R129-15984.0.0/metadata/containers.jsonpb",
+                                                            "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/brya-release/R129-15984.0.0",
+                                                            "testMetadataUrl": "gs://chromeos-image-archive/brya-release/R129-15984.0.0"
+                                                      },
+                                                      "runViaCft": true,
+                                                      "scheduling": {
+                                                            "qsAccount": "unmanaged_p1",
+                                                            "unmanagedPool": "foilTest"
+                                                      },
+                                                      "softwareAttributes": {
+                                                            "buildTarget": {
+                                                                  "name": "brya"
+                                                            }
+                                                      },
+                                                      "softwareDependencies": [
+                                                            {
+                                                                  "chromeosBuild": "brya-release/R129-15984.0.0"
+                                                            },
+                                                            {
+                                                                  "chromeosBuildGcsBucket": "chromeos-image-archive"
+                                                            }
+                                                      ],
+                                                      "translateTrv2Request": true,
+                                                      "userDefinedFilters": [
+                                                            {
+                                                                  "containerInfo": {
+                                                                        "container": {
+                                                                              "repository": {
+                                                                                    "hostname": "us-docker.pkg.dev",
+                                                                                    "project": "cros-registry/test-services"
+                                                                              },
+                                                                              "name": "cros-test-finder",
+                                                                              "digest": "sha256:08f67cac732b45cea7cd774fabee7c0ba49f71a66bdadca6f3ed87333aa7c118"
+                                                                        }
+                                                                  }
+                                                            },
+                                                            {
+                                                                  "containerInfo": {
+                                                                        "container": {
+                                                                              "name": "al-provision-filter"
+                                                                        }
+                                                                  }
+                                                            },
+                                                            {
+                                                                  "containerInfo": {
+                                                                        "container": {
+                                                                              "name": "foil-filter"
+                                                                        }
+                                                                  }
+                                                            },
+                                                            {
+                                                                  "containerInfo": {
+                                                                        "binary_args": [
+                                                                              "-publish-path",
+                                                                              "us-docker.pkg.dev/cros-registry/test-services/ants-publish@sha256:7b2dad55ada613e9862ac2029d896ed74a7eea87ef2985aaa6fdd0659a7d0f31"
+                                                                        ],
+                                                                        "container": {
+                                                                              "repository": {
+                                                                                    "hostname": "us-docker.pkg.dev",
+                                                                                    "project": "cros-registry/test-services"
+                                                                              },
+                                                                              "name": "ants-publish-filter",
+                                                                              "digest": "sha256:b95e023d0b631303c473f95c5bd5ddbbc1e141b47426eaa7810388c584ac8712"
+                                                                        }
+                                                                  }
+                                                            }
+                                                      ],
+                                                      "time": {
+                                                            "maximumDuration": "140400s"
+                                                      }
+                                                },
+                                                "testPlan": {
+                                                      "suite": [
+                                                            {
+                                                                  "name": "AL.dts-test"
+                                                            }
+                                                      ],
+                                                      "tagCriteria": {
+                                                            "tags": [
+                                                                  "suite:dts"
+                                                            ]
+                                                      },
+                                                      "maxInShard": 10
+                                                }
+                                          }
+                                    }
+                              },
+                              "experimental": true,
+                              "experiments": [
+                                    "chromeos.cros_build_api.deployable_chromite",
+                                    "chromeos.cros_infra_config.filtering_enabled",
+                                    "chromeos.cros_infra_config.invocation_artifacts_upload_to_rdb",
+                                    "chromeos.cros_infra_config.optimized_shard_allocation",
+                                    "chromeos.cros_infra_config.suite_execution_limited",
+                                    "chromeos.cros_infra_config.vmlab.launch",
+                                    "luci.buildbucket.agent.cipd_installation",
+                                    "luci.buildbucket.agent.start_build",
+                                    "luci.buildbucket.backend_alt",
+                                    "luci.buildbucket.backend_go",
+                                    "luci.buildbucket.bbagent_getbuild",
+                                    "luci.buildbucket.bq_exporter_go",
+                                    "luci.buildbucket.parent_tracking",
+                                    "luci.buildbucket.use_bbagent",
+                                    "luci.non_production",
+                                    "luci.recipes.use_python3"
+                              ]
+                        },
+                        "infra": {
+                              "buildbucket": {
+                                    "requested_properties": {
+                                          "$chromeos/cros_build_api": {
+                                                "capture_stdout_stderr": true,
+                                                "publish_emerge_stats_to_bq": true
+                                          },
+                                          "$chromeos/cros_test_platform": {
+                                                "version": {
+                                                      "cipd_label": "prod"
+                                                }
+                                          },
+                                          "$chromeos/cros_tool_runner": {
+                                                "version": {
+                                                      "cipd_label": "prod"
+                                                }
+                                          },
+                                          "$chromeos/ctpv2": {
+                                                "version": {
+                                                      "cipd_label": "prod"
+                                                }
+                                          },
+                                          "$chromeos/remoteexec": {
+                                                "enable_logs_upload": true,
+                                                "reproxy_cfg_file": "reproxy.cfg"
+                                          },
+                                          "$recipe_engine/resultdb/test_presentation": {
+                                                "column_keys": [
+                                                      "v.build_target"
+                                                ],
+                                                "grouping_keys": [
+                                                      "v.build_target"
+                                                ]
+                                          },
+                                          "config": {
+                                                "pubsub": {
+                                                      "project": "chromeos-test-platform-data",
+                                                      "topic": "result_flow_topic_ctp"
+                                                },
+                                                "result_flow_channel": {
+                                                      "project": "chromeos-test-platform-data",
+                                                      "topic": "result_flow_topic_ctp"
+                                                },
+                                                "skylab_isolate": {},
+                                                "skylab_swarming": {
+                                                      "server": "https://chromeos-swarming.appspot.com/"
+                                                },
+                                                "skylab_worker": {
+                                                      "log_dog_host": "luci-logdog.appspot.com",
+                                                      "luci_project": "chromeos"
+                                                },
+                                                "test_runner": {
+                                                      "bb_status_update_channel": {
+                                                            "project": "chromeos-test-platform-data",
+                                                            "topic": "bb_test_runner_prod"
+                                                      },
+                                                      "buildbucket": {
+                                                            "bucket": "test_runner",
+                                                            "builder": "test_runner",
+                                                            "host": "cr-buildbucket.appspot.com",
+                                                            "project": "chromeos"
+                                                      }
+                                                }
+                                          },
+                                          "recipe": "test_platform/cros_test_platform",
+                                          "requests": {}
+                                    },
+                                    "hostname": "cr-buildbucket.appspot.com",
+                                    "experiment_reasons": {
+                                          "chromeos.cros_build_api.deployable_chromite": "EXPERIMENT_REASON_BUILDER_CONFIG",
+                                          "chromeos.cros_infra_config.filtering_enabled": "EXPERIMENT_REASON_BUILDER_CONFIG",
+                                          "chromeos.cros_infra_config.invocation_artifacts_upload_to_rdb": "EXPERIMENT_REASON_BUILDER_CONFIG",
+                                          "chromeos.cros_infra_config.optimized_shard_allocation": "EXPERIMENT_REASON_BUILDER_CONFIG",
+                                          "chromeos.cros_infra_config.suite_execution_limited": "EXPERIMENT_REASON_BUILDER_CONFIG",
+                                          "chromeos.cros_infra_config.vmlab.launch": "EXPERIMENT_REASON_BUILDER_CONFIG",
+                                          "luci.best_effort_platform": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+                                          "luci.buildbucket.agent.cipd_installation": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+                                          "luci.buildbucket.agent.start_build": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+                                          "luci.buildbucket.backend_alt": "EXPERIMENT_REASON_BUILDER_CONFIG",
+                                          "luci.buildbucket.backend_go": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+                                          "luci.buildbucket.bbagent_getbuild": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+                                          "luci.buildbucket.bq_exporter_go": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+                                          "luci.buildbucket.canary_software": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+                                          "luci.buildbucket.parent_tracking": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+                                          "luci.buildbucket.use_bbagent": "EXPERIMENT_REASON_BUILDER_CONFIG",
+                                          "luci.buildbucket.use_bbagent_race": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+                                          "luci.non_production": "EXPERIMENT_REASON_REQUESTED",
+                                          "luci.recipes.use_python3": "EXPERIMENT_REASON_BUILDER_CONFIG"
+                                    },
+                                    "agent": {
+                                          "input": {
+                                                "data": {
+                                                      "bbagent_utility_packages": {
+                                                            "cipd": {
+                                                                  "server": "chrome-infra-packages.appspot.com",
+                                                                  "specs": [
+                                                                        {
+                                                                              "package": "infra/tools/luci/cas/${platform}",
+                                                                              "version": "git_revision:2aba496613f92a5b06d577f82b5d028225d3d577"
+                                                                        }
+                                                                  ]
+                                                            },
+                                                            "on_path": [
+                                                                  "bbagent_utility_packages",
+                                                                  "bbagent_utility_packages/bin"
+                                                            ]
+                                                      },
+                                                      "cipd_bin_packages": {
+                                                            "cipd": {
+                                                                  "server": "chrome-infra-packages.appspot.com",
+                                                                  "specs": [
+                                                                        {
+                                                                              "package": "infra/3pp/tools/git/${platform}",
+                                                                              "version": "version:2@2.42.0.chromium.11"
+                                                                        },
+                                                                        {
+                                                                              "package": "infra/tools/git/${platform}",
+                                                                              "version": "git_revision:2aba496613f92a5b06d577f82b5d028225d3d577"
+                                                                        },
+                                                                        {
+                                                                              "package": "infra/tools/luci/git-credential-luci/${platform}",
+                                                                              "version": "git_revision:2aba496613f92a5b06d577f82b5d028225d3d577"
+                                                                        },
+                                                                        {
+                                                                              "package": "infra/tools/luci/docker-credential-luci/${platform}",
+                                                                              "version": "git_revision:2aba496613f92a5b06d577f82b5d028225d3d577"
+                                                                        },
+                                                                        {
+                                                                              "package": "infra/tools/luci/vpython3/${platform}",
+                                                                              "version": "git_revision:4967d21f2b92546ac3747086cdcbb046b6db52fb"
+                                                                        },
+                                                                        {
+                                                                              "package": "infra/tools/luci/lucicfg/${platform}",
+                                                                              "version": "git_revision:156ef58d675d5d8db58cce7012bf3cdf8cca1054"
+                                                                        },
+                                                                        {
+                                                                              "package": "infra/tools/luci-auth/${platform}",
+                                                                              "version": "git_revision:2aba496613f92a5b06d577f82b5d028225d3d577"
+                                                                        },
+                                                                        {
+                                                                              "package": "infra/tools/bb/${platform}",
+                                                                              "version": "git_revision:2aba496613f92a5b06d577f82b5d028225d3d577"
+                                                                        },
+                                                                        {
+                                                                              "package": "infra/tools/cloudtail/${platform}",
+                                                                              "version": "git_revision:2aba496613f92a5b06d577f82b5d028225d3d577"
+                                                                        },
+                                                                        {
+                                                                              "package": "infra/tools/prpc/${platform}",
+                                                                              "version": "git_revision:2aba496613f92a5b06d577f82b5d028225d3d577"
+                                                                        },
+                                                                        {
+                                                                              "package": "infra/tools/rdb/${platform}",
+                                                                              "version": "git_revision:27814fc36c0d2db377f07fc2012f5dd29ee1116b"
+                                                                        },
+                                                                        {
+                                                                              "package": "infra/tools/luci/led/${platform}",
+                                                                              "version": "git_revision:811f963c20b777889aa015f74352126ab3dfe06b"
+                                                                        }
+                                                                  ]
+                                                            },
+                                                            "on_path": [
+                                                                  "cipd_bin_packages",
+                                                                  "cipd_bin_packages/bin"
+                                                            ]
+                                                      },
+                                                      "cipd_bin_packages/cpython3": {
+                                                            "cipd": {
+                                                                  "server": "chrome-infra-packages.appspot.com",
+                                                                  "specs": [
+                                                                        {
+                                                                              "package": "infra/3pp/tools/cpython3/${platform}",
+                                                                              "version": "version:2@3.8.10.chromium.34"
+                                                                        }
+                                                                  ]
+                                                            },
+                                                            "on_path": [
+                                                                  "cipd_bin_packages/cpython3",
+                                                                  "cipd_bin_packages/cpython3/bin"
+                                                            ]
+                                                      },
+                                                      "kitchen-checkout": {
+                                                            "cipd": {
+                                                                  "server": "chrome-infra-packages.appspot.com",
+                                                                  "specs": [
+                                                                        {
+                                                                              "package": "infra/recipe_bundles/chromium.googlesource.com/chromiumos/infra/recipes",
+                                                                              "version": "ctp-prod"
+                                                                        }
+                                                                  ]
+                                                            }
+                                                      }
+                                                },
+                                                "cipd_source": {
+                                                      "cipd": {
+                                                            "cipd": {
+                                                                  "server": "chrome-infra-packages.appspot.com",
+                                                                  "specs": [
+                                                                        {
+                                                                              "package": "infra/tools/cipd/${platform}",
+                                                                              "version": "git_revision:215bc891d3d06dd49b11109abc9319a38aa66f0a"
+                                                                        }
+                                                                  ]
+                                                            },
+                                                            "on_path": [
+                                                                  "cipd",
+                                                                  "cipd/bin"
+                                                            ]
+                                                      }
+                                                }
+                                          },
+                                          "source": {
+                                                "cipd": {
+                                                      "package": "infra/tools/luci/bbagent/${platform}",
+                                                      "version": "git_revision:2aba496613f92a5b06d577f82b5d028225d3d577",
+                                                      "server": "chrome-infra-packages.appspot.com"
+                                                }
+                                          },
+                                          "purposes": {
+                                                "bbagent_utility_packages": "PURPOSE_BBAGENT_UTILITY",
+                                                "kitchen-checkout": "PURPOSE_EXE_PAYLOAD"
+                                          },
+                                          "cipd_client_cache": {
+                                                "name": "cipd_client_f970720a374db65e431d9836bdd8bc091f12dd8c12a454b5a67f5b163006301e",
+                                                "path": "cipd_client"
+                                          },
+                                          "cipd_packages_cache": {
+                                                "name": "cipd_cache_78e67f93399b213ea20dcd6203837d54f5d4c11cacfe5aa036a8002aeb9715b0",
+                                                "path": "cipd_cache"
+                                          }
+                                    },
+                                    "known_public_gerrit_hosts": [
+                                          "android.googlesource.com",
+                                          "aomedia.googlesource.com",
+                                          "boringssl.googlesource.com",
+                                          "chromium.googlesource.com",
+                                          "dart.googlesource.com",
+                                          "dawn.googlesource.com",
+                                          "fuchsia.googlesource.com",
+                                          "gn.googlesource.com",
+                                          "go.googlesource.com",
+                                          "llvm.googlesource.com",
+                                          "pdfium.googlesource.com",
+                                          "quiche.googlesource.com",
+                                          "skia.googlesource.com",
+                                          "swiftshader.googlesource.com",
+                                          "webrtc.googlesource.com"
+                                    ]
+                              },
+                              "logdog": {
+                                    "hostname": "logs.chromium.org",
+                                    "project": "chromeos"
+                              },
+                              "resultdb": {
+                                    "hostname": "results.api.cr.dev",
+                                    "enable": true
+                              },
+                              "bbagent": {
+                                    "payload_path": "kitchen-checkout",
+                                    "cache_dir": "cache"
+                              },
+                              "backend": {
+                                    "config": {
+                                          "agent_binary_cipd_filename": "bbagent${EXECUTABLE_SUFFIX}",
+                                          "agent_binary_cipd_pkg": "infra/tools/luci/bbagent/${platform}",
+                                          "agent_binary_cipd_server": "chrome-infra-packages.appspot.com",
+                                          "agent_binary_cipd_vers": "git_revision:2aba496613f92a5b06d577f82b5d028225d3d577",
+                                          "priority": 40,
+                                          "service_account": "chromeos-test-infra-prod@chromeos-bot.iam.gserviceaccount.com"
+                                    },
+                                    "task": {
+                                          "id": {
+                                                "target": "swarming://chromeos-swarming"
+                                          }
+                                    },
+                                    "caches": [
+                                          {
+                                                "name": "builder",
+                                                "path": "builder"
+                                          },
+                                          {
+                                                "name": "git",
+                                                "path": "git"
+                                          },
+                                          {
+                                                "name": "vpython",
+                                                "path": "vpython",
+                                                "env_var": "VPYTHON_VIRTUALENV_ROOT"
+                                          }
+                                    ],
+                                    "task_dimensions": [
+                                          {
+                                                "key": "pool",
+                                                "value": "ChromeOSTestPlatform"
+                                          },
+                                          {
+                                                "key": "role",
+                                                "value": "crostfe"
+                                          }
+                                    ],
+                                    "hostname": "chromeos-swarming.appspot.com"
+                              },
+                              "led": {
+                                    "shadowed_bucket": "testplatform"
+                              }
+                        },
+                        "tags": [
+                              {
+                                    "key": "build-id",
+                                    "value": "17485703704395970782"
+                              },
+                              {
+                                    "key": "builder",
+                                    "value": "cros_test_platform"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "9c1d2063-ae1c-4b92-9e9f-c6d4982bf049"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "50cd9851-63bd-4f35-b4c9-2241eff8c4f9"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "0c934d26-092e-455a-a45f-8010eaa77698"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "a80accc0-8def-40de-a7c7-34390433f4df"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "362d1c34-e145-4ac4-b9f0-a75e8746648e"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "379a333b-4520-4341-b828-c40337c12957"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "3975b1e2-5e4c-478e-bc59-6fcaa8e1f014"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "acf16af3-0d7e-4ace-8ec8-a4b6d6647971"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "51b4c752-b667-4caa-8bd5-34011e31197d"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "5fc97f39-be05-44a0-9400-a70c95b240d8"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "69e19b56-9ed1-4e81-843d-e8dc423faeda"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "7d6bdb34-60e2-445d-9a74-ac783f8d8202"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "843e3cb5-422c-4248-b131-feb8df1a068f"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "b0f9ca14-b4c9-4f90-9d8c-5d38ceb4bf4b"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "027724d8-ea80-4ab2-887b-a0ce9d847789"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "a48e8d49-10b6-4a73-851e-b541bd4c9316"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "0e6b28e8-02fa-4597-a93b-e957d7ab999c"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "08a94fce-c7a1-41eb-8c11-784b1a4e2ca3"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "918c5349-31aa-4841-9c53-f88aba126701"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "b704fe74-e740-4db8-9fb7-bbd0e451042d"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "b7cb48a0-fea3-40df-ae8d-cd5975ff8b07"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "c206ea1f-9c49-4162-9603-a9c92f912d08"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "d5e1892c-85fd-4844-9047-564239b06822"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "e8990f5b-e737-4b30-871c-8704c7fed0d1"
+                              },
+                              {
+                                    "key": "event-id",
+                                    "value": "f8e029c0-6ac9-4dcf-8dad-9966913fb275"
+                              },
+                              {
+                                    "key": "kron-run",
+                                    "value": "707cc408-b0d4-4b05-96ce-f01912a44fac"
+                              },
+                              {
+                                    "key": "label-image",
+                                    "value": "dedede-release/R129-15984.0.0"
+                              },
+                              {
+                                    "key": "label-suite",
+                                    "value": "wifi_perf"
+                              },
+                              {
+                                    "key": "led-job-name",
+                                    "value": "get-build 8742722959184172113"
+                              },
+                              {
+                                    "key": "suite",
+                                    "value": "wifi_perf"
+                              },
+                              {
+                                    "key": "suite-scheduler-config",
+                                    "value": "kernel_wifi_performance__wificell_perf__wifi_perf__tfc__new_build"
+                              },
+                              {
+                                    "key": "user_agent",
+                                    "value": "kron"
+                              },
+                              {
+                                    "key": "user_agent",
+                                    "value": "led"
+                              }
+                        ],
+                        "exe": {
+                              "cipd_package": "infra/recipe_bundles/chromium.googlesource.com/chromiumos/infra/recipes",
+                              "cipd_version": "ctp-prod",
+                              "cmd": [
+                                    "luciexe"
+                              ]
+                        },
+                        "scheduling_timeout": "21600s",
+                        "execution_timeout": "144000s",
+                        "grace_period": "30s",
+                        "retriable": "NO"
+                  }
+            },
+            "name": "get-build 8742722959184172113",
+            "final_build_proto_path": "build.proto.json",
+            "real_build": true
+      }
+}
