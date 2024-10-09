@@ -251,6 +251,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52cf1fae_fccbfa5a",
+        "filename": "go/src/infra/cmd/shivas/dev-shivas",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-10-09T20:56:48Z",
+      "side": 1,
+      "message": "SGTM Lets get rid of it",
+      "parentUuid": "338f37c8_933e9ef1",
+      "range": {
+        "startLine": 6,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "466a3fd8_3994257f",
         "filename": "go/src/infra/cmd/shivas/site/site.go",
         "patchSetId": 4
