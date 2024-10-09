@@ -2,11 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package spec
+package loader
 
 import (
 	"context"
 	"errors"
+	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -22,16 +23,18 @@ import (
 	"go.chromium.org/luci/common/system/filesystem"
 	"go.chromium.org/luci/common/testing/assertions"
 
+	"infra/tools/pkgbuild/pkg/spec"
+	"infra/tools/pkgbuild/pkg/spec/source"
 	"infra/tools/pkgbuild/pkg/stdenv"
 )
 
 func TestCreateParser(t *testing.T) {
 	Convey("singe create", t, func() {
-		p, err := newCreateParser("linux-amd64", []*Spec_Create{
+		p, err := newCreateParser("linux-amd64", []*spec.Spec_Create{
 			{
-				Source: &Spec_Create_Source{
-					Method: &Spec_Create_Source_Url{
-						Url: &UrlSource{
+				Source: &spec.Spec_Create_Source{
+					Method: &spec.Spec_Create_Source_Url{
+						Url: &spec.UrlSource{
 							DownloadUrl: "https://zlib.net/fossils/zlib-1.2.12.tar.gz",
 							Version:     "1.2.12",
 						},
@@ -39,14 +42,14 @@ func TestCreateParser(t *testing.T) {
 					UnpackArchive:  true,
 					CpeBaseAddress: "cpe:/a:zlib:zlib",
 				},
-				Build: &Spec_Create_Build{},
+				Build: &spec.Spec_Create_Build{},
 			},
 		})
 		So(err, ShouldBeNil)
-		So(p.create, assertions.ShouldResembleProto, &Spec_Create{
-			Source: &Spec_Create_Source{
-				Method: &Spec_Create_Source_Url{
-					Url: &UrlSource{
+		So(p.create, assertions.ShouldResembleProto, &spec.Spec_Create{
+			Source: &spec.Spec_Create_Source{
+				Method: &spec.Spec_Create_Source_Url{
+					Url: &spec.UrlSource{
 						DownloadUrl: "https://zlib.net/fossils/zlib-1.2.12.tar.gz",
 						Version:     "1.2.12",
 					},
@@ -54,27 +57,27 @@ func TestCreateParser(t *testing.T) {
 				UnpackArchive:  true,
 				CpeBaseAddress: "cpe:/a:zlib:zlib",
 			},
-			Build: &Spec_Create_Build{},
+			Build: &spec.Spec_Create_Build{},
 		})
 	})
 
 	Convey("multiple create", t, func() {
-		p, err := newCreateParser("linux-amd64", []*Spec_Create{
+		p, err := newCreateParser("linux-amd64", []*spec.Spec_Create{
 			{
-				Source: &Spec_Create_Source{
-					Method: &Spec_Create_Source_Url{
-						Url: &UrlSource{
+				Source: &spec.Spec_Create_Source{
+					Method: &spec.Spec_Create_Source_Url{
+						Url: &spec.UrlSource{
 							DownloadUrl: "https://zlib.net/fossils/zlib-1.2.12.tar.gz",
 						},
 					},
 					UnpackArchive: true,
 				},
-				Build: &Spec_Create_Build{},
+				Build: &spec.Spec_Create_Build{},
 			},
 			{
-				Source: &Spec_Create_Source{
-					Method: &Spec_Create_Source_Url{
-						Url: &UrlSource{
+				Source: &spec.Spec_Create_Source{
+					Method: &spec.Spec_Create_Source_Url{
+						Url: &spec.UrlSource{
 							Version: "1.2.12",
 						},
 					},
@@ -83,10 +86,10 @@ func TestCreateParser(t *testing.T) {
 			},
 		})
 		So(err, ShouldBeNil)
-		So(p.create, assertions.ShouldResembleProto, &Spec_Create{
-			Source: &Spec_Create_Source{
-				Method: &Spec_Create_Source_Url{
-					Url: &UrlSource{
+		So(p.create, assertions.ShouldResembleProto, &spec.Spec_Create{
+			Source: &spec.Spec_Create_Source{
+				Method: &spec.Spec_Create_Source_Url{
+					Url: &spec.UrlSource{
 						DownloadUrl: "https://zlib.net/fossils/zlib-1.2.12.tar.gz",
 						Version:     "1.2.12",
 					},
@@ -94,17 +97,17 @@ func TestCreateParser(t *testing.T) {
 				UnpackArchive:  true,
 				CpeBaseAddress: "cpe:/a:zlib:zlib",
 			},
-			Build: &Spec_Create_Build{},
+			Build: &spec.Spec_Create_Build{},
 		})
 	})
 
 	Convey("match platform", t, func() {
-		p, err := newCreateParser("linux-amd64", []*Spec_Create{
+		p, err := newCreateParser("linux-amd64", []*spec.Spec_Create{
 			{
 				PlatformRe: "linux-.*",
-				Source: &Spec_Create_Source{
-					Method: &Spec_Create_Source_Url{
-						Url: &UrlSource{
+				Source: &spec.Spec_Create_Source{
+					Method: &spec.Spec_Create_Source_Url{
+						Url: &spec.UrlSource{
 							DownloadUrl: "https://zlib.net/fossils/zlib-1.2.12.tar.gz",
 							Version:     "1.2.12",
 						},
@@ -112,7 +115,7 @@ func TestCreateParser(t *testing.T) {
 					UnpackArchive:  true,
 					CpeBaseAddress: "cpe:/a:zlib:zlib",
 				},
-				Build: &Spec_Create_Build{},
+				Build: &spec.Spec_Create_Build{},
 			},
 			{
 				PlatformRe:  "unknown-.*",
@@ -120,10 +123,10 @@ func TestCreateParser(t *testing.T) {
 			},
 		})
 		So(err, ShouldBeNil)
-		So(p.create, assertions.ShouldResembleProto, &Spec_Create{
-			Source: &Spec_Create_Source{
-				Method: &Spec_Create_Source_Url{
-					Url: &UrlSource{
+		So(p.create, assertions.ShouldResembleProto, &spec.Spec_Create{
+			Source: &spec.Spec_Create_Source{
+				Method: &spec.Spec_Create_Source_Url{
+					Url: &spec.UrlSource{
 						DownloadUrl: "https://zlib.net/fossils/zlib-1.2.12.tar.gz",
 						Version:     "1.2.12",
 					},
@@ -131,19 +134,19 @@ func TestCreateParser(t *testing.T) {
 				UnpackArchive:  true,
 				CpeBaseAddress: "cpe:/a:zlib:zlib",
 			},
-			Build: &Spec_Create_Build{},
+			Build: &spec.Spec_Create_Build{},
 		})
 	})
 
 	Convey("unsupported platform explicit", t, func() {
-		_, err := newCreateParser("linux-amd64", []*Spec_Create{
+		_, err := newCreateParser("linux-amd64", []*spec.Spec_Create{
 			{
 				Unsupported: true,
 			},
 			{
-				Source: &Spec_Create_Source{
-					Method: &Spec_Create_Source_Url{
-						Url: &UrlSource{
+				Source: &spec.Spec_Create_Source{
+					Method: &spec.Spec_Create_Source_Url{
+						Url: &spec.UrlSource{
 							DownloadUrl: "https://zlib.net/fossils/zlib-1.2.12.tar.gz",
 							Version:     "1.2.12",
 						},
@@ -151,19 +154,19 @@ func TestCreateParser(t *testing.T) {
 					UnpackArchive:  true,
 					CpeBaseAddress: "cpe:/a:zlib:zlib",
 				},
-				Build: &Spec_Create_Build{},
+				Build: &spec.Spec_Create_Build{},
 			},
 		})
-		So(err, ShouldEqual, ErrPackageNotAvailable)
+		So(err, ShouldEqual, spec.ErrPackageNotAvailable)
 	})
 
 	Convey("unsupported platform implicit", t, func() {
-		_, err := newCreateParser("linux-amd64", []*Spec_Create{
+		_, err := newCreateParser("linux-amd64", []*spec.Spec_Create{
 			{
 				PlatformRe: "unknown-.*",
-				Source: &Spec_Create_Source{
-					Method: &Spec_Create_Source_Url{
-						Url: &UrlSource{
+				Source: &spec.Spec_Create_Source{
+					Method: &spec.Spec_Create_Source_Url{
+						Url: &spec.UrlSource{
 							DownloadUrl: "https://zlib.net/fossils/zlib-1.2.12.tar.gz",
 							Version:     "1.2.12",
 						},
@@ -171,18 +174,18 @@ func TestCreateParser(t *testing.T) {
 					UnpackArchive:  true,
 					CpeBaseAddress: "cpe:/a:zlib:zlib",
 				},
-				Build: &Spec_Create_Build{},
+				Build: &spec.Spec_Create_Build{},
 			},
 		})
-		So(err, ShouldEqual, ErrPackageNotAvailable)
+		So(err, ShouldEqual, spec.ErrPackageNotAvailable)
 	})
 
 	Convey("merge values", t, func() {
-		p, err := newCreateParser("linux-amd64", []*Spec_Create{
+		p, err := newCreateParser("linux-amd64", []*spec.Spec_Create{
 			{
-				Source: &Spec_Create_Source{
-					Method: &Spec_Create_Source_Url{
-						Url: &UrlSource{
+				Source: &spec.Spec_Create_Source{
+					Method: &spec.Spec_Create_Source_Url{
+						Url: &spec.UrlSource{
 							DownloadUrl: "https://zlib.net/fossils/zlib-1.2.12.tar.gz",
 							Version:     "1.2.12",
 						},
@@ -191,20 +194,20 @@ func TestCreateParser(t *testing.T) {
 					PatchDir:       []string{"patches1", "patches2"},
 					CpeBaseAddress: "cpe:/a:zlib:zlib",
 				},
-				Build: &Spec_Create_Build{},
+				Build: &spec.Spec_Create_Build{},
 			},
 			{
-				Source: &Spec_Create_Source{
+				Source: &spec.Spec_Create_Source{
 					PatchDir:       []string{"patches1"},
 					CpeBaseAddress: "cpe:/a:zlib:zlib1",
 				},
 			},
 		})
 		So(err, ShouldBeNil)
-		So(p.create, assertions.ShouldResembleProto, &Spec_Create{
-			Source: &Spec_Create_Source{
-				Method: &Spec_Create_Source_Url{
-					Url: &UrlSource{
+		So(p.create, assertions.ShouldResembleProto, &spec.Spec_Create{
+			Source: &spec.Spec_Create_Source{
+				Method: &spec.Spec_Create_Source_Url{
+					Url: &spec.UrlSource{
 						DownloadUrl: "https://zlib.net/fossils/zlib-1.2.12.tar.gz",
 						Version:     "1.2.12",
 					},
@@ -213,21 +216,34 @@ func TestCreateParser(t *testing.T) {
 				PatchDir:       []string{"patches1"},
 				CpeBaseAddress: "cpe:/a:zlib:zlib1",
 			},
-			Build: &Spec_Create_Build{},
+			Build: &spec.Spec_Create_Build{},
 		})
 	})
 }
 
 func TestParseSource(t *testing.T) {
+	parseSource := func(def *PackageDef) *createParser {
+		ctx := context.Background()
+
+		r := &MockSourceResolver{}
+		sinfo, err := r.Resolve(ctx, "linux-amd64", "", def.Spec.Create[0].Source)
+		So(err, ShouldBeNil)
+		p, err := newCreateParser("linux-amd64", def.Spec.Create)
+		So(err, ShouldBeNil)
+		err = p.ParseSource(def, sinfo, "pkg_prefix/src_prefix")
+		So(err, ShouldBeNil)
+		return p
+	}
+
 	Convey("url", t, func() {
 		def := &PackageDef{
 			packageName: "pkg_name",
-			Spec: &Spec{
-				Create: []*Spec_Create{
+			Spec: &spec.Spec{
+				Create: []*spec.Spec_Create{
 					{
-						Source: &Spec_Create_Source{
-							Method: &Spec_Create_Source_Url{
-								Url: &UrlSource{
+						Source: &spec.Spec_Create_Source{
+							Method: &spec.Spec_Create_Source_Url{
+								Url: &spec.UrlSource{
 									DownloadUrl: "https://zlib.net/fossils/zlib-1.2.12.tar.gz",
 									Version:     "1.2.12",
 								},
@@ -235,20 +251,17 @@ func TestParseSource(t *testing.T) {
 							UnpackArchive:  true,
 							CpeBaseAddress: "cpe:/a:zlib:zlib",
 						},
-						Build: &Spec_Create_Build{},
+						Build: &spec.Spec_Create_Build{},
 					},
 				},
 			},
 		}
-		p, err := newCreateParser("linux-amd64", def.Spec.Create)
-		So(err, ShouldBeNil)
-		err = p.ParseSource(def, "pkg_prefix", "src_prefix", "linux-amd64", &MockSourceResolver{})
-		So(err, ShouldBeNil)
+		p := parseSource(def)
 		So(p.Source, ShouldEqual, &stdenv.SourceURLs{
 			URLs: []stdenv.SourceURL{
 				{URL: "https://zlib.net/fossils/zlib-1.2.12.tar.gz", Filename: "raw_source_0.tar.gz"},
 			},
-			CIPDName: "pkg_prefix/src_prefix/url/pkg_name/linux-amd64",
+			CIPDName: "pkg_prefix/src_prefix/http/pkg_name",
 			Version:  "3@1.2.12",
 		})
 		So(p.Enviroments.Get("_3PP_UNPACK_ARCHIVE"), ShouldEqual, "1")
@@ -256,26 +269,23 @@ func TestParseSource(t *testing.T) {
 	Convey("git", t, func() {
 		def := &PackageDef{
 			packageName: "pkg_name",
-			Spec: &Spec{
-				Create: []*Spec_Create{
+			Spec: &spec.Spec{
+				Create: []*spec.Spec_Create{
 					{
-						Source: &Spec_Create_Source{
-							Method: &Spec_Create_Source_Git{
-								Git: &GitSource{
+						Source: &spec.Spec_Create_Source{
+							Method: &spec.Spec_Create_Source_Git{
+								Git: &spec.GitSource{
 									Repo:       "https://chromium.googlesource.com/external/github.com/ninja-build/Ninja",
 									TagPattern: "v%s",
 								},
 							},
 						},
-						Build: &Spec_Create_Build{},
+						Build: &spec.Spec_Create_Build{},
 					},
 				},
 			},
 		}
-		p, err := newCreateParser("linux-amd64", def.Spec.Create)
-		So(err, ShouldBeNil)
-		err = p.ParseSource(def, "pkg_prefix", "src_prefix", "linux-amd64", &MockSourceResolver{})
-		So(err, ShouldBeNil)
+		p := parseSource(def)
 		So(p.Source, ShouldEqual, &stdenv.SourceGit{
 			URL: "https://chromium.googlesource.com/external/github.com/ninja-build/Ninja",
 			Ref: "commit",
@@ -287,58 +297,52 @@ func TestParseSource(t *testing.T) {
 	Convey("script", t, func() {
 		def := &PackageDef{
 			packageName: "pkg_name",
-			Spec: &Spec{
-				Create: []*Spec_Create{
+			Spec: &spec.Spec{
+				Create: []*spec.Spec_Create{
 					{
-						Source: &Spec_Create_Source{
-							Method: &Spec_Create_Source_Script{
-								Script: &ScriptSource{
+						Source: &spec.Spec_Create_Source{
+							Method: &spec.Spec_Create_Source_Script{
+								Script: &spec.ScriptSource{
 									Name: []string{"fetch.py"},
 								},
 							},
 						},
-						Build: &Spec_Create_Build{},
+						Build: &spec.Spec_Create_Build{},
 					},
 				},
 			},
 		}
-		p, err := newCreateParser("linux-amd64", def.Spec.Create)
-		So(err, ShouldBeNil)
-		err = p.ParseSource(def, "pkg_prefix", "src_prefix", "linux-amd64", &MockSourceResolver{})
-		So(err, ShouldBeNil)
+		p := parseSource(def)
 		So(p.Source, ShouldEqual, &stdenv.SourceURLs{
 			URLs: []stdenv.SourceURL{
 				{URL: "url1", Filename: "name1"},
 				{URL: "url2", Filename: "name2"},
 			},
-			CIPDName: "pkg_prefix/src_prefix/script/pkg_name/linux-amd64",
+			CIPDName: "pkg_prefix/src_prefix/http/pkg_name",
 			Version:  "3@script-version",
 		})
 	})
 	Convey("version", t, func() {
 		def := &PackageDef{
 			packageName: "pkg_name",
-			Spec: &Spec{
-				Create: []*Spec_Create{
+			Spec: &spec.Spec{
+				Create: []*spec.Spec_Create{
 					{
-						Source: &Spec_Create_Source{
-							Method: &Spec_Create_Source_Url{
-								Url: &UrlSource{
+						Source: &spec.Spec_Create_Source{
+							Method: &spec.Spec_Create_Source_Url{
+								Url: &spec.UrlSource{
 									DownloadUrl: "https://zlib.net/fossils/zlib-1.2.12.tar.gz",
 									Version:     "1.2.12",
 								},
 							},
 							PatchVersion: "chromium.1",
 						},
-						Build: &Spec_Create_Build{},
+						Build: &spec.Spec_Create_Build{},
 					},
 				},
 			},
 		}
-		p, err := newCreateParser("linux-amd64", def.Spec.Create)
-		So(err, ShouldBeNil)
-		err = p.ParseSource(def, "pkg_prefix", "src_prefix", "linux-amd64", &MockSourceResolver{})
-		So(err, ShouldBeNil)
+		p := parseSource(def)
 		So(p.SourceVersion, ShouldEqual, "1.2.12")
 		So(p.PatchVersion, ShouldEqual, "chromium.1")
 		So(p.CIPDVersion(), ShouldEqual, "3@1.2.12.chromium.1")
@@ -347,26 +351,42 @@ func TestParseSource(t *testing.T) {
 
 type MockSourceResolver struct{}
 
-func (*MockSourceResolver) ResolveGitSource(git *GitSource) (GitSourceInfo, error) {
-	return GitSourceInfo{
-		Tag:    "git-tag",
-		Commit: "commit",
-	}, nil
-}
-func (*MockSourceResolver) ResolveScriptSource(cipdHostPlatform, dir string, script *ScriptSource) (ScriptSourceInfo, error) {
-	return ScriptSourceInfo{
-		Version: "script-version",
-		URL:     []string{"url1", "url2"},
-		Name:    []string{"name1", "name2"},
-	}, nil
-}
-
-func MockSpecLoaderConfig() *SpecLoaderConfig {
-	return &SpecLoaderConfig{
-		CIPDPackagePrefix:     "mock",
-		CIPDSourceCachePrefix: "sources",
-		SourceResolver:        &MockSourceResolver{},
+func (*MockSourceResolver) Resolve(_ context.Context, plat, dir string, src *spec.Spec_Create_Source) (*source.SourceInfo, error) {
+	switch src.Method.(type) {
+	case *spec.Spec_Create_Source_Git:
+		git := src.GetGit()
+		return &source.SourceInfo{
+			Version: "git-tag",
+			Source: &source.SourceInfo_Git_{
+				Git: &source.SourceInfo_Git{
+					Url:    git.Repo,
+					Commit: "commit",
+				},
+			},
+		}, nil
+	case *spec.Spec_Create_Source_Script:
+		return &source.SourceInfo{
+			Version: "script-version",
+			Source: &source.SourceInfo_Http{
+				Http: &source.SourceInfo_HTTP{
+					Url:  []string{"url1", "url2"},
+					Name: []string{"name1", "name2"},
+				},
+			},
+		}, nil
+	case *spec.Spec_Create_Source_Url:
+		u := src.GetUrl()
+		return &source.SourceInfo{
+			Version: u.Version,
+			Source: &source.SourceInfo_Http{
+				Http: &source.SourceInfo_HTTP{
+					Url: []string{u.DownloadUrl},
+					Ext: u.Extension,
+				},
+			},
+		}, nil
 	}
+	return nil, fmt.Errorf("unkown source type")
 }
 
 func TestFindPatch(t *testing.T) {
@@ -384,12 +404,12 @@ func TestFindPatch(t *testing.T) {
 	}
 
 	Convey("single dir", t, func() {
-		p, err := newCreateParser("linux-amd64", []*Spec_Create{
+		p, err := newCreateParser("linux-amd64", []*spec.Spec_Create{
 			{
-				Source: &Spec_Create_Source{
+				Source: &spec.Spec_Create_Source{
 					PatchDir: []string{"patches1"},
 				},
-				Build: &Spec_Create_Build{},
+				Build: &spec.Spec_Create_Build{},
 			},
 		})
 		So(err, ShouldBeNil)
@@ -402,12 +422,12 @@ func TestFindPatch(t *testing.T) {
 	})
 
 	Convey("multiple dir", t, func() {
-		p, err := newCreateParser("linux-amd64", []*Spec_Create{
+		p, err := newCreateParser("linux-amd64", []*spec.Spec_Create{
 			{
-				Source: &Spec_Create_Source{
+				Source: &spec.Spec_Create_Source{
 					PatchDir: []string{"patches1", "patches2"},
 				},
-				Build: &Spec_Create_Build{},
+				Build: &spec.Spec_Create_Build{},
 			},
 		})
 		So(err, ShouldBeNil)
@@ -424,9 +444,9 @@ func TestFindPatch(t *testing.T) {
 
 func TestParseBuilder(t *testing.T) {
 	Convey("default", t, func() {
-		p, err := newCreateParser("linux-amd64", []*Spec_Create{
+		p, err := newCreateParser("linux-amd64", []*spec.Spec_Create{
 			{
-				Build: &Spec_Create_Build{},
+				Build: &spec.Spec_Create_Build{},
 			},
 		})
 		So(err, ShouldBeNil)
@@ -435,9 +455,9 @@ func TestParseBuilder(t *testing.T) {
 		So(p.Installer, ShouldEqual, `["install.sh"]`)
 	})
 	Convey("customize", t, func() {
-		p, err := newCreateParser("linux-amd64", []*Spec_Create{
+		p, err := newCreateParser("linux-amd64", []*spec.Spec_Create{
 			{
-				Build: &Spec_Create_Build{
+				Build: &spec.Spec_Create_Build{
 					Install: []string{"install.py"},
 				},
 			},
@@ -450,26 +470,36 @@ func TestParseBuilder(t *testing.T) {
 }
 
 func TestParsePackage(t *testing.T) {
+	parsePackage := func(def *PackageDef) *createParser {
+		ctx := context.Background()
+
+		r := &MockSourceResolver{}
+		sinfo, err := r.Resolve(ctx, "linux-amd64", "", def.Spec.Create[0].Source)
+		So(err, ShouldBeNil)
+		p, err := newCreateParser("linux-amd64", def.Spec.Create)
+		So(err, ShouldBeNil)
+		err = p.ParseSource(def, sinfo, "pkg_prefix/src_prefix")
+		So(err, ShouldBeNil)
+		err = p.ParsePackage()
+		So(err, ShouldBeNil)
+		return p
+	}
+
 	Convey("package", t, func() {
-		create := &Spec_Create{
-			Source: &Spec_Create_Source{
-				Method: &Spec_Create_Source_Url{
-					Url: &UrlSource{Version: "1.2.12.xxx.1-rc1"},
+		create := &spec.Spec_Create{
+			Source: &spec.Spec_Create_Source{
+				Method: &spec.Spec_Create_Source_Url{
+					Url: &spec.UrlSource{Version: "1.2.12.xxx.1-rc1"},
 				},
 			},
 		}
 
-		def := &PackageDef{packageName: "pkg_name", Spec: &Spec{Create: []*Spec_Create{create}}}
+		def := &PackageDef{packageName: "pkg_name", Spec: &spec.Spec{Create: []*spec.Spec_Create{create}}}
 
 		Convey("ok", func() {
-			create.Package = &Spec_Create_Package{}
+			create.Package = &spec.Spec_Create_Package{}
 
-			p, err := newCreateParser("linux-amd64", def.Spec.Create)
-			So(err, ShouldBeNil)
-			err = p.ParseSource(def, "pkg_prefix", "src_prefix", "linux-amd64", &MockSourceResolver{})
-			So(err, ShouldBeNil)
-			err = p.ParsePackage()
-			So(err, ShouldBeNil)
+			p := parsePackage(def)
 
 			So(p.CIPD, assertions.ShouldResembleProto, &core.Action_Metadata_CIPD{
 				Version: "3@1.2.12.xxx.1-rc1",
@@ -478,14 +508,9 @@ func TestParsePackage(t *testing.T) {
 		})
 
 		Convey("install mode", func() {
-			create.Package = &Spec_Create_Package{InstallMode: Spec_Create_Package_symlink}
+			create.Package = &spec.Spec_Create_Package{InstallMode: spec.Spec_Create_Package_symlink}
 
-			p, err := newCreateParser("linux-amd64", def.Spec.Create)
-			So(err, ShouldBeNil)
-			err = p.ParseSource(def, "pkg_prefix", "src_prefix", "linux-amd64", &MockSourceResolver{})
-			So(err, ShouldBeNil)
-			err = p.ParsePackage()
-			So(err, ShouldBeNil)
+			p := parsePackage(def)
 
 			So(p.CIPD, assertions.ShouldResembleProto, &core.Action_Metadata_CIPD{
 				Version:     "3@1.2.12.xxx.1-rc1",
@@ -495,14 +520,9 @@ func TestParsePackage(t *testing.T) {
 		})
 
 		Convey("version file", func() {
-			create.Package = &Spec_Create_Package{VersionFile: "something.version"}
+			create.Package = &spec.Spec_Create_Package{VersionFile: "something.version"}
 
-			p, err := newCreateParser("linux-amd64", def.Spec.Create)
-			So(err, ShouldBeNil)
-			err = p.ParseSource(def, "pkg_prefix", "src_prefix", "linux-amd64", &MockSourceResolver{})
-			So(err, ShouldBeNil)
-			err = p.ParsePackage()
-			So(err, ShouldBeNil)
+			p := parsePackage(def)
 
 			So(p.CIPD, assertions.ShouldResembleProto, &core.Action_Metadata_CIPD{
 				Version:     "3@1.2.12.xxx.1-rc1",
@@ -513,14 +533,9 @@ func TestParsePackage(t *testing.T) {
 
 		Convey("alternative version", func() {
 			create.Source.PatchVersion = "chromium.1"
-			create.Package = &Spec_Create_Package{AlterVersionRe: "(.*)\\.xxx\\.\\d*(.*)", AlterVersionReplace: "\\1\\2"}
+			create.Package = &spec.Spec_Create_Package{AlterVersionRe: "(.*)\\.xxx\\.\\d*(.*)", AlterVersionReplace: "\\1\\2"}
 
-			p, err := newCreateParser("linux-amd64", def.Spec.Create)
-			So(err, ShouldBeNil)
-			err = p.ParseSource(def, "pkg_prefix", "src_prefix", "linux-amd64", &MockSourceResolver{})
-			So(err, ShouldBeNil)
-			err = p.ParsePackage()
-			So(err, ShouldBeNil)
+			p := parsePackage(def)
 
 			So(p.SourceVersion, ShouldEqual, "1.2.12-rc1")
 			So(p.PatchVersion, ShouldEqual, "chromium.1")
@@ -533,14 +548,9 @@ func TestParsePackage(t *testing.T) {
 		})
 
 		Convey("disable latest", func() {
-			create.Package = &Spec_Create_Package{DisableLatestRef: true}
+			create.Package = &spec.Spec_Create_Package{DisableLatestRef: true}
 
-			p, err := newCreateParser("linux-amd64", def.Spec.Create)
-			So(err, ShouldBeNil)
-			err = p.ParseSource(def, "pkg_prefix", "src_prefix", "linux-amd64", &MockSourceResolver{})
-			So(err, ShouldBeNil)
-			err = p.ParsePackage()
-			So(err, ShouldBeNil)
+			p := parsePackage(def)
 
 			So(p.CIPD, assertions.ShouldResembleProto, &core.Action_Metadata_CIPD{
 				Version: "3@1.2.12.xxx.1-rc1",
@@ -548,14 +558,9 @@ func TestParsePackage(t *testing.T) {
 		})
 
 		Convey("additional ref", func() {
-			create.Package = &Spec_Create_Package{AdditionalRef: []string{"ref1"}}
+			create.Package = &spec.Spec_Create_Package{AdditionalRef: []string{"ref1"}}
 
-			p, err := newCreateParser("linux-amd64", def.Spec.Create)
-			So(err, ShouldBeNil)
-			err = p.ParseSource(def, "pkg_prefix", "src_prefix", "linux-amd64", &MockSourceResolver{})
-			So(err, ShouldBeNil)
-			err = p.ParsePackage()
-			So(err, ShouldBeNil)
+			p := parsePackage(def)
 
 			So(p.CIPD, assertions.ShouldResembleProto, &core.Action_Metadata_CIPD{
 				Version: "3@1.2.12.xxx.1-rc1",
@@ -567,11 +572,15 @@ func TestParsePackage(t *testing.T) {
 
 func TestLoadDependencies(t *testing.T) {
 	Convey("loader", t, func() {
-		cfg := DefaultSpecLoaderConfig("", "linux-amd64")
+		ctx := context.Background()
+
+		cfg := DefaultSpecLoaderConfig("linux-amd64")
 		cfg.SourceResolver = &MockSourceResolver{}
 		root, err := filepath.Abs("testdata")
 		So(err, ShouldBeNil)
 		l, err := NewSpecLoader(root, cfg)
+		So(err, ShouldBeNil)
+		err = l.UpdateSourceLocks(ctx, l.ListAllByFullName(), []string{"linux-amd64", "linux-arm64"}, false)
 		So(err, ShouldBeNil)
 
 		So(l.ListAllByFullName(), ShouldEqual, []string{
@@ -588,16 +597,16 @@ func TestLoadDependencies(t *testing.T) {
 		}
 
 		Convey("no install", func() {
-			p, err := newCreateParser("linux-amd64", []*Spec_Create{{}})
+			p, err := newCreateParser("linux-amd64", []*spec.Spec_Create{{}})
 			So(err, ShouldBeNil)
 			err = p.ParseBuilder()
 			So(err, ShouldBeNil)
 			So(p.Enviroments.Get("_3PP_NO_INSTALL"), ShouldEqual, "1")
 		})
 		Convey("tool", func() {
-			p, err := newCreateParser("linux-arm64", []*Spec_Create{
+			p, err := newCreateParser("linux-arm64", []*spec.Spec_Create{
 				{
-					Build: &Spec_Create_Build{
+					Build: &spec.Spec_Create_Build{
 						Tool: []string{"tools/ninja"},
 					},
 				},
@@ -616,9 +625,9 @@ func TestLoadDependencies(t *testing.T) {
 			})
 		})
 		Convey("dep", func() {
-			p, err := newCreateParser("linux-arm64", []*Spec_Create{
+			p, err := newCreateParser("linux-arm64", []*spec.Spec_Create{
 				{
-					Build: &Spec_Create_Build{
+					Build: &spec.Spec_Create_Build{
 						Dep: []string{"tools/ninja"},
 					},
 				},
@@ -640,9 +649,9 @@ func TestLoadDependencies(t *testing.T) {
 			})
 		})
 		Convey("pin", func() {
-			p, err := newCreateParser("linux-arm64", []*Spec_Create{
+			p, err := newCreateParser("linux-arm64", []*spec.Spec_Create{
 				{
-					Build: &Spec_Create_Build{
+					Build: &spec.Spec_Create_Build{
 						Tool: []string{"tools/ninja@version1"},
 						Dep:  []string{"tools/ninja@version2"},
 					},
@@ -670,25 +679,25 @@ func TestLoadDependencies(t *testing.T) {
 			})
 		})
 		Convey("unavailable", func() {
-			p, err := newCreateParser("linux-arm64", []*Spec_Create{
+			p, err := newCreateParser("linux-arm64", []*spec.Spec_Create{
 				{
-					Build: &Spec_Create_Build{
+					Build: &spec.Spec_Create_Build{
 						Dep: []string{"tests/unavailable_arm64"},
 					},
 				},
 			})
 			So(err, ShouldBeNil)
 			err = p.LoadDependencies("linux-amd64", l)
-			So(errors.Is(err, ErrPackageNotAvailable), ShouldBeTrue)
+			So(errors.Is(err, spec.ErrPackageNotAvailable), ShouldBeTrue)
 		})
 	})
 }
 
 func TestParseExternalDependencies(t *testing.T) {
 	Convey("tool", t, func() {
-		p, err := newCreateParser("linux-arm64", []*Spec_Create{
+		p, err := newCreateParser("linux-arm64", []*spec.Spec_Create{
 			{
-				Build: &Spec_Create_Build{
+				Build: &spec.Spec_Create_Build{
 					ExternalTool: []string{"infra/3pp/static_libs/zlib/${platform}@2@1.2.12.chromium.1"},
 				},
 			},
@@ -718,9 +727,9 @@ func TestParseExternalDependencies(t *testing.T) {
 		})
 	})
 	Convey("dep", t, func() {
-		p, err := newCreateParser("linux-arm64", []*Spec_Create{
+		p, err := newCreateParser("linux-arm64", []*spec.Spec_Create{
 			{
-				Build: &Spec_Create_Build{
+				Build: &spec.Spec_Create_Build{
 					ExternalDep: []string{"infra/3pp/static_libs/zlib/${platform}@2@1.2.12.chromium.1"},
 				},
 			},
