@@ -105,6 +105,24 @@
       "parentUuid": "863406b1_4086f52c",
       "revId": "3eb213b778ee7c2a7d4ace6d2a6b2eaf456a5970",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51354e3e_b343521c",
+        "filename": "go/src/infra/cros/satlab/common/services/ufs/ufs_client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-10-09T21:35:54Z",
+      "side": 1,
+      "message": "It was done to get users out of a bad version that was causing issues with the data in UFS. Also changing an existing versioning back to 0 is generally a bad idea. You can restore the code here, just remember to update the version if you do so. That way if it\u0027s a bad push. We can at least block/update it.",
+      "parentUuid": "647bce84_d7a8aafd",
+      "revId": "3eb213b778ee7c2a7d4ace6d2a6b2eaf456a5970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

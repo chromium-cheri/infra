@@ -444,6 +444,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d5c187c_a0371352",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-10-09T21:35:54Z",
+      "side": 1,
+      "message": "Yeah. We should only panic when it\u0027s absolutely necessary. I\u0027d say this makes the cut. I see a scenario where someone wrote a bad script (maybe testing and prod logic in same script). It\u0027s better to give an immediate feedback than waiting for something to break.",
+      "parentUuid": "39cab7c7_1487131a",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 7
+      },
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b8ccfd4_014f8de1",
