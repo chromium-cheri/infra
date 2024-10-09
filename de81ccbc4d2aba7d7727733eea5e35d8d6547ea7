@@ -203,6 +203,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "851ab908_c20acea1",
+        "filename": "go/src/infra/cmd/shivas/dev-shivas",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-10-09T20:24:37Z",
+      "side": 1,
+      "message": "Please test if this will work with commands that expect a positional parameter at the end. The earlier implementation might have been better",
+      "parentUuid": "dc58419a_34eb46d7",
+      "range": {
+        "startLine": 6,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "466a3fd8_3994257f",
         "filename": "go/src/infra/cmd/shivas/site/site.go",
         "patchSetId": 4
@@ -290,6 +314,30 @@
       "side": 1,
       "message": "`local` takes precedence over `dev`. Changing the function below to return an error sometimes is an invasive change, much more so than the current CL.\n\n```\n// Env returns the environment, either dev or prod.\nfunc (f EnvFlags) Env() Environment {\n        if f.local {\n                return Dev(true)\n        }\n        if f.dev {\n                return Dev(false)\n        }\n        return Prod(false)\n}\n```",
       "parentUuid": "affdb7c7_36c8f4bf",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 7
+      },
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50508380_2f465a7b",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-10-09T20:24:37Z",
+      "side": 1,
+      "message": "I understand. It might be okay to panic here though. We don\u0027t want both flags to be used together. That might send the wrong idea/intent. Besides, if some script/person is doing that it would be nice to catch this instead of ignoring it. WDYT?",
+      "parentUuid": "619090e1_1629fb14",
       "range": {
         "startLine": 41,
         "startChar": 3,

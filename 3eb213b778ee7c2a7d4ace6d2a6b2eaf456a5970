@@ -51,6 +51,24 @@
       "message": "Jacek, I\u0027m modifying shivas and UFS to make it easier to test interactions between them.\n\nThat\u0027s the context for this change.\n\nHere\u0027s an example of the type of test that I want to add, which tests client and server interactions using the `servertest` package.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/5900640",
       "revId": "3eb213b778ee7c2a7d4ace6d2a6b2eaf456a5970",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863406b1_4086f52c",
+        "filename": "go/src/infra/cros/satlab/common/services/ufs/ufs_client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-10-09T20:24:37Z",
+      "side": 1,
+      "message": "Please don\u0027t do this, This will not work with prod. https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/unifiedfleet/cmd/ufs-service/main.go;l\u003d186",
+      "parentUuid": "c806c6e6_8c162e7e",
+      "revId": "3eb213b778ee7c2a7d4ace6d2a6b2eaf456a5970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
