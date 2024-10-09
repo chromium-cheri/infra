@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2475c1_1e6dfae3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-09T17:39:03Z",
+      "side": 1,
+      "message": "LGTM with the caveat that I don\u0027t think adding integration tests for the CLI tool is a significant priority - \n\nIf working in this area takes a bunch of time from other priorities, we should make sure to focus on the core work required to get an API that the frontend can consume working but as long as other goals are on-track, it\u0027s fine~",
+      "revId": "c429bbeaaee5ed72214d6314b6f89e51118c4ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
