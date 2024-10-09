@@ -6,9 +6,12 @@
 package main
 
 import (
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
+
+	"infra/fleetconsole/internal/consoleserver"
 )
 
 func main() {
@@ -16,7 +19,11 @@ func main() {
 		gaeemulation.NewModuleFromFlags(),
 	}
 
-	server.Main(nil, mods, func(*server.Server) error {
+	server.Main(nil, mods, func(srv *server.Server) error {
+		logging.Infof(srv.Context, "Begin initialization of console server.")
+		consoleFrontend := consoleserver.NewFleetConsoleFrontend()
+		consoleserver.InstallServices(consoleFrontend, srv)
+		logging.Infof(srv.Context, "End initialization of console server.")
 		return nil
 	})
 }
