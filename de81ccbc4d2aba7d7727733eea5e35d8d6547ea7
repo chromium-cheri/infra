@@ -254,6 +254,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "619090e1_1629fb14",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-09T19:11:28Z",
+      "side": 1,
+      "message": "`local` takes precedence over `dev`. Changing the function below to return an error sometimes is an invasive change, much more so than the current CL.\n\n```\n// Env returns the environment, either dev or prod.\nfunc (f EnvFlags) Env() Environment {\n        if f.local {\n                return Dev(true)\n        }\n        if f.dev {\n                return Dev(false)\n        }\n        return Prod(false)\n}\n```",
+      "parentUuid": "affdb7c7_36c8f4bf",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 7
+      },
+      "revId": "de81ccbc4d2aba7d7727733eea5e35d8d6547ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b8ccfd4_014f8de1",
         "filename": "go/src/infra/cmd/shivas/site/site.go",
         "patchSetId": 4
