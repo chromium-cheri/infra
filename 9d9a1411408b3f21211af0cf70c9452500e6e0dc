@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32177a0a_76440133",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-10T17:18:00Z",
+      "side": 1,
+      "message": "This has made the builds exceed their execution_timeout, that\u0027s why all the builds are purple.",
+      "revId": "9d9a1411408b3f21211af0cf70c9452500e6e0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
