@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f016ed_25ff11f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-10-10T17:52:36Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t realize it will upload to your CL @warrenpw@google.com, but I have changed the code a bit to use the correct BQ project for Nlyte. I was able to test these changes locally so you should be able to do the same if you have access to the Nlyte BQ instance.",
+      "revId": "8e75839cc869954d102c1da55ba7992b2c090ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
