@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a474b61_1ca3475b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-10-10T19:12:01Z",
+      "side": 1,
+      "message": "Trying this again a bit later (2024-10-10) suggests the fix on ResultDB side is propagated by now:\n\n```\n$ rdb stream -new -realm\u003d\u0027golang:try\u0027 -- /tmp/result_adapter_with_cl_4605518_rebased go -- go test -json\nrdb-stream: created invocation - https://luci-milo.appspot.com/ui/inv/u-dmitshur-2024-10-10-19-00-00-1b643b90e22be424\n[W2024-10-10T15:00:59.737595-04:00 79513 0 deadline.go:161] AdjustDeadline without Deadline in LUCI_CONTEXT. Assuming Deadline\u003d{grace_period: 30.00}\n[I2024-10-10T15:00:59.741228-04:00 79513 0 sink.go:276] SinkServer: warm-up started\n[I2024-10-10T15:00:59.742934-04:00 79513 0 sink.go:346] SinkServer: starting HTTP server...\n[I2024-10-10T15:00:59.748536-04:00 79513 0 sink.go:281] SinkServer: warm-up ended\n[I2024-10-10T15:00:59.749408-04:00 79513 0 cmd_stream.go:475] rdb-stream: starting the test command - [\"/Users/dmitshur/Desktop/result_adapter_with_cl_4605518\" \"go\" \"--\" \"go\" \"test\" \"-json\"]\n\u003d\u003d\u003d RUN   TestHello世\n    pkg_test.go:6: ...\n--- PASS: TestHello世 (0.00s)\n\u003d\u003d\u003d RUN   TestHello世/界\n    pkg_test.go:7: ...\n--- PASS: TestHello世/界 (0.00s)\nPASS\nok  \ttest\t0.230s\nWarning: no \u0027\u003d\u0027 in invocation-link-artifacts pair: \"\", ignoring\n[I2024-10-10T15:01:00.661559-04:00 79513 0 cmd_stream.go:471] rdb-stream: the test process terminated\n[I2024-10-10T15:01:00.661825-04:00 79513 0 sink.go:371] SinkServer: shutdown started\n[I2024-10-10T15:01:00.661895-04:00 79513 0 sink.go:349] SinkServer: HTTP server stopped with \"http: Server closed\"\n[I2024-10-10T15:01:00.661922-04:00 79513 0 sink_server.go:96] SinkServer: draining TestResult channel started\n[I2024-10-10T15:01:00.737650-04:00 79513 0 sink_server.go:98] SinkServer: draining TestResult channel ended\n[I2024-10-10T15:01:00.737683-04:00 79513 0 sink_server.go:100] SinkServer: draining Artifact channel started\n[I2024-10-10T15:01:00.823874-04:00 79513 0 sink_server.go:102] SinkServer: draining Artifact channel ended\n[I2024-10-10T15:01:00.824079-04:00 79513 0 sink.go:374] SinkServer: shutdown completed successfully\n[I2024-10-10T15:01:00.824119-04:00 79513 0 cmd_stream.go:403] rdb-stream: exiting with 0\n[I2024-10-10T15:01:00.825154-04:00 79513 0 cmd_stream.go:428] Caught InterruptEvent\n[I2024-10-10T15:01:00.825237-04:00 79513 0 terminate_unix.go:32] Sending syscall.SIGTERM to subprocess\n[W2024-10-10T15:01:00.825275-04:00 79513 0 cmd_stream.go:434] Could not terminate subprocess (os: process already finished), cancelling its context\nrdb-stream: finalized invocation - https://luci-milo.appspot.com/ui/inv/u-dmitshur-2024-10-10-19-00-00-1b643b90e22be424\n```\n\nhttps://luci-milo.appspot.com/ui/inv/u-dmitshur-2024-10-10-19-00-00-1b643b90e22be424 looks as expected with Unicode printable runes in test names.\n\nSo we should be able to proceed with cleaning this up if there aren\u0027t new concerns.",
+      "parentUuid": "801adb95_9c51739d",
+      "revId": "104b9e992e9ff34a3313309e75d0a4e69677b848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f72a3ec2_25beaa3b",
