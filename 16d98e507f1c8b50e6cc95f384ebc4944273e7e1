@@ -16,6 +16,24 @@
       "message": "Why do you have `row :\u003d apibq.MachineLSERow{...}` here and above then `row :\u003d \u0026apibq.MachineLSERow{...}` in below changes?",
       "revId": "16d98e507f1c8b50e6cc95f384ebc4944273e7e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e363dd8_deb2d729",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-10T21:44:11Z",
+      "side": 1,
+      "message": "No real reason, I just didn\u0027t consider consistency of the type of `row` to be important. I have made them all `row :\u003d \u0026`-y now.",
+      "parentUuid": "c2f1182c_a0191b35",
+      "revId": "16d98e507f1c8b50e6cc95f384ebc4944273e7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
