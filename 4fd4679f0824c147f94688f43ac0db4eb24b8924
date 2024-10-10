@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32698792_0647a24c",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-10T23:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ce4b0d6_ddd07e3d",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad955954_855fb858",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01d6be89_554b083f",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-10T23:14:09Z",
+      "side": 1,
+      "message": "Discussed offline thinking of interfacing out the parts which are specific to the environment.",
+      "parentUuid": "ad955954_855fb858",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 1
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52b9e995_9a55f3ce",
         "filename": "go/src/infra/cros/cmd/common_lib/android_api/workunitds.go",
         "patchSetId": 5
@@ -77,6 +125,30 @@
       "writtenOn": "2024-10-09T00:26:06Z",
       "side": 1,
       "message": "this should be in FilterStateKeeper",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 46
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f356fc_b81c417a",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/workunitds.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-10T23:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52b9e995_9a55f3ce",
       "range": {
         "startLine": 254,
         "startChar": 0,
@@ -133,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7fda5d4_1ea5e5e2",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-10T23:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f78add44_869cf30b",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 2
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69b465f5_4c4bd192",
@@ -146,6 +242,30 @@
       "writtenOn": "2024-10-09T00:26:06Z",
       "side": 1,
       "message": "we can do this before this step (part of AlStatusUpdate cmd) by using BuildsMap that has the shard info: http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/ctpv2/data/filter_statekeeper.go?l\u003d30\n\nthis way if we ever have multiple targets for same suite request (which ctpv2 supports but not current AL runs), it should just work.\n\nAlso, we should try to keep all the AL logic in one place-ish as much as possible. AlStatusUpdate Cmd should be that place and if we need to call that cmd more, we should.",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 40
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "296906fb_6b026cf7",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-10T23:14:09Z",
+      "side": 1,
+      "message": "Will move to using the buildsmap in a follow up",
+      "parentUuid": "69b465f5_4c4bd192",
       "range": {
         "startLine": 390,
         "startChar": 0,
@@ -197,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7972fb08_3bc308b7",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-10T23:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5f6956e_efa102f4",
+      "range": {
+        "startLine": 402,
+        "startChar": 29,
+        "endLine": 402,
+        "endChar": 32
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69c30c49_6128a0a0",
@@ -210,6 +354,30 @@
       "writtenOn": "2024-10-08T20:14:06Z",
       "side": 1,
       "message": "Remove",
+      "range": {
+        "startLine": 414,
+        "startChar": 1,
+        "endLine": 435,
+        "endChar": 20
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6e562f_ffcbf0a4",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-10T23:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69c30c49_6128a0a0",
       "range": {
         "startLine": 414,
         "startChar": 1,
@@ -243,6 +411,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21156d7a_d79d81b8",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-10T23:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e30c9e6a_b2ee7e3a",
+      "range": {
+        "startLine": 487,
+        "startChar": 1,
+        "endLine": 504,
+        "endChar": 0
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06ec1b6e_962226cc",
@@ -256,6 +448,30 @@
       "writtenOn": "2024-10-09T00:26:06Z",
       "side": 1,
       "message": "let\u0027s do this at the start of the execution and saves these info in FilterStateKeeper.AlStateInfo",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 1
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf911e3c_79debc47",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-10T23:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06ec1b6e_962226cc",
       "range": {
         "startLine": 118,
         "startChar": 0,
