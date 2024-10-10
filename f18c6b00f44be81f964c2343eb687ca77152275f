@@ -16,6 +16,24 @@
       "message": "Fix https://ci.chromium.org/ui/p/infra-internal/builders/try/3pp%20windows-amd64/b8734574878220813345/overview",
       "revId": "f18c6b00f44be81f964c2343eb687ca77152275f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79daffd1_a8d2373e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2024-10-10T14:45:07Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "87085392_a0809f45",
+      "revId": "f18c6b00f44be81f964c2343eb687ca77152275f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
