@@ -46,6 +46,30 @@
       },
       "revId": "2fc648f93395b630c752c1022e9494dbd975e52f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e1abdf_49732b43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-10T02:39:58Z",
+      "side": 1,
+      "message": "Hmm. I can\u0027t submit to CQ with an open comment. Interesting.",
+      "parentUuid": "8e908716_0d96c863",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "2fc648f93395b630c752c1022e9494dbd975e52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
