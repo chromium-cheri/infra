@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2f1182c_a0191b35",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-10T21:28:48Z",
+      "side": 1,
+      "message": "Why do you have `row :\u003d apibq.MachineLSERow{...}` here and above then `row :\u003d \u0026apibq.MachineLSERow{...}` in below changes?",
+      "revId": "16d98e507f1c8b50e6cc95f384ebc4944273e7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
