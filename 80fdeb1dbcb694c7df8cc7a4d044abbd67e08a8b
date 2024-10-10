@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6afa491b_2fee3e8e",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-10T04:49:47Z",
+      "side": 1,
+      "message": "Are you going to support uploading multiple metrics files?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 32
+      },
+      "revId": "80fdeb1dbcb694c7df8cc7a4d044abbd67e08a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee951661_6c546f64",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-10T04:49:47Z",
+      "side": 1,
+      "message": "You can create a function to handle this, so that you can refactor it later easily.\nThe line 692 in outdir_handler.go can also use it.",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e5df54b3_8a8b9f98",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/webui/serve.go",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 201,
+                "endChar": 0
+              },
+              "replacement": "\nfunc isViewingUploaded(r *http.Request) bool {\n\treturn r.PathValue(\"outroot\") \u003d\u003d \"uploads\" \u0026\u0026 r.PathValue(\"outsub\") \u003d\u003d \"view\"\n}\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/webui/serve.go",
+              "range": {
+                "startLine": 206,
+                "startChar": 0,
+                "endLine": 207,
+                "endChar": 0
+              },
+              "replacement": "\tif isViewingUploaded(r) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "80fdeb1dbcb694c7df8cc7a4d044abbd67e08a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91add127_97fdfd86",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-10T04:49:47Z",
+      "side": 1,
+      "message": "One idea would be to make outroot, outsub query parameters.\n\ne.g. \n/builds/{rev}/steps?outdir\u003dout%2FDefault -\u003e local builds\n/builds/{rev}/steps?uploaded\u003dtrue -\u003e uploaded builds",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 119
+      },
+      "revId": "80fdeb1dbcb694c7df8cc7a4d044abbd67e08a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
