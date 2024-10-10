@@ -22,6 +22,30 @@
       },
       "revId": "2fc648f93395b630c752c1022e9494dbd975e52f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e908716_0d96c863",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-10T02:38:19Z",
+      "side": 1,
+      "message": "Hmm. Interesting, no one has raised this concern before and this is maybe the 100th CL related to this migration or so.\n\nThe document describing the migration isn\u0027t confidential but we also haven\u0027t published it. I\u0027ll land the CL as is to maintain consistency with the other CL\u0027s, but I\u0027ll raise the question about the openness of the PSA.",
+      "parentUuid": "59dc331e_b2001cf2",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "2fc648f93395b630c752c1022e9494dbd975e52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
