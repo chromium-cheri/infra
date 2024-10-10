@@ -101,6 +101,9 @@ func LeaseDevice(ctx context.Context, db *sql.DB, psClient *pubsub.Client, r *ap
 // The function executes as a transaction. It attempts to create lease records
 // on available Devices. Then it updates the Devices' state to LEASED and
 // publishes to a PubSub stream. The transaction is then committed.
+//
+// The RPC only 500s when there are transaction or argument issues. All other
+// errors will return 200 with a separate error payload.
 func BulkLeaseDevices(ctx context.Context, db *sql.DB, psClient *pubsub.Client, r *api.BulkLeaseDevicesRequest) (*api.BulkLeaseDevicesResponse, error) {
 	// TODO (b/328662436): Collect metrics
 
@@ -161,8 +164,11 @@ func BulkLeaseDevices(ctx context.Context, db *sql.DB, psClient *pubsub.Client, 
 	logging.Debugf(ctx, "BulkLeaseDevices: bulk creating lease records for Devices")
 	createdRecords, createDeviceErrs, err := model.BulkCreateDeviceLeaseRecords(ctx, tx, newRecords, leaseDursMap)
 	if err != nil {
-		logging.Errorf(ctx, "BulkLeaseDevices: failed to bulk create DeviceLeaseRecords: %w", err)
-		return nil, err
+		logging.Errorf(ctx, "BulkLeaseDevices: failed to bulk create DeviceLeaseRecords: %v", err)
+		return &api.BulkLeaseDevicesResponse{
+			ErrorType:   api.BulkLeaseDevicesResponseErrorType_BULK_LEASE_ERROR_TYPE_INTERNAL_DATABASE_ERR,
+			ErrorString: fmt.Sprintf("Database error: %s. Failed to bulk create DeviceLeaseRecords", err),
+		}, nil
 	}
 
 	if err = tx.Commit(); err != nil {
