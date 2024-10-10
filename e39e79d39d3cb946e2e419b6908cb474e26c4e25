@@ -40,6 +40,30 @@
       ],
       "revId": "e39e79d39d3cb946e2e419b6908cb474e26c4e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb5fc575_a5af8a94",
+        "filename": "go/src/infra/unifiedfleet/app/controller/tle_converter_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-10T21:51:21Z",
+      "side": 1,
+      "message": "That doesn\u0027t work. You need a pointer to an empty api.DutAttribute, not a nil pointer.\n\nThis could would work.\n\n```\nda :\u003d \u0026api.DutAttribute{}\n```\n\nBut I think that `var da ...` and then returning a pointer-to-local is a pretty well-established Go idiom.",
+      "parentUuid": "743386f5_9ec42a6f",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "e39e79d39d3cb946e2e419b6908cb474e26c4e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
