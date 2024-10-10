@@ -23,6 +23,30 @@
       },
       "revId": "01d57b595b23b7e274fcc9bc3656d7a6614dfff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2fdaa46_9f15d048",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-10T01:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a351fccc_aba061fb",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "01d57b595b23b7e274fcc9bc3656d7a6614dfff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
