@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c45f0e_17d1adb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-10T20:58:56Z",
+      "side": 1,
+      "message": "They are not relevant. \n\nThe long step caused builds like https://luci-milo-dev.appspot.com/ui/p/infra/builders/ci/linux-rel-buildbucket/84875 to timeout. Because the builder has 30min `execution_timeout` (which is from the build starts to build ends) and that step makes the build longer than that.\n\nhttps://crrev.com/c/5919822 is to fix builds like https://luci-milo-dev.appspot.com/ui/p/infra/builders/ci/linux-rel-buildbucket/84842. Where the builds exceeded the time limit from build creation (which the CL changes to time to send the build to backend) to backend task creation.",
+      "revId": "bc4158dec3e6ae2d705acf003351a9508a420027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
