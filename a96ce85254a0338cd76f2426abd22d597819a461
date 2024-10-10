@@ -16,6 +16,24 @@
       "message": "DO NOT LAND THIS CL JUST YET.\n\nWe need an experiment proving that datastore stuff written using a proto without a pointer is readable through the new schema.",
       "revId": "a96ce85254a0338cd76f2426abd22d597819a461",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7129cf_60c26c81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-10T19:39:08Z",
+      "side": 1,
+      "message": "First attempt is an appalling failure.\n\n```\npanic: gae: cannot load field \"ProjectConfig\" into a \"main.projectConfig\": invalid gae proto serialization or unrecognized compression scheme\n\ngoroutine 1 [running]:\nmain.reallyRun({0xefdd78, 0xc0006a8210})\n        ~/cr/infra/go/src/infra/tricium/contrib/main.go:91 +0x71\nmain.run({0xefddb0, 0xc00072d0e0})\n        ~/cr/infra/go/src/infra/tricium/contrib/main.go:74 +0x35b\nmain.main()\n        \n        ~/cr/infra/go/src/infra/tricium/contrib/main.go:39 +0x10d\nexit status\n```",
+      "parentUuid": "22e73c74_3e889455",
+      "revId": "a96ce85254a0338cd76f2426abd22d597819a461",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
