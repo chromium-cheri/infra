@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93592947_365df992",
+        "filename": "go/src/infra/rts/internal/chromium/test_files_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-10-10T20:45:17Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix rts/internal/chromium` to fix this.\n\nPlease fix.",
+      "parentUuid": "1fb141f4_41b9f920",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "3562dcabc3f90c6429c7ccb8ed6b2c2e40563471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
