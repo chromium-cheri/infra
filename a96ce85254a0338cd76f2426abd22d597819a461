@@ -34,6 +34,24 @@
       "parentUuid": "22e73c74_3e889455",
       "revId": "a96ce85254a0338cd76f2426abd22d597819a461",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "422a9d75_45ceef5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-10T20:59:20Z",
+      "side": 1,
+      "message": "I have confirmed locally that the `\",legacy\"` option works.",
+      "parentUuid": "de7129cf_60c26c81",
+      "revId": "a96ce85254a0338cd76f2426abd22d597819a461",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
