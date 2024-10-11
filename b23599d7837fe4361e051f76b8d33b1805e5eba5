@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7c27f2_423b735a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-11T20:53:53Z",
+      "side": 1,
+      "message": "if this working for now, let\u0027s merge and the comments can be addressed in future cls",
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a233f4_762a7a49",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-11T20:53:53Z",
+      "side": 1,
+      "message": "would be nice to make this a member function of the tree itself(I think we don\u0027t have a DS for tree but having one would abstract these away); i.e. InitRunLayerIfMissing",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 2
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c40bcd_ddd0dd7a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-11T20:53:53Z",
+      "side": 1,
+      "message": "this can also be another member func of the tree: tree.UpdateTreeWithTestResults(testResults)",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 90
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6b20a1_cd2ae248",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-11T20:53:53Z",
+      "side": 1,
+      "message": "same comment.. can move to tree DS",
+      "range": {
+        "startLine": 178,
+        "startChar": 30,
+        "endLine": 178,
+        "endChar": 41
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a53b86_089792ac",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-11T20:53:53Z",
+      "side": 1,
+      "message": "can we not move these all code in this step: http://screen/BR8zCBhtMUUipEj ? at this step, you should have buildsMap populated by the time this step is executed. then all these logic will move to al_status_update cmd",
+      "range": {
+        "startLine": 294,
+        "startChar": 2,
+        "endLine": 294,
+        "endChar": 45
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca3a81cb_bd7b0c8d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-11T20:53:53Z",
+      "side": 1,
+      "message": "is update and patch same api? while adding acls i was told update was newer and does everything a patch does.",
+      "range": {
+        "startLine": 622,
+        "startChar": 41,
+        "endLine": 622,
+        "endChar": 46
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e6ad04_c1b3f041",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-11T20:53:53Z",
+      "side": 1,
+      "message": "nit: would be nice to have a function of these kind of chunk of code. applies to other chunks as well (shard node adding, run node adding)",
+      "range": {
+        "startLine": 603,
+        "startChar": 2,
+        "endLine": 628,
+        "endChar": 0
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e1e255_2827763b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-11T20:53:53Z",
+      "side": 1,
+      "message": "can be in future cl: this can be moved to common_lib",
+      "range": {
+        "startLine": 138,
+        "startChar": 5,
+        "endLine": 138,
+        "endChar": 15
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a6babb_973d15b0",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-11T20:53:53Z",
+      "side": 1,
+      "message": "we have some kron running al tests; and those would not have invId, wuId\n\ndo we depend on this flag somewhere downstream? if needed, we can add one more flag here: \u0027isATPRun\u0027",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 172,
+        "endChar": 33
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
