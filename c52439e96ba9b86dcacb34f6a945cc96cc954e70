@@ -16,6 +16,23 @@
       "message": "removing myself, letting Misha and Przemek review this one.",
       "revId": "c52439e96ba9b86dcacb34f6a945cc96cc954e70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5a05dc_15b2a9dd",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/bvt_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-10-11T19:53:15Z",
+      "side": 1,
+      "message": "I don\u0027t like this test name, it is the old way to run tast via tauto wrapper. We shall use new one, but this probably require a some changes in the Run struct. But it\u0027s on my todo list, so please wait until I deliver it.",
+      "revId": "c52439e96ba9b86dcacb34f6a945cc96cc954e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
