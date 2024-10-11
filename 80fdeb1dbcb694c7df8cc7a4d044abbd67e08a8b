@@ -168,6 +168,30 @@
       },
       "revId": "80fdeb1dbcb694c7df8cc7a4d044abbd67e08a8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "941befca_60d2d94d",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-11T07:43:07Z",
+      "side": 1,
+      "message": "\u003e We might not necessarily need to have outdirs in the URL anymore, because build IDs are unique.\n\nYeah, that\u0027s what I thought, too. \nThe data source can be a local file system or an uploaded file (or GCS bucket in a future). It needs to be able to visualize siso metrics regardless of how you get the data.\n\n\u003e Either way, this work should go in a separate CL.\n\nI agree.",
+      "parentUuid": "5643bc77_24627aa3",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 119
+      },
+      "revId": "80fdeb1dbcb694c7df8cc7a4d044abbd67e08a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
