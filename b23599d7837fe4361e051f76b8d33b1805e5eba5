@@ -410,6 +410,30 @@
       },
       "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0872ed_91fd844d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-11T22:04:09Z",
+      "side": 1,
+      "message": "Resolving to allow for submitting due to the new rules.",
+      "parentUuid": "87f16c58_8f6fa81f",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 172,
+        "endChar": 33
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
