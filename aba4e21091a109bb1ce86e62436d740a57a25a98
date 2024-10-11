@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e1a0149_8eb8c0fc",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-10-11T07:08:52Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 235,
+        "startChar": 42,
+        "endLine": 235,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4b3dfeb3_2d16f211",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/docs/starlark_config.md",
+              "range": {
+                "startLine": 235,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "      * `reconcile_outputdirs`: reconcile directories to detect file removals in dirs after local step executions.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aba4e21091a109bb1ce86e62436d740a57a25a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
