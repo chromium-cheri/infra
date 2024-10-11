@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c347f8df_ce4311a3",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-11T18:39:37Z",
+      "side": 1,
+      "message": "Will do in a follow up CL.",
+      "parentUuid": "01d6be89_554b083f",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 1
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52b9e995_9a55f3ce",
@@ -172,6 +196,30 @@
       "writtenOn": "2024-10-08T20:14:06Z",
       "side": 1,
       "message": "Remove",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 5
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84910520_96276e44",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-11T18:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74653d15_66be7c3b",
       "range": {
         "startLine": 162,
         "startChar": 1,
@@ -266,6 +314,30 @@
       "side": 1,
       "message": "Will move to using the buildsmap in a follow up",
       "parentUuid": "69b465f5_4c4bd192",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 40
+      },
+      "revId": "4fd4679f0824c147f94688f43ac0db4eb24b8924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be9da58_b2d810a8",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-11T18:39:37Z",
+      "side": 1,
+      "message": "resolving because of new submit requirements.",
+      "parentUuid": "296906fb_6b026cf7",
       "range": {
         "startLine": 390,
         "startChar": 0,

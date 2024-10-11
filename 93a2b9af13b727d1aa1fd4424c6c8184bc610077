@@ -16,6 +16,24 @@
       "message": "Tested with an AL run in https://ci.chromium.org/ui/p/chromeos/builders/testplatform.shadow/cros_test_platform-dev/b8734424208413669025/infra.\n\nNeed to run a regular CrOS run before submitting and remove the hardcoded BB test code.",
       "revId": "93a2b9af13b727d1aa1fd4424c6c8184bc610077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "572ad407_2dde06eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-11T18:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37cc741a_f6e3147f",
+      "revId": "93a2b9af13b727d1aa1fd4424c6c8184bc610077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
