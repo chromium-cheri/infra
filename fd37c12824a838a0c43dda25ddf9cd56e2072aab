@@ -33,6 +33,24 @@
       "message": "Let\u0027s wait for the original owners to be back to make this decision. I\u0027m aware of how 3pp works but don\u0027t have the broader context to see what the risk is",
       "revId": "fd37c12824a838a0c43dda25ddf9cd56e2072aab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26e1f03_2a962b12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-11T18:12:36Z",
+      "side": 1,
+      "message": "I\u0027m not going to just land this change. We will wait for everyone.",
+      "parentUuid": "9a7acac4_d2e6eec2",
+      "revId": "fd37c12824a838a0c43dda25ddf9cd56e2072aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
