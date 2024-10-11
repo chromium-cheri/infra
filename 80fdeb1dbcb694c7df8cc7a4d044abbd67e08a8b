@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fde98c26_cddbd4c6",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-10-11T05:11:08Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s the plan.\n\nIt would be good to be able to view and compare multiple siso_metrics.json",
+      "parentUuid": "6afa491b_2fee3e8e",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 32
+      },
+      "revId": "80fdeb1dbcb694c7df8cc7a4d044abbd67e08a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee951661_6c546f64",
@@ -75,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "436c6dd8_7f655519",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-10-11T05:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee951661_6c546f64",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 74
+      },
+      "revId": "80fdeb1dbcb694c7df8cc7a4d044abbd67e08a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91add127_97fdfd86",
@@ -88,6 +136,30 @@
       "writtenOn": "2024-10-10T04:49:47Z",
       "side": 1,
       "message": "One idea would be to make outroot, outsub query parameters.\n\ne.g. \n/builds/{rev}/steps?outdir\u003dout%2FDefault -\u003e local builds\n/builds/{rev}/steps?uploaded\u003dtrue -\u003e uploaded builds",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 119
+      },
+      "revId": "80fdeb1dbcb694c7df8cc7a4d044abbd67e08a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5643bc77_24627aa3",
+        "filename": "go/src/infra/build/siso/webui/serve.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-10-11T05:11:08Z",
+      "side": 1,
+      "message": "This idea made me instinctively quite uncomfortable at first.\n\nThinking about it, this is because I\u0027m accustomed to URLs being a semantic descriptor to a \"route\" or resources, whereas URL parameters are generally expected to be \"parameters\" for a URL. In other words, I feel:\n\n/out/Default/builds/{id}/steps/\n/out/Default/builds/{id}/step/{step}/\n\nIs a more intuitive description than\n\n/builds/{id}/steps/?outdir\u003doutdir\u003dout%2FDefault\n/builds/{id}/step/{step}/?outdir\u003doutdir\u003dout%2FDefault\n\nThe former also reads in one direction (left to right), so that the current page is at the end of the URL, whereas the latter puts the actual current page in the middle of the URL.\n\nIt\u0027s also complicated to handle redirects, because right now we can write `\u003ca href\u003d\"../step/{id}\"\u003e` on the /steps/ page and this will work. Whereas using ?outdir\u003d we would need to preserve URL params across different pages (but not all pages, for example navigating on /steps/ we would want to preserve ?page\u003d10 but not on /targets/)\n\nThinking about a bit more though, now that we\u0027ve moved from\n\n/out/Default/builds/0/steps/\n/out/Default/builds/1/steps/\n/out/Default/builds/../steps/\n/out/Default/builds/n/steps/\n\nto\n\n/out/Default/builds/{unique-build-id}/steps/\n/out/Default/builds/{another-unique-build-id}/steps/\n/out/Default/builds/{yet-another-unique-build-id}/steps/\netc\n\nWe might not necessarily need to have outdirs in the URL anymore, because build IDs are unique.\n\nIn other words, we could potentially just have\n\n/builds/{unique-build-id}/steps/\n/builds/{another-unique-build-id}/steps/\n/builds/{yet-another-unique-build-id}/steps/\netc\n\n(Of course, it\u0027s always possible to intentionally break this assumption e.g. `cp out/Default/siso_metrics.json out/Default2/siso_metrics.json` but that would be an edge case to add error handling for)\n\nEither way, this work should go in a separate CL.\n\nThoughts?",
+      "parentUuid": "91add127_97fdfd86",
       "range": {
         "startLine": 366,
         "startChar": 0,
