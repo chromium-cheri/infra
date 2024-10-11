@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "481b7919_254d53f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-11T21:29:40Z",
+      "side": 1,
+      "message": "Sounds good, this was working in the tests I ran, both AL and CrOS(to make sure nothing was broken in the regular path).",
+      "parentUuid": "6b7c27f2_423b735a",
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9a233f4_762a7a49",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-10-11T20:53:53Z",
       "side": 1,
       "message": "would be nice to make this a member function of the tree itself(I think we don\u0027t have a DS for tree but having one would abstract these away); i.e. InitRunLayerIfMissing",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 2
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d6ed51_2a3cc821",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-11T21:29:40Z",
+      "side": 1,
+      "message": "The DS of the tree is the Node so this technically could be added. I refrained from adding too many helper functions that expected the current tree design  (1 run/1attempt) as we\u0027d have to unravel this anyway later on.",
+      "parentUuid": "e9a233f4_762a7a49",
       "range": {
         "startLine": 115,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "018ab015_7bf189ef",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-11T21:29:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "71c40bcd_ddd0dd7a",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 90
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb6b20a1_cd2ae248",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-10-11T20:53:53Z",
       "side": 1,
       "message": "same comment.. can move to tree DS",
+      "range": {
+        "startLine": 178,
+        "startChar": 30,
+        "endLine": 178,
+        "endChar": 41
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "470f7043_ef4f1279",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-11T21:29:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eb6b20a1_cd2ae248",
       "range": {
         "startLine": 178,
         "startChar": 30,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "606b8c79_4fca90ff",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-11T21:29:40Z",
+      "side": 1,
+      "message": "I was planning on tacking that in a follow up.  I think i\u0027d like to get your view on that because I was having trouble understanding the flow that is expected with this plan. One issue that I encountered when scoping it out though was making sure we\u0027d be able to close the shards and attempts with the proper error. Especially once we start getting into retries.",
+      "parentUuid": "f4a53b86_089792ac",
+      "range": {
+        "startLine": 294,
+        "startChar": 2,
+        "endLine": 294,
+        "endChar": 45
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca3a81cb_bd7b0c8d",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-10-11T20:53:53Z",
       "side": 1,
       "message": "is update and patch same api? while adding acls i was told update was newer and does everything a patch does.",
+      "range": {
+        "startLine": 622,
+        "startChar": 41,
+        "endLine": 622,
+        "endChar": 46
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d381625c_36a8e4a7",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-11T21:29:40Z",
+      "side": 1,
+      "message": "Truthfully i didn\u0027t understand the difference but when i got this all working patch was the function I used. I can try to go back and use update but that\u0027d require testing everything again.",
+      "parentUuid": "ca3a81cb_bd7b0c8d",
       "range": {
         "startLine": 622,
         "startChar": 41,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b853d0_f3d825ca",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-11T21:29:40Z",
+      "side": 1,
+      "message": "I can try functioning them out, some of the difficulty just came down to the amount of info needed in awkward places. Adding in the WU tree into the existing CTPv2 code wasn\u0027t terribly modular unfortunately.",
+      "parentUuid": "d9e6ad04_c1b3f041",
+      "range": {
+        "startLine": 603,
+        "startChar": 2,
+        "endLine": 628,
+        "endChar": 0
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2e1e255_2827763b",
@@ -179,6 +341,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a88e6e7_d4af37c0",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-11T21:29:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c2e1e255_2827763b",
+      "range": {
+        "startLine": 138,
+        "startChar": 5,
+        "endLine": 138,
+        "endChar": 15
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20a6babb_973d15b0",
@@ -192,6 +378,30 @@
       "writtenOn": "2024-10-11T20:53:53Z",
       "side": 1,
       "message": "we have some kron running al tests; and those would not have invId, wuId\n\ndo we depend on this flag somewhere downstream? if needed, we can add one more flag here: \u0027isATPRun\u0027",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 172,
+        "endChar": 33
+      },
+      "revId": "b23599d7837fe4361e051f76b8d33b1805e5eba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f16c58_8f6fa81f",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-11T21:29:40Z",
+      "side": 1,
+      "message": "Do we expect the WU tree stuff to not work for kron for the time being? because this initial WUID and InvID is required to start the tree.",
+      "parentUuid": "20a6babb_973d15b0",
       "range": {
         "startLine": 172,
         "startChar": 3,
