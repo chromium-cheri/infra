@@ -18,7 +18,10 @@ import (
 )
 
 type ANTSPublishUpdater struct {
-	PublishPath string
+	PublishPath  string
+	InvocationId string
+	WorkUnitId   string
+	AccountId    string
 }
 
 func (apu *ANTSPublishUpdater) executor(req *api.InternalTestplan, log *log.Logger) (*api.InternalTestplan, error) {
@@ -65,9 +68,12 @@ func processContainerPath(ctx context.Context, creds, path, firestoreName string
 func main() {
 	publishRequestUpdater := &ANTSPublishUpdater{}
 
-	//  Hello!
 	fs := flag.NewFlagSet("Run ants publish filter", flag.ExitOnError)
 	fs.StringVar(&publishRequestUpdater.PublishPath, "publish-path", common.LabelProd, "SHA256 value for testing publish container")
+	fs.StringVar(&publishRequestUpdater.InvocationId, "invocation-id", common.LabelProd, "ants invocation id")
+	fs.StringVar(&publishRequestUpdater.WorkUnitId, "workunit-id", common.LabelProd, "parent workunit id")
+	fs.StringVar(&publishRequestUpdater.AccountId, "account-id", common.LabelProd, "account id")
+
 	log.Printf("publishRequestUpdater %+v", publishRequestUpdater)
 
 	//  Do we have any cli options to handle?
