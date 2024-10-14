@@ -9,8 +9,6 @@ from components import prpc
 
 import webapp2
 
-import notifications
-
 README_MD = (
     'https://chromium.googlesource.com/infra/infra/+/HEAD/'
     'appengine/cr-buildbucket/README.md'
@@ -70,7 +68,4 @@ def get_backend_routes():  # pragma: no cover
   prpc_server = prpc.Server()
   prpc_server.add_interceptor(auth.prpc_interceptor)
 
-  return [  # pragma: no branch
-      webapp2.Route(r'/internal/task/buildbucket/notify/<build_id:\d+>',
-                    notifications.TaskPublishNotification),
-  ] + (prpc_server.get_routes())
+  return prpc_server.get_routes()

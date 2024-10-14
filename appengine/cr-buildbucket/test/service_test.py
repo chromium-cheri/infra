@@ -2,25 +2,15 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import contextlib
 import datetime
 
 from components import auth
-from components import utils
-from google.appengine.ext import ndb
-from google.appengine.ext.ndb import msgprop
 from testing_utils import testing
-import mock
 
-from go.chromium.org.luci.buildbucket.proto import build_pb2
-from go.chromium.org.luci.buildbucket.proto import common_pb2
 from go.chromium.org.luci.buildbucket.proto import service_config_pb2
 from test import test_util
 from test.test_util import future
 import config
-import errors
-import model
-import notifications
 import service
 import user
 
