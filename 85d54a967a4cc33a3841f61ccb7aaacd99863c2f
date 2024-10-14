@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80d4670_d93916eb",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-10-14T23:32:54Z",
+      "side": 1,
+      "message": "@jaredloucks@google.com I discovered a bug if you retry with the same idempotency key. Basically, if you lease with the same key, free Devices will be marked leased. However, a lease will not be created due to idempotency key clash. But the whole transaction will still commit fine. This leaves Devices leased with no active lease record.\n\nI added a check for now to basically abort the entire transaction if we find that an idempotency key is reused. These errors will be returned sequentially. And no lease record will be created.",
+      "range": {
+        "startLine": 197,
+        "startChar": 1,
+        "endLine": 214,
+        "endChar": 2
+      },
+      "revId": "85d54a967a4cc33a3841f61ccb7aaacd99863c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
