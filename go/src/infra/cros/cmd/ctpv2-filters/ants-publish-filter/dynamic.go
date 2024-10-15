@@ -40,33 +40,10 @@ func modifyAntsPublishRequest(req *testapi.InternalTestplan, apu *ANTSPublishUpd
 			Value: "FMT=${env-TEMPDIR}:/tmp/artifacts",
 		})
 
-	publishMetadata := &metadata.PublishAntsMetadata{
-		AntsInvocationId: getSuiteExecutionMetadataFlag(req, "ants_invocation_id"),
-		ParentWorkUnitId: getSuiteExecutionMetadataFlag(req, "ants_work_unit_id"),
-	}
-	log.Printf("publishMetadata %+v", publishMetadata)
-	publishRequestMetadata := &anypb.Any{}
+	publishRequestMetadata := createPublishRequestMetadata(apu, req, log)
+	dynamicDepsDefinition := defineDynamicDeps(antsContainerBuilder)
 
-	if err := publishRequestMetadata.MarshalFrom(publishMetadata); err != nil {
-		log.Printf("Failed to marshal request, %s", err)
-	}
-
-	dynamicDeps := []*testapi.DynamicDep{
-		{
-			Key:   dynamic_common.ServiceAddress,
-			Value: antsContainerBuilder.ContainerId,
-		},
-		{
-			Key:   "publishRequest.metadata.accountId",
-			Value: "account-id",
-		},
-		{
-			Key:   "publishRequest.testResponse",
-			Value: "cros-test_runTests",
-		},
-	}
 	dynamicIdentifier := "ants-publish"
-
 	generator := generators.NewInsertGenerator()
 	generator.AddInsertion(
 		&testapi.CrosTestRunnerDynamicRequest_Task{
@@ -79,7 +56,7 @@ func modifyAntsPublishRequest(req *testapi.InternalTestplan, apu *ANTSPublishUpd
 					PublishRequest: &testapi.PublishRequest{
 						Metadata: publishRequestMetadata,
 					},
-					DynamicDeps:       dynamicDeps,
+					DynamicDeps:       dynamicDepsDefinition,
 					DynamicIdentifier: dynamicIdentifier,
 				},
 			},
@@ -91,6 +68,54 @@ func modifyAntsPublishRequest(req *testapi.InternalTestplan, apu *ANTSPublishUpd
 	if err != nil {
 		log.Printf("Error while modifying provision request, %s", err)
 	}
+}
+
+func createPublishRequestMetadata(apu *ANTSPublishUpdater, req *testapi.InternalTestplan, log *log.Logger) *anypb.Any {
+	publishMetadata := &metadata.PublishAntsMetadata{}
+
+	if apu.InvocationID == "" {
+		publishMetadata.AntsInvocationId = getSuiteExecutionMetadataFlag(req, "ants_invocation_id")
+	} else {
+		publishMetadata.AntsInvocationId = apu.InvocationID
+	}
+
+	if apu.WorkUnitID == "" {
+		publishMetadata.ParentWorkUnitId = getSuiteExecutionMetadataFlag(req, "ants_work_unit_id")
+	} else {
+		publishMetadata.ParentWorkUnitId = apu.WorkUnitID
+	}
+
+	if apu.AccountID == "" {
+		internalAccountID := "1"
+		publishMetadata.AccountId = internalAccountID
+	} else {
+		publishMetadata.AccountId = apu.AccountID
+	}
+
+	publishRequestMetadata := &anypb.Any{}
+	if err := publishRequestMetadata.MarshalFrom(publishMetadata); err != nil {
+		log.Printf("Failed to marshal request, %s", err)
+	}
+	log.Printf("publishMetadata %+v", publishMetadata)
+	return publishRequestMetadata
+}
+
+func defineDynamicDeps(antsContainerBuilder *builders.ContainerBuilder) []*testapi.DynamicDep {
+	dynamicDeps := []*testapi.DynamicDep{
+		{
+			Key:   dynamic_common.ServiceAddress,
+			Value: antsContainerBuilder.ContainerId,
+		},
+		{
+			Key:   "publishRequest.testResponse",
+			Value: "cros-test_runTests",
+		},
+		{
+			Key:   "publishRequest.metadata.accountId",
+			Value: "account-id",
+		},
+	}
+	return dynamicDeps
 }
 
 func getSuiteExecutionMetadataFlag(req *testapi.InternalTestplan, flag string) string {
