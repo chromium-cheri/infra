@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4baabb66_d56a80b6",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-15T20:58:11Z",
+      "side": 1,
+      "message": "Broke it into a publish metadata and dynamic deps.",
+      "parentUuid": "e86a159a_2848f452",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "410c6448eba4a4da24935e67ff61c35ee1c7c3dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "047d6b15_c450850e",
         "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
         "patchSetId": 1
@@ -86,6 +110,30 @@
       "side": 1,
       "message": "\u003e ST1003: struct field InvocationId should be InvocationID\n\nPlease fix.",
       "parentUuid": "4543cf34_0305659d",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "410c6448eba4a4da24935e67ff61c35ee1c7c3dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f9eda1b_86e736ff",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-15T20:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "047d6b15_c450850e",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -120,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "982f6b10_413768c7",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-15T20:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5000656e_11c3c030",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "410c6448eba4a4da24935e67ff61c35ee1c7c3dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6772544_8e9d6a64",
@@ -134,6 +206,30 @@
       "side": 1,
       "message": "\u003e ST1003: struct field AccountId should be AccountID\n\nPlease fix.",
       "parentUuid": "7c05faac_6b7b8148",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "410c6448eba4a4da24935e67ff61c35ee1c7c3dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ed138c_af376582",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-15T20:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6772544_8e9d6a64",
       "range": {
         "startLine": 24,
         "startChar": 0,
