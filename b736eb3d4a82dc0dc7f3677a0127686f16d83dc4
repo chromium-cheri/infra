@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea09358c_079600ed",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-15T18:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3a70718_03e6dd56",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "b736eb3d4a82dc0dc7f3677a0127686f16d83dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf4a4b6c_77576589",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/cmd/cft/publish/ants-publish/service` to fix this.\n\nPlease fix.",
       "parentUuid": "45eec014_9fff6c72",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "b736eb3d4a82dc0dc7f3677a0127686f16d83dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f4b3a3_f0517018",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-15T18:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf4a4b6c_77576589",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -73,6 +121,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daedec9d_f2747b5e",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-15T18:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5bc88b4_b52a0df3",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "b736eb3d4a82dc0dc7f3677a0127686f16d83dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e061ace4_683a8866",
@@ -87,6 +159,30 @@
       "side": 1,
       "message": "\u003e Error return value of `metadata.MarshalFrom` is not checked\n\nPlease fix.",
       "parentUuid": "c48022f8_c328b1f0",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "b736eb3d4a82dc0dc7f3677a0127686f16d83dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f6a89bb_2e466d94",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-15T18:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e061ace4_683a8866",
       "range": {
         "startLine": 106,
         "startChar": 0,
