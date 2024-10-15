@@ -69,6 +69,24 @@
       ],
       "revId": "6a66895db2f7d5795ed62a4c0978b4e9237de4cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1047a15_7e4fb0e5",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/cli/test_command.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-15T22:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5137f6b5_63689e6a",
+      "revId": "6a66895db2f7d5795ed62a4c0978b4e9237de4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
