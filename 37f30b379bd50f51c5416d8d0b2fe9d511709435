@@ -33,6 +33,24 @@
       "message": "We could also remove the old version if it is too broken, Note that this will not remove the files or anything so projects still using the old version will still get it, but it will discourage new users from using the old one.\n\nRobbie please make sure I am not speaking nonsense here 😊",
       "revId": "37f30b379bd50f51c5416d8d0b2fe9d511709435",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec993e9f_3920a1d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1328067
+      },
+      "writtenOn": "2024-10-16T09:49:17Z",
+      "side": 1,
+      "message": "Well, it\u0027s not too broken, it\u0027s just that we need the newer one to run batch trace processor reliably. So I followed the guidance [1] here and kept both versions.\n\n\n[1] https://chromium.googlesource.com/infra/infra/+/HEAD/infra/tools/dockerbuild/README.wheels.md",
+      "parentUuid": "489f923b_06f1e4fb",
+      "revId": "37f30b379bd50f51c5416d8d0b2fe9d511709435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
