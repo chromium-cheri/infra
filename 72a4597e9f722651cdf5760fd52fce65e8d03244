@@ -64,6 +64,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6ee40d0_f9c5df7d",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-16T19:21:23Z",
+      "side": 1,
+      "message": "Generating the publish task requires apu.PublishPath for the container builder.",
+      "parentUuid": "9ca44f6e_b3d0a8eb",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "72a4597e9f722651cdf5760fd52fce65e8d03244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "936fb7ae_c4da52c8",
         "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
         "patchSetId": 4
