@@ -16,6 +16,24 @@
       "message": "They don\u0027t have servo yet, can this run?",
       "revId": "025e7d3e6443ea23a0d0dd354a169e347128aed6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "195329d2_49c5cf62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525454
+      },
+      "writtenOn": "2024-10-16T17:07:39Z",
+      "side": 1,
+      "message": "servo is not mandatory to trigger auto-repair though right?",
+      "parentUuid": "5982d3ab_27334487",
+      "revId": "025e7d3e6443ea23a0d0dd354a169e347128aed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
