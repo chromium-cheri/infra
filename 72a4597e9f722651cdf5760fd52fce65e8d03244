@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca44f6e_b3d0a8eb",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-16T18:35:31Z",
+      "side": 1,
+      "message": "can we just take the PubhlishAntsMetadata as an arg instead of apu.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cc1ee6f9_c9361efa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "func GeneratePublishTask(req *testapi.InternalTestplan, publishMetadata *testapi.PublishAntsMetadata) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\t\tpublishMetadata.PublishPath,     //\t Container ImagePath\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "72a4597e9f722651cdf5760fd52fce65e8d03244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936fb7ae_c4da52c8",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-16T18:35:31Z",
+      "side": 1,
+      "message": "\u003e ST1019(related information): other import of \"go.chromium.org/chromiumos/config/go/test/api\"\n\nPlease fix.",
+      "parentUuid": "40d1569e_1d589875",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "72a4597e9f722651cdf5760fd52fce65e8d03244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
