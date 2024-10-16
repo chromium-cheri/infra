@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "814cdd72_cc615b5d",
+        "filename": "go/src/infra/build/siso/build/cmd_output_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-16T08:20:29Z",
+      "side": 1,
+      "message": "Is it better to use constant values with iota for each result type?",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20bae455_31213268",
+        "filename": "go/src/infra/build/siso/build/cmd_output_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-16T08:20:29Z",
+      "side": 1,
+      "message": "Could you add explanation comment about these fields?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a197ca5e_5f663a13",
         "filename": "go/src/infra/build/siso/build/cmd_output_log.go",
         "patchSetId": 3
@@ -19,6 +65,52 @@
         "startChar": 1,
         "endLine": 29,
         "endChar": 42
+      },
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e1dad1e_79757e94",
+        "filename": "go/src/infra/build/siso/build/cmd_output_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-16T08:20:29Z",
+      "side": 1,
+      "message": "Better to have a space after \u0027:\u0027 here and belows?",
+      "range": {
+        "startLine": 49,
+        "startChar": 29,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f226c08f_c46679c7",
+        "filename": "go/src/infra/build/siso/build/cmd_output_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-16T08:20:29Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 96,
+        "startChar": 30,
+        "endLine": 96,
+        "endChar": 31
       },
       "revId": "00f906b339311920270455d053619ef26d0e8d33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
