@@ -1,0 +1,229 @@
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package build
+
+import (
+	"context"
+	"errors"
+	"testing"
+
+	"infra/build/siso/execute"
+)
+
+func TestCmdOutput(t *testing.T) {
+	execcmd := &execute.Cmd{
+		Desc:       "CXX foo.o",
+		ActionName: "cxx",
+		Dir:        "out/siso",
+		Outputs:    []string{"out/siso/foo.o"},
+	}
+	const command = "../../third_party/llvm-build/Release+Asserts/bin/clang++ -c ../../base/base.cc"
+
+	for _, tc := range []struct {
+		name           string
+		result         string
+		stdout, stderr []byte
+		rule           string
+		err            error
+		want           string
+	}{
+		{
+			name:   "successNoOutErr",
+			result: "SUCCESS",
+		},
+		{
+			name:   "successOut",
+			result: "SUCCESS",
+			stdout: []byte("warning: warning message\n"),
+			rule:   "clang/cxx",
+			want: `SUCCESS:  "./foo.o" CXX foo.o
+siso_rule:clang/cxx
+action:cxx
+../../third_party/llvm-build/Release+Asserts/bin/clang++ -c ../../base/base.cc
+`,
+		},
+		{
+			name:   "successOutNoRule",
+			result: "SUCCESS",
+			stdout: []byte("warning: warning message\n"),
+			want: `SUCCESS:  "./foo.o" CXX foo.o
+action:cxx
+../../third_party/llvm-build/Release+Asserts/bin/clang++ -c ../../base/base.cc
+`,
+		},
+		{
+			name:   "successErr",
+			result: "SUCCESS",
+			stderr: []byte("error: error message\n"),
+			rule:   "clang/cxx",
+			want: `SUCCESS:  "./foo.o" CXX foo.o
+siso_rule:clang/cxx
+action:cxx
+../../third_party/llvm-build/Release+Asserts/bin/clang++ -c ../../base/base.cc
+`,
+		},
+		{
+			name:   "successErrNoEOL",
+			result: "SUCCESS",
+			stderr: []byte("error: error message"),
+			rule:   "clang/cxx",
+			want: `SUCCESS:  "./foo.o" CXX foo.o
+siso_rule:clang/cxx
+action:cxx
+../../third_party/llvm-build/Release+Asserts/bin/clang++ -c ../../base/base.cc
+`,
+		},
+		{
+			name:   "error",
+			result: "FAILED",
+			rule:   "clang/cxx",
+			err:    errors.New("failed to exec: exit=1"),
+			want: `FAILED:  "./foo.o" CXX foo.o
+err: failed to exec: exit=1
+siso_rule:clang/cxx
+action:cxx
+../../third_party/llvm-build/Release+Asserts/bin/clang++ -c ../../base/base.cc
+`,
+		},
+		{
+			name:   "errorNoRule",
+			result: "FAILED",
+			err:    errors.New("failed to exec: exit=1"),
+			want: `FAILED:  "./foo.o" CXX foo.o
+err: failed to exec: exit=1
+action:cxx
+../../third_party/llvm-build/Release+Asserts/bin/clang++ -c ../../base/base.cc
+`,
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := context.Background()
+			cmd := &execute.Cmd{}
+			*cmd = *execcmd
+			if len(tc.stdout) > 0 {
+				w := cmd.StdoutWriter()
+				w.Write(tc.stdout)
+			}
+			if len(tc.stderr) > 0 {
+				w := cmd.StderrWriter()
+				w.Write(tc.stderr)
+			}
+			res := cmdOutput(ctx, tc.result, "", cmd, command, tc.rule, tc.err)
+			if got := res.String(); got != tc.want {
+				t.Errorf("cmdOutput got:\n%s\nwant:\n%s", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestCmdOutputMsg(t *testing.T) {
+	execcmd := &execute.Cmd{
+		Desc:       "CXX foo.o",
+		ActionName: "cxx",
+		Dir:        "out/siso",
+		Outputs:    []string{"out/siso/foo.o"},
+	}
+	const shortCommand = "python3 ../../build/gen.py gen/base.txt"
+	const longCommand = "../../third_party/llvm-build/Release+Asserts/bin/clang++ -c ../../base/base.cc -o obj/base/base.o"
+
+	for _, tc := range []struct {
+		name            string
+		command         string
+		width           int
+		verboseFailures bool
+		want            string
+	}{
+		{
+			name:    "short",
+			command: shortCommand,
+			want: `FAILURE:  "./foo.o" CXX foo.o
+err: exit=1
+python3 ../../build/gen.py gen/base.txt
+`,
+		},
+		{
+			name:    "shortWide",
+			command: shortCommand,
+			width:   100,
+			want: `FAILURE:  "./foo.o" CXX foo.o
+err: exit=1
+python3 ../../build/gen.py gen/base.txt
+`,
+		},
+		{
+			name:            "shortVerbose",
+			command:         shortCommand,
+			width:           100,
+			verboseFailures: true,
+			want: `FAILURE:  "./foo.o" CXX foo.o
+err: exit=1
+action:cxx
+python3 ../../build/gen.py gen/base.txt
+`,
+		},
+		{
+			name:    "long",
+			command: longCommand,
+			want: `FAILURE:  "./foo.o" CXX foo.o
+err: exit=1
+../../third_party/llvm-build/Release+Asserts/bin/clang++ -c ../../base/base.cc -o obj/base/base.o
+`,
+		},
+		{
+			name:    "longNarrow",
+			command: longCommand,
+			width:   80,
+			want: `FAILURE:  "./foo.o" CXX foo.o
+err: exit=1
+../../third_party/llvm-build/Release+Asserts/bin/clang++ -c ../.  ...(too long)
+Use '--verbose_failures' to see the command lines
+`,
+		},
+		{
+			name:            "longNarrowVerbose",
+			command:         longCommand,
+			width:           80,
+			verboseFailures: true,
+			want: `FAILURE:  "./foo.o" CXX foo.o
+err: exit=1
+action:cxx
+../../third_party/llvm-build/Release+Asserts/bin/clang++ -c ../../base/base.cc -o obj/base/base.o
+`,
+		},
+		{
+			name:    "longWide",
+			command: longCommand,
+			width:   160,
+			want: `FAILURE:  "./foo.o" CXX foo.o
+err: exit=1
+../../third_party/llvm-build/Release+Asserts/bin/clang++ -c ../../base/base.cc -o obj/base/base.o
+`,
+		},
+		{
+			name:            "longWideVerbose",
+			command:         longCommand,
+			width:           160,
+			verboseFailures: true,
+			want: `FAILURE:  "./foo.o" CXX foo.o
+err: exit=1
+action:cxx
+../../third_party/llvm-build/Release+Asserts/bin/clang++ -c ../../base/base.cc -o obj/base/base.o
+`,
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := context.Background()
+			cmd := &execute.Cmd{}
+			*cmd = *execcmd
+			res := cmdOutput(ctx, "FAILURE", "", cmd, tc.command, "", errors.New("exit=1"))
+			if res == nil {
+				t.Fatalf("res=nil; want non-nil")
+			}
+			if got := res.Msg(tc.width, false, tc.verboseFailures); got != tc.want {
+				t.Errorf("cmdOutput.Msg(%d,concole=false,verboseFailures=%t) got:\n%s\nwant:\n%s", tc.width, tc.verboseFailures, got, tc.want)
+			}
+		})
+	}
+}
