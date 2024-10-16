@@ -59,6 +59,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abf67f99_15e670cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2024-10-16T22:21:59Z",
+      "side": 1,
+      "message": "+thakis",
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb50be8_8d62bf0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2024-10-16T22:21:59Z",
+      "side": 1,
+      "message": "I expect thakis@ (added) and mentovai@ have stronger opinions than I do.\n\nThat said, I feel like maybe we\u0027re conflating two different things? In b/373496435, the complaint is that they can\u0027t see which target failed. In b/333693728 the complaint is that we don\u0027t get the full command line for the failed target. In the former case, the user is just asking that we print out the target name after the full command line, and that seems fine to me (though maybe mentovai@ or thakis@ might disagree?); the target name is going to be relatively short (only a couple of wrapped lines, I\u0027d guess)? Though that might only be true if you have only a single build failure, so I\u0027m not sure how well that scales... I personally would usually only worry about a single failure, but I\u0027m not sure what Nico or Mark would want.\n\nI don\u0027t think a truncated version of the command line is particularly useful; as you can see in your \"after\" screenshot, we don\u0027t even get to the clang++ argument in the command line before things are truncated, so that prefix is going to be the same for (virtually?) all of the C++ targets, and even that\u0027s with a relatively wide window.",
+      "parentUuid": "9aeb2c95_c013fd1d",
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "814cdd72_cc615b5d",
