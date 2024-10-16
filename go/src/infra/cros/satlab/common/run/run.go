@@ -49,35 +49,39 @@ const (
 
 // Run holds the arguments that are needed for the run command.
 type Run struct {
-	Image         string
-	Model         string
-	Board         string
-	Milestone     string
-	Build         string
-	Pool          string
-	Suite         string
-	Tests         []string
-	Testplan      string
-	TestplanLocal string
-	Harness       string
-	TestArgs      string
-	SatlabId      string
-	CFT           bool
+	Image            string
+	Model            string
+	Board            string
+	Milestone        string
+	Build            string
+	Pool             string
+	Suite            string
+	Tests            []string
+	Testplan         string
+	TestplanLocal    string
+	Harness          string
+	TestArgs         string
+	SatlabId         string
+	CFT              bool
 	// TRV2 determines whether we will use Test Runner V2
-	TRV2        bool
-	DynamicTRV2 bool
-	Local       bool
-	TimeoutMins int
+	TRV2             bool
+	DynamicTRV2      bool
+	Local            bool
+	TimeoutMins      int
+	TagIncludes      []string
+	TagExcludes      []string
+	TestNameIncludes []string
+	TestNameExcludes []string
 	// Runs with Ctpv2 and Quota Scheduler if true and CFT is true
-	RunCtpv2WithQs bool
+	RunCtpv2WithQs   bool
 	// If true, only runs the tests that have not passed
 	IsIncrementalRun bool
 	// Any configs related to results upload for this test run.
-	AddedDims map[string]string
-	Tags      map[string]string
+	AddedDims        map[string]string
+	Tags             map[string]string
 
-	UploadToCpcon bool
-	MaxInShard    int64
+	UploadToCpcon    bool
+	MaxInShard       int64
 }
 
 // TriggerRun triggers the Run with the given information
@@ -363,6 +367,14 @@ func (c *Run) createTestPlan() (*satlabrpcserver.CftMixTestplan, error) {
 
 	if c.Suite != "" {
 		tp = builder.TestPlanForSuites([]string{c.Suite})
+		if len(c.TagIncludes) > 0 || len(c.TagExcludes) > 0 || len(c.TestNameIncludes) > 0 || len(c.TestNameExcludes) > 0 {
+			tp.TagCriteria = &api.TestSuite_TestCaseTagCriteria{
+				Tags: c.TagIncludes,
+				TagExcludes: c.TagExcludes,
+				TestNames: c.TestNameIncludes,
+				TestNameExcludes: c.TestNameExcludes,
+			}
+		}
 		if c.CFT {
 			return &satlabrpcserver.CftMixTestplan{Cft: tp}, nil
 		} else {
