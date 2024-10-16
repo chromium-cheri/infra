@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9aeb2c95_c013fd1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-16T17:03:12Z",
+      "side": 1,
+      "message": "\u003e I think one line is a big too low - for the below example, we can\u0027t even see that this invokes clang, it just shows the rewrapper part of the command-line.\n\nIndeed, it looks it needs to print more characters to make it useful. \n\n\u003e especially once we finish the design of the config file mechanism.\n\n+1 to allow users to configure the behaviors as they want.",
+      "parentUuid": "7277d41d_dfef1d35",
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "814cdd72_cc615b5d",
         "filename": "go/src/infra/build/siso/build/cmd_output_log.go",
         "patchSetId": 3
