@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7277d41d_dfef1d35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-10-16T16:57:48Z",
+      "side": 1,
+      "message": "I think the idea of showing a truncated command-line if it becomes too long is good in general, especially once we finish the design of the config file mechanism.\n\nBazel does something similar by default, but 1) always prints full command-line arguments (doesn\u0027t truncate in the middle of one), and 2) has a longer maximum length of ~200 characters. I think one line is a big too low - for the below example, we can\u0027t even see that this invokes clang, it just shows the rewrapper part of the command-line.\n\n+mmentovai +dpranke - Does this new behavior work for you? I don\u0027t want us to regress on b/333693728.\n\nBefore: https://screenshot.googleplex.com/6RFL845R9XdoV8T\nAfter: https://screenshot.googleplex.com/8U47qKQ6oBzH8sB\n\nCopy \u0026 paste instructions if you want to try it out yourself:\n\n```\ncd ~/infra/infra/go/src/infra/build/siso\ngit fetch https://chromium.googlesource.com/infra/infra refs/changes/31/5932431/3 \u0026\u0026 git checkout -b change-5932431 FETCH_HEAD\ngclient sync -D\neval $(../../../../env.py)\ngo build -o /tmp/siso-5932431\n\ncd ~/chromium/src\ngn gen --args\u003d\"use_siso\u003dtrue use_remoteexec\u003dtrue\" out/siso\necho broken \u003e\u003e base/at_exit.cc\nSISO_PATH\u003d/tmp/siso-5932431 autoninja -C out/siso base\n```",
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "814cdd72_cc615b5d",
