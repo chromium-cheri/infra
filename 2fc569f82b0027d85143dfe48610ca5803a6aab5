@@ -16,6 +16,24 @@
       "message": "Hi Brian, The Mac build is broken. I am not sure how to fix it. Could you also help me with that too?\nThanks!",
       "revId": "2fc569f82b0027d85143dfe48610ca5803a6aab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e17a9d_bf87fc1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-10-17T21:18:30Z",
+      "side": 1,
+      "message": "```\n pytype/typegraph/solver.cc:129:49: error: \u0027value\u0027 is unavailable: introduced in macOS 10.13\n    return {path_exists, \u0026current_trie_node-\u003epath.value()};\n                                                  ^\n  /opt/s/w/ir/cache/osx_sdk/XCode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/optional:953:27: note: \u0027value\u0027 has been explicitly marked unavailable here\n      constexpr value_type\u0026 value() \u0026\n                            ^\n  pytype/typegraph/solver.cc:149:70: error: \u0027value\u0027 is unavailable: introduced in macOS 10.13\n      return {current_trie_node-\u003epath_exists, \u0026current_trie_node-\u003epath.value()};\n```\n\nNow it\u0027s 2024 we can move to 10.15 right? @iannucci@chromium.org\n\nI will investigate how we can get out of this Mac nightmare, or we can use prebuilt wheel for now.",
+      "parentUuid": "a4fd2715_1f6150f7",
+      "revId": "2fc569f82b0027d85143dfe48610ca5803a6aab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
