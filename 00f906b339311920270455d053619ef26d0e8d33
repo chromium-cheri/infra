@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "75d00eff_fc64626c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-17T02:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9aff7c5_176d4885",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7277d41d_dfef1d35",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -94,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "361f60ca_e90ba768",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-17T02:18:05Z",
+      "side": 1,
+      "message": "I think partial command line is not useful, and full command line may be too long not fit in terminal windows, so it would be better to check siso_output file in editor or so, rather than partial command line in terminal (beginning of command line may be scrolled away on terminal).\n\nwhen not on terminal (e.g. bots), it will print full command line even without `--verbose_failures`",
+      "parentUuid": "8cb50be8_8d62bf0c",
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "814cdd72_cc615b5d",
@@ -107,6 +149,30 @@
       "writtenOn": "2024-10-16T08:20:29Z",
       "side": 1,
       "message": "Is it better to use constant values with iota for each result type?",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e096a2_89cc9308",
+        "filename": "go/src/infra/build/siso/build/cmd_output_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-17T02:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "814cdd72_cc615b5d",
       "range": {
         "startLine": 18,
         "startChar": 10,
@@ -140,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb1b5ba_e1a95b82",
+        "filename": "go/src/infra/build/siso/build/cmd_output_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-17T02:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20bae455_31213268",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a197ca5e_5f663a13",
@@ -153,6 +243,30 @@
       "writtenOn": "2024-10-16T08:12:30Z",
       "side": 1,
       "message": "Please fix this INFO reported by Tip Prediction: AI Readability\n\nAnalyzer Description: Runs go/tip-prediction tool on the commit.\nOwner: peeps-genai-team@google.com\n\nAI Readability\n\nReview [go/go-style/decisions#getters](http://go/go-style/decisions#getters) - it may improve this code:\n\nFunction and method names should not use a `Get` or `get` prefix, unless the underlying concept uses the word \"get\" (e.g. an HTTP GET). Prefer starting the name with the noun directly, for example use `Counts` over `GetCounts`.\nIf the function involves performing a complex computation or executing a remote call, a different word like `Compute` or `Fetch` can be used in place of `Get`, to make it clear to a reader that the function call may take time and could block or fail.\n\nWas this tip helpful? [Yes 👍](http://go/gerrit-tip-prediction-thumbs-up?title\u003d[Yes%20👍]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5932431%2F3) / [No 👎](http://go/gerrit-tip-prediction-thumbs-down?title\u003d[No%20👎]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5932431%2F3)\nWould you like to provide additional [feedback](http://go/gerrit-tip-prediction-feedback?title\u003d[Feedback]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5932431%2F3)?\nWant to opt out of Tip Predictions completely? [Opt out](http://go/gerrit-tip-prediction-optout)\nOther questions? Check out the [FAQs](http://go/gerrit-tip-prediction-faqs).",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c44a1e_6b40e644",
+        "filename": "go/src/infra/build/siso/build/cmd_output_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-17T02:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a197ca5e_5f663a13",
       "range": {
         "startLine": 29,
         "startChar": 1,
@@ -186,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7214613_6dc21441",
+        "filename": "go/src/infra/build/siso/build/cmd_output_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-17T02:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e1dad1e_79757e94",
+      "range": {
+        "startLine": 49,
+        "startChar": 29,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f226c08f_c46679c7",
@@ -199,6 +337,30 @@
       "writtenOn": "2024-10-16T08:20:29Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 96,
+        "startChar": 30,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec9e187c_6313a5d1",
+        "filename": "go/src/infra/build/siso/build/cmd_output_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-17T02:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f226c08f_c46679c7",
       "range": {
         "startLine": 96,
         "startChar": 30,
@@ -223,6 +385,30 @@
       "side": 1,
       "message": "\u003e \"ouptut\" is a possible misspelling of \"output\".\n\nPlease fix.",
       "parentUuid": "5a4e02b3_42418389",
+      "range": {
+        "startLine": 133,
+        "startChar": 25,
+        "endLine": 133,
+        "endChar": 31
+      },
+      "revId": "00f906b339311920270455d053619ef26d0e8d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "befb6b7c_e672db62",
+        "filename": "go/src/infra/build/siso/build/cmd_output_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-17T02:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2147a1c_f69c4fbf",
       "range": {
         "startLine": 133,
         "startChar": 25,
