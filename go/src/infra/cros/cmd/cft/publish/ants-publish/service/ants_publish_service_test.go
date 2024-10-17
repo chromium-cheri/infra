@@ -124,3 +124,42 @@ func TestValidateAntsPublishRequest(t *testing.T) {
 		})
 	}
 }
+
+func TestArtifactMetadata(t *testing.T) {
+	testCases := []struct {
+		name     string
+		path     string
+		wantName string
+		wantType string
+	}{
+		{
+			name:     "log",
+			path:     "provision/foo/log.txt",
+			wantName: "provision_foo_log.txt",
+			wantType: "text/plain",
+		},
+		{
+			name:     "xml",
+			path:     "test/tf/result.xml",
+			wantName: "result.xml",
+			wantType: "text/xml",
+		},
+	}
+
+	aps := &AntsPublishService{
+		metadata: &metadata.PublishAntsMetadata{AntsInvocationId: "I123", ParentWorkUnitId: "WU1"},
+	}
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			got := aps.artifactMetadata(tc.path)
+
+			if got.Name != tc.wantName {
+				t.Errorf("Unexpected name. want %s got %s", tc.wantName, got.Name)
+			}
+
+			if got.ContentType != tc.wantType {
+				t.Errorf("Unexpected content type. want %s got %s", tc.wantType, got.ContentType)
+			}
+		})
+	}
+}
