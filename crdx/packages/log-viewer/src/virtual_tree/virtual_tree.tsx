@@ -140,6 +140,9 @@ export function VirtualTree<T extends TreeNodeData>({
   // List of expanded(open) tree data which will render as tree nodes.
   const [openTreeDataList, setOpenTreeDataList] = useState<TreeData<T>[]>([]);
 
+  // Controls whether the tree scrolling is enabled
+  const [enableTreeScroll, setEnableTreeScroll] = useState<boolean>(true);
+
   // List of collapsed(closed) tree data which will not be rendered
   // as tree nodes.
   const closedTreeNodeIdToSubTreeIds = useRef<Map<string, string[]>>(new Map());
@@ -232,6 +235,7 @@ export function VirtualTree<T extends TreeNodeData>({
     const matches = getSearchMatches(treeDataList);
     const index = getFirstVisibleSearchMatchIndex(matches, treeDataList);
     searchMatchesRef.current = matches;
+    setEnableTreeScroll(true);
     setDisplaySearchIndex(index);
   }
 
@@ -310,6 +314,9 @@ export function VirtualTree<T extends TreeNodeData>({
     } else {
       expandNodes([treeData]);
     }
+
+    // Disable the tree scrolling when a node is toggled
+    setEnableTreeScroll(false);
   };
 
   const handleNodeSelect = (treeData: TreeData<T>) => {
@@ -374,7 +381,8 @@ export function VirtualTree<T extends TreeNodeData>({
         index,
         firstVisibleIndex.current,
         lastVisibleIndex.current,
-      )
+      ) &&
+      enableTreeScroll
     ) {
       virtuosoRef.current?.scrollToIndex({
         index,
@@ -382,7 +390,7 @@ export function VirtualTree<T extends TreeNodeData>({
         behavior: 'auto',
       });
     }
-  }, [openTreeDataList, searchActiveIndex, scrollToggle]);
+  }, [openTreeDataList, searchActiveIndex, scrollToggle, enableTreeScroll]);
 
   /**
    * Updates the search state every time the search pattern is updated. The
