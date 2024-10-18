@@ -33,22 +33,22 @@ class CompletedBuildPubsubIngestor(BaseHandler):
       envelope = self.request.get_json(force=True)
       # See the list of available 'attributes' at https://bit.ly/47fCmXC
       version = envelope['message']['attributes'].get('version')
-      if version and version != 'v2':
-        logging.info('Ignoring versions other than v2')
+      if version != 'v2':
+        logging.info('Ignoring versions other than v2. Encountered version %s',
+                     version)
         return
-      if not version or version == 'v2':
-        result = Parse(
-            base64.b64decode(envelope['message']['data']),
-            notification_pb2.BuildsV2PubSub(),
-            ignore_unknown_fields=True)
-        build_id = result.build.id
-        status = result.build.status
-        if (status
-            & common_pb2.Status.ENDED_MASK == common_pb2.Status.ENDED_MASK):
-          # We don't need to check if the build is accessible, as in the v2 we
-          # add configuration so that we only receive the builds we care about,
-          # instead of everything.
-          _HandlePossibleCodeCoverageBuild(int(build_id))
+      result = Parse(
+          base64.b64decode(envelope['message']['data']),
+          notification_pb2.BuildsV2PubSub(),
+          ignore_unknown_fields=True)
+      build_id = result.build.id
+      status = result.build.status
+      if (status
+          & common_pb2.Status.ENDED_MASK == common_pb2.Status.ENDED_MASK):
+        # We don't need to check if the build is accessible, as in the v2 we
+        # add configuration so that we only receive the builds we care about,
+        # instead of everything.
+        _HandlePossibleCodeCoverageBuild(int(build_id))
 
     except (ValueError, KeyError) as e:
       # Ignore requests with invalid message.
