@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd54a67_707719c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-18T16:21:52Z",
+      "side": 1,
+      "message": "Does it make sense to have a regression test for this type of issue? Not sure if we can come up with a good test case, though.",
+      "revId": "a140407212060d766acd8d6bea0ce329482a3ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
