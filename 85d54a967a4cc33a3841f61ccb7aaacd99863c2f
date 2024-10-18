@@ -109,6 +109,30 @@
       },
       "revId": "85d54a967a4cc33a3841f61ccb7aaacd99863c2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b9990b_7bfa5296",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-10-18T20:07:05Z",
+      "side": 1,
+      "message": "Acknowledged-- @justinsuen@google.com this is fixed right?",
+      "parentUuid": "a80d4670_d93916eb",
+      "range": {
+        "startLine": 197,
+        "startChar": 1,
+        "endLine": 214,
+        "endChar": 2
+      },
+      "revId": "85d54a967a4cc33a3841f61ccb7aaacd99863c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
