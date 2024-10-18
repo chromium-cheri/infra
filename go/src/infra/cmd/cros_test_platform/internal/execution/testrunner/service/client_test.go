@@ -102,7 +102,7 @@ func TestNonExistentBot(t *testing.T) {
 		t.Run("the validation fails.", func(t *ftt.Test) {
 			botExists, rejectedTaskDims, err := skylab.ValidateArgs(ctx, &args)
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, rejectedTaskDims, should.Resemble(expectedRejectedTaskDims))
+			assert.Loosely(t, rejectedTaskDims, should.Match(expectedRejectedTaskDims))
 			assert.Loosely(t, botExists, should.BeFalse)
 			assert.Loosely(t, loggerOutput(ml, logging.Warning), should.ContainSubstring("nonexistent-board"))
 		})
@@ -166,7 +166,7 @@ func TestValidateArgsExplicitPool(t *testing.T) {
 		t.Run("the validation fails.", func(t *ftt.Test) {
 			botExists, rejectedTaskDims, err := skylab.ValidateArgs(ctx, &args)
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, rejectedTaskDims, should.Resemble(expectedRejectedTaskDims))
+			assert.Loosely(t, rejectedTaskDims, should.Match(expectedRejectedTaskDims))
 			assert.Loosely(t, botExists, should.BeFalse)
 			assert.Loosely(t, loggerOutput(ml, logging.Warning), should.ContainSubstring("existing-board"))
 		})
