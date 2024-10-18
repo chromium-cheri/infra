@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a40705_f851eae7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-18T23:50:13Z",
+      "side": 1,
+      "message": "Neat, I\u0027ve never used staticcheck before - is there any special setup required for folks to use this locally? \n\nIf so, it might be helpful to document steps to run these checks in a README (also I think it could be helpful to start a README in general for the fleet console backend)",
+      "revId": "d5e43410b07e896827b676b7dd91c87cd804024c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
