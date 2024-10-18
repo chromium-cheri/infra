@@ -52,6 +52,23 @@
       "parentUuid": "34b97676_31fbc256",
       "revId": "d5e43410b07e896827b676b7dd91c87cd804024c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42710597_8d0cf32f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-18T23:59:43Z",
+      "side": 1,
+      "message": "If this doesn\u0027t run in the CI somehow (either as a presubmit check or an analyzer) it will be ignored. Very few people will be bothered to run the check manually. So don\u0027t expect this code to be passing these checks...",
+      "revId": "d5e43410b07e896827b676b7dd91c87cd804024c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
