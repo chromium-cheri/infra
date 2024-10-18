@@ -16,6 +16,24 @@
       "message": "Neat, I\u0027ve never used staticcheck before - is there any special setup required for folks to use this locally? \n\nIf so, it might be helpful to document steps to run these checks in a README (also I think it could be helpful to start a README in general for the fleet console backend)",
       "revId": "d5e43410b07e896827b676b7dd91c87cd804024c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34b97676_31fbc256",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-18T23:54:41Z",
+      "side": 1,
+      "message": "You have to install the executable, but other than that there are no specific requirements.\n\nAlthough I suppose theoretically you could `go run` the URL path of `staticcheck`.\n\nI mostly use staticcheck as a signal that, at some point in the past, there was a concerted effort to make the project staticcheck clean, except for the errors listed in the file that are explicitly forgiven.\n\nA readme is a good idea. I\u0027ll add one in a bit.",
+      "parentUuid": "e9a40705_f851eae7",
+      "revId": "d5e43410b07e896827b676b7dd91c87cd804024c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
