@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d02e86_ee65bb72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-19T00:04:07Z",
+      "side": 1,
+      "message": "LGTM though I only did a quick review - I\u0027ll defer more detailed review to Robbie and Vadim who might have stronger opinions on how to structure code for Go CLI tools.  \n\nHigh level comment: It would be good to include info on how to run the CLI tool in the README for the fleet console",
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20c2c3cd_18466773",
+        "filename": "go/src/infra/fleetconsole/internal/site/site.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-19T00:04:07Z",
+      "side": 1,
+      "message": "Is XDG_CACHE_HOME set on all platforms? It may be helpful to comment any assumptions this code is making about the environment the user is running it in.",
+      "fixSuggestions": [
+        {
+          "fixId": "d3daaf1d_aaa6a6bb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/site/site.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "\treturn filepath.Join(os.Getenv(\"XDG_CACHE_HOME\"), progName, \"auth\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
