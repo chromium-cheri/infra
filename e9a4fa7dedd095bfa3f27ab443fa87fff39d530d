@@ -37,6 +37,190 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ccd54a4_900986eb",
+        "filename": "go/src/infra/fleetconsole/internal/commands/ping.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-19T00:43:04Z",
+      "side": 1,
+      "message": "Assuming you are going to have more subcommands making RPCs, this should be part of some reusable code.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 67
+      },
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e45e16e_4d1768a4",
+        "filename": "go/src/infra/fleetconsole/internal/commands/ping.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-19T00:43:04Z",
+      "side": 1,
+      "message": "nit: what makes it secure? I think the more correct term is \"authenticating client\" (since it authenticates requests by attaching tokens to them). It is in fact very not secure when c.commonFlags.HTTP() is true.",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3822fd0e_dd121a17",
+        "filename": "go/src/infra/fleetconsole/internal/commands/ping.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-19T00:43:04Z",
+      "side": 1,
+      "message": "This should basically never be used... If the user is not logged in, the tool should quickly fail with an error asking the user to login. That way when a tool is used from within scripts, or ran in parallel, or ran with its stdout/stderr redirected, it won\u0027t just hang.\n\nPlease use auth.SilentLogin. If you have a Done(...) error reporter, it can check if the error is auth.ErrLoginRequire and print a concrete instructions how to login (normally run `luci-auth login`, or `\u003cyour-tool\u003e login` if you install https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20241018204525-6b0088acb412/auth/client/authcli#SubcommandLogin).\n\nauth.InteractiveLogin exists basically to implement https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20241018204525-6b0088acb412/auth/client/authcli#SubcommandLogin",
+      "range": {
+        "startLine": 98,
+        "startChar": 50,
+        "endLine": 98,
+        "endChar": 66
+      },
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb89994_5f016ff5",
+        "filename": "go/src/infra/fleetconsole/internal/site/commonflags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-19T00:43:04Z",
+      "side": 1,
+      "message": "There\u0027s already a standard set of flags for that: https://pkg.go.dev/go.chromium.org/luci/common/logging#Config\n\n```\ntype CommonFlags struct {\n  ...\n  logging logging.Config\n}\n\nfunc (fl *CommonFlags) Register(f *flag.FlagSet) {\n  ...\n  fl.logging.AddFlags(f)\n}\n\n\nfunc (...) {\n  ctx :\u003d cli.GetContext(a, c, env)\n  ctx \u003d fl.logging.Set(ctx)\n  ...\n}\n```\n\nThis is slightly less awkward if instead of CommonFlags, use \"base\" Subcommand (lucicfg uses this pattern [see](https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/cli/base/base.go)):\n\n```\ntype Subcommand struct {\n  subcommands.CommandRunBase\n  \n  logConfig  logging.Config // for -log-level, used by ModifyContext\n  authFlags  authcli.Flags  // for -service-account-json\n}\n\n// ModifyContext implements cli.ContextModificator.\nfunc (c *Subcommand) ModifyContext(ctx context.Context) context.Context {\n  return c.logConfig.Set(ctx)\n}\n\n// Init registers common flags.\nfunc (c *Subcommand) Init() {\n  c.logConfig.Level \u003d logging.Info\n  c.logConfig.AddFlags(\u0026c.Flags)\n  \n  c.authFlags.Register(\u0026c.Flags, DefaultAuthOptions())\n}\n\n// Done reports result of the command execution.\n//\n// Returns the process exit code.\nfunc (c *Subcommand) Done(err error) int {\n  if err !\u003d nil {\n    // Pretty print the error, etc.\n    return 1\n  }\n  return 0\n}\n\n// Subcommand may implement other common functionality, like JSON output flag,\n// argv checks, recognizing CLI errors etc.\n\n...\n\nvar PingCommand *subcommands.Command \u003d \u0026subcommands.Command{\n  CommandRun: func() subcommands.CommandRun {\n    c :\u003d \u0026pingCommand{}\n    c.Init()\n    c.Flags.BoolVar(\u0026c.moreFlags, ...)\n    return c\n  },\n}\n\ntype pingCommand struct {\n  Subcommand\n  \n  moreFlags bool\n}\n\nfunc (p *pingCommand) Run(a subcommands.Application, args []string, env subcommands.Env) int {\n  // This call realizes that `p` has ModifyContext and calls it.\n  ctx :\u003d cli.GetContext(a, p, env)\n  return p.Done(p.run(ctx))\n}\n\nfunc (p *pingCommand) run(ctx context.Context) error {\n  ...\n}\n\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 58
+      },
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa4412d_9c287847",
+        "filename": "go/src/infra/fleetconsole/internal/site/commonflags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-19T00:43:04Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of this. I don\u0027t like excessive hardcoding. It can all be reasonably done with a single flag `-backend-addr` defaulting to the production URL (i.e. we\u0027ll hardcode only single production URL, and only exclusively to simplify lives of end-users).\n\nFor dev and localhost runs, pass `-backend-addr` explicitly. It\u0027s unlikely they\u0027ll be manually used often enough to warrant more hardcoding.\n\nIf `-backend-addr` is localhost or 127.0.0.1, then use HTTP, otherwise HTTPs.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 1
+      },
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fb119af_40a1c996",
+        "filename": "go/src/infra/fleetconsole/internal/site/commonflags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-19T00:43:04Z",
+      "side": 1,
+      "message": "This doesn\u0027t compose. Logging may need to happen from deep inside the callstack, there\u0027s no *CommonFlags there.\n\nI believe the standard way of doing this is to log at different verbosity level and then pass necessary `-log-level` flag (defaulting to \"info\").\n\nE.g. errors are logged via logging.Errorf, stuff that should be visible by default at logging.Infof and various trace logs at logging.Debugf.\n\nThen during debugging pass `-log-level debug` to see all logs.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7227de1f_45af1d5b",
+        "filename": "go/src/infra/fleetconsole/internal/site/site.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-19T00:43:04Z",
+      "side": 1,
+      "message": "Why? What\u0027s wrong with the default location?\n\nSecretsDir must be reused by all binaries to allow \"single sign in\". In particular, this code is not compatible with \"luci-auth login\" credentials.\n\nThis proliferation of different SecretsDir for no good reason is one of the causes of \"why do I need to login 5 separate times\" problem (another cause is different unique combination of OAuth scopes).",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193f6cbd_ecac4ba8",
+        "filename": "go/src/infra/fleetconsole/internal/site/site.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-19T00:43:04Z",
+      "side": 1,
+      "message": "What problem does this solve?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 21
+      },
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20c2c3cd_18466773",
         "filename": "go/src/infra/fleetconsole/internal/site/site.go",
         "patchSetId": 1
@@ -66,6 +250,52 @@
           ]
         }
       ],
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0abac84d_888420e4",
+        "filename": "go/src/infra/fleetconsole/internal/site/site.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-19T00:43:04Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 46,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e1b738a_4f6d34d0",
+        "filename": "go/src/infra/fleetconsole/internal/site/site.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-19T00:43:04Z",
+      "side": 1,
+      "message": "Is this really necessary?",
+      "range": {
+        "startLine": 47,
+        "startChar": 55,
+        "endLine": 47,
+        "endChar": 100
+      },
       "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
