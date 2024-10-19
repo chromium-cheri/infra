@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cae97bf_ea1a22f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-19T00:07:42Z",
+      "side": 1,
+      "message": "This general structure of CLI is basically inherited from shivas via copying and pasting through about three projects at this point, with some changes to make the directory structure flatter and support integration testing.\n\nNow is a good time to revisit whether it actually makes sense before the pattern gets too established.",
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e8d02e86_ee65bb72",
