@@ -87,6 +87,24 @@
       "parentUuid": "42710597_8d0cf32f",
       "revId": "d5e43410b07e896827b676b7dd91c87cd804024c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "559a0a52_eec24966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-19T04:51:19Z",
+      "side": 1,
+      "message": "Actually, if the following change is accepted, then `staticcheck` will just be one of the tools in the checkout environment, no install step required.\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5942745/",
+      "parentUuid": "374b9e7f_559c0ae5",
+      "revId": "d5e43410b07e896827b676b7dd91c87cd804024c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
