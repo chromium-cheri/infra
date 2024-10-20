@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d504522_afbc9ff5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-20T04:16:56Z",
+      "side": 1,
+      "message": "(was going to leave more comments but I see vadim already left some great ones)",
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ccd54a4_900986eb",
@@ -250,6 +267,24 @@
           ]
         }
       ],
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb7ac08a_0e931066",
+        "filename": "go/src/infra/fleetconsole/internal/site/site.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-20T04:16:56Z",
+      "side": 1,
+      "message": "Aside from what vadim mentioned above (i.e. don\u0027t override this directory at all), use https://pkg.go.dev/os#UserConfigDir as a portable way to do this instead.",
+      "parentUuid": "20c2c3cd_18466773",
       "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
