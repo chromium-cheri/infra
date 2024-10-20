@@ -34,6 +34,24 @@
       "parentUuid": "53ba3a0f_6221dfde",
       "revId": "a708fc15a06a5b1f441a38e05837603db14e790f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c480064b_d930f8e5",
+        "filename": "go/src/infra/appengine/poros/taskspb/createasset_handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2024-10-20T18:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a564cbc_7f7de9f4",
+      "revId": "a708fc15a06a5b1f441a38e05837603db14e790f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
