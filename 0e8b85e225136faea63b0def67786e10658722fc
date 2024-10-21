@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678def2b_5a9fcf7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-21T19:05:11Z",
+      "side": 1,
+      "message": "I don\u0027t think this is going to work without more hackery in [build.py](https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/build.py). IIUC, it is currently incapable of producing armv7l binaries at all.\n\nI\u0027ll see if this can be improved...",
+      "revId": "0e8b85e225136faea63b0def67786e10658722fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
