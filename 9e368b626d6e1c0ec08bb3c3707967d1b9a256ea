@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6262032e_2bf313df",
+        "filename": "go/src/infra/cmd/crosfleet/internal/dut/lease.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2024-10-21T00:18:42Z",
+      "side": 1,
+      "message": "\"lase\" is incorrectly spelled :)",
+      "range": {
+        "startLine": 157,
+        "startChar": 47,
+        "endLine": 157,
+        "endChar": 51
+      },
+      "revId": "9e368b626d6e1c0ec08bb3c3707967d1b9a256ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
