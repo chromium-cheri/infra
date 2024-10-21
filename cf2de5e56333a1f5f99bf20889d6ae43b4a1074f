@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aabb7b38_ba1e9775",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2024-10-21T17:19:48Z",
+      "side": 1,
+      "message": "We receive messages with no `version` info, which I guess by default mean v1, but the code tries to process it as v2.",
+      "parentUuid": "be16ba09_451f3071",
+      "revId": "cf2de5e56333a1f5f99bf20889d6ae43b4a1074f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f19c221_bb47bea5",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "cf2de5e56333a1f5f99bf20889d6ae43b4a1074f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed714a6_e9c9ffbc",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2024-10-21T17:19:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f19c221_bb47bea5",
       "revId": "cf2de5e56333a1f5f99bf20889d6ae43b4a1074f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
