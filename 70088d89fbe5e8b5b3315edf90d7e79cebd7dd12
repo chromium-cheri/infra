@@ -54,6 +54,24 @@
       ],
       "revId": "70088d89fbe5e8b5b3315edf90d7e79cebd7dd12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0964694e_7837c35e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-21T18:25:18Z",
+      "side": 1,
+      "message": "i used resetProvisionedInfoExec fro android as version representation was not established yet. resolving as that is not related to this function, applied logic here just in case if the exec will be used in future.",
+      "parentUuid": "8f442400_5a93165a",
+      "revId": "70088d89fbe5e8b5b3315edf90d7e79cebd7dd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
