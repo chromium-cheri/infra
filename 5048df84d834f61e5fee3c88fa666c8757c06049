@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62227736_fa96b291",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/workunitds.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-21T17:06:23Z",
+      "side": 1,
+      "message": "Are we going to be getting prod information from here on out? this will break the WU tree building if we can\u0027t fetch the info.",
+      "revId": "5048df84d834f61e5fee3c88fa666c8757c06049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
