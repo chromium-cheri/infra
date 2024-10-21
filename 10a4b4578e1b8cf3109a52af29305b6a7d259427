@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "745392e9_cc438ad0",
+        "filename": "go/src/infra/device_manager/cmd/expirer_service/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-21T18:15:19Z",
+      "side": 1,
+      "message": "Consider extracting this into a reusable struct, since IIUC, this is the third copy of this code.\n\n```\nvar dbConfig database.DatabaseConfig\ndbConfig.RegisterFlags() \n```",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "10a4b4578e1b8cf3109a52af29305b6a7d259427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
