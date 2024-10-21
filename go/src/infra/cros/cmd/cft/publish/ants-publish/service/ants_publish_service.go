@@ -281,7 +281,25 @@ func (aps *AntsPublishService) artifactMetadata(path string) *ab_qa_atp.BuildArt
 		InvocationId: aps.metadata.AntsInvocationId,
 		WorkUnitId:   aps.metadata.ParentWorkUnitId,
 		ContentType:  contentType,
+		ArtifactType: artifactType(filename),
 	}
+}
+
+// artifactType gets the artifact type for the given file
+func artifactType(path string) string {
+	if strings.Contains(path, "device_logcat") {
+		return "logcat"
+	} else if strings.Contains(path, "adb_log") {
+		return "adb log"
+	} else if strings.Contains(path, "host_log") {
+		return "host log"
+	} else if strings.Contains(path, "perfetto") {
+		return "perfetto"
+	} else if strings.Contains(path, "xml") {
+		return "xml"
+	}
+
+	return ""
 }
 
 func antsTestStatus(result *api.TestCaseResult) string {
