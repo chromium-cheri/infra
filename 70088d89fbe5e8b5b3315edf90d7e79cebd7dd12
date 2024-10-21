@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f442400_5a93165a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-10-21T18:21:30Z",
+      "side": 1,
+      "message": "Do we need a separate exec for Android? Right now I think it will fail at above `osVersion, err :\u003d cros.ReleaseBuildPath(ctx, run, info.NewLogger())` if the DUT use Android based OS.",
+      "fixSuggestions": [
+        {
+          "fixId": "9b488f03_2c3c6465",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "\tinfo.GetDut().GetVersionInfo().OsType \u003d getOsType(info)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "\tinfo.GetDut().GetVersionInfo().OsType \u003d getOsType(info)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/provision_info_execs.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "\nfunc getOsType(info *execs.ExecInfo) tlw.VersionInfo_OsType {\n\tif info.GetChromeos().GetIsAndroidBased() {\n\t\treturn tlw.VersionInfo_ANDROID\n\t} else if info.GetChromeos() !\u003d nil {\n\t\treturn tlw.VersionInfo_CHROMEOS\n\t}\n\treturn tlw.VersionInfo_UNKNOWN\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70088d89fbe5e8b5b3315edf90d7e79cebd7dd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
