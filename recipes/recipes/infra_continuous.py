@@ -58,12 +58,8 @@ CIPD_PACKAGE_BUILDERS = {
     # bionic-64 is the primary builder for linux-amd64, and the rest just
     # cross-compile to different platforms (to speed up the overall cycle time
     # by doing stuff in parallel).
-    'infra-continuous-bionic-64': [
-        'native:test',
-    ],
-    'infra-continuous-jammy-64': [
-        'linux-arm64',
-    ],
+    'infra-continuous-bionic-64': ['native:test',],
+    'infra-continuous-jammy-64': ['linux-arm64',],
 
     # 10.13 is the primary builder for darwin-amd64.
     'infra-continuous-mac-10.13-64': ['native:test:legacy',],
@@ -83,8 +79,8 @@ CIPD_PACKAGE_BUILDERS = {
 
     # Internal builders, they use exact same recipe.
     'infra-internal-continuous-bionic-64': [
-       'native:test',
-       'linux-arm64',
+        'native:test',
+        'linux-arm64',
     ],
     'infra-internal-continuous-win-64': [
         'native:test',
@@ -104,6 +100,7 @@ CIPD_PACKAGE_BUILDERS = {
         'dragonfly-amd64',
         'freebsd-386',
         'freebsd-amd64',
+        'freebsd-arm',
         'freebsd-arm64',
         'freebsd-riscv64',
         'illumos-amd64',
@@ -112,6 +109,7 @@ CIPD_PACKAGE_BUILDERS = {
         'linux-arm64',  # ~60 sec
         'openbsd-386',
         'openbsd-amd64',
+        'openbsd-arm',
         'openbsd-arm64',
         'openbsd-ppc64',
         'openbsd-riscv64',
