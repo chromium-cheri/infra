@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "895c65a6_ed5cda8d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-22T03:29:56Z",
+      "side": 1,
+      "message": "cflags_cc",
+      "range": {
+        "startLine": 288,
+        "startChar": 6,
+        "endLine": 288,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9d2730cc_c07b556e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser_test.go",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "  # ${cflags_cc} should be \"/Fpobj/generated_api_types_cc.pch /Yubuild/precompile.h /Ycbuild/precompile.h\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "800234b62f7a928a600b95aedf969f6e8ea02765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
