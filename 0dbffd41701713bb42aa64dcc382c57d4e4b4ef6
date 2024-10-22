@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01be2efc_583adae7",
+        "filename": "go/src/infra/fleetconsole/internal/commands/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-22T23:58:07Z",
+      "side": 1,
+      "message": "Thank you.\n\nThis actually settles a question that I\u0027ve had for a long time, which is what to do about documenting unexported stuff. Another part of the go documentation (that escapes me at the moment) says to use complete sentences with proper capitalization. And you can\u0027t do both.\n\n\u003e Best Practice: If you have doc comments for unexported code, follow the same custom as if it were exported (namely, starting the comment with the unexported name). This makes it easy to export it later by simply replacing the unexported name with the newly-exported one across both comments and code.",
+      "parentUuid": "7a2c0606_96878ed5",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "0dbffd41701713bb42aa64dcc382c57d4e4b4ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "484ea5f1_0396d40a",
         "filename": "go/src/infra/fleetconsole/internal/commands/common.go",
         "patchSetId": 6
@@ -71,6 +95,30 @@
       "writtenOn": "2024-10-22T20:37:14Z",
       "side": 1,
       "message": "the \"AI Readability\" thing is right this time, \"get...\" is usually avoid in the go code, i.e. this should just be \"authenticatedClient(...)\".",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "0dbffd41701713bb42aa64dcc382c57d4e4b4ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d9a676_6fd63d9c",
+        "filename": "go/src/infra/fleetconsole/internal/commands/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-22T23:58:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "484ea5f1_0396d40a",
       "range": {
         "startLine": 21,
         "startChar": 5,
@@ -129,6 +177,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ae4ee00_4e1818d3",
+        "filename": "go/src/infra/fleetconsole/internal/site/commonflags.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-22T23:58:07Z",
+      "side": 1,
+      "message": "I just removed the `Done`. Why do we need it?\n\nAlso, if I were to un-remove it. What is the proper way to pass in the context to `logging.Errorf(...)` and friends?\n\nI don\u0027t want to make the context a member of the Subcommand struct that seems weird,",
+      "parentUuid": "28f0eb9f_60738616",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 7
+      },
+      "revId": "0dbffd41701713bb42aa64dcc382c57d4e4b4ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc6a465d_7d7fdcbf",
         "filename": "go/src/infra/fleetconsole/internal/site/site.go",
         "patchSetId": 6
@@ -140,6 +212,30 @@
       "writtenOn": "2024-10-22T20:37:14Z",
       "side": 1,
       "message": "?\n\nAlso, does it really need to exist as a var? Is it ever going to be used independently, not as a part of DefaultAuthOptions?",
+      "range": {
+        "startLine": 19,
+        "startChar": 47,
+        "endLine": 19,
+        "endChar": 53
+      },
+      "revId": "0dbffd41701713bb42aa64dcc382c57d4e4b4ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55843e3_54cbab2f",
+        "filename": "go/src/infra/fleetconsole/internal/site/site.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-22T23:58:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc6a465d_7d7fdcbf",
       "range": {
         "startLine": 19,
         "startChar": 47,

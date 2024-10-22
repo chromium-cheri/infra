@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "033f6074_e1da6cae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-22T23:58:07Z",
+      "side": 1,
+      "message": "Self-acking my comment.",
+      "parentUuid": "3cae97bf_ea1a22f0",
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e8d02e86_ee65bb72",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
