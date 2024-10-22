@@ -307,6 +307,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ac4b833_306190ae",
+        "filename": "go/src/infra/fleetconsole/internal/site/commonflags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-22T18:41:50Z",
+      "side": 1,
+      "message": "I\u0027m okay with having aliases for common services we talk to for convenience, but I don\u0027t feel strongly about this. \n\nVadim, are you comfortable with Gregory\u0027s rationale for doing this?",
+      "parentUuid": "59c475d7_54af308d",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 1
+      },
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fb119af_40a1c996",
         "filename": "go/src/infra/fleetconsole/internal/site/commonflags.go",
         "patchSetId": 1
