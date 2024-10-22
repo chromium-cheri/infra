@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b90a5a9c_938942f4",
+        "filename": "build/build.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T03:12:19Z",
+      "side": 0,
+      "message": "This was a bug. It should be target exe suffix, not the host one. It\u0027s not a big deal though (looks like we are not cross-compiling to Windows or something)",
+      "range": {
+        "startLine": 824,
+        "startChar": 44,
+        "endLine": 824,
+        "endChar": 54
+      },
+      "revId": "9d600c50a631ed37d44a422c1acc74927dbc9b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "195d69de_44d193b8",
+        "filename": "build/build.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T03:12:19Z",
+      "side": 0,
+      "message": "This stuff is no longer necessary since infra_internal just invokes build.py as a subprocess.",
+      "range": {
+        "startLine": 1460,
+        "startChar": 1,
+        "endLine": 1474,
+        "endChar": 56
+      },
+      "revId": "9d600c50a631ed37d44a422c1acc74927dbc9b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6a181c_fadee88a",
+        "filename": "build/build.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T03:12:19Z",
+      "side": 0,
+      "message": "modifying globals? not on my watch!",
+      "range": {
+        "startLine": 1534,
+        "startChar": 4,
+        "endLine": 1534,
+        "endChar": 14
+      },
+      "revId": "9d600c50a631ed37d44a422c1acc74927dbc9b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "982dd97c_f96e0bfe",
+        "filename": "build/packages/build_profiler.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T03:12:19Z",
+      "side": 0,
+      "message": "I decided to rename it because we also have `race` there which is not an env var. And there\u0027s some special handling for it anyway. It\u0027s not just setting the env var. This script already knows that CGO_ENABLED is magical.",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "9d600c50a631ed37d44a422c1acc74927dbc9b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
