@@ -69,6 +69,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b43c6ed_034e9719",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-10-22T21:34:14Z",
+      "side": 1,
+      "message": "Do you have an example of reading from a UFS config file? I do see that the LUCI common resources have a config library helper with DownloadConfigFromSignedURL()",
+      "parentUuid": "89a87185_5046027a",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "663dbf1b6eff12849d17025b4e5d6856ba8e373d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "250d3294_407b7610",
@@ -82,6 +106,30 @@
       "writtenOn": "2024-10-18T05:38:42Z",
       "side": 1,
       "message": "Please fix this INFO reported by Tip Prediction: AI Readability\n\nAnalyzer Description: Runs go/tip-prediction tool on the commit.\nOwner: peeps-genai-team@google.com\n\nAI Readability\n\nReview [go/go-style/decisions#getters](http://go/go-style/decisions#getters) - it may improve this code:\n\nFunction and method names should not use a `Get` or `get` prefix, unless the underlying concept uses the word \"get\" (e.g. an HTTP GET). Prefer starting the name with the noun directly, for example use `Counts` over `GetCounts`.\nIf the function involves performing a complex computation or executing a remote call, a different word like `Compute` or `Fetch` can be used in place of `Get`, to make it clear to a reader that the function call may take time and could block or fail.\n\nWas this tip helpful? [Yes 👍](http://go/gerrit-tip-prediction-thumbs-up?title\u003d[Yes%20👍]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5918425%2F8) / [No 👎](http://go/gerrit-tip-prediction-thumbs-down?title\u003d[No%20👎]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5918425%2F8)\nWould you like to provide additional [feedback](http://go/gerrit-tip-prediction-feedback?title\u003d[Feedback]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5918425%2F8)?\nWant to opt out of Tip Predictions completely? [Opt out](http://go/gerrit-tip-prediction-optout)\nOther questions? Check out the [FAQs](http://go/gerrit-tip-prediction-faqs).",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 60
+      },
+      "revId": "663dbf1b6eff12849d17025b4e5d6856ba8e373d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6430526d_e53e5f81",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-10-22T21:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "250d3294_407b7610",
       "range": {
         "startLine": 75,
         "startChar": 1,
@@ -106,6 +154,30 @@
       "side": 1,
       "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
       "parentUuid": "178ac648_8ae00c97",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 0
+      },
+      "revId": "663dbf1b6eff12849d17025b4e5d6856ba8e373d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab4974f_452f713e",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-10-22T21:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6032305_590b2630",
       "range": {
         "startLine": 81,
         "startChar": 0,
