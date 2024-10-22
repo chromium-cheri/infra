@@ -86,6 +86,14 @@ func defineDynamicDeps(antsContainerBuilder *builders.ContainerBuilder) []*testa
 			Key:   "publishRequest.metadata.accountId",
 			Value: "account-id",
 		},
+		{
+			Key:   "publishRequest.metadata.luciInvocationId",
+			Value: "invocation-id",
+		},
+		{
+			Key:   "publishRequest.metadata.primaryExecutionInfo.dutInfo.dut",
+			Value: "device_primary.dut",
+		},
 	}
 	return dynamicDeps
 }
