@@ -117,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cccd90ae_c33fd707",
+        "filename": "go/src/infra/fleetconsole/internal/commands/ping.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T20:37:14Z",
+      "side": 1,
+      "message": "fine, but why? it\u0027s going to be the same code. If you add it to site.SubCommand as a method, you won\u0027t even need to plumb c.CommonFlags and c.AuthFlags, it would just be\n\n```\nfunc (c *pingCommand) innerRun(...) {\n  ...\n  client, err :\u003d c.prpcClient(ctx)\n  if err !\u003d nil {\n     ...\n  }\n  consoleClient :\u003d fleetconsolerpc.NewFleetConsoleClient(client)\n  ...\n}\n```\n\nbut as you prefer",
+      "parentUuid": "8564a73b_787f0ff7",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 67
+      },
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e45e16e_4d1768a4",
@@ -319,6 +343,30 @@
       "side": 1,
       "message": "I\u0027m okay with having aliases for common services we talk to for convenience, but I don\u0027t feel strongly about this. \n\nVadim, are you comfortable with Gregory\u0027s rationale for doing this?",
       "parentUuid": "59c475d7_54af308d",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 1
+      },
+      "revId": "e9a4fa7dedd095bfa3f27ab443fa87fff39d530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1debfaf_c5daf8d3",
+        "filename": "go/src/infra/fleetconsole/internal/site/commonflags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T20:37:14Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly about this either. I\u0027m not a police.",
+      "parentUuid": "9ac4b833_306190ae",
       "range": {
         "startLine": 44,
         "startChar": 0,

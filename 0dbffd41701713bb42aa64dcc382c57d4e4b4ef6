@@ -33,6 +33,121 @@
       "message": "LGTM but please resolve open comment threads before submitting",
       "revId": "0dbffd41701713bb42aa64dcc382c57d4e4b4ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2c0606_96878ed5",
+        "filename": "go/src/infra/fleetconsole/internal/commands/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T20:37:14Z",
+      "side": 1,
+      "message": "\"// getAuthenticatedClient creates ...\"\n\nhttps://google.github.io/styleguide/go/decisions#doc-comments \n\n\u003e These comments should be full sentences that begin with the name of the object being described. An article (“a”, “an”, “the”) can precede the name to make it read more naturally.\n\n(\"Package XXX is ...\" is an exception to this rule for some reason).",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "0dbffd41701713bb42aa64dcc382c57d4e4b4ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484ea5f1_0396d40a",
+        "filename": "go/src/infra/fleetconsole/internal/commands/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T20:37:14Z",
+      "side": 1,
+      "message": "the \"AI Readability\" thing is right this time, \"get...\" is usually avoid in the go code, i.e. this should just be \"authenticatedClient(...)\".",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "0dbffd41701713bb42aa64dcc382c57d4e4b4ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c9c8e4_b23e98a3",
+        "filename": "go/src/infra/fleetconsole/internal/site/commonflags.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T20:37:14Z",
+      "side": 1,
+      "message": "IMO this doesn\u0027t really need to exist anymore as a separate struct. Just put flags from it directly into Subcommand, but whatever, it doesn\u0027t matter much.",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "0dbffd41701713bb42aa64dcc382c57d4e4b4ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f0eb9f_60738616",
+        "filename": "go/src/infra/fleetconsole/internal/site/commonflags.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T20:37:14Z",
+      "side": 1,
+      "message": "need to log it or something? Error logging is usually done at the end before exit (not at the call site). That way errors are logged only once, not N times (when they are returned by N different call frames).",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 7
+      },
+      "revId": "0dbffd41701713bb42aa64dcc382c57d4e4b4ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6a465d_7d7fdcbf",
+        "filename": "go/src/infra/fleetconsole/internal/site/site.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T20:37:14Z",
+      "side": 1,
+      "message": "?\n\nAlso, does it really need to exist as a var? Is it ever going to be used independently, not as a part of DefaultAuthOptions?",
+      "range": {
+        "startLine": 19,
+        "startChar": 47,
+        "endLine": 19,
+        "endChar": 53
+      },
+      "revId": "0dbffd41701713bb42aa64dcc382c57d4e4b4ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
