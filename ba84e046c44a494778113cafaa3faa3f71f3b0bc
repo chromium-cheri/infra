@@ -33,6 +33,24 @@
       "message": "Assuming staging result is good.",
       "revId": "ba84e046c44a494778113cafaa3faa3f71f3b0bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5859cce_fd8da0fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-22T17:43:06Z",
+      "side": 1,
+      "message": "right , tested on satlab devices.",
+      "parentUuid": "972e7e8d_51ec7e22",
+      "revId": "ba84e046c44a494778113cafaa3faa3f71f3b0bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
