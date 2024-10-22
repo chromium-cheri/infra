@@ -16,7 +16,7 @@ import (
 	"go.chromium.org/chromiumos/test/ctpv2/common/dynamic_updates/generators"
 )
 
-func GeneratePublishTask(req *testapi.InternalTestplan, apu *ANTSPublishUpdater) error {
+func GeneratePublishTask(req *testapi.InternalTestplan, apu *ANTSPublishUpdater, log *log.Logger) error {
 	antsContainerBuilder := builders.NewContainerBuilder(
 		"ants-publish",      //  ContainerID
 		"",                  //  ContainerImageKey
@@ -85,6 +85,14 @@ func defineDynamicDeps(antsContainerBuilder *builders.ContainerBuilder) []*testa
 		{
 			Key:   "publishRequest.metadata.accountId",
 			Value: "account-id",
+		},
+		{
+			Key:   "publishRequest.metadata.luciInvocationId",
+			Value: "invocation-id",
+		},
+		{
+			Key:   "publishRequest.metadata.primaryExecutionInfo.dutInfo.dut",
+			Value: "device_primary.dut",
 		},
 	}
 	return dynamicDeps
