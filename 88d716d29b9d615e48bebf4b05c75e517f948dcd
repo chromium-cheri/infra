@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b521f2_d185572d",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-22T02:00:06Z",
+      "side": 1,
+      "message": "Is it better for this test to focus only on the recursive binding `clfags_cc`? or do you think it\u0027s better to have a realistic test case? If so, please add a comment somewhere that \"clafgs_cc\" needs to be evaluated recursively.",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 159
+      },
+      "revId": "88d716d29b9d615e48bebf4b05c75e517f948dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
