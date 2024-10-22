@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639c1064_8e926d7b",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T23:46:08Z",
+      "side": 0,
+      "message": "there\u0027s no such builder anymore",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 31
+      },
+      "revId": "7f3ac29e20505bb65374081b53a1ac2918c179c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a83d67_124cc056",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T23:46:08Z",
+      "side": 0,
+      "message": "I think this is misleading, since this entry does absolutely nothing. I\u0027ve added a note about that in the doc comment above instead.",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "7f3ac29e20505bb65374081b53a1ac2918c179c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f8b19d_48fc1afe",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T23:46:08Z",
+      "side": 0,
+      "message": "yeah, no shit\nI removed not very informative comments, since they just end up being stale.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 66
+      },
+      "revId": "7f3ac29e20505bb65374081b53a1ac2918c179c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc8393b_b87fd063",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T23:46:08Z",
+      "side": 0,
+      "message": "we haven\u0027t really used this in a looong while (our bleeding_edge \u003d\u003d legacy), I decided to stop referencing it to avoid confusion.",
+      "range": {
+        "startLine": 94,
+        "startChar": 57,
+        "endLine": 94,
+        "endChar": 63
+      },
+      "revId": "7f3ac29e20505bb65374081b53a1ac2918c179c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "036a9df6_7442f258",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T23:46:08Z",
+      "side": 0,
+      "message": "this is very stale and doomed to be stale, so I removed it",
+      "range": {
+        "startLine": 101,
+        "startChar": 19,
+        "endLine": 101,
+        "endChar": 29
+      },
+      "revId": "7f3ac29e20505bb65374081b53a1ac2918c179c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "718545d9_d7e9ab09",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-22T23:46:08Z",
+      "side": 1,
+      "message": "so that I can sort entries in the config and not to worry that \"aix-\" is now tested before anything else as if it is most important",
+      "range": {
+        "startLine": 266,
+        "startChar": 16,
+        "endLine": 266,
+        "endChar": 29
+      },
+      "revId": "1cd79dd832a07e51bb7d1d143ce3e425761533a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
