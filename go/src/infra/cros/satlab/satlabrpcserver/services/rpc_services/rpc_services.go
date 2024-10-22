@@ -33,7 +33,6 @@ import (
 	"infra/cros/satlab/common/dut"
 	"infra/cros/satlab/common/dut/shivas"
 	"infra/cros/satlab/common/paths"
-	"infra/cros/satlab/common/run"
 	"infra/cros/satlab/common/satlabcommands"
 	"infra/cros/satlab/common/services"
 	"infra/cros/satlab/common/services/build_service"
@@ -485,66 +484,6 @@ func parseDims(data []*pb.Dim) map[string]string {
 	}
 
 	return dims
-}
-
-// Run suite triggers the test suite on the satlab. Right now, this is implemented using CTPBuildRequest
-func (s *SatlabRpcServiceServer) RunSuite(ctx context.Context, in *pb.RunSuiteRequest) (*pb.RunSuiteResponse, error) {
-	logging.Infof(ctx, "gRPC Service triggered: run_suite")
-
-	if err := s.validateServices(); err != nil {
-		return nil, err
-	}
-
-	r := &run.Run{
-		Suite:         in.GetSuite(),
-		Model:         in.GetModel(),
-		Board:         in.GetBuildTarget(),
-		Milestone:     in.GetMilestone(),
-		Build:         in.GetBuildVersion(),
-		Pool:          in.GetPool(),
-		AddedDims:     parseDims(in.GetDims()),
-		TimeoutMins:   site.MaxIshCTPTimeoutMins,
-		Local:         true,
-		CFT:           in.GetCft(),
-		TRV2:          in.GetTrv2(),
-		UploadToCpcon: in.GetUploadToCpcon(),
-	}
-	buildLink, err := r.TriggerRun(ctx)
-	if err != nil {
-		logging.Errorf(ctx, "gRPC Service error: run_suite: %w", err)
-		return nil, err
-	}
-	return &pb.RunSuiteResponse{BuildLink: buildLink}, nil
-}
-
-func (s *SatlabRpcServiceServer) RunTest(ctx context.Context, in *pb.RunTestRequest) (*pb.RunTestResponse, error) {
-	logging.Infof(ctx, "gRPC Service triggered: run_test")
-
-	if err := s.validateServices(); err != nil {
-		return nil, err
-	}
-
-	r := &run.Run{
-		Tests:         in.GetTests(),
-		TestArgs:      in.GetTestArgs(),
-		Board:         in.GetBoard(),
-		Model:         in.GetModel(),
-		Milestone:     in.GetMilestone(),
-		Build:         in.GetBuild(),
-		Pool:          in.GetPool(),
-		AddedDims:     parseDims(in.GetDims()),
-		TimeoutMins:   site.MaxIshCTPTimeoutMins,
-		Local:         true,
-		CFT:           in.GetCft(),
-		TRV2:          in.GetTrv2(),
-		UploadToCpcon: in.GetUploadToCpcon(),
-	}
-	buildLink, err := r.TriggerRun(ctx)
-	if err != nil {
-		logging.Errorf(ctx, "gRPC Service error: run_test: %w", err)
-		return nil, err
-	}
-	return &pb.RunTestResponse{BuildLink: buildLink}, nil
 }
 
 func (s *SatlabRpcServiceServer) GetVersionInfo(ctx context.Context, _ *pb.GetVersionInfoRequest) (*pb.GetVersionInfoResponse, error) {
@@ -1165,36 +1104,6 @@ func (s *SatlabRpcServiceServer) AddDuts(ctx context.Context, in *pb.AddDutsRequ
 	}
 
 	return &pb.AddDutsResponse{Pass: pass, Fail: fail}, nil
-}
-
-func (s *SatlabRpcServiceServer) RunTestPlan(ctx context.Context, in *pb.RunTestPlanRequest) (*pb.RunTestPlanResponse, error) {
-	logging.Infof(ctx, "gRPC Service triggered: run_test_plan")
-
-	if err := s.validateServices(); err != nil {
-		return nil, err
-	}
-
-	r := &run.Run{
-		Board:         in.GetBoard(),
-		Model:         in.GetModel(),
-		Milestone:     in.GetMilestone(),
-		Build:         in.GetBuild(),
-		Pool:          in.GetPool(),
-		Testplan:      in.GetTestPlanName(),
-		AddedDims:     parseDims(in.GetDims()),
-		TimeoutMins:   site.MaxIshCTPTimeoutMins,
-		Local:         true,
-		CFT:           in.GetCft(),
-		TRV2:          in.GetTrv2(),
-		UploadToCpcon: in.GetUploadToCpcon(),
-	}
-
-	buildLink, err := r.TriggerRun(ctx)
-	if err != nil {
-		logging.Errorf(ctx, "gRPC Service error: run_test_plan: %w", err)
-		return nil, err
-	}
-	return &pb.RunTestPlanResponse{BuildLink: buildLink}, nil
 }
 
 func (s *SatlabRpcServiceServer) GetTestPlan(ctx context.Context, in *pb.GetTestPlanRequest) (*pb.GetTestPlanResponse, error) {
