@@ -246,8 +246,8 @@
     "cmd": [
       "vpython3",
       "[CACHE]/builder/infra/build/build.py",
-      "--builder",
-      "infra-continuous-bionic-64"
+      "--cipd-platform",
+      "linux-amd64"
     ],
     "cwd": "[CACHE]/builder/infra/go/src/infra",
     "env": {
@@ -278,7 +278,7 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "cipd - build packages"
+    "name": "cipd linux-amd64: build"
   },
   {
     "cmd": [
@@ -314,7 +314,7 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "cipd - test packages integrity"
+    "name": "cipd linux-amd64: test"
   },
   {
     "name": "$result"
