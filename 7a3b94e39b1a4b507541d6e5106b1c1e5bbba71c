@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d994c2de_50e7b2e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3638337
+      },
+      "writtenOn": "2024-10-22T13:58:53Z",
+      "side": 1,
+      "message": "Wow!",
+      "revId": "7a3b94e39b1a4b507541d6e5106b1c1e5bbba71c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5824a50d_f02fd692",
+        "filename": "build/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 3638337
+      },
+      "writtenOn": "2024-10-22T13:58:53Z",
+      "side": 1,
+      "message": "sets up?",
+      "range": {
+        "startLine": 261,
+        "startChar": 42,
+        "endLine": 261,
+        "endChar": 63
+      },
+      "revId": "7a3b94e39b1a4b507541d6e5106b1c1e5bbba71c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
