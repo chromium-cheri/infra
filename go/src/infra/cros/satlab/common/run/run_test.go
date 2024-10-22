@@ -5,6 +5,7 @@ package run
 
 import (
 	"context"
+	"sort"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -12,6 +13,7 @@ import (
 	"github.com/googleapis/gax-go/v2"
 	moblabpb "google.golang.org/genproto/googleapis/chromeos/moblab/v1beta1"
 
+	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/ctp/builder"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/luci/auth"
@@ -76,7 +78,7 @@ func TestRun(t *testing.T) {
 	}
 }
 
-var ignoreOpts = cmpopts.IgnoreUnexported(auth.Options{}, buildbucketpb.BuilderID{}, test_platform.Request_TestPlan{}, test_platform.Request_Suite{}, test_platform.Request_Test{}, test_platform.Request_Test_Autotest{})
+var ignoreOpts = cmpopts.IgnoreUnexported(auth.Options{}, buildbucketpb.BuilderID{}, test_platform.Request_TestPlan{}, test_platform.Request_Suite{}, test_platform.Request_Test{}, test_platform.Request_Test_Autotest{}, api.TestSuite_TestCaseTagCriteria{})
 
 // TestCreateCTPBuilder tests the CTPBuilder struct contains the correct fields
 // given an input command.
@@ -90,6 +92,8 @@ func TestCreateCTPBuilder(t *testing.T) {
 	}
 	ctx := context.Background()
 	opt := site.GetAuthOption(ctx)
+	tp1 := builder.TestPlanForSuites([]string{"rlz"})
+	tp1.TagCriteria = &api.TestSuite_TestCaseTagCriteria{}
 
 	tests := []*test{
 		{
@@ -112,7 +116,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 				Image:               "zork-release/R111-15329.6.0",
 				ImageBucket:         "chromeos-image-archive",
 				Model:               "gumboz",
-				TestPlan:            builder.TestPlanForSuites([]string{"rlz"}),
+				TestPlan:            tp1,
 				TimeoutMins:         360,
 				CTPBuildTags:        map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				TestRunnerBuildTags: map[string]string{"label-suite": "rlz", "test-type": "suite"},
@@ -195,7 +199,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 				Image:               "zork-release/R111-15329.6.0",
 				ImageBucket:         "chromeos-image-archive",
 				Model:               "gumboz",
-				TestPlan:            builder.TestPlanForSuites([]string{"rlz"}),
+				TestPlan:            tp1,
 				CTPBuildTags:        map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				TestRunnerBuildTags: map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				TimeoutMins:         360,
@@ -223,7 +227,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 				Image:               "zork-release/R111-15329.6.0",
 				ImageBucket:         "chromeos-image-archive",
 				Model:               "gumboz",
-				TestPlan:            builder.TestPlanForSuites([]string{"rlz"}),
+				TestPlan:            tp1,
 				CTPBuildTags:        map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				TestRunnerBuildTags: map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				TimeoutMins:         1234,
@@ -384,5 +388,120 @@ func TestReadMixedTestplan(t *testing.T) {
 	}
 	if cftOnlyTestPlan.Cft == nil || cftOnlyTestPlan.NonCft != nil {
 		t.Errorf("CFT only testplan must produce 1 CFT test plan")
+	}
+}
+
+func Test_GetTagCriteria(t *testing.T) {
+	t.Parallel()
+
+	type testCase struct {
+		tp  *test_platform.Request_TestPlan
+		r   *Run
+		out *api.TestSuite_TestCaseTagCriteria
+	}
+
+	cases := []*testCase{
+		{
+			&test_platform.Request_TestPlan{},
+			&Run{
+				TestNameIncludes: []string{"name1"},
+				TestNameExcludes: []string{"name2"},
+				TagIncludes:      []string{"tag1"},
+				TagExcludes:      []string{"tag2"},
+			},
+			&api.TestSuite_TestCaseTagCriteria{
+				TestNameExcludes: []string{"name2"},
+				TestNames:        []string{"name1"},
+				Tags:             []string{"tag1"},
+				TagExcludes:      []string{"tag2"},
+			},
+		},
+		{
+			&test_platform.Request_TestPlan{
+				TagCriteria: &api.TestSuite_TestCaseTagCriteria{
+					TestNameExcludes: []string{"name2"},
+					TestNames:        []string{"name1"},
+					Tags:             []string{"tag1"},
+					TagExcludes:      []string{"tag2"},
+				},
+			},
+			&Run{
+				TestNameIncludes: []string{"name1"},
+				TestNameExcludes: []string{"name2"},
+				TagIncludes:      []string{"tag1"},
+				TagExcludes:      []string{"tag2"},
+			},
+			&api.TestSuite_TestCaseTagCriteria{
+				TestNameExcludes: []string{"name2"},
+				TestNames:        []string{"name1"},
+				Tags:             []string{"tag1"},
+				TagExcludes:      []string{"tag2"},
+			},
+		},
+		{
+			&test_platform.Request_TestPlan{
+				TagCriteria: &api.TestSuite_TestCaseTagCriteria{
+					TestNameExcludes: []string{"name2", "name3"},
+					TestNames:        []string{"name1", "name4"},
+					Tags:             []string{"tag3"},
+					TagExcludes:      []string{"tag4"},
+				},
+			},
+			&Run{
+				TestNameIncludes: []string{"name1"},
+				TestNameExcludes: []string{"name2"},
+				TagIncludes:      []string{"tag1"},
+				TagExcludes:      []string{"tag2"},
+			},
+			&api.TestSuite_TestCaseTagCriteria{
+				TestNameExcludes: []string{"name2", "name3"},
+				TestNames:        []string{"name1", "name4"},
+				Tags:             []string{"tag1", "tag3"},
+				TagExcludes:      []string{"tag2", "tag4"},
+			},
+		},
+		{
+			&test_platform.Request_TestPlan{},
+			&Run{},
+			&api.TestSuite_TestCaseTagCriteria{},
+		},
+		{
+			&test_platform.Request_TestPlan{
+				Suite: []*test_platform.Request_Suite{
+					{
+						Name: "audio",
+					},
+				},
+			},
+			&Run{
+				TestNameIncludes: []string{"name1"},
+				TestNameExcludes: []string{"name2"},
+				TagIncludes:      []string{"tag1"},
+				TagExcludes:      []string{"group:chromeos_internal"},
+			},
+			&api.TestSuite_TestCaseTagCriteria{
+				TestNameExcludes: []string{"name2"},
+				TestNames:        []string{"name1"},
+				Tags:             []string{"tag1", "suite:audio"},
+				TagExcludes:      []string{"group:chromeos_internal"},
+			},
+		},
+	}
+
+	for _, c := range cases {
+		out := c.r.tagCriteria(c.tp)
+		sort.Sort(sort.StringSlice(out.TagExcludes))
+		sort.Sort(sort.StringSlice(out.Tags))
+		sort.Sort(sort.StringSlice(out.TestNames))
+		sort.Sort(sort.StringSlice(out.TestNameExcludes))
+
+		sort.Sort(sort.StringSlice(c.out.TagExcludes))
+		sort.Sort(sort.StringSlice(c.out.Tags))
+		sort.Sort(sort.StringSlice(c.out.TestNames))
+		sort.Sort(sort.StringSlice(c.out.TestNameExcludes))
+
+		if diff := cmp.Diff(out, c.out, ignoreOpts); diff != "" {
+			t.Errorf("Unexpected diff in TagCriteria: %s", diff)
+		}
 	}
 }

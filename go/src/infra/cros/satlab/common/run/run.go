@@ -34,6 +34,7 @@ import (
 	"infra/cros/satlab/common/google.golang.org/google/chromeos/moblab"
 	"infra/cros/satlab/common/satlabcommands"
 	"infra/cros/satlab/common/site"
+	"infra/cros/satlab/common/utils/collection"
 	"infra/cros/satlab/common/utils/executor"
 	"infra/cros/satlab/common/utils/misc"
 )
@@ -158,7 +159,7 @@ func (c *Run) createCTPBuilders(ctx context.Context) ([]*builder.CTPBuilder, err
 	opt := site.GetAuthOption(ctx)
 
 	if tp.Cft != nil {
-		singleTestPlans, err := splitTestPlan(tp.Cft)
+		singleTestPlans, err := c.splitTestPlan(tp.Cft)
 		if err != nil {
 			return nil, err
 		}
@@ -214,7 +215,7 @@ func (c *Run) createCTPBuilders(ctx context.Context) ([]*builder.CTPBuilder, err
 }
 
 // splitTestPlans splits the testplan with suites into those with single suite.
-func splitTestPlan(tp *test_platform.Request_TestPlan) ([]*test_platform.Request_TestPlan, error) {
+func (c *Run) splitTestPlan(tp *test_platform.Request_TestPlan) ([]*test_platform.Request_TestPlan, error) {
 	suites := tp.GetSuite()
 	tests := tp.GetTest()
 	res := []*test_platform.Request_TestPlan{}
@@ -222,7 +223,7 @@ func splitTestPlan(tp *test_platform.Request_TestPlan) ([]*test_platform.Request
 		singleTestPlan := &test_platform.Request_TestPlan{
 			Suite:                  []*test_platform.Request_Suite{suite},
 			Enumeration:            tp.GetEnumeration(),
-			TagCriteria:            tp.GetTagCriteria(),
+			TagCriteria:            c.tagCriteria(tp),
 			Seed:                   tp.GetSeed(),
 			TestArgs:               tp.GetTestArgs(),
 			TotalShards:            tp.GetTotalShards(),
@@ -362,19 +363,58 @@ func (c *Run) setTimeout() int {
 	return site.DefaultCTPTimeoutMins
 }
 
+// tagCriteria get `TagCriteria` including `TagIncludes`, `TagExcludes`, `TestNameIncludes`, and `TestNameExcludes`.
+func (c *Run) tagCriteria(tp *test_platform.Request_TestPlan) *api.TestSuite_TestCaseTagCriteria {
+	tagCriteria := tp.GetTagCriteria()
+	if tagCriteria == nil {
+		tagCriteria = &api.TestSuite_TestCaseTagCriteria{}
+	}
+
+	appendIfNotExist := func(orginal, values []string) []string {
+		res := orginal
+		for _, v := range values {
+			if !collection.Contains(orginal, v) {
+				res = append(res, v)
+			}
+		}
+
+		return res
+	}
+
+	if len(c.TagIncludes) > 0 {
+		tagCriteria.Tags = appendIfNotExist(tagCriteria.GetTags(), c.TagIncludes)
+	}
+
+	if len(c.TagExcludes) > 0 {
+		tagCriteria.TagExcludes = appendIfNotExist(tagCriteria.GetTagExcludes(), c.TagExcludes)
+	}
+
+	if len(c.TestNameIncludes) > 0 {
+		tagCriteria.TestNames = appendIfNotExist(tagCriteria.GetTestNames(), c.TestNameIncludes)
+	}
+
+	if len(c.TestNameExcludes) > 0 {
+		tagCriteria.TestNameExcludes = appendIfNotExist(tagCriteria.GetTestNameExcludes(), c.TestNameExcludes)
+	}
+
+	// Check if the condition is met and if so, add the tag `suite:<suite>
+	// 1. Running a suite (check the test plan contains a suite)
+	// 2. Check if there is at lease one of the `Tags`, `TagExcludes`, `TestNames`, and `TestNameExcludes`.
+	//    We don't check the parameters (e.g. `TagsIncludes` ...) because users can modify the test plan's json
+	//    to add those parameters.
+	if len(tp.Suite) == 1 && (len(tagCriteria.GetTags()) > 0 || len(tagCriteria.GetTagExcludes()) > 0 || len(tagCriteria.GetTestNames()) > 0 || len(tagCriteria.GetTestNameExcludes()) > 0) {
+		tagCriteria.Tags = appendIfNotExist(tagCriteria.GetTags(), []string{fmt.Sprintf("suite:%s", tp.Suite[0].GetName())})
+	}
+
+	return tagCriteria
+}
+
 func (c *Run) createTestPlan() (*satlabrpcserver.CftMixTestplan, error) {
 	var tp *test_platform.Request_TestPlan
 
 	if c.Suite != "" {
 		tp = builder.TestPlanForSuites([]string{c.Suite})
-		if len(c.TagIncludes) > 0 || len(c.TagExcludes) > 0 || len(c.TestNameIncludes) > 0 || len(c.TestNameExcludes) > 0 {
-			tp.TagCriteria = &api.TestSuite_TestCaseTagCriteria{
-				Tags:             c.TagIncludes,
-				TagExcludes:      c.TagExcludes,
-				TestNames:        c.TestNameIncludes,
-				TestNameExcludes: c.TestNameExcludes,
-			}
-		}
+		tp.TagCriteria = c.tagCriteria(tp)
 		if c.CFT {
 			return &satlabrpcserver.CftMixTestplan{Cft: tp}, nil
 		} else {
