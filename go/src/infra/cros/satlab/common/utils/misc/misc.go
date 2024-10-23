@@ -30,7 +30,7 @@ func StageAndWriteLocalStableVersion(
 	if bucket == "" {
 		return errors.New("GCS_IMAGE_BUCKET not found")
 	}
-	_, err := service.StageBuild(ctx, rv.Board, rv.Model, buildVersion, bucket)
+	_, err := service.StageBuild(ctx, rv.Board, rv.Model, buildVersion, bucket, build_service.Unset)
 	if err != nil {
 		return errors.Annotate(err, "stage stable version image to bucket").Err()
 	}
