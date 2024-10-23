@@ -10,6 +10,7 @@ import (
 
 	"google.golang.org/api/option"
 
+	ab_qa "infra/cros/cmd/common_lib/ants-qa/androidbuildinternal/v3_qa_atp"
 	ab_prod "infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
 )
 
@@ -29,7 +30,7 @@ var (
 // All sub services share the same client, so the caller needs to initialize it
 // when the service is first used.
 type Service struct {
-	WorkUnitService      WorkUnitService
+	WorkUnitService      WorkUnitService2[ab_prod.WorkUnit, ab_prod.WorkUnitListResponse]
 	InvocationService    InvocationService
 	TestResultService    TestResultService
 	TestArtifactsService TestArtifactsService
@@ -70,7 +71,11 @@ func NewAndroidBuildService(ctx context.Context, rt RunType) (*Service, error) {
 	}
 
 	service := &Service{}
-	service.WorkUnitService = &WorkUnitServiceImpl{client.Workunit}
+	service.WorkUnitService = &WUService[ab_prod.WorkUnit, ab_prod.WorkUnitListResponse]{
+		isProd:     true,
+		prodClient: &ab_prod.WorkunitService{},
+		devClient:  &ab_qa.WorkunitService{},
+	}
 	service.InvocationService = &InvocationServiceImpl{client.Invocation}
 	service.TestResultService = &TestResultServiceImpl{client.Testresult}
 	service.TestArtifactsService = &TestArtifactsServiceImpl{client.Testartifact}
