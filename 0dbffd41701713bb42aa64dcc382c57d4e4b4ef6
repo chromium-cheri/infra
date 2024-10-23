@@ -295,6 +295,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3381be3_9e5848ad",
+        "filename": "go/src/infra/fleetconsole/internal/site/commonflags.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-23T01:01:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "54ce4185_8c211f75",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 7
+      },
+      "revId": "0dbffd41701713bb42aa64dcc382c57d4e4b4ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc6a465d_7d7fdcbf",
