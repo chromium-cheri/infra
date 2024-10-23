@@ -92,6 +92,30 @@
       },
       "revId": "61268a185c4d7b3400998f273dfe38295026c6c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a309e5b0_4c21ffb8",
+        "filename": "go/src/infra/fleetconsole/internal/commands/ping.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-23T00:08:48Z",
+      "side": 1,
+      "message": "Debugging code. It is not removed.",
+      "parentUuid": "8e746178_51f63aa4",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "61268a185c4d7b3400998f273dfe38295026c6c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
