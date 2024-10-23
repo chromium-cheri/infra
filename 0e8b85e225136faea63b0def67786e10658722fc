@@ -16,6 +16,23 @@
       "message": "I don\u0027t think this is going to work without more hackery in [build.py](https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/build.py). IIUC, it is currently incapable of producing armv7l binaries at all.\n\nI\u0027ll see if this can be improved...",
       "revId": "0e8b85e225136faea63b0def67786e10658722fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bfcf245_467f1c9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-23T21:38:52Z",
+      "side": 1,
+      "message": "Please update this CL to keep only YAML changes.\n\nThe builder part was done in https://chromium-review.googlesource.com/c/infra/infra/+/5957773",
+      "revId": "0e8b85e225136faea63b0def67786e10658722fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
