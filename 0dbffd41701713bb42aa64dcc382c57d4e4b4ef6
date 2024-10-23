@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4335934_a3e11e54",
+        "filename": "go/src/infra/fleetconsole/internal/commands/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-23T00:06:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01be2efc_583adae7",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "0dbffd41701713bb42aa64dcc382c57d4e4b4ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "484ea5f1_0396d40a",
