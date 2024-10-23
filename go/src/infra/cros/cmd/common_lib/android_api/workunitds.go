@@ -183,9 +183,9 @@ func (w *WorkUnitNode) FetchAttemptLayer() ([][]*WorkUnitNode, error) {
 
 // NewWorkUnitNode Creates and registers a Work Unit using the ATP API and
 // inserts it into the local Work Unit tree.
-func NewWorkUnitNode(parentWUId, InvocationID string, nodeType WULayer, parent *WorkUnitNode) (*WorkUnitNode, error) {
+func NewWorkUnitNode(parentWUId, InvocationID string, nodeType WULayer, parent *WorkUnitNode, isProd bool) (*WorkUnitNode, error) {
 	// TODO: Pass this in rather than create a new one each time
-	service, err := NewAndroidBuildService(context.Background(), SERVICEACCOUNT)
+	service, err := NewAndroidBuildService(context.Background(), SERVICEACCOUNT, isProd)
 	if err != nil {
 		return nil, err
 	}

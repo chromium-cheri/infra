@@ -49,7 +49,7 @@ type AndroidBuildAPIOptions struct {
 
 // NewAndroidBuildService returns a new service which is used to interact with the android build api.
 // It initializes the build client depending on rt RunType(environment SA, container or local)
-func NewAndroidBuildService(ctx context.Context, rt RunType) (*Service, error) {
+func NewAndroidBuildService(ctx context.Context, rt RunType, isProd bool) (*Service, error) {
 	creds, err := FetchCredentials(rt)
 	if err != nil {
 		return nil, err
@@ -67,6 +67,11 @@ func NewAndroidBuildService(ctx context.Context, rt RunType) (*Service, error) {
 	client, err := ab_prod.NewService(ctx, opts...)
 	if err != nil {
 		return nil, err
+	}
+
+	// This sets the ATP environment of the full package.
+	if !isProd {
+		ab_prod.Environment = "v3_qa_atp"
 	}
 
 	service := &Service{}
