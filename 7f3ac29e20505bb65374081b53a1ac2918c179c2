@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac905be8_3c7e955c",
+        "filename": "build/build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-23T01:05:19Z",
+      "side": 1,
+      "message": "should we ban everything starting with \u0027GO\u0027 and \u0027CGO\u0027? can have an allowlist of \"fake go envvars\" if you think these will end up impacting someone\u0027s stuff...",
+      "revId": "7f3ac29e20505bb65374081b53a1ac2918c179c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22432ca4_a58f929d",
+        "filename": "build/build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-23T01:05:19Z",
+      "side": 1,
+      "message": "should the default actually be set here? Or does `[]` mean \"everything\"? (Or does it actually mean \"nothing\", in which case... error?... I guess I\u0027ll see later on...)\n\nedit: I see this raises an error below",
+      "revId": "7f3ac29e20505bb65374081b53a1ac2918c179c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731385c9_629c0818",
+        "filename": "build/build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-23T01:05:19Z",
+      "side": 1,
+      "message": "can/should we assert that this returns a str or None?",
+      "revId": "7f3ac29e20505bb65374081b53a1ac2918c179c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "402fecda_7066c7ed",
+        "filename": "build/build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-23T01:05:19Z",
+      "side": 1,
+      "message": "print warning?",
+      "revId": "7f3ac29e20505bb65374081b53a1ac2918c179c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18651c3a_e8303b5d",
+        "filename": "build/build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-23T01:05:19Z",
+      "side": 1,
+      "message": "nit: it would be nice if `cgo: MEEPMORP` was an error instead of True...",
+      "revId": "7f3ac29e20505bb65374081b53a1ac2918c179c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7bbd519_5caeb059",
+        "filename": "build/build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-23T01:05:19Z",
+      "side": 1,
+      "message": "this will eventually bite us I think",
+      "revId": "7f3ac29e20505bb65374081b53a1ac2918c179c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37655b1e_985d4a74",
+        "filename": "build/build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-23T01:05:19Z",
+      "side": 1,
+      "message": "wait... why wouldn\u0027t `go install` complain about this here if, according to the comment above, it will complain when cross compiling?",
+      "revId": "7f3ac29e20505bb65374081b53a1ac2918c179c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a7793c_67fb479a",
+        "filename": "build/build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-23T01:05:19Z",
+      "side": 1,
+      "message": "this looks wrong since we actually support armv7l now?",
+      "range": {
+        "startLine": 1032,
+        "startChar": 0,
+        "endLine": 1032,
+        "endChar": 78
+      },
+      "revId": "7f3ac29e20505bb65374081b53a1ac2918c179c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad52495b_01a50355",
+        "filename": "build/build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-23T01:05:19Z",
+      "side": 1,
+      "message": "this seems probably outdated too?",
+      "revId": "7f3ac29e20505bb65374081b53a1ac2918c179c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
