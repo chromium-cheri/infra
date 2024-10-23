@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c98409_ad9d052c",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/run_tests_services.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-10-23T12:08:09Z",
+      "side": 1,
+      "message": "TagCriteria (tag/name include/exclude) is only for running Suite (not test/testplans)",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "9d92998643ad422b032e4fffeada159c980cc029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
