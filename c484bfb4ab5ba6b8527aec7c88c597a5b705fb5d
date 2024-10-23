@@ -62,6 +62,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a3b748_b06e24d2",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-23T22:25:07Z",
+      "side": 1,
+      "message": "Just so I could quickly identify the lines.  Hold over from working with recipes.  will remove.",
+      "parentUuid": "e6d1586a_c3816b4a",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "c484bfb4ab5ba6b8527aec7c88c597a5b705fb5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64ef71bc_4d1b393e",
@@ -75,6 +99,30 @@
       "writtenOn": "2024-10-23T22:01:59Z",
       "side": 1,
       "message": "we are not reading the board/model here?",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "c484bfb4ab5ba6b8527aec7c88c597a5b705fb5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca3b476_aee8ef1c",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-23T22:25:07Z",
+      "side": 1,
+      "message": "Was able to remove Id.  This is populated by the dynamic store.",
+      "parentUuid": "64ef71bc_4d1b393e",
       "range": {
         "startLine": 35,
         "startChar": 17,
