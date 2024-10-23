@@ -22,6 +22,7 @@ import (
 
 	androidlib "infra/cros/cmd/common_lib/android_api"
 	ab_prod "infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
+	"infra/cros/cmd/common_lib/common"
 )
 
 const (
@@ -47,7 +48,7 @@ func NewAntsPublishService(ctx context.Context, req *api.PublishRequest) (*AntsP
 		return nil, err
 	}
 
-	s, err := androidlib.NewAndroidBuildService(ctx, androidlib.CONTAINER_SATLAB)
+	s, err := androidlib.NewAndroidBuildService(ctx, androidlib.CONTAINER_SATLAB, common.Prod)
 	if err != nil {
 		return nil, err
 	}
