@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff03004d_97fa4aba",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-23T22:23:34Z",
+      "side": 1,
+      "message": "nit: make it a func: runWithQs(v1.GetParams())",
+      "range": {
+        "startLine": 281,
+        "startChar": 11,
+        "endLine": 281,
+        "endChar": 84
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a7a175ac_b5879517",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+              "range": {
+                "startLine": 281,
+                "startChar": 0,
+                "endLine": 282,
+                "endChar": 0
+              },
+              "replacement": "\t} else if runWithQs || runWithVmlab(v1) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+              "range": {
+                "startLine": 517,
+                "startChar": 0,
+                "endLine": 517,
+                "endChar": 0
+              },
+              "replacement": "\nfunc runWithVmlab(v1 *test_platform.Request) bool {\n\treturn v1.GetParams().GetScheduling().GetUnmanagedPool() \u003d\u003d \"vmlab\"\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38d766eab01195e359672405b3548d1b7dcf1ce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7f9099_cf14c77c",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-23T22:23:34Z",
+      "side": 1,
+      "message": "is this related to this cl?",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 25
+      },
+      "revId": "38d766eab01195e359672405b3548d1b7dcf1ce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
