@@ -50,11 +50,13 @@ func (tc *TestCommand) Init(args []string) error {
 	return nil
 }
 
+const isProd = true
+
 func (tc *TestCommand) Run() error {
 	log.Printf("running test mode:")
 	ctx := context.Background()
 
-	s, err := androidlib.NewAndroidBuildService(ctx, androidlib.LOCAL)
+	s, err := androidlib.NewAndroidBuildService(ctx, androidlib.LOCAL, isProd)
 	if err != nil {
 		return err
 	}

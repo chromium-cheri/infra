@@ -27,6 +27,7 @@ import (
 const (
 	artifactsDir      = "/tmp/artifacts/"
 	aggregationStatus = "method"
+	isProd            = true
 )
 
 type AntsPublishService struct {
@@ -47,7 +48,7 @@ func NewAntsPublishService(ctx context.Context, req *api.PublishRequest) (*AntsP
 		return nil, err
 	}
 
-	s, err := androidlib.NewAndroidBuildService(ctx, androidlib.CONTAINER_SATLAB)
+	s, err := androidlib.NewAndroidBuildService(ctx, androidlib.CONTAINER_SATLAB, isProd)
 	if err != nil {
 		return nil, err
 	}
