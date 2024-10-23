@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d64ea0_c3991e28",
+        "filename": "go/src/infra/fleetconsole/internal/commands/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-23T00:04:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "01be2efc_583adae7",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "0dbffd41701713bb42aa64dcc382c57d4e4b4ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "484ea5f1_0396d40a",
@@ -189,6 +213,30 @@
       "side": 1,
       "message": "I just removed the `Done`. Why do we need it?\n\nAlso, if I were to un-remove it. What is the proper way to pass in the context to `logging.Errorf(...)` and friends?\n\nI don\u0027t want to make the context a member of the Subcommand struct that seems weird,",
       "parentUuid": "28f0eb9f_60738616",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 7
+      },
+      "revId": "0dbffd41701713bb42aa64dcc382c57d4e4b4ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "072f089b_e61f6083",
+        "filename": "go/src/infra/fleetconsole/internal/site/commonflags.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-23T00:04:25Z",
+      "side": 1,
+      "message": "Done is a place to do common error and result handling.\n\n\u003e . What is the proper way to pass in the context to logging.Errorf(...) and friends?\n\nJust pass it explicitly as usual `func (...) Done(ctx context.Context, err error, res any) int`.",
+      "parentUuid": "7ae4ee00_4e1818d3",
       "range": {
         "startLine": 48,
         "startChar": 4,
