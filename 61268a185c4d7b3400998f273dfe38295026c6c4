@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e706bf5_e2cd4865",
+        "filename": "go/src/infra/fleetconsole/internal/commands/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-23T00:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41e78565_e2e92169",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "61268a185c4d7b3400998f273dfe38295026c6c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3ad6f20_6f25572b",
@@ -38,6 +62,30 @@
       "writtenOn": "2024-10-23T00:04:25Z",
       "side": 1,
       "message": "why? it is already \"prpc\"",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 5
+      },
+      "revId": "61268a185c4d7b3400998f273dfe38295026c6c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "769f4990_a1ec8d88",
+        "filename": "go/src/infra/fleetconsole/internal/commands/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-23T00:27:26Z",
+      "side": 1,
+      "message": "I dunno. goimports does funny things sometimes.",
+      "parentUuid": "d3ad6f20_6f25572b",
       "range": {
         "startLine": 20,
         "startChar": 1,
