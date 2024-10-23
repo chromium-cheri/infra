@@ -270,7 +270,6 @@ func deployActions() map[string]*Action {
 				"run_tpm_reset:true",
 				"tpm_reset_timeout:60",
 				"run_os_install:false",
-				"run_custom_commands:false",
 				"boot_timeout:480",
 				"boot_retry:1",
 				"boot_interval:10",
@@ -280,6 +279,11 @@ func deployActions() map[string]*Action {
 				"after_reboot_check:true",
 				"after_reboot_timeout:150",
 				"after_reboot_allow_use_servo_reset:true",
+				// Print crossystem
+				"run_custom_commands:true",
+				"custom_command_allowed_to_fail:true",
+				"custom_command_timeout:10",
+				"custom_commands:crossystem",
 			},
 			ExecTimeout: &durationpb.Duration{Seconds: 1500},
 			RecoveryActions: []string{

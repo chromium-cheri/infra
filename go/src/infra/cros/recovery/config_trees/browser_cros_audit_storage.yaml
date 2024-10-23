@@ -367,6 +367,10 @@ plans:
                             - after_reboot_check:true
                             - after_reboot_timeout:150
                             - after_reboot_allow_use_servo_reset:true
+                            - run_custom_commands:true
+                            - custom_command_allowed_to_fail:true
+                            - custom_command_timeout:10
+                            - custom_commands:crossystem
                           docs:
                             - 'This action installs the test image on DUT utilizing '
                             - 'the features of servo. DUT will be booted in recovery '
@@ -813,6 +817,10 @@ plans:
                             - after_reboot_check:true
                             - after_reboot_timeout:150
                             - after_reboot_allow_use_servo_reset:true
+                            - run_custom_commands:true
+                            - custom_command_allowed_to_fail:true
+                            - custom_command_timeout:10
+                            - custom_commands:crossystem
                           docs:
                             - 'This action installs the test image on DUT utilizing '
                             - 'the features of servo. DUT will be booted in recovery '
