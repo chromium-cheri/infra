@@ -278,7 +278,7 @@ func buildSchedulerInfo(v1 *test_platform.Request, buildState *build.State) *tes
 	scheduler := testapi.SchedulerInfo_SCHEDUKE
 	if dryRun {
 		scheduler = testapi.SchedulerInfo_PRINT_REQUEST_ONLY
-	} else if runWithQs {
+	} else if runWithQs || v1.GetParams().GetScheduling().GetUnmanagedPool() == "vmlab" {
 		scheduler = testapi.SchedulerInfo_QSCHEDULER
 	}
 
