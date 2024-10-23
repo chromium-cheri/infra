@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc274d4d_df761c88",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-10-23T22:30:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff03004d_97fa4aba",
+      "range": {
+        "startLine": 281,
+        "startChar": 11,
+        "endLine": 281,
+        "endChar": 84
+      },
+      "revId": "38d766eab01195e359672405b3548d1b7dcf1ce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e7f9099_cf14c77c",
@@ -65,6 +89,30 @@
       "writtenOn": "2024-10-23T22:23:34Z",
       "side": 1,
       "message": "is this related to this cl?",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 25
+      },
+      "revId": "38d766eab01195e359672405b3548d1b7dcf1ce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72cd4b45_affd57b8",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-10-23T22:30:25Z",
+      "side": 1,
+      "message": "no, bad push. Removed it",
+      "parentUuid": "4e7f9099_cf14c77c",
       "range": {
         "startLine": 115,
         "startChar": 7,
