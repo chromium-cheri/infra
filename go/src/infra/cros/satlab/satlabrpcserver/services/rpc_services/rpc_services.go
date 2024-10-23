@@ -322,7 +322,18 @@ func (s *SatlabRpcServiceServer) StageBuild(ctx context.Context, in *pb.StageBui
 		return nil, err
 	}
 
-	res, err := s.buildService.StageBuild(ctx, in.GetBoard(), in.GetModel(), in.GetBuildVersion(), site.GetGCSImageBucket())
+	stageType := build_service.Unset
+
+	if in.GetStageType() == "firmware" {
+		stageType = build_service.Firmware
+	} else if in.GetStageType() == "release" {
+		stageType = build_service.Release
+	} else if in.GetStageType() != "" {
+		logging.Errorf(ctx, "unsupport stage type: %s", in.GetStageType())
+		return nil, errors.New("unsupport stage type. Only support `release`, `firmware` now.")
+	}
+
+	res, err := s.buildService.StageBuild(ctx, in.GetBoard(), in.GetModel(), in.GetBuildVersion(), site.GetGCSImageBucket(), stageType)
 	if err != nil {
 		logging.Errorf(ctx, "gRPC Service error: stage_build: %w", err)
 		return nil, err

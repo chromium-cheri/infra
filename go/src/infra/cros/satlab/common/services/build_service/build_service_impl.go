@@ -310,10 +310,19 @@ func (b *BuildServiceImpl) StageBuild(ctx context.Context,
 	model string,
 	buildVersion string,
 	bucketName string,
+	buildType StageBuildType,
 ) (*moblabapipb.BuildArtifact, error) {
 	artifactName := ParseBuildArtifactPath(board, model, buildVersion, bucketName)
+	filter := ""
+	if buildType == Firmware {
+		filter = "type=firmware"
+	} else if buildType == Release {
+		filter = "type=release"
+	}
+
 	req := &moblabapipb.StageBuildRequest{
-		Name: artifactName,
+		Name:   artifactName,
+		Filter: filter,
 	}
 
 	_, err := b.client.StageBuild(ctx, req)
@@ -328,7 +337,8 @@ func (b *BuildServiceImpl) StageBuild(ctx context.Context,
 	for {
 		c--
 		req := &moblabapipb.CheckBuildStageStatusRequest{
-			Name: artifactName,
+			Name:   artifactName,
+			Filter: filter,
 		}
 
 		stageStatus, err = b.client.CheckBuildStageStatus(ctx, req)
