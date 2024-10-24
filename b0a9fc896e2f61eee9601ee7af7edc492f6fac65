@@ -34,6 +34,24 @@
       "parentUuid": "0da1eb3b_cbc0b494",
       "revId": "b0a9fc896e2f61eee9601ee7af7edc492f6fac65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "644825ac_be159914",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-24T22:43:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb73f818_71260c6b",
+      "revId": "b0a9fc896e2f61eee9601ee7af7edc492f6fac65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
