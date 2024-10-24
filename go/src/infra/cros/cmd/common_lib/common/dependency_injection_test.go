@@ -13,11 +13,55 @@ import (
 	_go "go.chromium.org/chromiumos/config/go"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
+	testapi_metadata "go.chromium.org/chromiumos/config/go/test/api/metadata"
 	"go.chromium.org/chromiumos/config/go/test/artifact"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 
 	"infra/cros/cmd/common_lib/common"
 )
+
+func TestDependencyInjectionNil(t *testing.T) {
+	Convey("Concrete -> Nil", t, func() {
+		publishMetadata, _ := anypb.New(&testapi_metadata.PublishRdbMetadata{
+			Sources: &testapi_metadata.PublishRdbMetadata_Sources{
+				GsPath:            "example-gcs-path",
+				IsDeploymentDirty: true,
+			},
+		})
+		publishReq := &testapi.PublishRequest{
+			Metadata: publishMetadata,
+		}
+		storage := common.NewInjectableStorage()
+		So(storage.Set("rdbRequest", publishReq), ShouldBeNil)
+		So(storage.LoadInjectables(), ShouldBeNil)
+		So(common.Inject(publishReq, "metadata.sources", storage, "NIL"), ShouldBeNil)
+
+		extractMetadata := &testapi_metadata.PublishRdbMetadata{}
+		So(publishReq.Metadata.UnmarshalTo(extractMetadata), ShouldBeNil)
+		So(extractMetadata.Sources, ShouldBeNil)
+	})
+
+	Convey("String -> Nil", t, func() {
+		publishMetadata, _ := anypb.New(&testapi_metadata.PublishRdbMetadata{
+			Sources: &testapi_metadata.PublishRdbMetadata_Sources{
+				GsPath:            "example-gcs-path",
+				IsDeploymentDirty: true,
+			},
+		})
+		publishReq := &testapi.PublishRequest{
+			Metadata: publishMetadata,
+		}
+		storage := common.NewInjectableStorage()
+		So(storage.Set("rdbRequest", publishReq), ShouldBeNil)
+		So(storage.LoadInjectables(), ShouldBeNil)
+		So(common.Inject(publishReq, "metadata.sources.gsPath", storage, "NIL"), ShouldBeNil)
+
+		extractMetadata := &testapi_metadata.PublishRdbMetadata{}
+		So(publishReq.Metadata.UnmarshalTo(extractMetadata), ShouldBeNil)
+		So(extractMetadata.Sources.GsPath, ShouldEqual, "")
+		So(extractMetadata.Sources.IsDeploymentDirty, ShouldBeTrue)
+	})
+}
 
 func TestDependencyInjectionAny(t *testing.T) {
 	Convey("Concrete -> Any", t, func() {
