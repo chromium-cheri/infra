@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98d242a_7e513d71",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-24T17:59:22Z",
+      "side": 1,
+      "message": "unused comment marking",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d72f82b_8e178402",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8d32c5f98b03e1538750ed7a3f6b107ca7d6b0c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3900c17_e092c5a0",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-24T17:59:22Z",
+      "side": 1,
+      "message": "One more word of context.\nSkipping ants-publish task for external partners. Found accountId: %s\", metadata.AccountId",
+      "fixSuggestions": [
+        {
+          "fixId": "3cc16ed0_a49a9939",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"Skipping ants-publish task for external partners. Found accountId: %s\", metadata.AccountId)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d32c5f98b03e1538750ed7a3f6b107ca7d6b0c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
