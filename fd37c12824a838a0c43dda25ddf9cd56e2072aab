@@ -138,6 +138,41 @@
       "message": "still lgtm",
       "revId": "fd37c12824a838a0c43dda25ddf9cd56e2072aab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd3f7b1_5ded5ebf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-24T18:34:53Z",
+      "side": 1,
+      "message": "close comment",
+      "revId": "fd37c12824a838a0c43dda25ddf9cd56e2072aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b3e035_97f4ce99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-24T18:34:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7e7e91e_84aade41",
+      "revId": "fd37c12824a838a0c43dda25ddf9cd56e2072aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
