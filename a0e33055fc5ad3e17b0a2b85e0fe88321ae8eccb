@@ -33,6 +33,52 @@
       "message": "Neat",
       "revId": "a0e33055fc5ad3e17b0a2b85e0fe88321ae8eccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8330cc3b_b5ba3c2a",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-24T02:38:15Z",
+      "side": 1,
+      "message": "instead of a boolen, can we use a string here? or some sort of enum representing the envs. We may want to integrate with more env in future and will have to expand it. \n\nAs we are gonna have three env for us. having a map between dev, staging, prod to atp env would be ideal. a common_lib func can do the mapping. right now it would be dev, staging: v3_qa_atp; prod: v3.",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "a0e33055fc5ad3e17b0a2b85e0fe88321ae8eccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15da7549_db6f3cec",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-24T02:38:15Z",
+      "side": 1,
+      "message": "this is perfect... this is something can be passed to the newservice func and then that func calls into another common_lib func that will tell him what to use for Environemnt value inside the apis",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 5
+      },
+      "revId": "a0e33055fc5ad3e17b0a2b85e0fe88321ae8eccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
