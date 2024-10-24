@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42256f1a_b0a1c517",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-24T22:40:19Z",
+      "side": 1,
+      "message": "common.LabelProd",
+      "fixSuggestions": [
+        {
+          "fixId": "6821c13b_abb8d5cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "\tfs.StringVar(\u0026publishRequestUpdater.PublishPath, \"publish-path\", \"\", \"SHA256 value for common publish container\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "01500a3c647ff3fe9a62d2be5599300465fa955e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
