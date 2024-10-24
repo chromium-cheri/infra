@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb764ca_77330b57",
+        "filename": "go/src/infra/monitoring/sysmon/cmd/sysmon/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-24T23:17:38Z",
+      "side": 1,
+      "message": "Technically, users would expect the service to compute and flush out metric data as many times as possible during the duration. However, it will flush once and then exit after sleeping for this duration.\n\nHow about the below description?\n```\nIf set, sysmon will compute and report all the metrics once and then exist after the delay\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 51,
+        "endLine": 37,
+        "endChar": 103
+      },
+      "revId": "e1bf1dea07a32c1f125c17971807b0aefc6cffcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1ab161e_af7d1935",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-24T23:17:38Z",
+      "side": 1,
+      "message": "`metric.Counter` is an interface, and maybe it\u0027s better to use a concrete type. How about [types.MetricInfo](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/common/tsmon/types/cell.go;l\u003d34-40)?\n\n`counter.Info()` will return it.",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 23
+      },
+      "revId": "e1bf1dea07a32c1f125c17971807b0aefc6cffcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "947f18fa_efbb3255",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-24T23:17:38Z",
+      "side": 1,
+      "message": "technically, this is the last reported value, not init; rename it `sysCounterLastValue`?",
+      "range": {
+        "startLine": 424,
+        "startChar": 19,
+        "endLine": 424,
+        "endChar": 34
+      },
+      "revId": "e1bf1dea07a32c1f125c17971807b0aefc6cffcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
