@@ -16,6 +16,24 @@
       "message": "LGTM % I\u0027m guessing the Tricium warnings about the types of assertions being deprecated are out of scope for these CLs?",
       "revId": "6f4ff27843f2d312bf56ac31d688ce0f336e2e47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fbc839f_85d532f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-24T16:55:41Z",
+      "side": 1,
+      "message": "Yeah, should.Resemble carries over old behaviors of ShouldResemble in goconvey - we can clean these up in another pass",
+      "parentUuid": "5ee4ef43_4b1c6b30",
+      "revId": "6f4ff27843f2d312bf56ac31d688ce0f336e2e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
