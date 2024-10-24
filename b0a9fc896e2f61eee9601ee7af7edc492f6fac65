@@ -16,6 +16,24 @@
       "message": "@srinivashegde@google.com, @jamesfeister@google.com.. please handle this in future cls",
       "revId": "b0a9fc896e2f61eee9601ee7af7edc492f6fac65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb73f818_71260c6b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-24T22:00:03Z",
+      "side": 1,
+      "message": "https://crrev.com/c/5963112 to handle this in the filter",
+      "parentUuid": "0da1eb3b_cbc0b494",
+      "revId": "b0a9fc896e2f61eee9601ee7af7edc492f6fac65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
