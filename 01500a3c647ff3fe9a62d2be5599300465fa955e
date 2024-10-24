@@ -52,6 +52,24 @@
       "parentUuid": "42256f1a_b0a1c517",
       "revId": "01500a3c647ff3fe9a62d2be5599300465fa955e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae2107e3_1b298038",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-24T22:41:31Z",
+      "side": 1,
+      "message": "removed file from this CL. This change will be in a follow-up",
+      "parentUuid": "42256f1a_b0a1c517",
+      "revId": "01500a3c647ff3fe9a62d2be5599300465fa955e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
