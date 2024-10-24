@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f866cb_fc72d6f6",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/bootstrap_proto_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-24T05:12:05Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix chromium/bootstrapper/bootstrap` to fix this.\n\nPlease fix.",
+      "parentUuid": "8ebf2f97_4583d1d4",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dec3a81_81d6b7c2",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-24T05:12:05Z",
+      "side": 1,
+      "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nPlease fix.",
+      "parentUuid": "ee3aa937_67d04fbc",
+      "range": {
+        "startLine": 502,
+        "startChar": 0,
+        "endLine": 502,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1c3268_87f00b8f",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/patch_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-24T05:12:05Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix chromium/bootstrapper/bootstrap` to fix this.\n\nPlease fix.",
+      "parentUuid": "3eec1561_7adcc7fe",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b7e229_d90576f8",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/cipd/cipd_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-24T05:12:05Z",
+      "side": 1,
+      "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nPlease fix.",
+      "parentUuid": "055ea6d2_5dc61f55",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2246499b_5e477e79",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/fakes/cipd/cipd_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-24T05:12:05Z",
+      "side": 1,
+      "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nPlease fix.",
+      "parentUuid": "41dee90a_f5920a78",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f26ea506_b397ec6a",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/fakes/gerrit/gerrit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-24T05:12:05Z",
+      "side": 1,
+      "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nPlease fix.",
+      "parentUuid": "13bd9e8b_803343ca",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98b67e7_48c0ed14",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/fakes/gitiles/gitiles_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-24T05:12:05Z",
+      "side": 1,
+      "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nPlease fix.",
+      "parentUuid": "f46d99e3_ecefb279",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc1fd3e_3ff18693",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/gerrit/gerrit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-24T05:12:05Z",
+      "side": 1,
+      "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nPlease fix.",
+      "parentUuid": "42eda670_4e984221",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76161106_55109dc1",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/gob/gob_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-24T05:12:05Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix chromium/bootstrapper/clients/gob` to fix this.\n\nPlease fix.",
+      "parentUuid": "0a15fde6_74f4409d",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18dfcf3f_2ec86d41",
+        "filename": "go/src/infra/chromium/bootstrapper/main_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-24T05:12:05Z",
+      "side": 1,
+      "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nPlease fix.",
+      "parentUuid": "f0d68f49_fd1c0f49",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
