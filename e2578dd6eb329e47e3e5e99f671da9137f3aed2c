@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b696b7c7_c3533b36",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/bootstrap_proto_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-24T17:02:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08f866cb_fc72d6f6",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dec3a81_81d6b7c2",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nPlease fix.",
       "parentUuid": "ee3aa937_67d04fbc",
+      "range": {
+        "startLine": 502,
+        "startChar": 0,
+        "endLine": 502,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59dff34_01a082bb",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-24T17:02:08Z",
+      "side": 1,
+      "message": "As the migration doc says, this is a mechanical transformation which preserves existing semantics. should.Resemble preserves the same semantics that ShouldResemble in goconvey had.",
+      "parentUuid": "2dec3a81_81d6b7c2",
       "range": {
         "startLine": 502,
         "startChar": 0,
@@ -73,6 +121,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1196fc74_806c21dc",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/patch_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-24T17:02:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db1c3268_87f00b8f",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5b7e229_d90576f8",
@@ -87,6 +159,30 @@
       "side": 1,
       "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nPlease fix.",
       "parentUuid": "055ea6d2_5dc61f55",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a73c4d_0173ecfe",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/cipd/cipd_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-24T17:02:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b5b7e229_d90576f8",
       "range": {
         "startLine": 149,
         "startChar": 0,
@@ -121,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7645f0_7ad89743",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/fakes/cipd/cipd_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-24T17:02:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2246499b_5e477e79",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f26ea506_b397ec6a",
@@ -135,6 +255,30 @@
       "side": 1,
       "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nPlease fix.",
       "parentUuid": "13bd9e8b_803343ca",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97363717_8dc60856",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/fakes/gerrit/gerrit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-24T17:02:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f26ea506_b397ec6a",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -169,6 +313,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a24b5ede_25d61bf0",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/fakes/gitiles/gitiles_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-24T17:02:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a98b67e7_48c0ed14",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bc1fd3e_3ff18693",
@@ -183,6 +351,30 @@
       "side": 1,
       "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nPlease fix.",
       "parentUuid": "42eda670_4e984221",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9bbc11_2a7451a8",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/gerrit/gerrit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-24T17:02:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6bc1fd3e_3ff18693",
       "range": {
         "startLine": 153,
         "startChar": 0,
@@ -217,6 +409,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1807b2e2_d3c04c3e",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/gob/gob_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-24T17:02:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76161106_55109dc1",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18dfcf3f_2ec86d41",
@@ -231,6 +447,30 @@
       "side": 1,
       "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nPlease fix.",
       "parentUuid": "f0d68f49_fd1c0f49",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 0
+      },
+      "revId": "e2578dd6eb329e47e3e5e99f671da9137f3aed2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1793a8_fe577b93",
+        "filename": "go/src/infra/chromium/bootstrapper/main_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-24T17:02:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "18dfcf3f_2ec86d41",
       "range": {
         "startLine": 180,
         "startChar": 0,
