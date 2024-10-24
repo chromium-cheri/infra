@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09234377_11a1fb6c",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-24T17:03:00Z",
+      "side": 1,
+      "message": "@srinivashegde@google.com @jamesfeister@google.com, this should be according set",
+      "range": {
+        "startLine": 51,
+        "startChar": 79,
+        "endLine": 51,
+        "endChar": 90
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "29c54bd3_fa9daaa4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\ts, err :\u003d androidlib.NewAndroidBuildService(ctx, androidlib.CONTAINER_SATLAB, common.Prod, common.Default)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7544ff3492ca2b892d4d8d0f8b457f49ea999cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
