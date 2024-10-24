@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44aee9eb_d7edbdd1",
+        "filename": "go/src/infra/monitoring/sysmon/cmd/sysmon/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-24T23:21:35Z",
+      "side": 1,
+      "message": "It will be flushing every 1m, as usual.",
+      "parentUuid": "3bb764ca_77330b57",
+      "range": {
+        "startLine": 37,
+        "startChar": 51,
+        "endLine": 37,
+        "endChar": 103
+      },
+      "revId": "e1bf1dea07a32c1f125c17971807b0aefc6cffcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1ab161e_af7d1935",
         "filename": "go/src/infra/monitoring/sysmon/system/system.go",
         "patchSetId": 2
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69ace433_8959b3f9",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-24T23:21:35Z",
+      "side": 1,
+      "message": "what\u0027s wrong with using an interface? They are comparable and hashable (and they are pointers inside, so this is fast)",
+      "parentUuid": "c1ab161e_af7d1935",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 23
+      },
+      "revId": "e1bf1dea07a32c1f125c17971807b0aefc6cffcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "947f18fa_efbb3255",
         "filename": "go/src/infra/monitoring/sysmon/system/system.go",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2024-10-24T23:17:38Z",
       "side": 1,
       "message": "technically, this is the last reported value, not init; rename it `sysCounterLastValue`?",
+      "range": {
+        "startLine": 424,
+        "startChar": 19,
+        "endLine": 424,
+        "endChar": 34
+      },
+      "revId": "e1bf1dea07a32c1f125c17971807b0aefc6cffcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7d81dd_de52f2ee",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-24T23:21:35Z",
+      "side": 1,
+      "message": "no, this is the first reported value. It is set once on the first call to setSysCounter and never changes after that.",
+      "parentUuid": "947f18fa_efbb3255",
       "range": {
         "startLine": 424,
         "startChar": 19,
