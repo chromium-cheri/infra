@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db7914fa_7a43fed8",
+        "filename": "go/src/infra/monitoring/sysmon/cmd/sysmon/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-24T23:39:21Z",
+      "side": 1,
+      "message": "yes, you are right; please discard my comment 😞",
+      "parentUuid": "44aee9eb_d7edbdd1",
+      "range": {
+        "startLine": 37,
+        "startChar": 51,
+        "endLine": 37,
+        "endChar": 103
+      },
+      "revId": "e1bf1dea07a32c1f125c17971807b0aefc6cffcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1ab161e_af7d1935",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "275b4028_d73a3a8f",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-24T23:39:21Z",
+      "side": 1,
+      "message": "Interface may actually hold value types, and at the level of this abstraction, it\u0027s not clear whether metric.Counter holds a pointer or a value. Yeah, it\u0027s a pointer in tsmon, though.\n\nThat said, `metric.Info()` actually returns a copy of the MetricInfo{} value, and using the metric object pointer would be faster, as you said; resolving my comment",
+      "parentUuid": "69ace433_8959b3f9",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 23
+      },
+      "revId": "e1bf1dea07a32c1f125c17971807b0aefc6cffcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "947f18fa_efbb3255",
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "no, this is the first reported value. It is set once on the first call to setSysCounter and never changes after that.",
       "parentUuid": "947f18fa_efbb3255",
+      "range": {
+        "startLine": 424,
+        "startChar": 19,
+        "endLine": 424,
+        "endChar": 34
+      },
+      "revId": "e1bf1dea07a32c1f125c17971807b0aefc6cffcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fcbd797_b8977473",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-24T23:39:21Z",
+      "side": 1,
+      "message": "derp; never mind, sorry.",
+      "parentUuid": "2d7d81dd_de52f2ee",
       "range": {
         "startLine": 424,
         "startChar": 19,
