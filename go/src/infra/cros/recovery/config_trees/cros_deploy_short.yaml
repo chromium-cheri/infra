@@ -10,6 +10,12 @@ plans:
             - name: CrosToolRunner is up ('ctr_is_up')
           dependencies:
             - name: Stop ADB container (Allow to fail) ('ctr_stop_adb_container')
+        - name: Start Servo-Nexus container (Allow to fail) ('ctr_servo_nexus_start_container')
+          conditions:
+            - name: Testbed has Servo ('dut_servo_host_present')
+            - name: CrosToolRunner is up ('ctr_is_up')
+          dependencies:
+            - name: Stop Servo-Nexus container (Allow to fail) ('ctr_servo_nexus_stop_container')
     - name: servo_fw_update
       criticalactions:
         - name: Set state:MISSING_CONFIG ('servo_set_servo_state') (ALWAYS_RUN)

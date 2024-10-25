@@ -28,6 +28,7 @@ func crosBasePlan(pt basePlanType) *Plan {
 		"DUT has board info",
 		"DUT has model info",
 		"Start ADB container",
+		"Start Servo-Nexus container",
 	)
 	return &Plan{
 		CriticalActions: ca,
@@ -67,18 +68,40 @@ func crosBaseActions() map[string]*Action {
 			ExecName:               "ctr_start_adb_container",
 			AllowFailAfterRecovery: true,
 		},
-		"Is not cloudbot": {
-			Docs: []string{
-				"Check if the process doesn't run on cloudbot.",
-			},
-			ExecName: "env_is_not_cloudbot",
-		},
 		"Stop ADB container": {
 			Docs: []string{
 				"Stop adb-base container",
 			},
 			ExecName:               "ctr_stop_adb_container",
 			AllowFailAfterRecovery: true,
+		},
+		"Start Servo-Nexus container": {
+			Docs: []string{
+				"Pull and run servo-nexus container",
+			},
+			Conditions: []string{
+				"Testbed has Servo",
+				"CrosToolRunner is up",
+			},
+			Dependencies: []string{
+				// Always first stop in case somethine left out from last run.
+				"Stop Servo-Nexus container",
+			},
+			ExecName:               "ctr_servo_nexus_start_container",
+			AllowFailAfterRecovery: true,
+		},
+		"Stop Servo-Nexus container": {
+			Docs: []string{
+				"Stop Servo-Nexus container",
+			},
+			ExecName:               "ctr_servo_nexus_stop_container",
+			AllowFailAfterRecovery: true,
+		},
+		"Is not cloudbot": {
+			Docs: []string{
+				"Check if the process doesn't run on cloudbot.",
+			},
+			ExecName: "env_is_not_cloudbot",
 		},
 		"Set state: needs_deploy": {
 			Docs: []string{
@@ -109,6 +132,12 @@ func crosBaseActions() map[string]*Action {
 				"state:needs_repair",
 			},
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Testbed has Servo": {
+			ExecName: "dut_servo_host_present",
+			MetricsConfig: &MetricsConfig{
+				UploadPolicy: MetricsConfig_SKIP_ALL,
+			},
 		},
 	}
 }
