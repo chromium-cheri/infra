@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006a8e7e_7259186d",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-25T19:01:59Z",
+      "side": 1,
+      "message": "can we add parent work unit check as well?",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cff818dc_b321ec09",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "\n\tif metadata.LuciInvocationId \u003d\u003d \"\" {\n\t\t// Skip if the invocation or parent workunit do not exist.\n\t\tlog.Printf(\"Skipping ants-publish task, LuciInvocationId is not populated\")\n\t\treturn nil\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b71b61863cd2c104b19d34aec1aa1a0f3519a5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
