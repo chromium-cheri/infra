@@ -40,6 +40,30 @@
       ],
       "revId": "b71b61863cd2c104b19d34aec1aa1a0f3519a5cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a9c718_a27d84cd",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-10-25T19:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "006a8e7e_7259186d",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "b71b61863cd2c104b19d34aec1aa1a0f3519a5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
