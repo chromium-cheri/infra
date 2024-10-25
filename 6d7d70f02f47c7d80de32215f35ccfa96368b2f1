@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e020b91_0d9f199c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-10-25T21:01:51Z",
+      "side": 1,
+      "message": "Is the plan to setup a builder type that runs these continuously in post-submit? (As opposed to only on request.) Seems fine to me, but please file an [x/build issue](https://go.dev/issues?q\u003dis%3Aopen+is%3Aissue+label%3ABuilders+label%3Anew-builder) that we can use to refer to it.",
+      "revId": "6d7d70f02f47c7d80de32215f35ccfa96368b2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8cbd2a6_001261ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-10-25T21:01:51Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "6d7d70f02f47c7d80de32215f35ccfa96368b2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
