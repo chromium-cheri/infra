@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ef1cf4_e946964c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/servonexus/servo_nexus_container.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-10-25T21:53:20Z",
+      "side": 1,
+      "message": "Fix the copy-paste error.",
+      "range": {
+        "startLine": 5,
+        "startChar": 56,
+        "endLine": 5,
+        "endChar": 64
+      },
+      "revId": "271b137359d8564600f3eca6dd574f4e928c59bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78cd8b2e_e7c5d228",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/servonexus/servo_nexus_container.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-10-25T21:53:20Z",
+      "side": 1,
+      "message": "\u003e ST1000: package comment should be of the form \"Package servonexus ...\"\n\nPlease fix.",
+      "parentUuid": "bf479b1b_4093a1a3",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "271b137359d8564600f3eca6dd574f4e928c59bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f16167d_cff110f7",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/servonexus/servo_nexus_container.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-10-25T21:53:20Z",
+      "side": 1,
+      "message": "\u003e \"enbaled\" is a possible misspelling of \"enabled\".\n\nPlease fix.",
+      "parentUuid": "d8f6a9f1_18b618e4",
+      "range": {
+        "startLine": 43,
+        "startChar": 27,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "271b137359d8564600f3eca6dd574f4e928c59bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fee8fbe_5f554724",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/servonexus/servo_nexus_scopes.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-10-25T21:53:20Z",
+      "side": 1,
+      "message": "Fix the copy-paste error.",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cd966cd2_020b0f49",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cft/servonexus/servo_nexus_scopes.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "// ToScope puts servo-nexus client to context scope.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "271b137359d8564600f3eca6dd574f4e928c59bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152ca4e8_bbd27132",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/servo_nexus_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-10-25T21:53:20Z",
+      "side": 1,
+      "message": "Are we using adb container here?",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b8604160_94bd5ab7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/servo_nexus_execs.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "\tadbClient, err :\u003d adb.ServiceClient(ctx, ctrInfo, dut, networkName)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "271b137359d8564600f3eca6dd574f4e928c59bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
