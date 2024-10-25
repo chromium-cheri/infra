@@ -48,6 +48,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be40dd23_e7b7ebcf",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/servonexus/servo_nexus_container.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-25T22:38:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78cd8b2e_e7c5d228",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "271b137359d8564600f3eca6dd574f4e928c59bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc516cd_c838f194",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/servonexus/servo_nexus_container.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-25T22:38:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9ef1cf4_e946964c",
+      "range": {
+        "startLine": 5,
+        "startChar": 56,
+        "endLine": 5,
+        "endChar": 64
+      },
+      "revId": "271b137359d8564600f3eca6dd574f4e928c59bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f16167d_cff110f7",
@@ -62,6 +110,30 @@
       "side": 1,
       "message": "\u003e \"enbaled\" is a possible misspelling of \"enabled\".\n\nPlease fix.",
       "parentUuid": "d8f6a9f1_18b618e4",
+      "range": {
+        "startLine": 43,
+        "startChar": 27,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "271b137359d8564600f3eca6dd574f4e928c59bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e00556_a1520d8f",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/servonexus/servo_nexus_container.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-25T22:38:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f16167d_cff110f7",
       "range": {
         "startLine": 43,
         "startChar": 27,
@@ -113,6 +185,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f713d5dd_26985817",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/servonexus/servo_nexus_scopes.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-25T22:38:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fee8fbe_5f554724",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "271b137359d8564600f3eca6dd574f4e928c59bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "152ca4e8_bbd27132",
@@ -150,6 +246,30 @@
           ]
         }
       ],
+      "revId": "271b137359d8564600f3eca6dd574f4e928c59bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c140213d_c7fa95c1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/servo_nexus_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-25T22:38:32Z",
+      "side": 1,
+      "message": "copy past is evil, found when started testing.",
+      "parentUuid": "152ca4e8_bbd27132",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 39
+      },
       "revId": "271b137359d8564600f3eca6dd574f4e928c59bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
