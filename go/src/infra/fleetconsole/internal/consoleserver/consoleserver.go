@@ -7,6 +7,7 @@ package consoleserver
 import (
 	"google.golang.org/grpc"
 
+	dmClient "infra/device_manager/client"
 	"infra/fleetconsole/api/fleetconsolerpc"
 )
 
@@ -18,9 +19,16 @@ func NewFleetConsoleFrontend() fleetconsolerpc.FleetConsoleServer {
 // FleetConsoleFrontend is the fleet console frontend.
 type FleetConsoleFrontend struct {
 	fleetconsolerpc.UnimplementedFleetConsoleServer
+
+	deviceManagerClient *dmClient.Client
 }
 
 // InstallServices installs services into the server.
 func InstallServices(consoleFrontend fleetconsolerpc.FleetConsoleServer, srv grpc.ServiceRegistrar) {
 	fleetconsolerpc.RegisterFleetConsoleServer(srv, consoleFrontend)
+}
+
+// SetDeviceManagerClient sets the device manager client.
+func SetDeviceManagerClient(consoleFrontend *FleetConsoleFrontend, deviceManagerClient *dmClient.Client) {
+	consoleFrontend.deviceManagerClient = deviceManagerClient
 }
