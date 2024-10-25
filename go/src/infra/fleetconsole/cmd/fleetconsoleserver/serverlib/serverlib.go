@@ -6,11 +6,13 @@
 package serverlib
 
 import (
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 
+	dmClient "infra/device_manager/client"
 	"infra/fleetconsole/internal/consoleserver"
 )
 
@@ -24,8 +26,13 @@ func Modules() []module.Module {
 // ServerMain is the server setup.
 func ServerMain(srv *server.Server) error {
 	logging.Infof(srv.Context, "Begin initialization of console server.")
-	consoleFrontend := consoleserver.NewFleetConsoleFrontend()
+	consoleFrontend := consoleserver.NewFleetConsoleFrontend().(*consoleserver.FleetConsoleFrontend)
 	consoleserver.InstallServices(consoleFrontend, srv)
+	deviceManagerClient, err := dmClient.NewClient(srv.Context, "")
+	if err != nil {
+		return errors.Annotate(err, "configuring device manager client").Err()
+	}
+	consoleserver.SetDeviceManagerClient(consoleFrontend, deviceManagerClient)
 	logging.Infof(srv.Context, "End initialization of console server.")
 	return nil
 }
