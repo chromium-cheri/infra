@@ -4,13 +4,13 @@
     "name": "build",
     "~followup_annotations": [
       "@@@STEP_LOG_LINE@exception@Traceback (most recent call last):@@@",
-      "@@@STEP_LOG_LINE@exception@  File \"RECIPE_REPO[infra]/recipes/recipe_modules/recipe_autoroller/api.py\", line 265, in _roll_project@@@",
+      "@@@STEP_LOG_LINE@exception@  File \"RECIPE_REPO[infra]/recipes/recipe_modules/recipe_autoroller/api.py\", line 267, in _roll_project@@@",
       "@@@STEP_LOG_LINE@exception@    return self._roll_project_impl(project_id, project_url)@@@",
       "@@@STEP_LOG_LINE@exception@           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^@@@",
-      "@@@STEP_LOG_LINE@exception@  File \"RECIPE_REPO[infra]/recipes/recipe_modules/recipe_autoroller/api.py\", line 300, in _roll_project_impl@@@",
+      "@@@STEP_LOG_LINE@exception@  File \"RECIPE_REPO[infra]/recipes/recipe_modules/recipe_autoroller/api.py\", line 302, in _roll_project_impl@@@",
       "@@@STEP_LOG_LINE@exception@    issue_result = self._process_successful_roll(@@@",
       "@@@STEP_LOG_LINE@exception@                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^@@@",
-      "@@@STEP_LOG_LINE@exception@  File \"RECIPE_REPO[infra]/recipes/recipe_modules/recipe_autoroller/api.py\", line 428, in _process_successful_roll@@@",
+      "@@@STEP_LOG_LINE@exception@  File \"RECIPE_REPO[infra]/recipes/recipe_modules/recipe_autoroller/api.py\", line 449, in _process_successful_roll@@@",
       "@@@STEP_LOG_LINE@exception@    self.m.step.empty(@@@",
       "@@@STEP_LOG_LINE@exception@  File \"RECIPE_REPO[recipe_engine]/recipe_modules/step/api.py\", in empty@@@",
       "@@@STEP_LOG_LINE@exception@    self.raise_on_failure(ret)@@@",
@@ -487,6 +487,7 @@
       "@@@STEP_LOG_LINE@commit_message@Recipe-Tryjob-Bypass-Reason: Autoroller@@@",
       "@@@STEP_LOG_LINE@commit_message@Ignore-Freeze: Autoroller@@@",
       "@@@STEP_LOG_LINE@commit_message@Bugdroid-Send-Email: False@@@",
+      "@@@STEP_LOG_LINE@commit_message@Change-Id: Idd130a849d7b29e5541b05d2f7f86a4acd4f1ec5@@@",
       "@@@STEP_LOG_END@commit_message@@@"
     ]
   },
@@ -566,7 +567,7 @@
       "-f",
       "--cc=foo@chromium.org",
       "--message-file",
-      "Roll recipe dependencies (trivial).\n\nThis is an automated CL created by the recipe roller. This CL rolls\nrecipe changes from upstream projects (recipe_engine) into this repository.\n\nThe build that created this CL was\nhttps://ci.chromium.org/b/8945511751514863184\n\nrecipe_engine:\nhttps://chromium.googlesource.com/infra/luci/recipes-py/+/123abc\n  123abc (foo@chromium.org)\n      some commit summary that is too long to fit in a single line in...\n\nPlease check the following references for more information:\n- autoroller, https://chromium.googlesource.com/infra/luci/recipes-py/+/main/doc/workflow.md#autoroller\n- rollback, https://chromium.googlesource.com/infra/luci/recipes-py/+/main/doc/workflow.md#rollback\n- cross-repo dependencies, https://chromium.googlesource.com/infra/luci/recipes-py/+/main/doc/cross_repo.md\n\nUse https://goo.gl/noib3a to file a bug.\n\nRecipe-Tryjob-Bypass-Reason: Autoroller\nIgnore-Freeze: Autoroller\nBugdroid-Send-Email: False\n"
+      "Roll recipe dependencies (trivial).\n\nThis is an automated CL created by the recipe roller. This CL rolls\nrecipe changes from upstream projects (recipe_engine) into this repository.\n\nThe build that created this CL was\nhttps://ci.chromium.org/b/8945511751514863184\n\nrecipe_engine:\nhttps://chromium.googlesource.com/infra/luci/recipes-py/+/123abc\n  123abc (foo@chromium.org)\n      some commit summary that is too long to fit in a single line in...\n\nPlease check the following references for more information:\n- autoroller, https://chromium.googlesource.com/infra/luci/recipes-py/+/main/doc/workflow.md#autoroller\n- rollback, https://chromium.googlesource.com/infra/luci/recipes-py/+/main/doc/workflow.md#rollback\n- cross-repo dependencies, https://chromium.googlesource.com/infra/luci/recipes-py/+/main/doc/cross_repo.md\n\nUse https://goo.gl/noib3a to file a bug.\n\nRecipe-Tryjob-Bypass-Reason: Autoroller\nIgnore-Freeze: Autoroller\nBugdroid-Send-Email: False\nChange-Id: Idd130a849d7b29e5541b05d2f7f86a4acd4f1ec5\n"
     ],
     "cwd": "[CACHE]/builder/recipe_autoroller/build",
     "luci_context": {
@@ -631,13 +632,13 @@
     "name": "depot_tools",
     "~followup_annotations": [
       "@@@STEP_LOG_LINE@exception@Traceback (most recent call last):@@@",
-      "@@@STEP_LOG_LINE@exception@  File \"RECIPE_REPO[infra]/recipes/recipe_modules/recipe_autoroller/api.py\", line 265, in _roll_project@@@",
+      "@@@STEP_LOG_LINE@exception@  File \"RECIPE_REPO[infra]/recipes/recipe_modules/recipe_autoroller/api.py\", line 267, in _roll_project@@@",
       "@@@STEP_LOG_LINE@exception@    return self._roll_project_impl(project_id, project_url)@@@",
       "@@@STEP_LOG_LINE@exception@           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^@@@",
-      "@@@STEP_LOG_LINE@exception@  File \"RECIPE_REPO[infra]/recipes/recipe_modules/recipe_autoroller/api.py\", line 300, in _roll_project_impl@@@",
+      "@@@STEP_LOG_LINE@exception@  File \"RECIPE_REPO[infra]/recipes/recipe_modules/recipe_autoroller/api.py\", line 302, in _roll_project_impl@@@",
       "@@@STEP_LOG_LINE@exception@    issue_result = self._process_successful_roll(@@@",
       "@@@STEP_LOG_LINE@exception@                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^@@@",
-      "@@@STEP_LOG_LINE@exception@  File \"RECIPE_REPO[infra]/recipes/recipe_modules/recipe_autoroller/api.py\", line 428, in _process_successful_roll@@@",
+      "@@@STEP_LOG_LINE@exception@  File \"RECIPE_REPO[infra]/recipes/recipe_modules/recipe_autoroller/api.py\", line 449, in _process_successful_roll@@@",
       "@@@STEP_LOG_LINE@exception@    self.m.step.empty(@@@",
       "@@@STEP_LOG_LINE@exception@  File \"RECIPE_REPO[recipe_engine]/recipe_modules/step/api.py\", in empty@@@",
       "@@@STEP_LOG_LINE@exception@    self.raise_on_failure(ret)@@@",
@@ -1114,6 +1115,7 @@
       "@@@STEP_LOG_LINE@commit_message@Recipe-Tryjob-Bypass-Reason: Autoroller@@@",
       "@@@STEP_LOG_LINE@commit_message@Ignore-Freeze: Autoroller@@@",
       "@@@STEP_LOG_LINE@commit_message@Bugdroid-Send-Email: False@@@",
+      "@@@STEP_LOG_LINE@commit_message@Change-Id: Idd130a849d7b29e5541b05d2f7f86a4acd4f1ec5@@@",
       "@@@STEP_LOG_END@commit_message@@@"
     ]
   },
@@ -1193,7 +1195,7 @@
       "-f",
       "--cc=foo@chromium.org",
       "--message-file",
-      "Roll recipe dependencies (trivial).\n\nThis is an automated CL created by the recipe roller. This CL rolls\nrecipe changes from upstream projects (recipe_engine) into this repository.\n\nThe build that created this CL was\nhttps://ci.chromium.org/b/8945511751514863184\n\nrecipe_engine:\nhttps://chromium.googlesource.com/infra/luci/recipes-py/+/123abc\n  123abc (foo@chromium.org)\n      some commit summary that is too long to fit in a single line in...\n\nPlease check the following references for more information:\n- autoroller, https://chromium.googlesource.com/infra/luci/recipes-py/+/main/doc/workflow.md#autoroller\n- rollback, https://chromium.googlesource.com/infra/luci/recipes-py/+/main/doc/workflow.md#rollback\n- cross-repo dependencies, https://chromium.googlesource.com/infra/luci/recipes-py/+/main/doc/cross_repo.md\n\nUse https://goo.gl/noib3a to file a bug.\n\nRecipe-Tryjob-Bypass-Reason: Autoroller\nIgnore-Freeze: Autoroller\nBugdroid-Send-Email: False\n"
+      "Roll recipe dependencies (trivial).\n\nThis is an automated CL created by the recipe roller. This CL rolls\nrecipe changes from upstream projects (recipe_engine) into this repository.\n\nThe build that created this CL was\nhttps://ci.chromium.org/b/8945511751514863184\n\nrecipe_engine:\nhttps://chromium.googlesource.com/infra/luci/recipes-py/+/123abc\n  123abc (foo@chromium.org)\n      some commit summary that is too long to fit in a single line in...\n\nPlease check the following references for more information:\n- autoroller, https://chromium.googlesource.com/infra/luci/recipes-py/+/main/doc/workflow.md#autoroller\n- rollback, https://chromium.googlesource.com/infra/luci/recipes-py/+/main/doc/workflow.md#rollback\n- cross-repo dependencies, https://chromium.googlesource.com/infra/luci/recipes-py/+/main/doc/cross_repo.md\n\nUse https://goo.gl/noib3a to file a bug.\n\nRecipe-Tryjob-Bypass-Reason: Autoroller\nIgnore-Freeze: Autoroller\nBugdroid-Send-Email: False\nChange-Id: Idd130a849d7b29e5541b05d2f7f86a4acd4f1ec5\n"
     ],
     "cwd": "[CACHE]/builder/recipe_autoroller/depot_tools",
     "luci_context": {
