@@ -40,6 +40,30 @@
       ],
       "revId": "c85954ea6a858a0d8153eda29a2a62dda7ed0d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a396f57b_e82d2e42",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-28T08:08:32Z",
+      "side": 1,
+      "message": "maybe no?\n\u003e  it\u0027d be useful if we could suggest the ^ as well since most developers have never heard of this ^. I.e. if I provide path/to/file.cc it would be very useful if siso could suggest ../../path/to/file.cc^",
+      "parentUuid": "a0cb34f0_b38f30e7",
+      "range": {
+        "startLine": 751,
+        "startChar": 0,
+        "endLine": 761,
+        "endChar": 3
+      },
+      "revId": "c85954ea6a858a0d8153eda29a2a62dda7ed0d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
