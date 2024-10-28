@@ -70,6 +70,30 @@
       },
       "revId": "a9e141346f10d75d76b37849eac6892ed750abd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd93f42_1d10d826",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star_fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-10-28T07:15:14Z",
+      "side": 1,
+      "message": "hmm, maybe ok to return err here\n(we can use fs.exists if it needed).",
+      "parentUuid": "57c35378_49aa3114",
+      "range": {
+        "startLine": 135,
+        "startChar": 24,
+        "endLine": 135,
+        "endChar": 27
+      },
+      "revId": "a9e141346f10d75d76b37849eac6892ed750abd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
