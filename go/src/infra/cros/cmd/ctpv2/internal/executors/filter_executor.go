@@ -106,8 +106,8 @@ func executeTestFinderAdaptor(ctx context.Context, conn *grpc.ClientConn, filter
 	logging.Infof(ctx, "Executing Test-Finder Adaptor")
 
 	// 32MB stream size as the internal proot can get somewhat large.
-	maxRecvSizeOption := grpc.MaxCallRecvMsgSize(32 * 10e6)
-	maxSendSizeOption := grpc.MaxCallSendMsgSize(32 * 10e6)
+	maxRecvSizeOption := grpc.MaxCallRecvMsgSize(common.MaxGRPCMessageByteSize)
+	maxSendSizeOption := grpc.MaxCallSendMsgSize(common.MaxGRPCMessageByteSize)
 
 	req, _ := toTestFinderRequest(filterReq)
 

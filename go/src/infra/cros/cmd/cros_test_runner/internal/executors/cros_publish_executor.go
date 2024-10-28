@@ -441,7 +441,7 @@ func (ex *CrosPublishExecutor) Publish(
 		return nil, fmt.Errorf("Cannot publish results with empty publish request.")
 	}
 
-	publishOp, err := publishClient.Publish(ctx, publishReq, grpc.MaxCallRecvMsgSize(MaxPublishMsgSize), grpc.MaxCallSendMsgSize(MaxPublishMsgSize))
+	publishOp, err := publishClient.Publish(ctx, publishReq, grpc.MaxCallRecvMsgSize(common.MaxGRPCMessageByteSize), grpc.MaxCallSendMsgSize(MaxPublishMsgSize))
 	if err != nil {
 		return nil, errors.Annotate(err, "publish failure: ").Err()
 	}

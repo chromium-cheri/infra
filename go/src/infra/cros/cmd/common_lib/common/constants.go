@@ -75,7 +75,8 @@ const (
 	// OWNER: Read, Write
 	// GROUP: Read
 	// OTHER: Read
-	FilePermission = 0644
+	FilePermission         = 0644
+	MaxGRPCMessageByteSize = 64 * 1024 * 1024
 )
 
 // AL related constants
