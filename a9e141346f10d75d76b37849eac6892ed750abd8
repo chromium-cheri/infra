@@ -46,6 +46,30 @@
       },
       "revId": "a9e141346f10d75d76b37849eac6892ed750abd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c35378_49aa3114",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star_fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-10-28T07:12:22Z",
+      "side": 1,
+      "message": "Then, could you leave such explanation comment?",
+      "parentUuid": "0057a5a6_ceceb3dd",
+      "range": {
+        "startLine": 135,
+        "startChar": 24,
+        "endLine": 135,
+        "endChar": 27
+      },
+      "revId": "a9e141346f10d75d76b37849eac6892ed750abd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
