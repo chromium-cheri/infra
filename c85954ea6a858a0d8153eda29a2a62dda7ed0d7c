@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0cb34f0_b38f30e7",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-10-28T08:07:04Z",
+      "side": 1,
+      "message": "Is this necessary only when \"arg\" ends with \"^\"?  \nThen, you can add an if condition.\n\nPlease add a comment to explain to detect the common mistake about ./path/to/src/foo.cc^ -\u003e ../../path/to/src/foo.cc^",
+      "range": {
+        "startLine": 751,
+        "startChar": 0,
+        "endLine": 761,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ffb263af_c6d12b79",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/plan.go",
+              "range": {
+                "startLine": 751,
+                "startChar": 0,
+                "endLine": 752,
+                "endChar": 0
+              },
+              "replacement": "\t\t// If arg ends with \"^\", it\u0027s a source file.\n\t\t// If it\u0027s not, it\u0027s a generated file.\n\t\t// If it\u0027s a generated file, it\u0027s possible that it\u0027s\n\t\t// a relative path to the source file.\n\t\t// e.g. ./path/to/src/foo.cc^ -\u003e ../../path/to/src/foo\n\t\t// In that case, we need to check if the relative path\n\t\t// is a source file.\n\t\tif !strings.HasSuffix(arg, \"^\") {\n\t\t\tcontinue\n\t\t}\n\t\targ \u003d arg[:len(arg)-1]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c85954ea6a858a0d8153eda29a2a62dda7ed0d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
