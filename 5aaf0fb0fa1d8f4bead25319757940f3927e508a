@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2782d3f_1c814ffd",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/cft_containers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-10-28T23:10:47Z",
+      "side": 1,
+      "message": "typo please fix",
+      "fixSuggestions": [
+        {
+          "fixId": "c7aa194b_2ab02caf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cft/cft_containers.go",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "// FoilProvisionName generates predicable container name for foil-provision container.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5aaf0fb0fa1d8f4bead25319757940f3927e508a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
