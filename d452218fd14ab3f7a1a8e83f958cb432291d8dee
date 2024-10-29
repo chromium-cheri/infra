@@ -22,6 +22,30 @@
       },
       "revId": "d452218fd14ab3f7a1a8e83f958cb432291d8dee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "017d8047_bdf660ec",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-29T23:42:22Z",
+      "side": 1,
+      "message": "the lines above skip ants publish when the conditions are met. We are setting this here only when we actually pass that.",
+      "parentUuid": "5d3b7f57_38a1871f",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "d452218fd14ab3f7a1a8e83f958cb432291d8dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
