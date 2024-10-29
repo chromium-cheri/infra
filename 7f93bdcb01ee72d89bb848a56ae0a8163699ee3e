@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1572c9_2e734a25",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-10-29T23:04:47Z",
+      "side": 1,
+      "message": "super nit. to a ToLowerCase() here so were not case sensitive.",
+      "range": {
+        "startLine": 595,
+        "startChar": 63,
+        "endLine": 595,
+        "endChar": 66
+      },
+      "revId": "7f93bdcb01ee72d89bb848a56ae0a8163699ee3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
