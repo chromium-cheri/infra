@@ -85,7 +85,7 @@ func CreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, nwOpt *
 				return machineLSE, err
 			case *ufspb.ChromeOSDeviceLSE_Labstation:
 				// The machinelse update is of type chromeos dut
-				logging.Debugf(ctx, "CreateMachineLSE[%T]: Called CreateLabstation", z)
+				logging.Debugf(ctx, "CreateMachineLSE[%T]: Called CreateLabstation. Hostname: %s", z, machinelse.GetHostname())
 				machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Hostname = machinelse.GetHostname()
 				return CreateLabstation(ctx, machinelse)
 			case nil:
@@ -123,6 +123,8 @@ func CreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, nwOpt *
 func createBrowserServer(ctx context.Context, lse *ufspb.MachineLSE, nwOpt *ufsAPI.NetworkOption) (*ufspb.MachineLSE, error) {
 	vms := lse.GetChromeBrowserMachineLse().GetVms()
 	f := func(ctx context.Context) error {
+		logging.Infof(ctx, "Creating browser server. Hostname: %s", lse.Hostname)
+
 		hc := getHostHistoryClient(lse)
 
 		// Get machine to get zone and rack info for machinelse table indexing
@@ -714,6 +716,8 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 	// Used for logging the deletion of a MachineLSE
 	existingMachinelse, _ := inventory.GetMachineLSE(ctx, id)
 	f := func(ctx context.Context) error {
+		logging.Infof(ctx, "Deleting MachineLSE. Id: %s", id)
+
 		hc := getHostHistoryClient(&ufspb.MachineLSE{
 			Name: id,
 		})
@@ -2041,6 +2045,8 @@ func extractServoComponents(st *chromeosLab.ServoTopology) []string {
 func RenameMachineLSE(ctx context.Context, oldName, newName string) (*ufspb.MachineLSE, error) {
 	var newLSE *ufspb.MachineLSE
 	f := func(ctx context.Context) error {
+		logging.Infof(ctx, "Renaming MachineLSE. Old name: %s, New name: %s", oldName, newName)
+
 		// Check if the host exists
 		lse, err := inventory.GetMachineLSE(ctx, oldName)
 		if err != nil {
