@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d792d6_1679240a",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1000175
+      },
+      "writtenOn": "2024-10-29T02:36:25Z",
+      "side": 1,
+      "message": "It looks this is not good. If err is nil, it panics.",
+      "range": {
+        "startLine": 477,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "59f77d44_779d8c08",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+              "range": {
+                "startLine": 477,
+                "startChar": 0,
+                "endLine": 478,
+                "endChar": 0
+              },
+              "replacement": "\tif err !\u003d nil {\n\t\tlog.Printf(err.Error())\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bb629f3e56b3f10ce41c4d7aa15c9b7c6546378c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
