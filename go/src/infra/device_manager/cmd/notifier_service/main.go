@@ -122,13 +122,19 @@ func main() {
 		}
 
 		srv.RunInBackground("device_manager.notifier", func(ctx context.Context) {
-			for {
+			for ctx.Err() == nil {
+				nextWakeUp := time.Now().Add(time.Second)
+
 				controller.SendNotifications(
 					ctx,
 					deviceLeaseServer.ServiceClients.DBClient.Conn,
 					deviceLeaseServer.ServiceClients.PubSubClient,
 					&notifierOpts,
 				)
+
+				if sleepTime := nextWakeUp.Sub(time.Now()); sleepTime > 0 {
+					time.Sleep(sleepTime)
+				}
 			}
 		})
 		return nil
