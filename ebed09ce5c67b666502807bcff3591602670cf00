@@ -34,6 +34,24 @@
       "parentUuid": "ba4b2b1b_f07d72df",
       "revId": "ebed09ce5c67b666502807bcff3591602670cf00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "304e46f1_49bc2cc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-10-29T06:46:01Z",
+      "side": 1,
+      "message": "PTAL. linux-amd64 is expected to fail because upstream source for qemu-static is gone (which is one of the problem we want to fix in this CL). I will update qemu-static when this CL is ready because upstream packages for qemu-static are farely short-lived.",
+      "parentUuid": "a9742df0_a11930be",
+      "revId": "ebed09ce5c67b666502807bcff3591602670cf00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
