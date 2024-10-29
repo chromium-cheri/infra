@@ -329,6 +329,11 @@ func executeHwTestsV2(
 		}
 	}
 
+	parentBBID, err := getParentBBID(buildState.Build())
+	if err != nil {
+		logging.Infof(ctx, fmt.Sprintf("Warning: %s", err))
+	}
+	common.LogWarningIfErr(ctx, sk.Injectables.Set("parentBBID", fmt.Sprint(parentBBID)))
 	populateRequestQueues(sk, req)
 
 	// Generate config
