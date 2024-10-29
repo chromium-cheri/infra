@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09710ffb_6f7c2050",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-10-29T18:53:57Z",
+      "side": 1,
+      "message": "Usually we require `BUG` and `TEST` section in CL, e.g. in this case it\u0027s something like:\n```\nBUG\u003db:249524888\nTEST\u003dunittest (can add more quick description here if you have done more local testing)\n```",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "28c0ef0a603f9b975bb841a3525f2ef2b28c2083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cdc19e6_55da8212",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-10-29T18:53:57Z",
+      "side": 1,
+      "message": "LGTM % commit message re-formatting.",
+      "revId": "28c0ef0a603f9b975bb841a3525f2ef2b28c2083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
