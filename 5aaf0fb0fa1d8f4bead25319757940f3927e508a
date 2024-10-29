@@ -34,6 +34,24 @@
       ],
       "revId": "5aaf0fb0fa1d8f4bead25319757940f3927e508a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1fcd790_56ce85ee",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/cft_containers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-10-29T00:26:56Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "c2782d3f_1c814ffd",
+      "revId": "5aaf0fb0fa1d8f4bead25319757940f3927e508a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
