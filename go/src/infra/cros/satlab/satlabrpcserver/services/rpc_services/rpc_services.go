@@ -1782,3 +1782,16 @@ func (s *SatlabRpcServiceServer) AbortJobs(ctx context.Context, in *pb.AbortJobs
 
 	return &pb.AbortJobsResponse{}, nil
 }
+
+// GetIsUpdateAvailable returns whether satlab update is available
+func (s *SatlabRpcServiceServer) GetIsUpdateAvailable(ctx context.Context, in *pb.GetIsUpdateAvailableRequest) (*pb.GetIsUpdateAvailableResponse, error) {
+	ava, err := satlabcommands.IsUpdateAvailable(ctx, s.commandExecutor)
+	if err != nil {
+		logging.Errorf(ctx, "gRPC Service error: GetIsUpdateAvailable: %w", err)
+		return nil, err
+	}
+
+	return &pb.GetIsUpdateAvailableResponse{
+		IsUpdateAvailable: ava,
+	}, nil
+}

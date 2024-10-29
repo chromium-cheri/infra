@@ -37,4 +37,10 @@ const (
 
 	// Reboot the path of reboot command.
 	Reboot = "/usr/local/bin/reboot"
+
+	// IsUpdateAvailableScript is the path to the is_update_available script.
+	IsUpdateAvailableScript = "/usr/local/bin/is_update_available"
+
+	// Settings the path of user settings json file
+	Settings = "/home/satlab/shared/satlab-user-settings.json"
 )

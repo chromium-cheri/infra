@@ -13,6 +13,7 @@ import (
 
 	"infra/cros/satlab/common/site"
 	"infra/cros/satlab/satlab/internal/commands/dns"
+	"infra/cros/satlab/satlab/internal/commands/satlabupdate"
 	"infra/cros/satlab/satlab/internal/components/dut"
 )
 
@@ -57,5 +58,6 @@ func (c updateApp) GetCommands() []*subcommands.Command {
 		// dut.UpdateDUTCmd,
 		dns.UpdateDNSCmd,
 		dut.UpdateDUTStateCmd,
+		satlabupdate.UpdateSatlabCmd,
 	}
 }

@@ -57,6 +57,7 @@ func getApplication() *cli.Application {
 			subcmds.ServodCmd,
 			subcmds.PruneCmd,
 			subcmds.CCDCmd,
+			subcmds.SettingsCmd,
 		},
 	}
 }
