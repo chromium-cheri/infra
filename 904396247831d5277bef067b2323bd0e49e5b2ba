@@ -22,6 +22,30 @@
       },
       "revId": "904396247831d5277bef067b2323bd0e49e5b2ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b463a6_75355385",
+        "filename": "go/src/infra/device_manager/cmd/expirer_service/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-10-29T18:14:38Z",
+      "side": 0,
+      "message": "This was run as a cron through Cloud Scheduler.",
+      "parentUuid": "5f7e33a7_bb56452f",
+      "range": {
+        "startLine": 111,
+        "startChar": 3,
+        "endLine": 116,
+        "endChar": 0
+      },
+      "revId": "904396247831d5277bef067b2323bd0e49e5b2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

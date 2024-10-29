@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7961efb1_0b306568",
+        "filename": "go/src/infra/device_manager/cmd/expirer_service/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-10-29T18:14:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e843996_9c6b0dbd",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 0
+      },
+      "revId": "e14625ac0899a42472c136dec4c6279f8967386e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0c83036_95c0959d",
@@ -50,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec36d109_13d52f86",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-10-29T18:14:38Z",
+      "side": 1,
+      "message": "I think it should be ok as this is just pushing Devices onto the channels? The workers just continuously process the channels.",
+      "parentUuid": "c0c83036_95c0959d",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 11
+      },
+      "revId": "e14625ac0899a42472c136dec4c6279f8967386e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffd3691c_7a490cd6",
         "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
         "patchSetId": 1
@@ -61,6 +109,30 @@
       "writtenOn": "2024-10-29T16:16:23Z",
       "side": 1,
       "message": "do we need a separate block to handle other types of errors?",
+      "range": {
+        "startLine": 551,
+        "startChar": 2,
+        "endLine": 551,
+        "endChar": 35
+      },
+      "revId": "e14625ac0899a42472c136dec4c6279f8967386e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c8a814_452dd654",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-10-29T18:14:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffd3691c_7a490cd6",
       "range": {
         "startLine": 551,
         "startChar": 2,
@@ -108,6 +180,30 @@
           ]
         }
       ],
+      "revId": "e14625ac0899a42472c136dec4c6279f8967386e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a52fd5c_1e593deb",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-10-29T18:14:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b170246c_9cb026b1",
+      "range": {
+        "startLine": 571,
+        "startChar": 2,
+        "endLine": 571,
+        "endChar": 12
+      },
       "revId": "e14625ac0899a42472c136dec4c6279f8967386e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
