@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d6f33e_4c834ce2",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-10-29T22:13:22Z",
+      "side": 1,
+      "message": "nit: Gettify",
+      "fixSuggestions": [
+        {
+          "fixId": "a1de6a58_c863d86f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+              "range": {
+                "startLine": 932,
+                "startChar": 0,
+                "endLine": 933,
+                "endChar": 0
+              },
+              "replacement": "\treqTestCases :\u003d buildReq.OriginalTrReq.GetTcs()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fb1f6fcbbf9fe85b860444a8d391befa693eaa88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
