@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f7e33a7_bb56452f",
+        "filename": "go/src/infra/device_manager/cmd/expirer_service/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-10-29T16:16:23Z",
+      "side": 0,
+      "message": "how was this runing continuously before?",
+      "range": {
+        "startLine": 111,
+        "startChar": 3,
+        "endLine": 116,
+        "endChar": 0
+      },
+      "revId": "904396247831d5277bef067b2323bd0e49e5b2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

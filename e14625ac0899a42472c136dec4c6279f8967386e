@@ -1,0 +1,115 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e843996_9c6b0dbd",
+        "filename": "go/src/infra/device_manager/cmd/expirer_service/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-10-29T16:16:23Z",
+      "side": 1,
+      "message": "\u003e S1024: should use time.Until instead of t.Sub(time.Now())\n\nPlease fix.",
+      "parentUuid": "fe312521_f8310270",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 0
+      },
+      "revId": "e14625ac0899a42472c136dec4c6279f8967386e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c83036_95c0959d",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-10-29T16:16:23Z",
+      "side": 1,
+      "message": "is it at all risky to call `wg.Add(1)` here after we launch the `getDeviceUFSDataWorker` goroutines that have the call to `wg.Add(-1)`?\n\nMight be better to call `wg.Add(1)` right before each `getDeviceUFSDataWorker` call?",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 11
+      },
+      "revId": "e14625ac0899a42472c136dec4c6279f8967386e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd3691c_7a490cd6",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-10-29T16:16:23Z",
+      "side": 1,
+      "message": "do we need a separate block to handle other types of errors?",
+      "range": {
+        "startLine": 551,
+        "startChar": 2,
+        "endLine": 551,
+        "endChar": 35
+      },
+      "revId": "e14625ac0899a42472c136dec4c6279f8967386e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b170246c_9cb026b1",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-10-29T16:16:23Z",
+      "side": 1,
+      "message": "nit: use wg.Done()",
+      "range": {
+        "startLine": 571,
+        "startChar": 2,
+        "endLine": 571,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e809b381_f4af7cbe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+              "range": {
+                "startLine": 571,
+                "startChar": 0,
+                "endLine": 572,
+                "endChar": 0
+              },
+              "replacement": "\t\twg.Done()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e14625ac0899a42472c136dec4c6279f8967386e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
