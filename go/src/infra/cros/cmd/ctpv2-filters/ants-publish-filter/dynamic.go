@@ -9,6 +9,7 @@ import (
 
 	"google.golang.org/protobuf/types/known/anypb"
 
+	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/config/go/test/api/metadata"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
@@ -24,6 +25,7 @@ const (
 	containerID       = "ants-publish"
 	internalAccountID = 1
 	dynamicIdentifier = "ants-publish"
+	skipTFUploadFlag  = "skip_ants_upload"
 )
 
 func isInternal(accountID string) bool {
@@ -66,11 +68,20 @@ func skipAntsPublish(metadata *metadata.PublishAntsMetadata) bool {
 	return false
 }
 
+func skipTFUpload(req *api.InternalTestplan) {
+	em := req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata()
+	args := append(em.GetArgs(), &api.Arg{Flag: skipTFUploadFlag, Value: "true"})
+	req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata().Args = args
+}
+
 func GeneratePublishTask(req *testapi.InternalTestplan, metadata *metadata.PublishAntsMetadata, publishPath string, log *log.Logger) error {
 	if skipAntsPublish(metadata) {
 		log.Printf("Skipping ants-publish task.")
 		return nil
 	}
+
+	// Skip uploading to Ants using TF plugin.
+	skipTFUpload(req)
 
 	antsContainerBuilder := builders.NewContainerBuilder(
 		containerID,  //  ContainerID
