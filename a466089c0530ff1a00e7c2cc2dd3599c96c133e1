@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206d0d09_680c6bad",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-10-30T23:06:09Z",
+      "side": 1,
+      "message": "looks repeated.. create a func",
+      "range": {
+        "startLine": 211,
+        "startChar": 3,
+        "endLine": 226,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2e824e1e_e9ce8159",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "\nfunc isAndroidGenericTestCaseFailed(verdict skylab_test_runner.Result_Autotest_TestCase_Verdict) bool {\n\tswitch verdict {\n\tcase skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL:\n\t\t// Any case failing means the flat verdict is a failure.\n\t\treturn true\n\tcase skylab_test_runner.Result_Autotest_TestCase_VERDICT_ERROR:\n\t\t// Any case failing means the flat verdict is a failure.\n\t\treturn true\n\tcase skylab_test_runner.Result_Autotest_TestCase_VERDICT_ABORT:\n\t\t// Any case failing means the flat verdict is a failure.\n\t\treturn true\n\tdefault:\n\t\treturn false\n\t}\n}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+              "range": {
+                "startLine": 211,
+                "startChar": 0,
+                "endLine": 220,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif isAndroidGenericTestCaseFailed(childTestCase.Verdict) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a466089c0530ff1a00e7c2cc2dd3599c96c133e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
