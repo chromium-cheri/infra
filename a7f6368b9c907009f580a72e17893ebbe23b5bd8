@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4a0b74_b01dc5fd",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-30T20:02:42Z",
+      "side": 1,
+      "message": "Should this be an array instead? []int64{int64(parentBBID)}",
+      "range": {
+        "startLine": 150,
+        "startChar": 11,
+        "endLine": 150,
+        "endChar": 21
+      },
+      "revId": "a7f6368b9c907009f580a72e17893ebbe23b5bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
