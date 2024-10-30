@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54a388fc_b9699190",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-10-30T15:32:58Z",
+      "side": 1,
+      "message": "the risk would be that one of the channels finishes early (say if it errors out) and we get a negative waitgroup counter. This would result in a panic",
+      "parentUuid": "ec36d109_13d52f86",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 11
+      },
+      "revId": "e14625ac0899a42472c136dec4c6279f8967386e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffd3691c_7a490cd6",
         "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
         "patchSetId": 1
