@@ -215,7 +215,7 @@ func TestArtifactType(t *testing.T) {
 	}
 }
 
-func TestInvocationProperties(t *testing.T) {
+func TestWorkUnitProperties(t *testing.T) {
 	testCases := []struct {
 		name      string
 		dut       *labapi.Dut
@@ -289,7 +289,7 @@ func TestInvocationProperties(t *testing.T) {
 					},
 				},
 			}
-			got, err := aps.invocationProperties()
+			got, err := aps.workunitProperties()
 			if err != nil {
 				t.Errorf("error calling invocation properties: %q", err)
 			}
@@ -302,6 +302,7 @@ func TestInvocationProperties(t *testing.T) {
 }
 
 func TestResultEntries(t *testing.T) {
+	aps := &AntsPublishService{}
 	testCases := []struct {
 		name       string
 		wuName     string
@@ -341,14 +342,13 @@ func TestResultEntries(t *testing.T) {
 			},
 		},
 	}
-	parentwu := "WU1"
+	parentwuID := "WU1"
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			wu := &ab_prod.WorkUnit{Id: parentwu, Name: tc.wuName}
-			aps := &AntsPublishService{}
+			wu := &ab_prod.WorkUnit{Id: parentwuID, Name: tc.wuName}
 			results := []*api.TestCaseResult{tc.result}
+
 			gotEntries, gotToken, err := aps.resultEntries(wu, 0, results)
-			t.Logf("%+v", gotEntries)
 			if err != nil {
 				t.Errorf("Unexpected error: %q", err)
 			}
@@ -357,7 +357,7 @@ func TestResultEntries(t *testing.T) {
 				t.Errorf("Unexpected token: got %d, want %d", gotToken, len(results))
 			}
 
-			tc.wantResult.WorkUnitId = parentwu
+			tc.wantResult.WorkUnitId = parentwuID
 			tc.wantResult.Timing = &ab_prod.Timing{}
 			if diff := cmp.Diff(gotEntries[0].TestResult, tc.wantResult, protocmp.Transform()); diff != "" {
 				t.Errorf("%s", diff)
