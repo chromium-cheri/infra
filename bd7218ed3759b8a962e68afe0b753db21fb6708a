@@ -22,6 +22,30 @@
       },
       "revId": "bd7218ed3759b8a962e68afe0b753db21fb6708a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db621593_cf160ff1",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-30T21:46:38Z",
+      "side": 1,
+      "message": "what do you mean by variant? Isn\u0027t this the same as model?\n\nIn this example it will be board\u003dbrya and model\u003dfelwinter",
+      "parentUuid": "64502a89_4f19c96d",
+      "range": {
+        "startLine": 200,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 81
+      },
+      "revId": "bd7218ed3759b8a962e68afe0b753db21fb6708a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
