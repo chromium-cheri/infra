@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8192518_15673d22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1567688
+      },
+      "writtenOn": "2024-10-30T22:24:46Z",
+      "side": 1,
+      "message": "Hi Chenlin, PTAL this downgrade of JDK version to rebuild Copybara 3pp. Thanks!",
+      "revId": "5513b3eab5e46dd1862b56242b480e7d11e60b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
