@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"sort"
 
-	ab_prod "infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
+	atp "infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
 	"infra/cros/cmd/common_lib/common"
 )
 
@@ -29,7 +29,7 @@ func (w WULayer) String() string {
 	case Attempt:
 		return "ATTEMPT"
 	default:
-		return "ERROR"
+		return ""
 	}
 }
 
@@ -41,12 +41,21 @@ const (
 	Attempt
 )
 
+type WorkUnitTree struct {
+	Head *WorkUnitNode
+
+	// ShardsByKey will be used to map shard nodes by the BuildsMap keys. This
+	// will allow us to remove the requirement of including the shards as
+	// arguments to scheduleAndMonitor().
+	ShardsByKey map[string]*WorkUnitNode
+}
+
 // WorkUnitNode encapsulates an ATP WorkUnit and associated metadata to keep the
 // tree in memory in a sensible way. Struct fields are not exposed to keep
 // access of the tree limited to the exposed functions.
 type WorkUnitNode struct {
 	// workUnit contains the actual ATP Work Unit of the node.
-	workUnit *ab_prod.WorkUnit
+	workUnit *atp.WorkUnit
 
 	// layer describes the which stage in the tree this work unit represents
 	layer WULayer
@@ -64,11 +73,11 @@ type WorkUnitNode struct {
 	Service WorkUnitService
 }
 
-func (w *WorkUnitNode) GetWorkUnit() *ab_prod.WorkUnit {
+func (w *WorkUnitNode) GetWorkUnit() *atp.WorkUnit {
 	return w.workUnit
 }
 
-func (w *WorkUnitNode) SetWorkUnit(newWU *ab_prod.WorkUnit) {
+func (w *WorkUnitNode) SetWorkUnit(newWU *atp.WorkUnit) {
 	w.workUnit = newWU
 }
 
@@ -123,7 +132,7 @@ func (w *WorkUnitNode) AddChild(node *WorkUnitNode) error {
 	return nil
 }
 
-func (w *WorkUnitNode) FetchTop() (*WorkUnitNode, error) {
+func (w *WorkUnitNode) FetchHead() (*WorkUnitNode, error) {
 	cycleChecker := map[*WorkUnitNode]struct{}{}
 
 	top := w
@@ -144,7 +153,7 @@ func (w *WorkUnitNode) FetchTop() (*WorkUnitNode, error) {
 }
 
 func (w *WorkUnitNode) FetchRunLayer() ([]*WorkUnitNode, error) {
-	topNode, err := w.FetchTop()
+	topNode, err := w.FetchHead()
 	if err != nil {
 		return nil, err
 	}
