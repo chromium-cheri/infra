@@ -267,6 +267,7 @@ func buildCTPRequest(v1 *test_platform.Request, buildState *build.State) *testap
 		KarbonFilters:   v1.GetParams().GetUserDefinedFilters(),
 		// Reuse translate flag from v1 to signal dynamic run in v2.
 		RunDynamic: v1.GetParams().GetTranslateTrv2Request(),
+		IsAlRun:    getIsALRun(v1),
 	}
 }
 
@@ -587,4 +588,13 @@ func getTag(tags []string, targetTag string) string {
 		}
 	}
 	return ""
+}
+
+// getIsALRun decides if a run is al or not based on suite name prefix
+func getIsALRun(v1 *test_platform.Request) bool {
+	suites := v1.GetTestPlan().GetSuite()
+	if len(suites) > 0 && strings.HasPrefix(strings.ToLower(suites[0].GetName()), "al.") {
+		return true
+	}
+	return false
 }
