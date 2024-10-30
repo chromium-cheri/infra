@@ -26,6 +26,8 @@ type AlStatusUpdateCmd struct {
 
 	BuildState *build.State
 
+	BuildsMap map[string]*data.BuildRequest
+
 	// Deps
 	AlStateInfo *data.AlStateInfo
 }
@@ -89,8 +91,13 @@ func (cmd *AlStatusUpdateCmd) extractDepsFromFilterStateKeeper(
 		return fmt.Errorf("cmd %q missing dependency: BuildState", cmd.GetCommandType())
 	}
 
+	if sk.BuildsMap == nil || len(sk.BuildsMap) == 0 {
+		return fmt.Errorf("cmd %q missing dependency: BuildsMap", cmd.GetCommandType())
+	}
+
 	cmd.AlStateInfo = sk.AlStateInfo
 	cmd.BuildState = sk.BuildState
+	cmd.BuildsMap = sk.BuildsMap
 
 	return nil
 }
@@ -108,28 +115,102 @@ func (cmd *AlStatusUpdateCmd) extractDepsFromPrePostStateKeeper(
 	return nil
 }
 
-func (cmd *AlStatusUpdateCmd) initRunLayer() error {
-	top := cmd.AlStateInfo.WorkUnitTrees["test"]
-	if top == nil {
+func (cmd *AlStatusUpdateCmd) initRunAndShards() error {
+	tree := cmd.AlStateInfo.WorkUnitTrees["test"]
+	if tree == nil {
 		return fmt.Errorf("WU tree was not initialized")
 	}
 
-	runs, err := top.FetchRunLayer()
+	head := tree.Head
+
+	runs, err := head.FetchRunLayer()
 	if err != nil {
 		return err
 	}
 
 	if len(runs) == 0 {
-		fmt.Printf("top Parent %s-%s#%d: %+v\n", top.GetWorkUnit().Id, top.GetWorkUnit().Name, top.GetIndex(), top)
+		fmt.Printf("top Parent %s-%s#%d: %+v\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetIndex(), head)
 
 		// Generate and insert the Run Node into the WU tree.
-		runNode, err := androidapi.NewWorkUnitNode(top.GetWorkUnit().Id, top.GetWorkUnit().InvocationId, androidapi.Run, top, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
+		runNode, err := androidapi.NewWorkUnitNode(head.GetWorkUnit().Id, head.GetWorkUnit().InvocationId, androidapi.Run, head, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
 		if err != nil {
 			return err
 		}
 
 		fmt.Printf("NEW RUN Node %s-%s#%d: %+v\n", runNode.GetWorkUnit().Id, runNode.GetWorkUnit().Name, runNode.GetIndex(), runNode)
 	}
+
+	run := runs[0]
+
+	for key := range cmd.BuildsMap {
+		// NOTE: Shards are unique for a given tree/run. When we migrate to
+		// multiple runs this will not collide since they'll be in separate
+		// trees.
+		if _, ok := tree.ShardsByKey[key]; !ok {
+			fmt.Printf("Run Parent %s-%s#%d: %+v\n", run.GetWorkUnit().Id, run.GetWorkUnit().Name, run.GetIndex(), head)
+
+			// Generate and insert the Run Node into the WU tree.
+			shardNode, err := androidapi.NewWorkUnitNode(run.GetWorkUnit().Id, run.GetWorkUnit().InvocationId, androidapi.Run, run, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
+			if err != nil {
+				return err
+			}
+
+			fmt.Printf("NEW SHARD Node %s-%s#%d: %+v\n", shardNode.GetWorkUnit().Id, shardNode.GetWorkUnit().Name, shardNode.GetIndex(), shardNode)
+			tree.ShardsByKey[key] = shardNode
+		}
+	}
+
+	return nil
+}
+
+// updateAllNodes recursively iterates through the tree updating the status of
+// each node from the bottom layers upward.
+//
+// NOTE: This leverages the fact that we set the state for the attempt nodes
+// inside the schedule_tasks command.
+func updateAllNodes(service *androidapi.Service, head *androidapi.WorkUnitNode) error {
+	children := head.GetChildren()
+	// Once we've reached the attempt layer update the WU and return.
+	if children.Len() == 0 {
+		newWU, err := service.WorkUnitService.Update(head.GetWorkUnit().Id, head.GetWorkUnit())
+		if err != nil {
+			return err
+		}
+		head.SetWorkUnit(newWU)
+
+		return nil
+	}
+
+	// Determine if all child nodes passed.
+	allPassed := true
+	for _, child := range children {
+		// Recursively call on all children so they can update their statuses
+		err := updateAllNodes(service, child)
+		if err != nil {
+			return err
+		}
+
+		if child.GetWorkUnit().State != "completed" {
+			allPassed = false
+		}
+	}
+
+	// Update the state of the current node based on the child nodes.
+	if allPassed {
+		head.GetWorkUnit().State = "completed"
+	} else {
+		head.GetWorkUnit().State = "ERROR"
+		head.GetWorkUnit().DebugInfo.ErrorMessage = "Not all children WUs passed"
+	}
+
+	// Send the WU to the ATP API to be updated.
+	newWU, err := service.WorkUnitService.Update(head.GetWorkUnit().Id, head.GetWorkUnit())
+	if err != nil {
+		return err
+	}
+
+	// Insert the returned (updated) WU into the current node.
+	head.SetWorkUnit(newWU)
 
 	return nil
 }
@@ -181,19 +262,19 @@ func patchRunsAndTestJob(service *androidapi.Service, top *androidapi.WorkUnitNo
 	return nil
 }
 
-func (cmd *AlStatusUpdateCmd) closeWUTree() error {
-	top := cmd.AlStateInfo.WorkUnitTrees["test"]
-	if top == nil {
+func (cmd *AlStatusUpdateCmd) closeWUTree2() error {
+	tree := cmd.AlStateInfo.WorkUnitTrees["test"]
+	if tree == nil {
 		return fmt.Errorf("wu tree was removed unexpectedly")
 	}
 
-	// TODO(b/372507028): Pass this in rather than create a new one each time
 	service, err := androidapi.NewAndroidBuildService(context.Background(), androidapi.SERVICEACCOUNT, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
 	if err != nil {
 		return err
 	}
 
-	err = patchRunsAndTestJob(service, top)
+	// Update the status of each WU.
+	err = updateAllNodes(service, tree.Head)
 	if err != nil {
 		return err
 	}
@@ -214,7 +295,7 @@ func (cmd *AlStatusUpdateCmd) Execute(ctx context.Context) error {
 	defer func() { step.End(err) }()
 
 	// WORK UNIT MAINTENANCE
-	err = cmd.initRunLayer()
+	err = cmd.initRunAndShards()
 	if err != nil {
 		logging.Infof(ctx, "error while initing run layer: %s", err.Error())
 		if !common.IsLedRun(cmd.BuildState.Build().GetBuilder()) {
@@ -223,7 +304,7 @@ func (cmd *AlStatusUpdateCmd) Execute(ctx context.Context) error {
 	}
 
 	if cmd.AlStateInfo.DoneTesting {
-		err = cmd.closeWUTree()
+		err = cmd.closeWUTree2()
 		if err != nil {
 			logging.Infof(ctx, "error while closing WU tree: %s", err.Error())
 			if !common.IsLedRun(cmd.BuildState.Build().GetBuilder()) {
@@ -231,7 +312,7 @@ func (cmd *AlStatusUpdateCmd) Execute(ctx context.Context) error {
 			}
 		}
 	}
-	// WORK UNIT MAINTENANCE
+	// WORK UNIT MAINTENANCE END
 
 	currTestJobEvent := cmd.AlStateInfo.CurrentTestJobEvent
 

@@ -1,29 +1,25 @@
 // Copyright 2024 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
 // Package service provides the API handlers for ants publish.
 package service
 
 import (
+	androidlib "infra/cros/cmd/common_lib/android_api"
+	mock_androidapi "infra/cros/cmd/common_lib/android_api/mocks"
+	atp "infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
 	"slices"
 	"testing"
 
-	"google.golang.org/protobuf/testing/protocmp"
-	"google.golang.org/protobuf/types/known/anypb"
-
-	androidlib "infra/cros/cmd/common_lib/android_api"
-	mock_androidapi "infra/cros/cmd/common_lib/android_api/mocks"
-	ab_prod "infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
-
+	"github.com/golang/mock/gomock"
+	"github.com/google/go-cmp/cmp"
 	storage_path "go.chromium.org/chromiumos/config/go"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/config/go/test/api/metadata"
 	"go.chromium.org/chromiumos/config/go/test/artifact"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
-
-	"github.com/golang/mock/gomock"
-	"github.com/google/go-cmp/cmp"
+	"google.golang.org/protobuf/testing/protocmp"
+	"google.golang.org/protobuf/types/known/anypb"
 )
 
 func TestAntsStatus(t *testing.T) {
@@ -223,7 +219,7 @@ func TestWorkUnitProperties(t *testing.T) {
 		name      string
 		dut       *labapi.Dut
 		luciInvID string
-		wantProps []*ab_prod.Property
+		wantProps []*atp.Property
 	}{
 		{
 			name: "dutOnly",
@@ -237,7 +233,7 @@ func TestWorkUnitProperties(t *testing.T) {
 					},
 				},
 			},
-			wantProps: []*ab_prod.Property{
+			wantProps: []*atp.Property{
 				{Name: "board", Value: "brya"},
 				{Name: "model", Value: "mithrax"},
 			},
@@ -254,7 +250,7 @@ func TestWorkUnitProperties(t *testing.T) {
 					},
 				},
 			},
-			wantProps: []*ab_prod.Property{
+			wantProps: []*atp.Property{
 				{Name: "board", Value: "brya"},
 				{Name: "model", Value: "mithrax"},
 			},
@@ -272,7 +268,7 @@ func TestWorkUnitProperties(t *testing.T) {
 					},
 				},
 			},
-			wantProps: []*ab_prod.Property{
+			wantProps: []*atp.Property{
 				{Name: "board", Value: "brya"},
 				{Name: "model", Value: "mithrax"},
 				{Name: "luci-invocation-id", Value: "test-inv"},
@@ -333,9 +329,9 @@ func TestResultEntries(t *testing.T) {
 	testCases := []struct {
 		name       string
 		wuName     string
-		expectWU   *ab_prod.WorkUnit
+		expectWU   *atp.WorkUnit
 		result     *api.TestCaseResult
-		wantResult *ab_prod.TestResult
+		wantResult *atp.TestResult
 	}{
 		{
 			name:   "crash",
@@ -344,8 +340,8 @@ func TestResultEntries(t *testing.T) {
 				TestCaseId: &api.TestCase_Id{Value: "tradefed.cts.CtsWrapWrapNoDebugTestCases"},
 				Verdict:    &api.TestCaseResult_Crash_{},
 			},
-			wantResult: &ab_prod.TestResult{
-				TestIdentifier: &ab_prod.TestIdentifier{
+			wantResult: &atp.TestResult{
+				TestIdentifier: &atp.TestIdentifier{
 					Module:    "tradefed.cts.CtsWrapWrapNoDebugTestCases",
 					TestClass: "tradefed.cts.CtsWrapWrapNoDebugTestCases",
 					Method:    "tradefed.cts.CtsWrapWrapNoDebugTestCases",
@@ -360,8 +356,8 @@ func TestResultEntries(t *testing.T) {
 				TestCaseId: &api.TestCase_Id{Value: "testmethod"},
 				Verdict:    &api.TestCaseResult_Pass_{},
 			},
-			wantResult: &ab_prod.TestResult{
-				TestIdentifier: &ab_prod.TestIdentifier{
+			wantResult: &atp.TestResult{
+				TestIdentifier: &atp.TestIdentifier{
 					Module:    "mobly.CtsWrapWrapNoDebugTestCases",
 					TestClass: "mobly.CtsWrapWrapNoDebugTestCases",
 					Method:    "testmethod",
@@ -376,17 +372,17 @@ func TestResultEntries(t *testing.T) {
 				TestCaseId: &api.TestCase_Id{Value: "testcase#testname"},
 				Verdict:    &api.TestCaseResult_Pass_{},
 			},
-			expectWU: &ab_prod.WorkUnit{
+			expectWU: &atp.WorkUnit{
 				Name:     "testcase",
 				ParentId: parentwuID,
 				Type:     "TF_TEST_RUN",
-				Properties: []*ab_prod.Property{
+				Properties: []*atp.Property{
 					{Name: "board", Value: "brya"},
 					{Name: "model", Value: "vell"},
 				},
 			},
-			wantResult: &ab_prod.TestResult{
-				TestIdentifier: &ab_prod.TestIdentifier{
+			wantResult: &atp.TestResult{
+				TestIdentifier: &atp.TestIdentifier{
 					Module:    "tradefed.cts.CtsWrapWrapNoDebugTestCases",
 					TestClass: "testcase",
 					Method:    "testname",
@@ -397,7 +393,7 @@ func TestResultEntries(t *testing.T) {
 	}
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			wu := &ab_prod.WorkUnit{Id: parentwuID, Name: tc.wuName}
+			wu := &atp.WorkUnit{Id: parentwuID, Name: tc.wuName}
 			results := []*api.TestCaseResult{tc.result}
 			if tc.expectWU != nil {
 				mockWU.EXPECT().Insert(tc.expectWU).Return(wu, nil)
@@ -413,7 +409,7 @@ func TestResultEntries(t *testing.T) {
 			}
 
 			tc.wantResult.WorkUnitId = parentwuID
-			tc.wantResult.Timing = &ab_prod.Timing{}
+			tc.wantResult.Timing = &atp.Timing{}
 			if diff := cmp.Diff(gotEntries[0].TestResult, tc.wantResult, protocmp.Transform()); diff != "" {
 				t.Errorf("%s", diff)
 			}
