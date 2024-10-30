@@ -218,7 +218,7 @@ func TestArtifactType(t *testing.T) {
 	}
 }
 
-func TestInvocationProperties(t *testing.T) {
+func TestWorkUnitProperties(t *testing.T) {
 	testCases := []struct {
 		name      string
 		dut       *labapi.Dut
@@ -292,7 +292,7 @@ func TestInvocationProperties(t *testing.T) {
 					},
 				},
 			}
-			got, err := aps.invocationProperties()
+			got, err := aps.workunitProperties()
 			if err != nil {
 				t.Errorf("error calling invocation properties: %q", err)
 			}
@@ -309,9 +309,23 @@ func TestResultEntries(t *testing.T) {
 	defer mockCtl.Finish()
 
 	mockWU := mock_androidapi.NewMockWorkUnitService(mockCtl)
+	executionInfo := &artifact.ExecutionInfo{
+		DutInfo: &artifact.DutInfo{
+			Dut: &labapi.Dut{
+				DutType: &labapi.Dut_Chromeos{
+					Chromeos: &labapi.Dut_ChromeOS{
+						DutModel: &labapi.DutModel{BuildTarget: "brya", ModelName: "vell"},
+					},
+				},
+			},
+		},
+	}
 	aps := &AntsPublishService{
 		service: &androidlib.Service{
 			WorkUnitService: mockWU,
+		},
+		metadata: &metadata.PublishAntsMetadata{
+			PrimaryExecutionInfo: executionInfo,
 		},
 	}
 
@@ -372,17 +386,16 @@ func TestResultEntries(t *testing.T) {
 			},
 		},
 	}
-	parentwu := "WU1"
+	parentwuID := "WU1"
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			wu := &ab_prod.WorkUnit{Id: parentwu, Name: tc.wuName}
+			wu := &ab_prod.WorkUnit{Id: parentwuID, Name: tc.wuName}
 			results := []*api.TestCaseResult{tc.result}
 			if tc.insertWU {
 				mockWU.EXPECT().Insert(gomock.Any()).Return(wu, nil)
 			}
 
 			gotEntries, gotToken, err := aps.resultEntries(wu, 0, results)
-			t.Logf("%+v", gotEntries)
 			if err != nil {
 				t.Errorf("Unexpected error: %q", err)
 			}
@@ -391,7 +404,7 @@ func TestResultEntries(t *testing.T) {
 				t.Errorf("Unexpected token: got %d, want %d", gotToken, len(results))
 			}
 
-			tc.wantResult.WorkUnitId = parentwu
+			tc.wantResult.WorkUnitId = parentwuID
 			tc.wantResult.Timing = &ab_prod.Timing{}
 			if diff := cmp.Diff(gotEntries[0].TestResult, tc.wantResult, protocmp.Transform()); diff != "" {
 				t.Errorf("%s", diff)
