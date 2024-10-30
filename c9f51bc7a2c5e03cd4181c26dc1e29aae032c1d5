@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b21ee27_f602d534",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-30T21:43:25Z",
+      "side": 1,
+      "message": "https://crrev.com/c/5981268 to fix the luci error",
+      "parentUuid": "3af326e1_1dabeadc",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "c9f51bc7a2c5e03cd4181c26dc1e29aae032c1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d59823e_310f2770",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/cmd/cft/publish/ants-publish/service` to fix this.\n\nPlease fix.",
       "parentUuid": "cb0c8aa1_132a5c8c",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "c9f51bc7a2c5e03cd4181c26dc1e29aae032c1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d368c0_994f5780",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-30T21:43:25Z",
+      "side": 1,
+      "message": "https://crrev.com/c/5981268 to fix the luci error",
+      "parentUuid": "7d59823e_310f2770",
       "range": {
         "startLine": 25,
         "startChar": 0,
