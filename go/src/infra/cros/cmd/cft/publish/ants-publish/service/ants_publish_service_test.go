@@ -12,7 +12,7 @@ import (
 	"google.golang.org/protobuf/testing/protocmp"
 	"google.golang.org/protobuf/types/known/anypb"
 
-	ab_prod "infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
+	atp "infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
 
 	storage_path "go.chromium.org/chromiumos/config/go"
 	"go.chromium.org/chromiumos/config/go/test/api"
@@ -220,7 +220,7 @@ func TestInvocationProperties(t *testing.T) {
 		name      string
 		dut       *labapi.Dut
 		luciInvID string
-		wantProps []*ab_prod.Property
+		wantProps []*atp.Property
 	}{
 		{
 			name: "dutOnly",
@@ -234,7 +234,7 @@ func TestInvocationProperties(t *testing.T) {
 					},
 				},
 			},
-			wantProps: []*ab_prod.Property{
+			wantProps: []*atp.Property{
 				{Name: "board", Value: "brya"},
 				{Name: "model", Value: "mithrax"},
 			},
@@ -251,7 +251,7 @@ func TestInvocationProperties(t *testing.T) {
 					},
 				},
 			},
-			wantProps: []*ab_prod.Property{
+			wantProps: []*atp.Property{
 				{Name: "board", Value: "brya"},
 				{Name: "model", Value: "mithrax"},
 			},
@@ -269,7 +269,7 @@ func TestInvocationProperties(t *testing.T) {
 					},
 				},
 			},
-			wantProps: []*ab_prod.Property{
+			wantProps: []*atp.Property{
 				{Name: "board", Value: "brya"},
 				{Name: "model", Value: "mithrax"},
 				{Name: "luci-invocation-id", Value: "test-inv"},
@@ -306,7 +306,7 @@ func TestResultEntries(t *testing.T) {
 		name       string
 		wuName     string
 		result     *api.TestCaseResult
-		wantResult *ab_prod.TestResult
+		wantResult *atp.TestResult
 	}{
 		{
 			name:   "crash",
@@ -315,8 +315,8 @@ func TestResultEntries(t *testing.T) {
 				TestCaseId: &api.TestCase_Id{Value: "tradefed.cts.tradefed.cts.CtsWrapWrapNoDebugTestCases"},
 				Verdict:    &api.TestCaseResult_Crash_{},
 			},
-			wantResult: &ab_prod.TestResult{
-				TestIdentifier: &ab_prod.TestIdentifier{
+			wantResult: &atp.TestResult{
+				TestIdentifier: &atp.TestIdentifier{
 					Module:    "tradefed.cts.tradefed.cts.CtsWrapWrapNoDebugTestCases",
 					TestClass: "tradefed.cts.tradefed.cts.CtsWrapWrapNoDebugTestCases",
 					Method:    "tradefed.cts.tradefed.cts.CtsWrapWrapNoDebugTestCases",
@@ -331,8 +331,8 @@ func TestResultEntries(t *testing.T) {
 				TestCaseId: &api.TestCase_Id{Value: "testmethod"},
 				Verdict:    &api.TestCaseResult_Pass_{},
 			},
-			wantResult: &ab_prod.TestResult{
-				TestIdentifier: &ab_prod.TestIdentifier{
+			wantResult: &atp.TestResult{
+				TestIdentifier: &atp.TestIdentifier{
 					Module:    "mobly.CtsWrapWrapNoDebugTestCases",
 					TestClass: "mobly.CtsWrapWrapNoDebugTestCases",
 					Method:    "testmethod",
@@ -344,7 +344,7 @@ func TestResultEntries(t *testing.T) {
 	parentwu := "WU1"
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			wu := &ab_prod.WorkUnit{Id: parentwu, Name: tc.wuName}
+			wu := &atp.WorkUnit{Id: parentwu, Name: tc.wuName}
 			aps := &AntsPublishService{}
 			results := []*api.TestCaseResult{tc.result}
 			gotEntries, gotToken, err := aps.resultEntries(wu, 0, results)
@@ -358,7 +358,7 @@ func TestResultEntries(t *testing.T) {
 			}
 
 			tc.wantResult.WorkUnitId = parentwu
-			tc.wantResult.Timing = &ab_prod.Timing{}
+			tc.wantResult.Timing = &atp.Timing{}
 			if diff := cmp.Diff(gotEntries[0].TestResult, tc.wantResult, protocmp.Transform()); diff != "" {
 				t.Errorf("%s", diff)
 			}

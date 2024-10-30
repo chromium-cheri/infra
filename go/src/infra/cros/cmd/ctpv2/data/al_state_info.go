@@ -29,5 +29,5 @@ type AlStateInfo struct {
 	//
 	// NOTE: For the time being this map will only contain one tree until we
 	// begin to support multiple ATP requests per CTP build.
-	WorkUnitTrees map[string]*androidapi.WorkUnitNode
+	WorkUnitTrees map[string]*androidapi.WorkUnitTree
 }
