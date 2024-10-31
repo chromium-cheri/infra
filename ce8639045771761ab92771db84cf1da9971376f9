@@ -16,6 +16,24 @@
       "message": "Please review the changes made to RPM validation in machine_lse.go",
       "revId": "ce8639045771761ab92771db84cf1da9971376f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "326a1683_35599fd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-10-31T00:08:19Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "d51a4aba_53891bb2",
+      "revId": "ce8639045771761ab92771db84cf1da9971376f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
