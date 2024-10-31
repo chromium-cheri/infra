@@ -26,8 +26,8 @@ func addCrosCftContainers(actions map[string]*Action) {
 				// Always first stop in case somethine left out from last run.
 				"Stop ADB-base",
 			},
-			ExecName:               "ctr_start_adb_container",
-			AllowFailAfterRecovery: true,
+			ExecName: "ctr_start_adb_container",
+			// AllowFailAfterRecovery: true,
 		},
 		"Stop ADB-base": {
 			Docs: []string{
@@ -48,8 +48,8 @@ func addCrosCftContainers(actions map[string]*Action) {
 				// Always first stop in case somethine left out from last run.
 				"Stop Servo-Nexus",
 			},
-			ExecName:               "ctr_servo_nexus_start_container",
-			AllowFailAfterRecovery: true,
+			ExecName: "ctr_servo_nexus_start_container",
+			// AllowFailAfterRecovery: true,
 		},
 		"Stop Servo-Nexus": {
 			Docs: []string{
@@ -69,8 +69,8 @@ func addCrosCftContainers(actions map[string]*Action) {
 				// Always first stop in case somethine left out from last run.
 				"Stop Foil-provision",
 			},
-			ExecName:               "ctr_start_foil_provision_container",
-			AllowFailAfterRecovery: true,
+			ExecName: "ctr_start_foil_provision_container",
+			// AllowFailAfterRecovery: true,
 		},
 		"Stop Foil-provision": {
 			Docs: []string{
