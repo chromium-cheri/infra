@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "231d4c54_669b73b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-10-31T05:15:37Z",
+      "side": 1,
+      "message": "I think I replied somewhere that I probably recreate table, I cannot find that chat but just checked, this CL is doing the right thing since the table should be named as device_configs, good to go. Thanks!",
+      "revId": "a21db39f30449928d1dd7d4590440e393c36490e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
