@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c961392_241c2e4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-31T12:33:16Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "db7230026107b9c464941670e41ea07f934dc105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d420b01_b594fbb7",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-31T12:33:16Z",
+      "side": 1,
+      "message": "Not sure if only I see this... maybe a new Gerrit feature. But changed whitespace isn\u0027t shown here as a difference to me anymore. The new code is indented a bit due to the inner function.",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 4
+      },
+      "revId": "db7230026107b9c464941670e41ea07f934dc105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
