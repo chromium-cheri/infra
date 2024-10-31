@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfbf4dfa_3a96eebe",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/dut_convertion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-31T21:41:02Z",
+      "side": 1,
+      "message": "Please add a unit test for this function.",
+      "revId": "a66ad605de9619fffa6af4156bb361ca26989092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5fac32_cc195d93",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/foil_provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-31T21:41:02Z",
+      "side": 1,
+      "message": "List",
+      "range": {
+        "startLine": 127,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "db5f0cbf_89e1f6e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/foil_provision_execs.go",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "// List of images used for now. before migrate to recovery-version.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a66ad605de9619fffa6af4156bb361ca26989092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
