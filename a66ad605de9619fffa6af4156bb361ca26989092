@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "145ce56a_95e88031",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-10-31T21:51:12Z",
+      "side": 1,
+      "message": "Nit: should be `enable`",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "a66ad605de9619fffa6af4156bb361ca26989092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfbf4dfa_3a96eebe",
         "filename": "go/src/infra/cros/recovery/internal/execs/ctr/dut_convertion.go",
         "patchSetId": 1
@@ -14,6 +37,57 @@
       "writtenOn": "2024-10-31T21:41:02Z",
       "side": 1,
       "message": "Please add a unit test for this function.",
+      "revId": "a66ad605de9619fffa6af4156bb361ca26989092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba26eb85_b3b82703",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/foil_provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-10-31T21:51:12Z",
+      "side": 1,
+      "message": "Nit: Tip Prediction",
+      "range": {
+        "startLine": 111,
+        "startChar": 3,
+        "endLine": 111,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fb4f63e6_b57c3f43",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/foil_provision_execs.go",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/foil_provision_execs.go",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "\t\tservoNexusAddr \u003d addr\n"
+            }
+          ]
+        }
+      ],
       "revId": "a66ad605de9619fffa6af4156bb361ca26989092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
