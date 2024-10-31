@@ -152,6 +152,7 @@ func ServiceClient(ctx context.Context, ctrInfo ctr.ServiceInfo, dut *tlw.Dut) (
 	if err != nil {
 		return nil, errors.Annotate(err, "servo-nexus service client").Err()
 	}
+	container.ServiceAddress(ctx)
 	conn, err := container.GetClient(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "servo-nexus service client").Err()

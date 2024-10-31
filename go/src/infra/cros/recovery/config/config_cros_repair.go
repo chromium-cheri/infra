@@ -47,10 +47,24 @@ func crosRepairActions() map[string]*Action {
 				"ADB set Android as always awake",
 				"Read bootId",
 				"Device Uptime",
+				"Provision try",
 				"Reset provisioned info",
 			},
 			ExecName:      "sample_pass",
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR},
+		},
+		"Provision try": {
+			Dependencies: []string{
+				"ctr_foil_provision_setup_service",
+				"Android install",
+			},
+			ExecName: "sample_pass",
+		},
+		"Android install": {
+			ExecName: "ctr_foil_provision_install",
+			ExecTimeout: &durationpb.Duration{
+				Seconds: 7200,
+			},
 		},
 		"Chrome OS checks": {
 			Docs: []string{

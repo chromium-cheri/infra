@@ -29,6 +29,7 @@ func crosBasePlan(pt basePlanType) *Plan {
 		"DUT has model info",
 		"Start ADB-base",
 		"Start Servo-Nexus",
+		"Start Foil-provision",
 	)
 	return &Plan{
 		CriticalActions: ca,
