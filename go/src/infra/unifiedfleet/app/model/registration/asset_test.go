@@ -255,15 +255,18 @@ func TestListAssets(t *testing.T) {
 func TestListAssetsACL(t *testing.T) {
 	t.Parallel()
 	ctx := gaetesting.TestingContextWithAppID("go-test")
+	datastore.GetTestable(ctx).Consistent(true)
 	assets := make([]*ufspb.Asset, 0, 20)
 	for i := 0; i < 10; i++ {
 		asset := mockAsset(fmt.Sprintf("C00000%d", i), "eve", fmt.Sprintf("chromeos4-row3-rack5-host%d", i), ufspb.AssetType_DUT, ufspb.Zone_ZONE_CHROMEOS4)
-		resp, _ := CreateAsset(ctx, asset)
+		resp, err := CreateAsset(ctx, asset)
+		assert.NoErr(t, err)
 		assets = append(assets, resp)
 	}
 	for i := 0; i < 10; i++ {
 		asset := mockAsset(fmt.Sprintf("C00001%d", i), "eve", fmt.Sprintf("chromeos5-row3-rack5-host%d", i), ufspb.AssetType_DUT, ufspb.Zone_ZONE_CHROMEOS5)
-		resp, _ := CreateAsset(ctx, asset)
+		resp, err := CreateAsset(ctx, asset)
+		assert.NoErr(t, err)
 		assets = append(assets, resp)
 	}
 	// User bat has permissions in atl lab
@@ -296,6 +299,7 @@ func TestListAssetsACL(t *testing.T) {
 	})
 	// Anonymous User has no permissions
 	ctx = auth.WithState(ctx, &authtest.FakeState{})
+
 	ftt.Run("ListAssetsACL", t, func(t *ftt.Test) {
 		t.Run("List assets - AnonymousUser", func(t *ftt.Test) {
 			// User anonymous sees nothing
@@ -518,7 +522,8 @@ func TestQueryAssetByPropertyName(t *testing.T) {
 		},
 	}
 	for _, asset := range assets {
-		CreateAsset(ctx, asset)
+		_, err := CreateAsset(ctx, asset)
+		assert.NoErr(t, err)
 	}
 	ftt.Run("QueryAssetByPropertyName", t, func(t *ftt.Test) {
 		t.Run("QueryAssetByPropertyName - NotFound", func(t *ftt.Test) {

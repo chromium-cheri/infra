@@ -6,10 +6,11 @@ package registration
 
 import (
 	"context"
+	"fmt"
 	"math/rand"
+	"strconv"
 	"strings"
 
-	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -30,85 +31,113 @@ const AssetKind string = "Asset"
 
 // AssetEntity is a datastore entity that tracks Assets
 type AssetEntity struct {
-	_kind       string                `gae:"$kind,Asset"`
-	Extra       datastore.PropertyMap `gae:",extra"`
-	Name        string                `gae:"$id"`
-	Zone        string                `gae:"zone"`
-	Type        string                `gae:"type"`
-	Model       string                `gae:"model"`
-	Rack        string                `gae:"rack"`
-	BuildTarget string                `gae:"build_target"`
-	Phase       string                `gae:"phase"`
-	Tags        []string              `gae:"tags"`
-	Realm       string                `gae:"realm"`
-	Asset       []byte                `gae:",noindex"` // Marshalled Asset proto
+	Extra datastore.PropertyMap `gae:",extra"`
+	Asset *ufspb.Asset          `gae:",legacy"`
 }
 
-// GetProto returns unmarshalled Asset.
-func (a *AssetEntity) GetProto() (proto.Message, error) {
-	var p ufspb.Asset
-	if err := proto.Unmarshal(a.Asset, &p); err != nil {
-		return nil, err
+func emptyAssetEntity(name string) *AssetEntity {
+	return &AssetEntity{Asset: &ufspb.Asset{Name: name}}
+}
+
+var _ datastore.PropertyLoadSaver = (*AssetEntity)(nil)
+var _ datastore.MetaGetterSetter = (*AssetEntity)(nil)
+
+func (a *AssetEntity) GetMeta(key string) (any, bool) {
+	switch key {
+	case "id":
+		return a.Asset.GetName(), true
+	case "kind":
+		return AssetKind, true
 	}
-	// Assign the realm and return the proto
-	p.Realm = a.Realm
-	return &p, nil
+	return nil, false
 }
 
-// Validate returns whether an AssetEntity is valid.
-func (a *AssetEntity) Validate() error {
-	return nil
+func (a *AssetEntity) GetAllMeta() datastore.PropertyMap {
+	return datastore.PropertyMap{
+		"$id":   datastore.MkPropertyNI(a.Asset.GetName()),
+		"$kind": datastore.MkPropertyNI(AssetKind),
+	}
+}
+
+func (a *AssetEntity) SetMeta(key string, val any) bool {
+	switch key {
+	case "id":
+		if a.Asset == nil {
+			a.Asset = &ufspb.Asset{}
+		}
+		switch x := val.(type) {
+		case string:
+			a.Asset.Name = x
+		case int:
+			a.Asset.Name = strconv.Itoa(x)
+		default:
+			return false
+		}
+		return true
+	}
+	return false
+}
+
+func (a *AssetEntity) Load(pm datastore.PropertyMap) error {
+	return datastore.GetPLS(a).Load(pm)
 }
 
 func (a *AssetEntity) GetRealm() string {
-	return a.Realm
+	return util.ToUFSRealm(a.Asset.GetLocation().GetZone().String())
 }
 
-// newAssetRealmEntity creates a new Realm entity object from proto message.
-func newAssetRealmEntity(ctx context.Context, pm proto.Message) (ufsds.RealmEntity, error) {
-	asset, err := newAssetEntity(ctx, pm)
+func (a *AssetEntity) Save(withMeta bool) (datastore.PropertyMap, error) {
+	if a.Asset.GetName() == "" {
+		return nil, errors.Reason("Empty Asset ID").Err()
+	}
+
+	ret, err := datastore.GetPLS(a).Save(withMeta)
 	if err != nil {
 		return nil, err
 	}
-	return asset.(*AssetEntity), nil
+
+	ret["zone"] = datastore.MkProperty(a.Asset.GetLocation().GetZone().String())
+	ret["type"] = datastore.MkProperty(a.Asset.GetType().String())
+	ret["model"] = datastore.MkProperty(a.Asset.GetModel())
+	ret["rack"] = datastore.MkProperty(a.Asset.GetLocation().GetRack())
+	ret["build_target"] = datastore.MkProperty(a.Asset.GetInfo().GetBuildTarget())
+	ret["phase"] = datastore.MkProperty(a.Asset.GetInfo().GetPhase())
+	rawTags := a.Asset.GetTags()
+	tags := make(datastore.PropertySlice, len(rawTags))
+	for i, t := range rawTags {
+		tags[i] = datastore.MkProperty(t)
+	}
+	ret["tags"] = tags
+	ret["realm"] = datastore.MkProperty(a.GetRealm())
+
+	return ret, nil
 }
 
-// newAssetEntity creates a new asset entity object from proto message.
-func newAssetEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
-	a, ok := pm.(*ufspb.Asset)
-	if !ok {
-		return nil, errors.Reason("Invalid asset (proto message is probably not asset or nil)").Err()
-	}
-	if a.GetName() == "" {
-		return nil, errors.Reason("Empty Asset ID").Err()
-	}
-	// Assign realm to the proto. This will allow us to use BQ data with realms
-	a.Realm = util.ToUFSRealm(a.GetLocation().GetZone().String())
-	asset, err := proto.Marshal(a)
+func getAssetEntity(ctx context.Context, name string) (*AssetEntity, error) {
+	a := emptyAssetEntity(name)
+	err := datastore.Get(ctx, a)
 	if err != nil {
-		return nil, errors.Annotate(err, "Failed to marshal asset %s", a).Err()
+		return nil, err
 	}
-	return &AssetEntity{
-		Name:        a.GetName(),
-		Zone:        a.GetLocation().GetZone().String(),
-		Type:        a.GetType().String(),
-		Model:       a.GetModel(),
-		Rack:        a.GetLocation().GetRack(),
-		BuildTarget: a.GetInfo().GetBuildTarget(),
-		Phase:       a.GetInfo().GetPhase(),
-		Tags:        a.GetTags(),
-		Realm:       a.GetRealm(),
-		Asset:       asset,
-	}, nil
+	return a, nil
 }
 
 // GetAsset returns asset corresponding to the name.
 func GetAsset(ctx context.Context, name string) (*ufspb.Asset, error) {
-	pm, err := ufsds.Get(ctx, &ufspb.Asset{Name: name}, newAssetEntity)
+	a, err := getAssetEntity(ctx, name)
 	if err != nil {
 		return nil, err
 	}
-	return pm.(*ufspb.Asset), err
+	return a.Asset, nil
+}
+
+// AssetExists returns asset corresponding to the name.
+func AssetExists(ctx context.Context, name string) (bool, error) {
+	exists, err := datastore.Exists(ctx, emptyAssetEntity(name))
+	if err != nil {
+		return false, err
+	}
+	return exists.All(), nil
 }
 
 // GetAssetACL routes the request to either the ACLed or
@@ -132,42 +161,46 @@ func GetAssetACL(ctx context.Context, id string) (*ufspb.Asset, error) {
 // getAssetACL returns a machine for the given ID after verifying the user
 // has permission.
 func getAssetACL(ctx context.Context, id string) (*ufspb.Asset, error) {
-	pm, err := ufsds.GetACL(ctx, &ufspb.Asset{Name: id}, newAssetRealmEntity, util.RegistrationsGet)
-	if err == nil {
-		return pm.(*ufspb.Asset), err
+	a := emptyAssetEntity(id)
+	err := datastore.Get(ctx, a)
+	if err != nil {
+		return nil, err
 	}
-	return nil, err
+
+	if err := ufsds.CheckPermInRealm(ctx, util.RegistrationsGet, a.GetRealm()); err != nil {
+		return nil, err
+	}
+
+	return a.Asset, err
 }
 
 // GetAllAssets returns all assets currently in the datastore.
 func GetAllAssets(ctx context.Context) ([]*ufspb.Asset, error) {
-	resp, err := ufsds.GetAll(ctx, func(ctx context.Context) ([]ufsds.FleetEntity, error) {
-		var entities []*AssetEntity
-		q := datastore.NewQuery(AssetKind)
-		if err := datastore.GetAll(ctx, q, &entities); err != nil {
-			return nil, err
-		}
-		fe := make([]ufsds.FleetEntity, len(entities))
-		for i, e := range entities {
-			fe[i] = e
-		}
-		return fe, nil
+	var ret []*ufspb.Asset
+	q := datastore.NewQuery(AssetKind)
+	err := datastore.Run(ctx, q, func(ent *AssetEntity) {
+		ret = append(ret, ent.Asset)
 	})
 	if err != nil {
 		return nil, err
 	}
-	assets := make([]*ufspb.Asset, 0, len(*resp))
-	for _, a := range *resp {
-		if b, ok := a.Data.(*ufspb.Asset); ok && a.Err == nil {
-			assets = append(assets, b)
-		}
-	}
-	return assets, nil
+	return ret, nil
 }
 
 // DeleteAsset deletes the asset corresponding to id from datastore.
 func DeleteAsset(ctx context.Context, id string) error {
-	return ufsds.Delete(ctx, &ufspb.Asset{Name: id}, newAssetEntity)
+	a := emptyAssetEntity(id)
+	return datastore.RunInTransaction(ctx, func(c context.Context) error {
+		exist, err := datastore.Exists(ctx, a)
+		if err != nil {
+			return err
+		}
+		if !exist.All() {
+			errorMsg := fmt.Sprintf("Entity not found %+v", a)
+			return status.Errorf(codes.NotFound, errorMsg)
+		}
+		return datastore.Delete(ctx, a)
+	}, nil)
 }
 
 // CreateAsset creates an asset record in the datastore using the given asset proto.
@@ -176,21 +209,39 @@ func CreateAsset(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, error) 
 		return nil, errors.Reason("Invalid Asset [Asset is empty or one or more required fields are missing]").Err()
 	}
 	asset.UpdateTime = ptypes.TimestampNow()
-	pm, err := ufsds.Put(ctx, asset, newAssetEntity, false)
-	if err != nil {
+	if err := datastore.RunInTransaction(ctx, func(c context.Context) error {
+		a := &AssetEntity{Asset: asset}
+		exist, err := datastore.Exists(ctx, a)
+		if err != nil {
+			return err
+		}
+		if exist.All() {
+			return status.Errorf(codes.AlreadyExists, ufsds.AlreadyExists)
+		}
+		return datastore.Put(ctx, a)
+	}, nil); err != nil {
 		return nil, err
 	}
-	return pm.(*ufspb.Asset), nil
+	return asset, nil
 }
 
 // UpdateAsset updates the asset to the given asset proto.
 func UpdateAsset(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, error) {
 	asset.UpdateTime = ptypes.TimestampNow()
-	pm, err := ufsds.Put(ctx, asset, newAssetEntity, true)
-	if err != nil {
+	if err := datastore.RunInTransaction(ctx, func(c context.Context) error {
+		a := &AssetEntity{Asset: asset}
+		exist, err := datastore.Exists(ctx, a)
+		if err != nil {
+			return err
+		}
+		if !exist.All() {
+			return status.Errorf(codes.NotFound, fmt.Sprintf("Entity not found %+v", a))
+		}
+		return datastore.Put(ctx, a)
+	}, nil); err != nil {
 		return nil, err
 	}
-	return pm.(*ufspb.Asset), nil
+	return asset, nil
 }
 
 // ListAssets lists the assets
@@ -204,19 +255,7 @@ func ListAssets(ctx context.Context, pageSize int32, pageToken string, filterMap
 
 	var nextCur datastore.Cursor
 	err = datastore.Run(ctx, q, func(ent *AssetEntity, cb datastore.CursorCB) error {
-		if keysOnly {
-			asset := &ufspb.Asset{
-				Name: ent.Name,
-			}
-			res = append(res, asset)
-		} else {
-			pm, err := ent.GetProto()
-			if err != nil {
-				logging.Errorf(ctx, "Failed to unmarshall asset: %s", err)
-				return nil
-			}
-			res = append(res, pm.(*ufspb.Asset))
-		}
+		res = append(res, ent.Asset)
 		if len(res) >= int(pageSize) {
 			if nextCur, err = cb(); err != nil {
 				return err
@@ -263,19 +302,7 @@ func ListAssetsACL(ctx context.Context, pageSize int32, pageToken string, filter
 
 	var nextCur datastore.Cursor
 	err = datastore.RunMulti(ctx, queries, func(ent *AssetEntity, cb datastore.CursorCB) error {
-		if keysOnly {
-			asset := &ufspb.Asset{
-				Name: ent.Name,
-			}
-			res = append(res, asset)
-		} else {
-			pm, err := ent.GetProto()
-			if err != nil {
-				logging.Errorf(ctx, "Failed to unmarshall asset: %s", err)
-				return nil
-			}
-			res = append(res, pm.(*ufspb.Asset))
-		}
+		res = append(res, ent.Asset)
 		if len(res) >= int(pageSize) {
 			if nextCur, err = cb(); err != nil {
 				return err
@@ -297,48 +324,35 @@ func ListAssetsACL(ctx context.Context, pageSize int32, pageToken string, filter
 
 // BatchUpdateAssets updates the assets to the datastore
 func BatchUpdateAssets(ctx context.Context, assets []*ufspb.Asset) ([]*ufspb.Asset, error) {
-	protos := make([]proto.Message, len(assets))
+	ents := make([]*AssetEntity, len(assets))
 	updateTime := ptypes.TimestampNow()
 	for i, asset := range assets {
 		if asset != nil {
 			asset.UpdateTime = updateTime
-			protos[i] = asset
+			ents[i] = &AssetEntity{Asset: asset}
 		}
 	}
-	_, err := ufsds.PutAll(ctx, protos, newAssetEntity, false)
-	if err == nil {
-		return assets, nil
+	err := datastore.Put(ctx, ents)
+	if err != nil {
+		return nil, err
 	}
-	return nil, err
+	return assets, nil
 }
 
 // QueryAssetByPropertyName queries Asset Entity in the datastore
 // If keysOnly is true, then only key field is populated in returned assets
 func QueryAssetByPropertyName(ctx context.Context, propertyName, id string, keysOnly bool) ([]*ufspb.Asset, error) {
-	q := datastore.NewQuery(AssetKind).KeysOnly(keysOnly).FirestoreMode(true)
-	var entities []*AssetEntity
-	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
+	q := datastore.NewQuery(AssetKind).Eq(propertyName, id).KeysOnly(keysOnly).FirestoreMode(true)
+	var assets []*ufspb.Asset
+	if err := datastore.Run(ctx, q, func(ent *AssetEntity) {
+		assets = append(assets, ent.Asset)
+	}); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
 		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
 	}
-	if len(entities) == 0 {
+	if len(assets) == 0 {
 		logging.Debugf(ctx, "No assets found for the query: %s", id)
 		return nil, nil
-	}
-	assets := make([]*ufspb.Asset, 0, len(entities))
-	for _, entity := range entities {
-		if keysOnly {
-			assets = append(assets, &ufspb.Asset{
-				Name: entity.Name,
-			})
-		} else {
-			pm, perr := entity.GetProto()
-			if perr != nil {
-				logging.Errorf(ctx, "Failed to unmarshal proto: %s", perr)
-				continue
-			}
-			assets = append(assets, pm.(*ufspb.Asset))
-		}
 	}
 	return assets, nil
 }
