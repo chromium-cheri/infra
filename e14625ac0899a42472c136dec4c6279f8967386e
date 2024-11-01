@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dda586b_3f251fef",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-11-01T23:50:49Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure but we have basically the same pattern in Notifier. Would like some guidance on how to change this.",
+      "parentUuid": "af6baaae_29d23674",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 11
+      },
+      "revId": "e14625ac0899a42472c136dec4c6279f8967386e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffd3691c_7a490cd6",
         "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
         "patchSetId": 1
