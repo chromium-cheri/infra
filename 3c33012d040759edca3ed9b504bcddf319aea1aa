@@ -1,0 +1,121 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e9ed19_fb57a752",
+        "filename": "go/src/infra/cros/recovery/config/config_env.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-11-01T21:48:10Z",
+      "side": 1,
+      "message": "Nit: Can this be \"Is not partner namespace\" or something that is not `side`?",
+      "fixSuggestions": [
+        {
+          "fixId": "84cefc9c_07dbdcd6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_env.go",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Is not a partner namespace\": {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3c33012d040759edca3ed9b504bcddf319aea1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6904eddf_cb3ee455",
+        "filename": "go/src/infra/cros/recovery/config/config_env.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-11-01T21:48:10Z",
+      "side": 1,
+      "message": "I think this should be \"Check that the process is not running on cloudbot\"",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "63e47875_d84419a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_env.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Check that the process is not running on cloudbot.\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3c33012d040759edca3ed9b504bcddf319aea1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f12350_df10ca55",
+        "filename": "go/src/infra/cros/recovery/config/config_env.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-11-01T21:48:10Z",
+      "side": 1,
+      "message": "Why are we panicking here? Can you please explain the intention?",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dcdc4b44_d862c60b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_env.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tpanic(\"duplicate key:\" + k + \" in actions map\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3c33012d040759edca3ed9b504bcddf319aea1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
