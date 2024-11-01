@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047e0cc0_f4d266e0",
+        "filename": "go/src/infra/cros/cmd/kron/common/constants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-11-01T22:22:16Z",
+      "side": 1,
+      "message": "This just occurred to me--what are your thoughts about a tag or regexp expression on the config name to allow us to avoid updating this list?",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 51
+      },
+      "revId": "7c5043bf222c9baa541b8256fb160a133fdb44d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
