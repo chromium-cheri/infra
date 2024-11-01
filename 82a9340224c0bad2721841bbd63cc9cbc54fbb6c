@@ -40,6 +40,30 @@
       ],
       "revId": "82a9340224c0bad2721841bbd63cc9cbc54fbb6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "501f5891_ec76a455",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-01T08:00:42Z",
+      "side": 1,
+      "message": "avoid allocation for small number of attrs.",
+      "parentUuid": "76a1214b_bbe782c3",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 8
+      },
+      "revId": "82a9340224c0bad2721841bbd63cc9cbc54fbb6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
