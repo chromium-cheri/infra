@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bbc2a06_ebf8694c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/env/env_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-01T18:48:37Z",
+      "side": 1,
+      "message": "nit: avoid using negative words.\n\ne.g. `isGoogleNamespaceExec`",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3cfef687_7d365386",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/env/env_execs.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "func isGoogleNamespaceExec(ctx context.Context, info *execs.ExecInfo) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/env/env_execs.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "\texecs.Register(\"env_is_google_namespace\", isGoogleNamespaceExec)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1e6fb306ac14620a488a96997b67a096969d4e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
