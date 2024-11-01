@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0685cb2b_49e8cd7d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/foilprovision/foilprovision_container.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-01T15:45:25Z",
+      "side": 1,
+      "message": "Why is this commented out? should it be removed?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "c8f44a46896a2f71c4ca210e3cf5ce64d4c38fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
