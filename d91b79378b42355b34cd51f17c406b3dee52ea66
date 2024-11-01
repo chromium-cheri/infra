@@ -56,6 +56,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e0e408_fd7eac4a",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-01T20:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0651826d_885063bf",
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6c96890_13970834",
@@ -156,6 +174,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38c7f8e_9eab5625",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-01T20:05:37Z",
+      "side": 1,
+      "message": "IT does make a REST call `aps.service.InvocationService.Update()`",
+      "parentUuid": "72366fce_45f30752",
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "339c39a8_8a9ce28b",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-01T20:05:37Z",
+      "side": 1,
+      "message": "I think this func name is self explanatory and does not need additional docs. This function uploads all properties related to the invocation and not just luci invocation id.",
+      "parentUuid": "a6c96890_13970834",
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86dd772f_00352fb4",
@@ -187,6 +241,24 @@
           ]
         }
       ],
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "385aa2aa_5f83be1e",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-01T20:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86dd772f_00352fb4",
       "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -226,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14bc0500_c0c6abe6",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-01T20:05:37Z",
+      "side": 1,
+      "message": "For now, no. Each request can only have one parent invocation",
+      "parentUuid": "5f25c4b4_e04f99af",
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db0dbd66_94ae1e56",
@@ -239,6 +329,24 @@
       "writtenOn": "2024-11-01T00:23:53Z",
       "side": 1,
       "message": "optional: use a different number for the parent invocation? would it be clearer to rename the property key to ParentLUCIInvID?",
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9774d9e1_282302d6",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-01T20:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db0dbd66_94ae1e56",
       "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
