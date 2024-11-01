@@ -1,0 +1,246 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0651826d_885063bf",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-11-01T00:23:53Z",
+      "side": 1,
+      "message": "nit: LUCI or luci if we don\u0027t need to export it\n\nCan we use `_` to standardize the props? see https://chrome-internal-review.googlesource.com/c/infra/infra_internal/+/7782486/comment/a5d8054d_03cd9efb/",
+      "fixSuggestions": [
+        {
+          "fixId": "2f3a974c_9a9da035",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "\tluciInvIDName \u003d \"luci-invocation-id\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 162,
+                "endChar": 0
+              },
+              "replacement": "\t\taps.invocation.Properties \u003d append(aps.invocation.Properties, \u0026atp.Property{Name: luciInvIDName, Value: parentID})\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 247,
+                "startChar": 0,
+                "endLine": 248,
+                "endChar": 0
+              },
+              "replacement": "\t\tprops \u003d append(props, \u0026atp.Property{Name: luciInvIDName, Value: aps.metadata.GetLuciInvocationId()})\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c96890_13970834",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-11-01T00:23:53Z",
+      "side": 1,
+      "message": "add docs",
+      "fixSuggestions": [
+        {
+          "fixId": "e5564ff7_34dd4aed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "// uploadInvocationProperties updates the invocation properties with the luci invocation id.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72366fce_45f30752",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-11-01T00:23:53Z",
+      "side": 1,
+      "message": "nit: prefer update, unless is this func making a RPC call",
+      "fixSuggestions": [
+        {
+          "fixId": "58826e43_444da308",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "func (aps *AntsPublishService) updateInvocationProperties() error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 174,
+                "startChar": 0,
+                "endLine": 175,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d aps.updateInvocationProperties(); err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d aps.updateParentWorkUnitProperties(); err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": "func (aps *AntsPublishService) updateParentWorkUnitProperties() error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86dd772f_00352fb4",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-11-01T00:23:53Z",
+      "side": 1,
+      "message": "nit: remove \"type\" or log the specific type?",
+      "fixSuggestions": [
+        {
+          "fixId": "aa40e2ff_5b9e194e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn fmt.Errorf(\"unsupported envInfo: %v\", aps.metadata.GetPrimaryExecutionInfo().GetEnvInfo())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f25c4b4_e04f99af",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-11-01T00:23:53Z",
+      "side": 1,
+      "message": "is it possible to have more than 1 ancestor?\n\nadd comment if only 1 is expected",
+      "fixSuggestions": [
+        {
+          "fixId": "4aea0b73_a6a7c932",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "\t\t// Only the first ancestor is the parent.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db0dbd66_94ae1e56",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-11-01T00:23:53Z",
+      "side": 1,
+      "message": "optional: use a different number for the parent invocation? would it be clearer to rename the property key to ParentLUCIInvID?",
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
