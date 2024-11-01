@@ -36,7 +36,7 @@ var (
 	DefaultKoffeeFilterNames = []string{}
 
 	// Default shas for backwards compatibility
-	defaultTTCPSha                    = "5591ef53fc3f8f91c858de10a21d00d94cb74d768066616f2c8dbd9ead043f50"
+	defaultTTCPSha                    = "e2043a2b52088cd67008d134dbf02e0bf7d8ecc05db85ec93720ae1650282f53"
 	defaultPreProcessFilterSha        = "8cd110f391e6c82c93cbd7f4f5e383b27b743928f6e67fb0bc879ed64c447b0d"
 	defaultAutoVMTestShifterFilterSha = "e1b14589aaa8fe45b753eb37e85d5f0f4740475f95529d8af8f3bcfd2437adb5"
 	prodShas                          = map[string]string{
