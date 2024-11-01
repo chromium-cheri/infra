@@ -18,8 +18,8 @@ export JAVA_HOME=$DEPS_PREFIX
 # The source is the GitHub repo: https://github.com/google/copybara
 cd copybara
 # Build copybara with Bazel and chromium/third_party/jdk
-bazel build //java/com/google/copybara
+bazel build //java/com/google/copybara --tool_java_runtime_version=remotejdk_11
 # Create an executable uberjar
-bazel build //java/com/google/copybara:copybara_deploy.jar
+bazel build //java/com/google/copybara:copybara_deploy.jar --tool_java_runtime_version=remotejdk_11
 # Copybara binary is at bazel-bin/java/com/google/copybara/copybara_deploy.jar
 cp -r "$(bazel info bazel-bin)/java/com/google/copybara" "$PREFIX"

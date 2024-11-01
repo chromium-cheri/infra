@@ -14,7 +14,7 @@ create {
   build {
     install: "install.sh"
     tool: "tools/bazel_bootstrap"
-    external_dep: "chromium/third_party/jdk@2@jdk-17.0.9+9.d7535e05e6.cr4"
+    external_dep: "chromium/third_party/jdk@2@jdk-11.0.17+8.fb2337e598"
   }
 }
 
