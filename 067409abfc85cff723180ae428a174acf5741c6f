@@ -34,6 +34,24 @@
       ],
       "revId": "067409abfc85cff723180ae428a174acf5741c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f3d8b4_eee4a10b",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-01T16:36:40Z",
+      "side": 1,
+      "message": "No.  It all goes to stout and we don\u0027t need the newline.",
+      "parentUuid": "c958a3ba_2c23fee0",
+      "revId": "067409abfc85cff723180ae428a174acf5741c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
