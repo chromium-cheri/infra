@@ -441,7 +441,7 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	defer func() { step.End(err) }()
 
 	// Construct test results
-	result := &data.TestResults{Key: key, Suite: suiteName, Attempt: retryNum, RequestKey: cmd.RequestKey, Name: fmt.Sprintf("%s_%s", suiteName, key), ShardIndex: buildReq.ShardNum, CreationTimestamp: time.Now()}
+	result := &data.TestResults{Key: key, Suite: suiteName, Attempt: retryNum, RequestKey: cmd.RequestKey, Name: fmt.Sprintf("%s_%s", suiteName, key), ShardIndex: buildReq.ShardNum, CreationTimestamp: time.Now(), TestCases: buildReq.OriginalTrReq.Tcs}
 
 	if buildReq.Err != nil {
 		err = buildReq.Err
@@ -478,22 +478,25 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	cmd.ObserveTrSchedulingStart(ctx, buildReq)
 
 	// BQ TODO log the request is in the scheduling tool (ie log the scheduke ID if possible?)
-	scheduledBuild, leaseID, err := cmd.Scheduler.ScheduleRequest(ctx, req, step)
-	if err != nil {
-		err = fmt.Errorf("error while scheduling req: %s", err)
-		cmd.ObserveTrSchedulingFail(ctx, buildReq, err.Error())
-		return setTopLevelError(ctx, step, result, resultsChan, err)
-	}
-	if leaseID != "" {
-		step.Log(fmt.Sprintf("Device Manager lease ID: %s", leaseID))
-	}
+	// scheduledBuild, leaseID, err := cmd.Scheduler.ScheduleRequest(ctx, req, step)
+	// if err != nil {
+	// 	err = fmt.Errorf("error while scheduling req: %s", err)
+	// 	cmd.ObserveTrSchedulingFail(ctx, buildReq, err.Error())
+	// 	return setTopLevelError(ctx, step, result, resultsChan, err)
+	// }
+	// if leaseID != "" {
+	// 	step.Log(fmt.Sprintf("Device Manager lease ID: %s", leaseID))
+	// }
 
-	// Don't poll for build status if this is a dry-run.
-	dryRun := cmd.Scheduler.GetSchedulerType() == schedulers.DryRunSchedulerType
-	if dryRun {
-		step.SetSummaryMarkdown("Task launch skipped in dry-run mode")
-		return nil
-	}
+	// // Don't poll for build status if this is a dry-run.
+	// dryRun := cmd.Scheduler.GetSchedulerType() == schedulers.DryRunSchedulerType
+	// if dryRun {
+	// 	step.SetSummaryMarkdown("Task launch skipped in dry-run mode")
+	// 	return nil
+	// }
+
+	scheduledBuild := &buildbucketpb.Build{Id: 8732492968788536337}
+	leaseID := ""
 
 	summaries := []string{}
 	if scheduledBuild != nil && scheduledBuild.GetId() != 0 {
