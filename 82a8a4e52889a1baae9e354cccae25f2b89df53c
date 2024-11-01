@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f223ea1_65e1501d",
+        "filename": "go/src/infra/build/siso/o11y/trace/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-01T08:29:21Z",
+      "side": 1,
+      "message": "Assigns a new empty slice with the pre-allocated capacity for attrBuf.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c67090fc_1b3fbd47",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/o11y/trace/span.go",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "\tspan.attrs \u003d span.attrBuf[:0] // assign a new empty slice with the pre-allocated capacity (\u003d2) for attrBuf.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "82a8a4e52889a1baae9e354cccae25f2b89df53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
