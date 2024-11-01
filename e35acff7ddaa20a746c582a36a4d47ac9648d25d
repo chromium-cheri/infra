@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb758fd_27d3df9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-01T21:54:14Z",
+      "side": 1,
+      "message": "Looks like it worked, I see a breaking roll being stopped by the presubmit builder https://ci.chromium.org/ui/p/infra-internal/builders/try/infra-internal-tester-linux-64/b8732435459472151249/overview",
+      "revId": "e35acff7ddaa20a746c582a36a4d47ac9648d25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
