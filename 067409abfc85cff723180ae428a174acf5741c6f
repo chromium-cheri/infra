@@ -52,6 +52,24 @@
       "parentUuid": "c958a3ba_2c23fee0",
       "revId": "067409abfc85cff723180ae428a174acf5741c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07397270_ba3a607b",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-11-01T18:47:54Z",
+      "side": 1,
+      "message": "@jlcruz@google.com do you have a separate bug tracker to add these to Testhaus?\n\nWe\u0027d also need suite.",
+      "parentUuid": "21f3d8b4_eee4a10b",
+      "revId": "067409abfc85cff723180ae428a174acf5741c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
