@@ -8,11 +8,14 @@ package env
 import (
 	"context"
 
+	"google.golang.org/grpc/metadata"
+
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/internal/env"
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 func isCloudbot(ctx context.Context, info *execs.ExecInfo) error {
@@ -31,7 +34,23 @@ func isNotCloudbot(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+func isCrosPartnerNamespaceExec(ctx context.Context, info *execs.ExecInfo) error {
+	md, ok := metadata.FromOutgoingContext(ctx)
+	if !ok {
+		return errors.Reason("is cros partner namespace: no metadata found in context").Err()
+	}
+	for _, nsValue := range md.Get(ufsUtil.Namespace) {
+		if nsValue == ufsUtil.OSPartnerNamespace {
+			return nil
+		} else {
+			log.Debugf(ctx, "Namespace value context: %q", nsValue)
+		}
+	}
+	return errors.Reason("is cros partner namespace: did not get value which represent partner").Err()
+}
+
 func init() {
 	execs.Register("env_is_cloudbot", isCloudbot)
 	execs.Register("env_is_not_cloudbot", isNotCloudbot)
+	execs.Register("env_is_os_partner_namespace", isCrosPartnerNamespaceExec)
 }
