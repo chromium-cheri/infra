@@ -210,6 +210,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0ce228_874a9b8c",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-11-01T21:11:29Z",
+      "side": 1,
+      "message": "Ok, there\u0027s a bit of inconsistency between the function names and logs. Looks like upload and update are used interchangeably in this file",
+      "parentUuid": "a38c7f8e_9eab5625",
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe647f7_a916f442",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-11-01T21:11:29Z",
+      "side": 1,
+      "message": "It might be useful to note that it only supports certain envInfos but the body is fairly short right now so I guess we can skip the docs",
+      "parentUuid": "339c39a8_8a9ce28b",
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86dd772f_00352fb4",
@@ -312,6 +348,24 @@
       "side": 1,
       "message": "For now, no. Each request can only have one parent invocation",
       "parentUuid": "5f25c4b4_e04f99af",
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348006eb_b9c9e20c",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-11-01T21:11:29Z",
+      "side": 1,
+      "message": "I see, could you add a comment? Is this expected to change in the future?\n\nDoes `GetAncestorIds()` return only 1 element or it returns multiple elements and guarantees that the 0th element is the parent?",
+      "parentUuid": "14bc0500_c0c6abe6",
       "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
