@@ -88,6 +88,24 @@
       "parentUuid": "07397270_ba3a607b",
       "revId": "067409abfc85cff723180ae428a174acf5741c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f1c4264_72211784",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-11-01T19:50:02Z",
+      "side": 1,
+      "message": "Filed b/376909214 for AL results in Testhaus",
+      "parentUuid": "ea77856c_d3932ae6",
+      "revId": "067409abfc85cff723180ae428a174acf5741c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
