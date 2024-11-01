@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d58b8c_f0837feb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/cros_dut_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-11-01T19:09:26Z",
+      "side": 1,
+      "message": "nit. make this, container tag \"prod\" and \"creds\" variables.",
+      "range": {
+        "startLine": 35,
+        "startChar": 58,
+        "endLine": 35,
+        "endChar": 113
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3fafc52a_b07c7318",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/cros_dut_execs.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "\nconst (\n\tdefaultContainerRepo \u003d \"us-docker.pkg.dev/cros-registry/test-services/cros-dut\"\n\tdefaultContainerTag  \u003d \"prod\"\n\tdefaultCredsVolume   \u003d \"/creds:/creds\"\n\tdefaultArtifactDir   \u003d \"/tmp/cros-dut\"\n)\n\nvar (\n\tdefaultVolumes \u003d []string{defaultCredsVolume}\n)\n\nfunc getContainerRepo(ctx context.Context, info *execs.ExecInfo) string {\n\targsMap :\u003d info.GetActionArgs(ctx)\n\treturn argsMap.AsString(ctx, \"container_repo\", defaultContainerRepo)\n}\n\nfunc getContainerTag(ctx context.Context, info *execs.ExecInfo) string {\n\targsMap :\u003d info.GetActionArgs(ctx)\n\treturn argsMap.AsString(ctx, \"container_tag\", defaultContainerTag)\n}\n\nfunc getVolumes(ctx context.Context, info *execs.ExecInfo) []string {\n\targsMap :\u003d info.GetActionArgs(ctx)\n\treturn argsMap.AsStringSlice(ctx, \"container_volumes\", defaultVolumes)\n}\n\nfunc getArtifactDir(ctx context.Context, info *execs.ExecInfo) string {\n\targsMap :\u003d info.GetActionArgs(ctx)\n\treturn argsMap.AsString(ctx, \"artifact_dir\", defaultArtifactDir)\n}\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/cros_dut_execs.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "\tcontainerRepo :\u003d getContainerRepo(ctx, info)\n\tcontainerTag :\u003d getContainerTag(ctx, info)\n\tvolumes :\u003d getVolumes(ctx, info)\n\tartifactDir :\u003d getArtifactDir(ctx, info)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c38053c73873683f4d905cd17af67845fa56417c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7a380b6_5375f6db",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/cros_dut_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-11-01T19:09:26Z",
+      "side": 1,
+      "message": "Curious why a container name is added to the context scope?  What items should be considered to put in context scope?",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "487aaf6e_c2912013",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/cros_dut_execs.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d cft.ClientToScope(ctx, dut, client); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c38053c73873683f4d905cd17af67845fa56417c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
