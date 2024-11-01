@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c958a3ba_2c23fee0",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-11-01T00:27:29Z",
+      "side": 1,
+      "message": "optional: does `log` support different severities, can we log it to stderr?\n\ndo you need to add a new line at the end or use `Println()`?",
+      "fixSuggestions": [
+        {
+          "fixId": "9296f97a_2dae208b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"Cannot find dut properties due to: %q\\n\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "067409abfc85cff723180ae428a174acf5741c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
