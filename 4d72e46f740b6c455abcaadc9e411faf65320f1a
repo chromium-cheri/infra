@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dffd7f3_b26c3923",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-11-01T07:06:58Z",
+      "side": 1,
+      "message": "nit: number?\n\nI don\u0027t know the correct format of a Buganizer ID, but number is clear to me.",
+      "range": {
+        "startLine": 127,
+        "startChar": 49,
+        "endLine": 127,
+        "endChar": 51
+      },
+      "revId": "4d72e46f740b6c455abcaadc9e411faf65320f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14322a8c_630ea9be",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-11-01T07:06:58Z",
+      "side": 1,
+      "message": "must be",
+      "range": {
+        "startLine": 357,
+        "startChar": 26,
+        "endLine": 357,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e26fa23d_86ec7ae5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+              "range": {
+                "startLine": 357,
+                "startChar": 0,
+                "endLine": 358,
+                "endChar": 0
+              },
+              "replacement": "      throw Error(\u0027BugID must be an integer\u0027);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4d72e46f740b6c455abcaadc9e411faf65320f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
