@@ -143,6 +143,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa654420_82adfebf",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-02T18:41:04Z",
+      "side": 1,
+      "message": "We just get the length but don\u0027t read the data from the channel, so I guess the data will be kept in the channel forever, which may cause memory leakage?",
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "985e6dc3_a3ba2a03",
         "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
         "patchSetId": 4
@@ -183,6 +200,40 @@
         "endLine": 575,
         "endChar": 62
       },
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c664209b_6088ff22",
+        "filename": "go/src/infra/device_manager/internal/model/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-02T18:41:04Z",
+      "side": 1,
+      "message": "Dumb question, what\u0027s the difference of this function and `ExpireLeasesCron` in the same CL? They look so similar",
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a83c7eab_1c2bd9a3",
+        "filename": "go/src/infra/device_manager/internal/model/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-02T18:41:04Z",
+      "side": 1,
+      "message": "Shall we mark the device in the \"Deivce\" tables as AVAILABLE?",
       "revId": "afb4e7a9215746494619c387dc460d579531fc43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
