@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7c1f7b_c7ccd365",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-11-02T00:08:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9b62004_7469ff43",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "40d777eb305cadd2a44fec1c5032ad6218c78c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0e1428f_b336d24f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-29T18:18:09Z",
       "side": 1,
       "message": "`time.Sleep` accepts negative or zero duration, so maybe just like\n\n    time.Sleep(time.Until(nextWakeUp))\n    \nBTW, if it\u0027s not a hard requirement, can we always sleep 1 second as the gap?",
+      "range": {
+        "startLine": 136,
+        "startChar": 10,
+        "endLine": 136,
+        "endChar": 15
+      },
+      "revId": "40d777eb305cadd2a44fec1c5032ad6218c78c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1f1c7c_58e2d558",
+        "filename": "go/src/infra/device_manager/cmd/notifier_service/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-11-02T00:08:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0e1428f_b336d24f",
       "range": {
         "startLine": 136,
         "startChar": 10,
