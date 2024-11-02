@@ -1,0 +1,190 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7507a117_1f661d46",
+        "filename": "go/src/infra/device_manager/cmd/expirer_service/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-02T17:28:15Z",
+      "side": 1,
+      "message": "If there\u0027s no strong requirement, just sleeping for a constant time is easier to understand.",
+      "fixSuggestions": [
+        {
+          "fixId": "578be5b6_fe24ce58",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/cmd/expirer_service/main.go",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/device_manager/cmd/expirer_service/main.go",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\ttime.Sleep(time.Second)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9bd1ca6_d19885d9",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-02T17:28:15Z",
+      "side": 1,
+      "message": "Not sure how useful it is to log a message said rollback is done successfully. Or we could add a log line before the rollback to say like \"attempt to rollback\", so we can know what the program is going to do, and we can assume the rollback is good as long as there\u0027s no rollback error logged.",
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f68bed_5e37b305",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-02T17:28:15Z",
+      "side": 1,
+      "message": "nit: as a general practice, I prefer to add some context when I return an error, e.g. return fmt.Errorf(\"expire leases: %w\", err)",
+      "fixSuggestions": [
+        {
+          "fixId": "3444e155_4f5938fb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+              "range": {
+                "startLine": 488,
+                "startChar": 0,
+                "endLine": 489,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn fmt.Errorf(\"ExpireLeases: %w\", err)\n"
+            },
+            {
+              "path": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+              "range": {
+                "startLine": 495,
+                "startChar": 0,
+                "endLine": 496,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn fmt.Errorf(\"ExpireLeases: %w\", err)\n"
+            },
+            {
+              "path": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+              "range": {
+                "startLine": 527,
+                "startChar": 0,
+                "endLine": 528,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn fmt.Errorf(\"ExpireLeases: %w\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85518401_9c0da3d6",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-02T17:28:15Z",
+      "side": 1,
+      "message": "It works, but is kind of wasted. I think we may have some other options if we just want to get the count of success/failures\n\n1. create two channels (no buffer needed), one for success, another for failure. Write to the channel in workers. In the main goroutine, we define two counters and then select the two channels and increase a counter if there\u0027s data.\n\n1. Similar to the above one, but instead of two channels, just create one (e.g. a boolean channel) and count true/false respectively.\n\n1. Use `sync/atomic`, which defined some types can be used as an atomic counter, e.g. Int32, etc.",
+      "range": {
+        "startLine": 500,
+        "startChar": 47,
+        "endLine": 500,
+        "endChar": 66
+      },
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "985e6dc3_a3ba2a03",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-02T17:28:15Z",
+      "side": 1,
+      "message": "\"release\" or \"update\"?",
+      "range": {
+        "startLine": 569,
+        "startChar": 48,
+        "endLine": 569,
+        "endChar": 55
+      },
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91fa503f_eecf0e4f",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-02T17:28:15Z",
+      "side": 1,
+      "message": "\"release\" or \"update\"",
+      "range": {
+        "startLine": 575,
+        "startChar": 55,
+        "endLine": 575,
+        "endChar": 62
+      },
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
