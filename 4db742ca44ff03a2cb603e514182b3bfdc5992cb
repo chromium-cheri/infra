@@ -82,6 +82,24 @@
       "parentUuid": "b97b610b_c123ec7f",
       "revId": "4db742ca44ff03a2cb603e514182b3bfdc5992cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1500759_244604bb",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-11-02T00:24:04Z",
+      "side": 1,
+      "message": "I understand now.",
+      "parentUuid": "a2f4bce7_d9df167e",
+      "revId": "4db742ca44ff03a2cb603e514182b3bfdc5992cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
