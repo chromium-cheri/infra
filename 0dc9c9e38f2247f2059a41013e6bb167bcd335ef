@@ -1,0 +1,266 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "342bfb3e_775cb434",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-03T08:37:09Z",
+      "side": 1,
+      "message": "why is this not implied by \u0027-update\u0027?",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fae697f_725c8999",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-03T08:37:09Z",
+      "side": 1,
+      "message": "it\u0027s not obvious to me that these should be entwined - could upload not pick up from the on-disk built state?",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41909eb2_2e7e2f46",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-03T08:37:09Z",
+      "side": 1,
+      "message": "I suspect that update should always update ALL supported platforms - we probably will need to do something like https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/refs/heads/main/cipd_manifest.txt#24 kind of an annotation per-package to explicitly list the supported cipd platforms... maybe migrate away from regexes?\n\nBe aware that vadim also recently improved the cipd platform syntax to account for more architectures, too: https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20241031164249-d10db6f2b6c1/cipd/client/cipd/ensure#hdr-Package_Definitions",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2f894a_fa6b355f",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-03T08:37:09Z",
+      "side": 1,
+      "message": "this golint hint may actually be a good one, unless Load is specifically returning exactly this error... I\u0027ve been considering switching all our \u0027\u003d\u003d errorvalue\u0027s to errors.Is just to make this golint check go away. IIUC there is no real penalty to doing this because errors.Is internally makes an equality check very early: https://cs.opensource.google/go/go/+/refs/tags/go1.23.2:src/errors/wrap.go;l\u003d55",
+      "range": {
+        "startLine": 110,
+        "startChar": 11,
+        "endLine": 110,
+        "endChar": 12
+      },
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b2d353_6dffe026",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-03T08:37:09Z",
+      "side": 1,
+      "message": "this could probably be spammy... maybe this should be debug?",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b55bf7_2ff7b8dc",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-03T08:37:09Z",
+      "side": 1,
+      "message": "will we need sso and such here?",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236566df_ad03e757",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-03T08:37:09Z",
+      "side": 1,
+      "message": "Does this mean that parsing can end up making a network call? That would be really counter-intuitive.",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be116d74_85c34fbe",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-03T08:37:09Z",
+      "side": 1,
+      "message": "why not just remove this in the switch statement for Git below to reduce conditionality here?",
+      "range": {
+        "startLine": 85,
+        "startChar": 30,
+        "endLine": 85,
+        "endChar": 51
+      },
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f7f039_643db486",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-03T08:37:09Z",
+      "side": 1,
+      "message": "is this just to quote the string? https://pkg.go.dev/strconv#Quote?",
+      "range": {
+        "startLine": 140,
+        "startChar": 18,
+        "endLine": 140,
+        "endChar": 42
+      },
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511f52fb_679a3b3f",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-03T08:37:09Z",
+      "side": 1,
+      "message": "does this need to be sorted?",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b5b284_6299c1f7",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source/resolver.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-03T08:37:09Z",
+      "side": 1,
+      "message": "ew! There has to be a better way to do this which doesn\u0027t requrie shelling to python",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27042689_bb5b7502",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source/source.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-03T08:37:09Z",
+      "side": 1,
+      "message": "fyi https://pkg.go.dev/os#ReadFile ?",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfbbe665_55e23836",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source/source.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-03T08:37:09Z",
+      "side": 1,
+      "message": "Will this lead to \u0027flapping\u0027? Where a bot generates lock files which differ syntactically, but are actually semantically equivalent?\n\nIIRC the other point of contention were maps which can be randomly sorted?",
+      "range": {
+        "startLine": 92,
+        "startChar": 18,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6567e612_e3586084",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source/source.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-03T08:37:09Z",
+      "side": 1,
+      "message": "fyi https://pkg.go.dev/os#WriteFile",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
