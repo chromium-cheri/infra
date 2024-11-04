@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac49b17e_b6cf2c38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T22:40:58Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "fc187634_b8a3f19e",
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94eb210a_8b8e5758",
@@ -65,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe0a919_a328a400",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T22:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "964acba2_acf93298",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 38
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b25e023b_e13d6561",
@@ -102,6 +144,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "b25e023b_e13d6561",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 23
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "028cb648_7ffe84e8",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T22:40:58Z",
+      "side": 1,
+      "message": "checked below with the len check. nil \u003d\u003d len(0)",
+      "parentUuid": "8bdbe9d5_91a58d5e",
       "range": {
         "startLine": 126,
         "startChar": 1,
@@ -196,6 +262,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "41da7d9f_86a2473a",
+      "range": {
+        "startLine": 202,
+        "startChar": 30,
+        "endLine": 202,
+        "endChar": 35
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea30582c_dd9467cb",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T22:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8381fe8_fb8a605c",
       "range": {
         "startLine": 202,
         "startChar": 30,
@@ -347,6 +437,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b3dc16_dd5a049a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T22:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e897b9_8933a548",
+      "range": {
+        "startLine": 589,
+        "startChar": 5,
+        "endLine": 590,
+        "endChar": 37
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1faa8028_ee2c710c",
@@ -394,6 +508,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f85917_c8eb269b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T22:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6471968_027760c3",
+      "range": {
+        "startLine": 850,
+        "startChar": 2,
+        "endLine": 850,
+        "endChar": 28
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06cf1a62_d09b88fc",
@@ -431,6 +569,30 @@
       "side": 1,
       "message": "oops. forgot to remove. This text is now removed.",
       "parentUuid": "06cf1a62_d09b88fc",
+      "range": {
+        "startLine": 197,
+        "startChar": 3,
+        "endLine": 200,
+        "endChar": 23
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2009aba9_0d996118",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T22:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1c8f06b_7412ad34",
       "range": {
         "startLine": 197,
         "startChar": 3,
