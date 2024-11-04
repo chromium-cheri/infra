@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94eb210a_8b8e5758",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-04T21:31:22Z",
+      "side": 1,
+      "message": "check for nil values",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 38
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b25e023b_e13d6561",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-04T21:31:22Z",
+      "side": 1,
+      "message": "check for nil value",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 23
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08d25bc_2e281325",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-04T21:31:22Z",
+      "side": 1,
+      "message": "make this led safe.. updating closed tree will result in err",
+      "range": {
+        "startLine": 175,
+        "startChar": 16,
+        "endLine": 175,
+        "endChar": 46
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41da7d9f_86a2473a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-04T21:31:22Z",
+      "side": 1,
+      "message": "seeing it being used a lot of places.. create constant for these states.. constant.go already has states representing ATP states so similar to that.",
+      "range": {
+        "startLine": 202,
+        "startChar": 30,
+        "endLine": 202,
+        "endChar": 35
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d563d27_3b19194c",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-04T21:31:22Z",
+      "side": 1,
+      "message": "how do these look like in ATI?",
+      "range": {
+        "startLine": 205,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 0
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d976078f_5be72634",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-04T21:31:22Z",
+      "side": 1,
+      "message": "make this led safe",
+      "range": {
+        "startLine": 211,
+        "startChar": 23,
+        "endLine": 211,
+        "endChar": 45
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "733f5904_f484dedd",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-04T21:31:22Z",
+      "side": 1,
+      "message": "add proper error msg here.. or add a todo to address this in future CL.\n\nDo we know when error is added here and there was test results uploaded, how ATI surfaces these errors?",
+      "range": {
+        "startLine": 589,
+        "startChar": 5,
+        "endLine": 590,
+        "endChar": 37
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1faa8028_ee2c710c",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-04T21:31:22Z",
+      "side": 1,
+      "message": "add a todo to add error code appropriately here",
+      "range": {
+        "startLine": 850,
+        "startChar": 2,
+        "endLine": 850,
+        "endChar": 28
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06cf1a62_d09b88fc",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-04T21:31:22Z",
+      "side": 1,
+      "message": "future cl?",
+      "range": {
+        "startLine": 197,
+        "startChar": 3,
+        "endLine": 200,
+        "endChar": 23
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
