@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "964acba2_acf93298",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T21:45:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "94eb210a_8b8e5758",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 38
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b25e023b_e13d6561",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
         "patchSetId": 6
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bdbe9d5_91a58d5e",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T21:45:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b25e023b_e13d6561",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 23
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b08d25bc_2e281325",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
         "patchSetId": 6
@@ -77,6 +125,30 @@
       "writtenOn": "2024-11-04T21:31:22Z",
       "side": 1,
       "message": "make this led safe.. updating closed tree will result in err",
+      "range": {
+        "startLine": 175,
+        "startChar": 16,
+        "endLine": 175,
+        "endChar": 46
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99fa8bf9_2fd22ddc",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T21:45:20Z",
+      "side": 1,
+      "message": "this is behind a led flag below.",
+      "parentUuid": "b08d25bc_2e281325",
       "range": {
         "startLine": 175,
         "startChar": 16,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8381fe8_fb8a605c",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T21:45:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "41da7d9f_86a2473a",
+      "range": {
+        "startLine": 202,
+        "startChar": 30,
+        "endLine": 202,
+        "endChar": 35
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d563d27_3b19194c",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
         "patchSetId": 6
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a583c47f_e65ea48f",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T21:45:20Z",
+      "side": 1,
+      "message": "This ATI invocation is kinda messy since I was using it for tests but here\u0027s an example:\n\n\nhttp://shortn/_Sp2oaBSK5W\n\nIf this is too messy then I can just remove it. I believe that once we get attempts hooked up in TR then any errors will automatically be bubbled up with the text \"error in child\"",
+      "parentUuid": "8d563d27_3b19194c",
+      "range": {
+        "startLine": 205,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 0
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d976078f_5be72634",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
         "patchSetId": 6
@@ -146,6 +266,30 @@
       "writtenOn": "2024-11-04T21:31:22Z",
       "side": 1,
       "message": "make this led safe",
+      "range": {
+        "startLine": 211,
+        "startChar": 23,
+        "endLine": 211,
+        "endChar": 45
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "543b1076_1aad4d39",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T21:45:20Z",
+      "side": 1,
+      "message": "This is behind a led flag in the call. line 270 in this patchset.",
+      "parentUuid": "d976078f_5be72634",
       "range": {
         "startLine": 211,
         "startChar": 23,
@@ -181,6 +325,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6e897b9_8933a548",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T21:45:20Z",
+      "side": 1,
+      "message": "Unsure to be honest. With all of my testing I am not running AL tests so that I don\u0027t take any testing devices.",
+      "parentUuid": "733f5904_f484dedd",
+      "range": {
+        "startLine": 589,
+        "startChar": 5,
+        "endLine": 590,
+        "endChar": 37
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1faa8028_ee2c710c",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
         "patchSetId": 6
@@ -204,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6471968_027760c3",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T21:45:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1faa8028_ee2c710c",
+      "range": {
+        "startLine": 850,
+        "startChar": 2,
+        "endLine": 850,
+        "endChar": 28
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06cf1a62_d09b88fc",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
         "patchSetId": 6
@@ -215,6 +407,30 @@
       "writtenOn": "2024-11-04T21:31:22Z",
       "side": 1,
       "message": "future cl?",
+      "range": {
+        "startLine": 197,
+        "startChar": 3,
+        "endLine": 200,
+        "endChar": 23
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c8f06b_7412ad34",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-04T21:45:20Z",
+      "side": 1,
+      "message": "oops. forgot to remove. This text is now removed.",
+      "parentUuid": "06cf1a62_d09b88fc",
       "range": {
         "startLine": 197,
         "startChar": 3,
