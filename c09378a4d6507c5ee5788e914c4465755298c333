@@ -98,6 +98,30 @@
       },
       "revId": "c09378a4d6507c5ee5788e914c4465755298c333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe781fe_520ac044",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-11-04T22:41:55Z",
+      "side": 1,
+      "message": "Thanks, good catch.",
+      "parentUuid": "1770dbd7_2340c348",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "c09378a4d6507c5ee5788e914c4465755298c333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
