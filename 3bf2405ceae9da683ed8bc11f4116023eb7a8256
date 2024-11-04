@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62f63024_497661d7",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-04T21:24:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5ca24654_b3b93107",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 32
+      },
+      "revId": "3bf2405ceae9da683ed8bc11f4116023eb7a8256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b02d027_a2145d09",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "3bf2405ceae9da683ed8bc11f4116023eb7a8256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "751ae126_c3aeada7",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-04T21:24:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0b02d027_a2145d09",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 16
+      },
       "revId": "3bf2405ceae9da683ed8bc11f4116023eb7a8256",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +154,24 @@
           ]
         }
       ],
+      "revId": "3bf2405ceae9da683ed8bc11f4116023eb7a8256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b31a220_b44c3210",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-04T21:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddfb6926_dadec11d",
       "revId": "3bf2405ceae9da683ed8bc11f4116023eb7a8256",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
