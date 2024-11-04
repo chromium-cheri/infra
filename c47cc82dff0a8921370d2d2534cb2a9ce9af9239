@@ -39,6 +39,30 @@
       },
       "revId": "c47cc82dff0a8921370d2d2534cb2a9ce9af9239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29507a5_22def2da",
+        "filename": "build/packages/paris.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-11-04T23:58:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e98ea084_b9b0b41b",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 66
+      },
+      "revId": "c47cc82dff0a8921370d2d2534cb2a9ce9af9239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
