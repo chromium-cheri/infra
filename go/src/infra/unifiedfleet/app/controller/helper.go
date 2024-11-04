@@ -189,17 +189,6 @@ func GetVlanResource(vlanID string) *Resource {
 	}
 }
 
-// GetAssetResource returns a Resource with AssetEntity
-func GetAssetResource(assetID string) *Resource {
-	return &Resource{
-		Kind: registration.AssetKind,
-		ID:   assetID,
-		Entity: &registration.AssetEntity{
-			Name: assetID,
-		},
-	}
-}
-
 // GetCachingServiceResource returns a Resource with CSEntity.
 func GetCachingServiceResource(cachingServiceID string) *Resource {
 	return &Resource{

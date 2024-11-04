@@ -114,7 +114,9 @@ func ExistsACL(ctx context.Context, entities []RealmEntity, neededPerm realms.Pe
 	return existsArr, nil
 }
 
-// Put either creates or updates an entity in the datastore
+// Put either creates or updates an entity in the Datastore
+//
+// NOTE: This is intrinsically racy.
 func Put(ctx context.Context, pm proto.Message, nf NewFunc, update bool) (proto.Message, error) {
 	entity, err := nf(ctx, pm)
 	if err != nil {
@@ -217,6 +219,19 @@ func Get(ctx context.Context, pm proto.Message, nf NewFunc) (proto.Message, erro
 	return pm, nil
 }
 
+func CheckPermInRealm(ctx context.Context, neededPerm realms.Permission, realm string) error {
+	has, err := auth.HasPermission(ctx, neededPerm, realm, nil)
+	if err != nil {
+		logging.Errorf(ctx, "Failed to fetch auth permissions: %s", err)
+		return status.Errorf(codes.Internal, InternalError)
+	}
+	if !has {
+		logging.Infof(ctx, "User %s does not have permission %s in realm %s", auth.CurrentIdentity(ctx), neededPerm.String(), realm)
+		return status.Errorf(codes.PermissionDenied, "Permission denied")
+	}
+	return nil
+}
+
 // GetACL retrieves entity from the datastore and applies a realm check before
 // returning the entity to a user.
 func GetACL(ctx context.Context, pm proto.Message, nf NewRealmEntityFunc, neededPerm realms.Permission) (proto.Message, error) {
@@ -234,14 +249,8 @@ func GetACL(ctx context.Context, pm proto.Message, nf NewRealmEntityFunc, needed
 		return nil, status.Errorf(codes.Internal, InternalError)
 	}
 
-	has, err := auth.HasPermission(ctx, neededPerm, entity.GetRealm(), nil)
-	if err != nil {
-		logging.Errorf(ctx, "Failed to fetch auth permissions: %s", err)
-		return nil, status.Errorf(codes.Internal, InternalError)
-	}
-	if !has {
-		logging.Infof(ctx, "User %s does not have permission %s in realm %s", auth.CurrentIdentity(ctx), neededPerm.String(), entity.GetRealm())
-		return nil, status.Errorf(codes.PermissionDenied, "Permission denied")
+	if err := CheckPermInRealm(ctx, neededPerm, entity.GetRealm()); err != nil {
+		return nil, err
 	}
 
 	pm, perr := entity.GetProto()
@@ -296,6 +305,8 @@ func ListQueryIdPrefixSearch(ctx context.Context, entityKind string, pageSize in
 }
 
 // Delete deletes the entity from the datastore.
+//
+// NOTE: This is intrinsically racy.
 func Delete(ctx context.Context, pm proto.Message, nf NewFunc) error {
 	entity, err := nf(ctx, pm)
 	if err != nil {
