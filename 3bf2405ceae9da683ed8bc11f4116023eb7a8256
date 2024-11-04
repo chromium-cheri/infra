@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca24654_b3b93107",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-11-04T21:15:02Z",
+      "side": 1,
+      "message": "optional: store `bbInfo.GetAncestorIds()` in a var",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 32
+      },
+      "revId": "3bf2405ceae9da683ed8bc11f4116023eb7a8256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b02d027_a2145d09",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-11-04T21:15:02Z",
+      "side": 1,
+      "message": "typo: ansestorsProp",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "97a03a95_a2d67fa3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": "\t\tancestorsProp :\u003d \u0026atp.Property{Name: ancestorsPropName, Value: strings.Join(ancestors, \",\")}\n\t\taps.invocation.Properties \u003d append(aps.invocation.Properties, ancestorsProp)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3bf2405ceae9da683ed8bc11f4116023eb7a8256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddfb6926_dadec11d",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2024-11-04T21:15:02Z",
+      "side": 1,
+      "message": "nit: Dut",
+      "fixSuggestions": [
+        {
+          "fixId": "93132cfd_d2cf7f49",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+              "range": {
+                "startLine": 229,
+                "startChar": 0,
+                "endLine": 230,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tname: \"crosDutOnly\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+              "range": {
+                "startLine": 246,
+                "startChar": 0,
+                "endLine": 247,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tname: \"AndroidDutOnly\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3bf2405ceae9da683ed8bc11f4116023eb7a8256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
