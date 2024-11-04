@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d53cb65_f95ba087",
+        "filename": "go/src/infra/unifiedfleet/app/external/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-04T19:47:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "96bcdc00_cc3abaaf",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "0165361d176548002a95c9761d93ccd92f61ca5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dbd4da2_251b6010",
