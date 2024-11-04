@@ -21,7 +21,6 @@ func addCrosCftContainers(actions map[string]*Action) {
 			Conditions: []string{
 				"Is not cloudbot",
 				"Is not a partner side",
-				"Is not cloudbot",
 				"CrosToolRunner is up",
 			},
 			Dependencies: []string{

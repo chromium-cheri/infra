@@ -8,7 +8,6 @@ plans:
           conditions:
             - name: Is not cloudbot ('env_is_not_cloudbot') (RUN_ONCE)
             - name: Is not a partner side ('env_is_not_os_partner_namespace') (RUN_ONCE)
-            - name: Is not cloudbot ('env_is_not_cloudbot') (RUN_ONCE)
             - name: CrosToolRunner is up ('ctr_is_up')
           dependencies:
             - name: Stop ADB-base (Allow to fail) ('ctr_stop_adb_container')
@@ -2112,7 +2111,6 @@ plans:
         - name: Verify RPM config ('sample_pass')
           conditions:
             - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
-            - name: Not a Chrome DUT ('dut_not_in_pool')
             - name: 'RPM set state: MISSING_CONFIG (''set_rpm_state'')'
             - name: RPM config present ('device_has_rpm_info')
           dependencies:

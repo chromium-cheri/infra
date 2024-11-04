@@ -25,10 +25,6 @@ plans:
               docs:
                 - Check if the process run for partner.
                 - Detection based on usage namespace of the context.
-            - name: Is not cloudbot (RUN_ONCE)
-              exec_name: env_is_not_cloudbot
-              docs:
-                - Check that the process is not running on cloudbot.
             - name: CrosToolRunner is up
               exec_name: ctr_is_up
               docs:
@@ -15265,13 +15261,6 @@ plans:
               conditions:
                 - name: Is Chrome based (ALWAYS_RUN)
                   exec_name: cros_is_chrome_based
-                - name: Not a Chrome DUT
-                  exec_name: dut_not_in_pool
-                  exec_args:
-                    - chrome
-                    - chromium
-                  docs:
-                    - The pool cannot check RPM due to error b/373752791.
                 - name: 'RPM set state: MISSING_CONFIG'
                   exec_name: set_rpm_state
                   exec_args:
