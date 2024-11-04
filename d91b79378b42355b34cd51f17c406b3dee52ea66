@@ -424,6 +424,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68e594b_02d597ae",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-04T21:06:55Z",
+      "side": 1,
+      "message": "updating this to include all ancestors instead just like rdb",
+      "parentUuid": "bf12b06a_060f1282",
+      "revId": "d91b79378b42355b34cd51f17c406b3dee52ea66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db0dbd66_94ae1e56",
