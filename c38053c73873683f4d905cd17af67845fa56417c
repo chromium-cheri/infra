@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb140fe1_8077abec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-04T20:21:42Z",
+      "side": 1,
+      "message": "Will merge",
+      "revId": "c38053c73873683f4d905cd17af67845fa56417c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0d58b8c_f0837feb",
@@ -52,6 +69,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "273dd5fd_08f66b2f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/cros_dut_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-04T20:21:42Z",
+      "side": 1,
+      "message": "did not extracted it as that is used only for a single exec and it is planne to be changes as i learn something new from CFT components.",
+      "parentUuid": "b0d58b8c_f0837feb",
+      "range": {
+        "startLine": 35,
+        "startChar": 58,
+        "endLine": 35,
+        "endChar": 113
+      },
+      "revId": "c38053c73873683f4d905cd17af67845fa56417c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7a380b6_5375f6db",
@@ -89,6 +130,30 @@
           ]
         }
       ],
+      "revId": "c38053c73873683f4d905cd17af67845fa56417c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c62ab2_d4d3907f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/cros_dut_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-04T20:21:42Z",
+      "side": 1,
+      "message": "container name is the prefix for scope key to chare address of the container for other execs.",
+      "parentUuid": "f7a380b6_5375f6db",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 29
+      },
       "revId": "c38053c73873683f4d905cd17af67845fa56417c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
