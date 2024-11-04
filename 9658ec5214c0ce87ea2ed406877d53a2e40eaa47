@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e65b9d13_d590fa4f",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters_firestore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-04T19:04:31Z",
+      "side": 1,
+      "message": "shouldn\u0027t it be passed in?",
+      "range": {
+        "startLine": 75,
+        "startChar": 59,
+        "endLine": 75,
+        "endChar": 80
+      },
+      "revId": "9658ec5214c0ce87ea2ed406877d53a2e40eaa47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9948f06_e6d8f597",
+        "filename": "go/src/infra/cros/cmd/container_uprev/executions/build_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-04T19:04:31Z",
+      "side": 1,
+      "message": "why keep args that aren\u0027t used?",
+      "range": {
+        "startLine": 69,
+        "startChar": 26,
+        "endLine": 69,
+        "endChar": 108
+      },
+      "revId": "9658ec5214c0ce87ea2ed406877d53a2e40eaa47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77aba131_82b082f5",
+        "filename": "go/src/infra/cros/cmd/container_uprev/executions/build_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-04T19:04:31Z",
+      "side": 1,
+      "message": "do len check",
+      "range": {
+        "startLine": 124,
+        "startChar": 11,
+        "endLine": 124,
+        "endChar": 33
+      },
+      "revId": "9658ec5214c0ce87ea2ed406877d53a2e40eaa47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af066e95_db5bbf37",
         "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
         "patchSetId": 1
@@ -14,6 +83,30 @@
       "writtenOn": "2024-11-04T16:52:31Z",
       "side": 1,
       "message": "@azrahman@google.com We should figure out each container that will be called during a partner run so they can be pulled down from the partner store.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 4
+      },
+      "revId": "9658ec5214c0ce87ea2ed406877d53a2e40eaa47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83885659_26ad50bd",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-04T19:04:31Z",
+      "side": 1,
+      "message": "Ack. Let\u0027s address that in another CL.",
+      "parentUuid": "af066e95_db5bbf37",
       "range": {
         "startLine": 117,
         "startChar": 0,
