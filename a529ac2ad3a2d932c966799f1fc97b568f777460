@@ -40,6 +40,30 @@
       ],
       "revId": "a529ac2ad3a2d932c966799f1fc97b568f777460",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f0b46d5_dd9926d2",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-04T20:55:49Z",
+      "side": 0,
+      "message": "this logic can stay same as before.. read the invocation id, workUnit id directly from request and set it true if one of them is \"\"\n\nsuiteExecutionMetadataArgValue(req, \"ants_invocation_id\")\nsuiteExecutionMetadataArgValue(req, \"ants_work_unit_id\")",
+      "parentUuid": "7f6e2e03_994bf147",
+      "range": {
+        "startLine": 51,
+        "startChar": 13,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "a529ac2ad3a2d932c966799f1fc97b568f777460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
