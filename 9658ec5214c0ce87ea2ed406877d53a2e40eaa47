@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af066e95_db5bbf37",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-11-04T16:52:31Z",
+      "side": 1,
+      "message": "@azrahman@google.com We should figure out each container that will be called during a partner run so they can be pulled down from the partner store.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 4
+      },
+      "revId": "9658ec5214c0ce87ea2ed406877d53a2e40eaa47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
