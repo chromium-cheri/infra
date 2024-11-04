@@ -20,9 +20,16 @@ import (
 	repb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-	"google.golang.org/protobuf/proto"
 
 	"infra/build/kajiya/blobstore"
+)
+
+// SandboxStrategy is an enum that defines the different sandbox strategies that can be used.
+type SandboxStrategy int
+
+const (
+	Files SandboxStrategy = iota
+	OverlayFS
 )
 
 // Executor is a local executor that executes actions on the local machine.
@@ -30,24 +37,38 @@ import (
 // into a sandbox directory, executes the action in that sandbox directory, and
 // then uploads the output files and directories to the CAS after the action has finished.
 type Executor struct {
-	cas         *blobstore.ContentAddressableStorage
-	images      *ImageRepository
-	nsjailPath  string
-	sandboxBase string
-	trees       *TreeRepository
+	cas             *blobstore.ContentAddressableStorage
+	images          *ImageRepository
+	nsjailPath      string
+	sandboxBase     string
+	sandboxStrategy SandboxStrategy
+	mt              *MerkleTrees
+	trees           *TreeRepository
+	treenodes       *TreeNodes
 }
 
 // New creates a new Executor.
 // baseDir is a directory used to store temporary files required during execution, such as
 // sandbox directories.
 // cas is the ContentAddressableStorage to use for fetching and uploading blobs.
-func New(baseDir string, cas *blobstore.ContentAddressableStorage) (*Executor, error) {
+func New(baseDir string, cas *blobstore.ContentAddressableStorage, sandboxStrategy string) (*Executor, error) {
 	if baseDir == "" {
 		return nil, fmt.Errorf("baseDir must be set")
 	}
 
 	if cas == nil {
 		return nil, fmt.Errorf("cas must be set")
+	}
+
+	// Validate the sandbox strategy.
+	var sb SandboxStrategy
+	switch sandboxStrategy {
+	case "files":
+		sb = Files
+	case "overlayfs":
+		sb = OverlayFS
+	default:
+		return nil, fmt.Errorf("invalid sandbox strategy %q", sandboxStrategy)
 	}
 
 	// Create the data directory if it doesn't exist.
@@ -80,23 +101,29 @@ func New(baseDir string, cas *blobstore.ContentAddressableStorage) (*Executor, e
 	}
 
 	return &Executor{
-		cas:         cas,
-		images:      images,
-		nsjailPath:  nsjailPath,
-		sandboxBase: sandboxBase,
-		trees:       trees,
+		cas:             cas,
+		images:          images,
+		nsjailPath:      nsjailPath,
+		sandboxBase:     sandboxBase,
+		sandboxStrategy: sb,
+		mt:              &MerkleTrees{cas: cas},
+		trees:           trees,
+		treenodes:       &TreeNodes{cas: cas},
 	}, nil
 }
 
 // Execute executes the given action and returns the result.
 func (e *Executor) Execute(action *repb.Action) (*repb.ActionResult, error) {
+	// Transform the action's inputs and outputs into a more efficient tree structure.
+	inputRoot, err := e.treenodes.fromAction(action)
+
 	// Get the command from the CAS.
 	cmdDigest, err := digest.NewFromProto(action.CommandDigest)
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse command digest: %w", err)
 	}
-	cmd := &repb.Command{}
-	if err := e.cas.Proto(cmdDigest, cmd); err != nil {
+	cmd, err := e.cas.GetCommand(cmdDigest)
+	if err != nil {
 		return nil, err
 	}
 
@@ -107,26 +134,41 @@ func (e *Executor) Execute(action *repb.Action) (*repb.ActionResult, error) {
 	}
 	defer e.deleteSandbox(sandboxDir)
 
-	// Stage the input files and directories into the sandbox.
-	if err := e.trees.StageDirectory(action.InputRootDigest, sandboxDir); err != nil {
-		return nil, fmt.Errorf("failed to materialize input root: %w", err)
+	// Parse the directory digest.
+	dirDigest, err := digest.NewFromProto(action.InputRootDigest)
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse digest: %w", err)
 	}
 
-	// If a working directory was specified, verify that it exists.
-	workDir := sandboxDir
-	if cmd.WorkingDirectory != "" {
-		if !filepath.IsLocal(cmd.WorkingDirectory) {
-			return nil, fmt.Errorf("working directory %q points outside of input root", cmd.WorkingDirectory)
+	// Ensure that we have all directories required to build our sandbox.
+	if err := e.trees.EnsureDirectory(inputRoot); err != nil {
+		return nil, fmt.Errorf("failed to materialize directory: %w", err)
+	}
+
+	var fsb *FilesSandbox
+	switch e.sandboxStrategy {
+	case Files:
+		fsb = &FilesSandbox{
+			dir:      sandboxDir,
+			cas:      e.cas,
+			treeRepo: e.trees,
+			workDir:  filepath.Clean(cmd.WorkingDirectory),
 		}
-		workDir = filepath.Join(sandboxDir, cmd.WorkingDirectory)
-		if err := os.MkdirAll(workDir, 0755); err != nil {
-			return nil, fmt.Errorf("could not create working directory: %w", err)
-		}
+	default:
+		panic("invalid sandbox strategy")
+	}
+
+	// Stage the input files and directories into the sandbox.
+	rootNode, err := fsb.StageInputRoot(inputRoot)
+	if err != nil {
+		return nil, fmt.Errorf("failed to prepare input root: %w", err)
 	}
 
 	// Create the directories required by all output files and directories.
-	outputPaths, err := e.createOutputPaths(cmd, workDir)
-	if err != nil {
+	if err := rootNode.populateOutputs(cmd); err != nil {
+		return nil, err
+	}
+	if err := fsb.CreateOutputPaths(rootNode); err != nil {
 		return nil, err
 	}
 
@@ -142,85 +184,9 @@ func (e *Executor) Execute(action *repb.Action) (*repb.ActionResult, error) {
 	}
 
 	// Go through all output files and directories and upload them to the CAS.
-	for _, outputPath := range outputPaths {
-		joinedPath := filepath.Join(workDir, outputPath)
-		fi, err := os.Stat(joinedPath)
-		if err != nil {
-			if errors.Is(err, fs.ErrNotExist) {
-				// Ignore non-existing output files.
-				log.Printf("🚨 output file %q does not exist, ignoring", joinedPath)
-				continue
-			}
-			return nil, fmt.Errorf("failed to stat output path %q: %w", outputPath, err)
-		}
-		if fi.IsDir() {
-			// Upload the directory to the CAS.
-			dirs, err := e.buildMerkleTree(joinedPath)
-			if err != nil {
-				return nil, fmt.Errorf("failed to build merkle tree for %q: %w", outputPath, err)
-			}
-
-			tree := repb.Tree{
-				Root: dirs[0],
-			}
-			if len(dirs) > 1 {
-				tree.Children = dirs[1:]
-			}
-			treeBytes, err := proto.Marshal(&tree)
-			if err != nil {
-				return nil, fmt.Errorf("failed to marshal tree: %w", err)
-			}
-			d, err := e.cas.Put(treeBytes)
-			if err != nil {
-				return nil, fmt.Errorf("failed to upload tree to CAS: %w", err)
-			}
-
-			actionResult.OutputDirectories = append(actionResult.OutputDirectories, &repb.OutputDirectory{
-				Path:                  outputPath,
-				TreeDigest:            d.ToProto(),
-				IsTopologicallySorted: false,
-			})
-		} else {
-			// Upload the file to the CAS.
-			d, err := digest.NewFromFile(joinedPath)
-			if err != nil {
-				return nil, fmt.Errorf("failed to compute digest of file %q: %w", outputPath, err)
-			}
-			if err := e.cas.Adopt(d, joinedPath); err != nil {
-				return nil, fmt.Errorf("failed to upload file %q to CAS: %w", outputPath, err)
-			}
-
-			actionResult.OutputFiles = append(actionResult.OutputFiles, &repb.OutputFile{
-				Path:         outputPath,
-				Digest:       d.ToProto(),
-				IsExecutable: fi.Mode()&0111 != 0,
-			})
-		}
-	}
+	// outputFiles, outputDirs :=
 
 	return actionResult, nil
-}
-
-// createOutputPaths creates the directories required by all output files and directories.
-// It transforms and returns the list of output paths so that they're relative to our current working directory.
-func (e *Executor) createOutputPaths(cmd *repb.Command, workDir string) (outputPaths []string, err error) {
-	if cmd.OutputPaths != nil {
-		// REAPI v2.1+
-		outputPaths = cmd.OutputPaths
-	} else {
-		// REAPI v2.0 (deprecated, but required for backwards compatibility)
-		outputPaths = make([]string, 0, len(cmd.OutputFiles)+len(cmd.OutputDirectories)) //nolint:staticcheck
-		outputPaths = append(outputPaths, cmd.OutputFiles...)                            //nolint:staticcheck
-		outputPaths = append(outputPaths, cmd.OutputDirectories...)                      //nolint:staticcheck
-	}
-	for _, outputPath := range outputPaths {
-		// We need to create the parent directories of the output path, because the command
-		// may not create them itself.
-		if err := os.MkdirAll(filepath.Join(workDir, filepath.Dir(outputPath)), 0755); err != nil {
-			return nil, fmt.Errorf("failed to create parent directories for %q: %w", outputPath, err)
-		}
-	}
-	return outputPaths, nil
 }
 
 // saveStdOutErr saves stdout and stderr to the CAS and returns the updated action result.
@@ -362,64 +328,6 @@ func (e *Executor) executeCommand(sandboxDir string, action *repb.Action, cmd *r
 		StdoutRaw: stdout.Bytes(),
 		StderrRaw: stderr.Bytes(),
 	}, nil
-}
-
-// addDirectoryToTree recursively walks through the given directory and adds itself, all files and
-// subdirectories to the given Tree.
-func (e *Executor) buildMerkleTree(path string) (dirs []*repb.Directory, err error) {
-	dir := &repb.Directory{}
-
-	dirEntries, err := os.ReadDir(path)
-	if err != nil {
-		return nil, fmt.Errorf("failed to read directory: %w", err)
-	}
-
-	for _, dirEntry := range dirEntries {
-		if dirEntry.IsDir() {
-			subDirs, err := e.buildMerkleTree(filepath.Join(path, dirEntry.Name()))
-			if err != nil {
-				return nil, fmt.Errorf("failed to build merkle tree: %w", err)
-			}
-			d, err := digest.NewFromMessage(subDirs[0])
-			if err != nil {
-				return nil, fmt.Errorf("failed to get digest: %w", err)
-			}
-			dir.Directories = append(dir.Directories, &repb.DirectoryNode{
-				Name:   dirEntry.Name(),
-				Digest: d.ToProto(),
-			})
-			dirs = append(dirs, subDirs...)
-		} else {
-			d, err := digest.NewFromFile(filepath.Join(path, dirEntry.Name()))
-			if err != nil {
-				return nil, fmt.Errorf("failed to get digest: %w", err)
-			}
-			fi, err := dirEntry.Info()
-			if err != nil {
-				return nil, fmt.Errorf("failed to get file info: %w", err)
-			}
-			fileNode := &repb.FileNode{
-				Name:         dirEntry.Name(),
-				Digest:       d.ToProto(),
-				IsExecutable: fi.Mode()&0111 != 0,
-			}
-			err = e.cas.Adopt(d, filepath.Join(path, dirEntry.Name()))
-			if err != nil {
-				return nil, fmt.Errorf("failed to move file into CAS: %w", err)
-			}
-			dir.Files = append(dir.Files, fileNode)
-		}
-	}
-
-	dirBytes, err := proto.Marshal(dir)
-	if err != nil {
-		return nil, fmt.Errorf("failed to marshal directory: %w", err)
-	}
-	if _, err = e.cas.Put(dirBytes); err != nil {
-		return nil, err
-	}
-
-	return append([]*repb.Directory{dir}, dirs...), nil
 }
 
 func (e *Executor) deleteSandbox(dir string) {
