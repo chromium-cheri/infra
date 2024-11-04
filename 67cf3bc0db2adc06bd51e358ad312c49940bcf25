@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc187634_b8a3f19e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-04T21:42:41Z",
+      "side": 1,
+      "message": "LGTM for publish. Please wait on Aziz\u0027s review for check-in.",
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94eb210a_8b8e5758",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
         "patchSetId": 6
