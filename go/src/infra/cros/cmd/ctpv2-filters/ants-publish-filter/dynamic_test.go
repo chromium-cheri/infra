@@ -97,10 +97,7 @@ func TestGeneratePublishTask(t *testing.T) {
 					},
 				},
 			}
-			m := &metadata.PublishAntsMetadata{
-				AntsInvocationId: "I1234",
-				ParentWorkUnitId: "WU123",
-			}
+			m := &metadata.PublishAntsMetadata{}
 			log := log.New(os.Stdout, "test", 1)
 
 			err := GeneratePublishTask(req, m, "path", log)
@@ -123,36 +120,16 @@ func TestSkipAntsPublish(t *testing.T) {
 		wantDu   int
 	}{
 		{
-			name: "exists",
-			metadata: &metadata.PublishAntsMetadata{
-				AntsInvocationId: "I1234",
-				ParentWorkUnitId: "WU1234",
-			},
-			wantDu: 1,
+			name:     "exists",
+			metadata: &metadata.PublishAntsMetadata{},
+			wantDu:   1,
 		},
 		{
 			name: "externalPartner",
 			metadata: &metadata.PublishAntsMetadata{
-				AntsInvocationId: "I1234",
-				ParentWorkUnitId: "WU1234",
-				AccountId:        "2",
+				AccountId: "2",
 			},
 			wantDu: 0,
-		},
-		{
-			name:     "bothMissing",
-			metadata: &metadata.PublishAntsMetadata{},
-			wantDu:   0,
-		},
-		{
-			name:     "invocationMissing",
-			metadata: &metadata.PublishAntsMetadata{ParentWorkUnitId: "WU1234"},
-			wantDu:   0,
-		},
-		{
-			name:     "parentWUMissing",
-			metadata: &metadata.PublishAntsMetadata{AntsInvocationId: "I1234"},
-			wantDu:   0,
 		},
 	}
 

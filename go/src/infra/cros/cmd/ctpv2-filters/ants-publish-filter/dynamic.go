@@ -48,16 +48,6 @@ func isInternal(accountID string) bool {
 }
 
 func skipAntsPublish(metadata *metadata.PublishAntsMetadata) bool {
-	if metadata.AntsInvocationId == "" {
-		log.Printf("AntsInvocationId is not populated.")
-		return true
-	}
-
-	if metadata.ParentWorkUnitId == "" {
-		log.Printf("ParentWorkUnitId is not populated.")
-		return true
-	}
-
 	if !isInternal(metadata.AccountId) {
 		// Skip calling ants-publish for external partners.
 		log.Printf("External partner accountId(%s) found.", metadata.AccountId)
@@ -155,6 +145,14 @@ func defineDynamicDeps(antsContainerBuilder *builders.ContainerBuilder) []*api.D
 		{
 			Key:   "publishRequest.metadata.primaryExecutionInfo.dutInfo.dut",
 			Value: "device_primary.dut",
+		},
+		{
+			Key:   "publishRequest.metadata.antsInvocationId",
+			Value: "ants_invocation_id",
+		},
+		{
+			Key:   "publishRequest.metadata.parentWorkUnitId",
+			Value: "parent_work_unit_id",
 		},
 	}
 	return dynamicDeps
