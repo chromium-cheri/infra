@@ -343,6 +343,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0a7857_3c33b296",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-04T22:45:49Z",
+      "side": 1,
+      "message": "Let\u0027s do an integration test with one running real tests before pushing the changed to prod.",
+      "parentUuid": "a583c47f_e65ea48f",
+      "range": {
+        "startLine": 205,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 0
+      },
+      "revId": "67cf3bc0db2adc06bd51e358ad312c49940bcf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d976078f_5be72634",
