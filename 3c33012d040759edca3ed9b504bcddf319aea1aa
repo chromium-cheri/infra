@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c048219_04e8cada",
+        "filename": "go/src/infra/cros/recovery/config/config_env.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-04T23:17:54Z",
+      "side": 1,
+      "message": "merging as we can update it if needed.",
+      "parentUuid": "a6a6fe01_6ace4f22",
+      "revId": "3c33012d040759edca3ed9b504bcddf319aea1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6904eddf_cb3ee455",
