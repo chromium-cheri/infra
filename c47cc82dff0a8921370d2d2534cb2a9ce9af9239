@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7715775b_276d9217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-04T23:15:58Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "c47cc82dff0a8921370d2d2534cb2a9ce9af9239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e98ea084_b9b0b41b",
+        "filename": "build/packages/paris.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-04T23:15:58Z",
+      "side": 1,
+      "message": "as we try to extend it, let describe something like `CLI to run PARIS (auto-repair/deploy) tasks from local hosts to recover DUTs and peripherals.`",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 66
+      },
+      "revId": "c47cc82dff0a8921370d2d2534cb2a9ce9af9239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
