@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2763e4c6_ec6bc712",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters_firestore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-11-04T23:13:33Z",
+      "side": 1,
+      "message": "Yes, but delegated to the CL that switches between our store and the partner store.",
+      "parentUuid": "e65b9d13_d590fa4f",
+      "range": {
+        "startLine": 75,
+        "startChar": 59,
+        "endLine": 75,
+        "endChar": 80
+      },
+      "revId": "9658ec5214c0ce87ea2ed406877d53a2e40eaa47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9948f06_e6d8f597",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e35da1c7_5614e679",
+        "filename": "go/src/infra/cros/cmd/container_uprev/executions/build_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-11-04T23:13:33Z",
+      "side": 1,
+      "message": "This just overwrites a function where those args are used.",
+      "parentUuid": "a9948f06_e6d8f597",
+      "range": {
+        "startLine": 69,
+        "startChar": 26,
+        "endLine": 69,
+        "endChar": 108
+      },
+      "revId": "9658ec5214c0ce87ea2ed406877d53a2e40eaa47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77aba131_82b082f5",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-11-04T19:04:31Z",
       "side": 1,
       "message": "do len check",
+      "range": {
+        "startLine": 124,
+        "startChar": 11,
+        "endLine": 124,
+        "endChar": 33
+      },
+      "revId": "9658ec5214c0ce87ea2ed406877d53a2e40eaa47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029754b3_ab516fbb",
+        "filename": "go/src/infra/cros/cmd/container_uprev/executions/build_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-11-04T23:13:33Z",
+      "side": 1,
+      "message": "No need, upstream guarantees at least one Repository. Added comment.",
+      "parentUuid": "77aba131_82b082f5",
       "range": {
         "startLine": 124,
         "startChar": 11,
