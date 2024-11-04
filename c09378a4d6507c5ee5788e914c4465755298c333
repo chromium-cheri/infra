@@ -50,6 +50,30 @@
       ],
       "revId": "c09378a4d6507c5ee5788e914c4465755298c333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90527e3f_51dd0256",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-11-04T22:25:55Z",
+      "side": 1,
+      "message": "We still use them in our led",
+      "parentUuid": "da380edc_1db416ea",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "c09378a4d6507c5ee5788e914c4465755298c333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
