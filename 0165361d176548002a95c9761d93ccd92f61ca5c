@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d0dd827_68966353",
+        "filename": "go/src/infra/unifiedfleet/app/external/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-11-04T06:57:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27de7c72_13b29acb",
+      "range": {
+        "startLine": 45,
+        "startChar": 36,
+        "endLine": 45,
+        "endChar": 65
+      },
+      "revId": "0165361d176548002a95c9761d93ccd92f61ca5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04004827_a49d22d0",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-03T23:41:30Z",
       "side": 1,
       "message": "that is erro from line 50, maybe better return it there if detected as we do not have fallback anymore?",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "0165361d176548002a95c9761d93ccd92f61ca5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96bcdc00_cc3abaaf",
+        "filename": "go/src/infra/unifiedfleet/app/external/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-11-04T06:57:01Z",
+      "side": 1,
+      "message": "the error can be from line 58",
+      "parentUuid": "04004827_a49d22d0",
       "range": {
         "startLine": 66,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab152350_24a1b9ec",
+        "filename": "go/src/infra/unifiedfleet/app/external/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-11-04T06:57:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dbd4da2_251b6010",
+      "range": {
+        "startLine": 73,
+        "startChar": 41,
+        "endLine": 73,
+        "endChar": 70
+      },
+      "revId": "0165361d176548002a95c9761d93ccd92f61ca5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4775f3a_696ef48e",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-11-03T23:41:30Z",
       "side": 1,
       "message": "if not mistake the changes in the function need to be applied to address removed fallback\n```\nufsResultsArr, err :\u003d configuration.DeviceConfigsExistACL(ctx, cfgIDs)\nif err !\u003d nil{\n\treturn nil, err\n}\nfor i, r :\u003d range ufsResultsArr {\n\tif !r {\n\t\terrors.Reason(\"device config ID %v not found in UFS. Please check if this ID exist in go/cros_device_configs\", cfgIDs[i])\n\t}\n}\nreturn ufsResultsArr, nil\n```",
+      "range": {
+        "startLine": 88,
+        "startChar": 23,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "0165361d176548002a95c9761d93ccd92f61ca5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e9f0ead_1c60c86e",
+        "filename": "go/src/infra/unifiedfleet/app/external/device_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-11-04T06:57:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4775f3a_696ef48e",
       "range": {
         "startLine": 88,
         "startChar": 23,
