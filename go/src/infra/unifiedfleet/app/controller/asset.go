@@ -27,6 +27,8 @@ import (
 )
 
 // AssetRegistration registers the given asset to the datastore after validation
+//
+// this is racy
 func AssetRegistration(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, error) {
 
 	hc := &HistoryClient{}
@@ -341,6 +343,7 @@ func deleteMachineHelper(ctx context.Context, id string) error {
 	return hc.SaveChangeEvents(ctx)
 }
 
+// why doesn't this function live in registration.AssetEntity?
 func validateUpdateAsset(ctx context.Context, oldAsset *ufspb.Asset, asset *ufspb.Asset, mask *field_mask.FieldMask) error {
 	if err := util.CheckPermission(ctx, util.RegistrationsUpdate, oldAsset.GetRealm()); err != nil {
 		return err
@@ -358,6 +361,9 @@ func validateUpdateAsset(ctx context.Context, oldAsset *ufspb.Asset, asset *ufsp
 	return validateAssetUpdateMask(ctx, asset, mask)
 }
 
+// why doesn't this function live in registration.AssetEntity?
+//
+// this is racy if followed by a put
 func validateAssetRegistration(ctx context.Context, asset *ufspb.Asset) error {
 	if err := util.CheckPermission(ctx, util.RegistrationsCreate, asset.GetRealm()); err != nil {
 		return err
@@ -367,12 +373,15 @@ func validateAssetRegistration(ctx context.Context, asset *ufspb.Asset) error {
 	}
 	var errMsg strings.Builder
 	errMsg.WriteString("validateAsset - ")
-	if err := ResourceExist(ctx, []*Resource{GetAssetResource(asset.GetName())}, &errMsg); err == nil {
+	exists, err := registration.AssetExists(ctx, asset.GetName())
+	// TODO: handle err separately
+	if exists || err != nil {
 		return status.Errorf(codes.FailedPrecondition, "validateAssetRegistration - Asset %s exists, cannot create another", asset.GetName())
 	}
 	return nil
 }
 
+// why doesn't this function live in registration.AssetEntity?
 func validateAsset(ctx context.Context, asset *ufspb.Asset) error {
 	if asset.GetName() == "" {
 		return status.Error(codes.InvalidArgument, "validateAsset - Missing name")
@@ -479,6 +488,7 @@ func validateDeleteAsset(ctx context.Context, asset *ufspb.Asset) error {
 	return nil
 }
 
+// this is racy if used outside transaction
 func validateRenameAsset(ctx context.Context, asset *ufspb.Asset, newName string) error {
 	// Check permission
 	if err := util.CheckPermission(ctx, util.RegistrationsCreate, asset.GetRealm()); err != nil {
@@ -488,7 +498,8 @@ func validateRenameAsset(ctx context.Context, asset *ufspb.Asset, newName string
 		return err
 	}
 	// Ensure that the asset with newName doesn't exist
-	if err := resourceAlreadyExists(ctx, []*Resource{GetAssetResource(newName)}, nil); err != nil {
+	exists, err := registration.AssetExists(ctx, newName)
+	if exists || err != nil {
 		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("Failed to rename %s. %s already exists", asset.GetName(), newName))
 	}
 	return nil
