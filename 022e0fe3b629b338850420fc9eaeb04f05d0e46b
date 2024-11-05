@@ -74,6 +74,24 @@
       ],
       "revId": "022e0fe3b629b338850420fc9eaeb04f05d0e46b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d26bc4_95685da5",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-11-05T17:43:22Z",
+      "side": 1,
+      "message": "In the bug, Aziz says that this code is only called for ATP runs, so no need to verify that",
+      "parentUuid": "619abfec_0f3583df",
+      "revId": "022e0fe3b629b338850420fc9eaeb04f05d0e46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
