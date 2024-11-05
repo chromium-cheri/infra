@@ -272,6 +272,15 @@ func defaultConfiguration(tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config
 		default:
 			return nil, errors.Reason("Setup type: %q is not supported for task: %q!", ds, tn).Err()
 		}
+	case buildbucket.Audit:
+		switch ds {
+		case tlw.DUTSetupType_CROS, tlw.DUTSetupType_CROS_BROWSER:
+			return config.CrosAuditConfig(), nil
+		case tlw.DUTSetupType_CROSVM:
+			return config.CrosVMSuccessConfig(), nil
+		default:
+			return nil, errors.Reason("setup type: %q is not supported for task: %q!", ds, tn).Err()
+		}
 	case buildbucket.AuditRPM:
 		switch ds {
 		case tlw.DUTSetupType_CROS, tlw.DUTSetupType_CROS_BROWSER:

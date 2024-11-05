@@ -468,6 +468,7 @@ func internalRun(ctx context.Context, in *lab.LabpackInput, metrics metrics.Metr
 
 // Mapping of all supported tasks.
 var supportedTasks = map[string]buildbucket.TaskName{
+	string(buildbucket.Audit):        buildbucket.Audit,
 	string(buildbucket.AuditRPM):     buildbucket.AuditRPM,
 	string(buildbucket.AuditStorage): buildbucket.AuditStorage,
 	string(buildbucket.AuditUSB):     buildbucket.AuditUSB,
