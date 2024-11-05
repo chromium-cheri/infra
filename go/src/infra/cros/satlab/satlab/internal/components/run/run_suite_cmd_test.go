@@ -95,6 +95,54 @@ func TestValidateArgs(t *testing.T) {
 			},
 		},
 		{
+			&run{ // android test not with -suite
+				runFlags: runFlags{
+					test:        "rlz_CheckPing.should_send_rlz_ping_missing",
+					board:       "zork",
+					model:       "gumboz",
+					milestone:   "111",
+					build:       "15329.6.0",
+					satlabId:    "satlab-0wgatfqi21118003",
+					pool:        "pool",
+					harness:     "tast",
+					dynamicTrv2: true,
+					android:     true,
+					cft:         true},
+			},
+		},
+		{
+			&run{ // android test without DynamicTRv2
+				runFlags: runFlags{
+					suite:       "tradefed.cft.should_send_rlz_ping_missing",
+					board:       "zork",
+					model:       "gumboz",
+					milestone:   "111",
+					build:       "15329.6.0",
+					satlabId:    "satlab-0wgatfqi21118003",
+					pool:        "pool",
+					harness:     "tast",
+					android:     true,
+					dynamicTrv2: false,
+					cft:         true},
+			},
+		},
+		{
+			&run{ // android test without cft
+				runFlags: runFlags{
+					suite:       "tradefed.cft.should_send_rlz_ping_missing",
+					board:       "zork",
+					model:       "gumboz",
+					milestone:   "111",
+					build:       "15329.6.0",
+					satlabId:    "satlab-0wgatfqi21118003",
+					pool:        "pool",
+					harness:     "tast",
+					android:     true,
+					dynamicTrv2: true,
+					cft:         false},
+			},
+		},
+		{
 			&run{ // tagIncludes not with -suite
 				runFlags: runFlags{
 					test:        "rlz_CheckPing.should_send_rlz_ping_missing",

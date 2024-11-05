@@ -62,6 +62,7 @@ type Run struct {
 	Harness       string
 	TestArgs      string
 	SatlabId      string
+	Android       bool
 	CFT           bool
 	// TRV2 determines whether we will use Test Runner V2
 	TRV2             bool
@@ -297,6 +298,33 @@ func (c *Run) userDefinedFilters() []*api.CTPFilter {
 			},
 		})
 	}
+	if c.Android {
+		userDefinedFilters = append(userDefinedFilters, &api.CTPFilter{
+			ContainerInfo: &api.ContainerInfo{
+				Container: &buildapi.ContainerImageInfo{
+					Name: "al-provision-filter",
+				},
+			},
+		}, &api.CTPFilter{
+			ContainerInfo: &api.ContainerInfo{
+				Container: &buildapi.ContainerImageInfo{
+					Name: "foil-filter",
+				},
+			},
+		}, &api.CTPFilter{
+			ContainerInfo: &api.ContainerInfo{
+				Container: &buildapi.ContainerImageInfo{
+					Name: "test-finder",
+				},
+			},
+		}, &api.CTPFilter{
+			ContainerInfo: &api.ContainerInfo{
+				Container: &buildapi.ContainerImageInfo{
+					Name: "ants-publish-filter",
+				},
+			},
+		})
+	}
 	return userDefinedFilters
 }
 
@@ -366,6 +394,7 @@ func (c *Run) createTestPlan() (*satlabrpcserver.CftMixTestplan, error) {
 	var tp *test_platform.Request_TestPlan
 
 	if c.Suite != "" {
+		c.adaptSuiteName()
 		tp = builder.TestPlanForSuites([]string{c.Suite})
 		if len(c.TagIncludes) > 0 || len(c.TagExcludes) > 0 || len(c.TestNameIncludes) > 0 || len(c.TestNameExcludes) > 0 {
 			tp.TagCriteria = &api.TestSuite_TestCaseTagCriteria{
@@ -563,4 +592,12 @@ func (c *Run) readMixedTestPlan(path string) (*satlabrpcserver.CftMixTestplan, e
 		return nil, fmt.Errorf("readMixedTestPlan: %s is not a mixed testplan", path)
 	}
 	return mixedTestPlan, nil
+}
+
+// adaptSuiteName ensures that suite has correct name for android test.
+func (c *Run) adaptSuiteName() {
+	androidPrefix := "AL."
+	if !strings.HasPrefix(c.Suite, androidPrefix) && c.Android {
+		c.Suite = androidPrefix + c.Suite
+	}
 }
