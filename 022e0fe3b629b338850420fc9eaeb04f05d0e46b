@@ -92,6 +92,24 @@
       "parentUuid": "619abfec_0f3583df",
       "revId": "022e0fe3b629b338850420fc9eaeb04f05d0e46b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "141699c1_af1bb257",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-11-05T18:19:41Z",
+      "side": 1,
+      "message": "I see it\u0027s being called from constructCtpReqFromEncodedTestJobMsg which is only for AL run. Method naming combined with filename in which it\u0027s placed makes it little less apparent.",
+      "parentUuid": "65d26bc4_95685da5",
+      "revId": "022e0fe3b629b338850420fc9eaeb04f05d0e46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
