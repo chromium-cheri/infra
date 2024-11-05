@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47edc177_1e8e0481",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-05T01:03:23Z",
+      "side": 1,
+      "message": "This will update files in local git repo. We want to be able to disable the behavior because 1. to be compatible with existing implementation before we finished migration. 2. it\u0027s annoying during local testing.\n\nWe always use latest pkgbuild for 3pp recipe so we don\u0027t want to introduce behavior change in this CL. Default behavior can be switched later.",
+      "parentUuid": "342bfb3e_775cb434",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fae697f_725c8999",
         "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
         "patchSetId": 34
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-03T08:37:09Z",
       "side": 1,
       "message": "it\u0027s not obvious to me that these should be entwined - could upload not pick up from the on-disk built state?",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "710fe7dc_be0b5d56",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-05T01:03:23Z",
+      "side": 1,
+      "message": "hmmm, we don\u0027t seperate build with generating derivations which is required for picking up built state. If the packages are on-disk they won\u0027t be built again.",
+      "parentUuid": "6fae697f_725c8999",
       "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "280f7687_68f5693f",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-05T01:03:23Z",
+      "side": 1,
+      "message": "As mentions in the comment above this line:\n\n```\n// Only skip a package if it\u0027s directly unavailable without checking\n// inner errors.\n```\n\nThat\u0027s the reason `\u003d\u003d` is used instead of `errors.Is`. Do you have any better idea?",
+      "parentUuid": "0a2f894a_fa6b355f",
+      "range": {
+        "startLine": 110,
+        "startChar": 11,
+        "endLine": 110,
+        "endChar": 12
+      },
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39b2d353_6dffe026",
         "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
         "patchSetId": 34
@@ -88,6 +148,24 @@
       "writtenOn": "2024-11-03T08:37:09Z",
       "side": 1,
       "message": "this could probably be spammy... maybe this should be debug?",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52130397_112c10cf",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-05T01:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39b2d353_6dffe026",
       "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +189,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f184ee5_a359e875",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-05T01:03:23Z",
+      "side": 1,
+      "message": "I have no idea - maybe add sso support later when needed?",
+      "parentUuid": "a9b55bf7_2ff7b8dc",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "236566df_ad03e757",
         "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
         "patchSetId": 34
@@ -122,6 +218,24 @@
       "writtenOn": "2024-11-03T08:37:09Z",
       "side": 1,
       "message": "Does this mean that parsing can end up making a network call? That would be really counter-intuitive.",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c413c878_12d65391",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-05T01:03:23Z",
+      "side": 1,
+      "message": "Forgot to update the comment. Yes it\u0027s counter-intuitive and why we have this CL. Now versions are passed through `info *source.SourceInfo`.",
+      "parentUuid": "236566df_ad03e757",
       "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +253,30 @@
       "writtenOn": "2024-11-03T08:37:09Z",
       "side": 1,
       "message": "why not just remove this in the switch statement for Git below to reduce conditionality here?",
+      "range": {
+        "startLine": 85,
+        "startChar": 30,
+        "endLine": 85,
+        "endChar": 51
+      },
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dce091a_4063983d",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-05T01:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be116d74_85c34fbe",
       "range": {
         "startLine": 85,
         "startChar": 30,
@@ -172,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f8b0776_da423e57",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-05T01:03:23Z",
+      "side": 1,
+      "message": "Name is a string slice. It\u0027s actually \"Names\" or \"Cmd\" :/",
+      "parentUuid": "39f7f039_643db486",
+      "range": {
+        "startLine": 140,
+        "startChar": 18,
+        "endLine": 140,
+        "endChar": 42
+      },
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "511f52fb_679a3b3f",
@@ -185,6 +347,24 @@
       "writtenOn": "2024-11-03T08:37:09Z",
       "side": 1,
       "message": "does this need to be sorted?",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f8225e_08191a54",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-05T01:03:23Z",
+      "side": 1,
+      "message": "It\u0027s sorted: https://pkg.go.dev/os#ReadDir",
+      "parentUuid": "511f52fb_679a3b3f",
       "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +386,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f79aefe4_c6e39e9d",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source/resolver.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-05T01:03:23Z",
+      "side": 1,
+      "message": "Maybe...though the code is copied from 3pp recipe for consistency during migration.",
+      "parentUuid": "45b5b284_6299c1f7",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27042689_bb5b7502",
@@ -219,6 +417,24 @@
       "writtenOn": "2024-11-03T08:37:09Z",
       "side": 1,
       "message": "fyi https://pkg.go.dev/os#ReadFile ?",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e18ca9d4_26625236",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source/source.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-05T01:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27042689_bb5b7502",
       "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -248,6 +464,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e421b68d_1c221b0a",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source/source.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-05T01:03:23Z",
+      "side": 1,
+      "message": "json.Indent is recommended (at least for google3 I guess) as the workaround for storing generated output.\n\n\u003e maps which can be randomly sorted\n\ngolang\u0027s json promised the keys in map would be sorted. Since protojson is using the library under the hood I would assume they will also be sorted: https://github.com/protocolbuffers/protobuf-go/blob/v1.35.1/encoding/protojson/encode.go#L152.",
+      "parentUuid": "bfbbe665_55e23836",
+      "range": {
+        "startLine": 92,
+        "startChar": 18,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6567e612_e3586084",
         "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source/source.go",
         "patchSetId": 34
@@ -259,6 +499,24 @@
       "writtenOn": "2024-11-03T08:37:09Z",
       "side": 1,
       "message": "fyi https://pkg.go.dev/os#WriteFile",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "542a448b_23a1335f",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source/source.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-05T01:03:23Z",
+      "side": 1,
+      "message": "Thanks :) That\u0027s convenient.",
+      "parentUuid": "6567e612_e3586084",
       "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
