@@ -69,6 +69,7 @@ func (c *run) innerRun(a subcommands.Application, positionalArgs []string, env s
 		Harness:          c.harness,
 		TestArgs:         c.testArgs,
 		SatlabId:         c.satlabId,
+		Android:          c.android,
 		CFT:              c.cft,
 		TRV2:             c.trv2,
 		DynamicTRV2:      c.dynamicTrv2,
@@ -110,6 +111,15 @@ func (c *run) validateArgs() error {
 	}
 	if !c.cft && c.dynamicTrv2 {
 		return errors.Reason("-cft is required for dynamic test runner v2").Err()
+	}
+	if !c.cft && c.android {
+		return errors.Reason("-cft is required for android test").Err()
+	}
+	if !c.dynamicTrv2 && c.android {
+		return errors.Reason("-dynamic-trv2 is required for android test").Err()
+	}
+	if c.suite == "" && c.android {
+		return errors.Reason("android test can run only with -suite").Err()
 	}
 	if c.suite == "" && (len(c.tagIncludes) > 0 || len(c.tagExcludes) > 0 || len(c.testNameIncludes) > 0 || len(c.testNameExcludes) > 0) {
 		return errors.Reason("-tags-includes/-tags-excludes/-test-name-includes/-test-name-excludes can run only with -suite").Err()
