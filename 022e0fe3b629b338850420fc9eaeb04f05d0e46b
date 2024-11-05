@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619abfec_0f3583df",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-11-05T17:40:48Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be set only for AL flow",
+      "fixSuggestions": [
+        {
+          "fixId": "5897d8b7_52aa68d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "\t\"infra/cros/cmd/common_lib/api_version\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "\tDddTrackerMap           map[string]api_version.DddTracker\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "\t\tsk.DddTrackerMap \u003d cmd.DddTrackerMap.GetDddTrackerMap()\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "\tv2RequestMap, requestChainMap, dddTrackerMap :\u003d common_builders.NewCTPV2FromV1(ctx, cmd.CtpV1Requests, cmd.BuildState, cmd.AlStateInfo).BuildRequest()\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+              "range": {
+                "startLine": 490,
+                "startChar": 0,
+                "endLine": 492,
+                "endChar": 0
+              },
+              "replacement": "\t\tScheduler: api.SchedulerInfo_SCHEDULER_SKYLAB,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "022e0fe3b629b338850420fc9eaeb04f05d0e46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
