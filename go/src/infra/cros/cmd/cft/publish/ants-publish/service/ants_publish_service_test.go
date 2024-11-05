@@ -6,9 +6,11 @@
 package service
 
 import (
+	"context"
 	"slices"
 	"testing"
 
+	"google.golang.org/api/googleapi"
 	"google.golang.org/protobuf/testing/protocmp"
 	"google.golang.org/protobuf/types/known/anypb"
 
@@ -515,6 +517,76 @@ func TestResultEntries(t *testing.T) {
 			tc.wantResult.Timing = &ab_prod.Timing{}
 			if diff := cmp.Diff(gotEntries[0].TestResult, tc.wantResult, protocmp.Transform()); diff != "" {
 				t.Errorf("%s", diff)
+			}
+		})
+	}
+}
+
+func TestUploadResults(t *testing.T) {
+	ctx := context.Background()
+	invID := "I123"
+	okResp := &ab_prod.TestResultBatchInsertResponse{ServerResponse: googleapi.ServerResponse{HTTPStatusCode: 200}}
+
+	mockCtl := gomock.NewController(t)
+	defer mockCtl.Finish()
+
+	mockTRService := mock_androidapi.NewMockTestResultService(mockCtl)
+	aps := &AntsPublishService{
+		metadata: &metadata.PublishAntsMetadata{AntsInvocationId: invID},
+		service:  &androidlib.Service{TestResultService: mockTRService},
+	}
+	testCases := []struct {
+		name         string
+		entries      []*ab_prod.BatchInsertEntry
+		chunkSize    int
+		expectations func()
+	}{
+		{
+			name: "evenChunks",
+			entries: []*ab_prod.BatchInsertEntry{
+				{TestResult: &ab_prod.TestResult{AttemptNumber: 1}},
+				{TestResult: &ab_prod.TestResult{AttemptNumber: 2}},
+			},
+			chunkSize: 1,
+			expectations: func() {
+				mockTRService.EXPECT().BatchInsert(ctx, invID, gomock.Any()).Return(okResp, nil).Times(2)
+			},
+		},
+		{
+			name: "oddChunks",
+			entries: []*ab_prod.BatchInsertEntry{
+				{TestResult: &ab_prod.TestResult{AttemptNumber: 1}},
+				{TestResult: &ab_prod.TestResult{AttemptNumber: 2}},
+				{TestResult: &ab_prod.TestResult{AttemptNumber: 3}},
+			},
+			chunkSize: 2,
+			expectations: func() {
+				mockTRService.EXPECT().BatchInsert(ctx, invID, gomock.Any()).Return(okResp, nil).Times(2)
+			},
+		},
+		{
+			name: "noChunks",
+			entries: []*ab_prod.BatchInsertEntry{
+				{TestResult: &ab_prod.TestResult{AttemptNumber: 1}},
+				{TestResult: &ab_prod.TestResult{AttemptNumber: 2}},
+				{TestResult: &ab_prod.TestResult{AttemptNumber: 3}},
+			},
+			chunkSize: 5,
+			expectations: func() {
+				mockTRService.EXPECT().BatchInsert(ctx, invID, gomock.Any()).Return(okResp, nil).Times(1)
+			},
+		},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			if tc.expectations != nil {
+				tc.expectations()
+			}
+
+			err := aps.uploadResults(ctx, tc.entries, tc.chunkSize)
+			if err != nil {
+				t.Errorf("Unexpected error for uploadResults(): %q", err)
 			}
 		})
 	}
