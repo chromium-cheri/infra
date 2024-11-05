@@ -211,7 +211,7 @@ func (depsGCC) scandeps(ctx context.Context, b *Builder, step *Step) ([]string, 
 			Sysroots:   params.Sysroots,
 			Timeout:    step.cmd.Timeout,
 		}
-		if experiments.Enabled("no-fallback", "no-fallback has longer timeout for scandeps") {
+		if experiments.Enabled("no-fallback", "no-fallback has longer timeout for scandeps") || b.hashFS.OnCog() {
 			req.Timeout = 2 * req.Timeout
 		}
 		if log.V(1) {
