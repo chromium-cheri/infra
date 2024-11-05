@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9e76fb_6cfd7c15",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-11-05T05:55:25Z",
+      "side": 1,
+      "message": "Why do we add this to this condition, instead of adding a new `if` below like for the other three cases above?",
+      "range": {
+        "startLine": 55,
+        "startChar": 79,
+        "endLine": 55,
+        "endChar": 101
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4008f466_0e916384",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/deps.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "\tif experiments.Enabled(\"no-fast-deps\", \"disable fast-deps and force scandeps\") {\n\t\treturn nil, errors.New(\"no fast-deps (SISO_EXPERIMENTS)\")\n\t}\n\tif b.hashFS.OnCog() {\n\t\treturn nil, errors.New(\"no fast-deps (on cog)\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7cceb795066dce0035c74f5465ce0ca269d95b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db50b59c_d7b888bf",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-11-05T05:55:25Z",
+      "side": 1,
+      "message": "This check is duplicated in four places now - is there a good way to extract it into something like a `localFallbackEnabled` function that we can call?",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 106
+      },
+      "revId": "7cceb795066dce0035c74f5465ce0ca269d95b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
