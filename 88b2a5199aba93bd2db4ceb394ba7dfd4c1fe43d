@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b620f4e5_6aa585d9",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-05T23:38:16Z",
+      "side": 1,
+      "message": "b \u003d\u003d nil \u0026\u0026 input \u003d\u003d nil",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 12
+      },
+      "revId": "88b2a5199aba93bd2db4ceb394ba7dfd4c1fe43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
