@@ -175,6 +175,18 @@ var dutPlansCases = []struct {
 		false,
 	},
 	{
+		"chromeos audit",
+		tlw.DUTSetupType_CROS,
+		buildbucket.Audit,
+		[]string{
+			config.PlanCrOSBase,
+			config.PlanServo,
+			config.PlanCrOSAudit,
+			config.PlanClosing,
+		},
+		true,
+	},
+	{
 		"chromeos audit RPM",
 		tlw.DUTSetupType_CROS,
 		buildbucket.AuditRPM,

@@ -42,6 +42,12 @@ var configTreeChangesCases = []struct {
 		"cros_deploy",
 	},
 	{
+		"CROS Audit",
+		tlw.DUTSetupType_CROS,
+		buildbucket.Audit,
+		"cros_audit",
+	},
+	{
 		"CROS Audit RPM",
 		tlw.DUTSetupType_CROS,
 		buildbucket.AuditRPM,
