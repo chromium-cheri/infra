@@ -130,7 +130,7 @@ luci.builder.defaults.execution_timeout.set(30 * time.minute)
 luci.task_backend(
     name = "swarming_task_backend_dev",
     target = "swarming://chromium-swarm-dev",
-    config = {"bot_ping_tolerance": 120},
+    config = {"bot_ping_tolerance": 1200},
 )
 
 luci.builder.defaults.backend_alt.set("swarming_task_backend_dev")
