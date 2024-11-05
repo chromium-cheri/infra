@@ -16,6 +16,29 @@
       "message": "led test:\nhttp://ci.chromium.org/b/8732075547364139745/infra\n\nrelevant logs:\nhttps://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8732075547364139745/+/u/ctpv2_sub-build__async_/u/step/62/log/1",
       "revId": "58bfcee2250dd22b438eb7f01bac9aeceb8e6ce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb7bd649_7f74d26b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-05T22:41:53Z",
+      "side": 1,
+      "message": "we don\u0027t need both.. but let\u0027s keep it .. could be useful for dashboard/queries.\n\nnit: change parent_work_unit_id to atp_work_unit_id",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 5
+      },
+      "revId": "58bfcee2250dd22b438eb7f01bac9aeceb8e6ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
