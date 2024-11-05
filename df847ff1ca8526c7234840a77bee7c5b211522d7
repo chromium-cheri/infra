@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b2d8800_278794bf",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-11-05T09:32:13Z",
+      "side": 1,
+      "message": "https://go.dev/doc/effective_go#Getters\n\n\"Get\" prefix should be omitted.",
+      "range": {
+        "startLine": 367,
+        "startChar": 14,
+        "endLine": 367,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d14114fc_5bf7e255",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 226,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tTagCriteria:            c.tagCriteria(tp),\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 366,
+                "startChar": 0,
+                "endLine": 368,
+                "endChar": 0
+              },
+              "replacement": "// tagCriteria get `TagCriteria` including `TagIncludes`, `TagExcludes`, `TestNameIncludes`, and `TestNameExcludes`.\nfunc (c *Run) tagCriteria(tp *test_platform.Request_TestPlan) *api.TestSuite_TestCaseTagCriteria {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 417,
+                "startChar": 0,
+                "endLine": 418,
+                "endChar": 0
+              },
+              "replacement": "\t\ttp.TagCriteria \u003d c.tagCriteria(tp)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "df847ff1ca8526c7234840a77bee7c5b211522d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
