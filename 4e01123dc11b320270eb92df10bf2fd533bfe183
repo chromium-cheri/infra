@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce95750c_b0d77c9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-11-05T21:04:33Z",
+      "side": 1,
+      "message": "@seewaifu@google.com CC to let you know that servo-nexus has been moved to infra/infra due to a host of issues. Any changes should be duplicated here while we remove the old code source.",
+      "revId": "4e01123dc11b320270eb92df10bf2fd533bfe183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
