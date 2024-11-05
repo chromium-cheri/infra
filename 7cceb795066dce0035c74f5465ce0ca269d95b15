@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46b266a_0a8b8dd0",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-05T08:24:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f9e76fb_6cfd7c15",
+      "range": {
+        "startLine": 55,
+        "startChar": 79,
+        "endLine": 55,
+        "endChar": 101
+      },
+      "revId": "7cceb795066dce0035c74f5465ce0ca269d95b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db50b59c_d7b888bf",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-11-05T05:55:25Z",
       "side": 1,
       "message": "This check is duplicated in four places now - is there a good way to extract it into something like a `localFallbackEnabled` function that we can call?",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 106
+      },
+      "revId": "7cceb795066dce0035c74f5465ce0ca269d95b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e54ad1c_0132b54c",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-05T08:24:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db50b59c_d7b888bf",
       "range": {
         "startLine": 214,
         "startChar": 5,
