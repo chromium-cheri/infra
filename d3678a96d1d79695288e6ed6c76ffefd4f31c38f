@@ -46,6 +46,30 @@
       },
       "revId": "d3678a96d1d79695288e6ed6c76ffefd4f31c38f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "138dfb6b_ed185ede",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-06T22:55:35Z",
+      "side": 1,
+      "message": "oh.. didn\u0027t notice that it was filter... thanks for pointing that out.",
+      "parentUuid": "dd2f1267_a63b0ada",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 2
+      },
+      "revId": "d3678a96d1d79695288e6ed6c76ffefd4f31c38f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
