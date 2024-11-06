@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b74e37_c37612b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-11-06T22:06:53Z",
+      "side": 1,
+      "message": "Tested locally, action still will not run since config currently [skips starfish setups](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/recovery/config/config_cros_repair.go;l\u003d1924), will also test with mallet + a custom config before landing config changes.",
+      "parentUuid": "ac95a3e1_32a22416",
+      "revId": "c733ea90a2c5c15d5d82a5081386de65522f83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad4d4dd1_bc154b42",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-06T18:03:14Z",
       "side": 1,
       "message": "nits: i think when you try to eject you can ignore error as if one of them fail then other may not ejected. also you can use MultiError to collect errors before return it.",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "c733ea90a2c5c15d5d82a5081386de65522f83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bebeba36_7497cc66",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish/device.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-11-06T22:06:53Z",
+      "side": 1,
+      "message": "We only eject once at the very end as an optional clean up since we don\u0027t need a separate eject when switching SIMs since the hardware will handle it.\n\nBut yeah if the eject fails the error is just logged in L118. If we fail to switch to a SIM slot then there\u0027s no benefit in trying the other slots since it\u0027s probably a HW issue with the starfish module.",
+      "parentUuid": "ad4d4dd1_bc154b42",
       "range": {
         "startLine": 57,
         "startChar": 2,
