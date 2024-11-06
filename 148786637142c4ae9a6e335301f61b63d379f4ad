@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure this is a good idea long term. This file is mostly for stuff used by common development workflows (like binaries used in \"go generate\" calls).\n\nI don\u0027t like it because it adds unnecessary stuff to our transitive dependencies. This matters because they slow down builds and increase maintenance cost (more deps \u003d\u003e more bugs from the vulnerability detector, also more headache updating dependencies).\n\nFor stuff like delve that will be used ~\u003d by one person, just install it manually on your machine via \"go install github.com/go-delve/delve/cmd/dlv@latest\".\n\nFor the same reason, I think we should remove `jq` from here.",
       "revId": "148786637142c4ae9a6e335301f61b63d379f4ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "092eda49_71c184ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-06T23:17:14Z",
+      "side": 1,
+      "message": "We should have a more general discussion in the 🪿 squad about what tooling we want to officially bless as the dev tooling, but this came out of a discussion between Robbie, Anushruth, Bryan and me. Right now I rarely use dlv but Robbie uses it a lot and we probably *should* use it more. However, that\u0027s a change in developer habits and if we want to do that we need to make the on-ramp to getting the tooling as simple as possible.\n\nIn my opinion we should have a curated list of dev dependencies somewhere that makes it fairly painless to install them, but I\u0027m open to discussing where that should be and what form it should take, especially if it negatively impacts CQ.",
+      "parentUuid": "6368f2e7_135f7fba",
+      "revId": "148786637142c4ae9a6e335301f61b63d379f4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
