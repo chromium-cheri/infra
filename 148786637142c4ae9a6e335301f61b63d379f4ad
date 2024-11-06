@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6368f2e7_135f7fba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-06T21:28:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is a good idea long term. This file is mostly for stuff used by common development workflows (like binaries used in \"go generate\" calls).\n\nI don\u0027t like it because it adds unnecessary stuff to our transitive dependencies. This matters because they slow down builds and increase maintenance cost (more deps \u003d\u003e more bugs from the vulnerability detector, also more headache updating dependencies).\n\nFor stuff like delve that will be used ~\u003d by one person, just install it manually on your machine via \"go install github.com/go-delve/delve/cmd/dlv@latest\".\n\nFor the same reason, I think we should remove `jq` from here.",
+      "revId": "148786637142c4ae9a6e335301f61b63d379f4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
