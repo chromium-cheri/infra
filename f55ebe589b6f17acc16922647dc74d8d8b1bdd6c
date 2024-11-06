@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd7658dd_a38d425c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-06T09:18:51Z",
+      "side": 1,
+      "message": "step !\u003d nil, but step.cmd may be nil and just checking step.cmd could be racy...",
+      "parentUuid": "04bb6307_950501e1",
+      "revId": "f55ebe589b6f17acc16922647dc74d8d8b1bdd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecd1bedf_49304b7b",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad07b6e_748a7b07",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-06T09:18:51Z",
+      "side": 1,
+      "message": "ah yeah.",
+      "parentUuid": "ecd1bedf_49304b7b",
+      "range": {
+        "startLine": 223,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 46
+      },
+      "revId": "f55ebe589b6f17acc16922647dc74d8d8b1bdd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e50a79bd_982c3f6c",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-11-06T09:05:03Z",
       "side": 1,
       "message": "I think `outputResult !\u003d \"\"` already implies `strings.HasPrefix(s, progressPrefixFinish) \u0026\u0026 step !\u003d nil`, because we check that before setting `outputResult`. Should we simplify the condition here?\n```suggestion\n\t\t} else if outputResult !\u003d \"\" {\n```",
+      "range": {
+        "startLine": 229,
+        "startChar": 12,
+        "endLine": 229,
+        "endChar": 69
+      },
+      "revId": "f55ebe589b6f17acc16922647dc74d8d8b1bdd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c6186b_23a1c48c",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-06T09:18:51Z",
+      "side": 1,
+      "message": "ah, outputResult check here is unnecessary to show finish status even if outputResult is empty.",
+      "parentUuid": "e50a79bd_982c3f6c",
       "range": {
         "startLine": 229,
         "startChar": 12,
@@ -101,6 +167,30 @@
           ]
         }
       ],
+      "revId": "f55ebe589b6f17acc16922647dc74d8d8b1bdd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e723d03_2d3e15b4",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-06T09:18:51Z",
+      "side": 1,
+      "message": "outputResult check needed here.",
+      "parentUuid": "edfa707a_bba7ae5f",
+      "range": {
+        "startLine": 234,
+        "startChar": 3,
+        "endLine": 234,
+        "endChar": 24
+      },
       "revId": "f55ebe589b6f17acc16922647dc74d8d8b1bdd6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
