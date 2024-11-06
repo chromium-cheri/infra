@@ -22,6 +22,30 @@
       },
       "revId": "d3678a96d1d79695288e6ed6c76ffefd4f31c38f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2f1267_a63b0ada",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-06T22:53:14Z",
+      "side": 1,
+      "message": "This is happening in filter before dynamic store is created and we can only access static values in request. Since, workunit depends on the WU tree and is only known at runtime, skipping that check.",
+      "parentUuid": "71252ace_5e708306",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 2
+      },
+      "revId": "d3678a96d1d79695288e6ed6c76ffefd4f31c38f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
