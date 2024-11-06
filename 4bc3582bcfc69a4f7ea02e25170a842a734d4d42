@@ -33,6 +33,194 @@
       "message": "One more CL needed to start scheduling the audit plan. Something like http://crrev/c/2638393.",
       "revId": "4bc3582bcfc69a4f7ea02e25170a842a734d4d42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e343d59b_70279815",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-06T21:23:33Z",
+      "side": 1,
+      "message": "Add Otabek as well as Paris owner.",
+      "revId": "4bc3582bcfc69a4f7ea02e25170a842a734d4d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a633d1_581bfd7d",
+        "filename": "go/src/infra/cros/recovery/config/audit_cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-06T21:23:33Z",
+      "side": 1,
+      "message": "We may not need servo for this plan yet? Seems all your action are done directly on the DUT without usage of servo, @otabek@google.com to comment see if we prefer always include servo in this use case.",
+      "fixSuggestions": [
+        {
+          "fixId": "1a3eef86_7c176ce0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/audit_cros.go",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/audit_cros.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4bc3582bcfc69a4f7ea02e25170a842a734d4d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca3a9ee_4b0dea8f",
+        "filename": "go/src/infra/cros/recovery/config/audit_cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-06T21:23:33Z",
+      "side": 1,
+      "message": "Assume you want `Is Chrome based` here? With the assumption that underlying audit only works for classic OS?",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0544226d_2c225737",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/audit_cros.go",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\"Is Chrome based\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4bc3582bcfc69a4f7ea02e25170a842a734d4d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd1308b_f4d3c211",
+        "filename": "go/src/infra/libs/skylab/buildbucket/tasknames.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-06T21:23:33Z",
+      "side": 1,
+      "message": "I feel the name is too general in here, maybe something like `audit_chrome_based_os`?",
+      "fixSuggestions": [
+        {
+          "fixId": "8e04e4a6_ab616e3e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/skylab/buildbucket/tasknames.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "\t// AuditChromeOS is used to run general audit tasks in the lab.\n\tAuditChromeOS TaskName \u003d \"audit_chromeos\"\n"
+            },
+            {
+              "path": "go/src/infra/libs/skylab/buildbucket/tasknames.go",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "\tcase \"audit_chromeos\":\n\t\treturn AuditChromeOS, nil\n"
+            },
+            {
+              "path": "go/src/infra/libs/skylab/buildbucket/tasknames.go",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "\tcase AuditChromeOS:\n"
+            },
+            {
+              "path": "go/src/infra/libs/skylab/buildbucket/tasknames.go",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "\tcase AuditChromeOS:\n"
+            },
+            {
+              "path": "go/src/infra/libs/skylab/buildbucket/tasknames.go",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn \"audit_chromeos-latest\"\n"
+            },
+            {
+              "path": "go/src/infra/libs/skylab/buildbucket/tasknames.go",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"audit_chromeos\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4bc3582bcfc69a4f7ea02e25170a842a734d4d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
