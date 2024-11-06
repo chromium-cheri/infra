@@ -38,7 +38,7 @@ func (apu *ANTSPublishUpdater) antsPublishMetadata() *metadata.PublishAntsMetada
 			EnvInfo: &artifact.ExecutionInfo_SkylabInfo{
 				SkylabInfo: &artifact.SkylabInfo{
 					BuildbucketInfo: &artifact.BuildbucketInfo{
-						AncestorIds: []int64{},
+						AncestorIds: []int64{0},
 					},
 				},
 			},
