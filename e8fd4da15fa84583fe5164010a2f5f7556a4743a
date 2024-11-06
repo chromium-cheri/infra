@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7133dd_9c300b1c",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/generic_provision_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-06T18:03:14Z",
+      "side": 1,
+      "message": "nit: add new line (\\n)",
+      "range": {
+        "startLine": 83,
+        "startChar": 59,
+        "endLine": 83,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "15f712f0_254e1945",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/generic_provision_executor.go",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "\t\tstep.SetSummaryMarkdown(fmt.Sprintf(\"provision status: %s\\nprovision state: %s\", installResp.GetStatus().String(), installResp.GetMessage()))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e8fd4da15fa84583fe5164010a2f5f7556a4743a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
