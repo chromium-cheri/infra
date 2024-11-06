@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e05d651_b4300e50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-06T23:11:42Z",
+      "side": 1,
+      "message": "i think instead of new task it can be just a new action like `\"Audit cellular\"`",
+      "revId": "4bc3582bcfc69a4f7ea02e25170a842a734d4d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06a633d1_581bfd7d",
@@ -140,6 +157,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f89e116_9b7541cf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-06T23:11:42Z",
+      "side": 1,
+      "message": "please separate exec from other changes go/small-cls",
+      "revId": "4bc3582bcfc69a4f7ea02e25170a842a734d4d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc299ebc_ab1ce988",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-06T23:11:42Z",
+      "side": 1,
+      "message": "what is difference from `cros_run_command` ?",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "4bc3582bcfc69a4f7ea02e25170a842a734d4d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "477cae40_26640e3f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-06T23:11:42Z",
+      "side": 1,
+      "message": "please move help function to components package",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 1
+      },
+      "revId": "4bc3582bcfc69a4f7ea02e25170a842a734d4d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0dd1308b_f4d3c211",
         "filename": "go/src/infra/libs/skylab/buildbucket/tasknames.go",
         "patchSetId": 3
@@ -219,6 +299,24 @@
           ]
         }
       ],
+      "revId": "4bc3582bcfc69a4f7ea02e25170a842a734d4d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca609694_bb1ca6b0",
+        "filename": "go/src/infra/libs/skylab/buildbucket/tasknames.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-06T23:11:42Z",
+      "side": 1,
+      "message": "+1 \n- also why do we need separate audit task?\n- when we want to run it CUJs?\n- how ofter we want to run it? (manually or automated)",
+      "parentUuid": "0dd1308b_f4d3c211",
       "revId": "4bc3582bcfc69a4f7ea02e25170a842a734d4d42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
