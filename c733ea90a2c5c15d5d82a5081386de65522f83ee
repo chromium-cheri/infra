@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac95a3e1_32a22416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-06T18:03:14Z",
+      "side": 1,
+      "message": "LGTM % comment. please test change as the action update is critical",
+      "revId": "c733ea90a2c5c15d5d82a5081386de65522f83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad4d4dd1_bc154b42",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cellular/starfish/device.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-06T18:03:14Z",
+      "side": 1,
+      "message": "nits: i think when you try to eject you can ignore error as if one of them fail then other may not ejected. also you can use MultiError to collect errors before return it.",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "c733ea90a2c5c15d5d82a5081386de65522f83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
