@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04bb6307_950501e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-11-06T09:05:03Z",
+      "side": 1,
+      "message": "Mhm, I don\u0027t really understand how this fixes the nil crash, because the crashing code already checked in line 300 that `step !\u003d nil` and it still crashed?\n\nDo we need to explicitly check `step.cmd !\u003d nil`, too, or is something else wrong?\n\nThe control flow in this code seems quite complex in general with some duplication in the conditions - if you have an idea how to simplify it, I think it would be a opportunity to clean it up a bit.",
+      "revId": "f55ebe589b6f17acc16922647dc74d8d8b1bdd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd1bedf_49304b7b",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-11-06T09:05:03Z",
+      "side": 1,
+      "message": "The CL description says \"Call OutputResult [...] when S [...] status is shown\", but it seems we don\u0027t call OutputResult when S is shown, only for F?",
+      "range": {
+        "startLine": 223,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 46
+      },
+      "revId": "f55ebe589b6f17acc16922647dc74d8d8b1bdd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50a79bd_982c3f6c",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-11-06T09:05:03Z",
+      "side": 1,
+      "message": "I think `outputResult !\u003d \"\"` already implies `strings.HasPrefix(s, progressPrefixFinish) \u0026\u0026 step !\u003d nil`, because we check that before setting `outputResult`. Should we simplify the condition here?\n```suggestion\n\t\t} else if outputResult !\u003d \"\" {\n```",
+      "range": {
+        "startLine": 229,
+        "startChar": 12,
+        "endLine": 229,
+        "endChar": 69
+      },
+      "revId": "f55ebe589b6f17acc16922647dc74d8d8b1bdd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfa707a_bba7ae5f",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-11-06T09:05:03Z",
+      "side": 1,
+      "message": "We already check this in the above condition, should we remove this here? Or does this suggest that we had a bug here (we intended to print `msg` even if outputResult is not empty, but never did)?",
+      "range": {
+        "startLine": 234,
+        "startChar": 3,
+        "endLine": 234,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "44a2506d_2cac7a28",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/progress.go",
+              "range": {
+                "startLine": 234,
+                "startChar": 0,
+                "endLine": 237,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tmsg +\u003d \"\\n\" + outputResult + \"\\n\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f55ebe589b6f17acc16922647dc74d8d8b1bdd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
