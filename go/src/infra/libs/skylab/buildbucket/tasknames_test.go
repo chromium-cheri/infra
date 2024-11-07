@@ -29,6 +29,8 @@ var TaskNameToBuilderPerVersionCases = []struct {
 	taskName TaskName
 	version  CIPDVersion
 }{
+	{"audit-classic-cros", AuditClassicCros, CIPDProd},
+	{"audit-classic-cros-latest", AuditClassicCros, CIPDLatest},
 	{"audit-rpm", AuditRPM, CIPDProd},
 	{"audit-rpm-latest", AuditRPM, CIPDLatest},
 	{"audit-storage", AuditStorage, CIPDProd},

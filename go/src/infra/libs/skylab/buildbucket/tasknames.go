@@ -17,6 +17,8 @@ type TaskName string
 
 const (
 	InvalidTaskName TaskName = ""
+	// AuditClassicCros is used to run general audit tasks for Classic ChromeOS.
+	AuditClassicCros TaskName = "audit_classic_cros"
 	// Audit is used to run audit task of RPM.
 	AuditRPM TaskName = "audit_rpm"
 	// Audit is used to run audit task of internal storage.
@@ -57,6 +59,8 @@ func (tn TaskName) BuilderName() string {
 // Names are taken from here and https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go .
 func NormalizeTaskName(name string) (TaskName, error) {
 	switch strings.ToLower(name) {
+	case "audit_classic_cros":
+		return AuditClassicCros, nil
 	case "verify-servo-usb-drive", "usb-drive", "audit-usb", "audit_usb":
 		return AuditUSB, nil
 	case "verify-dut-storage", "storage", "audit-storage", "audit_storage":
@@ -83,6 +87,7 @@ func ValidateTaskName(tn TaskName) error {
 		return errors.New("validate task name: task name cannot be empty")
 	}
 	switch tn {
+	case AuditClassicCros:
 	case AuditRPM:
 	case AuditStorage:
 	case AuditUSB:
@@ -100,6 +105,11 @@ func ValidateTaskName(tn TaskName) error {
 // By default any unknown task will be treated as custom tasks.
 func TaskNameToBuilderNamePerVersion(tn TaskName, v CIPDVersion) string {
 	switch tn {
+	case AuditClassicCros:
+		if v == CIPDLatest {
+			return "audit-classic-cros-latest"
+		}
+		return "audit-classic-cros"
 	case AuditRPM:
 		if v == CIPDLatest {
 			return "audit-rpm-latest"

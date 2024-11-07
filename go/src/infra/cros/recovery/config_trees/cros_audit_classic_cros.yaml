@@ -1,0 +1,159 @@
+plans:
+    - name: cros_base
+      criticalactions:
+        - name: 'Set state: needs_repair'
+          exec_name: dut_set_state
+          exec_args:
+            - state:needs_repair
+          docs:
+            - The action set devices with state means that DUT requires repair.
+        - name: DUT has board info
+          exec_name: dut_has_board_name
+        - name: DUT has model info
+          exec_name: dut_has_model_name
+        - name: Start ADB-base (Allow to fail)
+          exec_name: ctr_start_adb_container
+          docs:
+            - Pull and run adb-base container
+          conditions:
+            - name: Is not cloudbot
+              exec_name: env_is_not_cloudbot
+              docs:
+                - Check if the process doesn't run on cloudbot.
+            - name: CrosToolRunner is up
+              exec_name: ctr_is_up
+              docs:
+                - 'Verify that cros-tool-runner service is up and running, '
+                - the tool expected to start as part of system preparation.
+          dependencies:
+            - name: Stop ADB-base (Allow to fail)
+              exec_name: ctr_stop_adb_container
+              docs:
+                - Stop adb-base container
+        - name: Start Servo-Nexus (Allow to fail)
+          exec_name: ctr_servo_nexus_start_container
+          docs:
+            - Pull and run servo-nexus container
+          conditions:
+            - name: Testbed has Servo
+              exec_name: dut_servo_host_present
+            - name: CrosToolRunner is up
+              exec_name: ctr_is_up
+              docs:
+                - 'Verify that cros-tool-runner service is up and running, '
+                - the tool expected to start as part of system preparation.
+          dependencies:
+            - name: Stop Servo-Nexus (Allow to fail)
+              exec_name: ctr_servo_nexus_stop_container
+              docs:
+                - Stop Servo-Nexus container
+    - name: cros_audit
+      criticalactions:
+        - name: Device is pingable (simple) (ALWAYS_RUN) (time:'15s')
+          exec_name: cros_ping
+          docs:
+            - Verify that device is reachable by ping.
+            - Limited to 15 seconds.
+        - name: Is Chrome based (ALWAYS_RUN)
+          exec_name: cros_is_chrome_based
+    - name: close (Allow to fail)
+      criticalactions:
+        - name: Close Servo-host (Allow to fail)
+          exec_name: sample_pass
+          conditions:
+            - name: Servo-host known
+              exec_name: dut_servo_host_present
+            - name: Servo-host is sshable (ALWAYS_RUN) (time:'15s')
+              exec_name: cros_ssh
+              exec_args:
+                - device_type:servo
+              docs:
+                - Stop the servod daemon.
+                - Allowed to fail as can be run when servod is not running.
+          dependencies:
+            - name: Copy messages from servo-host (Allow to fail)
+              exec_name: cros_copy_to_logs
+              exec_args:
+                - src_host_type:servo_host
+                - src_path:/var/log/messages
+                - src_type:file
+                - use_host_dir:true
+              docs:
+                - Try to collect /var/log/messages from servo-host.
+              conditions:
+                - name: Servo-host known
+                  exec_name: dut_servo_host_present
+            - name: Copy eventlog.txt from servo-host (Allow to fail)
+              exec_name: cros_copy_to_logs
+              exec_args:
+                - src_host_type:servo_host
+                - src_path:/var/log/eventlog.txt
+                - src_type:file
+                - use_host_dir:true
+              docs:
+                - Try to collect /var/log/eventlog.txt from servo-host.
+              conditions:
+                - name: Servo-host known
+                  exec_name: dut_servo_host_present
+            - name: Collect dmesg logs from Servo-host (Allow to fail)
+              exec_name: cros_dmesg
+              exec_args:
+                - device_type:servo_host
+                - use_host_dir:true
+              docs:
+                - Collect the entire output of dmesg
+            - name: Collect servod logs (Allow to fail)
+              exec_name: cros_collect_servod_logs
+              docs:
+                - Try to collect all servod logs since latest start time.
+              conditions:
+                - name: Servo-host known
+                  exec_name: dut_servo_host_present
+            - name: Remove in-use flag on servo-host (Allow to fail)
+              exec_name: cros_remove_servo_in_use
+              conditions:
+                - name: Servo-host known
+                  exec_name: dut_servo_host_present
+            - name: Remove request to reboot if servo is good (Allow to fail)
+              exec_name: cros_remove_reboot_request
+              conditions:
+                - name: Servo-host known
+                  exec_name: dut_servo_host_present
+                - name: Is servo_state:working
+                  exec_name: servo_match_state
+                  exec_args:
+                    - state:WORKING
+                  docs:
+                    - check the servo's state is ServoStateWorking.
+            - name: Turn off servo usbkey power (Allow to fail) (ALWAYS_RUN)
+              exec_name: servo_set
+              exec_args:
+                - command:image_usbkey_pwr
+                - string_value:off
+              docs:
+                - Ensure that servo usbkey power is in off state.
+              conditions:
+                - name: Servo-host known
+                  exec_name: dut_servo_host_present
+            - name: Stop servod (Allow to fail) (ALWAYS_RUN)
+              exec_name: servo_host_servod_stop
+              docs:
+                - Stop the servod daemon.
+                - Allowed to fail as can be run when servod is not running.
+              dependencies:
+                - name: Save UART capture (Allow to fail)
+                  exec_name: servod_save_uart_capture
+                  dependencies:
+                    - name: Stop UART capture (Allow to fail)
+                      exec_name: servod_stop_uart_capture
+        - name: Stop CFT containers
+          exec_name: sample_pass
+          dependencies:
+            - name: Stop Servo-Nexus (Allow to fail)
+              exec_name: ctr_servo_nexus_stop_container
+              docs:
+                - Stop Servo-Nexus container
+            - name: Stop ADB-base (Allow to fail)
+              exec_name: ctr_stop_adb_container
+              docs:
+                - Stop adb-base container
