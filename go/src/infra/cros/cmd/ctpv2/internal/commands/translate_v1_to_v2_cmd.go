@@ -18,6 +18,7 @@ import (
 	"google.golang.org/protobuf/types/known/durationpb"
 
 	androidapi "infra/cros/cmd/common_lib/android_api"
+	"infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
 	"infra/cros/cmd/common_lib/common"
 	"infra/cros/cmd/common_lib/common_builders"
 	"infra/cros/cmd/common_lib/interfaces"
@@ -173,6 +174,7 @@ func (cmd *TranslateV1ToV2Cmd) Execute(ctx context.Context) error {
 		for _, ctpReq := range cmd.CtpV2Request.GetRequests() {
 			// do ATP msg to ctp request translation
 			if ctpReq.GetEncodedAtpTestJobMsg() != "" {
+				cmd.AlStateInfo.IsAlRun = true
 				// if atp encoded test job msg is present, then decode it & construct CTP req from it
 				err = cmd.constructCtpReqFromEncodedTestJobMsg(ctx, ctpReq)
 				if err != nil {
@@ -182,11 +184,40 @@ func (cmd *TranslateV1ToV2Cmd) Execute(ctx context.Context) error {
 			}
 		}
 
-		// If the current run is an AL run then pull the ATP details out of the
-		// request arguments.
-		if parentWUID, invocationID := getATPDeps(cmd.CtpV2Request); parentWUID != "" && invocationID != "" {
-			// Set true if not done already.
-			cmd.AlStateInfo.IsAlRun = true
+		// If we are inside of an AL run then begin building up the WU tree.
+		if cmd.AlStateInfo.IsAlRun {
+			service, err := androidapi.NewAndroidBuildService(context.Background(), androidapi.SERVICEACCOUNT, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
+			if err != nil {
+				return err
+			}
+			cmd.AlStateInfo.ATP = service
+
+			// If this run was kicked off from ATP then we will fetch these
+			// values from the CTPv2 request. If not then we'll generate a new
+			// invocation on the spot.
+			var parentWUID, invocationID string
+			if parentWUID, invocationID = getATPDeps(cmd.CtpV2Request); parentWUID == "" && invocationID == "" {
+				inv, err := service.InvocationService.Insert(&androidbuildinternal.Invocation{
+					PrimaryBuild: &androidbuildinternal.BuildDescriptor{
+						BuildId:     cmd.AlStateInfo.BuildID,
+						BuildTarget: "build",
+					},
+				})
+				if err != nil {
+					return err
+				}
+				invocationID = inv.InvocationId
+				logging.Debugf(ctx, "generated invocationID: %s\n", invocationID)
+
+				// Generate the top of the tree node to begin the ATP WU tree.
+				ctp, err := androidapi.NewWorkUnitNode("", invocationID, androidapi.WULayerCTP, nil, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
+				if err != nil {
+					return err
+				}
+
+				parentWUID = ctp.GetWorkUnit().Id
+				logging.Debugf(ctx, "generated parentWUID: %s\n", parentWUID)
+			}
 
 			// Generate the top of the tree node to begin the ATP WU tree.
 			top, err := androidapi.NewWorkUnitNode(parentWUID, invocationID, androidapi.WULayerTestJob, nil, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
@@ -269,6 +300,8 @@ func (cmd *TranslateV1ToV2Cmd) constructCtpReqFromEncodedTestJobMsg(ctx context.
 	}
 	logging.Infof(ctx, "successfully decoded test job msg!")
 	common.WriteAnyObjectToStepLog(ctx, step, testJobMsg, "decoded atp test job msg")
+
+	cmd.AlStateInfo.BuildID = testJobMsg.Build.BuildId
 
 	// populate the fields from received atp test job msg
 	populateCtpRequest(ctpReq, testJobMsg)
