@@ -22,8 +22,8 @@ type CacheStore struct {
 	client *Client
 }
 
-// CacheStore returns cache store of the client.
-func (c *Client) CacheStore() CacheStore {
+// RemoteCacheStore returns the remote cache associated with the client.
+func (c *Client) RemoteCacheStore() CacheStore {
 	return CacheStore{
 		client: c,
 	}
