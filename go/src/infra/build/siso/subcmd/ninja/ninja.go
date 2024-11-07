@@ -1805,7 +1805,7 @@ func (c *ninjaCmdRun) initDataSource(ctx context.Context, credential cred.Cred) 
 	var ds dataSource
 	var err error
 	if c.reopt.IsValid() {
-		ds.client, err = reapi.New(ctx, credential, *c.reopt)
+		ds.client, err = reapi.New(ctx, credential, *c.reopt, nil)
 		if err != nil {
 			return ds, err
 		}

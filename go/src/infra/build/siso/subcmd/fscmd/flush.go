@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/luci/common/system/signals"
 
 	"infra/build/siso/auth/cred"
+	"infra/build/siso/build/cachestore"
 	"infra/build/siso/hashfs"
 	pb "infra/build/siso/hashfs/proto"
 	"infra/build/siso/reapi"
@@ -107,7 +108,7 @@ func (c *flushRun) run(ctx context.Context) error {
 		return err
 	}
 
-	client, err := reapi.New(ctx, credential, *c.reopt)
+	client, err := reapi.New(ctx, credential, *c.reopt, nil)
 	if err != nil {
 		return err
 	}
@@ -176,7 +177,7 @@ func (c *flushRun) run(ctx context.Context) error {
 	return nil
 }
 
-func (c *flushRun) flush(ctx context.Context, cacheStore reapi.CacheStore, fname string, d digest.Digest, ent *pb.Entry) error {
+func (c *flushRun) flush(ctx context.Context, cacheStore cachestore.CacheStore, fname string, d digest.Digest, ent *pb.Entry) error {
 	w, err := os.Create(fname)
 	if err != nil {
 		return err

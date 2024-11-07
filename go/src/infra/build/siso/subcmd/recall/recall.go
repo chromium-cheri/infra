@@ -162,7 +162,7 @@ func (c *run) run(ctx context.Context) error {
 		executeReq.SkipCacheLookup = !c.reCacheEnableRead
 		return c.call(ctx, *c.reopt, credential, executeReq)
 	}
-	client, err := reapi.New(ctx, credential, *c.reopt)
+	client, err := reapi.New(ctx, credential, *c.reopt, nil)
 	if err != nil {
 		return err
 	}
@@ -231,7 +231,7 @@ func (c *run) call(ctx context.Context, reopt reapi.Option, credential cred.Cred
 	if c.local || !reopt.IsValid() {
 		return c.callLocal(ctx)
 	}
-	client, err := reapi.New(ctx, credential, reopt)
+	client, err := reapi.New(ctx, credential, reopt, nil)
 	if err != nil {
 		return err
 	}

@@ -65,7 +65,7 @@ func (r *authCheckRun) Run(a subcommands.Application, args []string, env subcomm
 	}
 	r.reopt.UpdateProjectID(r.projectID)
 	if r.reopt.IsValid() {
-		client, err := reapi.New(ctx, credential, *r.reopt)
+		client, err := reapi.New(ctx, credential, *r.reopt, nil)
 		fmt.Printf("use reapi instance %s\n", r.reopt.Instance)
 		if err != nil {
 			fmt.Printf("access error: %v\n", err)

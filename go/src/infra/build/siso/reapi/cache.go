@@ -22,11 +22,8 @@ type CacheStore struct {
 	client *Client
 }
 
-// CacheStore returns cache store of the client.
-func (c *Client) CacheStore() CacheStore {
-	return CacheStore{
-		client: c,
-	}
+func NewRemoteCache(c *Client) CacheStore {
+	return CacheStore{client: c}
 }
 
 func (c CacheStore) String() string {
