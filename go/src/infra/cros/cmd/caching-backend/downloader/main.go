@@ -763,16 +763,17 @@ func getHTTPClient(sourceAddr string, defaultClient *http.Client) (*http.Client,
 // deriveHTTPStatusFromError returns a proper HTTP status code based on the
 // error details.
 func deriveHTTPStatusFromError(err error) int {
-	var e *googleapi.Error
-	var status int
-	if ok := errors.As(err, &e); ok {
-		status = e.Code
-	} else if errors.Is(err, storage.ErrBucketNotExist) || errors.Is(err, storage.ErrObjectNotExist) {
-		status = http.StatusNotFound
-	} else {
-		status = http.StatusInternalServerError
+	var ge *googleapi.Error
+	// The returned Google API error may be wrapped by the downloader.
+	for e := err; e != nil; e = errors.Unwrap(e) {
+		if ok := errors.As(err, &ge); ok {
+			return ge.Code
+		}
+		if errors.Is(err, storage.ErrBucketNotExist) || errors.Is(err, storage.ErrObjectNotExist) {
+			return http.StatusNotFound
+		}
 	}
-	return status
+	return http.StatusInternalServerError
 }
 
 // generateTraceID gets the unique id of the request
