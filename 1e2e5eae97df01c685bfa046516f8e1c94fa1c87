@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b39a484b_07c99baa",
+        "filename": "go/src/infra/build/siso/build/cachestore/cache_store.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-11-07T05:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b31364ed_6dce3d1f",
+      "revId": "1e2e5eae97df01c685bfa046516f8e1c94fa1c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f80af7f8_3716c616",
