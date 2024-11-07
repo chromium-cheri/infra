@@ -19,6 +19,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
+	"infra/build/siso/build/cachestore"
 
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/iometrics"
@@ -147,6 +148,10 @@ func (c *LocalCache) SetContent(ctx context.Context, d digest.Digest, fname stri
 	})
 	clog.Infof(ctx, "write cache content %s for %s shared:%t: %v", d, fname, shared, err)
 	return err
+}
+
+func (c *LocalCache) SetAllContent(ctx context.Context, d *digest.Store) (int, error) {
+	return cachestore.DefaultSetAllContent(ctx, c, d)
 }
 
 // HasContent checks whether content of the digest exists in the local cache.

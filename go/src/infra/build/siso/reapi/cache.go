@@ -52,6 +52,10 @@ func (c CacheStore) SetContent(ctx context.Context, d digest.Digest, fname strin
 	return err
 }
 
+func (c CacheStore) SetAllContent(ctx context.Context, d *digest.Store) (int, error) {
+	return c.client.UploadAll(ctx, d)
+}
+
 // HasContent returns whether digest is in cache store.
 func (c CacheStore) HasContent(ctx context.Context, d digest.Digest) bool {
 	missing, err := c.client.Missing(ctx, []digest.Digest{d})
