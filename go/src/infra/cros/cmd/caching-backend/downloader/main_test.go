@@ -20,6 +20,7 @@ import (
 
 	"cloud.google.com/go/storage"
 	"github.com/ulikunitz/xz"
+	"google.golang.org/api/googleapi"
 )
 
 func TestDownloadHandler(t *testing.T) {
@@ -35,6 +36,9 @@ func TestDownloadHandler(t *testing.T) {
 						CRC32C:      uint32(1984),
 					},
 					content: "this is the content",
+				},
+				"bucket/quota/exceeded": {
+					raiseError: fmt.Errorf("quota: %w", fmt.Errorf("exceeded: %w", &googleapi.Error{Code: 429})),
 				},
 			},
 		},
@@ -78,6 +82,14 @@ func TestDownloadHandler(t *testing.T) {
 			wantContentType:   "text",
 			wantMD5:           base64.StdEncoding.EncodeToString([]byte("randomHashString")),
 			wantCRC32C:        "AAAHwA==",
+		},
+		{
+			method:            "HEAD",
+			url:               "/download/bucket/quota/exceeded",
+			wantStatusCode:    429,
+			wantContentLength: -1,
+			wantBody:          "HEAD/download/bucket/quota/exceeded  swarming_task_id= bbid= Obj \"quota/exceeded\": quota: exceeded: googleapi: got HTTP response code 429 with body: \n",
+			wantContentType:   "text/plain; charset=utf-8",
 		},
 	}
 	for _, tc := range tests {
