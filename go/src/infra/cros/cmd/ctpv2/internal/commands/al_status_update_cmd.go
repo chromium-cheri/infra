@@ -7,6 +7,8 @@ package commands
 import (
 	"context"
 	"fmt"
+	"log"
+	"os"
 	"strings"
 
 	"go.chromium.org/luci/common/errors"
@@ -19,6 +21,14 @@ import (
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/common_lib/tools/outputprops"
 	"infra/cros/cmd/ctpv2/data"
+)
+
+// TODO(juahurta): Remove this once I figure out the luci logging package. In
+// the meantime this will provide line and file information so that the outputs
+// are similar.
+var (
+	Stdout = log.New(os.Stdout, "", log.Lshortfile|log.LstdFlags)
+	Stderr = log.New(os.Stderr, "", log.Lshortfile|log.LstdFlags)
 )
 
 // AlStatusUpdateCmd represents al state update cmd.
@@ -150,21 +160,21 @@ func (cmd *AlStatusUpdateCmd) initRunAndShards(ctx context.Context) error {
 		return nil
 	}
 
-	fmt.Printf("TOP Parent %s-%s#%d: %+v\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetIndex(), head)
+	Stdout.Printf("TOP Parent %s-%s#%d: %+v\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetIndex(), head)
 
 	// Generate and insert the Run Node into the WU tree.
 	runNode, err := androidapi.NewWorkUnitNode(head.GetWorkUnit().Id, head.GetWorkUnit().InvocationId, androidapi.WULayerRun, head, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
 	if err != nil {
 		return err
 	}
-	fmt.Printf("NEW RUN Node %s-%s#%d: %+v\n", runNode.GetWorkUnit().Id, runNode.GetWorkUnit().Name, runNode.GetIndex(), runNode)
+	Stdout.Printf("NEW RUN Node %s-%s#%d: %+v\n", runNode.GetWorkUnit().Id, runNode.GetWorkUnit().Name, runNode.GetIndex(), runNode)
 
 	for key := range cmd.BuildsMap {
 		// NOTE: Shards are unique for a given tree/run. When we migrate to
 		// multiple runs this will not collide since they'll be in separate
 		// trees.
 		if _, ok := tree.ShardsByKey[key]; !ok {
-			fmt.Printf("Run Parent %s-%s#%d: %+v\n", runNode.GetWorkUnit().Id, runNode.GetWorkUnit().Name, runNode.GetIndex(), head)
+			Stdout.Printf("Run Parent %s-%s#%d: %+v\n", runNode.GetWorkUnit().Id, runNode.GetWorkUnit().Name, runNode.GetIndex(), head)
 
 			// Generate and insert the Run Node into the WU tree.
 			shardNode, err := androidapi.NewWorkUnitNode(runNode.GetWorkUnit().Id, runNode.GetWorkUnit().InvocationId, androidapi.WULayerShard, runNode, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
@@ -172,7 +182,7 @@ func (cmd *AlStatusUpdateCmd) initRunAndShards(ctx context.Context) error {
 				return err
 			}
 
-			fmt.Printf("NEW SHARD Node %s-%s#%d: %+v\n", shardNode.GetWorkUnit().Id, shardNode.GetWorkUnit().Name, shardNode.GetIndex(), shardNode)
+			Stdout.Printf("NEW SHARD Node %s-%s#%d: %+v\n", shardNode.GetWorkUnit().Id, shardNode.GetWorkUnit().Name, shardNode.GetIndex(), shardNode)
 			tree.ShardsByKey[key] = shardNode
 		}
 	}
@@ -207,8 +217,8 @@ func updateAllNodes(ctx context.Context, service *androidapi.Service, head *andr
 			return err
 		}
 
-		if strings.ToLower(child.GetWorkUnit().State) != strings.ToLower(common.TaskCompletedState) {
-			fmt.Printf("%s-%s: child %s-%s in state %s, allPassed set to FALSE", head.GetWorkUnit().Id, head.GetWorkUnit().Name, child.GetWorkUnit().Id, child.GetWorkUnit().Name, child.GetWorkUnit().State)
+		if strings.ToLower(child.GetWorkUnit().State) != strings.ToLower(androidapi.WorkUnitCompleted.String()) {
+			Stdout.Printf("%s-%s: child %s-%s in state %s, allPassed set to FALSE\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, child.GetWorkUnit().Id, child.GetWorkUnit().Name, child.GetWorkUnit().State)
 			allPassed = false
 		}
 	}
@@ -225,16 +235,16 @@ func updateAllNodes(ctx context.Context, service *androidapi.Service, head *andr
 	// Update the state of the current node based on the child nodes.
 	if allPassed {
 		head.GetWorkUnit().State = common.TaskCompletedState
-		fmt.Printf("WU %s-%s set as %s, all children passed", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
+		Stdout.Printf("WU %s-%s set as %s, all children passed\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
 	} else {
 		head.GetWorkUnit().State = common.TaskErrorState
-		fmt.Printf("WU %s-%s set as %s, not all children passed", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
+		Stdout.Printf("WU %s-%s set as %s, not all children passed\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
 		head.GetWorkUnit().DebugInfo = &androidbuildinternal.DebugInfo{
 			ErrorCode:    1,
 			ErrorMessage: "Not all children WUs passed",
 			ErrorName:    "Failed Children",
 		}
-		fmt.Printf("WU %s-%s completed testing in %s status", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
+		Stdout.Printf("WU %s-%s completed testing in %s status\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
 	}
 
 	// Send the WU to the ATP API to be updated.
@@ -246,6 +256,45 @@ func updateAllNodes(ctx context.Context, service *androidapi.Service, head *andr
 	// Insert the returned (updated) WU into the current node.
 	head.SetWorkUnit(newWU)
 
+	return nil
+}
+
+// sealInvocation updates the top level Work Unit and Invocation once before
+// sealing them with a terminal state status.
+func (cmd *AlStatusUpdateCmd) sealInvocation(tree *androidapi.WorkUnitTree, service *androidapi.Service) error {
+	var err error
+
+	// Refresh the work unit incase we are not using the most up-to-date
+	// revision.
+	cmd.AlStateInfo.ATPWorkUnit, err = service.WorkUnitService.Get(cmd.AlStateInfo.ATPWorkUnit.Id)
+	if err != nil {
+		return err
+	}
+
+	// Set the top level WU to the same status as the tree's head.
+	cmd.AlStateInfo.ATPWorkUnit.State = tree.Head.GetWorkUnit().State
+	Stdout.Printf("updating Work Unit %s-%s to state %s\n", cmd.AlStateInfo.ATPWorkUnit.Name, cmd.AlStateInfo.ATPWorkUnit.Id, cmd.AlStateInfo.ATPWorkUnit.State)
+
+	_, err = service.WorkUnitService.Update(cmd.AlStateInfo.ATPWorkUnit.Id, cmd.AlStateInfo.ATPWorkUnit)
+	if err != nil {
+		return err
+	}
+
+	// Refresh the invocation incase we are not using the most up-to-date
+	// revision.
+	cmd.AlStateInfo.ATPInvocation, err = service.InvocationService.Get(cmd.AlStateInfo.ATPInvocation.InvocationId)
+	if err != nil {
+		return err
+	}
+
+	// Set the invocation to the same status as the tree's head.
+	cmd.AlStateInfo.ATPInvocation.SchedulerState = tree.Head.GetWorkUnit().State
+	Stdout.Printf("updating Invocation %s to state %s\n", cmd.AlStateInfo.ATPInvocation.InvocationId, cmd.AlStateInfo.ATPInvocation.SchedulerState)
+
+	_, err = service.InvocationService.Update(cmd.AlStateInfo.ATPInvocation.InvocationId, cmd.AlStateInfo.ATPInvocation)
+	if err != nil {
+		return err
+	}
 	return nil
 }
 
@@ -266,6 +315,118 @@ func (cmd *AlStatusUpdateCmd) closeWUTree(ctx context.Context) error {
 		return err
 	}
 
+	// If we generated the invocation and the starting ATP WorkUnit then close
+	// out the work unit and invocation to fully seal the run.
+	//
+	// NOTE: ATP would normally handle this but because we are handing the
+	// creation of the invocation we now in charge.
+	if cmd.AlStateInfo.ATPWorkUnit != nil {
+		return cmd.sealInvocation(tree, service)
+	}
+
+	return nil
+}
+
+func (cmd *AlStatusUpdateCmd) generateInvocation(ctx context.Context) error {
+	// ************** DO NOT SUBMIT: TEST CODE **************
+	// This is filling in for missing data. Essentially we should not run this
+	// inv-creation code until we have received the proper information from the
+	// filter.
+
+	// TODO: Fetch the buildID from filter results (end of filter)
+	buildID := "3602278"
+
+	// TODO: Fetch the target from filter results (end of filter).
+	//
+	// NOTE: build is the only functional. target for dev but that will soon be
+	// fixed. This should not be merged with a hardcoded value and the passed in
+	// value's presence is a requirement for generating an invocation.
+	buildTarget := "build"
+
+	runTarget := "brya"
+	// ************** DO NOT SUBMIT: TEST CODE **************
+
+	if !cmd.AlStateInfo.GenerateInvocation {
+		return nil
+	}
+
+	isReady := true
+	if !isReady {
+		return nil
+	}
+
+	service, err := androidapi.NewAndroidBuildService(ctx, androidapi.SERVICEACCOUNT, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
+	if err != nil {
+		return err
+	}
+	cmd.AlStateInfo.ATP = service
+
+	inv, err := service.InvocationService.Insert(&androidbuildinternal.Invocation{
+		PrimaryBuild: &androidbuildinternal.BuildDescriptor{BuildId: buildID, BuildTarget: buildTarget},
+		Properties: []*androidbuildinternal.Property{
+			{
+				Name:  "cluster_id",
+				Value: "skylab",
+			},
+			{
+				Name:  "postsubmit_failure_status",
+				Value: "info",
+			},
+			{
+				Name:  "presubmit_failure_status",
+				Value: "disabled",
+			},
+			// TODO: fill this in with the board in the request.
+			{
+				Name:  "run_target",
+				Value: runTarget,
+			},
+			// {
+			// 	Name:  "test_bench_name",
+			// 	Value: "<Kron config if available>",
+			// },
+		},
+		Scheduler:      "juahurta-test",
+		SchedulerState: androidapi.InvocationRunning.String(),
+		Trigger:        "build",
+	})
+	if err != nil {
+		return err
+	}
+	invocationID := inv.InvocationId
+	Stdout.Printf("generated invocationID: %s\n", invocationID)
+
+	// Generate the top of the tree node to begin the ATP WU tree.
+	ctp, err := androidapi.NewWorkUnitNode("", invocationID, androidapi.WULayerCTP, nil, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
+	if err != nil {
+		return err
+	}
+
+	// Add the generated artifacts to AlStateInfo so that we can close them out
+	// at the end of the run.
+	cmd.AlStateInfo.ATPWorkUnit = ctp.GetWorkUnit()
+	cmd.AlStateInfo.ATPInvocation = inv
+
+	parentWUID := ctp.GetWorkUnit().Id
+	Stdout.Printf("generated parentWUID: %s\n", parentWUID)
+
+	// Generate the top of the tree node to begin the ATP WU tree.
+	top, err := androidapi.NewWorkUnitNode(parentWUID, invocationID, androidapi.WULayerTestJob, nil, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
+	if err != nil {
+		return err
+	}
+
+	cmd.AlStateInfo.WorkUnitTrees["test"] = &androidapi.WorkUnitTree{
+		Head:        top,
+		ShardsByKey: map[string]*androidapi.WorkUnitNode{},
+	}
+
+	Stdout.Printf("TOP Node %s: %+v\n", top.GetWorkUnit().Id, top)
+
+	// Once we have generated the invocation, CTP node, and TEST_JOB NODE then
+	// we can unset this field so that we do not create another Invocation.
+	cmd.AlStateInfo.GenerateInvocation = false
+
 	return nil
 }
 
@@ -281,10 +442,15 @@ func (cmd *AlStatusUpdateCmd) Execute(ctx context.Context) error {
 	step, ctx := build.StartStep(ctx, "Al Status Update")
 	defer func() { step.End(err) }()
 
-	// WORK UNIT MAINTENANCE
+	// ********** WORK UNIT MAINTENANCE **********
+	err = cmd.generateInvocation(ctx)
+	if err != nil {
+		return err
+	}
+
 	err = cmd.initRunAndShards(ctx)
 	if err != nil {
-		fmt.Printf("error while initing run layer: %s", err.Error())
+		Stdout.Printf("error while initing run layer: %s", err.Error())
 		if !common.IsLedRun(cmd.BuildState.Build().GetBuilder()) {
 			return err
 		}
@@ -302,7 +468,7 @@ func (cmd *AlStatusUpdateCmd) Execute(ctx context.Context) error {
 			}
 		}
 	}
-	// WORK UNIT MAINTENANCE END
+	// ********** WORK UNIT MAINTENANCE **********
 
 	currTestJobEvent := cmd.AlStateInfo.CurrentTestJobEvent
 
