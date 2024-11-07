@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4bcbe4_0e08e990",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-11-07T22:34:28Z",
+      "side": 1,
+      "message": "Looks fine to me, though I\u0027m less familiar with the `benchstat` parameter details here than Michael P. probably.",
+      "revId": "f36eb68ee5435140c4116a2f1b03a21378b9df45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a6bd8a7_d3a8eb58",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-11-07T22:34:28Z",
+      "side": 1,
+      "message": "(nit) multiplies",
+      "range": {
+        "startLine": 266,
+        "startChar": 10,
+        "endLine": 266,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d24bb266_8c653435",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+              "range": {
+                "startLine": 266,
+                "startChar": 0,
+                "endLine": 267,
+                "endChar": 0
+              },
+              "replacement": "  // this multiplies the number of runs we do by 3: half the runs to\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f36eb68ee5435140c4116a2f1b03a21378b9df45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
