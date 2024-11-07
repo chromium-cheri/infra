@@ -146,7 +146,7 @@ func (c *run) run(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	client, err := reapi.New(ctx, credential, *c.reopt)
+	client, err := reapi.New(ctx, credential, *c.reopt, nil)
 	if err != nil {
 		return err
 	}
