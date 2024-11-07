@@ -1751,7 +1751,7 @@ func (c *ninjaCmdRun) initDataSource(ctx context.Context, credential cred.Cred) 
 		clog.Warningf(ctx, "no local cache enabled: %v", err)
 	}
 	if c.reopt.IsValid() {
-		ds.client, err = reapi.New(ctx, credential, *c.reopt)
+		ds.client, err = reapi.New(ctx, credential, *c.reopt, nil)
 		if err != nil {
 			return ds, err
 		}

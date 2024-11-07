@@ -149,7 +149,7 @@ func (c *run) run(ctx context.Context) error {
 	// init cloud logging?
 
 	ui.Default.PrintLines(fmt.Sprintf("reapi instance: %s\n", c.reopt.Instance))
-	client, err := reapi.New(ctx, credential, *c.reopt)
+	client, err := reapi.New(ctx, credential, *c.reopt, nil)
 	if err != nil {
 		return fmt.Errorf("failed to initialize reapi client: %w", err)
 	}
@@ -167,7 +167,7 @@ func (c *run) run(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("failed to get cas credential: %w", err)
 	}
-	casClient, err := reapi.New(ctx, ccred, *c.casopt)
+	casClient, err := reapi.New(ctx, ccred, *c.casopt, nil)
 	if err != nil {
 		return fmt.Errorf("failed to initialize cas client: %w", err)
 	}

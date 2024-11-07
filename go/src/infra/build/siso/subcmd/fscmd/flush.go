@@ -107,12 +107,12 @@ func (c *flushRun) run(ctx context.Context) error {
 		return err
 	}
 
-	client, err := reapi.New(ctx, credential, *c.reopt)
+	client, err := reapi.New(ctx, credential, *c.reopt, nil)
 	if err != nil {
 		return err
 	}
 	defer client.Close()
-	cacheStore := client.CacheStore()
+	cacheStore := client.RemoteCacheStore()
 
 	err = os.Chdir(c.dir)
 	if err != nil {
