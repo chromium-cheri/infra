@@ -19,6 +19,7 @@ func CrosAuditClassicCrosConfig() *Configuration {
 				CriticalActions: []string{
 					"Device is pingable (simple)",
 					"Is Chrome based",
+					"Audit camera",
 				},
 				Actions:   crosRepairActions(),
 				AllowFail: false,
