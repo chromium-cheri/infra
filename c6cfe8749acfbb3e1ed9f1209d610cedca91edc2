@@ -51,6 +51,24 @@
       "message": "go/gerrit-onboarding#review-enforcement\n\nMaybe it wasn\u0027t uploaded from a trusted device?",
       "revId": "c6cfe8749acfbb3e1ed9f1209d610cedca91edc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48697105_327de341",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2024-11-07T19:09:03Z",
+      "side": 1,
+      "message": "Probably because my chromium.org account wasn\u0027t linked with google.com. I\u0027m trying to add the link.",
+      "parentUuid": "e6ac8158_cc090c43",
+      "revId": "c6cfe8749acfbb3e1ed9f1209d610cedca91edc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
