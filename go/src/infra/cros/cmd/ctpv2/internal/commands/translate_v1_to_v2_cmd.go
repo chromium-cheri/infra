@@ -159,6 +159,20 @@ func getATPDeps(req *api.CTPv2Request) (parentWUID, invocationID string) {
 	return
 }
 
+// isALRun returns whether or not the current run is on AL or not.
+//
+// NOTE: This works under the assumption that a run is either all AL or none. If
+// we ever support mixed scheduling then we will need to update this.
+func isALRun(req *api.CTPv2Request) bool {
+	for _, request := range req.GetRequests() {
+		if request.IsAlRun {
+			return true
+		}
+	}
+
+	return false
+}
+
 // Execute executes the command.
 func (cmd *TranslateV1ToV2Cmd) Execute(ctx context.Context) error {
 	var err error
@@ -173,6 +187,7 @@ func (cmd *TranslateV1ToV2Cmd) Execute(ctx context.Context) error {
 		for _, ctpReq := range cmd.CtpV2Request.GetRequests() {
 			// do ATP msg to ctp request translation
 			if ctpReq.GetEncodedAtpTestJobMsg() != "" {
+				cmd.AlStateInfo.IsAlRun = true
 				// if atp encoded test job msg is present, then decode it & construct CTP req from it
 				err = cmd.constructCtpReqFromEncodedTestJobMsg(ctx, ctpReq)
 				if err != nil {
@@ -182,24 +197,25 @@ func (cmd *TranslateV1ToV2Cmd) Execute(ctx context.Context) error {
 			}
 		}
 
+		// If we are inside of an AL run then begin building up the WU tree.
 		// If the current run is an AL run then pull the ATP details out of the
 		// request arguments.
 		if parentWUID, invocationID := getATPDeps(cmd.CtpV2Request); parentWUID != "" && invocationID != "" {
-			// Set true if not done already.
-			cmd.AlStateInfo.IsAlRun = true
-
 			// Generate the top of the tree node to begin the ATP WU tree.
 			top, err := androidapi.NewWorkUnitNode(parentWUID, invocationID, androidapi.WULayerTestJob, nil, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
 			if err != nil {
 				return err
 			}
-
 			cmd.AlStateInfo.WorkUnitTrees["test"] = &androidapi.WorkUnitTree{
 				Head:        top,
 				ShardsByKey: map[string]*androidapi.WorkUnitNode{},
 			}
-
-			fmt.Printf("TOP Node %s: %+v\n", top.GetWorkUnit().Id, top)
+			Stdout.Printf("TOP Node %s: %+v\n", top.GetWorkUnit().Id, top)
+			Stdout.Printf("parentWUID:%s\tinvocationID: %s\n", parentWUID, invocationID)
+		} else if isALRun(cmd.CtpV2Request) {
+			// If we are in an AL run but no ATP information was provided then
+			// generate the invocation details in the during the suite run.
+			cmd.AlStateInfo.GenerateInvocation = true
 		}
 
 		return nil
@@ -269,6 +285,8 @@ func (cmd *TranslateV1ToV2Cmd) constructCtpReqFromEncodedTestJobMsg(ctx context.
 	}
 	logging.Infof(ctx, "successfully decoded test job msg!")
 	common.WriteAnyObjectToStepLog(ctx, step, testJobMsg, "decoded atp test job msg")
+
+	cmd.AlStateInfo.BuildID = testJobMsg.Build.BuildId
 
 	// populate the fields from received atp test job msg
 	err = populateCtpRequest(ctx, ctpReq, testJobMsg)
@@ -407,12 +425,6 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage) (*api.SuiteRequest, er
 	}
 
 	// Validations
-	if antsInvId == "" {
-		return nil, fmt.Errorf("no ants invocation id found")
-	}
-	if antsWuId == "" {
-		return nil, fmt.Errorf("no ants workunit id found")
-	}
 	if buildEnv == "" {
 		return nil, fmt.Errorf("no build env found")
 	}
