@@ -1,0 +1,58 @@
+plans:
+    - name: cros_base
+      criticalactions:
+        - name: 'Set state: needs_repair (''dut_set_state'')'
+        - name: DUT has board info ('dut_has_board_name')
+        - name: DUT has model info ('dut_has_model_name')
+        - name: Start ADB-base (Allow to fail) ('ctr_start_adb_container')
+          conditions:
+            - name: Is not cloudbot ('env_is_not_cloudbot')
+            - name: CrosToolRunner is up ('ctr_is_up')
+          dependencies:
+            - name: Stop ADB-base (Allow to fail) ('ctr_stop_adb_container')
+        - name: Start Servo-Nexus (Allow to fail) ('ctr_servo_nexus_start_container')
+          conditions:
+            - name: Testbed has Servo ('dut_servo_host_present')
+            - name: CrosToolRunner is up ('ctr_is_up')
+          dependencies:
+            - name: Stop Servo-Nexus (Allow to fail) ('ctr_servo_nexus_stop_container')
+    - name: cros_audit
+      criticalactions:
+        - name: Device is pingable (simple) ('cros_ping') (ALWAYS_RUN) (time:'15s')
+        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+    - name: close (Allow to fail)
+      criticalactions:
+        - name: Close Servo-host (Allow to fail) ('sample_pass')
+          conditions:
+            - name: Servo-host known ('dut_servo_host_present')
+            - name: Servo-host is sshable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+          dependencies:
+            - name: Copy messages from servo-host (Allow to fail) ('cros_copy_to_logs')
+              conditions:
+                - name: Servo-host known ('dut_servo_host_present')
+            - name: Copy eventlog.txt from servo-host (Allow to fail) ('cros_copy_to_logs')
+              conditions:
+                - name: Servo-host known ('dut_servo_host_present')
+            - name: Collect dmesg logs from Servo-host (Allow to fail) ('cros_dmesg')
+            - name: Collect servod logs (Allow to fail) ('cros_collect_servod_logs')
+              conditions:
+                - name: Servo-host known ('dut_servo_host_present')
+            - name: Remove in-use flag on servo-host (Allow to fail) ('cros_remove_servo_in_use')
+              conditions:
+                - name: Servo-host known ('dut_servo_host_present')
+            - name: Remove request to reboot if servo is good (Allow to fail) ('cros_remove_reboot_request')
+              conditions:
+                - name: Servo-host known ('dut_servo_host_present')
+                - name: Is servo_state:working ('servo_match_state')
+            - name: Turn off servo usbkey power (Allow to fail) ('servo_set') (ALWAYS_RUN)
+              conditions:
+                - name: Servo-host known ('dut_servo_host_present')
+            - name: Stop servod (Allow to fail) ('servo_host_servod_stop') (ALWAYS_RUN)
+              dependencies:
+                - name: Save UART capture (Allow to fail) ('servod_save_uart_capture')
+                  dependencies:
+                    - name: Stop UART capture (Allow to fail) ('servod_stop_uart_capture')
+        - name: Stop CFT containers ('sample_pass')
+          dependencies:
+            - name: Stop Servo-Nexus (Allow to fail) ('ctr_servo_nexus_stop_container')
+            - name: Stop ADB-base (Allow to fail) ('ctr_stop_adb_container')
