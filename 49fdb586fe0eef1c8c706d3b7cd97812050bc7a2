@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c09604_a212b224",
+        "filename": "go/src/infra/build/siso/reapi/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-07T06:20:13Z",
+      "side": 1,
+      "message": "no need to export this method?",
+      "revId": "49fdb586fe0eef1c8c706d3b7cd97812050bc7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b76e2bf8_e63530ec",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-07T06:20:13Z",
+      "side": 1,
+      "message": "need to set client.cache with remote cache itself?\n\nI guess reapi.CacheStore will use CacheStore.client.cache to access local cache,\nthen setting client.cache here may cause trouble?",
+      "revId": "49fdb586fe0eef1c8c706d3b7cd97812050bc7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cdbb837_f7421931",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-07T06:20:13Z",
+      "side": 1,
+      "message": "move this in cache.go,\nand clarify difference between this and RemoteCacheStore?",
+      "revId": "49fdb586fe0eef1c8c706d3b7cd97812050bc7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6b3287_e1190cba",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-07T06:20:13Z",
+      "side": 1,
+      "message": "can use client.CacheStore?",
+      "revId": "49fdb586fe0eef1c8c706d3b7cd97812050bc7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
