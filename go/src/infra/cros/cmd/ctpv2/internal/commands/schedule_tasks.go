@@ -580,6 +580,12 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 		// TODO(b/372507028): For a richer experience, attach errors to the
 		// metadata of the WU. For now focus on the "success" path.
 		if attemptNode != nil {
+			refreshedAttemptWU, err := attemptNode.Service.Get(attemptNode.GetWorkUnit().Id)
+			if err != nil {
+				return setTopLevelError(ctx, step, result, resultsChan, err, attemptNode)
+			}
+			attemptNode.SetWorkUnit(refreshedAttemptWU)
+
 			switch buildInfo.GetStatus() {
 			case buildbucketpb.Status_SUCCESS:
 				attemptNode.GetWorkUnit().State = common.TaskCompletedState
