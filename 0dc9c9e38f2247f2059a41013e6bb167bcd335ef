@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd950e0b_488f97de",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-07T23:49:57Z",
+      "side": 1,
+      "message": "It\u0027s a implementation detail but currently generating derivations is coupled with build. We don\u0027t know which package we want without the derivation. I will add a todo to decouple them.",
+      "parentUuid": "6ac6a21c_6c4f9b74",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41909eb2_2e7e2f46",
         "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
         "patchSetId": 34
@@ -203,6 +221,30 @@
       "side": 1,
       "message": "Oh... oops... I guess I wouldn\u0027t expect a non-nil error for an available package at all?",
       "parentUuid": "280f7687_68f5693f",
+      "range": {
+        "startLine": 110,
+        "startChar": 11,
+        "endLine": 110,
+        "endChar": 12
+      },
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d75d27_b49f8a21",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-07T23:49:57Z",
+      "side": 1,
+      "message": "It\u0027s possible that the package is available on linux-amd64 but its dependency is not. In this case it\u0027s considered an error because it\u0027s probably a human error.",
+      "parentUuid": "440e8533_c32fba1f",
       "range": {
         "startLine": 110,
         "startChar": 11,
