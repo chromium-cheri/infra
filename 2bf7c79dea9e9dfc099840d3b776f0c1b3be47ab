@@ -16,6 +16,64 @@
       "message": "code seems fine, please wait for Allen\u0027s review.",
       "revId": "2bf7c79dea9e9dfc099840d3b776f0c1b3be47ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f536c04_5b3e944e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-11-07T01:30:54Z",
+      "side": 1,
+      "message": "Thanks for the fix!",
+      "revId": "2bf7c79dea9e9dfc099840d3b776f0c1b3be47ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73eafa02_1d129633",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-11-07T01:30:54Z",
+      "side": 1,
+      "message": "nit: remove the extra spaces?",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ef592262_d711a34c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tTags: genTestResultTags(ctx, testRun, r.TestResult.GetTestInvocation()),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2bf7c79dea9e9dfc099840d3b776f0c1b3be47ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
