@@ -8,8 +8,6 @@ import (
 	"container/heap"
 	"context"
 	"fmt"
-	"os/exec"
-	"runtime"
 	"sort"
 	"strings"
 	"sync"
@@ -69,6 +67,7 @@ func (p *progress) start(ctx context.Context, b *Builder) {
 	p.resultstoreUploader = b.resultstoreUploader
 	p.done = make(chan struct{})
 	p.updateStopped = make(chan struct{})
+	go processList(ctx)
 	go p.update(ctx, b)
 }
 
@@ -115,7 +114,7 @@ func (p *progress) update(ctx context.Context, b *Builder) {
 			p.mu.Unlock()
 			if noProgress > 0 {
 				clog.Warningf(ctx, "thrashing? no step finished more than %s", noProgress)
-				go p.processList(ctx)
+				go processList(ctx)
 			}
 			if !ui.IsTerminal() || b.verbose {
 				continue
@@ -360,17 +359,4 @@ func (p *progress) ActiveSteps() []ActiveStepInfo {
 		})
 	}
 	return activeSteps
-}
-
-func (p *progress) processList(ctx context.Context) {
-	var cmd *exec.Cmd
-	switch runtime.GOOS {
-	case "windows":
-		cmd = exec.Command("tasklist.exe")
-	default:
-		// TODO(ukai): need to support other OS?
-		return
-	}
-	out, err := cmd.CombinedOutput()
-	clog.Warningf(ctx, "process list: %v\n%s", err, out)
 }
