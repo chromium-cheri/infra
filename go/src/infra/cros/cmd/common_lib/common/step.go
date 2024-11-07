@@ -17,8 +17,7 @@ import (
 // AddLinksToStepSummaryMarkdown adds provided links to provided step summary.
 func AddLinksToStepSummaryMarkdown(
 	step *build.Step,
-	testhausURL string,
-	gcsLink string) {
+	testhausURL, gcsLink, antsInvocationID string) {
 
 	links := []string{}
 	if testhausURL != "" {
@@ -26,6 +25,10 @@ func AddLinksToStepSummaryMarkdown(
 	}
 	if gcsLink != "" {
 		links = append(links, fmt.Sprintf("* [Test Artifacts Gcs Link](%s)", gcsLink))
+	}
+	if antsInvocationID != "" {
+		links = append(links, fmt.Sprintf("* [ATI Results go-link](http://go/ab/%s)\n", antsInvocationID))
+		links = append(links, fmt.Sprintf("* [ATI Results direct](https://android-build.corp.google.com/test_investigate/invocation/%s/?api-stack=atp)", antsInvocationID))
 	}
 	if len(links) > 0 {
 		step.SetSummaryMarkdown(strings.Join(links, "\n"))
