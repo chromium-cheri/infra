@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b31364ed_6dce3d1f",
+        "filename": "go/src/infra/build/siso/build/cachestore/cache_store.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-07T05:28:01Z",
+      "side": 1,
+      "message": "2024 ?",
+      "revId": "1e2e5eae97df01c685bfa046516f8e1c94fa1c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f80af7f8_3716c616",
+        "filename": "go/src/infra/build/siso/build/cachestore/cache_store.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-07T05:28:01Z",
+      "side": 1,
+      "message": "need package comment",
+      "revId": "1e2e5eae97df01c685bfa046516f8e1c94fa1c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b2731b0_28920703",
+        "filename": "go/src/infra/build/siso/build/cachestore/cache_store.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-07T05:28:01Z",
+      "side": 1,
+      "message": "separate 3rd patty import (github etc) and infra import?",
+      "revId": "1e2e5eae97df01c685bfa046516f8e1c94fa1c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
