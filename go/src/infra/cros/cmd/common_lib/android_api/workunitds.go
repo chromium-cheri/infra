@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"sort"
 
-	atp "infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
+	ab_prod "infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
 	"infra/cros/cmd/common_lib/common"
 )
 
@@ -18,44 +18,35 @@ type WULayer int
 
 func (w WULayer) String() string {
 	switch w {
-	case WULayerUnknown:
+	case Unknown:
 		return "UNKNOWN"
-	case WULayerTestJob:
+	case TestJob:
 		return "TEST_JOB"
-	case WULayerRun:
+	case Run:
 		return "RUN"
-	case WULayerShard:
+	case Shard:
 		return "SHARD"
-	case WULayerAttempt:
+	case Attempt:
 		return "ATTEMPT"
 	default:
-		return ""
+		return "ERROR"
 	}
 }
 
 const (
-	WULayerUnknown WULayer = iota
-	WULayerTestJob
-	WULayerRun
-	WULayerShard
-	WULayerAttempt
+	Unknown WULayer = iota
+	TestJob
+	Run
+	Shard
+	Attempt
 )
-
-type WorkUnitTree struct {
-	Head *WorkUnitNode
-
-	// ShardsByKey will be used to map shard nodes by the BuildsMap keys. This
-	// will allow us to remove the requirement of including the shards as
-	// arguments to scheduleAndMonitor().
-	ShardsByKey map[string]*WorkUnitNode
-}
 
 // WorkUnitNode encapsulates an ATP WorkUnit and associated metadata to keep the
 // tree in memory in a sensible way. Struct fields are not exposed to keep
 // access of the tree limited to the exposed functions.
 type WorkUnitNode struct {
 	// workUnit contains the actual ATP Work Unit of the node.
-	workUnit *atp.WorkUnit
+	workUnit *ab_prod.WorkUnit
 
 	// layer describes the which stage in the tree this work unit represents
 	layer WULayer
@@ -73,11 +64,11 @@ type WorkUnitNode struct {
 	Service WorkUnitService
 }
 
-func (w *WorkUnitNode) GetWorkUnit() *atp.WorkUnit {
+func (w *WorkUnitNode) GetWorkUnit() *ab_prod.WorkUnit {
 	return w.workUnit
 }
 
-func (w *WorkUnitNode) SetWorkUnit(newWU *atp.WorkUnit) {
+func (w *WorkUnitNode) SetWorkUnit(newWU *ab_prod.WorkUnit) {
 	w.workUnit = newWU
 }
 
@@ -103,19 +94,19 @@ func (w *WorkUnitNode) GetChildren() ChildNodes {
 func (w *WorkUnitNode) AddChild(node *WorkUnitNode) error {
 	// Enforce the layer hierarchy rules
 	switch w.layer {
-	case WULayerTestJob:
-		if node.layer != WULayerRun {
+	case TestJob:
+		if node.layer != Run {
 			return fmt.Errorf("only RUN type nodes can be added under TEST_JOB")
 		}
-	case WULayerRun:
-		if node.layer != WULayerShard {
+	case Run:
+		if node.layer != Shard {
 			return fmt.Errorf("only SHARD type nodes can be added under RUN")
 		}
-	case WULayerShard:
-		if node.layer != WULayerAttempt {
+	case Shard:
+		if node.layer != Attempt {
 			return fmt.Errorf("only ATTEMPT type nodes can be added under SHARD")
 		}
-	case WULayerAttempt:
+	case Attempt:
 		return fmt.Errorf("nodes cannot be added under ATTEMPT nodes")
 	default:
 		return fmt.Errorf("unexpected node type received")
@@ -132,7 +123,7 @@ func (w *WorkUnitNode) AddChild(node *WorkUnitNode) error {
 	return nil
 }
 
-func (w *WorkUnitNode) FetchHead() (*WorkUnitNode, error) {
+func (w *WorkUnitNode) FetchTop() (*WorkUnitNode, error) {
 	cycleChecker := map[*WorkUnitNode]struct{}{}
 
 	top := w
@@ -153,7 +144,7 @@ func (w *WorkUnitNode) FetchHead() (*WorkUnitNode, error) {
 }
 
 func (w *WorkUnitNode) FetchRunLayer() ([]*WorkUnitNode, error) {
-	topNode, err := w.FetchHead()
+	topNode, err := w.FetchTop()
 	if err != nil {
 		return nil, err
 	}
@@ -228,11 +219,11 @@ func NewWorkUnitNode(parentWUId, InvocationID string, nodeType WULayer, parent *
 		runNumber = 0
 	}
 	switch nodeType {
-	case WULayerRun:
+	case Run:
 		childRunNumber = runNumber
-	case WULayerShard:
+	case Shard:
 		childShardNumber = runNumber
-	case WULayerAttempt:
+	case Attempt:
 		childAttemptNumber = runNumber
 	}
 
