@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/maruel/subcommands"
+	"infra/build/siso/build/cachestore"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/cli"
@@ -107,7 +108,7 @@ func (c *flushRun) run(ctx context.Context) error {
 		return err
 	}
 
-	client, err := reapi.New(ctx, credential, *c.reopt)
+	client, err := reapi.New(ctx, credential, *c.reopt, nil)
 	if err != nil {
 		return err
 	}
@@ -176,7 +177,7 @@ func (c *flushRun) run(ctx context.Context) error {
 	return nil
 }
 
-func (c *flushRun) flush(ctx context.Context, cacheStore reapi.CacheStore, fname string, d digest.Digest, ent *pb.Entry) error {
+func (c *flushRun) flush(ctx context.Context, cacheStore cachestore.CacheStore, fname string, d digest.Digest, ent *pb.Entry) error {
 	w, err := os.Create(fname)
 	if err != nil {
 		return err

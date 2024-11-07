@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/cipd/version"
 
 	"infra/build/siso/auth/cred"
+	"infra/build/siso/build/cachestore"
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/iometrics"
 	"infra/build/siso/reapi/digest"
@@ -99,8 +100,9 @@ type grpcClientConn interface {
 
 // Client is a remote exec API client.
 type Client struct {
-	opt  Option
-	conn grpcClientConn
+	opt   Option
+	conn  grpcClientConn
+	cache cachestore.CacheStore
 
 	capabilities           *rpb.ServerCapabilities
 	bytestreamSingleflight singleflight.Group
@@ -173,7 +175,7 @@ func dialOptions(keepAliveParams keepalive.ClientParameters) []grpc.DialOption {
 }
 
 // New creates new remote exec API client.
-func New(ctx context.Context, cred cred.Cred, opt Option) (*Client, error) {
+func New(ctx context.Context, cred cred.Cred, opt Option, cache cachestore.CacheStore) (*Client, error) {
 	if opt.Address == "" {
 		return nil, errors.New("no reapi address")
 	}
@@ -196,11 +198,11 @@ func New(ctx context.Context, cred cred.Cred, opt Option) (*Client, error) {
 	if err != nil {
 		return nil, fmt.Errorf("failed to dial %s: %w", opt.Address, err)
 	}
-	return NewFromConn(ctx, opt, conn)
+	return NewFromConn(ctx, opt, conn, cache)
 }
 
 // NewFromConn creates new remote exec API client from conn.
-func NewFromConn(ctx context.Context, opt Option, conn grpcClientConn) (*Client, error) {
+func NewFromConn(ctx context.Context, opt Option, conn grpcClientConn, cache cachestore.CacheStore) (*Client, error) {
 	cc := rpb.NewCapabilitiesClient(conn)
 	capa, err := cc.GetCapabilities(ctx, &rpb.GetCapabilitiesRequest{
 		InstanceName: opt.Instance,
@@ -219,12 +221,23 @@ func NewFromConn(ctx context.Context, opt Option, conn grpcClientConn) (*Client,
 			opt.CompressedBlob = 0
 		}
 	}
-	return &Client{
+	client := &Client{
 		opt:          opt,
 		conn:         conn,
 		capabilities: capa,
 		m:            iometrics.New("reapi"),
-	}, nil
+		cache:        cache,
+	}
+	if client.cache == nil {
+		client.cache = NewRemoteCache(client)
+	}
+	return client, nil
+}
+
+// CacheStore returns the cache associated with the client.
+// This may be the RemoteCacheStore, or it may be a local / hybrid cache.
+func (c *Client) CacheStore() cachestore.CacheStore {
+	return c.cache
 }
 
 // Close closes the client.
