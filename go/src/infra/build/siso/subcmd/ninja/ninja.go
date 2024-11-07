@@ -38,6 +38,7 @@ import (
 	rspb "google.golang.org/genproto/googleapis/devtools/resultstore/v2"
 	"google.golang.org/grpc/grpclog"
 	"google.golang.org/protobuf/types/known/timestamppb"
+	"infra/build/siso/build/cachestore"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/cipd/version"
@@ -1735,7 +1736,7 @@ func (c *ninjaCmdRun) logSymlink(ctx context.Context) error {
 }
 
 type dataSource struct {
-	cache  build.CacheStore
+	cache  cachestore.CacheStore
 	client *reapi.Client
 }
 
