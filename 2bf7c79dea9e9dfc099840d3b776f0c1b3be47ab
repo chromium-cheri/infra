@@ -74,6 +74,30 @@
       ],
       "revId": "2bf7c79dea9e9dfc099840d3b776f0c1b3be47ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e300cf3c_5085887e",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1257237
+      },
+      "writtenOn": "2024-11-07T05:26:50Z",
+      "side": 1,
+      "message": "gofmt formats like this because TestMetadata has longer name.\nIt doesn\u0027t add spaces for above keys because of the comment in between.",
+      "parentUuid": "73eafa02_1d129633",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "2bf7c79dea9e9dfc099840d3b776f0c1b3be47ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
