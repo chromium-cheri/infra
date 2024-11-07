@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27090107_df5c8bbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-07T06:37:20Z",
+      "side": 1,
+      "message": "If windows is still failing, I will investigate the SSL cert issue tomorrow.",
+      "revId": "583c6c72fad33d9e481e4185f082093f4b929cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c44f4c_79e15114",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/darwin.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-07T06:37:20Z",
+      "side": 1,
+      "message": "https://gitlab.kitware.com/cmake/cmake/-/commit/8a06f173d906a750808ac1f5fbdbd91293ac474d",
+      "revId": "583c6c72fad33d9e481e4185f082093f4b929cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
