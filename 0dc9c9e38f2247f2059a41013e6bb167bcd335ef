@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ac6a21c_6c4f9b74",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-07T22:08:18Z",
+      "side": 1,
+      "message": "If build is false then I would expect to just error out at the first package which is not on disk then?",
+      "parentUuid": "710fe7dc_be0b5d56",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41909eb2_2e7e2f46",
         "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
         "patchSetId": 34
@@ -161,6 +179,30 @@
       "side": 1,
       "message": "As mentions in the comment above this line:\n\n```\n// Only skip a package if it\u0027s directly unavailable without checking\n// inner errors.\n```\n\nThat\u0027s the reason `\u003d\u003d` is used instead of `errors.Is`. Do you have any better idea?",
       "parentUuid": "0a2f894a_fa6b355f",
+      "range": {
+        "startLine": 110,
+        "startChar": 11,
+        "endLine": 110,
+        "endChar": 12
+      },
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "440e8533_c32fba1f",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-07T22:08:18Z",
+      "side": 1,
+      "message": "Oh... oops... I guess I wouldn\u0027t expect a non-nil error for an available package at all?",
+      "parentUuid": "280f7687_68f5693f",
       "range": {
         "startLine": 110,
         "startChar": 11,
@@ -237,6 +279,24 @@
       "side": 1,
       "message": "I have no idea - maybe add sso support later when needed?",
       "parentUuid": "a9b55bf7_2ff7b8dc",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ef5936_878210ee",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-07T22:08:18Z",
+      "side": 1,
+      "message": "maybe just TODO?",
+      "parentUuid": "5f184ee5_a359e875",
       "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -360,6 +420,30 @@
       "side": 1,
       "message": "Name is a string slice. It\u0027s actually \"Names\" or \"Cmd\" :/",
       "parentUuid": "39f7f039_643db486",
+      "range": {
+        "startLine": 140,
+        "startChar": 18,
+        "endLine": 140,
+        "endChar": 42
+      },
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c60b68f_9d950e5d",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-07T22:08:18Z",
+      "side": 1,
+      "message": "oh",
+      "parentUuid": "0f8b0776_da423e57",
       "range": {
         "startLine": 140,
         "startChar": 18,
@@ -512,6 +596,30 @@
       "side": 1,
       "message": "json.Indent is recommended (at least for google3 I guess) as the workaround for storing generated output.\n\n\u003e maps which can be randomly sorted\n\ngolang\u0027s json promised the keys in map would be sorted. Since protojson is using the library under the hood I would assume they will also be sorted: https://github.com/protocolbuffers/protobuf-go/blob/v1.35.1/encoding/protojson/encode.go#L152.",
       "parentUuid": "bfbbe665_55e23836",
+      "range": {
+        "startLine": 92,
+        "startChar": 18,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f101c7_cb669437",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/source/source.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-07T22:08:18Z",
+      "side": 1,
+      "message": "definitely feels fragile, but OK",
+      "parentUuid": "e421b68d_1c221b0a",
       "range": {
         "startLine": 92,
         "startChar": 18,
