@@ -205,39 +205,7 @@ func (c *Client) Missing(ctx context.Context, blobs []digest.Digest) ([]digest.D
 
 // UploadAll uploads all blobs specified in ds that are still missing in the CAS.
 func (c *Client) UploadAll(ctx context.Context, ds *digest.Store) (int, error) {
-	if c.conn == nil {
-		return 0, status.Error(codes.FailedPrecondition, "conn is not configured")
-	}
-	ctx, span := trace.NewSpan(ctx, "upload-all")
-	defer span.Close(nil)
-	blobs := ds.List()
-	span.SetAttr("blobs", len(blobs))
-	var missings []digest.Digest
-	// TODO(b/328332495): grpc should retry by service config?
-	err := retry.Do(ctx, func() error {
-		var err error
-		missings, err = c.Missing(ctx, blobs)
-		if err != nil {
-			return fmt.Errorf("missings: %w", err)
-		}
-		return nil
-	})
-	if err != nil {
-		return 0, err
-	}
-	clog.Infof(ctx, "upload %d -> missing %d", len(blobs), len(missings))
-	span.SetAttr("missings", len(missings))
-	var nuploads int
-	// TODO(b/328332495): grpc should retry by service config?
-	err = retry.Do(ctx, func() error {
-		var err error
-		nuploads, err = c.Upload(ctx, ds, missings)
-		if err != nil {
-			return fmt.Errorf("upload: %w", err)
-		}
-		return nil
-	})
-	return nuploads, err
+	return c.CacheStore().SetAllContent(ctx, ds)
 }
 
 var (
