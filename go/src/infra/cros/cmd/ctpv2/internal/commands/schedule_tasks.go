@@ -167,6 +167,7 @@ func (cmd *ScheduleTasksCmd) extractDepsFromFilterStateKeeper(
 	cmd.Config = sk.Config
 	cmd.AlStateInfo = sk.AlStateInfo
 	// Assign scheduler
+	// cmd.Scheduler = schedulers.NewDryRunScheduler()
 	switch s := sk.Scheduler; s {
 	case api.SchedulerInfo_QSCHEDULER:
 		cmd.Scheduler = schedulers.NewDirectBBScheduler()
@@ -494,14 +495,14 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	if buildsMapLen < logsAndAnalyticsLimit {
 		cmd.ObserveTrSchedulingStart(ctx, buildReq)
 	}
+
+	cmd.ObserveTrSchedulingStart(ctx, buildReq)
+
 	// BQ TODO log the request is in the scheduling tool (ie log the scheduke ID if possible?)
 	scheduledBuild, leaseID, err := cmd.Scheduler.ScheduleRequest(ctx, req, step)
 	if err != nil {
 		err = fmt.Errorf("error while scheduling req: %s", err)
-		// b/377196624 - limit analytics to avoid bot run oom
-		if buildsMapLen < logsAndAnalyticsLimit {
-			cmd.ObserveTrSchedulingFail(ctx, buildReq, err.Error())
-		}
+		cmd.ObserveTrSchedulingFail(ctx, buildReq, err.Error())
 		return setTopLevelError(ctx, step, result, resultsChan, err, attemptNode)
 	}
 	if leaseID != "" {
@@ -511,12 +512,12 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	// Don't poll for build status if this is a dry-run.
 	dryRun := cmd.Scheduler.GetSchedulerType() == schedulers.DryRunSchedulerType
 	if dryRun {
-		// Return incomplete results so that we don't completely ignore this failure
-		// in the recipe summary step.
-		result.Results = getIncompleteRunResults(buildReq)
-		err = fmt.Errorf("dry run skipped running TR")
-		return setTopLevelError(ctx, step, result, resultsChan, err, attemptNode)
+		step.SetSummaryMarkdown("Task launch skipped in dry-run mode")
+		return nil
 	}
+
+	// scheduledBuild := &buildbucketpb.Build{Id: 8731585063095015425}
+	// leaseID := ""
 
 	summaries := []string{}
 	if scheduledBuild != nil && scheduledBuild.GetId() != 0 {

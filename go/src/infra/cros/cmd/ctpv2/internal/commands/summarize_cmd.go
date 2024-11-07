@@ -35,6 +35,8 @@ type SummarizeCmd struct {
 
 	// Updates
 	ExecuteResponses *steps.ExecuteResponses
+
+	AlStateInfo *data.AlStateInfo
 }
 
 // ExtractDependencies extracts all the command dependencies from state keeper.
@@ -93,6 +95,8 @@ func (cmd *SummarizeCmd) extractDepsFromFilterStateKeepr(
 	if sk.DddTrackerMap != nil && len(sk.DddTrackerMap) > 0 {
 		cmd.DddTrackerMap = sk.DddTrackerMap
 	}
+
+	cmd.AlStateInfo = sk.AlStateInfo
 
 	return nil
 }
@@ -168,6 +172,16 @@ func (cmd *SummarizeCmd) Execute(ctx context.Context) error {
 
 		errResultErr := ProcessResultsMap(ctx, errorResultKeys, errorResultMap)
 		nonErrResultErr := ProcessResultsMap(ctx, nonErrorResultKeys, nonErrorResultMap)
+
+		// If we we are in an AL run and have an invocation attached link to the
+		// ATI page.
+		if cmd.AlStateInfo != nil {
+			tree := cmd.AlStateInfo.GetWorkUnitTree()
+			if tree != nil && tree.Head != nil {
+				link := fmt.Sprintf("[ATI Results](https://android-build.corp.google.com/test_investigate/invocation/%s/?api-stack=atp)", tree.Head.GetWorkUnit().InvocationId)
+				step.SetSummaryMarkdown(link)
+			}
+		}
 
 		// Assign non nil err (if any) so that this step fails
 		if errResultErr != nil {
