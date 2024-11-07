@@ -157,8 +157,11 @@ func (cmd *MiddleOutRequestCmd) Execute(ctx context.Context) error {
 		}(),
 		pool: pool,
 	}
-
+	time.Sleep(5 * time.Second)
+	logging.Infof(ctx, "PRE mo")
 	trReqs, err := middleOut(ctx, cmd.InternalTestPlan, cfg)
+	time.Sleep(5 * time.Second)
+	logging.Infof(ctx, "middle out cmd done")
 	if err != nil {
 		status = analytics.Fail
 		if cmd.BQClient != nil {
@@ -341,10 +344,14 @@ func middleOut(ctx context.Context, resp *api.InternalTestplan, cfg distroCfg) (
 		// Goal here is to make the hwEquivalenceMap; such that when we go to distribute the hwToTCMap
 		// We can lookup what HW options are available.
 		for key, hwOptions := range solverData.hwUUIDMap {
+
 			solverData.hwEquivalenceMap[key] = findMatches(ctx, hwOptions, solverData.flatHWUUIDMap)
+
 		}
 	}
+	time.Sleep(5 * time.Second)
 
+	logging.Infof(ctx, "after match")
 	return createTrRequests(greedyDistro(ctx, solverData), solverData)
 }
 
@@ -380,9 +387,18 @@ func createTrRequests(distro map[uint64][][]string, solverData *middleOutData) (
 
 // Given the class map, and the tc map, gather the lab loading for the devices, and make our best guess at assigning tests to HW.
 func greedyDistro(ctx context.Context, solverData *middleOutData) map[uint64][][]string {
+	time.Sleep(5 * time.Second)
 
+	logging.Infof(ctx, "in greedy")
 	populateLabAvalability(ctx, solverData)
+	time.Sleep(5 * time.Second)
+
+	logging.Infof(ctx, "in greedy post populate")
+
 	orderedHw := hwSearchOrdering(solverData.hwEquivalenceMap)
+	time.Sleep(5 * time.Second)
+
+	logging.Infof(ctx, "in greedy post ordering")
 
 	// Starting with the HW classes with the least amount of  equivalent classes
 	for _, hwS := range orderedHw {
@@ -405,6 +421,9 @@ func greedyDistro(ctx context.Context, solverData *middleOutData) map[uint64][][
 
 		}
 	}
+	time.Sleep(5 * time.Second)
+
+	logging.Infof(ctx, "in greedy at end")
 
 	return solverData.finalAssignments
 }
