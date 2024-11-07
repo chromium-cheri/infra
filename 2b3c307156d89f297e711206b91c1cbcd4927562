@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3abe2085_5ba6e9fc",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-07T00:35:03Z",
+      "side": 1,
+      "message": "can you add a comment why we need to set this?",
+      "range": {
+        "startLine": 41,
+        "startChar": 24,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "50eec304_3dfbe8de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\t// This is required to be set to 0 for the publish container to work.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2b3c307156d89f297e711206b91c1cbcd4927562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
