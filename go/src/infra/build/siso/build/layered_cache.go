@@ -74,6 +74,14 @@ func (lc *LayeredCache) SetContent(ctx context.Context, d digest.Digest, f strin
 	return nil
 }
 
+func (lc *LayeredCache) SetAllContent(ctx context.Context, d *digest.Store) (n int, err error) {
+	for _, cache := range lc.caches {
+		if n, err = cache.SetAllContent(ctx, d); err != nil {
+		}
+	}
+	return n, nil
+}
+
 // HasContent checks whether content of the digest exists in the cache.
 func (lc *LayeredCache) HasContent(ctx context.Context, d digest.Digest) bool {
 	for _, cache := range lc.caches {

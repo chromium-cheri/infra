@@ -16,6 +16,7 @@ import (
 const FirstOnly = "firstonly"
 const SecondOnly = "secondonly"
 const Both = "both"
+const BothSetAll = "bothsetalll"
 const Neither = "neither"
 const NewlyAdded = "newly_added"
 
@@ -54,6 +55,12 @@ func TestLayeredCache(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	setAllStore := digest.NewStore()
+	setAllStore.Set(digest.FromBytes(BothSetAll, []byte(BothSetAll)))
+	if _, err := cache.SetAllContent(ctx, setAllStore); err != nil {
+		t.Fatal(err)
+	}
+
 	if err := setContent(ctx, cache, NewlyAdded); err != nil {
 		t.Fatal(err)
 	}
@@ -67,6 +74,7 @@ func TestLayeredCache(t *testing.T) {
 		FirstOnly,
 		SecondOnly,
 		Both,
+		BothSetAll,
 		NewlyAdded,
 	} {
 		if !cache.HasContent(ctx, makeDigest(tc)) {
