@@ -839,7 +839,15 @@ func GenerateNewBuildReqForRetry(ctx context.Context, buildReq *data.BuildReques
 		}
 	}
 
-	retryBuildReq.OriginalTrReq.Tcs = newTcs
+	// If there are retriableTests but none of them exists in OriginalTrReq.Tcs, resulting newTcs being empty.
+	// It is very likely to be a tast/gtest tests that still using autotest wrappers.
+	// These wrapper test usually does not mark itself as FAIL if it is just a wrapped tast/gtest test case fails.
+	// These wrapper usually FAILs at more critical situation like tast does not start, or pre_job does not succeeds.
+	// In this case, we should preserve OriginalTrReq.Tcs, rather than replacing with empty newTcs.
+	// See b/377829218 for related bugs.
+	if len(newTcs) > 0 || len(retriableTests) == 0 {
+		retryBuildReq.OriginalTrReq.Tcs = newTcs
+	}
 	return &retryBuildReq
 }
 
