@@ -374,9 +374,10 @@ func ToExecuteResponses(testResultMap map[string][]*data.TestResults) *steps.Exe
 			if taskResult != nil {
 				taskResults = append(taskResults, taskResult)
 			}
+			// if we find onelure, keep the verdict as failed.
 			if testResult.GetFailureErr() != nil {
 				verdict = test_platform.TaskState_VERDICT_FAILED
-			} else {
+			} else if verdict != test_platform.TaskState_VERDICT_FAILED {
 				verdict = test_platform.TaskState_VERDICT_PASSED
 			}
 		}
