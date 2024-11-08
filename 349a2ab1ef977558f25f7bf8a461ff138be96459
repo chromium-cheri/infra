@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9499c5c3_e222c5b8",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T01:49:50Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix build/siso/subcmd/fscmd` to fix this.\n\nPlease fix.",
+      "parentUuid": "804e4854_e7e317bd",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "349a2ab1ef977558f25f7bf8a461ff138be96459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
