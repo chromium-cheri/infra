@@ -49,7 +49,7 @@ func (re *RemoteExec) prepareInputs(ctx context.Context, cmd *execute.Cmd) (dige
 		if err != nil {
 			return err
 		}
-		n, err := re.client.UploadAll(ctx, ds)
+		n, err := re.client.CacheStore().SetAllContent(ctx, ds)
 		if err != nil {
 			return fmt.Errorf("failed to upload all %s: %w", cmd, err)
 		}
