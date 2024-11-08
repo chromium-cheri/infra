@@ -20,7 +20,6 @@ import (
 	"os"
 	"path"
 	"path/filepath"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -426,7 +425,7 @@ func FetchContainerMetadata(ctx context.Context, containerGcsPath string) (*buil
 
 	// Just here to prevent race conditions of shards fighting over a file.
 	rand.Seed(time.Now().UnixNano())
-	tempRootDir = path.Join(tempRootDir, strconv.Itoa(rand.Int()))
+	// tempRootDir = path.Join(tempRootDir, strconv.Itoa(rand.Int()))
 
 	localFilePath, err := DownloadGcsFileToLocal(ctx, containerGcsPath, tempRootDir)
 	if err != nil {

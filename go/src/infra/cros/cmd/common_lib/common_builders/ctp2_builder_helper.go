@@ -210,7 +210,9 @@ func canBeGrouped(r1, r2 *testapi.CTPRequest) bool {
 		removeNonGroupableSuiteFields(r2.GetSuiteRequest())) {
 		return false
 	}
-
+	if len(r1.GetScheduleTargets()) > 10 {
+		return false
+	}
 	// Compare filters provided
 	if len(r1.GetKarbonFilters()) != len(r2.GetKarbonFilters()) {
 		return false

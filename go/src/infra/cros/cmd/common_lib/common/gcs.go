@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"log"
 	"net/url"
 	"os"
 	"os/exec"
@@ -18,6 +19,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/storage"
+	"github.com/gofrs/flock"
 	"google.golang.org/api/option"
 	"google.golang.org/protobuf/encoding/protojson"
 
@@ -206,10 +208,49 @@ func DownloadGcsFileToLocal(ctx context.Context, gcsPath string, tempRootDir str
 		return "", err
 	}
 	localFilePath := path.Join(tempRootDir, urlPath)
-	if err := DownloadGcsFileAsLocalFile(ctx, gcsPath, localFilePath); err != nil {
+	lockFile := path.Join(tempRootDir, "lock")
+	if err := DownloadGcsFileToLocalSafe(ctx, gcsPath, localFilePath, lockFile); err != nil {
 		return "", err
 	}
 	return localFilePath, nil
+}
+
+func DownloadGcsFileToLocalSafe(ctx context.Context, gcsPath string, localFilePath string, lockFile string) error {
+	// This method will first try to get an existing login token from the known token files.
+	// If it does not exist it will gcloud auth, then get the token.
+	// the `gcloud auth` commands will be a system level lock command to avoid DB races (which caused crashes).
+	// Thus other CTR instances will be held in line until the one with the lock finishes.
+	// Only the first execution on the drone (or after a 24hr expiration time) should ever need to `auth`.
+	found := FileExists(localFilePath)
+	if found {
+		return nil
+	}
+
+	log.Println("Attempting to gcs pull.")
+	// Get the lock, which is a blocking call to wait for the lock.
+	fileLock := flock.New(lockFile)
+	err := fileLock.Lock()
+	if err != nil {
+		return errors.Annotate(err, "failed to get FLock prior to gcloud calls").Err()
+	}
+	defer fileLock.Unlock()
+	log.Println("FLock obtained")
+
+	// Check the Auth again. Its possible someone else was authing as we waited for the lock.
+	found = FileExists(localFilePath)
+	if found {
+		return nil
+	}
+	// Finally, if nothing was there, and we have the lock, auth/return the str.
+	return DownloadGcsFileAsLocalFile(ctx, gcsPath, localFilePath)
+}
+
+func FileExists(filename string) bool {
+	info, err := os.Stat(filename)
+	if os.IsNotExist(err) {
+		return false
+	}
+	return !info.IsDir()
 }
 
 // DownloadGcsFileAsLocalFile downloads gcs file as specific local file if it doesn't exist.

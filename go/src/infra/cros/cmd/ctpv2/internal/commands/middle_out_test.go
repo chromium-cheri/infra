@@ -7,10 +7,15 @@ package commands
 import (
 	"context"
 	"fmt"
+	"io/ioutil"
+	"log"
 	"reflect"
 	"testing"
 
+	pb "go.chromium.org/chromiumos/config/go/test/api"
+
 	hashstructure "github.com/mitchellh/hashstructure/v2"
+	"google.golang.org/protobuf/encoding/protojson"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	dut_api "go.chromium.org/chromiumos/config/go/test/lab/api"
@@ -1616,36 +1621,37 @@ type allowedAssignment struct {
 }
 
 // // Intentionally commented out. This is a helpful method for debugging e2e flow.
-// func parseTestPlan(source string) *pb.InternalTestplan {
-// 	unmarshalOptions := protojson.UnmarshalOptions{
-// 		AllowPartial:   false,
-// 		DiscardUnknown: false,
-// 	}
-// 	testPlan := pb.InternalTestplan{}
-// 	err := unmarshalOptions.Unmarshal([]byte(source), &testPlan)
-// 	if err != nil {
-// 		log.Fatal(err)
-// 	}
-// 	return &testPlan
-// }
+func parseTestPlan(source string) *pb.InternalTestplan {
+	unmarshalOptions := protojson.UnmarshalOptions{
+		AllowPartial:   false,
+		DiscardUnknown: false,
+	}
+	testPlan := pb.InternalTestplan{}
+	err := unmarshalOptions.Unmarshal([]byte(source), &testPlan)
+	if err != nil {
+		log.Fatal(err)
+	}
+	return &testPlan
+}
 
-// // Intentionally commented out. This is a helpful method for debugging e2e flow.
-// func TestExecute(t *testing.T) {
-// 	data, err := ioutil.ReadFile("test.json")
-// 	if err != nil {
-// 		fmt.Println("Error reading file:", err)
-// 		return
-// 	}
-
-// 	jsonString := string(data)
-// 	testPlan := parseTestPlan(jsonString)
-
-// 	cfg := distroCfg{
-// 		maxInShard:      150,
-// 		pool:            "wificell",
-// 		isUnitTest:      true,
-// 		unitTestDevices: 1,
-// 	}
-// 	req, err := middleOut(makeCtx(), testPlan, cfg)
-
-// }
+// Intentionally commented out. This is a helpful method for debugging e2e flow.
+func TestExecute(t *testing.T) {
+	data, err := ioutil.ReadFile("full.txt")
+	if err != nil {
+		fmt.Println("Error reading file:", err)
+		return
+	}
+	fmt.Println("reading")
+	jsonString := string(data)
+	testPlan := parseTestPlan(jsonString)
+	fmt.Println("parsed testplan")
+	cfg := distroCfg{
+		maxInShard:      150,
+		pool:            "wificell",
+		isUnitTest:      false,
+		unitTestDevices: 0,
+	}
+	req, err := middleOut(makeCtx(), testPlan, cfg)
+	fmt.Println(len(req))
+	t.Fatal("foo")
+}
