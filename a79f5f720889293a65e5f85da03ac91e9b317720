@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a518ac3_2158f460",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "we\u0027ll need to set action result to local cache.\n\nfyi: https://user.git.corp.google.com/ukai/gomax/+/refs/heads/main/build/cache.go",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a714bf_40d8e504",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "doc comment on exported type",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3808a8a2_4187c28e",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4487b3_2d067544",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "\u0026LayerdCache{}",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc330458_600c5970",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af646e2a_1decb122",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b23d99f_e51650f4",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "when lc.caches is empty, it returns nil, nil\nbut should return error?",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c52f2f9_55fe9ec8",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e16a6f_2769dbbc",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "when lc.caches is empty, it returns nil, nil\nbut should return error?",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b9228a1_42afff9f",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63537248_b9b9149c",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0424e438_658ad4db",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006c5877_911bbca8",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "handle when len(lc.caches) \u003d\u003d 0 case?",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b42e81_3955f916",
+        "filename": "go/src/infra/build/siso/build/layered_cache_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "better to print err of set content?",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fefc0d46_ea116548",
+        "filename": "go/src/infra/build/siso/build/layered_cache_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "better to err of set content?",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d108c0_88c51ab2",
+        "filename": "go/src/infra/build/siso/build/layered_cache_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "better to print err of set content?",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3729745f_89835de2",
+        "filename": "go/src/infra/build/siso/build/layered_cache_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "better to print err of set content?",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55fa76be_56d98106",
+        "filename": "go/src/infra/build/siso/build/layered_cache_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "better to print err of set content?",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "736c2f52_77716ec9",
+        "filename": "go/src/infra/build/siso/build/layered_cache_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "got before want\ngo/go-style/decisions#got-before-want",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b21d22ec_b85b6075",
+        "filename": "go/src/infra/build/siso/build/layered_cache_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "disjoint table test?\ngo/gotip/episodes/50",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "416b50ed_8ca1741f",
+        "filename": "go/src/infra/build/siso/build/layered_cache_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "keep going to test other test case?\ngo/go-style/decisions#keep-going",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f727ac92_bff4b37c",
+        "filename": "go/src/infra/build/siso/build/layered_cache_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "got before want",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e732adba_1fe0f166",
+        "filename": "go/src/infra/build/siso/build/layered_cache_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "keep going to test other test case?",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a649a1c3_74c5f7dd",
+        "filename": "go/src/infra/build/siso/build/layered_cache_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "keep going to test other test case?",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d651f1bf_3276e8d0",
+        "filename": "go/src/infra/build/siso/build/layered_cache_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T04:21:27Z",
+      "side": 1,
+      "message": "got before want",
+      "revId": "a79f5f720889293a65e5f85da03ac91e9b317720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
