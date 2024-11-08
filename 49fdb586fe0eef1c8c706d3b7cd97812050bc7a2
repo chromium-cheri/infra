@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5f04baa_9fa6527f",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-08T02:02:14Z",
+      "side": 1,
+      "message": "ah, local cache won\u0027t need for UploadAll (for source file, which already exists on disk).\n\nlocal cache is needed for exec cache, and its output.",
+      "parentUuid": "23e5bd81_e9cd7368",
+      "revId": "49fdb586fe0eef1c8c706d3b7cd97812050bc7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1cdbb837_f7421931",
         "filename": "go/src/infra/build/siso/reapi/reapi.go",
         "patchSetId": 3
