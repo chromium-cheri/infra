@@ -7,6 +7,7 @@ package commands
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -149,21 +150,21 @@ func (cmd *AlStatusUpdateCmd) initRunAndShards(ctx context.Context) error {
 		return nil
 	}
 
-	logging.Debugf(ctx, "TOP Parent %s-%s#%d: %+v\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetIndex(), head)
+	fmt.Printf("TOP Parent %s-%s#%d: %+v\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetIndex(), head)
 
 	// Generate and insert the Run Node into the WU tree.
 	runNode, err := androidapi.NewWorkUnitNode(head.GetWorkUnit().Id, head.GetWorkUnit().InvocationId, androidapi.WULayerRun, head, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
 	if err != nil {
 		return err
 	}
-	logging.Debugf(ctx, "NEW RUN Node %s-%s#%d: %+v\n", runNode.GetWorkUnit().Id, runNode.GetWorkUnit().Name, runNode.GetIndex(), runNode)
+	fmt.Printf("NEW RUN Node %s-%s#%d: %+v\n", runNode.GetWorkUnit().Id, runNode.GetWorkUnit().Name, runNode.GetIndex(), runNode)
 
 	for key := range cmd.BuildsMap {
 		// NOTE: Shards are unique for a given tree/run. When we migrate to
 		// multiple runs this will not collide since they'll be in separate
 		// trees.
 		if _, ok := tree.ShardsByKey[key]; !ok {
-			logging.Debugf(ctx, "Run Parent %s-%s#%d: %+v\n", runNode.GetWorkUnit().Id, runNode.GetWorkUnit().Name, runNode.GetIndex(), head)
+			fmt.Printf("Run Parent %s-%s#%d: %+v\n", runNode.GetWorkUnit().Id, runNode.GetWorkUnit().Name, runNode.GetIndex(), head)
 
 			// Generate and insert the Run Node into the WU tree.
 			shardNode, err := androidapi.NewWorkUnitNode(runNode.GetWorkUnit().Id, runNode.GetWorkUnit().InvocationId, androidapi.WULayerShard, runNode, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
@@ -171,7 +172,7 @@ func (cmd *AlStatusUpdateCmd) initRunAndShards(ctx context.Context) error {
 				return err
 			}
 
-			logging.Debugf(ctx, "NEW SHARD Node %s-%s#%d: %+v\n", shardNode.GetWorkUnit().Id, shardNode.GetWorkUnit().Name, shardNode.GetIndex(), shardNode)
+			fmt.Printf("NEW SHARD Node %s-%s#%d: %+v\n", shardNode.GetWorkUnit().Id, shardNode.GetWorkUnit().Name, shardNode.GetIndex(), shardNode)
 			tree.ShardsByKey[key] = shardNode
 		}
 	}
@@ -206,8 +207,8 @@ func updateAllNodes(ctx context.Context, service *androidapi.Service, head *andr
 			return err
 		}
 
-		if child.GetWorkUnit().State != common.TaskCompletedState {
-			logging.Debugf(ctx, "%s-%s: child %s-%s in state %s, allPassed set to FALSE", head.GetWorkUnit().Id, head.GetWorkUnit().Name, child.GetWorkUnit().Id, child.GetWorkUnit().Name, child.GetWorkUnit().State)
+		if strings.ToLower(child.GetWorkUnit().State) != strings.ToLower(common.TaskCompletedState) {
+			fmt.Printf("%s-%s: child %s-%s in state %s, allPassed set to FALSE", head.GetWorkUnit().Id, head.GetWorkUnit().Name, child.GetWorkUnit().Id, child.GetWorkUnit().Name, child.GetWorkUnit().State)
 			allPassed = false
 		}
 	}
@@ -224,16 +225,16 @@ func updateAllNodes(ctx context.Context, service *androidapi.Service, head *andr
 	// Update the state of the current node based on the child nodes.
 	if allPassed {
 		head.GetWorkUnit().State = common.TaskCompletedState
-		logging.Debugf(ctx, "WU %s-%s set as %s, all children passed", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
+		fmt.Printf("WU %s-%s set as %s, all children passed", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
 	} else {
 		head.GetWorkUnit().State = common.TaskErrorState
-		logging.Debugf(ctx, "WU %s-%s set as %s, not all children passed", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
+		fmt.Printf("WU %s-%s set as %s, not all children passed", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
 		head.GetWorkUnit().DebugInfo = &androidbuildinternal.DebugInfo{
 			ErrorCode:    1,
 			ErrorMessage: "Not all children WUs passed",
 			ErrorName:    "Failed Children",
 		}
-		logging.Debugf(ctx, "WU %s-%s completed testing in %s status", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
+		fmt.Printf("WU %s-%s completed testing in %s status", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
 	}
 
 	// Send the WU to the ATP API to be updated.
@@ -283,7 +284,7 @@ func (cmd *AlStatusUpdateCmd) Execute(ctx context.Context) error {
 	// WORK UNIT MAINTENANCE
 	err = cmd.initRunAndShards(ctx)
 	if err != nil {
-		logging.Infof(ctx, "error while initing run layer: %s", err.Error())
+		fmt.Printf("error while initing run layer: %s", err.Error())
 		if !common.IsLedRun(cmd.BuildState.Build().GetBuilder()) {
 			return err
 		}
