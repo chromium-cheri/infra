@@ -1,8 +1,8 @@
 create {
   source {
     url {
-      download_url: "https://www.openssl.org/source/openssl-1.1.1t.tar.gz"
-      version: "1.1.1t"
+      download_url: "https://www.openssl.org/source/openssl-1.1.1w.tar.gz"
+      version: "1.1.1w"
     }
     patch_version: "chromium.4"
     patch_dir: "patches"
