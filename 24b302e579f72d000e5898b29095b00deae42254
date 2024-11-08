@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78539c9_9193d08a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-08T19:24:19Z",
+      "side": 1,
+      "message": "pass led:\nhttps://ci.chromium.org/ui/p/chromeos/builders/testplatform.shadow/cros_test_platform/b8731811628935349681/infra\n\nfail led:\nhttp://ci.chromium.org/b/8731811566690178353/infra",
+      "revId": "24b302e579f72d000e5898b29095b00deae42254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
