@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f21e6ebe_0d774e7b",
+        "filename": "go/src/infra/cros/recovery/namespace/namespace_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-11-08T22:45:42Z",
+      "side": 1,
+      "message": "nit: We might as well test the positive case?",
+      "fixSuggestions": [
+        {
+          "fixId": "b4c87d64_a76f022f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/namespace/namespace_test.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "\t\t{\"partner-os\", true},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9707df672dc3dd190a69c58f88bd8b4eb1b207c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77a9cfc_6583e25d",
+        "filename": "go/src/infra/cros/recovery/namespace/namespace_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-11-08T22:45:42Z",
+      "side": 1,
+      "message": "Nit: test message format\n\nPlease fix this INFO reported by Tip Prediction: AI Readability\n\nAnalyzer Description: Runs go/tip-prediction tool on the commit.\nOwner: peeps-genai-team@google.com\n\nAI Readability\n\nReview [go/go-style/decisions#got-before-want](http://go/go-style/decisions#got-before-want) - it may improve this code:\n\nTest outputs should include the actual value that the function returned before printing the value that was expected. A standard format for printing test outputs is `YourFunc(%v) \u003d %v, want %v`. Where you would write \"actual\" and \"expected\", prefer using the words \"got\" and \"want\", respectively.\n\nWas this tip helpful? [Yes 👍](http://go/gerrit-tip-prediction-thumbs-up?title\u003d[Yes%20👍]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F6005378%2F1) / [No 👎](http://go/gerrit-tip-prediction-thumbs-down?title\u003d[No%20👎]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F6005378%2F1)\nWould you like to provide additional [feedback](http://go/gerrit-tip-prediction-feedback?title\u003d[Feedback]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F6005378%2F1)?\nWant to opt out of Tip Predictions completely? [Opt out](http://go/gerrit-tip-prediction-optout)\nOther questions? Check out the [FAQs](http://go/gerrit-tip-prediction-faqs).",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 81
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "79a08aac_14e0c5b4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/namespace/namespace_test.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tt.Errorf(\"%q -\u003e namespace is expected to be partner but not detected\", tc.name)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9707df672dc3dd190a69c58f88bd8b4eb1b207c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
