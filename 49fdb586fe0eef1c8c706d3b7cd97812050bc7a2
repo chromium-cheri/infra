@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e5bd81_e9cd7368",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-11-08T01:55:44Z",
+      "side": 1,
+      "message": "Hopefully the child CLs should explain this (they\u0027re still WIP though).\n\nIn many cases, instead of calling `cache.SetContent`, we call `client.UploadAll`. I\u0027m hoping to make `client.UploadAll` just call `cache.SetContent` under the hood, so it needs to store the cache.\n\nIn the longer term, maybe we can just have the callers know where the cache is instead of storing the client, and then the callers, instead of calling `client.UploadAll` can directly call `cache.SetContent` themselves.",
+      "parentUuid": "bd9db779_ac84365a",
+      "revId": "49fdb586fe0eef1c8c706d3b7cd97812050bc7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cdbb837_f7421931",
