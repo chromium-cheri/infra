@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e5e161_eec543bc",
+        "filename": "go/src/infra/build/siso/reapi/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-11-08T00:33:32Z",
+      "side": 1,
+      "message": "I do need it exported, as I\u0027ll need to call `layeredCache.AddLayer(NewRemoteCache(client))`",
+      "parentUuid": "87c09604_a212b224",
+      "revId": "49fdb586fe0eef1c8c706d3b7cd97812050bc7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b76e2bf8_e63530ec",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-07T06:20:13Z",
       "side": 1,
       "message": "need to set client.cache with remote cache itself?\n\nI guess reapi.CacheStore will use CacheStore.client.cache to access local cache,\nthen setting client.cache here may cause trouble?",
+      "revId": "49fdb586fe0eef1c8c706d3b7cd97812050bc7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a34bce_4c3558e3",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-11-08T00:33:32Z",
+      "side": 1,
+      "message": "reapi.CacheStore won\u0027t access the local cache. The plan is:\n* `reapi.CacheStore` is a remote-only cache\n* `LocalCacheStore` is a local-only cache\n* `LayeredCache` contains both of the above, and is what will ensure that you check the local cache before attempting the remote cache.",
+      "parentUuid": "b76e2bf8_e63530ec",
       "revId": "49fdb586fe0eef1c8c706d3b7cd97812050bc7a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba9b4b2_81564077",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-11-08T00:33:32Z",
+      "side": 1,
+      "message": "I\u0027ve done a little refactoring to attempt to decouple them.",
+      "parentUuid": "1cdbb837_f7421931",
+      "revId": "49fdb586fe0eef1c8c706d3b7cd97812050bc7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f6b3287_e1190cba",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-11-07T06:20:13Z",
       "side": 1,
       "message": "can use client.CacheStore?",
+      "revId": "49fdb586fe0eef1c8c706d3b7cd97812050bc7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25dbfe1d_2fc7cd95",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-11-08T00:33:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f6b3287_e1190cba",
       "revId": "49fdb586fe0eef1c8c706d3b7cd97812050bc7a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
