@@ -184,7 +184,7 @@ func (cmd *AlStatusUpdateCmd) initRunAndShards(ctx context.Context) error {
 //
 // NOTE: This leverages the fact that we set the state for the attempt nodes
 // inside the schedule_tasks command.
-func updateAllNodes(service *androidapi.Service, head *androidapi.WorkUnitNode) error {
+func updateAllNodes(ctx context.Context, service *androidapi.Service, head *androidapi.WorkUnitNode) error {
 	children := head.GetChildren()
 	// Once we've reached the attempt layer update the WU and return.
 	if children.Len() == 0 {
@@ -201,12 +201,13 @@ func updateAllNodes(service *androidapi.Service, head *androidapi.WorkUnitNode) 
 	allPassed := true
 	for _, child := range children {
 		// Recursively call on all children so they can update their statuses
-		err := updateAllNodes(service, child)
+		err := updateAllNodes(ctx, service, child)
 		if err != nil {
 			return err
 		}
 
 		if child.GetWorkUnit().State != common.TaskCompletedState {
+			logging.Debugf(ctx, "%s-%s: child %s-%s in state %s, allPassed set to FALSE", head.GetWorkUnit().Id, head.GetWorkUnit().Name, child.GetWorkUnit().Id, child.GetWorkUnit().Name, child.GetWorkUnit().State)
 			allPassed = false
 		}
 	}
@@ -223,13 +224,16 @@ func updateAllNodes(service *androidapi.Service, head *androidapi.WorkUnitNode) 
 	// Update the state of the current node based on the child nodes.
 	if allPassed {
 		head.GetWorkUnit().State = common.TaskCompletedState
+		logging.Debugf(ctx, "WU %s-%s set as %s, all children passed", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
 	} else {
 		head.GetWorkUnit().State = common.TaskErrorState
+		logging.Debugf(ctx, "WU %s-%s set as %s, not all children passed", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
 		head.GetWorkUnit().DebugInfo = &androidbuildinternal.DebugInfo{
 			ErrorCode:    1,
 			ErrorMessage: "Not all children WUs passed",
 			ErrorName:    "Failed Children",
 		}
+		logging.Debugf(ctx, "WU %s-%s completed testing in %s status", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
 	}
 
 	// Send the WU to the ATP API to be updated.
@@ -244,7 +248,7 @@ func updateAllNodes(service *androidapi.Service, head *androidapi.WorkUnitNode) 
 	return nil
 }
 
-func (cmd *AlStatusUpdateCmd) closeWUTree() error {
+func (cmd *AlStatusUpdateCmd) closeWUTree(ctx context.Context) error {
 	tree := cmd.getWorkUnitTree()
 	if tree == nil {
 		return fmt.Errorf("wu tree was removed unexpectedly")
@@ -256,7 +260,7 @@ func (cmd *AlStatusUpdateCmd) closeWUTree() error {
 	}
 
 	// Update the status of each WU.
-	err = updateAllNodes(service, tree.Head)
+	err = updateAllNodes(ctx, service, tree.Head)
 	if err != nil {
 		return err
 	}
@@ -286,7 +290,7 @@ func (cmd *AlStatusUpdateCmd) Execute(ctx context.Context) error {
 	}
 
 	if cmd.AlStateInfo.DoneTesting {
-		err = cmd.closeWUTree()
+		err = cmd.closeWUTree(ctx)
 		if err != nil {
 			logging.Errorf(ctx, "error while closing WU tree: %s", err.Error())
 

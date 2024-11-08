@@ -631,8 +631,10 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 			switch buildInfo.GetStatus() {
 			case buildbucketpb.Status_SUCCESS:
 				attemptNode.GetWorkUnit().State = common.TaskCompletedState
+				logging.Debugf(ctx, "WU %s-%s completed testing in %s status", attemptNode.GetWorkUnit().Id, attemptNode.GetWorkUnit().Name, attemptNode.GetWorkUnit().State)
 			case buildbucketpb.Status_FAILURE:
 				attemptNode.GetWorkUnit().State = common.TaskErrorState
+				logging.Debugf(ctx, "WU %s-%s completed testing in %s status", attemptNode.GetWorkUnit().Id, attemptNode.GetWorkUnit().Name, attemptNode.GetWorkUnit().State)
 				attemptNode.GetWorkUnit().DebugInfo = &androidbuildinternal.DebugInfo{
 					ErrorCode: 1,
 					// TODO: add a proper error message here propagated from
@@ -641,14 +643,17 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 				}
 			case buildbucketpb.Status_INFRA_FAILURE:
 				attemptNode.GetWorkUnit().State = common.TaskErrorState
+				logging.Debugf(ctx, "WU %s-%s completed testing in %s status", attemptNode.GetWorkUnit().Id, attemptNode.GetWorkUnit().Name, attemptNode.GetWorkUnit().State)
 				attemptNode.GetWorkUnit().DebugInfo = &androidbuildinternal.DebugInfo{
 					ErrorCode:    1,
 					ErrorMessage: "TESTING INFRA_FAILURE",
 				}
 			case buildbucketpb.Status_CANCELED:
 				attemptNode.GetWorkUnit().State = common.TaskCanceledState
+				logging.Debugf(ctx, "WU %s-%s completed testing in %s status", attemptNode.GetWorkUnit().Id, attemptNode.GetWorkUnit().Name, attemptNode.GetWorkUnit().State)
 			default:
 				attemptNode.GetWorkUnit().State = common.TaskUnknownState
+				logging.Debugf(ctx, "WU %s-%s completed testing in %s status", attemptNode.GetWorkUnit().Id, attemptNode.GetWorkUnit().Name, attemptNode.GetWorkUnit().State)
 			}
 		}
 
