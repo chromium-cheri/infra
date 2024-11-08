@@ -189,6 +189,7 @@ func (cmd *GenerateTrv2RequestsCmd) Execute(ctx context.Context) error {
 	}
 
 	buildMap, err := cmd.GenerateRequests(ctx, step)
+	cmd.MiddledOutResp = nil
 	if len(buildMap) == 0 {
 		cmd.ObserveCmdEndFailure(ctx)
 		err = cmd.ProcessEnumError(ctx, step)
