@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c994847_fbdfdd55",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-11-08T01:53:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t errors.As unwrap the error until it finds googleapi error?\nhttps://pkg.go.dev/errors#As\n```\nAs finds the first error in err\u0027s tree that matches target, and if one is found, sets target to that error value and returns true. Otherwise, it returns false.\n\nThe tree consists of err itself, followed by the errors obtained by repeatedly calling its Unwrap() error or Unwrap() []error method. When err wraps multiple errors, As examines err followed by a depth-first traversal of its children.\n```",
+      "range": {
+        "startLine": 769,
+        "startChar": 11,
+        "endLine": 769,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bd869814_a56a7cb1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+              "range": {
+                "startLine": 769,
+                "startChar": 0,
+                "endLine": 770,
+                "endChar": 0
+              },
+              "replacement": "\t\tif ok :\u003d errors.As(e, \u0026ge); ok {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6bed6c0ee6d9450755044016f2b0cd4a9704b6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
