@@ -52,6 +52,7 @@ func TestRunnerBuilderID(conf *config.Config) *buildbucketpb.BuilderID {
 			Builder: bbConfig.GetBuilder(),
 		}
 	}
+
 	return &buildbucketpb.BuilderID{
 		Project: "chromeos",
 		Bucket:  "test_runner",
