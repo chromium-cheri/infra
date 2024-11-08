@@ -20,8 +20,6 @@ import (
 
 	"github.com/golang/protobuf/ptypes/timestamp"
 	"github.com/google/uuid"
-	"github.com/hashicorp/go-version"
-
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
 	"go.chromium.org/luci/common/logging"
 	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
@@ -71,12 +69,12 @@ type SatlabRpcServiceServer struct {
 }
 
 func New(
-	dev bool,
-	buildService build_service.IBuildService,
-	bucketService bucket_services.IBucketServices,
-	dutService dut_services.IDUTServices,
-	cpuTemperatureOrchestrator *cpu_temperature.CPUTemperatureOrchestrator,
-	swarmingService services.ISwarmingService,
+		dev bool,
+		buildService build_service.IBuildService,
+		bucketService bucket_services.IBucketServices,
+		dutService dut_services.IDUTServices,
+		cpuTemperatureOrchestrator *cpu_temperature.CPUTemperatureOrchestrator,
+		swarmingService services.ISwarmingService,
 ) *SatlabRpcServiceServer {
 	return &SatlabRpcServiceServer{
 		dev:                        dev,
@@ -1715,11 +1713,11 @@ func getTaskName(taskName string) string {
 
 // GetChildTasksCountByStatus returns child tasks count for given states.
 func (s *SatlabRpcServiceServer) GetChildTasksCountByStatus(
-	ctx context.Context,
-	startTime *timestamp.Timestamp,
-	jobID string,
-	tags []string,
-	jobStates []swarmingapi.StateQuery,
+		ctx context.Context,
+		startTime *timestamp.Timestamp,
+		jobID string,
+		tags []string,
+		jobStates []swarmingapi.StateQuery,
 ) (*pb.TasksStatusCount, error) {
 	if startTime == nil || jobID == "" {
 		return nil, errors.New("start time and id cannot be empty, failed to process child task count")
@@ -1781,4 +1779,17 @@ func (s *SatlabRpcServiceServer) AbortJobs(ctx context.Context, in *pb.AbortJobs
 	}
 
 	return &pb.AbortJobsResponse{}, nil
+}
+
+// IsUpdateAvailable returns whether satlab update is available
+func (s *SatlabRpcServiceServer) IsUpdateAvailable(ctx context.Context, in *pb.IsUpdateAvailableRequest) (*pb.IsUpdateAvailableResponse, error) {
+	ava, err := satlabcommands.IsUpdateAvailable(ctx, s.commandExecutor)
+	if err != nil {
+		logging.Errorf(ctx, "gRPC Service error: tIsUpdateAvailable: %w", err)
+		return nil, err
+	}
+
+	return &pb.IsUpdateAvailableResponse{
+		IsUpdateAvailable: ava,
+	}, nil
 }
