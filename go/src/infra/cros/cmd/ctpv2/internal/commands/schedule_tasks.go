@@ -8,12 +8,13 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
 	"net/url"
 	"strconv"
 	"strings"
 	"sync"
 	"time"
+
+	"infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
 
 	androidapi "infra/cros/cmd/common_lib/android_api"
 
@@ -487,8 +488,10 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	// Don't poll for build status if this is a dry-run.
 	dryRun := cmd.Scheduler.GetSchedulerType() == schedulers.DryRunSchedulerType
 	if dryRun {
-		step.SetSummaryMarkdown("Task launch skipped in dry-run mode")
-		return nil
+		// Return incomplete results so that we don't completely ignore this failure
+		// in the recipe summary step.
+		result.Results = getIncompleteRunResults(buildReq)
+		return fmt.Errorf("dry run skipped running TR")
 	}
 
 	summaries := []string{}
