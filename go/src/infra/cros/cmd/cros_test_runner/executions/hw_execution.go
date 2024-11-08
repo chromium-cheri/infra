@@ -65,9 +65,12 @@ func HwExecution() {
 		logging.Infof(ctx, "ctr label: %s", ctrCipdInfo.GetVersion().GetCipdLabel())
 		resp := &steps.RunTestsResponse{}
 		// TODO (azrahman): After stablizing in prod, move log data gs root to cft/new proto.
-		var skylabResult *skylab_test_runner.Result
-		var crosTestRunnerRequest *api.CrosTestRunnerDynamicRequest
-		var err error
+		var (
+			skylabResult          *skylab_test_runner.Result
+			crosTestRunnerRequest *api.CrosTestRunnerDynamicRequest
+			errType               skylab_test_runner.TestRunnerErrorType
+			err                   error
+		)
 		startTime := time.Now()
 		metrics := &analytics.TrInstanceBqData{
 			BBID:      fmt.Sprint(st.Build().GetId()),
@@ -80,17 +83,34 @@ func HwExecution() {
 		if input.CrosTestRunnerDynamicRequest != nil {
 			metrics.IsDynamic = true
 			// If the request is a CrosTestRunner dynamic request...
-			skylabResult, err = executeHwTestsV2(ctx, nil, input.CrosTestRunnerDynamicRequest, input.CommonConfig, ctrCipdInfo.GetVersion().GetCipdLabel(), input.GetConfig().GetOutput().GetLogDataGsRoot(), invocationName, st, input.IsAlRun)
+			skylabResult, errType, err = executeHwTestsV2(ctx, nil, input.CrosTestRunnerDynamicRequest, input.CommonConfig, ctrCipdInfo.GetVersion().GetCipdLabel(), input.GetConfig().GetOutput().GetLogDataGsRoot(), invocationName, st, input.IsAlRun)
 		} else if input.CftTestRequest.TranslateTrv2Request || shouldRunDynamic(input.CftTestRequest) {
 			metrics.IsDynamic = true
 			// If the request is a CrosTestRunner non-dynamic request with translation flag...
 			crosTestRunnerRequest, err = common_builders.NewDynamicTrv2FromCftBuilder(input.CftTestRequest).BuildRequest(ctx, input.IsAlRun)
 			if err == nil {
-				skylabResult, err = executeHwTestsV2(ctx, input.CftTestRequest, crosTestRunnerRequest, input.CommonConfig, ctrCipdInfo.GetVersion().GetCipdLabel(), input.GetConfig().GetOutput().GetLogDataGsRoot(), invocationName, st, input.IsAlRun)
+				skylabResult, errType, err = executeHwTestsV2(ctx, input.CftTestRequest, crosTestRunnerRequest, input.CommonConfig, ctrCipdInfo.GetVersion().GetCipdLabel(), input.GetConfig().GetOutput().GetLogDataGsRoot(), invocationName, st, input.IsAlRun)
 			}
 		} else {
 			// If the request is a CrosTestRunner non-dynamic request...
 			skylabResult, err = executeHwTests(ctx, input.CftTestRequest, input.CommonConfig, ctrCipdInfo.GetVersion().GetCipdLabel(), input.GetConfig().GetOutput().GetLogDataGsRoot(), invocationName, st)
+		}
+		if err != nil {
+			errString := err.Error()
+			if common.GlobalNonInfraError != nil {
+				err = common.GlobalNonInfraError
+			} else {
+				err = build.AttachStatus(err, buildbucketpb.Status_INFRA_FAILURE, nil)
+			}
+			logging.Infof(ctx, "error found: %s", err)
+			st.SetSummaryMarkdown(errString)
+			resp.ErrorSummaryMarkdown = errString
+
+			if skylabResult == nil {
+				skylabResult = &skylab_test_runner.Result{}
+			}
+			skylabResult.ErrorType = errType
+			skylabResult.ErrorString = errString
 		}
 		if skylabResult != nil {
 			setMarkdown(skylabResult, st, resp)
@@ -101,16 +121,6 @@ func HwExecution() {
 			_, _ = w.Write(m)
 			_ = w.Close()
 			resp.CompressedResult = base64.StdEncoding.EncodeToString(b.Bytes())
-		}
-		if err != nil {
-			if common.GlobalNonInfraError != nil {
-				err = common.GlobalNonInfraError
-			} else {
-				err = build.AttachStatus(err, buildbucketpb.Status_INFRA_FAILURE, nil)
-			}
-			logging.Infof(ctx, "error found: %s", err)
-			st.SetSummaryMarkdown(err.Error())
-			resp.ErrorSummaryMarkdown = err.Error()
 		}
 
 		ioProps.SetOutput(ctx, resp)
@@ -283,15 +293,15 @@ func executeHwTestsV2(
 	gsRoot string,
 	invocationName string,
 	buildState *build.State,
-	isAlRun bool) (*skylab_test_runner.Result, error) {
+	isAlRun bool) (*skylab_test_runner.Result, skylab_test_runner.TestRunnerErrorType, error) {
 
 	// Validation
 	if err := validateDeadline(ctx, req.GetParams().GetDeadline()); err != nil {
-		return nil, err
+		return nil, skylab_test_runner.TestRunnerErrorType_INPUT_VALIDATION, err
 	}
 	err := validateHwExecution(ctrCipdVersion, gsRoot)
 	if err != nil {
-		return nil, err
+		return nil, skylab_test_runner.TestRunnerErrorType_INPUT_VALIDATION, err
 	}
 
 	// Create ctr
@@ -311,7 +321,7 @@ func executeHwTestsV2(
 				break
 			}
 			if metadataMap == nil {
-				return nil, fmt.Errorf("container metadata is empty")
+				return nil, skylab_test_runner.TestRunnerErrorType_OTHER, fmt.Errorf("container metadata is empty")
 			}
 		}
 
@@ -321,7 +331,7 @@ func executeHwTestsV2(
 
 	dockerKeyFile, err := common.LocateFile([]string{common.LabDockerKeyFileLocation, common.VmLabDockerKeyFileLocation})
 	if err != nil {
-		return nil, fmt.Errorf("unable to locate dockerKeyFile during initialization: %w", err)
+		return nil, skylab_test_runner.TestRunnerErrorType_OTHER, fmt.Errorf("unable to locate dockerKeyFile during initialization: %w", err)
 	}
 	// containerCfg only exists to support VM flow.
 	// If we containerize the DutTopology fetching/parsing
@@ -381,7 +391,7 @@ func executeHwTestsV2(
 	hwTestConfig := configs.NewTrv2ExecutionConfig(configs.HwTestExecutionConfigType, cmdCfg, sk, &api_common.CftStepsConfig{})
 	err = hwTestConfig.GenerateConfig(ctx)
 	if err != nil {
-		return sk.SkylabResult, errors.Annotate(err, "error during generating hw test configs: ").Err()
+		return sk.SkylabResult, skylab_test_runner.TestRunnerErrorType_TEST_HARNESS, errors.Annotate(err, "error during generating hw test configs: ").Err()
 	}
 
 	// Execute config
@@ -390,9 +400,9 @@ func executeHwTestsV2(
 	// Storage to the top level of the buildState.
 	sk.Injectables.LogStorageToBuild(ctx, buildState)
 	if err != nil {
-		return sk.SkylabResult, errors.Annotate(err, "error during executing hw test configs: ").Err()
+		return sk.SkylabResult, skylab_test_runner.TestRunnerErrorType_TEST_HARNESS, errors.Annotate(err, "error during executing hw test configs: ").Err()
 	}
-	return sk.SkylabResult, nil
+	return sk.SkylabResult, skylab_test_runner.TestRunnerErrorType_NONE, nil
 }
 
 // populateRequestQueues parses through the OrderedTasks of a CrosTestRunnerRequest
