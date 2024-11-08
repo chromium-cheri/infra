@@ -43,20 +43,27 @@ func HttpClient(ctx context.Context) (*http.Client, error) {
 }
 
 // TestRunnerBuilderID returns builderid for test_runner.
-func TestRunnerBuilderID(conf *config.Config) *buildbucketpb.BuilderID {
+func TestRunnerBuilderID(conf *config.Config, isLED bool) (builderDef *buildbucketpb.BuilderID) {
 	bbConfig := conf.GetTestRunner().GetBuildbucket()
 	if bbConfig != nil {
-		return &buildbucketpb.BuilderID{
+		builderDef = &buildbucketpb.BuilderID{
 			Project: bbConfig.GetProject(),
 			Bucket:  bbConfig.GetBucket(),
 			Builder: bbConfig.GetBuilder(),
 		}
+	} else {
+		builderDef = &buildbucketpb.BuilderID{
+			Project: "chromeos",
+			Bucket:  "test_runner",
+			Builder: "test_runner",
+		}
 	}
-	return &buildbucketpb.BuilderID{
-		Project: "chromeos",
-		Bucket:  "test_runner",
-		Builder: "test_runner",
+
+	if isLED {
+		builderDef.Bucket += ".shadow"
 	}
+
+	return
 }
 
 // BBUrl returns the Buildbucket URL of the task.

@@ -112,7 +112,7 @@ func FakeHwTarget(board, model, variant string) *HwTarget {
 }
 
 // GenerateTrv2Req generates ScheduleBuildRequest.
-func GenerateTrv2Req(ctx context.Context, canOutliveParent bool, trHelper *TrV2ReqHelper) (*buildbucketpb.ScheduleBuildRequest, error) {
+func GenerateTrv2Req(ctx context.Context, canOutliveParent bool, trHelper *TrV2ReqHelper, isLED bool) (*buildbucketpb.ScheduleBuildRequest, error) {
 	populateHelper(ctx, trHelper)
 	err := populateHelper(ctx, trHelper)
 	if err != nil {
@@ -124,7 +124,7 @@ func GenerateTrv2Req(ctx context.Context, canOutliveParent bool, trHelper *TrV2R
 	if err != nil {
 		return nil, errors.Annotate(err, "error while creating req: ").Err()
 	}
-	testRunnerBuildID := common.TestRunnerBuilderID(trHelper.config)
+	testRunnerBuildID := common.TestRunnerBuilderID(trHelper.config, isLED)
 	// Check for VM.
 	runAsVM := common.IsSupportedVMBoard(trHelper.primaryTarget.board)
 	if runAsVM {
