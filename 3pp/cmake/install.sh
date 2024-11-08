@@ -39,7 +39,7 @@ cmake .. \
   -DOPENSSL_ROOT_DIR:STRING="${CMAKE_DEPS_PREFIX}" \
   -DBUILD_TESTING:BOOL=ON \
   -DCMAKE_CXX_STANDARD:STRING=14 \
-  -DCMake_TEST_XcFramework:BOOL=OFF
+  -DCMake_TEST_XcFramework:BOOL=OFF \
 
 # Our dockcross environment should automatically set the CMAKE toolchain to
 # enable cross-compilation.
