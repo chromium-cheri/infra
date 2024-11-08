@@ -63,6 +63,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2482a7d4_5271a1c2",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_cft_containers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-08T20:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e05f8a2_100bd649",
+      "revId": "7a25e1ad136d8dfcec1941aa13ff9aa40e47913d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0d65fe2_e1503f70",
@@ -104,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0bda05e_c43ef0a5",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_cft_containers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-08T20:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0d65fe2_e1503f70",
+      "range": {
+        "startLine": 89,
+        "startChar": 17,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "7a25e1ad136d8dfcec1941aa13ff9aa40e47913d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49034a07_dbc4264c",
@@ -139,6 +181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f733b36a_4ff38d41",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_cft_containers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-08T20:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49034a07_dbc4264c",
+      "revId": "7a25e1ad136d8dfcec1941aa13ff9aa40e47913d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1743eed_ca5524d2",
@@ -152,6 +212,30 @@
       "writtenOn": "2024-11-08T18:42:38Z",
       "side": 1,
       "message": "Please fix this INFO reported by Tip Prediction: AI Readability\n\nAnalyzer Description: Runs go/tip-prediction tool on the commit.\nOwner: peeps-genai-team@google.com\n\nAI Readability\n\nReview [go/go-style/decisions#dont-panic](http://go/go-style/decisions#dont-panic) - it may improve this code:\n\nDo not use `panic` for normal error handling. Instead, use `error` and multiple return values.\nWithin `main` and initialization code, consider `log.Exit` (deferred functions will not be run).\nUsing `panic` is appropriate in several scenarios described in the guide, including in \"`must` functions\".\n\nWas this tip helpful? [Yes 👍](http://go/gerrit-tip-prediction-thumbs-up?title\u003d[Yes%20👍]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5992930%2F2) / [No 👎](http://go/gerrit-tip-prediction-thumbs-down?title\u003d[No%20👎]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5992930%2F2)\nWould you like to provide additional [feedback](http://go/gerrit-tip-prediction-feedback?title\u003d[Feedback]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F5992930%2F2)?\nWant to opt out of Tip Predictions completely? [Opt out](http://go/gerrit-tip-prediction-optout)\nOther questions? Check out the [FAQs](http://go/gerrit-tip-prediction-faqs).",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 50
+      },
+      "revId": "7a25e1ad136d8dfcec1941aa13ff9aa40e47913d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72024426_e11b27de",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_cft_containers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-08T20:08:57Z",
+      "side": 1,
+      "message": "the code called as part of unittests and so the panic will not run as part of execution as checked before that.",
+      "parentUuid": "d1743eed_ca5524d2",
       "range": {
         "startLine": 111,
         "startChar": 4,
