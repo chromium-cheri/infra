@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b8463f_ec24ce32",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/server/ants_publish_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-11-08T19:21:06Z",
+      "side": 1,
+      "message": "Approving with the note that TRv2 sets the max size to 400mb. This 32mb will fix the errors you\u0027ve seen so far, but if larger requests come in this may need to be bumped up again.",
+      "range": {
+        "startLine": 61,
+        "startChar": 48,
+        "endLine": 61,
+        "endChar": 60
+      },
+      "revId": "78eecb913b4b5de4aaf5b718a315a1e34c398ecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
