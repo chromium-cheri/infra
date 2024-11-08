@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "db0b6244_c36044cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2024-11-08T16:34:12Z",
+      "side": 1,
+      "message": "I think the only true expert on the benchstat parameters is austin@, haha. that\u0027s fine though, I just self-reviewed much more closely and found an issue. I ran this on some small test output and it seems OK, but if something goes wrong here it\u0027s not catastrophic, I\u0027ll just come back and fix it.",
+      "parentUuid": "8e4bcbe4_0e08e990",
+      "revId": "f36eb68ee5435140c4116a2f1b03a21378b9df45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6a6bd8a7_d3a8eb58",
         "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
         "patchSetId": 2
