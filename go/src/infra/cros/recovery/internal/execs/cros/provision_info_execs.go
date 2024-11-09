@@ -82,6 +82,15 @@ func resetProvisionedInfoExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+func isAndroidOSTypeExec(ctx context.Context, info *execs.ExecInfo) error {
+	osType := info.GetDut().GetVersionInfo().GetOsType()
+	log.Infof(ctx, "OS type based on Version info: %s", osType)
+	if osType == tlw.VersionInfo_ANDROID {
+		return nil
+	}
+	return errors.Reason("is AndroidOS type: provision info missed").Err()
+}
+
 // gsCrOSImageBucket is the base URL for the Google Storage bucket for
 // ChromeOS image archives.
 var gsCrOSImageBucket string
@@ -98,4 +107,5 @@ func init() {
 	}
 	execs.Register("cros_update_provision_info", updateProvisionedInfoExec)
 	execs.Register("cros_reset_provision_info", resetProvisionedInfoExec)
+	execs.Register("cros_is_android_os_type", isAndroidOSTypeExec)
 }
