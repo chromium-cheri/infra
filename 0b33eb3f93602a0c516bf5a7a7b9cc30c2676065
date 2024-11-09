@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9671f0e6_a34f8b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-09T01:31:29Z",
+      "side": 1,
+      "message": "SGTM % comment",
+      "revId": "0b33eb3f93602a0c516bf5a7a7b9cc30c2676065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392ac7eb_1066ddea",
+        "filename": "go/src/infra/cros/recovery/ctr/serviceinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-09T01:31:29Z",
+      "side": 1,
+      "message": "The variable seems redundant?",
+      "range": {
+        "startLine": 310,
+        "startChar": 1,
+        "endLine": 310,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8dfd1875_d6645bfa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/ctr/serviceinfo.go",
+              "range": {
+                "startLine": 310,
+                "startChar": 0,
+                "endLine": 311,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/ctr/serviceinfo.go",
+              "range": {
+                "startLine": 312,
+                "startChar": 0,
+                "endLine": 313,
+                "endChar": 0
+              },
+              "replacement": "\tres, err :\u003d c.ctr.GcloudAuth(ctx, c.dockerKeyFileLocation, false)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0b33eb3f93602a0c516bf5a7a7b9cc30c2676065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
