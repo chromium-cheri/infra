@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed14939_2c3e0fa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-09T03:03:53Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "ace259eeb251f09c9769aa70efd8d4cde22ae27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90156a4_00d831b7",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-09T03:03:53Z",
+      "side": 1,
+      "message": "this is new code",
+      "range": {
+        "startLine": 451,
+        "startChar": 6,
+        "endLine": 451,
+        "endChar": 24
+      },
+      "revId": "ace259eeb251f09c9769aa70efd8d4cde22ae27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38cc7a26_6818be97",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-09T03:03:53Z",
+      "side": 1,
+      "message": "this is new code (and the most crucial one)",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 479,
+        "endChar": 0
+      },
+      "revId": "ace259eeb251f09c9769aa70efd8d4cde22ae27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a4f947_fa12f107",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-09T03:03:53Z",
+      "side": 1,
+      "message": "clean, install and build are existing functions, I just placed them here for \"OOP style\".\n\nAlso they now just call `go` directly instead of wrapping it with `env.py` (since env.py environ modification is now part of self.build_env). Wrapping with `env.py` is what was overriding CGO_ENABLED.",
+      "range": {
+        "startLine": 492,
+        "startChar": 6,
+        "endLine": 492,
+        "endChar": 11
+      },
+      "revId": "ace259eeb251f09c9769aa70efd8d4cde22ae27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e619123_fa770213",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-09T03:03:53Z",
+      "side": 1,
+      "message": "this name kind of sucks now, but I didn\u0027t want to rename it, since the diff would be even more scary",
+      "range": {
+        "startLine": 557,
+        "startChar": 6,
+        "endLine": 557,
+        "endChar": 15
+      },
+      "revId": "ace259eeb251f09c9769aa70efd8d4cde22ae27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8cacca_214e8083",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-09T03:03:53Z",
+      "side": 1,
+      "message": "I swapped \"go version\" and \"go env\" calls around. No reason, just wanted to print go version sooner.",
+      "range": {
+        "startLine": 802,
+        "startChar": 0,
+        "endLine": 812,
+        "endChar": 40
+      },
+      "revId": "ace259eeb251f09c9769aa70efd8d4cde22ae27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

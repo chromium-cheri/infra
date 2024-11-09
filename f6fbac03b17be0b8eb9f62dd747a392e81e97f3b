@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e806b6_4ced8709",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-09T03:03:53Z",
+      "side": 0,
+      "message": "this was used last time 7 years ago and is likely very-very broken anyway, so I removed it",
+      "range": {
+        "startLine": 577,
+        "startChar": 2,
+        "endLine": 578,
+        "endChar": 26
+      },
+      "revId": "f6fbac03b17be0b8eb9f62dd747a392e81e97f3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
