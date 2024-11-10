@@ -67,6 +67,30 @@
       ],
       "revId": "0b33eb3f93602a0c516bf5a7a7b9cc30c2676065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "381ed731_6869c11c",
+        "filename": "go/src/infra/cros/recovery/ctr/serviceinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-10T23:46:12Z",
+      "side": 1,
+      "message": "oh, i try to avoid just put true/false in the method when something called outside code to explain what does boolean means.let me keep it as it is for now.",
+      "parentUuid": "392ac7eb_1066ddea",
+      "range": {
+        "startLine": 310,
+        "startChar": 1,
+        "endLine": 310,
+        "endChar": 22
+      },
+      "revId": "0b33eb3f93602a0c516bf5a7a7b9cc30c2676065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
