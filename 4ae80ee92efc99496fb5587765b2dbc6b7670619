@@ -16,6 +16,24 @@
       "message": "Just so I\u0027m understand this correctly, after this CL if any of these container run into problem then all repair task will fail?",
       "revId": "4ae80ee92efc99496fb5587765b2dbc6b7670619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cfe63d5_ac8fb522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-11-10T06:41:00Z",
+      "side": 1,
+      "message": "+1 for the question, do we have stats to support this?",
+      "parentUuid": "397a3f77_ef385d05",
+      "revId": "4ae80ee92efc99496fb5587765b2dbc6b7670619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
