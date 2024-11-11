@@ -46,6 +46,30 @@
       },
       "revId": "fb5e14da4b0f1ffb20da5b493cf0d0c4cab09c25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "416e4b49_93cb45ee",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-11T18:25:01Z",
+      "side": 1,
+      "message": "Welp, this doesn\u0027t work anymore. They changed grpc\u0027s go.mod to specify a patch version and looks like this causes \"go mod tidy\" to force patch version here as well, so following these comments now is impossible.\n\nbefore: https://github.com/grpc/grpc-go/blob/v1.67.1/go.mod#L3\nafter: https://github.com/grpc/grpc-go/blob/v1.68.0/go.mod#L3\n\nInstead I\u0027ll change the GAE bundler to modify go.mod by removing \"toolchain\" and a patch version from \"go ...\".",
+      "parentUuid": "261f52c4_e9c8e2ec",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "fb5e14da4b0f1ffb20da5b493cf0d0c4cab09c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
