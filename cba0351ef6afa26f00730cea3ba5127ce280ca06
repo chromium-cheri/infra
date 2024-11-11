@@ -16,6 +16,70 @@
       "message": "LED Test:\nhttps://ci.chromium.org/b/8731887909254488545\n\nATI Page:\nhttp://android-build/test_investigate/invocation/I19000000136496058/?api-stack\u003datp",
       "revId": "cba0351ef6afa26f00730cea3ba5127ce280ca06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cefe28b_73feadd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-11T19:15:11Z",
+      "side": 1,
+      "message": "let\u0027s do an e2e run for at least 2 different CTP runs using kron AL runs",
+      "parentUuid": "72efdd96_4ee68f42",
+      "revId": "cba0351ef6afa26f00730cea3ba5127ce280ca06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b7292a0_1276c6c1",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-11T19:15:11Z",
+      "side": 1,
+      "message": "We will need to provide invocation details here\nhttp://screen/7ABRqgWX2wexG9Z (INV created by CTP)\n\nvs\n\nhttp://screen/42Zdykppt853vXX (inv created by ATP)\n\nlet\u0027s sync offline regarding which ones we need to populate",
+      "range": {
+        "startLine": 200,
+        "startChar": 42,
+        "endLine": 200,
+        "endChar": 48
+      },
+      "revId": "cba0351ef6afa26f00730cea3ba5127ce280ca06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f10a1a2_e6d1a30e",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-11T19:15:11Z",
+      "side": 1,
+      "message": "this should be AL build that we are running CTP tests for; not ctp build",
+      "range": {
+        "startLine": 202,
+        "startChar": 6,
+        "endLine": 202,
+        "endChar": 13
+      },
+      "revId": "cba0351ef6afa26f00730cea3ba5127ce280ca06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
