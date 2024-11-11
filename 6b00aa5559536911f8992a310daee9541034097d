@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "62da734a_dc8cb4ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-11T19:26:15Z",
+      "side": 1,
+      "message": "If they **actually** depend on something that is not available on GAE, the deployment will just break (and they will need to be rolled back to a version compatible with GAE until GAE updates to a newer version). This is no different from the current state.",
+      "parentUuid": "7357c616_abc2bc1e",
+      "range": {
+        "startLine": 19,
+        "startChar": 43,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "6b00aa5559536911f8992a310daee9541034097d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f97a5be3_bdeac1b3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
