@@ -91,10 +91,15 @@ func PublishDeviceEvent(ctx context.Context, psClient external.PubSubClient, dev
 
 	_, err = rsp.Get(ctx)
 	if err != nil {
-		logging.Debugf(ctx, "PublishDeviceEvent: failed to publish to PubSub %s", err)
+		logging.Debugf(ctx, "PublishDeviceEvent: failed: %s", err)
 		return err
 	}
-	logging.Debugf(ctx, "PublishDeviceEvent: successfully published DeviceEvent for Device %s dut_id %s: %v", device.ID, device.DutID, deviceEvent)
+
+	var latency time.Duration
+	if !device.LastUpdatedTime.IsZero() {
+		latency = time.Now().Sub(device.LastUpdatedTime)
+	}
+	logging.Debugf(ctx, "PublishDeviceEvent: published in %s sec: Device %q dut_id %q: %v", latency.Seconds(), device.ID, device.DutID, deviceEvent)
 	return nil
 }
 
