@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ec2a4b_67f07332",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-11T17:38:00Z",
+      "side": 1,
+      "message": "These comments are important. \n\nThis change broke deployments to appengine: https://ci.chromium.org/ui/p/infradata-gae/builders/ci/gae-deploy/b8731592537718410545/overview\n\n```\nERROR: (gcloud.app.deploy) Error Response: [9] Cloud build 476947e0-1621-4a46-b947-25645cffd7a4 status: FAILURE\ngo: downloading go1.22.9 (linux/amd64)\ngo: download go1.22.9 for linux/amd64: toolchain not available\n```",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "fb5e14da4b0f1ffb20da5b493cf0d0c4cab09c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
