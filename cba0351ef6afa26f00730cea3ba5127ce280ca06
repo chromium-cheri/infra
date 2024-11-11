@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c279290_844ea03a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-11T22:22:12Z",
+      "side": 1,
+      "message": "putting it here before I forget: we will also have to seal the invocation (update api I think)",
+      "revId": "cba0351ef6afa26f00730cea3ba5127ce280ca06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b7292a0_1276c6c1",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
         "patchSetId": 1
