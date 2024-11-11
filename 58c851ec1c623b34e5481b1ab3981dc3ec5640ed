@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f61b03d_184854cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-11T18:27:10Z",
+      "side": 1,
+      "message": "Welp, this isn\u0027t going to work now that grpc specifies a patch version in its go.mod https://github.com/grpc/grpc-go/blob/v1.68.0/go.mod#L3",
+      "revId": "58c851ec1c623b34e5481b1ab3981dc3ec5640ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
