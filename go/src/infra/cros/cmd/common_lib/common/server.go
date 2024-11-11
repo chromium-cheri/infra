@@ -123,3 +123,8 @@ func IsCqRun(testSuite []*api.TestSuite) bool {
 	}
 	return false
 }
+
+// IsCqSuiteReq determines if the current execution is a CQ run
+func IsCqSuiteReq(testSuite *api.SuiteRequest) bool {
+	return cqRunPattern.MatchString(testSuite.GetTestSuite().GetName())
+}

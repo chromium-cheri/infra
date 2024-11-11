@@ -789,13 +789,12 @@ func GenerateNewBuildReqForRetry(ctx context.Context, buildReq *data.BuildReques
 	// dereference so that we can make changes
 	retryBuildReq := *buildReq
 	retryBuildReq.ScheduleBuildRequest = nil
-	retryBuildReq.Err = nil
-
 	testCases := retryBuildReq.OriginalTrReq.Tcs
-	newTcs := []*api.CTPTestCase{}
+
+	newTcs := []*api.TestCase_Id{}
 	for _, tc := range testCases {
 		// append the retriable tests and ignore others
-		if _, ok := retriableTests[tc.GetName()]; ok {
+		if _, ok := retriableTests[tc.GetValue()]; ok {
 			newTcs = append(newTcs, tc)
 		}
 	}
@@ -884,7 +883,7 @@ func getIncompleteRunResults(buildReq *data.BuildRequest) *skylab_test_runner.Re
 	testCases := []*skylab_test_runner.Result_Autotest_TestCase{}
 	for _, testCase := range reqTestCases {
 		testCases = append(testCases, &skylab_test_runner.Result_Autotest_TestCase{
-			Name:    testCase.GetName(),
+			Name:    testCase.GetValue(),
 			Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT,
 		})
 	}
