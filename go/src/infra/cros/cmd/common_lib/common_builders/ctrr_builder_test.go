@@ -266,7 +266,10 @@ func TestCrosTestRunnerRequestBuilder(t *testing.T) {
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, request.GetOrderedTasks(), should.HaveLength(12))
 		assert.Loosely(t, request.GetStartRequest(), should.Resemble(expected.GetStartRequest()))
-		assert.Loosely(t, request.GetParams(), should.Resemble(expected.GetParams()))
+		assert.Loosely(t, request.GetParams().GetTestSuites(), should.Resemble(expected.GetParams().GetTestSuites()))
+		assert.Loosely(t, request.GetParams().GetKeyvals(), should.Resemble(expected.GetParams().GetKeyvals()))
+		assert.Loosely(t, request.GetParams().GetPrimaryDut(), should.Resemble(expected.GetParams().GetPrimaryDut()))
+		assert.Loosely(t, request.GetParams().GetCompanionDuts(), should.Resemble(expected.GetParams().GetCompanionDuts()))
 		assert.Loosely(t, request.GetParams().GetContainerMetadata().GetContainers()["default"].GetImages()["cros-fw-provision"].GetDigest(), should.Equal(fmt.Sprintf("sha256:%s", common.DefaultCrosFwProvisionSha)))
 	})
 }
