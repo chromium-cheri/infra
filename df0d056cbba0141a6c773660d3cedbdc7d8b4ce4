@@ -39,6 +39,24 @@
       "message": "would need to fix siso config?\n\nFAILED: e7634f71-a36d-47c3-b1d8-aed946250693 \"./fontconfig_caches/fb5c91b2895aa445d23aebf7f9e2189c-le64.cache-9\" ACTION //third_party/test_fonts/fontconfig:do_generate_fontconfig_caches(//build/toolchain/linux:clang_x64)\nerr: remote-exec 13164fb09b048de03eba246419a143dd55de0d956d5bca04d68b2085e5d08de9/355 failed no-fallback: exit\u003d1\npython3 ../../build/gn_run_binary.py generate_fontconfig_caches\nbuild step: __third_party_test_fonts_fontconfig_do_generate_fontconfig_caches___build_toolchain_linux_clang_x64__rule \"./fontconfig_caches/fb5c91b2895aa445d23aebf7f9e2189c-le64.cache-9\"\nsiso_rule: generate_fontconfig_cache\nstdout:\nFontconfig error: Cannot load default config file: No such file: (null)",
       "revId": "df0d056cbba0141a6c773660d3cedbdc7d8b4ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7c058c_e8934721",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-11T05:04:58Z",
+      "side": 1,
+      "message": "ah, not related with this change?\n\nsiso v1.0.21 also fails..\n\n```\nSISO_PATH\u003d SISO_LIMITS\u003dfastlocal\u003d0 SISO_EXPERIMENTS\u003dno-fallback siso ninja -C out/siso --clobber --config builder,cog\nuse SISO_LIMITS\u003dfastlocal\u003d0\nninja: Entering directory `out/siso\u0027\nreapi instance: projects/rbe-chrome-untrusted/instances/default_instance\n 3.27s load siso config\nSISO_EXPERIMENTS\u003dno-fallback enabled\n 6.15s Regenerating ninja files\n 2.03s reloading\n 3.00s schedule pending:100575+ready:15535 (node:307347 edge:116110)\npre:14 local:6 remote:22 716.8/s cache:99.95% \n[20238/100065] 44.16s F ACTION //third...hes(//build/toolchain/linux:clang_x64)\nFAILED: 3ad60f9e-019e-4dde-953a-9692e6b22dcd \"./fontconfig_caches/fb5c91b2895aa445d23aebf7f9e2189c-le64.cache-9\" ACTION //third_party/test_fonts/fontconfig:do_generate_fontconfig_caches(//build/toolchain/linux:clang_x64)\nerr: remote-exec 13164fb09b048de03eba246419a143dd55de0d956d5bca04d68b2085e5d08de9/355 failed no-fallback: exit\u003d1\npython3 ../../build/gn_run_binary.py generate_fontconfig_caches\nbuild step: __third_party_test_fonts_fontconfig_do_generate_fontconfig_caches___build_toolchain_linux_clang_x64__rule \"./fontconfig_caches/fb5c91b2895aa445d23aebf7f9e2189c-le64.cache-9\"\nsiso_rule: generate_fontconfig_cache\nstdout:\nFontconfig error: Cannot load default config file: No such file: (null)\ngenerate_fontconfig_caches failed with exit code 1\nbuild failed: 1 steps failed: remote-e...5d08de9/355 failed no-fallback: exit\u003d1\nlocal:4906 remote:9 cache:15325 fallback:0 retry:0 skip:16045\nreapi: ops: 15900(err:65) / r:34835(err:6) 1.11GiB / w:100(err:0) 44.67KiB\nfs: ops: 813450(err:337287) / r:253993(err:0) 8.84GiB / w:25095(err:336) 1.18GiB\n\n44.31s Build Failure: 20240 done 1 failed 79825 remaining - 456.74/s\n 1 steps failed: remote-exec 13164fb09b048de03eba246419a143dd55de0d956d5bca04d68b2085e5d08de9/355 failed no-fallback: exit\u003d1\nsee ./out/siso/siso_output for command line and output\n or ./out/siso/siso.INFO\nuse ./out/siso/siso_failed_commands.sh to re-run failed commands\n```",
+      "parentUuid": "58c1fadf_02fa8b60",
+      "revId": "df0d056cbba0141a6c773660d3cedbdc7d8b4ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
