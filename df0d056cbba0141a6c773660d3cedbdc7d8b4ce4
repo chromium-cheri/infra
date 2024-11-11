@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc15e2b2_e2f45c77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-11T05:06:26Z",
+      "side": 1,
+      "message": "maybe?\nare all handlers used by chromium.build builders? then we can check it in https://ci.chromium.org/p/chromium/g/chromium.build/console",
+      "parentUuid": "62126fa1_5740d48e",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 71
+      },
+      "revId": "df0d056cbba0141a6c773660d3cedbdc7d8b4ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "58c1fadf_02fa8b60",
