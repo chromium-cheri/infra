@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8770640_70c7568f",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-12T22:55:18Z",
+      "side": 1,
+      "message": "my understanding that 25144 is an id of the DUT? if not then probably good to specify in the code for understanding.",
+      "parentUuid": "df950132_41069bfc",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e40707d2_45e78c0c",
         "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
         "patchSetId": 1
