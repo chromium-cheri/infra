@@ -83,14 +83,14 @@ func (ex *FilterExecutor) filterExecutionCommandExecution(
 	step, ctx := build.StartStep(ctx, fmt.Sprintf("Filter execution: %s", ex.ContainerInfo.GetKey()))
 	defer func() { step.End(err) }()
 
-	common.WriteProtoToStepLog(ctx, step, cmd.InputTestPlan, "filter request")
+	// common.WriteProtoToStepLog(ctx, step, cmd.InputTestPlan, "filter request")
 
 	fitlerResp, err := ex.ExecuteFilter(ctx, cmd.InputTestPlan)
 	if err != nil {
 		return errors.Annotate(err, "Filter execution cmd err: ").Err()
 	}
 
-	common.WriteProtoToStepLog(ctx, step, fitlerResp, "filter response")
+	// common.WriteProtoToStepLog(ctx, step, fitlerResp, "filter response")
 	cmd.OutputTestPlan = fitlerResp
 
 	return err

@@ -87,7 +87,8 @@ func (cmd *MiddleOutRequestCmd) UpdateStateKeeper(
 	if err != nil {
 		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
 	}
-
+	// set cmd to nil, to release memory
+	cmd = nil
 	return nil
 }
 
@@ -157,7 +158,6 @@ func (cmd *MiddleOutRequestCmd) Execute(ctx context.Context) error {
 		}(),
 		pool: pool,
 	}
-
 	trReqs, err := middleOut(ctx, cmd.InternalTestPlan, cfg)
 	if err != nil {
 		status = analytics.Fail
@@ -176,7 +176,6 @@ func (cmd *MiddleOutRequestCmd) Execute(ctx context.Context) error {
 		len(trReqs))
 
 	cmd.MiddledOutResp = &data.MiddleOutResponse{TrReqs: trReqs, SuiteInfo: cmd.InternalTestPlan.GetSuiteInfo()}
-
 	middleOutData, err := json.MarshalIndent(cmd.MiddledOutResp, "", "  ")
 	if err != nil {
 		logging.Infof(
@@ -279,6 +278,10 @@ func getName(tc *api.CTPTestCase) string {
 	return tc.GetMetadata().GetTestCase().GetId().GetValue()
 }
 
+func getTCId(tc *api.CTPTestCase) *api.TestCase_Id {
+	return tc.GetMetadata().GetTestCase().GetId()
+}
+
 func oldProto(targs []*api.HWRequirements) bool {
 	return len(targs) > 0
 }
@@ -341,10 +344,11 @@ func middleOut(ctx context.Context, resp *api.InternalTestplan, cfg distroCfg) (
 		// Goal here is to make the hwEquivalenceMap; such that when we go to distribute the hwToTCMap
 		// We can lookup what HW options are available.
 		for key, hwOptions := range solverData.hwUUIDMap {
+
 			solverData.hwEquivalenceMap[key] = findMatches(ctx, hwOptions, solverData.flatHWUUIDMap)
+
 		}
 	}
-
 	return createTrRequests(greedyDistro(ctx, solverData), solverData)
 }
 
@@ -353,13 +357,13 @@ func createTrRequests(distro map[uint64][][]string, solverData *middleOutData) (
 	TrRequests := []*data.TrRequest{}
 	for k, shards := range distro {
 		for _, tcs := range shards {
-			shardedtcs := []*api.CTPTestCase{}
+			shardedtcs := []*api.TestCase_Id{}
 			for _, tc := range tcs {
 				lltc, ok := solverData.tcUUIDMap[tc]
 				if !ok {
 					return TrRequests, fmt.Errorf("tc assigned but was not given, something critically wrong happened to end up here")
 				}
-				shardedtcs = append(shardedtcs, lltc)
+				shardedtcs = append(shardedtcs, getTCId(lltc))
 			}
 
 			// TODO; when HwRequirements is fully deprecated, remove `Req`.
@@ -380,9 +384,10 @@ func createTrRequests(distro map[uint64][][]string, solverData *middleOutData) (
 
 // Given the class map, and the tc map, gather the lab loading for the devices, and make our best guess at assigning tests to HW.
 func greedyDistro(ctx context.Context, solverData *middleOutData) map[uint64][][]string {
-
 	populateLabAvalability(ctx, solverData)
 	orderedHw := hwSearchOrdering(solverData.hwEquivalenceMap)
+
+	logging.Infof(ctx, "in greedy post ordering")
 
 	// Starting with the HW classes with the least amount of  equivalent classes
 	for _, hwS := range orderedHw {

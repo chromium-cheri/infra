@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"cloud.google.com/go/bigquery"
@@ -26,6 +27,8 @@ import (
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/ctpv2/data"
 )
+
+var GenerateTrv2ReqCmdLock sync.Mutex
 
 // GenerateTrv2RequestsCmd represents scheduling task(s) cmd.
 type GenerateTrv2RequestsCmd struct {
@@ -97,7 +100,8 @@ func (cmd *GenerateTrv2RequestsCmd) UpdateStateKeeper(
 	if err != nil {
 		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
 	}
-
+	// set cmd to nil, to release memory
+	cmd = nil
 	return nil
 }
 
@@ -174,6 +178,9 @@ func (cmd *GenerateTrv2RequestsCmd) updateScheduleStateKeeper(ctx context.Contex
 
 // Execute executes the command.
 func (cmd *GenerateTrv2RequestsCmd) Execute(ctx context.Context) error {
+
+	GenerateTrv2ReqCmdLock.Lock()
+	defer GenerateTrv2ReqCmdLock.Unlock()
 	var err error
 	step, ctx := build.StartStep(ctx, "Generate Trv2 Requests")
 	defer func() { step.End(err) }()
@@ -189,6 +196,7 @@ func (cmd *GenerateTrv2RequestsCmd) Execute(ctx context.Context) error {
 	}
 
 	buildMap, err := cmd.GenerateRequests(ctx, step)
+	cmd.MiddledOutResp = nil
 	if len(buildMap) == 0 {
 		cmd.ObserveCmdEndFailure(ctx)
 		err = cmd.ProcessEnumError(ctx, step)

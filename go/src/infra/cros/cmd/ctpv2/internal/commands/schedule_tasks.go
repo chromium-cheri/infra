@@ -310,7 +310,7 @@ func (cmd *ScheduleTasksCmd) Execute(ctx context.Context) error {
 	wg := &sync.WaitGroup{}
 	for k, v := range cmd.BuildsMap {
 		wg.Add(1)
-		go cmd.ScheduleAndMonitor(ctx, k, v, wg, resultsChan, 0, dmc)
+		go cmd.ScheduleAndMonitor(ctx, k, v, wg, resultsChan, 0, dmc, len(cmd.BuildsMap))
 	}
 
 	go func() {
@@ -371,7 +371,7 @@ func (cmd *ScheduleTasksCmd) getATPShardFromCMDState(key string) *androidapi.Wor
 	return nil
 }
 
-func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key string, buildReq *data.BuildRequest, wg *sync.WaitGroup, resultsChan chan<- *data.TestResults, retryNum int, dmc *dm.Client) error {
+func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key string, buildReq *data.BuildRequest, wg *sync.WaitGroup, resultsChan chan<- *data.TestResults, retryNum int, dmc *dm.Client, buildsMapLen int) error {
 	defer wg.Done()
 	var err error
 
@@ -406,24 +406,28 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	}
 	req := buildReq.ScheduleBuildRequest
 
-	// Spit out the request
-	requestData, err := json.MarshalIndent(req, "", "  ")
-	if err != nil {
-		logging.Infof(
-			ctx,
-			"error during writing request data to log: %s",
-			err.Error())
-	}
-	step.Log("BB Request").Write(requestData)
+	// enable log streaming for test runner requests only if there are fewer than 100 requests.
+	// exceeding this limit may lead to an Out Of Memory (OOM) issue. (This metric is when executed on a bot with 8 GB memory)
+	if buildsMapLen < 100 {
+		// Spit out the request
+		requestData, err := json.MarshalIndent(req, "", "  ")
+		if err != nil {
+			logging.Infof(
+				ctx,
+				"error during writing request data to log: %s",
+				err.Error())
+		}
+		step.Log("BB Request").Write(requestData)
 
-	// Spit out requested dims since scheduke doesn't pass this info to swarming
-	common.WriteAnyObjectToStepLog(ctx, step, req.GetDimensions(), "requested dimensions")
+		// Spit out requested dims since scheduke doesn't pass this info to swarming
+		common.WriteAnyObjectToStepLog(ctx, step, req.GetDimensions(), "requested dimensions")
 
-	botListURL, err := formatBotListURL(req.GetDimensions())
-	if err != nil {
-		return err
+		botListURL, err := formatBotListURL(req.GetDimensions())
+		if err != nil {
+			return err
+		}
+		common.WriteStringToStepLog(ctx, step, botListURL, "requested dimensions bot list")
 	}
-	common.WriteStringToStepLog(ctx, step, botListURL, "requested dimensions bot list")
 
 	builderID := common.TestRunnerBuilderID(cmd.Config)
 
@@ -505,6 +509,9 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	cmd.ObserveTrSchedulingStart(ctx, buildReq)
 
 	for {
+		// ease memory execution by adding sleep of 10 secs, there can be several goroutines doing same execution at same time, which may lead to oom.
+		time.Sleep(10 * time.Second)
+
 		buildInfo, err := CheckBuildInfoIfBuildEnded(ctx, statusReq, bbClient)
 		if err != nil || buildInfo == nil {
 			// this means the build didn't end
@@ -657,7 +664,7 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 				logging.Infof(ctx, "total retry left after current retry: %d", buildReq.SuiteInfo.GetSuiteRequest().GetRetryCount()-int64(retryNum))
 				// Schedule retry
 				wg.Add(1)
-				go cmd.ScheduleAndMonitor(rootCtx, newBuildReq.Key, newBuildReq, wg, resultsChan, retryNum+1, dmc)
+				go cmd.ScheduleAndMonitor(rootCtx, newBuildReq.Key, newBuildReq, wg, resultsChan, retryNum+1, dmc, len(cmd.BuildsMap))
 			}
 		}
 
@@ -789,13 +796,12 @@ func GenerateNewBuildReqForRetry(ctx context.Context, buildReq *data.BuildReques
 	// dereference so that we can make changes
 	retryBuildReq := *buildReq
 	retryBuildReq.ScheduleBuildRequest = nil
-	retryBuildReq.Err = nil
-
 	testCases := retryBuildReq.OriginalTrReq.Tcs
-	newTcs := []*api.CTPTestCase{}
+
+	newTcs := []*api.TestCase_Id{}
 	for _, tc := range testCases {
 		// append the retriable tests and ignore others
-		if _, ok := retriableTests[tc.GetName()]; ok {
+		if _, ok := retriableTests[tc.GetValue()]; ok {
 			newTcs = append(newTcs, tc)
 		}
 	}
@@ -884,7 +890,7 @@ func getIncompleteRunResults(buildReq *data.BuildRequest) *skylab_test_runner.Re
 	testCases := []*skylab_test_runner.Result_Autotest_TestCase{}
 	for _, testCase := range reqTestCases {
 		testCases = append(testCases, &skylab_test_runner.Result_Autotest_TestCase{
-			Name:    testCase.GetName(),
+			Name:    testCase.GetValue(),
 			Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT,
 		})
 	}

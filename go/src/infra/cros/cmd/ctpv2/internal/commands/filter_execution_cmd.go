@@ -126,7 +126,9 @@ func (cmd *FilterExecutionCmd) updateFilterStateKeeper(ctx context.Context, sk *
 	}
 
 	// Add the validated output testplan to test plan states.
-	sk.TestPlanStates = append(sk.TestPlanStates, cmd.OutputTestPlan)
+	sk.TestPlanStates = []*testapi.InternalTestplan{cmd.OutputTestPlan}
+	cmd.InputTestPlan = nil
+	cmd.OutputTestPlan = nil
 
 	return nil
 }
