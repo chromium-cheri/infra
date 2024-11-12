@@ -206,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "565ba921_0d575e28",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-12T21:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39d0eb70_38d90458",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91821671_8170a9c5",
@@ -220,6 +244,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix unifiedfleet/app/dumper` to fix this.\n\nPlease fix.",
       "parentUuid": "27cc8e4a_11b803ac",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2944a81e_bd9546f4",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-12T21:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91821671_8170a9c5",
       "range": {
         "startLine": 20,
         "startChar": 0,
