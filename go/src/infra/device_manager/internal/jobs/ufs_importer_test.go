@@ -8,8 +8,15 @@ import (
 	"context"
 	"strings"
 	"testing"
+	"time"
 
+	"infra/device_manager/internal/database"
+	"infra/device_manager/internal/frontend"
 	"infra/device_manager/internal/model"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+
+	"github.com/DATA-DOG/go-sqlmock"
+	"google.golang.org/grpc"
 )
 
 func Test_isDeviceNeedsUpdate(t *testing.T) {
@@ -226,4 +233,54 @@ func Test_isDeviceNeedsUpdate(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestImportUFSDevices(t *testing.T) {
+	t.Parallel()
+
+	devicesTableColumns := []string{
+		"id",
+		"dut_id",
+		"device_address",
+		"device_type",
+		"device_state",
+		"schedulable_labels",
+		"created_time",
+		"last_updated_time",
+		"is_active",
+	}
+	db, mock, err := sqlmock.New()
+	if err != nil {
+		t.Fatalf("an error '%s' was not expected when opening a stub database connection", err)
+	}
+	defer db.Close()
+	// mock.ExpectBegin()
+	mock.ExpectQuery(`SELECT (.+) FROM "Devices"`).
+		WillReturnRows(
+			sqlmock.NewRows(devicesTableColumns).
+				AddRow("dut1", "C1234", "", "DEVICE_TYPE_PHYSICAL", "DEVICE_STATE_AVAILABLE", "{}", time.Now(), time.Now(), true))
+	mock.ExpectExec("UPDATE")
+
+	clients := frontend.ServiceClients{
+		UFSClient: fakeUFSClient{},
+		DBClient:  database.Client{Conn: db},
+	}
+	if err := ImportUFSDevices(context.Background(), clients, ""); err != nil {
+		t.Errorf("importUFSDevices() get error, want nil: %s", err)
+	}
+	if err = mock.ExpectationsWereMet(); err != nil {
+		t.Errorf("unmet expectation error: %s", err)
+	}
+}
+
+type fakeUFSClient struct {
+	ufsAPI.FleetClient
+}
+
+func (c fakeUFSClient) ListMachineLSEs(ctx context.Context, in *ufsAPI.ListMachineLSEsRequest, opts ...grpc.CallOption) (*ufsAPI.ListMachineLSEsResponse, error) {
+	return nil, nil
+}
+
+func (c fakeUFSClient) ListSchedulingUnits(ctx context.Context, in *ufsAPI.ListSchedulingUnitsRequest, opts ...grpc.CallOption) (*ufsAPI.ListSchedulingUnitsResponse, error) {
+	return nil, nil
 }
