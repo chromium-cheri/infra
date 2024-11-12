@@ -70,6 +70,24 @@
       "parentUuid": "cc790a80_ef753213",
       "revId": "4ae80ee92efc99496fb5587765b2dbc6b7670619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6562687f_619e6f77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-12T23:32:14Z",
+      "side": 1,
+      "message": "let me correct myself, repair will not fail as container pulls is actions of independent plan which allowed to fail so we will fail with container pull and continue try to repair chromeos devices but android will be ignored.",
+      "parentUuid": "cc790a80_ef753213",
+      "revId": "4ae80ee92efc99496fb5587765b2dbc6b7670619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
