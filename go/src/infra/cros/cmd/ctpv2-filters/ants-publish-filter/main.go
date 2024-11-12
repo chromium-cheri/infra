@@ -72,13 +72,14 @@ func suiteExecutionMetadataArgValue(req *api.InternalTestplan, flag string) stri
 	return ""
 }
 
-func (apu *ANTSPublishUpdater) executor(req *api.InternalTestplan, log *log.Logger, commonParams *server.CommonFilterParams) (*api.InternalTestplan, error) {
+func (apu *ANTSPublishUpdater) executor(req *api.InternalTestplan, containerLog *log.Logger, commonParams *server.CommonFilterParams) (*api.InternalTestplan, error) {
 	ctx := context.Background()
-	log.Println("Executing ants publish request-updater filter")
+
+	containerLog.Println("Executing ants publish request-updater filter")
 
 	dockerKeyFile, err := common.LocateFile([]string{common.LabDockerKeyFileLocation, common.VmLabDockerKeyFileLocation})
 	if err != nil {
-		log.Println(fmt.Errorf("unable to locate dockerKeyFile: %w", err))
+		containerLog.Println(fmt.Errorf("unable to locate dockerKeyFile: %w", err))
 	}
 
 	apu.PublishPath, err = common.ProcessContainerPath(ctx, commonParams.FirestoreDatabaseName, dockerKeyFile, apu.PublishPath, "ants-publish")
@@ -87,12 +88,12 @@ func (apu *ANTSPublishUpdater) executor(req *api.InternalTestplan, log *log.Logg
 	}
 
 	// Add request to publish using ants-publish container.
-	if err := GeneratePublishTask(req, apu.antsPublishMetadata(), apu.PublishPath, log); err != nil {
-		log.Printf("Error while generating publish task, %s", err)
+	if err := GeneratePublishTask(req, apu.antsPublishMetadata(), apu.PublishPath, containerLog); err != nil {
+		containerLog.Printf("Error while generating publish task, %s", err)
 		return req, err
 	}
 
-	log.Println("Finished generating publish task.")
+	containerLog.Println("Finished generating publish task.")
 	return req, nil
 }
 
@@ -110,6 +111,7 @@ func main() {
 	//  Start the server
 	err := server.ServerWithFlagSet(fs, publishRequestUpdater.executor, "request-updater")
 	if err != nil {
+		log.Println(fmt.Errorf("Error when running server, %s", err))
 		os.Exit(2)
 	}
 	os.Exit(0)

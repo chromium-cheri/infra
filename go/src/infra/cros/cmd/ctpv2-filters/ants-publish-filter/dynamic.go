@@ -28,60 +28,62 @@ const (
 	InvocationIDKey   = "ants_invocation_id"
 )
 
-func isInternal(accountID string) bool {
+func isInternal(accountID string, containerLog *log.Logger) bool {
 	// Sometimes, we do not have accountId for internal users.
 	if accountID == "" {
+		containerLog.Printf("accountID is empty")
 		return true
 	}
 
 	id, err := strconv.Atoi(accountID)
 	if err != nil {
-		log.Printf("Cannot convert account %s to int", accountID)
+		containerLog.Printf("Cannot convert accountID %s to int", accountID)
 		return false
 	}
 
 	if id < 1 {
-		log.Printf("Account ID %s not supported", accountID)
+		containerLog.Printf("Account ID %s not supported", accountID)
 		return false
 	}
 
 	return id == internalAccountID
 }
 
-func skipAntsPublish(metadata *metadata.PublishAntsMetadata, invID string) bool {
+func skipAntsPublish(metadata *metadata.PublishAntsMetadata, invID string, containerLog *log.Logger) bool {
 	if invID == "" {
 		// Skip calling ants-publish for non-ATP runs.
-		log.Print("Empty invocation id found.")
+		containerLog.Print("Empty invocation id found.")
 		return true
 	}
 
-	if !isInternal(metadata.GetAccountId()) {
+	if !isInternal(metadata.GetAccountId(), containerLog) {
 		// Skip calling ants-publish for external partners.
-		log.Printf("External partner accountId(%s) found.", metadata.AccountId)
+		containerLog.Printf("External partner accountId(%s) found.", metadata.AccountId)
 		return true
 	}
 
 	return false
 }
 
-func skipTFUpload(req *api.InternalTestplan) {
+func skipTFUpload(req *api.InternalTestplan, containerLog *log.Logger) {
 	invID := suiteExecutionMetadataArgValue(req, InvocationIDKey)
 	if invID != "" {
+		containerLog.Printf("Got invID, setting skip tradefed upload flag")
 		em := req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata()
 		args := append(em.GetArgs(), &api.Arg{Flag: skipTFUploadFlag, Value: "true"})
 		req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata().Args = args
 	}
 }
 
-func GeneratePublishTask(req *api.InternalTestplan, metadata *metadata.PublishAntsMetadata, publishPath string, log *log.Logger) error {
-	if skipAntsPublish(metadata, suiteExecutionMetadataArgValue(req, InvocationIDKey)) {
-		log.Printf("Skipping ants-publish task.")
+func GeneratePublishTask(req *api.InternalTestplan, metadata *metadata.PublishAntsMetadata, publishPath string, containerLog *log.Logger) error {
+	if skipAntsPublish(metadata, suiteExecutionMetadataArgValue(req, InvocationIDKey), containerLog) {
+		containerLog.Printf("Skipping ants-publish task.")
 		return nil
 	}
 
 	// Skip uploading to Ants using TF plugin.
-	log.Printf("Skipping Ants upload through Tf plugin.")
-	skipTFUpload(req)
+	containerLog.Printf("Skipping Ants upload through Tf plugin.")
+	skipTFUpload(req, containerLog)
 
 	antsContainerBuilder := builders.NewContainerBuilder(
 		containerID,  //  ContainerID
@@ -99,15 +101,15 @@ func GeneratePublishTask(req *api.InternalTestplan, metadata *metadata.PublishAn
 		},
 	)
 
-	log.Printf("publishMetadata: %+v", metadata)
+	containerLog.Printf("publishMetadata: %+v", metadata)
 	publishRequestMetadata := &anypb.Any{}
 	if err := publishRequestMetadata.MarshalFrom(metadata); err != nil {
-		log.Printf("Failed to marshal request, %s", err)
+		containerLog.Printf("Failed to marshal request, %s", err)
 	}
-	log.Printf("publishRequestMetadata: %+v", publishRequestMetadata)
+	containerLog.Printf("publishRequestMetadata: %+v", publishRequestMetadata)
 
 	dynamicDepsDefinition := defineDynamicDeps(antsContainerBuilder)
-	log.Printf("dynamicDepsDefinition: %+v", dynamicDepsDefinition)
+	containerLog.Printf("dynamicDepsDefinition: %+v", dynamicDepsDefinition)
 
 	generator := generators.NewInsertGenerator()
 	generator.AddInsertion(
