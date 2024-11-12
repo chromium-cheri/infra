@@ -167,6 +167,24 @@
       ],
       "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "555ca471_c8b7c3b3",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-12T18:21:44Z",
+      "side": 1,
+      "message": "Konrad and I literally just chatted about this (among other things).\n\nI also support adding mock data to the backend.",
+      "parentUuid": "ab9e089a_6deca3d4",
+      "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
