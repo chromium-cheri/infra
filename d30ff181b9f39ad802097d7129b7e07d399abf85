@@ -1,0 +1,172 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0d2764_75b6c210",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-12T18:05:49Z",
+      "side": 1,
+      "message": "Nit: In order for this bug to be properly linked, you\u0027ll need this to be:\n\nBUG\u003db:378634259",
+      "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad3fae4_cd07698e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-12T18:05:49Z",
+      "side": 1,
+      "message": "LGTM with some comments, but please wait for a review from Gregory as well before submitting (thanks for including him on this!)",
+      "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33626602_dd8d74a1",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-12T18:05:49Z",
+      "side": 1,
+      "message": "Based on a previous discussion with justinsuen@[1], it wasn\u0027t clear whether we actually wanted to add a parent field with a pool. This is because I think we might want to consider treating pool as just one of many different attributes we can filter by in the filter function - \n\nWas there further discussion that suggested that querying for pools as a parent is preferred? Note also that \"label-pool\" (logical DUT pools) and Swarming pools are two different concepts, and we may also need to disambiguate between those here. \n\n[1] https://docs.google.com/document/d/16M7PkbI_LE6csaYSBzVsU5M33XvssqFMpEAz12VvK3E/edit?resourcekey\u003d0-gxNS5PL9mBHMc5arZeH4wQ\u0026disco\u003dAAABRcGi2Q4",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4a0b0497_62c44189",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad5a416_fd7fa348",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-12T18:05:49Z",
+      "side": 1,
+      "message": "Not needed for this CL but as an FYI, we probably want to eventually add `filter` and `order_by` fields per https://google.aip.dev/132 [1]\n\n[1] \"The request message may include fields for common design patterns relevant to list methods, such as string filter and string order_by.\"",
+      "fixSuggestions": [
+        {
+          "fixId": "ae371836_0bf10ecd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "\n  // TODO: b/378635582 Add filter and order_by fields\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20dced94_0c01323c",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-12T18:05:49Z",
+      "side": 1,
+      "message": "Thanks for adding bugs to your TODOs!\n\nI was originally going to write a comment about TODO style, but I just learned that the TODO style I used in the past \"TODO(b/378633906):\" is now considered a legacy style per go/comments#todo \n\nThanks for being on top of the latest style recs!",
+      "range": {
+        "startLine": 37,
+        "startChar": 53,
+        "endLine": 37,
+        "endChar": 100
+      },
+      "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9e089a_6deca3d4",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-12T18:05:49Z",
+      "side": 1,
+      "message": "Nice! I\u0027m supportive of mocking at the level of the backend to keep things simple for the client. I appreciate your initiative in looking through the whole stack and designing on an approach that might make sense.",
+      "fixSuggestions": [
+        {
+          "fixId": "e132fd5d_d2529f96",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "const maxPageSize \u003d 50\nconst mockedDevicesCount \u003d 60\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
