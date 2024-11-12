@@ -1,0 +1,502 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c1ad888_82a0f7c3",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-12T18:26:46Z",
+      "side": 1,
+      "message": "[nit] Just keep it as log",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0c0fcd06_0aca2c80",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "func isInternal(accountID string, log *log.Logger) bool {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"accountID is empty\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"Cannot convert accountID %s to int\", accountID)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"Account ID %s not supported\", accountID)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "func skipAntsPublish(metadata *metadata.PublishAntsMetadata, invID string, log *log.Logger) bool {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Print(\"Empty invocation id found.\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"External partner accountId(%s) found.\", metadata.AccountId)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "func skipTFUpload(req *api.InternalTestplan, log *log.Logger) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"Got invID, setting skip tradefed upload flag\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "func GeneratePublishTask(req *api.InternalTestplan, metadata *metadata.PublishAntsMetadata, publishPath string, log *log.Logger) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"Skipping ants-publish task.\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Printf(\"Skipping Ants upload through Tf plugin.\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Printf(\"publishMetadata: %+v\", metadata)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"Failed to marshal request, %s\", err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Printf(\"publishRequestMetadata: %+v\", publishRequestMetadata)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Printf(\"dynamicDepsDefinition: %+v\", dynamicDepsDefinition)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6f6a0c32d81e0b5fc003e9fb47563ea83d4d2027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b22dd0e_d6a5e0a3",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-12T18:26:46Z",
+      "side": 1,
+      "message": "Should we add `Internal user assumed` here?",
+      "range": {
+        "startLine": 34,
+        "startChar": 36,
+        "endLine": 34,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f42dd717_3ff1a703",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "\t\tcontainerLog.Printf(\"accountID is empty, assuming internal user\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6f6a0c32d81e0b5fc003e9fb47563ea83d4d2027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bbdc4b7_0a2cb7b4",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-12T18:26:46Z",
+      "side": 1,
+      "message": "log",
+      "range": {
+        "startLine": 52,
+        "startChar": 75,
+        "endLine": 52,
+        "endChar": 87
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "afc1a948_954ae894",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "func isInternal(accountID string, log *log.Logger) bool {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"accountID is empty\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"Cannot convert accountID %s to int\", accountID)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"Account ID %s not supported\", accountID)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "func skipAntsPublish(metadata *metadata.PublishAntsMetadata, invID string, log *log.Logger) bool {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Print(\"Empty invocation id found.\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "\tif !isInternal(metadata.GetAccountId(), log) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"External partner accountId(%s) found.\", metadata.AccountId)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "func skipTFUpload(req *api.InternalTestplan, log *log.Logger) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"Got invID, setting skip tradefed upload flag\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "func GeneratePublishTask(req *api.InternalTestplan, metadata *metadata.PublishAntsMetadata, publishPath string, log *log.Logger) error {\n\tif skipAntsPublish(metadata, suiteExecutionMetadataArgValue(req, InvocationIDKey), log) {\n\t\tlog.Printf(\"Skipping ants-publish task.\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Printf(\"Skipping Ants upload through Tf plugin.\")\n\tskipTFUpload(req, log)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Printf(\"publishMetadata: %+v\", metadata)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"Failed to marshal request, %s\", err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Printf(\"publishRequestMetadata: %+v\", publishRequestMetadata)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Printf(\"dynamicDepsDefinition: %+v\", dynamicDepsDefinition)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6f6a0c32d81e0b5fc003e9fb47563ea83d4d2027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de9e5260_48ed303e",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-12T18:26:46Z",
+      "side": 1,
+      "message": "log",
+      "range": {
+        "startLine": 68,
+        "startChar": 45,
+        "endLine": 68,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ebd4e4f0_8f36b2c6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "func skipTFUpload(req *api.InternalTestplan, log *log.Logger) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"Got invID, setting skip tradefed upload flag\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6f6a0c32d81e0b5fc003e9fb47563ea83d4d2027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321f4936_a10a5703",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-12T18:26:46Z",
+      "side": 1,
+      "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
+      "parentUuid": "54dfe587_5bc77ccd",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 0
+      },
+      "revId": "6f6a0c32d81e0b5fc003e9fb47563ea83d4d2027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
