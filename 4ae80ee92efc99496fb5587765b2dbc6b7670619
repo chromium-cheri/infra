@@ -88,6 +88,24 @@
       "parentUuid": "cc790a80_ef753213",
       "revId": "4ae80ee92efc99496fb5587765b2dbc6b7670619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f98df74_59ddaf42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-12T23:33:16Z",
+      "side": 1,
+      "message": "missed Xixuan question. found only after refresh the page.\n\nimpact: no impact to device in the lab.",
+      "parentUuid": "6562687f_619e6f77",
+      "revId": "4ae80ee92efc99496fb5587765b2dbc6b7670619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
