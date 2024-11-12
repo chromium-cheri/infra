@@ -16,6 +16,24 @@
       "message": "Not sure if this is the right place for this recipe.\n\nAnd not sure if I\u0027m using the right approach. Feedback appreciated.",
       "revId": "2ecdb5e4b5cfb33fc4746090ff0f92ae16b42657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421c3fd6_4f9cbdca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-12T01:16:48Z",
+      "side": 1,
+      "message": "An alternative place would be https://chrome-internal.googlesource.com/chrome/tools/build/+/refs/heads/main/recipes/recipes/ but as long as you don\u0027t reference any non-public information, it is fine to keep this in infra.git.\n\nThe approach seems fine so far (though I\u0027m still not sure we can\u0027t we run these tests before building the tarball).",
+      "parentUuid": "443d1632_f7306c51",
+      "revId": "2ecdb5e4b5cfb33fc4746090ff0f92ae16b42657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
