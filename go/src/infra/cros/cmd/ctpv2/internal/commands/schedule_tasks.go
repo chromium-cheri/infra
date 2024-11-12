@@ -308,11 +308,25 @@ func (cmd *ScheduleTasksCmd) Execute(ctx context.Context) error {
 	// Todo: batch call
 	resultsChan := make(chan *data.TestResults)
 	wg := &sync.WaitGroup{}
+
+	// b/377196624 - coolOffLimit defines number of test runners scheduled after which execution should stop for coolOffDuration time.
+	// this is to stop causing oom while multiple ScheduleAndMonitor goroutines are invoked
+	const coolOffLimit = 50
+	const coolOffDuration = time.Second * 2
+
+	counter := 0
 	for k, v := range cmd.BuildsMap {
 		wg.Add(1)
-		go cmd.ScheduleAndMonitor(ctx, k, v, wg, resultsChan, 0, dmc)
-	}
+		go cmd.ScheduleAndMonitor(ctx, k, v, wg, resultsChan, 0, dmc, len(cmd.BuildsMap))
 
+		counter++
+		if counter >= coolOffLimit {
+			// start cool off period
+			time.Sleep(coolOffDuration)
+			// reset the counter
+			counter = 0
+		}
+	}
 	go func() {
 		wg.Wait()
 		close(resultsChan) // Close the channel when all workers are done
@@ -371,7 +385,7 @@ func (cmd *ScheduleTasksCmd) getATPShardFromCMDState(key string) *androidapi.Wor
 	return nil
 }
 
-func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key string, buildReq *data.BuildRequest, wg *sync.WaitGroup, resultsChan chan<- *data.TestResults, retryNum int, dmc *dm.Client) error {
+func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key string, buildReq *data.BuildRequest, wg *sync.WaitGroup, resultsChan chan<- *data.TestResults, retryNum int, dmc *dm.Client, buildsMapLen int) error {
 	defer wg.Done()
 	var err error
 
@@ -406,24 +420,30 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	}
 	req := buildReq.ScheduleBuildRequest
 
-	// Spit out the request
-	requestData, err := json.MarshalIndent(req, "", "  ")
-	if err != nil {
-		logging.Infof(
-			ctx,
-			"error during writing request data to log: %s",
-			err.Error())
-	}
-	step.Log("BB Request").Write(requestData)
+	logsAndAnalyticsLimit := 200
 
-	// Spit out requested dims since scheduke doesn't pass this info to swarming
-	common.WriteAnyObjectToStepLog(ctx, step, req.GetDimensions(), "requested dimensions")
+	// b/377196624 - enable log streaming for test runner requests only if there are fewer requests than number defined by logsAndAnalyticsLimit.
+	// exceeding this limit may lead to an oom issue. (This metric is when executed on a bot with 8 GB memory)
+	if buildsMapLen < logsAndAnalyticsLimit {
+		// Spit out the request
+		requestData, err := json.MarshalIndent(req, "", "  ")
+		if err != nil {
+			logging.Infof(
+				ctx,
+				"error during writing request data to log: %s",
+				err.Error())
+		}
+		step.Log("BB Request").Write(requestData)
 
-	botListURL, err := formatBotListURL(req.GetDimensions())
-	if err != nil {
-		return err
+		// Spit out requested dims since scheduke doesn't pass this info to swarming
+		common.WriteAnyObjectToStepLog(ctx, step, req.GetDimensions(), "requested dimensions")
+
+		botListURL, err := formatBotListURL(req.GetDimensions())
+		if err != nil {
+			return err
+		}
+		common.WriteStringToStepLog(ctx, step, botListURL, "requested dimensions bot list")
 	}
-	common.WriteStringToStepLog(ctx, step, botListURL, "requested dimensions bot list")
 
 	builderID := common.TestRunnerBuilderID(cmd.Config)
 
@@ -432,13 +452,20 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 		return err
 	}
 
-	cmd.ObserveTrSchedulingStart(ctx, buildReq)
+	// b/377196624 - limit analytics to avoid bot run oom
+	if buildsMapLen < logsAndAnalyticsLimit {
+		cmd.ObserveTrSchedulingStart(ctx, buildReq)
+	}
 
 	// BQ TODO log the request is in the scheduling tool (ie log the scheduke ID if possible?)
 	scheduledBuild, leaseID, err := cmd.Scheduler.ScheduleRequest(ctx, req, step)
 	if err != nil {
 		err = fmt.Errorf("error while scheduling req: %s", err)
-		cmd.ObserveTrSchedulingFail(ctx, buildReq, err.Error())
+
+		// b/377196624 - limit analytics to avoid bot run oom
+		if buildsMapLen < logsAndAnalyticsLimit {
+			cmd.ObserveTrSchedulingFail(ctx, buildReq, err.Error())
+		}
 		return setTopLevelError(ctx, step, result, resultsChan, err, attemptNode)
 	}
 	if leaseID != "" {
@@ -471,15 +498,23 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	} else {
 		errStr := "no bbid found from scheduler"
 		err = fmt.Errorf(errStr)
-		cmd.ObserveTrSchedulingFail(ctx, buildReq, err.Error())
+
+		// b/377196624 - limit analytics to avoid bot run oom
+		if buildsMapLen < logsAndAnalyticsLimit {
+			cmd.ObserveTrSchedulingFail(ctx, buildReq, err.Error())
+		}
 
 		return setTopLevelError(ctx, step, result, resultsChan, err, attemptNode)
 	}
-	// Log the successful start.
-	cmd.ObserveTrSchedulingSuccess(ctx, buildReq, fmt.Sprint(scheduledBuild.GetId()))
 
-	// Re-init the data for the run build step. Keep the previously populated data.
-	cmd.ObserveTrBuildStart(ctx, buildReq)
+	// b/377196624 - limit analytics to avoid bot run oom
+	if buildsMapLen < logsAndAnalyticsLimit {
+		// Log the successful start.
+		cmd.ObserveTrSchedulingSuccess(ctx, buildReq, fmt.Sprint(scheduledBuild.GetId()))
+
+		// Re-init the data for the run build step. Keep the previously populated data.
+		cmd.ObserveTrBuildStart(ctx, buildReq)
+	}
 
 	// Since the requests are combined in CTPv2 and untangled later we need to
 	// fetch the real request key name so that we can separate the merged
@@ -502,9 +537,15 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 		Id: scheduledBuild.GetId(),
 	}
 
-	cmd.ObserveTrSchedulingStart(ctx, buildReq)
+	// b/377196624 - limit analytics to avoid bot run oom
+	if buildsMapLen < logsAndAnalyticsLimit {
+		cmd.ObserveTrSchedulingStart(ctx, buildReq)
+	}
 
 	for {
+		// b/377196624 - ease memory execution by adding sleep of 10 secs, there can be several goroutines doing same execution at same time, which may lead to oom.
+		time.Sleep(10 * time.Second)
+
 		buildInfo, err := CheckBuildInfoIfBuildEnded(ctx, statusReq, bbClient)
 		if err != nil || buildInfo == nil {
 			// this means the build didn't end
@@ -565,8 +606,11 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 		common.WriteAnyObjectToStepLog(ctx, step, buildInfo, "final build info")
 		result.EndTimestamp = time.Now()
 
-		// Log success as we found a completed build. The status is not of the child build itself.
-		cmd.ObserveTrBuildSuccess(ctx, buildReq, buildInfo)
+		// b/377196624 - limit analytics to avoid bot run oom
+		if buildsMapLen < logsAndAnalyticsLimit {
+			// Log success as we found a completed build. The status is not of the child build itself.
+			cmd.ObserveTrBuildSuccess(ctx, buildReq, buildInfo)
+		}
 
 		logging.Infof(ctx, "bb status: %s", buildInfo.GetStatus())
 		if buildInfo.GetStatus() != buildbucketpb.Status_SUCCESS {
@@ -657,7 +701,7 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 				logging.Infof(ctx, "total retry left after current retry: %d", buildReq.SuiteInfo.GetSuiteRequest().GetRetryCount()-int64(retryNum))
 				// Schedule retry
 				wg.Add(1)
-				go cmd.ScheduleAndMonitor(rootCtx, newBuildReq.Key, newBuildReq, wg, resultsChan, retryNum+1, dmc)
+				go cmd.ScheduleAndMonitor(rootCtx, newBuildReq.Key, newBuildReq, wg, resultsChan, retryNum+1, dmc, len(cmd.BuildsMap))
 			}
 		}
 
@@ -789,13 +833,12 @@ func GenerateNewBuildReqForRetry(ctx context.Context, buildReq *data.BuildReques
 	// dereference so that we can make changes
 	retryBuildReq := *buildReq
 	retryBuildReq.ScheduleBuildRequest = nil
-	retryBuildReq.Err = nil
-
 	testCases := retryBuildReq.OriginalTrReq.Tcs
-	newTcs := []*api.CTPTestCase{}
+
+	newTcs := []*api.TestCase_Id{}
 	for _, tc := range testCases {
 		// append the retriable tests and ignore others
-		if _, ok := retriableTests[tc.GetName()]; ok {
+		if _, ok := retriableTests[tc.GetValue()]; ok {
 			newTcs = append(newTcs, tc)
 		}
 	}
@@ -884,7 +927,7 @@ func getIncompleteRunResults(buildReq *data.BuildRequest) *skylab_test_runner.Re
 	testCases := []*skylab_test_runner.Result_Autotest_TestCase{}
 	for _, testCase := range reqTestCases {
 		testCases = append(testCases, &skylab_test_runner.Result_Autotest_TestCase{
-			Name:    testCase.GetName(),
+			Name:    testCase.GetValue(),
 			Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT,
 		})
 	}

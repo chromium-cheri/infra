@@ -29,7 +29,7 @@ var (
 
 	hwPlaceHolder = "PLACEHOLDER"
 	// DefaultKarbonFilterNames defines Default karbon filters (SetDefaultFilters may add/remove)
-	DefaultKarbonFilterNames = []string{TestFinderContainerName, ProvisionContainerName, hwPlaceHolder, UseFlagFilterContainerName, PreProcessFilterContainerName}
+	DefaultKarbonFilterNames = []string{TestFinderContainerName, ProvisionContainerName, hwPlaceHolder, UseFlagFilterContainerName}
 
 	// DefaultKoffeeFilterNames defines Default koffee filters (SetDefaultFilters may add/remove)
 	// Deprecated: Falls under KarbonFilters.
@@ -105,6 +105,9 @@ func MakeDefaultFilters(ctx context.Context, suiteReq *api.SuiteRequest, experim
 	}
 	if isExperimentEnabled("chromeos.cros_infra_config.autovm_test_shifter", experiments) && isSuiteSchedulerConfig(suiteReq) {
 		filters = append(filters, AutoVMTestShifterFilterContainerName)
+	}
+	if IsCqSuiteReq(suiteReq) {
+		filters = append(filters, PreProcessFilterContainerName)
 	}
 
 	return filters
