@@ -34,6 +34,24 @@
       "parentUuid": "397a3f77_ef385d05",
       "revId": "4ae80ee92efc99496fb5587765b2dbc6b7670619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc790a80_ef753213",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-12T23:24:59Z",
+      "side": 1,
+      "message": "yes that is right. if we fail to pull the container then we have issue.",
+      "parentUuid": "7cfe63d5_ac8fb522",
+      "revId": "4ae80ee92efc99496fb5587765b2dbc6b7670619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
