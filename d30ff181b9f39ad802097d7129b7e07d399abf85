@@ -111,6 +111,51 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "85f8d844_479ce61f",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-12T18:31:35Z",
+      "side": 1,
+      "message": "Should this be something like `DeviceSpec` since this doesn\u0027t associate to any requirement here? Also I\u0027m leaning to not use word `Hardware` here as not all labels are describing hardware.",
+      "fixSuggestions": [
+        {
+          "fixId": "1085a4d9_ddf04fd7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  DeviceSpec device_spec \u003d 5;\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "message DeviceSpec {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "20dced94_0c01323c",
