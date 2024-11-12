@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa613332_a18e48ee",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-12T20:36:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "407677b3_54e6848b",
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "678b1f08_f3cf104f",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-11-12T19:51:24Z",
       "side": 1,
       "message": "nits: probably add noted to flag that value is set temp",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df950132_41069bfc",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-12T20:36:04Z",
+      "side": 1,
+      "message": "What do you mean by \"set temp\" in this case?",
+      "parentUuid": "678b1f08_f3cf104f",
       "range": {
         "startLine": 43,
         "startChar": 15,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63509ef1_4dd0e92e",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-12T20:36:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e40707d2_45e78c0c",
+      "range": {
+        "startLine": 192,
+        "startChar": 5,
+        "endLine": 192,
+        "endChar": 21
+      },
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86570039_b4f81e7d",
@@ -94,6 +160,24 @@
       "writtenOn": "2024-11-12T19:51:24Z",
       "side": 1,
       "message": "i will swap conditions for readability. like on line 207\n```\nif util.IsNotFoundError(err) {\n...\n} else if err !\u003d nil {\n...\n}\n```",
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d791af_b7df5936",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-12T20:36:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86570039_b4f81e7d",
       "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -163,6 +247,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7afaf74_9620ca62",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-12T20:36:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "136ef97c_7f53f1cb",
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ca6242b_02b6d7cf",
@@ -176,6 +278,24 @@
       "writtenOn": "2024-11-12T19:51:24Z",
       "side": 1,
       "message": "same",
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35accda8_95694333",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-12T20:36:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca6242b_02b6d7cf",
       "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
