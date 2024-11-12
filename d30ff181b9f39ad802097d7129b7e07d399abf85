@@ -156,6 +156,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b68e4eb_3434630f",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-12T18:35:40Z",
+      "side": 1,
+      "message": "Supportive of renaming this to `DeviceSpec` because `HardwareRequirements` is a slightly confusing name. \n\nThis was copied from the original Device Manager API - Justin\u0027s take was that we added this HardwareRequirements field to make it easier to differentiate future kinds of machines we might want to support (ie: VMs, etc) [1]\n\n[1] Comment thread: https://docs.google.com/document/d/16M7PkbI_LE6csaYSBzVsU5M33XvssqFMpEAz12VvK3E/edit?resourcekey\u003d0-gxNS5PL9mBHMc5arZeH4wQ\u0026disco\u003dAAABRcGi2Qs",
+      "parentUuid": "85f8d844_479ce61f",
+      "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "20dced94_0c01323c",
