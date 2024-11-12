@@ -27,6 +27,8 @@ if [[ $_3PP_PLATFORM == "linux-riscv64" ]]; then
   export LDFLAGS+=" -latomic"
 fi
 
+curl -O https://curl.se/ca/cacert-2024-09-24.pem
+
 # Use the cmake in path to bootstrap cmak'ing cmake!
 # Force CMAKE_CXX_STANDARD to 14 because C++17 is buggy on gcc10.
 # See also: https://github.com/scikit-build/cmake-python-distributions/issues/221
@@ -37,6 +39,7 @@ cmake .. \
   -DCMAKE_INSTALL_PREFIX:STRING="${CMAKE_INSTALL_PREFIX}" \
   -DCMAKE_USE_OPENSSL:BOOL=ON \
   -DOPENSSL_ROOT_DIR:STRING="${CMAKE_DEPS_PREFIX}" \
+  -DCURL_CA_EMBED:STRING="cacert-2024-09-24.pem" \
   -DBUILD_TESTING:BOOL=ON \
   -DCMAKE_CXX_STANDARD:STRING=14 \
   -DCMake_TEST_XcFramework:BOOL=OFF
