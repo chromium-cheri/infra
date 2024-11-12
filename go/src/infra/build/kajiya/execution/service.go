@@ -13,9 +13,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/longrunning/autogen/longrunningpb"
-	"github.com/bazelbuild/remote-apis-sdks/go/pkg/digest"
 	repb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
-	"github.com/google/uuid"
 	"golang.org/x/sync/singleflight"
 	errpb "google.golang.org/genproto/googleapis/rpc/errdetails"
 	"google.golang.org/grpc"
@@ -41,7 +39,7 @@ type Service struct {
 
 // ExecutorInterface is an interface of Executor.
 type ExecutorInterface interface {
-	Execute(*repb.Action) (*repb.ActionResult, error)
+	Execute(*KajiyaAction) (*repb.ActionResult, error)
 }
 
 // Register creates and registers a new Service with the given gRPC server.
@@ -99,30 +97,18 @@ func (s *Service) Execute(request *repb.ExecuteRequest, executeServer repb.Execu
 }
 
 func (s *Service) execute(request *repb.ExecuteRequest, executeServer repb.Execution_ExecuteServer) error {
-	// If the client explicitly specifies a DigestFunction, ensure that it's SHA256.
-	if request.DigestFunction != repb.DigestFunction_UNKNOWN && request.DigestFunction != repb.DigestFunction_SHA256 {
-		return status.Errorf(codes.InvalidArgument, "hash function %q is not supported", request.DigestFunction.String())
-	}
-
-	// Parse the action digest.
-	actionDigest, err := digest.NewFromProto(request.ActionDigest)
+	executeOp, err := ActionFromRequest(request, s.cas)
 	if err != nil {
-		return status.Errorf(codes.InvalidArgument, "invalid action digest: %v", err)
-	}
-
-	// Fetch the Action from the CAS.
-	action := &repb.Action{}
-	if err := s.cas.Proto(actionDigest, action); err != nil {
 		return err
 	}
 
 	// If we're not supposed to cache the result, just execute the action and return the result.
-	if action.DoNotCache {
-		ar, err := s.executor.Execute(action)
+	if executeOp.doNotCache {
+		ar, err := s.executor.Execute(executeOp)
 		if err != nil {
 			return err
 		}
-		reply, err := wrapActionResult(actionDigest, ar, false)
+		reply, err := wrapActionResult(executeOp, ar, false)
 		if err != nil {
 			return err
 		}
@@ -132,20 +118,20 @@ func (s *Service) execute(request *repb.ExecuteRequest, executeServer repb.Execu
 	// According to the REAPI specification, in-flight requests for the same `Action` may be
 	// merged unless the `DoNotCache` bit is set. This improves efficiency and performance by
 	// avoiding duplicate work.
-	ar, err, _ := s.actionDigestDeduper.Do(actionDigest.String(), func() (interface{}, error) {
+	ar, err, _ := s.actionDigestDeduper.Do(executeOp.actionDigest.String(), func() (interface{}, error) {
 		// If we have an action cache, check if the action is already cached.
 		if s.actionCache != nil && !request.SkipCacheLookup {
-			ar, err := s.actionCache.Get(actionDigest)
+			ar, err := s.actionCache.Get(executeOp.actionDigest)
 			if err != nil && !errors.Is(err, fs.ErrNotExist) {
 				return nil, fmt.Errorf("failed to get action from cache: %w", err)
 			}
 			if ar != nil {
-				return wrapActionResult(actionDigest, ar, true)
+				return wrapActionResult(executeOp, ar, true)
 			}
 		}
 
 		// Cache miss, so we have to execute the action.
-		ar, err := s.executor.Execute(action)
+		ar, err := s.executor.Execute(executeOp)
 		if err != nil {
 			return nil, err
 		}
@@ -154,12 +140,12 @@ func (s *Service) execute(request *repb.ExecuteRequest, executeServer repb.Execu
 		// result, as it's always possible that a failed action is due to a transient
 		// issue that will be resolved on the next execution.
 		if s.actionCache != nil && ar.ExitCode == 0 {
-			if err = s.actionCache.Put(actionDigest, ar); err != nil {
+			if err = s.actionCache.Put(executeOp.actionDigest, ar); err != nil {
 				return nil, fmt.Errorf("failed to put action into cache: %w", err)
 			}
 		}
 
-		return wrapActionResult(actionDigest, ar, false)
+		return wrapActionResult(executeOp, ar, false)
 	})
 	if err != nil {
 		return err
@@ -191,11 +177,11 @@ func formatMissingBlobsError(e *blobstore.MissingBlobsError) error {
 	return st.Err()
 }
 
-func wrapActionResult(d digest.Digest, r *repb.ActionResult, cached bool) (*longrunningpb.Operation, error) {
+func wrapActionResult(executeOp *KajiyaAction, r *repb.ActionResult, cached bool) (*longrunningpb.Operation, error) {
 	// Construct some metadata for the execution operation and wrap it in an Any.
 	md, err := anypb.New(&repb.ExecuteOperationMetadata{
 		Stage:        repb.ExecutionStage_COMPLETED,
-		ActionDigest: d.ToProto(),
+		ActionDigest: executeOp.actionDigest.ToProto(),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("failed to marshal metadata: %w", err)
@@ -210,16 +196,9 @@ func wrapActionResult(d digest.Digest, r *repb.ActionResult, cached bool) (*long
 		return nil, fmt.Errorf("failed to marshal response: %w", err)
 	}
 
-	// Generate a unique operation name.
-	// TODO: Use a real operation ID that's consistent across the lifetime of the operation.
-	opName, err := uuid.NewV7()
-	if err != nil {
-		return nil, fmt.Errorf("failed to generate operation ID: %w", err)
-	}
-
 	// Wrap all the protos in another proto and return it.
 	op := &longrunningpb.Operation{
-		Name:     fmt.Sprintf("operations/%s", opName),
+		Name:     fmt.Sprintf("operations/%s", executeOp.opName),
 		Metadata: md,
 		Done:     true,
 		Result: &longrunningpb.Operation_Response{
