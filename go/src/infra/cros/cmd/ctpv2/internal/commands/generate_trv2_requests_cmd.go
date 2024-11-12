@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"cloud.google.com/go/bigquery"
@@ -26,6 +27,8 @@ import (
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/ctpv2/data"
 )
+
+var GenerateTrv2ReqCmdLock sync.Mutex
 
 // GenerateTrv2RequestsCmd represents scheduling task(s) cmd.
 type GenerateTrv2RequestsCmd struct {
@@ -97,7 +100,8 @@ func (cmd *GenerateTrv2RequestsCmd) UpdateStateKeeper(
 	if err != nil {
 		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
 	}
-
+	// set cmd to nil, to release memory
+	cmd = nil
 	return nil
 }
 
@@ -174,6 +178,9 @@ func (cmd *GenerateTrv2RequestsCmd) updateScheduleStateKeeper(ctx context.Contex
 
 // Execute executes the command.
 func (cmd *GenerateTrv2RequestsCmd) Execute(ctx context.Context) error {
+
+	GenerateTrv2ReqCmdLock.Lock()
+	defer GenerateTrv2ReqCmdLock.Unlock()
 	var err error
 	step, ctx := build.StartStep(ctx, "Generate Trv2 Requests")
 	defer func() { step.End(err) }()
@@ -274,21 +281,21 @@ func (cmd *GenerateTrv2RequestsCmd) GenerateReq(ctx context.Context, trReq *data
 
 	testCases := trReq.Tcs
 
-	cmd.ObserveTrReqGenStart(ctx, trReq, key)
+	// cmd.ObserveTrReqGenStart(ctx, trReq, key)
 
 	// Input validations
 	if len(testCases) == 0 {
 		errStr := "no test is found so, rejecting task"
 		logging.Infof(ctx, errStr)
 		err = fmt.Errorf(errStr)
-		cmd.ObserveTrReqGenFail(ctx, trReq, key, errStr)
+		// cmd.ObserveTrReqGenFail(ctx, trReq, key, errStr)
 		return nil, err
 
 	}
 
 	if trReq.DevicesInfo.LabDevicesCount == 0 {
 		logging.Infof(ctx, "no suitable device found to run tests so, rejecting task")
-		cmd.ObserveTrReqGenFail(ctx, trReq, key, "rejected, no bots found")
+		// cmd.ObserveTrReqGenFail(ctx, trReq, key, "rejected, no bots found")
 		err := &data.BotParamsRejectedError{Key: key, RejectedDims: trReq.DevicesInfo.Dims}
 		return nil, err
 	}
@@ -311,11 +318,11 @@ func (cmd *GenerateTrv2RequestsCmd) GenerateReq(ctx context.Context, trReq *data
 	req, err := GenerateTrv2Req(ctx, false, helper)
 	if err != nil {
 		logging.Infof(ctx, "error while generating req: %s", err)
-		cmd.ObserveTrReqGenFail(ctx, trReq, key, "unable to build task")
+		// cmd.ObserveTrReqGenFail(ctx, trReq, key, "unable to build task")
 		return nil, errors.Annotate(err, "error while generating req:").Err()
 	}
 
-	cmd.ObserveTrReqGenSuccess(ctx, trReq, key)
+	// cmd.ObserveTrReqGenSuccess(ctx, trReq, key)
 
 	return req, nil
 }
