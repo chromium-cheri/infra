@@ -94,6 +94,30 @@
       },
       "revId": "fb5e14da4b0f1ffb20da5b493cf0d0c4cab09c25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f637f55_b4442ad6",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-12T01:40:25Z",
+      "side": 1,
+      "message": "Yes.\n\n`toolchain` is also now used to decide what Go to install: https://chromium.googlesource.com/infra/infra/+/6b8541982b0872acf02d3a26c60a717d00ecfaa5\n\nSo both these comments are not needed anymore and I removed them in https://chromium.googlesource.com/infra/infra/+/6b8541982b0872acf02d3a26c60a717d00ecfaa5/go/src/infra/go.mod",
+      "parentUuid": "3469e066_c1967664",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "fb5e14da4b0f1ffb20da5b493cf0d0c4cab09c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
