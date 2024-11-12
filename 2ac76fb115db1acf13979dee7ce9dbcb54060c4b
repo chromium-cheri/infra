@@ -1,0 +1,183 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e64357_d4b6d725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-12T19:51:24Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407677b3_54e6848b",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-12T19:51:24Z",
+      "side": 1,
+      "message": "nits: add notes what is expected to get from the query.",
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678b1f08_f3cf104f",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-12T19:51:24Z",
+      "side": 1,
+      "message": "nits: probably add noted to flag that value is set temp",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e40707d2_45e78c0c",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-12T19:51:24Z",
+      "side": 1,
+      "message": "not clear name for method, so probably add details for that.",
+      "range": {
+        "startLine": 192,
+        "startChar": 5,
+        "endLine": 192,
+        "endChar": 21
+      },
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86570039_b4f81e7d",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-12T19:51:24Z",
+      "side": 1,
+      "message": "i will swap conditions for readability. like on line 207\n```\nif util.IsNotFoundError(err) {\n...\n} else if err !\u003d nil {\n...\n}\n```",
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39d0eb70_38d90458",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-12T19:51:24Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix unifiedfleet/app/dumper` to fix this.\n\nPlease fix.",
+      "parentUuid": "9a139113_b2bd4fa4",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91821671_8170a9c5",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-12T19:51:24Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix unifiedfleet/app/dumper` to fix this.\n\nPlease fix.",
+      "parentUuid": "27cc8e4a_11b803ac",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "136ef97c_7f53f1cb",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-12T19:51:24Z",
+      "side": 1,
+      "message": "remove or add todo to explain why we need it.",
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca6242b_02b6d7cf",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-12T19:51:24Z",
+      "side": 1,
+      "message": "same",
+      "revId": "2ac76fb115db1acf13979dee7ce9dbcb54060c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
