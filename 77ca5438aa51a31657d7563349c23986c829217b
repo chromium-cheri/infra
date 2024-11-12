@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a31380_8606a73a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-12T21:29:14Z",
+      "side": 1,
+      "message": "@derek, do we need this change anymore or your cl should have fixed this as well?",
+      "revId": "77ca5438aa51a31657d7563349c23986c829217b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d84196_803f3080",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-12T21:29:14Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 377,
+        "startChar": 17,
+        "endLine": 377,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c18638e7_3d5a9763",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 377,
+                "startChar": 0,
+                "endLine": 378,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// if we find one failure, keep the verdict as failed.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "77ca5438aa51a31657d7563349c23986c829217b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
