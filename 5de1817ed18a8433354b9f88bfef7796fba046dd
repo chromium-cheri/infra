@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e87660f2_dcf3ebff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-12T07:41:33Z",
+      "side": 1,
+      "message": "We aren\u0027t sure if this is happening to CQ. But if it happens often, it may increase CQ build metrics. So can you increase this step by step? e.g. 1s -\u003e 10s -\u003e 30s etc",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "revId": "5de1817ed18a8433354b9f88bfef7796fba046dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
