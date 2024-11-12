@@ -118,6 +118,30 @@
       },
       "revId": "fb5e14da4b0f1ffb20da5b493cf0d0c4cab09c25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "510186aa_90968722",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-12T01:43:25Z",
+      "side": 1,
+      "message": "Glad to hear that it worked out. Will review CLs on go.mod/go.sum more carefully...",
+      "parentUuid": "8f637f55_b4442ad6",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "fb5e14da4b0f1ffb20da5b493cf0d0c4cab09c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
