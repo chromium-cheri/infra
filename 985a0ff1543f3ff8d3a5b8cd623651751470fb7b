@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74db0ede_8a96c86f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2024-11-12T00:59:03Z",
+      "side": 1,
+      "message": "(Unless one of us was suddenly fired) that error msg is unexpected. Filed https://crbug.com/378507952 for it. +gwsq alias to provide another +1 in the meantime.",
+      "revId": "985a0ff1543f3ff8d3a5b8cd623651751470fb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
