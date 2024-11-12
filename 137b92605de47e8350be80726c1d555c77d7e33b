@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ceae6b1_5618e021",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-12T05:46:45Z",
+      "side": 1,
+      "message": "\u003e type assertion on error will fail on wrapped errors. Use errors.As to check for specific errors\n\nPlease fix.",
+      "parentUuid": "58df9c88_0044a4db",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "137b92605de47e8350be80726c1d555c77d7e33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056d8d3c_b2abb4f3",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-12T05:46:45Z",
+      "side": 1,
+      "message": "\u003e type assertion on error will fail on wrapped errors. Use errors.As to check for specific errors\n\nPlease fix.",
+      "parentUuid": "653aba28_29e88c82",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 0
+      },
+      "revId": "137b92605de47e8350be80726c1d555c77d7e33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
