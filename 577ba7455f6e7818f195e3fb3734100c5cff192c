@@ -52,6 +52,24 @@
       "parentUuid": "13b21e01_df408ec4",
       "revId": "577ba7455f6e7818f195e3fb3734100c5cff192c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495e2f06_5ba10768",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-12T19:07:07Z",
+      "side": 1,
+      "message": "Thanks. Did not realize the recipe is stored as a cipd package.\nThought it needs to be referenced in the same repo.",
+      "parentUuid": "a836abe8_2e05bcb4",
+      "revId": "577ba7455f6e7818f195e3fb3734100c5cff192c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
