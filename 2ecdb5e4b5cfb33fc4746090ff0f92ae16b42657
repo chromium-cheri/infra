@@ -34,6 +34,24 @@
       "parentUuid": "443d1632_f7306c51",
       "revId": "2ecdb5e4b5cfb33fc4746090ff0f92ae16b42657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32e9c77_b9c75b93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-12T01:27:31Z",
+      "side": 1,
+      "message": "Thanks.\n\nIt\u0027s possible to just run this as part of the tarball builder.\nBut running it afterwards allows us to not block the staging environment when the integration tests failed.\n\nAlso we want to stop the promoter builder during production freeze.\nBut we don\u0027t want to block staging releases during production freeze.",
+      "parentUuid": "421c3fd6_4f9cbdca",
+      "revId": "2ecdb5e4b5cfb33fc4746090ff0f92ae16b42657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
