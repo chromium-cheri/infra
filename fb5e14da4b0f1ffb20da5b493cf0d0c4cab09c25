@@ -70,6 +70,30 @@
       },
       "revId": "fb5e14da4b0f1ffb20da5b493cf0d0c4cab09c25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3469e066_c1967664",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-12T01:38:18Z",
+      "side": 1,
+      "message": "Oh, sorry about overlooking this comment...\n\n\u003e Instead I\u0027ll change the GAE bundler to modify go.mod by removing \"toolchain\" and a patch version from \"go ...\".\n\nDid this work?",
+      "parentUuid": "416e4b49_93cb45ee",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "fb5e14da4b0f1ffb20da5b493cf0d0c4cab09c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
