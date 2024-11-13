@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "36dddc14_704a7712",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-13T02:17:00Z",
+      "side": 1,
+      "message": "`env_prefixes` is something like `[\"/.../cipd/bin\", \"/.../go/bin\"]`.\n\nGiven an initial `PATH` like `a:b:c`, _apply_toolset_env would make `PATH` be `/.../cipd/bin:/.../go/bin:a:b:c`.\n\nModified _apply_toolset_env a bit to be more clear.",
+      "parentUuid": "ada70037_8bd66875",
+      "range": {
+        "startLine": 441,
+        "startChar": 73,
+        "endLine": 441,
+        "endChar": 78
+      },
+      "revId": "ace259eeb251f09c9769aa70efd8d4cde22ae27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d90156a4_00d831b7",
         "filename": "build/build.py",
         "patchSetId": 1
@@ -118,6 +142,30 @@
           ]
         }
       ],
+      "revId": "ace259eeb251f09c9769aa70efd8d4cde22ae27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9718b9cd_c253f0c7",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-13T02:17:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b98b70e_fb9aa731",
+      "range": {
+        "startLine": 452,
+        "startChar": 38,
+        "endLine": 452,
+        "endChar": 44
+      },
       "revId": "ace259eeb251f09c9769aa70efd8d4cde22ae27f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
