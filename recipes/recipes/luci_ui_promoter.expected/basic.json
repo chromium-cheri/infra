@@ -564,6 +564,56 @@
     "name": "e2e"
   },
   {
+    "cmd": [
+      "./scripts/promote.py",
+      "--canary",
+      "--stable",
+      "--commit",
+      "luci-milo",
+      "--tarballs",
+      "luci-go/luci-milo-ui"
+    ],
+    "cwd": "[CACHE]/builder/gae",
+    "luci_context": {
+      "realm": {
+        "name": "project:ci"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "promote luci-ui staging to prod"
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "RECIPE_REPO[depot_tools]/git_cl.py",
+      "upload",
+      "--force",
+      "--bypass-hooks",
+      "--set-bot-commit",
+      "--use-commit-queue"
+    ],
+    "cwd": "[CACHE]/builder/gae",
+    "luci_context": {
+      "realm": {
+        "name": "project:ci"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "upload promote CL"
+  },
+  {
     "name": "$result"
   }
 ]

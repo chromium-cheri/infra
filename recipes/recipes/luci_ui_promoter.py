@@ -15,6 +15,7 @@ DEPS = [
     'recipe_engine/resultdb',
     'recipe_engine/step',
     'depot_tools/git',
+    'depot_tools/git_cl',
     'depot_tools/gsutil',
 ]
 
@@ -46,7 +47,7 @@ def RunSteps(api):
   staging_tarball_data = api.file.read_json('read <tarball-version>.json',
                                             staging_tarball_file)
 
-  # Checkout the luci-ui source code at the commit used to built the tarball.
+  # Checkout the luci-ui source code at the commit used to build the tarball.
   luci_go_source = staging_tarball_data.get('metadata').get('source')
   luci_go_dir = api.path.cache_dir / 'luci-go'
   api.git.checkout(
@@ -55,6 +56,7 @@ def RunSteps(api):
       dir_path=luci_go_dir,
       submodules=False)
 
+  # Download the tarball and extract the content.
   tarball_dir = api.path.cache_dir / 'tarball'
   tarball_file = tarball_dir / 'tarball.tar.gz'
   extract_dir = tarball_dir / 'milo'
@@ -68,7 +70,8 @@ def RunSteps(api):
       test_data='6.6.6\n',
   ).strip().lower()
 
-  # Bootstrap nodejs at that version and run LUCI UI integration tests.
+  # Bootstrap nodejs at that version and run LUCI UI integration tests against
+  # the staging tarball.
   luci_ui_dir = luci_go_dir / 'milo' / 'ui'
   with api.nodejs(version), api.context(cwd=luci_ui_dir):
     api.step('npm ci', ['npm', 'ci'])
@@ -76,7 +79,37 @@ def RunSteps(api):
              ['ln', '-s', extract_dir / 'ui' / 'out', './out'])
     api.step('e2e', api.resultdb.wrap(['make', 'e2e']))
 
-  # TODO: promote the staging version to production
+  # Promote the staging version to production
+  with api.context(cwd=gae_dir):
+    api.step(
+        'promote luci-ui staging to prod',
+        [
+            './scripts/promote.py',
+            '--canary',
+            '--stable',
+            '--commit',
+            'luci-milo',
+            # Promote the UI service only.
+            '--tarballs',
+            'luci-go/luci-milo-ui'
+        ])
+    api.git_cl(
+        'upload',
+        [
+            # Skip asking for description, we already set it.
+            '--force',
+            # We don't have the full checkout.
+            '--bypass-hooks',
+            '--set-bot-commit',
+            '--use-commit-queue',
+        ],
+        name='upload promote CL',
+    )
+
+    # TODO(weiweilin): Babysit the CL until it lands or until timeout happens.
+    # Without this if luci-ui-promoter runs again while the previous roll is
+    # still in-flight, it will produce a duplicate roll (which will eventually
+    # fail due to merge conflicts).
 
 
 def GenTests(api):
