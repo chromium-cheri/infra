@@ -69,6 +69,30 @@
       },
       "revId": "a9aa9046ab02ac5e6a3163c0c4f4ff21d5b81342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f80bc0c_798c0ed0",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-13T07:03:05Z",
+      "side": 1,
+      "message": "Ok, I see. Can you add a comment?\n\n\"If user sets a non-default -k, then it implies that they would want local fallback to keep going as much as possible.\"",
+      "parentUuid": "02860794_3fe387db",
+      "range": {
+        "startLine": 104,
+        "startChar": 102,
+        "endLine": 104,
+        "endChar": 125
+      },
+      "revId": "a9aa9046ab02ac5e6a3163c0c4f4ff21d5b81342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
