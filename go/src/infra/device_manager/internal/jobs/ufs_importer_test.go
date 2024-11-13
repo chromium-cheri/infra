@@ -281,6 +281,11 @@ func TestImportUFSDevices(t *testing.T) {
 			},
 		},
 		{
+			name:    "import a scheduling unit",
+			ufs:     &fakeUFSClient{},
+			setupDB: func(m sqlmock.Sqlmock) {},
+		},
+		{
 			name: "a device is removed from UFS",
 			ufs:  &fakeUFSClient{},
 			setupDB: func(m sqlmock.Sqlmock) {
