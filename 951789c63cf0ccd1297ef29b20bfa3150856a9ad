@@ -1,0 +1,63 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35943c22_5a3d4d74",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-11-13T22:22:16Z",
+      "side": 1,
+      "message": "If this code is not needed, please remove it.",
+      "fixSuggestions": [
+        {
+          "fixId": "254e17c6_b7cf2967",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 184,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "951789c63cf0ccd1297ef29b20bfa3150856a9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8440a6f4_677f838c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-11-13T22:22:16Z",
+      "side": 1,
+      "message": "\u003e ST1003: should not use underscores in Go names; struct field skip_host_list should be skipHostList\n\nPlease fix.",
+      "parentUuid": "652e200c_3c3625b8",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 0
+      },
+      "revId": "951789c63cf0ccd1297ef29b20bfa3150856a9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
