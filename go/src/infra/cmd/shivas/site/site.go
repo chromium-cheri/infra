@@ -32,9 +32,9 @@ type Environment struct {
 }
 
 // Prod is the environment for prod.
-func Prod(isLocal bool) Environment {
+func Prod(isLocal bool, unifiedFleetService string) Environment {
 	if isLocal {
-		return localDevEnv
+		return localDevEnv(unifiedFleetService)
 	}
 	return prodEnv
 }
@@ -54,24 +54,29 @@ var prodEnv = Environment{
 }
 
 // Dev is the environment for dev.
-func Dev(isLocal bool) Environment {
+func Dev(isLocal bool, unifiedFleetService string) Environment {
 	if isLocal {
-		return localDevEnv
+		return localDevEnv(unifiedFleetService)
 	}
 	return devEnv
 }
 
 // localDevEnv is the local dev environment.
-var localDevEnv = Environment{
-	// TODO(gregorynisbet): remove once stable version moves to UFS.
-	AdminService:        "skylab-staging-bot-fleet.appspot.com",
-	InventoryService:    "0.0.0.0:8082",
-	UnifiedFleetService: "127.0.0.1:8800",
-	SwarmingService:     "https://chromium-swarm-dev.appspot.com/",
-	// TODO(crbug/1128496): remove when fixed
-	SwarmingServiceAccount: "skylab-admin-task@chromeos-service-accounts-dev.iam.gserviceaccount.com",
-	LogdogService:          "luci-logdog-dev.appspot.com",
-	QueenService:           "drone-queen-dev.appspot.com",
+func localDevEnv(unifiedFleetService string) Environment {
+	if unifiedFleetService == "" {
+		unifiedFleetService = "127.0.0.1:8800"
+	}
+	return Environment{
+		// TODO(gregorynisbet): remove once stable version moves to UFS.
+		AdminService:        "skylab-staging-bot-fleet.appspot.com",
+		InventoryService:    "0.0.0.0:8082",
+		UnifiedFleetService: "127.0.0.1:8800",
+		SwarmingService:     "https://chromium-swarm-dev.appspot.com/",
+		// TODO(crbug/1128496): remove when fixed
+		SwarmingServiceAccount: "skylab-admin-task@chromeos-service-accounts-dev.iam.gserviceaccount.com",
+		LogdogService:          "luci-logdog-dev.appspot.com",
+		QueenService:           "drone-queen-dev.appspot.com",
+	}
 }
 
 // devEnv is the environment for the dev cloud project.
@@ -140,13 +145,15 @@ func (f *OutputFlags) NoEmit() bool {
 
 // EnvFlags controls selection of the environment: either prod (default) or dev.
 type EnvFlags struct {
-	local     bool
-	dev       bool
-	namespace string
+	ufsAddress string
+	local      bool
+	dev        bool
+	namespace  string
 }
 
 // Register sets up the -dev argument.
 func (f *EnvFlags) Register(fl *flag.FlagSet) {
+	fl.StringVar(&f.ufsAddress, "ufs-address", "", "Address of the UFS service")
 	fl.BoolVar(&f.local, "local", false, "Run locally.")
 	fl.BoolVar(&f.dev, "dev", false, "Run in dev environment.")
 	fl.StringVar(&f.namespace, "namespace", "", fmt.Sprintf("namespace where data resides. Users can also set os env SHIVAS_NAMESPACE. Valid namespaces: [%s]", strings.Join(ufsUtil.ValidClientNamespaceStr(), ", ")))
@@ -163,8 +170,11 @@ func (f *EnvFlags) validate() error {
 	if f.dev {
 		devlikeFlags++
 	}
+	if f.ufsAddress != "" {
+		devlikeFlags++
+	}
 	if devlikeFlags > 1 {
-		return errors.New("exactly one of -dev and -local may be specified")
+		return errors.New("exactly one of -dev, -local, or -*-address may be specified")
 	}
 	return nil
 }
@@ -175,12 +185,12 @@ func (f EnvFlags) Env() Environment {
 		panic(err.Error())
 	}
 	if f.local {
-		return Dev(true)
+		return Dev(true, f.ufsAddress)
 	}
 	if f.dev {
-		return Dev(false)
+		return Dev(false, f.ufsAddress)
 	}
-	return Prod(false)
+	return Prod(false, f.ufsAddress)
 }
 
 // Namespace returns the namespace and validates the namespace is:

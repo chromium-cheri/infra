@@ -12,6 +12,8 @@ import (
 	"testing"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
 	ufsUtil "infra/unifiedfleet/app/util"
 )
@@ -232,6 +234,36 @@ func TestContains(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			if got := Contains(tt.args.arr, tt.args.str); got != tt.want {
 				t.Errorf("Contains() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+// TestEnvFlags_Validate validates environment flags.
+//
+// These flags select the dev or prod project.
+func TestEnvFlags_Validate(t *testing.T) {
+	t.Parallel()
+	cases := []struct {
+		name     string
+		envFlags *EnvFlags
+		errStr   string
+	}{
+		{
+			name:     "empty environment",
+			envFlags: &EnvFlags{},
+			errStr:   "",
+		},
+	}
+
+	for _, tt := range cases {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			err := tt.envFlags.validate()
+			if tt.errStr == "" {
+				assert.That(t, err, should.ErrLike(nil))
+			} else {
+				assert.That(t, err, should.ErrLike(tt.errStr))
 			}
 		})
 	}
