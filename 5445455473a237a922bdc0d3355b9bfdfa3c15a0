@@ -16,6 +16,230 @@
       "message": "I am looking at the changes but in the meantime please also include change to disable dumper job which runs the nlyte sync so that the test data is not pushed to prod UFS datastore.",
       "revId": "5445455473a237a922bdc0d3355b9bfdfa3c15a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8463c17a_99e5975c",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-11-13T07:01:20Z",
+      "side": 1,
+      "message": "Can you please add additional details to this comment like the logic of the query, why certain values like `MaterialID` are hardcoded",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "32fc13a5_02608455",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\t// Collect individual active state DUT assets from Nlyte BigQuery instance.\n\t//\n\t// This query collects all active DUT assets from Nlyte, and then joins\n\t// them with the AssetMounting table to determine the row and rack of the\n\t// DUT. It then joins with the vwAssetMounting table to determine the\n\t// shelf number of the DUT, and uses that to calculate the host number\n\t// of the DUT.\n\t//\n\t// The MaterialID is used to filter out DUT assets from other assets.\n\t// The MaterialID for DUT assets is 25144.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5445455473a237a922bdc0d3355b9bfdfa3c15a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f9d3444_9c9af018",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-11-13T07:01:20Z",
+      "side": 1,
+      "message": "Can you please create a bug and include it in the TODO here so we don\u0027t lose track of anything.",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e8dbe953_55e963e7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO(b/280351111) Fill out additional data about asset (board, model)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 206,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO(b/280351111) Remove nlyte prefix once prod data is ready\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5445455473a237a922bdc0d3355b9bfdfa3c15a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff62f892_2d33d5b0",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-11-13T07:01:20Z",
+      "side": 1,
+      "message": "Same comment as above, please include a bug ID for the TODO",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 205,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "75688143_e0ae3e34",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO(b/279081111) Fill out additional data about asset (board, model)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 206,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO(b/279081111) Remove nlyte prefix once prod data is ready\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5445455473a237a922bdc0d3355b9bfdfa3c15a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d635bb3_3369fa7c",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-11-13T07:01:20Z",
+      "side": 1,
+      "message": "To make this more readable can you split the logic for test setup into different functions. For example FakeDB setup can be its own function, rack creation its own function etc.",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "043642b6_aba24e15",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync_test.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "func setupTestContext(t *testing.T) context.Context {\n\tt.Helper()\n\tctx :\u003d memory.UseWithAppID(context.Background(), (\"dev~infra-unified-fleet-system\"))\n\tctx \u003d gologger.StdConfig.Use(ctx)\n\tctx \u003d logging.SetLevel(ctx, logging.Error)\n\tctx \u003d config.Use(ctx, \u0026config.Config{})\n\tdatastore.GetTestable(ctx).Consistent(true)\n\tctx \u003d auth.WithState(ctx, \u0026authtest.FakeState{\n\t\tIdentity: \"user:user@example.com\",\n\t\tFakeDB: authtest.NewFakeDB(\n\t\t\tauthtest.MockMembership(\"user:user@example.com\", \"user\"),\n\t\t\tauthtest.MockPermission(\"user:user@example.com\", util.AtlLabAdminRealm, util.RegistrationsCreate),\n\t\t\tauthtest.MockPermission(\"user:user@example.com\", util.BrowserLabAdminRealm, util.RegistrationsCreate),\n\t\t\tauthtest.MockPermission(\"user:user@example.com\", util.AtlLabAdminRealm, util.RegistrationsGet),\n\t\t\tauthtest.MockPermission(\"user:user@example.com\", util.BrowserLabAdminRealm, util.RegistrationsGet),\n\t\t\tauthtest.MockPermission(\"user:user@example.com\", util.AtlLabAdminRealm, util.RegistrationsUpdate),\n\t\t\tauthtest.MockPermission(\"user:user@example.com\", util.BrowserLabAdminRealm, util.RegistrationsUpdate),\n\t\t),\n\t})\n\treturn ctx\n}\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync_test.go",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "func setupTestRacks(ctx context.Context, t *testing.T) {\n\tt.Helper()\n\tif _, err :\u003d registration.CreateRack(ctx, \u0026ufspb.Rack{Name: \"chromeos7-row2-rack1\", Location: \u0026ufspb.Location{Zone: ufspb.Zone_ZONE_CHROMEOS7}}); err !\u003d nil {\n\t\tt.Fatalf(\"Unable to create test new asset rack: %s\", err)\n\t}\n\tif _, err :\u003d registration.CreateRack(ctx, \u0026ufspb.Rack{Name: \"10-01\", Location: \u0026ufspb.Location{Zone: ufspb.Zone_ZONE_SFO36_OS}}); err !\u003d nil {\n\t\tt.Fatalf(\"Unable to create test existing UFS asset rack: %s\", err)\n\t}\n\tif _, err :\u003d registration.CreateRack(ctx, \u0026ufspb.Rack{Name: \"11-02\", Location: \u0026ufspb.Location{Zone: ufspb.Zone_ZONE_SFO36_OS}}); err !\u003d nil {\n\t\tt.Fatalf(\"Unable to create test existing Nlyte asset rack: %s\", err)\n\t}\n}\n\nfunc setupTestAssets(ctx context.Context, t *testing.T) {\n\tt.Helper()\n\texistingUFSAsset :\u003d \u0026ufspb.Asset{Name: \"test-update-ufs-asset\", Type: ufspb.AssetType_DUT, Location: \u0026ufspb.Location{Zone: ufspb.Zone_ZONE_SFO36_OS, Rack: \"10-01\"}}\n\tif _, err :\u003d controller.AssetRegistration(ctx, existingUFSAsset); err !\u003d nil {\n\t\tt.Fatalf(\"Unable to create test existing UFS asset: %s\", err)\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync_test.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "\texistingUFSNlyteAsset :\u003d \u0026ufspb.Asset{Name: \"test-update-ufs-nlyte-asset\", Type: ufspb.AssetType_DUT, Location: \u0026ufspb.Location{Zone: ufspb.Zone_ZONE_SFO36_OS, Rack: \"10-01\"}}\n\texistingUFSNlytePrefixAsset :\u003d \u0026ufspb.Asset{}\n\tproto.Merge(existingUFSNlytePrefixAsset, existingUFSNlyteAsset)\n\texistingUFSNlytePrefixAsset.Name \u003d \"nlyte-\" + existingUFSNlytePrefixAsset.Name\n\tif _, err :\u003d controller.AssetRegistration(ctx, existingUFSNlyteAsset); err !\u003d nil {\n\t\tt.Fatalf(\"Unable to create test existing UFS + Nlyte asset: %s\", err)\n\t}\n\tif _, err :\u003d controller.AssetRegistration(ctx, existingUFSNlytePrefixAsset); err !\u003d nil {\n\t\tt.Fatalf(\"Unable to create test existing UFS + Nlyte prefix asset: %s\", err)\n\t}\n}\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync_test.go",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "func TestNlyteUpcertAsset(t *testing.T) {\n\tt.Parallel()\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync_test.go",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "\tftt.Run(\"Nlyte Upcert Asset\", t, func(t *ftt.Test) {\n\t\tctx :\u003d setupTestContext(t)\n\t\tsetupTestRacks(ctx, t)\n\t\tsetupTestAssets(ctx, t)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5445455473a237a922bdc0d3355b9bfdfa3c15a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
