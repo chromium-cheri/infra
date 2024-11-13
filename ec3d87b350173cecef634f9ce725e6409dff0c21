@@ -46,6 +46,30 @@
       },
       "revId": "ec3d87b350173cecef634f9ce725e6409dff0c21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e41e677_81086b27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-11-13T06:29:17Z",
+      "side": 1,
+      "message": "Why can we skip local fallback in local build then?",
+      "parentUuid": "44c68c10_860bed84",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "ec3d87b350173cecef634f9ce725e6409dff0c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
