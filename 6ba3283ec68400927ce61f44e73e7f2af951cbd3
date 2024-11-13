@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d619b104_22f23ecf",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-11-13T07:19:40Z",
+      "side": 1,
+      "message": "This seems to be more like \"0 failures allowed\"? What am I missing?",
+      "range": {
+        "startLine": 104,
+        "startChar": 102,
+        "endLine": 104,
+        "endChar": 124
+      },
+      "revId": "6ba3283ec68400927ce61f44e73e7f2af951cbd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
