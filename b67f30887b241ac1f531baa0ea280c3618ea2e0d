@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d75729_c371172a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-11-13T20:09:43Z",
+      "side": 1,
+      "message": "Nit: This should be `stable-version`",
+      "revId": "b67f30887b241ac1f531baa0ea280c3618ea2e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db77c892_3571d5d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-11-13T20:09:43Z",
+      "side": 1,
+      "message": "LGTM. You\u0027ll probably have to rebase once the parent CL gets merged.",
+      "revId": "b67f30887b241ac1f531baa0ea280c3618ea2e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
