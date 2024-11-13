@@ -142,6 +142,30 @@
       },
       "revId": "ec3d87b350173cecef634f9ce725e6409dff0c21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "421fa9ad_d87e81b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-11-13T06:33:20Z",
+      "side": 1,
+      "message": "\u003e \u003e may want fallback? (i.e. exit\u003d137 OOM etc)\n\u003e Why can we skip local fallback in local build then?\n\nI just thought, maybe this is even a \"feature\" :) That way the developer will notice if they introduce a change that will cause an OOM or other remote execution failure, so they can try to fix that.",
+      "parentUuid": "9a9e3392_12b8008f",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "ec3d87b350173cecef634f9ce725e6409dff0c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
