@@ -22,6 +22,30 @@
       },
       "revId": "a9aa9046ab02ac5e6a3163c0c4f4ff21d5b81342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02860794_3fe387db",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-13T06:54:07Z",
+      "side": 1,
+      "message": "well, if -k\u003d1 (or default), user would want faster failure.\n\notherwise, user want to proceed more, rather than faster feedback?",
+      "parentUuid": "d71d296a_1a410c4a",
+      "range": {
+        "startLine": 104,
+        "startChar": 102,
+        "endLine": 104,
+        "endChar": 125
+      },
+      "revId": "a9aa9046ab02ac5e6a3163c0c4f4ff21d5b81342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
