@@ -22,8 +22,11 @@ type Builder interface {
 }
 
 // New creates new Builder with provided values.
-func New(board, model, pool string) Builder {
+func New(deviceType, board, model, pool string) Builder {
 	kb := NewBuilder()
+	if err := kb.Add("deviceType", deviceType); err != nil {
+		panic(err)
+	}
 	if err := kb.Add("board", board); err != nil {
 		panic(err)
 	}
