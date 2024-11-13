@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "98430d2c_910d25fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-13T06:06:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc0be577_3783db35",
+      "range": {
+        "startLine": 9,
+        "startChar": 36,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "567f37f768e05c9876592dcd3eeba57c7a5f1080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "00fda619_3601cae8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -78,6 +102,30 @@
           ]
         }
       ],
+      "revId": "567f37f768e05c9876592dcd3eeba57c7a5f1080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25518ab2_98c4f81d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/foil_provision_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-13T06:06:39Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "92003e90_35ee8fec",
+      "range": {
+        "startLine": 142,
+        "startChar": 48,
+        "endLine": 142,
+        "endChar": 59
+      },
       "revId": "567f37f768e05c9876592dcd3eeba57c7a5f1080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
