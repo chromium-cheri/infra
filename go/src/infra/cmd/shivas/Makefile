@@ -1,3 +1,6 @@
+.PHONY: default
+default: test shivas
+
 .PHONY: shivas
 shivas:
 	go build -o shivas main.go
