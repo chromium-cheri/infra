@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc0be577_3783db35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-11-13T05:56:43Z",
+      "side": 1,
+      "message": "Nit: starts to provide",
+      "range": {
+        "startLine": 9,
+        "startChar": 36,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "567f37f768e05c9876592dcd3eeba57c7a5f1080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00fda619_3601cae8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-11-13T05:56:43Z",
+      "side": 1,
+      "message": "LGTM with some nits",
+      "revId": "567f37f768e05c9876592dcd3eeba57c7a5f1080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92003e90_35ee8fec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/foil_provision_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-11-13T05:56:43Z",
+      "side": 1,
+      "message": "\"board\" is not provided",
+      "range": {
+        "startLine": 142,
+        "startChar": 48,
+        "endLine": 142,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1d87058e_57153a40",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/foil_provision_execs.go",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", errors.Reason(\"android image path: board is not provided\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "567f37f768e05c9876592dcd3eeba57c7a5f1080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
