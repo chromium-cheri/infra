@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e93df5_48c1ac6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-11-13T06:01:47Z",
+      "side": 1,
+      "message": "I am looking at the changes but in the meantime please also include change to disable dumper job which runs the nlyte sync so that the test data is not pushed to prod UFS datastore.",
+      "revId": "5445455473a237a922bdc0d3355b9bfdfa3c15a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
