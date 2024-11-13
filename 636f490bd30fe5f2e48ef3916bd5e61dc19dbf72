@@ -1,0 +1,409 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6401e7c2_93f04bc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-11-13T14:48:49Z",
+      "side": 1,
+      "message": "Also run go formatter: `env CGO_ENABLED\u003d0 go fmt ./...`",
+      "revId": "636f490bd30fe5f2e48ef3916bd5e61dc19dbf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d992da_3a58ed77",
+        "filename": "go/src/infra/cros/satlab/common/satlabcommands/satlab_commands.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-11-13T14:48:49Z",
+      "side": 1,
+      "message": "You have forgot second return value",
+      "range": {
+        "startLine": 208,
+        "startChar": 8,
+        "endLine": 209,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bcbaa159_a25d23f9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/common/satlabcommands/satlab_commands.go",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 209,
+                "endChar": 0
+              },
+              "replacement": "\treturn strconv.ParseBool(misc.TrimOutput(out)), nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "636f490bd30fe5f2e48ef3916bd5e61dc19dbf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb1a20e_bad16c62",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/commands/box/update_satlab_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-11-13T14:48:49Z",
+      "side": 1,
+      "message": "probably there should be sth more",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "636f490bd30fe5f2e48ef3916bd5e61dc19dbf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4727865d_e952d0fa",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/commands/box/update_satlab_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-11-13T14:48:49Z",
+      "side": 1,
+      "message": "why not `return \u0026updateSatlabRun{}`?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f067265c_0f600669",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/commands/box/update_satlab_cmd.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \u0026updateSatlabRun{}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "636f490bd30fe5f2e48ef3916bd5e61dc19dbf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb95a524_725253ef",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/settings/get_settings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-11-13T14:48:49Z",
+      "side": 1,
+      "message": "is it the whole command?",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "636f490bd30fe5f2e48ef3916bd5e61dc19dbf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ec5294f_918dfb7c",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/settings/get_settings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-11-13T14:48:49Z",
+      "side": 1,
+      "message": "what is the purpose of it?",
+      "range": {
+        "startLine": 50,
+        "startChar": 30,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2ab7c03e_46c69795",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/settings/get_settings.go",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "func (c Settings) GetValues() {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/settings/get_settings.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "636f490bd30fe5f2e48ef3916bd5e61dc19dbf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d947d8b_c727d443",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/settings/set_setting.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-11-13T14:48:49Z",
+      "side": 1,
+      "message": "what is the purpose of the variable?",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cdf69c93_c8e8e914",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/settings/set_setting.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \u0026setSetting{}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "636f490bd30fe5f2e48ef3916bd5e61dc19dbf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb6e3d1_a32c7963",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/settings/set_setting.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-11-13T14:48:49Z",
+      "side": 1,
+      "message": "combine",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "323f0e69_6b7ed7ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/settings/set_setting.go",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d writeSettingsToFile(c); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "636f490bd30fe5f2e48ef3916bd5e61dc19dbf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "941fbc0d_e2df3593",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/settings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-11-13T14:48:49Z",
+      "side": 1,
+      "message": "redundant var",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bd216d0f_0b33a0ed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/subcmds/settings.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \u0026settingsBase{}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "636f490bd30fe5f2e48ef3916bd5e61dc19dbf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff67bc92_f4ccc954",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/settings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-11-13T14:48:49Z",
+      "side": 1,
+      "message": "go.dev/doc/effective_go#Getters",
+      "fixSuggestions": [
+        {
+          "fixId": "0b03a779_9581848b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/subcmds/settings.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "// Name fulfills the cli.Application interface\u0027s method call which lets us print the correct usage\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/subcmds/settings.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "func (c settingsApp) Name() string {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "636f490bd30fe5f2e48ef3916bd5e61dc19dbf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a12d53_efe1a9e6",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/settings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-11-13T14:48:49Z",
+      "side": 1,
+      "message": "redundant var",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "251ffb61_c219af81",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/subcmds/settings.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "\treturn subcommands.Run(\u0026settingsApp{*d}, args)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "636f490bd30fe5f2e48ef3916bd5e61dc19dbf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
