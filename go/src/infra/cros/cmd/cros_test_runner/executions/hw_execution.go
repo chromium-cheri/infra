@@ -78,20 +78,24 @@ func HwExecution() {
 		}
 		defer handleAnalytics(ctx, st, &metrics, startTime, &err, &skylabResult)
 
-		if input.CrosTestRunnerDynamicRequest != nil {
-			metrics.IsDynamic = true
-			// If the request is a CrosTestRunner dynamic request...
-			skylabResult, err = executeHwTestsV2(ctx, nil, input.CrosTestRunnerDynamicRequest, input.CommonConfig, ctrCipdInfo.GetVersion().GetCipdLabel(), input.GetConfig().GetOutput().GetLogDataGsRoot(), invocationName, st, input.IsAlRun)
-		} else if input.CftTestRequest.TranslateTrv2Request || shouldRunDynamic(input.CftTestRequest) {
-			metrics.IsDynamic = true
-			// If the request is a CrosTestRunner non-dynamic request with translation flag...
-			crosTestRunnerRequest, err = common_builders.NewDynamicTrv2FromCftBuilder(input.CftTestRequest).BuildRequest(ctx, input.IsAlRun)
-			if err == nil {
-				skylabResult, err = executeHwTestsV2(ctx, input.CftTestRequest, crosTestRunnerRequest, input.CommonConfig, ctrCipdInfo.GetVersion().GetCipdLabel(), input.GetConfig().GetOutput().GetLogDataGsRoot(), invocationName, st, input.IsAlRun)
+		err = errors.New("hahahahaha")
+		if err == nil {
+
+			if input.CrosTestRunnerDynamicRequest != nil {
+				metrics.IsDynamic = true
+				// If the request is a CrosTestRunner dynamic request...
+				skylabResult, err = executeHwTestsV2(ctx, nil, input.CrosTestRunnerDynamicRequest, input.CommonConfig, ctrCipdInfo.GetVersion().GetCipdLabel(), input.GetConfig().GetOutput().GetLogDataGsRoot(), invocationName, st, input.IsAlRun)
+			} else if input.CftTestRequest.TranslateTrv2Request || shouldRunDynamic(input.CftTestRequest) {
+				metrics.IsDynamic = true
+				// If the request is a CrosTestRunner non-dynamic request with translation flag...
+				crosTestRunnerRequest, err = common_builders.NewDynamicTrv2FromCftBuilder(input.CftTestRequest).BuildRequest(ctx, input.IsAlRun)
+				if err == nil {
+					skylabResult, err = executeHwTestsV2(ctx, input.CftTestRequest, crosTestRunnerRequest, input.CommonConfig, ctrCipdInfo.GetVersion().GetCipdLabel(), input.GetConfig().GetOutput().GetLogDataGsRoot(), invocationName, st, input.IsAlRun)
+				}
+			} else {
+				// If the request is a CrosTestRunner non-dynamic request...
+				skylabResult, err = executeHwTests(ctx, input.CftTestRequest, input.CommonConfig, ctrCipdInfo.GetVersion().GetCipdLabel(), input.GetConfig().GetOutput().GetLogDataGsRoot(), invocationName, st)
 			}
-		} else {
-			// If the request is a CrosTestRunner non-dynamic request...
-			skylabResult, err = executeHwTests(ctx, input.CftTestRequest, input.CommonConfig, ctrCipdInfo.GetVersion().GetCipdLabel(), input.GetConfig().GetOutput().GetLogDataGsRoot(), invocationName, st)
 		}
 		if err != nil {
 			errString := err.Error()
@@ -108,7 +112,7 @@ func HwExecution() {
 			// was found.
 			errType := skylab_test_runner.TestRunnerErrorType_OTHER
 			var tre *common.TestRunnerError
-			if ok := errors.As(err, tre); ok {
+			if ok := errors.As(err, &tre); ok {
 				errType = tre.Type
 			}
 			if skylabResult == nil {
