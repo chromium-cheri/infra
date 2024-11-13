@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46a9eaa_1a681644",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-13T07:42:23Z",
+      "side": 1,
+      "message": "Most of the comments are trivial. Let\u0027s merge the CL first.",
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7507a117_1f661d46",
@@ -63,6 +80,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f83f7fec_f70db02a",
+        "filename": "go/src/infra/device_manager/cmd/expirer_service/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-13T07:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7507a117_1f661d46",
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9bd1ca6_d19885d9",
@@ -76,6 +111,24 @@
       "writtenOn": "2024-11-02T17:28:15Z",
       "side": 1,
       "message": "Not sure how useful it is to log a message said rollback is done successfully. Or we could add a log line before the rollback to say like \"attempt to rollback\", so we can know what the program is going to do, and we can assume the rollback is good as long as there\u0027s no rollback error logged.",
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1037bbff_fe0a4dd3",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-13T07:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9bd1ca6_d19885d9",
       "revId": "afb4e7a9215746494619c387dc460d579531fc43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -135,6 +188,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45f3e89_d5a7ecbc",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-13T07:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f68bed_5e37b305",
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85518401_9c0da3d6",
@@ -148,6 +219,30 @@
       "writtenOn": "2024-11-02T17:28:15Z",
       "side": 1,
       "message": "It works, but is kind of wasted. I think we may have some other options if we just want to get the count of success/failures\n\n1. create two channels (no buffer needed), one for success, another for failure. Write to the channel in workers. In the main goroutine, we define two counters and then select the two channels and increase a counter if there\u0027s data.\n\n1. Similar to the above one, but instead of two channels, just create one (e.g. a boolean channel) and count true/false respectively.\n\n1. Use `sync/atomic`, which defined some types can be used as an atomic counter, e.g. Int32, etc.",
+      "range": {
+        "startLine": 500,
+        "startChar": 47,
+        "endLine": 500,
+        "endChar": 66
+      },
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "395549b5_c5fdd1af",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-13T07:42:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "85518401_9c0da3d6",
       "range": {
         "startLine": 500,
         "startChar": 47,
@@ -175,6 +270,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86749986_c98f74d5",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-13T07:42:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa654420_82adfebf",
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "985e6dc3_a3ba2a03",
@@ -188,6 +301,30 @@
       "writtenOn": "2024-11-02T17:28:15Z",
       "side": 1,
       "message": "\"release\" or \"update\"?",
+      "range": {
+        "startLine": 569,
+        "startChar": 48,
+        "endLine": 569,
+        "endChar": 55
+      },
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bac93f3_d37ce665",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-13T07:42:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "985e6dc3_a3ba2a03",
       "range": {
         "startLine": 569,
         "startChar": 48,
@@ -221,6 +358,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3e57fc_3edb26c1",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-13T07:42:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "91fa503f_eecf0e4f",
+      "range": {
+        "startLine": 575,
+        "startChar": 55,
+        "endLine": 575,
+        "endChar": 62
+      },
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c664209b_6088ff22",
@@ -238,6 +399,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8148da33_1db30fa9",
+        "filename": "go/src/infra/device_manager/internal/model/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-13T07:42:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c664209b_6088ff22",
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a83c7eab_1c2bd9a3",
@@ -251,6 +430,24 @@
       "writtenOn": "2024-11-02T18:41:04Z",
       "side": 1,
       "message": "Shall we mark the device in the \"Deivce\" tables as AVAILABLE?",
+      "revId": "afb4e7a9215746494619c387dc460d579531fc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea1adfea_73d56082",
+        "filename": "go/src/infra/device_manager/internal/model/device_lease_record.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-13T07:42:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a83c7eab_1c2bd9a3",
       "revId": "afb4e7a9215746494619c387dc460d579531fc43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
