@@ -26,10 +26,11 @@ var (
 	UseFlagFilterContainerName           = "use_flag_filter"
 	PreProcessFilterContainerName        = "pre-process-filter"
 	AutoVMTestShifterFilterContainerName = "autovm_test_shifter_filter"
+	StagingContainerName                 = "ctpv2-staging"
 
 	hwPlaceHolder = "PLACEHOLDER"
 	// DefaultKarbonFilterNames defines Default karbon filters (SetDefaultFilters may add/remove)
-	DefaultKarbonFilterNames = []string{TestFinderContainerName, ProvisionContainerName, hwPlaceHolder, UseFlagFilterContainerName, PreProcessFilterContainerName}
+	DefaultKarbonFilterNames = []string{TestFinderContainerName, ProvisionContainerName, hwPlaceHolder, UseFlagFilterContainerName, PreProcessFilterContainerName, StagingContainerName}
 
 	// DefaultKoffeeFilterNames defines Default koffee filters (SetDefaultFilters may add/remove)
 	// Deprecated: Falls under KarbonFilters.
@@ -40,6 +41,7 @@ var (
 		TestFinderContainerName:              "test_finder_filter",
 		PreProcessFilterContainerName:        "pre-process-filter",
 		AutoVMTestShifterFilterContainerName: "autovm_test_shifter_filter",
+		StagingContainerName:                 "ctpv2-staging",
 	}
 )
 
