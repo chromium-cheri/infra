@@ -143,6 +143,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad581f7_a7c0179e",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-13T04:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd950e0b_488f97de",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41909eb2_2e7e2f46",
@@ -255,6 +273,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58fe0910_8960c7a5",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-13T04:33:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "99d75d27_b49f8a21",
+      "range": {
+        "startLine": 110,
+        "startChar": 11,
+        "endLine": 110,
+        "endChar": 12
+      },
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39b2d353_6dffe026",
@@ -339,6 +381,24 @@
       "side": 1,
       "message": "maybe just TODO?",
       "parentUuid": "5f184ee5_a359e875",
+      "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1993efd_94a02174",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-13T04:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2ef5936_878210ee",
       "revId": "0dc9c9e38f2247f2059a41013e6bb167bcd335ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
