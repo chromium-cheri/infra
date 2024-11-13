@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab7e0af_b2009039",
+        "filename": "recipes/recipes/luci_ui_promoter.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-13T12:43:23Z",
+      "side": 1,
+      "message": "Q: is there a way to read `autoroll_cc` in `luci-milo/prod/app.star` so I can add it here?",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "revId": "191666b92f632c2a91a77da65f63000e5191b557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
