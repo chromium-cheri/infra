@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1dffe7a5_ee221590",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-13T11:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d0d2764_75b6c210",
+      "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1ad3fae4_cd07698e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -78,6 +96,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3ef7205f_1a2c68e9",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-13T11:41:51Z",
+      "side": 1,
+      "message": "To be honest, I scoped out this parent field out of this task, as I don\u0027t fully understand it. I will remove it from the proto and would be happy to learn more about it",
+      "parentUuid": "33626602_dd8d74a1",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 23
+      },
+      "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7ad5a416_fd7fa348",
         "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
         "patchSetId": 2
@@ -107,6 +149,24 @@
           ]
         }
       ],
+      "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78aea904_c41014a3",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-13T11:41:51Z",
+      "side": 1,
+      "message": "I\u0027ve added these tasks: b/378634030 and b/378634273 for that. Do you think it\u0027s enough?",
+      "parentUuid": "7ad5a416_fd7fa348",
       "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -170,6 +230,24 @@
       "side": 1,
       "message": "Supportive of renaming this to `DeviceSpec` because `HardwareRequirements` is a slightly confusing name. \n\nThis was copied from the original Device Manager API - Justin\u0027s take was that we added this HardwareRequirements field to make it easier to differentiate future kinds of machines we might want to support (ie: VMs, etc) [1]\n\n[1] Comment thread: https://docs.google.com/document/d/16M7PkbI_LE6csaYSBzVsU5M33XvssqFMpEAz12VvK3E/edit?resourcekey\u003d0-gxNS5PL9mBHMc5arZeH4wQ\u0026disco\u003dAAABRcGi2Qs",
       "parentUuid": "85f8d844_479ce61f",
+      "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c010d556_13b329d1",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-13T11:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b68e4eb_3434630f",
       "revId": "d30ff181b9f39ad802097d7129b7e07d399abf85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
