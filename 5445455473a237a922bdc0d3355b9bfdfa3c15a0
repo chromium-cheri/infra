@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1219f3f_0ed447a3",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-13T22:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8463c17a_99e5975c",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 75
+      },
+      "revId": "5445455473a237a922bdc0d3355b9bfdfa3c15a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f9d3444_9c9af018",
@@ -110,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd177d5_2eabeb5c",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-13T22:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f9d3444_9c9af018",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 18
+      },
+      "revId": "5445455473a237a922bdc0d3355b9bfdfa3c15a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff62f892_2d33d5b0",
@@ -157,6 +205,30 @@
           ]
         }
       ],
+      "revId": "5445455473a237a922bdc0d3355b9bfdfa3c15a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50908d23_e863ea22",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-13T22:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff62f892_2d33d5b0",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 205,
+        "endChar": 18
+      },
       "revId": "5445455473a237a922bdc0d3355b9bfdfa3c15a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -238,6 +310,30 @@
           ]
         }
       ],
+      "revId": "5445455473a237a922bdc0d3355b9bfdfa3c15a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f96cdc1_1d69cdaf",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-13T22:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d635bb3_3369fa7c",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 53
+      },
       "revId": "5445455473a237a922bdc0d3355b9bfdfa3c15a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
