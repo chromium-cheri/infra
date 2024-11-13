@@ -16,6 +16,88 @@
       "message": "led test:\nhttp://ci.chromium.org/b/8731431449150708465/infra",
       "revId": "d0cf1e524e9ed04580b4c39e73d94dd8958a7049",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfcce5a0_a1cc1044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-11-13T18:18:14Z",
+      "side": 1,
+      "message": "Mostly lgtm with questions,",
+      "revId": "d0cf1e524e9ed04580b4c39e73d94dd8958a7049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e110df3_dde6737c",
+        "filename": "go/src/infra/cros/cmd/ctpv2/executions/build_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-11-13T18:18:14Z",
+      "side": 1,
+      "message": "\u003e Error return value is not checked\n\nPlease fix.",
+      "parentUuid": "f115739c_0d91116e",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 0
+      },
+      "revId": "d0cf1e524e9ed04580b4c39e73d94dd8958a7049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde2fac4_6aa8c7c2",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/prepare_filter_containers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2024-11-13T18:18:14Z",
+      "side": 1,
+      "message": "cros-test-finder is it a generic container? IMO if cros-test-finder and cros-test(AOSP TF) docker images are build along wiht AL build, then they should be stored and pulled from partner specific registry (Note: for classic ChromeOS, each partner have their own artifacts registry under cros-registry)",
+      "range": {
+        "startLine": 190,
+        "startChar": 60,
+        "endLine": 190,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "60b5b084_848bb054",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/prepare_filter_containers.go",
+              "range": {
+                "startLine": 190,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif filter.GetContainerInfo().GetContainer().GetName() !\u003d \"pre-process-filter\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d0cf1e524e9ed04580b4c39e73d94dd8958a7049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
