@@ -22,6 +22,30 @@
       },
       "revId": "c0ba85932f51005d27875d6b74921c0c55ed5a47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb4f20e2_81969b66",
+        "filename": "recipes/recipes/luci_ui_promoter.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-13T23:53:56Z",
+      "side": 1,
+      "message": "I think using \"\u003cparent step\u003e.\u003cchild step\u003e\" name as the step name. See the generated JSON expectations for step names.",
+      "parentUuid": "2ec09008_1b5fd6f2",
+      "range": {
+        "startLine": 33,
+        "startChar": 22,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "c0ba85932f51005d27875d6b74921c0c55ed5a47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
