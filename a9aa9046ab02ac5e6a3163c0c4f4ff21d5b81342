@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71d296a_1a410c4a",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-13T06:52:28Z",
+      "side": 1,
+      "message": "Isn\u0027t `failuresAllowed` managed at a higher layer? \nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/build/siso/build/builder.go;l\u003d700;drc\u003db8f06ecf4fe49712e244caa56e8bbc8c0f5da41c",
+      "range": {
+        "startLine": 104,
+        "startChar": 102,
+        "endLine": 104,
+        "endChar": 125
+      },
+      "revId": "a9aa9046ab02ac5e6a3163c0c4f4ff21d5b81342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
