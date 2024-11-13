@@ -4,5 +4,4 @@
 
 //go:generate cproto
 
-// Generates build inputs for pkgbuild.
 package main
