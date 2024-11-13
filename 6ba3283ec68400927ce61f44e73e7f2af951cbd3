@@ -22,6 +22,30 @@
       },
       "revId": "6ba3283ec68400927ce61f44e73e7f2af951cbd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46919440_692104fc",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-13T07:31:50Z",
+      "side": 1,
+      "message": "no \"0 failures allowed\". -k\u003d0 means allows as many errors as possible.",
+      "parentUuid": "d619b104_22f23ecf",
+      "range": {
+        "startLine": 104,
+        "startChar": 102,
+        "endLine": 104,
+        "endChar": 124
+      },
+      "revId": "6ba3283ec68400927ce61f44e73e7f2af951cbd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
