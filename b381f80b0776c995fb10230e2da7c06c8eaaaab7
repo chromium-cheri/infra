@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "34fca28e_c5ec8857",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-13T00:58:09Z",
+      "side": 1,
+      "message": "Unfortunately try job will try building all packages if they have new versions available (something we are fixing). We have to bundle all changes otherwise try-job will fail.",
+      "parentUuid": "01155043_bac43a59",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "b381f80b0776c995fb10230e2da7c06c8eaaaab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dc14fc68_8a9c72d7",
