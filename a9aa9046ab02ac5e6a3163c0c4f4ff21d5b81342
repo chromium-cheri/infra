@@ -46,6 +46,29 @@
       },
       "revId": "a9aa9046ab02ac5e6a3163c0c4f4ff21d5b81342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac6bf353_85febfe1",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-11-13T07:02:29Z",
+      "side": 1,
+      "message": "Could you write explanation comment why we do fallback in non-terminal?",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 20
+      },
+      "revId": "a9aa9046ab02ac5e6a3163c0c4f4ff21d5b81342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
