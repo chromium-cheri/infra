@@ -93,6 +93,54 @@
       },
       "revId": "a9aa9046ab02ac5e6a3163c0c4f4ff21d5b81342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "043d8cd3_a1ed14e1",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-13T07:06:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac6bf353_85febfe1",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 20
+      },
+      "revId": "a9aa9046ab02ac5e6a3163c0c4f4ff21d5b81342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b147256_13f3db0d",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-13T07:06:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f80bc0c_798c0ed0",
+      "range": {
+        "startLine": 104,
+        "startChar": 102,
+        "endLine": 104,
+        "endChar": 125
+      },
+      "revId": "a9aa9046ab02ac5e6a3163c0c4f4ff21d5b81342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
