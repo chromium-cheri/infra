@@ -314,3 +314,36 @@ func TestPushLabstationsForRepair(t *testing.T) {
 		assert.Loosely(t, repairPaths, should.BeEmpty)
 	})
 }
+
+func TestGetBotsNotSkipped(t *testing.T) {
+
+	test := struct {
+		name           string
+		skip_host_list []string
+		bots           []*swarmingv2.BotInfo
+	}{
+		"Testing for labstation",
+		[]string{
+			"dut_1", "dut_2", "dut_3",
+		},
+		[]*swarmingv2.BotInfo{
+			{
+				BotId: "dut_1",
+			},
+			{
+				BotId: "dut_2",
+			},
+			{
+				BotId: "dut_4",
+			},
+		},
+	}
+
+	t.Run(test.name, func(t *testing.T) {
+
+		botsNotSkipped := getBotsNotSkipped(test.skip_host_list, test.bots)
+
+		assert.Loosely(t, len(botsNotSkipped), should.Equal(1))
+	})
+
+}
