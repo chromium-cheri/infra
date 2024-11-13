@@ -6,6 +6,7 @@ MKFILE_PATH := $(abspath $(lastword $(MAKEFILE_LIST)))
 PROJECT_PATH := $(patsubst %/,%,$(dir $(MKFILE_PATH)))
 APP_PATH := $(PROJECT_PATH)
 GCP_PROJECT_DEV = unified-fleet-system-dev
+SHIVAS_PATH := $(PROJECT_PATH)/../cmd/shivas/
 
 define help_message
 Helpers for managing ufs project in $(PROJECT_PATH):
@@ -33,11 +34,13 @@ gen:
 # Run go vet
 vet:
 	go vet -copylocks=false ./...
+	go vet $(SHIVAS_PATH)/...
 
 # Run unittests
 .PHONY: test
 test:
 	go test -fullpath ./... -coverprofile=coverage.out
+	go test -fullpath $(SHIVAS_PATH)/...
 
 # Check Code coverage
 .PHONY: cover
