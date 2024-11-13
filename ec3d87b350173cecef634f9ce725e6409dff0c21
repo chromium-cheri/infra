@@ -214,6 +214,30 @@
       },
       "revId": "ec3d87b350173cecef634f9ce725e6409dff0c21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbcd75ee_6f2b6e9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-13T07:27:51Z",
+      "side": 1,
+      "message": "Also if there is any with RBE (e.g. RBE outage, worker pool saturation), there is nothing that developers can do?",
+      "parentUuid": "4af69405_2e7af98f",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "ec3d87b350173cecef634f9ce725e6409dff0c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
