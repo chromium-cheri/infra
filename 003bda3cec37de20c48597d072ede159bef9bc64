@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9badcb74_80c2d545",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-14T20:31:19Z",
+      "side": 1,
+      "message": "To confirm, you mean something like creating a new, differently named error variable, and then checking that instead?",
+      "parentUuid": "c337df4a_f9af3244",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 13
+      },
+      "revId": "003bda3cec37de20c48597d072ede159bef9bc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19a7a761_3e82849e",
         "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
         "patchSetId": 6
@@ -54,6 +78,24 @@
       "writtenOn": "2024-11-14T01:04:28Z",
       "side": 1,
       "message": "if i understand right if we do not find record then we create new asset with prefix `nlyte-` so any new devices from nlite will with with prefix, right? (if yes please update the description)",
+      "revId": "003bda3cec37de20c48597d072ede159bef9bc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "833f44be_d91e30e9",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-14T20:31:19Z",
+      "side": 1,
+      "message": "That is correct; any asset created by this flow will have their name prefixed by \"nlyte-\". how do you want the description updated, it currently mentions creating prefixed assets?",
+      "parentUuid": "19a7a761_3e82849e",
       "revId": "003bda3cec37de20c48597d072ede159bef9bc64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -95,6 +137,30 @@
           ]
         }
       ],
+      "revId": "003bda3cec37de20c48597d072ede159bef9bc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f611bd8d_cf165d39",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-14T20:31:19Z",
+      "side": 1,
+      "message": "I do actually need to update after the asset is initially created; we ran into issues with the unit tests when I did not. Specifically, if there is an existing base asset, and no prefix asset, the above first creates a new prefix asset with otherwise unchanged values from the base, which then needs to be updated with data from Nlyte as the Nlyte data could be different.",
+      "parentUuid": "f3fe5044_fd0bbc34",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 3
+      },
       "revId": "003bda3cec37de20c48597d072ede159bef9bc64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
