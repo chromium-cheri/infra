@@ -124,6 +124,10 @@ func (t *TestResults) GetTestCounts() (int, int, int) {
 		}
 
 		totalFailedTestRunCount = len(testCasesNames) - testCasesFoundInResutls
+		// totalFailedTestRunCount cannot be negative
+		if totalFailedTestRunCount < 0 {
+			totalFailedTestRunCount = 0
+		}
 
 		return totalTestCount, totalFailedTestCount, totalFailedTestRunCount
 	}
@@ -141,6 +145,11 @@ func (t *TestResults) GetTestCounts() (int, int, int) {
 		if testCase.GetVerdict() != skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS {
 			totalFailedTestCount++
 		}
+	}
+
+	// totalFailedTestRunCount cannot be negative
+	if totalFailedTestRunCount < 0 {
+		totalFailedTestRunCount = 0
 	}
 
 	return totalTestCount, totalFailedTestCount, totalFailedTestRunCount
