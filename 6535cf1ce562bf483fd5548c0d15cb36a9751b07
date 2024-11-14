@@ -256,6 +256,30 @@
       },
       "revId": "6535cf1ce562bf483fd5548c0d15cb36a9751b07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf767574_5211f3bb",
+        "filename": "go/src/infra/build/siso/toolsupport/watchmanutil/watchman.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-14T08:44:16Z",
+      "side": 1,
+      "message": "btw, there are step that checks `.git`, so we can\u0027t exclude it..",
+      "parentUuid": "c6a7ec6e_d6bcd896",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 93
+      },
+      "revId": "6535cf1ce562bf483fd5548c0d15cb36a9751b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
