@@ -1,0 +1,102 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8059b463_94e809e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-14T01:04:28Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "003bda3cec37de20c48597d072ede159bef9bc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c337df4a_f9af3244",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-14T01:04:28Z",
+      "side": 1,
+      "message": "i think we need create new var on line 183 and then we do not need to reset it here",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 13
+      },
+      "revId": "003bda3cec37de20c48597d072ede159bef9bc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19a7a761_3e82849e",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-14T01:04:28Z",
+      "side": 1,
+      "message": "if i understand right if we do not find record then we create new asset with prefix `nlyte-` so any new devices from nlite will with with prefix, right? (if yes please update the description)",
+      "revId": "003bda3cec37de20c48597d072ede159bef9bc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3fe5044_fd0bbc34",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-14T01:04:28Z",
+      "side": 1,
+      "message": "i think we want to return it always as we do not need to update after creation? please correct if i missread it",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7109ebb2_d8d455b6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+              "range": {
+                "startLine": 226,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn err\n"
+            }
+          ]
+        }
+      ],
+      "revId": "003bda3cec37de20c48597d072ede159bef9bc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
