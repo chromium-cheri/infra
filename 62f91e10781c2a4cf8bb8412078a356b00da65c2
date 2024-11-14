@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "618ec305_8be56717",
+        "filename": "recipes/recipes/luci_ui_promoter.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-14T01:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "666e46f8_a4533b11",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "62f91e10781c2a4cf8bb8412078a356b00da65c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80efd8c5_c9600b5c",
@@ -85,6 +109,30 @@
       "writtenOn": "2024-11-13T23:53:56Z",
       "side": 1,
       "message": "does this work if `./out` already exists (because it will, since luci_go_dir is cached between builds)\n\nAlso I\u0027m not 100% sure api.git.checkout(...) will be able to revert this change the next time this recipe runs. Probably it will, but it is something to watch out for. It might fail.",
+      "range": {
+        "startLine": 76,
+        "startChar": 13,
+        "endLine": 76,
+        "endChar": 62
+      },
+      "revId": "62f91e10781c2a4cf8bb8412078a356b00da65c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f9bf55b_a0b87b5c",
+        "filename": "recipes/recipes/luci_ui_promoter.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-14T01:18:15Z",
+      "side": 1,
+      "message": "I will change `make e2e` to support running off a different directory.",
+      "parentUuid": "80efd8c5_c9600b5c",
       "range": {
         "startLine": 76,
         "startChar": 13,
