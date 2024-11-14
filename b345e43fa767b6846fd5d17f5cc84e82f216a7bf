@@ -44,6 +44,24 @@
       ],
       "revId": "b345e43fa767b6846fd5d17f5cc84e82f216a7bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efcbdf77_e59180e6",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-14T20:26:37Z",
+      "side": 1,
+      "message": "keeping it as is for now as staging is only for testing in staging env and CTP needs to explicitly tell us its staging. If it unknown, we cannot default to staging as this may be different from what CTP expects.",
+      "parentUuid": "19a8086f_a8b60f19",
+      "revId": "b345e43fa767b6846fd5d17f5cc84e82f216a7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
