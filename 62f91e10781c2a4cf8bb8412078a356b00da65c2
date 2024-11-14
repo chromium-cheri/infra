@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "666e46f8_a4533b11",
+        "filename": "recipes/recipes/luci_ui_promoter.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-14T00:07:07Z",
+      "side": 1,
+      "message": "As I said, just replace api.path.cache_dir with api.path.cleanup_dir https://source.chromium.org/chromium/infra/infra_superproject/+/main:recipes-py/recipe_modules/path/api.py;l\u003d19?q\u003dapi.path.cleanup_dir\u0026ss\u003dchromium",
+      "parentUuid": "5a906d73_15834a63",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "62f91e10781c2a4cf8bb8412078a356b00da65c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80efd8c5_c9600b5c",
         "filename": "recipes/recipes/luci_ui_promoter.py",
         "patchSetId": 4
