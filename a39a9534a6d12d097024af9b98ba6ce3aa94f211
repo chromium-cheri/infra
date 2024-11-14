@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60cb2dda_61816d39",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-11-14T19:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "199c86ce_afef7c22",
+      "revId": "a39a9534a6d12d097024af9b98ba6ce3aa94f211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48d31cef_c0477dcf",
@@ -67,6 +85,24 @@
           ]
         }
       ],
+      "revId": "a39a9534a6d12d097024af9b98ba6ce3aa94f211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8116b2_2ac31c74",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-11-14T19:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48d31cef_c0477dcf",
       "revId": "a39a9534a6d12d097024af9b98ba6ce3aa94f211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +162,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d66966b_b8e112c3",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-11-14T19:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9a514c1_aacbfd05",
+      "revId": "a39a9534a6d12d097024af9b98ba6ce3aa94f211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47991618_d6aa3e6c",
@@ -139,6 +193,24 @@
       "writtenOn": "2024-11-14T19:07:49Z",
       "side": 1,
       "message": "Can you run go test once on this file?",
+      "revId": "a39a9534a6d12d097024af9b98ba6ce3aa94f211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6075d9ac_20477c5e",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2024-11-14T19:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47991618_d6aa3e6c",
       "revId": "a39a9534a6d12d097024af9b98ba6ce3aa94f211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
