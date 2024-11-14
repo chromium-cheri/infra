@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed7632c_978daec8",
+        "filename": "go/src/infra/build/siso/toolsupport/watchmanutil/watchman.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-14T07:33:08Z",
+      "side": 1,
+      "message": "It is better to exclude some files like .git? e.g. `-- -X \".git/*\"` \nhttps://facebook.github.io/watchman/docs/simple-query\n\nI also wanted to find a way to return only \"exists\". But couldn\u0027t find a way.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 93
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dfc886bb_5734c9d9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/watchmanutil/watchman.go",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "\tout, err :\u003d exec.CommandContext(ctx, w.watchmanPath, \"since\", w.dir, w.clock.Clock, \"--\", \"-X\", \".git/*\").Output()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6535cf1ce562bf483fd5548c0d15cb36a9751b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
