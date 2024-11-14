@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b579de8_1c76c8b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-11-14T00:30:54Z",
+      "side": 1,
+      "message": "Left some comments",
+      "revId": "29eb8a878e08419715eff49276d19c90fa451ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72965b1f_8deb76d2",
+        "filename": "go/src/infra/cmd/shivas/integration_test/add_rack_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-11-14T00:30:54Z",
+      "side": 1,
+      "message": "Can you add all the test cases? \n\nWhat about bad zone? bad namespace?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eb09a94c_520b2f3e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/integration_test/add_rack_test.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "// setupServer sets up a test server with a fake auth database.\nfunc setupServer(t *testing.T) *servertest.Server {\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/integration_test/add_rack_test.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "\treturn testServer\n}\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/integration_test/add_rack_test.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "// TestAddRack tests adding a rack to UFS.\nfunc TestAddRack(t *testing.T) {\n\t// t.Parallel()\n\n\ttestServer :\u003d setupServer(t)\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/integration_test/add_rack_test.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "\n// TestAddRackBadZone tests adding a rack with a bad zone.\nfunc TestAddRackBadZone(t *testing.T) {\n\t// t.Parallel()\n\n\ttestServer :\u003d setupServer(t)\n\tclitool :\u003d shivasclilib.GetApplication()\n\n\targs :\u003d []string{\"add\", \"rack\", \"-name\u003dtest-rack\", \"-zone\u003dbad-zone\", \"-namespace\u003dos\", fmt.Sprintf(\"--ufs-address\u003d%s\", testServer.HTTPAddr())}\n\texitStatus :\u003d subcommands.Run(clitool, args)\n\n\tassert.That(t, exitStatus, should.NotEqual(0))\n}\n\n// TestAddRackBadNamespace tests adding a rack with a bad namespace.\nfunc TestAddRackBadNamespace(t *testing.T) {\n\t// t.Parallel()\n\n\ttestServer :\u003d setupServer(t)\n\tclitool :\u003d shivasclilib.GetApplication()\n\n\targs :\u003d []string{\"add\", \"rack\", \"-name\u003dtest-rack\", \"-zone\u003dcros_googler_desk\", \"-namespace\u003dbad-namespace\", fmt.Sprintf(\"--ufs-address\u003d%s\", testServer.HTTPAddr())}\n\texitStatus :\u003d subcommands.Run(clitool, args)\n\n\tassert.That(t, exitStatus, should.NotEqual(0))\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "29eb8a878e08419715eff49276d19c90fa451ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697a6d03_f7c0f831",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-11-14T00:30:54Z",
+      "side": 1,
+      "message": "Is this TODO still valid?",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "41414299_532b293c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/site/site.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "29eb8a878e08419715eff49276d19c90fa451ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503300e5_87071d24",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-11-14T00:30:54Z",
+      "side": 1,
+      "message": "No default address?. Could this break something?",
+      "range": {
+        "startLine": 156,
+        "startChar": 44,
+        "endLine": 156,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c592d3ae_c7b44350",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/site/site.go",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "\tfl.StringVar(\u0026f.ufsAddress, \"ufs-address\", \"127.0.0.1:8800\", \"Address of the UFS service\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "29eb8a878e08419715eff49276d19c90fa451ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf02508_56211b8d",
+        "filename": "go/src/infra/unifiedfleet/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-11-14T00:30:54Z",
+      "side": 1,
+      "message": "Let\u0027s not do this. This would mean that we have only one client vetted and tested for use with UFS. Which is something we don\u0027t want to do with UFS. We want people to develop and maintain their own clients",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "29eb8a878e08419715eff49276d19c90fa451ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
