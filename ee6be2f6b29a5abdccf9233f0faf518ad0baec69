@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda5f4ab_5de68ef7",
+        "filename": "recipes/recipes/luci_ui_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-14T13:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d3373ce_106a0299",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "ee6be2f6b29a5abdccf9233f0faf518ad0baec69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9813c60e_96471364",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-14T00:01:25Z",
       "side": 1,
       "message": "I really think this should reuse do_roll to avoid implementing the same thing (and copy-pasting same todos).",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 35
+      },
+      "revId": "ee6be2f6b29a5abdccf9233f0faf518ad0baec69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10bc20f8_55a48c8e",
+        "filename": "recipes/recipes/luci_ui_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-14T13:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9813c60e_96471364",
       "range": {
         "startLine": 109,
         "startChar": 0,
