@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19a8086f_a8b60f19",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-11-14T18:32:52Z",
+      "side": 1,
+      "message": "Should we be using staging by default and explicitly enable prod?",
+      "fixSuggestions": [
+        {
+          "fixId": "496edbb3_649fbf5b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\tcase metadata.PublishAntsMetadata_ENV_PROD:\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "\tdefault:\n\t\treturn androidlib.NewAndroidBuildService(ctx, androidlib.CONTAINER_SATLAB, common.Staging)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b345e43fa767b6846fd5d17f5cc84e82f216a7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
