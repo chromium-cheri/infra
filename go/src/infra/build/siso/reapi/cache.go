@@ -74,6 +74,11 @@ func (c CacheStore) Source(_ context.Context, d digest.Digest, fname string) dig
 	}
 }
 
+// HasRemoteLayers returns whether any layers of the cache are remote.
+func (c CacheStore) HasRemoteLayers() bool {
+	return true
+}
+
 type digestSourceReader struct {
 	r io.ReadCloser
 	n int

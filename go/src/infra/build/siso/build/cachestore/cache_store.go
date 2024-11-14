@@ -27,4 +27,7 @@ type CacheStore interface {
 
 	// Source returns digest source for the name identified by the digest.
 	Source(context.Context, digest.Digest, string) digest.Source
+
+	// HasRemoteLayers returns whether any layers of the cache are remote.
+	HasRemoteLayers() bool
 }
