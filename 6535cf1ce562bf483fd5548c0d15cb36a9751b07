@@ -88,6 +88,30 @@
       },
       "revId": "6535cf1ce562bf483fd5548c0d15cb36a9751b07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "906d708c_36a2d28e",
+        "filename": "go/src/infra/build/siso/toolsupport/watchmanutil/watchman.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-14T08:21:23Z",
+      "side": 1,
+      "message": "I\u0027m suggesting to exclude files not used by builds. .git/* would be one of them? \nAlso, I don\u0027t think some cache files like *.pyc are used for builds.",
+      "parentUuid": "a71d828e_662c091d",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 93
+      },
+      "revId": "6535cf1ce562bf483fd5548c0d15cb36a9751b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
