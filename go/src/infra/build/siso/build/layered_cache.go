@@ -96,3 +96,37 @@ func (lc *LayeredCache) Source(ctx context.Context, d digest.Digest, f string) d
 	}
 	return lc.caches[len(lc.caches)-1].Source(ctx, d, f)
 }
+
+// HasRemoteLayers returns whether any layers of the cache are remote.
+func (lc *LayeredCache) HasRemoteLayers() bool {
+	for _, layer := range lc.caches {
+		if layer.HasRemoteLayers() {
+			return true
+		}
+	}
+	return false
+}
+
+func (lc *LayeredCache) filterLayers(f func(cachestore.CacheStore) bool) *LayeredCache {
+	filtered := NewLayeredCache()
+	for _, layer := range lc.caches {
+		if f(layer) {
+			filtered.AddLayer(layer)
+		}
+	}
+	return filtered
+}
+
+// LocalLayers returns a new cache with only the local layers.
+func (lc *LayeredCache) LocalLayers() *LayeredCache {
+	return lc.filterLayers(func(cs cachestore.CacheStore) bool {
+		return !cs.HasRemoteLayers()
+	})
+}
+
+// RemoteLayers returns a new cache with only the remote layers.
+func (lc *LayeredCache) RemoteLayers() *LayeredCache {
+	return lc.filterLayers(func(cs cachestore.CacheStore) bool {
+		return cs.HasRemoteLayers()
+	})
+}

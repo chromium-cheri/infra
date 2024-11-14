@@ -29,7 +29,7 @@ func (s *stats) update(ctx context.Context, m *StepMetric, pure bool) {
 	defer s.mu.Unlock()
 	s.s.Done++
 	// done step should be one of the followings.
-	// note: metrics may have Cached+IsRemote, if
+	// note: metrics may have Cached+HasRemoteLayers, if
 	// remote exec called and got cache, rather than
 	// just get cache by GetActionResult.
 	switch {

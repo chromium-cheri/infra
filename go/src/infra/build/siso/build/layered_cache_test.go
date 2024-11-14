@@ -59,6 +59,10 @@ func TestLayeredCache(t *testing.T) {
 	}
 	cache.AddLayer(second)
 
+	if cache.HasRemoteLayers() {
+		t.Errorf("HasRemoteLayers() = true, want false")
+	}
+
 	if cache.HasContent(ctx, makeDigest(Neither)) {
 		t.Errorf("HasContent(%v) = true, want false", Neither)
 	}
@@ -92,5 +96,13 @@ func TestLayeredCache(t *testing.T) {
 		if string(gotContent) != tc {
 			t.Errorf("io.ReadAll(Source(%v).Open()) = %v, want %v", tc, gotContent, tc)
 		}
+	}
+
+	if !cache.LocalLayers().HasContent(ctx, makeDigest(Both)) {
+		t.Errorf("LocalLayers().HasContent(Both) = false, want true")
+	}
+
+	if cache.RemoteLayers().HasContent(ctx, makeDigest(Both)) {
+		t.Errorf("RemoteLayers().HasContent(Both) = true, want false")
 	}
 }
