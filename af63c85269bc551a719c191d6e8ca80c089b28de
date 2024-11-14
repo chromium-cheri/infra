@@ -39,6 +39,30 @@
       },
       "revId": "af63c85269bc551a719c191d6e8ca80c089b28de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c4f6cd_ccd8b510",
+        "filename": "recipes/recipes/luci_ui_promoter.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-14T05:42:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "302d262c_53992213",
+      "range": {
+        "startLine": 75,
+        "startChar": 55,
+        "endLine": 75,
+        "endChar": 59
+      },
+      "revId": "af63c85269bc551a719c191d6e8ca80c089b28de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
