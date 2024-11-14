@@ -1,0 +1,313 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5066c63e_c8e4d534",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-14T18:19:55Z",
+      "side": 1,
+      "message": "i would to recommend to call function always like `cfg.GetParis().GetAuditStorage().GetSkipHosts()` in this ways if config is not fully set it will still return nil in safe way.",
+      "range": {
+        "startLine": 134,
+        "startChar": 17,
+        "endLine": 134,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3e92031c_bebadf5b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "\t\tskipHostList \u003d cfg.GetParis().GetAuditUsb().GetSkipHosts()\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "\t\tskipHostList \u003d cfg.GetParis().GetAuditStorage().GetSkipHosts()\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": "\t\tskipHostList \u003d cfg.GetParis().GetAuditRpm().GetSkipHosts()\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "\tbotsNotSkipped :\u003d getBotsNotSkipped(cfg.GetParis().GetLabstationRepair().GetSkipHosts(), bots)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d73e2041eecc4f174a61c7c361baf721b140d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6463130_52190388",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-14T18:19:55Z",
+      "side": 1,
+      "message": "nits: maybe rename it to `filterBotBySkipHosts`",
+      "range": {
+        "startLine": 429,
+        "startChar": 5,
+        "endLine": 429,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3e790a63_9d24e5c2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 168,
+                "endChar": 0
+              },
+              "replacement": "\t\tbotsNotSkipped :\u003d filterBotBySkipHosts(skipHostList, bots)\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "\tbotsNotSkipped :\u003d filterBotBySkipHosts(cfg.Paris.LabstationRepair.GetSkipHosts(), bots)\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 429,
+                "startChar": 0,
+                "endLine": 430,
+                "endChar": 0
+              },
+              "replacement": "func filterBotBySkipHosts(skipHostList []string, bots []*swarmingv2.BotInfo) []*swarmingv2.BotInfo {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d73e2041eecc4f174a61c7c361baf721b140d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e3c03b_a901c513",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-14T18:19:55Z",
+      "side": 1,
+      "message": "probably extend it to check if len(bots) as it also optimization.",
+      "range": {
+        "startLine": 431,
+        "startChar": 27,
+        "endLine": 431,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2abc52fe_b9810f5f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 431,
+                "startChar": 0,
+                "endLine": 432,
+                "endChar": 0
+              },
+              "replacement": "\tif len(skipHostList) \u003d\u003d 0 || len(bots) \u003d\u003d 0 {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d73e2041eecc4f174a61c7c361baf721b140d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f121ee96_3aa09956",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-14T18:19:55Z",
+      "side": 1,
+      "message": "nits: small optimization for readability.",
+      "range": {
+        "startLine": 443,
+        "startChar": 2,
+        "endLine": 448,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "332316ed_60f9c456",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 443,
+                "startChar": 0,
+                "endLine": 447,
+                "endChar": 0
+              },
+              "replacement": "\t\tif _, skip :\u003d botsToSkipMap[bot.BotId]; !skip {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d73e2041eecc4f174a61c7c361baf721b140d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9880397_c34f0ea4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-14T18:19:55Z",
+      "side": 1,
+      "message": "can we add a few cases when skip is empty or bot are empty and case when no correlation is present.",
+      "fixSuggestions": [
+        {
+          "fixId": "2e1f979f_610d29e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker_test.go",
+              "range": {
+                "startLine": 319,
+                "startChar": 0,
+                "endLine": 324,
+                "endChar": 0
+              },
+              "replacement": "\ttests :\u003d []struct {\n\t\tname          string\n\t\tskipHostList  []string\n\t\tbots          []*swarmingv2.BotInfo\n\t\texpectedCount int\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker_test.go",
+              "range": {
+                "startLine": 325,
+                "startChar": 0,
+                "endLine": 328,
+                "endChar": 0
+              },
+              "replacement": "\t\t{\n\t\t\t\"Testing for labstation\",\n\t\t\t[]string{\n\t\t\t\t\"dut_1\", \"dut_2\", \"dut_3\",\n\t\t\t},\n\t\t\t[]*swarmingv2.BotInfo{\n\t\t\t\t{\n\t\t\t\t\tBotId: \"dut_1\",\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tBotId: \"dut_2\",\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tBotId: \"dut_4\",\n\t\t\t\t},\n\t\t\t},\n\t\t\t1,\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker_test.go",
+              "range": {
+                "startLine": 329,
+                "startChar": 0,
+                "endLine": 332,
+                "endChar": 0
+              },
+              "replacement": "\t\t{\n\t\t\t\"Testing for empty skip list\",\n\t\t\t[]string{},\n\t\t\t[]*swarmingv2.BotInfo{\n\t\t\t\t{\n\t\t\t\t\tBotId: \"dut_1\",\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tBotId: \"dut_2\",\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tBotId: \"dut_4\",\n\t\t\t\t},\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker_test.go",
+              "range": {
+                "startLine": 333,
+                "startChar": 0,
+                "endLine": 335,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t3,\n\t\t},\n\t\t{\n\t\t\t\"Testing for empty bots list\",\n\t\t\t[]string{\n\t\t\t\t\"dut_1\", \"dut_2\", \"dut_3\",\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker_test.go",
+              "range": {
+                "startLine": 336,
+                "startChar": 0,
+                "endLine": 338,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t[]*swarmingv2.BotInfo{},\n\t\t\t0,\n\t\t},\n\t\t{\n\t\t\t\"Testing for no correlation\",\n\t\t\t[]string{\n\t\t\t\t\"dut_1\", \"dut_2\", \"dut_3\",\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker_test.go",
+              "range": {
+                "startLine": 339,
+                "startChar": 0,
+                "endLine": 339,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t[]*swarmingv2.BotInfo{\n\t\t\t\t{\n\t\t\t\t\tBotId: \"dut_1\",\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tBotId: \"dut_2\",\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tBotId: \"dut_4\",\n\t\t\t\t},\n\t\t\t},\n\t\t\t1,\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker_test.go",
+              "range": {
+                "startLine": 342,
+                "startChar": 0,
+                "endLine": 349,
+                "endChar": 0
+              },
+              "replacement": "\tfor _, test :\u003d range tests {\n\t\tt.Run(test.name, func(t *ftt.Test) {\n\t\t\tbotsNotSkipped :\u003d getBotsNotSkipped(test.skipHostList, test.bots)\n\t\t\tassert.Loosely(t, len(botsNotSkipped), should.Equal(test.expectedCount))\n\t\t})\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d73e2041eecc4f174a61c7c361baf721b140d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
