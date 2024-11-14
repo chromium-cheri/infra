@@ -46,6 +46,30 @@
       },
       "revId": "811966d15959f6a8b87144542080c3ebe8c347fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5055cf4e_ecb8c5d8",
+        "filename": "recipes/recipes/luci_ui_promoter.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-14T05:30:02Z",
+      "side": 1,
+      "message": "Well. I changed it at the last minute so you wouldn\u0027t have noticed.\n\nAlso the path was incorrect because it was using an old directory layout.\n\nHere\u0027s the fix: https://chromium-review.googlesource.com/c/infra/infra/+/6022198",
+      "parentUuid": "01fb91a2_2841055c",
+      "range": {
+        "startLine": 79,
+        "startChar": 13,
+        "endLine": 79,
+        "endChar": 62
+      },
+      "revId": "811966d15959f6a8b87144542080c3ebe8c347fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
