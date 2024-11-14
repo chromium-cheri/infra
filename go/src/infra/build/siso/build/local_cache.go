@@ -162,6 +162,11 @@ func (c *LocalCache) Source(_ context.Context, d digest.Digest, fname string) di
 	return dataSource{c: c, d: d, fname: fname, m: c.IOMetrics()}
 }
 
+// HasRemoteLayers returns whether any layers of the cache are remote.
+func (c *LocalCache) HasRemoteLayers() bool {
+	return false
+}
+
 type dataReadCloser struct {
 	io.ReadCloser
 	f io.Closer
