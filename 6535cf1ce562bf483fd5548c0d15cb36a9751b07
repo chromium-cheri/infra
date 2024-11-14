@@ -136,6 +136,30 @@
       },
       "revId": "6535cf1ce562bf483fd5548c0d15cb36a9751b07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a5c4382_896013fd",
+        "filename": "go/src/infra/build/siso/toolsupport/watchmanutil/watchman.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-14T08:29:32Z",
+      "side": 1,
+      "message": "My understanding is that Scan blocks the build. So, it might be problematic if `watchman since` returns too many outputs, which need to be loaded and unmarshaled. \nAt least, I would suggest leaving a comment about it.",
+      "parentUuid": "4034361e_67a84bd6",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 93
+      },
+      "revId": "6535cf1ce562bf483fd5548c0d15cb36a9751b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
