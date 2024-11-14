@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f21c0f_ee09db0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-14T00:54:23Z",
+      "side": 1,
+      "message": "dd",
+      "revId": "29eb8a878e08419715eff49276d19c90fa451ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72965b1f_8deb76d2",
@@ -91,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49d67c5d_355429d6",
+        "filename": "go/src/infra/cmd/shivas/integration_test/add_rack_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-14T00:54:23Z",
+      "side": 1,
+      "message": "So, the focus of this CL is the changes to shivas that are necessary to get our first integration test off the ground.\n\nIn my opinion, we need at least one test to show how the integration test strategy is supposed to work, but more than one test will make the CL too large. I would prefer to add more tests later.",
+      "parentUuid": "72965b1f_8deb76d2",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "29eb8a878e08419715eff49276d19c90fa451ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "697a6d03_f7c0f831",
         "filename": "go/src/infra/cmd/shivas/site/site.go",
         "patchSetId": 3
@@ -126,6 +167,30 @@
           ]
         }
       ],
+      "revId": "29eb8a878e08419715eff49276d19c90fa451ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39d43e38_8cc1d820",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-14T00:54:23Z",
+      "side": 1,
+      "message": "Kind of. CrOSSkylabAdmin will not be responsible for the stable version forever.\n\nI wouldn\u0027t phrase it exactly the same way today, but shivas arguably shouldn\u0027t talk to CrOSSkylabAdmin.",
+      "parentUuid": "697a6d03_f7c0f831",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 66
+      },
       "revId": "29eb8a878e08419715eff49276d19c90fa451ea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44bb284e_8e26181e",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-14T00:54:23Z",
+      "side": 1,
+      "message": "An address of `\"\"` means that you aren\u0027t using this feature, it has a special meaning it isn\u0027t just the default.\n\nRight now there are four ways to specify the UFS address.\n\n1) Do nothing -\u003e prod address\n2) `-dev` flag -\u003e dev cloud project address\n3) `-local` flag -\u003e default port when running locally via `make dev`\n4) `-ufs-address` flag -\u003e Use a specific address.",
+      "parentUuid": "503300e5_87071d24",
+      "range": {
+        "startLine": 156,
+        "startChar": 44,
+        "endLine": 156,
+        "endChar": 46
+      },
+      "revId": "29eb8a878e08419715eff49276d19c90fa451ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cf02508_56211b8d",
         "filename": "go/src/infra/unifiedfleet/Makefile",
         "patchSetId": 3
@@ -184,6 +273,30 @@
       "writtenOn": "2024-11-14T00:30:54Z",
       "side": 1,
       "message": "Let\u0027s not do this. This would mean that we have only one client vetted and tested for use with UFS. Which is something we don\u0027t want to do with UFS. We want people to develop and maintain their own clients",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "29eb8a878e08419715eff49276d19c90fa451ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b751e3_9a3c65e5",
+        "filename": "go/src/infra/unifiedfleet/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-14T00:54:23Z",
+      "side": 1,
+      "message": "These integration tests will run anyway before we land the changes, and, in my experience, shivas changes are very likely to affect UFS functionality and vice versa. Running both at the same time is just logical.",
+      "parentUuid": "9cf02508_56211b8d",
       "range": {
         "startLine": 43,
         "startChar": 0,
