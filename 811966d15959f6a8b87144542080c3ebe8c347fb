@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fb91a2_2841055c",
+        "filename": "recipes/recipes/luci_ui_promoter.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-14T05:06:42Z",
+      "side": 1,
+      "message": "sorry, I should have noticed this before\n\nthis should be in `api.context(env\u003d...)`  above (or in a separate api.context block).\n\nthis is not passed through a shell, this is passed directly to execv\n\nhttps://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8731320784858260737/+/u/e2e/stdout",
+      "range": {
+        "startLine": 79,
+        "startChar": 13,
+        "endLine": 79,
+        "endChar": 62
+      },
+      "revId": "811966d15959f6a8b87144542080c3ebe8c347fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
