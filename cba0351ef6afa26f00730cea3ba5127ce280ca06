@@ -53,6 +53,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f904916_ad3e0781",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-14T20:48:27Z",
+      "side": 1,
+      "message": "Yup i was totally forgetting to do that at first. That logic has been added. I also am sealing the top level CTP (normally ATP) work unit since that would usually get handled on the ATP side.",
+      "parentUuid": "0c279290_844ea03a",
+      "revId": "cba0351ef6afa26f00730cea3ba5127ce280ca06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eaf4257_c9fe4a11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-14T20:48:27Z",
+      "side": 1,
+      "message": "can you give me a list of good kron configs to test with. not sure what the current state of configs is here.",
+      "parentUuid": "6cefe28b_73feadd7",
+      "revId": "cba0351ef6afa26f00730cea3ba5127ce280ca06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b7292a0_1276c6c1",
@@ -76,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dcf73a2_44002d39",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-14T20:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b7292a0_1276c6c1",
+      "range": {
+        "startLine": 200,
+        "startChar": 42,
+        "endLine": 200,
+        "endChar": 48
+      },
+      "revId": "cba0351ef6afa26f00730cea3ba5127ce280ca06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f10a1a2_e6d1a30e",
@@ -89,6 +149,30 @@
       "writtenOn": "2024-11-11T19:15:11Z",
       "side": 1,
       "message": "this should be AL build that we are running CTP tests for; not ctp build",
+      "range": {
+        "startLine": 202,
+        "startChar": 6,
+        "endLine": 202,
+        "endChar": 13
+      },
+      "revId": "cba0351ef6afa26f00730cea3ba5127ce280ca06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ebacbae_8b7994bb",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-14T20:48:27Z",
+      "side": 1,
+      "message": "This is actually the atp build pulled from the atp encoded message.",
+      "parentUuid": "0f10a1a2_e6d1a30e",
       "range": {
         "startLine": 202,
         "startChar": 6,
