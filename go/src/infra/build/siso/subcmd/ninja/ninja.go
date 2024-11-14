@@ -59,6 +59,7 @@ import (
 	"infra/build/siso/reapi/merkletree"
 	"infra/build/siso/toolsupport/cogutil"
 	"infra/build/siso/toolsupport/ninjautil"
+	"infra/build/siso/toolsupport/watchmanutil"
 	"infra/build/siso/ui"
 )
 
@@ -705,6 +706,29 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	if cogfs != nil {
 		ui.Default.PrintLines(ui.SGR(ui.Yellow, fmt.Sprintf("build in cog: %s\n", cogfs.Info())))
 		c.fsopt.CogFS = cogfs
+	}
+
+	switch fsmonitor := os.Getenv("SISO_FSMONITOR"); fsmonitor {
+	case "watchman":
+		fsm, err := watchmanutil.New(ctx, execRoot)
+		if err != nil {
+			clog.Warningf(ctx, "failed to initialize watchman: %v", err)
+			ui.Default.PrintLines(ui.SGR(ui.BackgroundRed, fmt.Sprintf("SISO_FSMONITOR=watchman: failed %v\n", err)))
+		} else {
+			ui.Default.PrintLines(ui.SGR(ui.Yellow, fmt.Sprintf("use watchman as fsmonitor: %s\n", fsm.Version())))
+			c.fsopt.FSMonitor = fsm
+			defer func() {
+				err := fsm.Close(ctx)
+				if err != nil {
+					clog.Warningf(ctx, "close watchman: %v", err)
+				}
+			}()
+		}
+
+	case "":
+		// no fsmonitor.
+	default:
+		fmt.Fprintln(os.Stderr, ui.SGR(ui.BackgroundRed, fmt.Sprintf("unknown SISO_FSMONITOR=%q", fsmonitor)))
 	}
 
 	spin.Start("loading fs state")
