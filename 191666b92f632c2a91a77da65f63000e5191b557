@@ -22,6 +22,30 @@
       },
       "revId": "191666b92f632c2a91a77da65f63000e5191b557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916e2e55_c6777c52",
+        "filename": "recipes/recipes/luci_ui_promoter.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-14T00:01:25Z",
+      "side": 1,
+      "message": "`promote.py` should learn to emit JSON output similar to how https://chrome-internal.googlesource.com/infradata/gae/+/refs/heads/main/scripts/roll_tarballs.py does it. Then the recipe can use do_roll(...), call `promote.py`, read the JSON output and use it to populate https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipe_modules/cloudbuildhelper/api.py;l\u003d60?q\u003ddo_roll\u0026ss\u003dchromium\n\nI can add JSON output to promote.py if you want.",
+      "parentUuid": "0ab7e0af_b2009039",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "revId": "191666b92f632c2a91a77da65f63000e5191b557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
