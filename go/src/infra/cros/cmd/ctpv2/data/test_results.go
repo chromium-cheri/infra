@@ -68,11 +68,17 @@ func (t *TestResults) GetFailureErr() error {
 
 	// Handle autotest results
 	if t.Results.GetAutotestResults() != nil {
+
 		testResults, ok := t.Results.GetAutotestResults()["original_test"]
 		if !ok {
 			// the test results from trv2 should be here, if not,
 			// something else failed before test execution. so fail.
 			return fmt.Errorf("no test result found")
+		}
+
+		// Incomplete == err.
+		if testResults.GetIncomplete() {
+			return fmt.Errorf("test(s) incomplete")
 		}
 
 		for _, testCase := range testResults.GetTestCases() {
