@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88382f06_01701ebd",
+        "filename": "recipes/recipes/luci_ui_promoter.expected/basic.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-14T21:58:15Z",
+      "side": 1,
+      "message": "need to mock the exit code of this command in the test to get coverage for the rest of the process. This ends as if there were no files changed. See e.g. https://chromium.googlesource.com/infra/infra/+/refs/heads/main/recipes/recipes/gae_tarball_uploader.py#474",
+      "range": {
+        "startLine": 669,
+        "startChar": 4,
+        "endLine": 669,
+        "endChar": 22
+      },
+      "revId": "509530b47fab4560ac2ca84c66b5874805979026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
