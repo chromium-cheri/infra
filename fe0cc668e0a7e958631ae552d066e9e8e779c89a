@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aee6cfd_37f50978",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-14T06:39:46Z",
+      "side": 1,
+      "message": "It\u0027s provably a bad idea. But what about specifying the watchman path like `SISO_FSMONITOR\u003d/path/to/watchman`? or `SISO_WATCHMAN_PATH`.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "fe0cc668e0a7e958631ae552d066e9e8e779c89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74047ce3_1d2f53f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-14T06:39:46Z",
+      "side": 1,
+      "message": "Probably, autoninja can check if watchman already monitors this directory.\nIf not, autoninja can start watching it. \ne.g.\n```\n\u003e watchman watch-list\n{\n    \"version\": \"2024.11.11.00\",\n    \"roots\": [\n        \"/paht/to/chromium/src\"\n    ]\n}\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 44
+      },
+      "revId": "fe0cc668e0a7e958631ae552d066e9e8e779c89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99011342_5476cd1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-14T06:39:46Z",
+      "side": 1,
+      "message": "nit: what about `SISO_EXPERIMENTS\u003dwatchman`?",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 42
+      },
+      "revId": "fe0cc668e0a7e958631ae552d066e9e8e779c89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "279976bf_a427f8dc",
+        "filename": "go/src/infra/build/siso/toolsupport/watchmanutil/watchman.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-14T06:39:46Z",
+      "side": 1,
+      "message": "It\u0027s better to record how long it took?",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 100
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a033e30c_55d4ee8b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/watchmanutil/watchman.go",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "\tstart :\u003d time.Now()\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/watchmanutil/watchman.go",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "\tclog.Infof(ctx, \"watchman since %s-\u003e%s %d files took %s\", w.clock.Clock, w.since.Clock, len(w.since.Files), time.Since(start))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fe0cc668e0a7e958631ae552d066e9e8e779c89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
