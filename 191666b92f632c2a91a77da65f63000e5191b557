@@ -46,6 +46,30 @@
       },
       "revId": "191666b92f632c2a91a77da65f63000e5191b557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2edfb9c1_de0cfb65",
+        "filename": "recipes/recipes/luci_ui_promoter.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-14T10:12:14Z",
+      "side": 1,
+      "message": "Did not understand all the intricacies when I made this CL. Thought it was just a simple `git cl upload` call.\n\nHere\u0027s the CL to make promote.py output JSON.\nhttps://crrev.com/i/7826108\n\nWill update this CL to use do_roll later.",
+      "parentUuid": "916e2e55_c6777c52",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "revId": "191666b92f632c2a91a77da65f63000e5191b557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
