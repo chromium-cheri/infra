@@ -96,3 +96,14 @@ func (lc *LayeredCache) Source(ctx context.Context, d digest.Digest, f string) d
 	}
 	return lc.caches[len(lc.caches)-1].Source(ctx, d, f)
 }
+
+// LocalCache returns the cache without any remote layers.
+func (lc *LayeredCache) LocalCache() *LayeredCache {
+	c := NewLayeredCache()
+	for _, cache := range lc.caches {
+		if local, ok := cache.(*LocalCache); ok {
+			c.AddLayer(local)
+		}
+	}
+	return c
+}

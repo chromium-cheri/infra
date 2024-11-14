@@ -93,4 +93,8 @@ func TestLayeredCache(t *testing.T) {
 			t.Errorf("io.ReadAll(Source(%v).Open()) = %v, want %v", tc, gotContent, tc)
 		}
 	}
+
+	if !cache.LocalCache().HasContent(ctx, makeDigest(Both)) {
+		t.Errorf("LocalLayers().HasContent(Both) = false, want true")
+	}
 }
