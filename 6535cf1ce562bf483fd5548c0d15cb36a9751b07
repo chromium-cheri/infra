@@ -64,6 +64,30 @@
       },
       "revId": "6535cf1ce562bf483fd5548c0d15cb36a9751b07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71d828e_662c091d",
+        "filename": "go/src/infra/build/siso/toolsupport/watchmanutil/watchman.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-14T07:43:55Z",
+      "side": 1,
+      "message": "should not ignore files in `.gitignore`, which is not managed by git, but may be used in build.\n\nI think we don\u0027t need to exclude file in `watchman since`?",
+      "parentUuid": "4c2f43e7_364fb7e7",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 93
+      },
+      "revId": "6535cf1ce562bf483fd5548c0d15cb36a9751b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
