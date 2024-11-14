@@ -150,6 +150,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "121ee5d2_0c904163",
+        "filename": "go/src/infra/cmd/shivas/integration_test/add_rack_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-11-14T17:40:04Z",
+      "side": 1,
+      "message": "Okay. Can you add this to the design doc, listing all the tests you want to migrate. So that we can track this somewhere.",
+      "parentUuid": "49d67c5d_355429d6",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "29eb8a878e08419715eff49276d19c90fa451ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "697a6d03_f7c0f831",
         "filename": "go/src/infra/cmd/shivas/site/site.go",
         "patchSetId": 3
@@ -280,6 +304,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13b25565_abd22c57",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-11-14T17:40:04Z",
+      "side": 1,
+      "message": "What happens if the input is `-ufs-address ufs.api.cr.dev`?",
+      "parentUuid": "44bb284e_8e26181e",
+      "range": {
+        "startLine": 156,
+        "startChar": 44,
+        "endLine": 156,
+        "endChar": 46
+      },
+      "revId": "29eb8a878e08419715eff49276d19c90fa451ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cf02508_56211b8d",
         "filename": "go/src/infra/unifiedfleet/Makefile",
         "patchSetId": 3
@@ -315,6 +363,30 @@
       "side": 1,
       "message": "These integration tests will run anyway before we land the changes, and, in my experience, shivas changes are very likely to affect UFS functionality and vice versa. Running both at the same time is just logical.",
       "parentUuid": "9cf02508_56211b8d",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "29eb8a878e08419715eff49276d19c90fa451ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48af7186_75ef8a8a",
+        "filename": "go/src/infra/unifiedfleet/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-11-14T17:40:04Z",
+      "side": 1,
+      "message": "Yeah, but not all ufs changes need shivas tests. We should not be forcing the users to run them. They should be able to do this when they can",
+      "parentUuid": "58b751e3_9a3c65e5",
       "range": {
         "startLine": 43,
         "startChar": 0,
