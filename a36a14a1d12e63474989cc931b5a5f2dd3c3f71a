@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981a265d_98a959c4",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-14T23:38:33Z",
+      "side": 1,
+      "message": "add sk.IsALRun as well",
+      "range": {
+        "startLine": 158,
+        "startChar": 7,
+        "endLine": 158,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "79ab88ca_a75cda06",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_cmd.go",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO (b/324344588): remove this when partner-run is fully rolled in.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a36a14a1d12e63474989cc931b5a5f2dd3c3f71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
