@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "199c86ce_afef7c22",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1533163
+      },
+      "writtenOn": "2024-11-14T19:07:49Z",
+      "side": 1,
+      "message": "I had removed ServodDockerImagePath in the original CL.\nPlease remove it from here as well.",
+      "fixSuggestions": [
+        {
+          "fixId": "384cfec3_f37b62fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver.go",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a39a9534a6d12d097024af9b98ba6ce3aa94f211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48d31cef_c0477dcf",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1533163
+      },
+      "writtenOn": "2024-11-14T19:07:49Z",
+      "side": 1,
+      "message": "in CROS repo we are passing nil instead of container.StopOptions.\n\n\n\tif err :\u003d s.dockerClient.ContainerStop(ctx, servodDockerContainerName, nil); err !\u003d nil {",
+      "fixSuggestions": [
+        {
+          "fixId": "5bb498b2_8e476ba3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d s.dockerClient.ContainerStop(ctx, servodDockerContainerName, nil); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a39a9534a6d12d097024af9b98ba6ce3aa94f211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a514c1_aacbfd05",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1533163
+      },
+      "writtenOn": "2024-11-14T19:07:49Z",
+      "side": 1,
+      "message": "Can you run go test once on this file?",
+      "fixSuggestions": [
+        {
+          "fixId": "7d27a578_0b9c4e55",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli_test.go",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "\t\"github.com/golang/mock/gomock\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli_test.go",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli_test.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a39a9534a6d12d097024af9b98ba6ce3aa94f211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47991618_d6aa3e6c",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1533163
+      },
+      "writtenOn": "2024-11-14T19:07:49Z",
+      "side": 1,
+      "message": "Can you run go test once on this file?",
+      "revId": "a39a9534a6d12d097024af9b98ba6ce3aa94f211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
