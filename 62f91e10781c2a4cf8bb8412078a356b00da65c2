@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a906d73_15834a63",
+        "filename": "recipes/recipes/luci_ui_promoter.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-14T00:02:49Z",
+      "side": 1,
+      "message": "Somehow I did not realize this is cached even though it\u0027s so obvious.\n\nThere\u0027s no benefit to cache the tarball directory.\nHow do I create a non-cached directory? `api.path.temp_dir`?",
+      "parentUuid": "7b582de3_6638064c",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "62f91e10781c2a4cf8bb8412078a356b00da65c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80efd8c5_c9600b5c",
         "filename": "recipes/recipes/luci_ui_promoter.py",
         "patchSetId": 4
