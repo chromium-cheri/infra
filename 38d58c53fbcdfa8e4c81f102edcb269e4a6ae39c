@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf53587b_02f3efb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-15T05:52:18Z",
+      "side": 1,
+      "message": "LGTM with some nits / minor comments \n\nOne general note that we\u0027re still finalizing our high level approach for sorting / filtering in b/378758467, but I think there\u0027s no need to block this CL on that. \n\nMaybe we could even use this code to do tests on how long sort operations take in the backend layer if we want.",
+      "revId": "38d58c53fbcdfa8e4c81f102edcb269e4a6ae39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d539c074_7b8c9cc9",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-15T05:52:18Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "38d58c53fbcdfa8e4c81f102edcb269e4a6ae39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04db300f_97ab265c",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/sorting/sorting.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-15T05:52:18Z",
+      "side": 1,
+      "message": "I think we should decide on what prefix we want to use for labels in the Fleet Console - In a recent CL by @pietroscutta, we used just \"labels\" which I lean towards since \"schedulable_labels\" is kind of long, and these strings will be user-facing (ie: in the URL, etc) \n\nI don\u0027t think we have any other label concepts we need to disambiguate besides labels used for scheduling, so we if we wanted to keep things consistent, maybe we could rename the proto field too.",
+      "range": {
+        "startLine": 32,
+        "startChar": 30,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e99e8243_ee0d862a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/sorting/sorting.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "\tregex :\u003d regexp.MustCompile(`labels\\.(.*)`)\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/sorting/sorting.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tvalue, exists :\u003d d.DeviceSpec.Labels[labelName]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38d58c53fbcdfa8e4c81f102edcb269e4a6ae39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
