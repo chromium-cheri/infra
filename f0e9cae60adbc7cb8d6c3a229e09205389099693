@@ -3,6 +3,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7a43b76_be43255d",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-11-15T05:01:42Z",
+      "side": 1,
+      "message": "\u003e SA9003: empty branch\n\nPlease fix.",
+      "parentUuid": "55aa0abc_13df63a7",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 0
+      },
+      "revId": "f0e9cae60adbc7cb8d6c3a229e09205389099693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a122ed7_409d41c8",
+        "filename": "go/src/infra/build/siso/reapi/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-11-15T05:01:42Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix build/siso/reapi` to fix this.\n\nPlease fix.",
+      "parentUuid": "d7a4f726_74a42f37",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "f0e9cae60adbc7cb8d6c3a229e09205389099693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b335cb03_ba47a48f",
         "filename": "go/src/infra/build/siso/reapi/cas.go",
         "patchSetId": 3
