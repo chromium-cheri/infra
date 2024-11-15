@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 
+	malletCmdlib "infra/cmd/mallet/internal/cmd/cmdlib"
 	"infra/cmd/mallet/internal/site"
 	"infra/cmdsupport/cmdlib"
 	"infra/libs/fleet/device"
@@ -25,6 +26,7 @@ import (
 	"infra/libs/skylab/common/heuristics"
 	"infra/libs/skylab/swarming"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // Recovery subcommand: recover the devices.
@@ -45,6 +47,7 @@ var Recovery = &subcommands.Command{
 		c.Flags.BoolVar(&c.updateUFS, "update-ufs", false, "Update result to UFS. By default no.")
 		c.Flags.BoolVar(&c.latest, "latest", false, "Use latest version of CIPD when scheduling. By default no.")
 		c.Flags.StringVar(&c.adminSession, "admin-session", "", "Admin session used to group created tasks. By default generated.")
+		c.Flags.StringVar(&c.partnerBucket, "bucket", "", "Partner buildbucket bucket to use.")
 		return c
 	},
 }
@@ -54,15 +57,16 @@ type recoveryRun struct {
 	authFlags authcli.Flags
 	envFlags  site.EnvFlags
 
-	onlyVerify   bool
-	noStepper    bool
-	useCsa       bool
-	configFile   string
-	deployTask   bool
-	updateUFS    bool
-	latest       bool
-	adminSession string
-	disableCft   bool
+	onlyVerify    bool
+	noStepper     bool
+	useCsa        bool
+	configFile    string
+	deployTask    bool
+	updateUFS     bool
+	latest        bool
+	adminSession  string
+	disableCft    bool
+	partnerBucket string
 }
 
 func (c *recoveryRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -75,6 +79,15 @@ func (c *recoveryRun) Run(a subcommands.Application, args []string, env subcomma
 
 func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	ctx := cli.GetContext(a, c, env)
+	// Custom bucket is provided for partner context.
+	// This will also update builder and namespace
+	var builder, namespace string
+	if c.partnerBucket != "" {
+		builder = "repair"
+		namespace = ufsUtil.OSPartnerNamespace
+		ctx = malletCmdlib.SetupContext(ctx, namespace)
+	}
+
 	hc, err := buildbucket.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
 		return errors.Annotate(err, "recovery run").Err()
@@ -135,22 +148,26 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 		if err != nil {
 			return errors.Annotate(err, "initializing Scheduke client").Err()
 		}
+
 		url, _, err := buildbucket.CreateTask(
 			ctx,
 			bc,
 			sc,
 			v,
 			&buildbucket.Params{
-				UnitName:         unit,
-				TaskName:         task,
-				EnableRecovery:   !c.onlyVerify,
-				AdminService:     csaAddr,
-				InventoryService: e.UFSService,
-				UpdateInventory:  c.updateUFS,
-				NoStepper:        c.noStepper,
-				NoMetrics:        false,
-				Configuration:    configuration,
-				DisableCft:       c.disableCft,
+				UnitName:           unit,
+				TaskName:           task,
+				BuilderBucket:      c.partnerBucket,
+				BuilderName:        builder,
+				EnableRecovery:     !c.onlyVerify,
+				AdminService:       csaAddr,
+				InventoryService:   e.UFSService,
+				InventoryNamespace: namespace,
+				UpdateInventory:    c.updateUFS,
+				NoStepper:          c.noStepper,
+				NoMetrics:          false,
+				Configuration:      configuration,
+				DisableCft:         c.disableCft,
 				ExtraTags: []string{
 					sessionTag,
 					fmt.Sprintf("task:%s", task),
