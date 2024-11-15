@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7b30af24_3e518d3d",
+        "filename": "go/src/infra/build/siso/hashfs/fsmonitor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-15T02:39:34Z",
+      "side": 1,
+      "message": "Actually, it returns token of the current time?",
+      "parentUuid": "68379fb0_f9a40cd4",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 6
+      },
+      "revId": "59d4332d2faeec8b3121d010dceb088546838674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c29e2cdd_fa2286da",
         "filename": "go/src/infra/build/siso/toolsupport/watchmanutil/watchman.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-15T02:37:19Z",
       "side": 1,
       "message": "Am I understanding this right? watchman doesn\u0027t have required granularity here so it\u0027s only useful as a faster check for not modified since last build?",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 26
+      },
+      "revId": "59d4332d2faeec8b3121d010dceb088546838674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59c8053_7ece198f",
+        "filename": "go/src/infra/build/siso/toolsupport/watchmanutil/watchman.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-15T02:39:34Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "c29e2cdd_fa2286da",
       "range": {
         "startLine": 228,
         "startChar": 0,
