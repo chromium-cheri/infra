@@ -40,6 +40,30 @@
       ],
       "revId": "a4c41a50004edf7eed3a237e616bfdae78a7e00e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f8cce50_4f3873a7",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-11-15T21:58:06Z",
+      "side": 1,
+      "message": "No, this is the general environment of the entire test_runner build, not specifically just android. It would be usable by Android and any other container that needs it.",
+      "parentUuid": "dc7832b6_476f3eba",
+      "range": {
+        "startLine": 409,
+        "startChar": 50,
+        "endLine": 409,
+        "endChar": 53
+      },
+      "revId": "a4c41a50004edf7eed3a237e616bfdae78a7e00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
