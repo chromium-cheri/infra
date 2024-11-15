@@ -215,7 +215,22 @@ func (re *RemoteExec) processResult(ctx context.Context, action digest.Digest, c
 		return cmdErr
 	}
 	// update output file only step succeeded.
-	return cmd.RecordOutputs(ctx, cmd.HashFS.DataSource(), now)
+
+	entries, additionalEntries, err := cmd.RecordOutputs(ctx, cmd.HashFS.DataSource(), now)
+	if err != nil {
+		return err
+	}
+
+	if cmd.Pure && !cmd.DoNotCache {
+		store := digest.NewStore()
+		for _, entry := range append(entries, additionalEntries...) {
+			store.Set(entry.Data)
+		}
+		if _, err := re.client.CacheStore().SetAllContent(ctx, store); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // share it with localexec?
