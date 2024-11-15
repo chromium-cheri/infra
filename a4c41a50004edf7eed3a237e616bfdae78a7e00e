@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc7832b6_476f3eba",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-15T00:18:47Z",
+      "side": 1,
+      "message": "can we name this as android_env or atp_env? Just to indicate that this is for android",
+      "range": {
+        "startLine": 409,
+        "startChar": 50,
+        "endLine": 409,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f1bcb83c_79a72fb5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+              "range": {
+                "startLine": 409,
+                "startChar": 0,
+                "endLine": 410,
+                "endChar": 0
+              },
+              "replacement": "\t\tcommon.LogWarningIfErr(ctx, sk.Injectables.Set(\"android_env\", \"ENV_\"+env))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a4c41a50004edf7eed3a237e616bfdae78a7e00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
