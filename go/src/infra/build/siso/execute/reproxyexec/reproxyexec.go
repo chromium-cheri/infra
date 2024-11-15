@@ -406,7 +406,8 @@ func processResponse(ctx context.Context, cmd *execute.Cmd, response *ppb.RunRes
 	updatedTime := time.Now()
 	if remoteSuccess {
 		ds := &reproxyOutputsDataSource{execRoot: cmd.ExecRoot, osfs: cmd.HashFS.OS}
-		return cmd.RecordOutputs(ctx, ds, updatedTime)
+		_, _, err := cmd.RecordOutputs(ctx, ds, updatedTime)
+		return err
 	}
 	return cmd.RecordOutputsFromLocal(ctx, updatedTime)
 }

@@ -760,21 +760,21 @@ func (c *Cmd) RecordPreOutputs(ctx context.Context) {
 }
 
 // RecordOutputs records cmd's outputs from action result in hashfs.
-func (c *Cmd) RecordOutputs(ctx context.Context, ds hashfs.DataSource, now time.Time) error {
+func (c *Cmd) RecordOutputs(ctx context.Context, ds hashfs.DataSource, now time.Time) ([]merkletree.Entry, []merkletree.Entry, error) {
 	entries, additionalEntries := c.entriesFromResult(ctx, ds, c.actionResult)
 	clog.Infof(ctx, "output entries %d+%d", len(entries), len(additionalEntries))
 	err := hashfsUpdate(ctx, c.HashFS, c.ExecRoot, entries, now, c.CmdHash, c.actionDigest)
 	if err != nil {
-		return fmt.Errorf("failed to update hashfs from remote: %w", err)
+		return nil, nil, fmt.Errorf("failed to update hashfs from remote: %w", err)
 	}
 	if len(additionalEntries) == 0 {
-		return nil
+		return entries, additionalEntries, nil
 	}
 	err = hashfsUpdate(ctx, c.HashFS, c.ExecRoot, additionalEntries, now, nil, c.actionDigest)
 	if err != nil {
-		return fmt.Errorf("failed to update hashfs from remote[additional]: %w", err)
+		return nil, nil, fmt.Errorf("failed to update hashfs from remote[additional]: %w", err)
 	}
-	return nil
+	return entries, additionalEntries, nil
 }
 
 func retrieveLocalOutputEntries(ctx context.Context, hfs *hashfs.HashFS, root string, inputs []string) []hashfs.UpdateEntry {
