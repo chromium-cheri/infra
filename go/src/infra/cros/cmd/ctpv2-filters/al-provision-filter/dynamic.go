@@ -52,7 +52,22 @@ func modifyProvisionRequest(req *api.InternalTestplan, updater *ALProvisionReque
 	provisionContainerBuilder := dynamic_builders.NewContainerBuilder(
 		taskID.Id, common.CrosProvision, updater.ProvisionPath,
 		"/tmp/provisionservice", "foil-provision server -port 0")
+	// Add partner account_id info to the dynamic deps
 
+	// dynamicDeps := []*api.DynamicDep{
+	// 	{
+	// 		Key:   "installRequest.partnerMetadata.accountId",
+	// 		Value: "account-id",
+	// 	},
+	// 	{
+	// 		Key:   "installRequest.partnerMetadata.partnerGcsBucket",
+	// 		Value: "partner-gcs-bucket",
+	// 	},
+	// }
+	provisionContainerBuilder.DynamicDeps = append(provisionContainerBuilder.DynamicDeps, &api.DynamicDep{
+		Key:   "installRequest.partnerMetadata.accountId",
+		Value: "account-id",
+	})
 	containers := []*api.ContainerRequest{}
 	servodContainer := servodContainerBuilder.Build()
 	servodContainer.Network = "adb-network"
@@ -168,14 +183,23 @@ func buildGetReq(board string, branch string) androidapi.BuildGetRequest {
 }
 
 func getBranch(su *api.SchedulingUnit, log *log.Logger) string {
+	gcsBucket := getChromeosBuildGcsBucket(su, log)
+	if gcsBucket != common_builders.DefaultChromeosBuildGcsBucket {
+		return PDKBranch
+	}
+	return DefaultBranch
+}
+
+func getChromeosBuildGcsBucket(su *api.SchedulingUnit, log *log.Logger) string {
 	kvs := su.GetPrimaryTarget().GetSwReq().GetKeyValues()
 	if kvs == nil {
 		log.Printf("KeyValues found nil")
 	}
 	for _, kv := range kvs {
-		if kv.Key == common_builders.ChromeosBuildGcsBucket && kv.Value != common_builders.DefaultChromeosBuildGcsBucket {
-			return PDKBranch
+		if kv.Key == common_builders.ChromeosBuildGcsBucket {
+			return kv.Value
 		}
 	}
-	return DefaultBranch
+	// return default bucket name if no key found
+	return common_builders.DefaultChromeosBuildGcsBucket
 }
