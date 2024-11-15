@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0f993e_e16ca9d9",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-15T10:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d539c074_7b8c9cc9",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "38d58c53fbcdfa8e4c81f102edcb269e4a6ae39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04db300f_97ab265c",
@@ -88,6 +112,30 @@
           ]
         }
       ],
+      "revId": "38d58c53fbcdfa8e4c81f102edcb269e4a6ae39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389789ca_073232da",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/sorting/sorting.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-15T10:25:02Z",
+      "side": 1,
+      "message": "fully agreed, the \"schedulable\" part seemed confusing to me too",
+      "parentUuid": "04db300f_97ab265c",
+      "range": {
+        "startLine": 32,
+        "startChar": 30,
+        "endLine": 32,
+        "endChar": 48
+      },
       "revId": "38d58c53fbcdfa8e4c81f102edcb269e4a6ae39c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
