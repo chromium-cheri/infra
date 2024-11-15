@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b335cb03_ba47a48f",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-15T04:50:03Z",
+      "side": 1,
+      "message": "I think it would not be good idea to have local cache in reapi.Client...\n\nbetter to create layeredCache on local cache and reapi?",
+      "revId": "f0e9cae60adbc7cb8d6c3a229e09205389099693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
