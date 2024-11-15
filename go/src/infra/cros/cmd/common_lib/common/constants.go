@@ -67,6 +67,7 @@ const (
 	CTPBucketShadow                        = "testplatform.shadow"
 	AndroidBuildPrefix                     = "android-build/build_explorer/artifacts_list/"
 	AndroidBuildPathFormat                 = AndroidBuildPrefix + "%s/%s/%s-ota-%s.zip"
+	AncestorsPropName                      = "ancestor_buildbucket_ids"
 	// SourceMetadataPath is the path in the build output directory that
 	// details the code sources compiled into the build. The path is
 	// specified relative to the root of the build output directory.
