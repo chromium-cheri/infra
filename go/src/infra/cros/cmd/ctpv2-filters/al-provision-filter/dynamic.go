@@ -72,6 +72,35 @@ func modifyProvisionRequest(req *api.InternalTestplan, updater *ALProvisionReque
 		log.Printf("Error while adding modification to provision request, %s", err)
 	}
 
+	// Update partner account ID information
+	err = generator.AddModification(
+		&api.DynamicDep{
+			Key:   "installRequest.partnerMetadata.accountId",
+			Value: "account-id",
+		},
+		map[string]string{
+			"provision.dynamicDeps": "",
+		},
+	)
+
+	if err != nil {
+		log.Printf("Error while adding modification to provision request, %s", err)
+	}
+
+	// Update partner GCS bucket information
+	err = generator.AddModification(
+		&api.DynamicDep{
+			Key:   "installRequest.partnerMetadata.partnerGcsBucket",
+			Value: "partner-gcs-bucket",
+		},
+		map[string]string{
+			"provision.dynamicDeps": "",
+		},
+	)
+	if err != nil {
+		log.Printf("Error while adding modification to provision request, %s", err)
+	}
+
 	err = dynamic_updates.AppendUserDefinedDynamicUpdates(&req.SuiteInfo.SuiteMetadata.DynamicUpdates, generator.Generate)
 	if err != nil {
 		log.Printf("Error while modifying provision request, %s", err)
@@ -168,14 +197,23 @@ func buildGetReq(board string, branch string) androidapi.BuildGetRequest {
 }
 
 func getBranch(su *api.SchedulingUnit, log *log.Logger) string {
+	gcsBucket := getChromeosBuildGcsBucket(su, log)
+	if gcsBucket != common_builders.DefaultChromeosBuildGcsBucket {
+		return PDKBranch
+	}
+	return DefaultBranch
+}
+
+func getChromeosBuildGcsBucket(su *api.SchedulingUnit, log *log.Logger) string {
 	kvs := su.GetPrimaryTarget().GetSwReq().GetKeyValues()
 	if kvs == nil {
 		log.Printf("KeyValues found nil")
 	}
 	for _, kv := range kvs {
-		if kv.Key == common_builders.ChromeosBuildGcsBucket && kv.Value != common_builders.DefaultChromeosBuildGcsBucket {
-			return PDKBranch
+		if kv.Key == common_builders.ChromeosBuildGcsBucket {
+			return kv.Value
 		}
 	}
-	return DefaultBranch
+	// return default bucket name if no key found
+	return common_builders.DefaultChromeosBuildGcsBucket
 }
