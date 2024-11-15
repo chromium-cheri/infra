@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715d9a7d_16e119f1",
+        "filename": "go/src/infra/build/siso/execute/remoteexec/remoteexec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-11-15T03:40:15Z",
+      "side": 1,
+      "message": "This uploads them to both the local and remote caches. Should I removing another attempt to upload them elsewhere in the remote execution step?",
+      "revId": "2a1576a364eba19feec9261e2eddf20ea85607be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
