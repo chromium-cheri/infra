@@ -808,6 +808,9 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 			clog.Errorf(ctx, "close hashfs: %v", err)
 		}
 	}()
+	if err := hashFS.LoadErr(); err != nil {
+		fmt.Fprintf(os.Stderr, ui.SGR(ui.BackgroundRed, fmt.Sprintf("unable to incremental build as fs state is corrupted: %v\n", err)))
+	}
 
 	_, err = os.Stat(failedTargetsFile)
 	lastFailed := err == nil
