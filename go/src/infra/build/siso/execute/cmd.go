@@ -21,6 +21,7 @@ import (
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
 	log "github.com/golang/glog"
 	"google.golang.org/protobuf/types/known/durationpb"
+	"infra/build/siso/build/cachestore"
 
 	"infra/build/siso/hashfs"
 	"infra/build/siso/o11y/clog"
@@ -230,6 +231,9 @@ type Cmd struct {
 	remoteFallbackError error
 
 	outputResult string
+
+	// Where to cache the results of the command.
+	cache *cachestore.CacheStore
 }
 
 // String returns an ID of the cmd.
@@ -760,21 +764,21 @@ func (c *Cmd) RecordPreOutputs(ctx context.Context) {
 }
 
 // RecordOutputs records cmd's outputs from action result in hashfs.
-func (c *Cmd) RecordOutputs(ctx context.Context, ds hashfs.DataSource, now time.Time) error {
+func (c *Cmd) RecordOutputs(ctx context.Context, ds hashfs.DataSource, now time.Time) ([]merkletree.Entry, error) {
 	entries, additionalEntries := c.entriesFromResult(ctx, ds, c.actionResult)
 	clog.Infof(ctx, "output entries %d+%d", len(entries), len(additionalEntries))
 	err := hashfsUpdate(ctx, c.HashFS, c.ExecRoot, entries, now, c.CmdHash, c.actionDigest)
 	if err != nil {
-		return fmt.Errorf("failed to update hashfs from remote: %w", err)
+		return nil, fmt.Errorf("failed to update hashfs from remote: %w", err)
 	}
 	if len(additionalEntries) == 0 {
-		return nil
+		return entries, nil
 	}
 	err = hashfsUpdate(ctx, c.HashFS, c.ExecRoot, additionalEntries, now, nil, c.actionDigest)
 	if err != nil {
-		return fmt.Errorf("failed to update hashfs from remote[additional]: %w", err)
+		return nil, fmt.Errorf("failed to update hashfs from remote[additional]: %w", err)
 	}
-	return nil
+	return append(entries, additionalEntries...), nil
 }
 
 func retrieveLocalOutputEntries(ctx context.Context, hfs *hashfs.HashFS, root string, inputs []string) []hashfs.UpdateEntry {
