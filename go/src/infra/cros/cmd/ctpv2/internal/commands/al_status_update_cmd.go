@@ -231,7 +231,7 @@ func updateAllNodes(ctx context.Context, service *androidapi.Service, head *andr
 		fmt.Printf("WU %s-%s set as %s, not all children passed", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
 		head.GetWorkUnit().DebugInfo = &androidbuildinternal.DebugInfo{
 			ErrorCode:    1,
-			ErrorMessage: "Not all children WUs passed",
+			ErrorMessage: "Not all children work units passed",
 			ErrorName:    "Failed Children",
 		}
 		fmt.Printf("WU %s-%s completed testing in %s status", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
