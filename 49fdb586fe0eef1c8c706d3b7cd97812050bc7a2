@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c822935c_e5c87442",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-11-15T02:09:43Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027m no longer doing this, but I will still need this change in order to make `RemoteExec.run` cache the outputs.",
+      "parentUuid": "d5f04baa_9fa6527f",
+      "revId": "49fdb586fe0eef1c8c706d3b7cd97812050bc7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cdbb837_f7421931",
