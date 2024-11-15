@@ -16,6 +16,51 @@
       "message": "we need confirmation before we set the crystalball property for all invcoation",
       "revId": "e2b70207cdfabdb2320ae7afc0d34236136964ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5233e895_4ae5c509",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1518298
+      },
+      "writtenOn": "2024-11-15T23:53:44Z",
+      "side": 1,
+      "message": "Is this setting it for ALL invocations? this should only set for invocations where this is specified in their ATP configs.",
+      "fixSuggestions": [
+        {
+          "fixId": "b3aeec8c_1ca63675",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+              "range": {
+                "startLine": 269,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "\tprops :\u003d []*androidbuildinternal.Property{}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+              "range": {
+                "startLine": 289,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "\n\t// Enable crystalball ingestion.\n\t// TODO(srinivashegde): Get this from ATP config.\n\tcrystalballIngestProp :\u003d \u0026androidbuildinternal.Property{\n\t\tName:  \"crystalball_ingest\",\n\t\tValue: \"yes\",\n\t}\n\tprops \u003d append(props, crystalballIngestProp)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e2b70207cdfabdb2320ae7afc0d34236136964ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
