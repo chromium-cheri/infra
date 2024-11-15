@@ -48,6 +48,112 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b06cdf4_be217ef5",
+        "filename": "go/src/infra/build/siso/hashfs/fsmonitor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-15T02:51:48Z",
+      "side": 1,
+      "message": "Maybe `ClockToken` better name?",
+      "parentUuid": "7b30af24_3e518d3d",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 6
+      },
+      "revId": "59d4332d2faeec8b3121d010dceb088546838674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4532f7f9_cba1a09c",
+        "filename": "go/src/infra/build/siso/hashfs/proto/state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-15T02:51:48Z",
+      "side": 1,
+      "message": "nit: when Siso supports other fsmonitor implementaions, it will need to be updated to distinguish watchman and others. So, you can leave a comment here.",
+      "range": {
+        "startLine": 39,
+        "startChar": 28,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5639d942_93fbe29f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/proto/state.proto",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "  // last checked token for fsmonitor (e.g., watchman)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "59d4332d2faeec8b3121d010dceb088546838674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e250861_72149116",
+        "filename": "go/src/infra/build/siso/toolsupport/watchmanutil/watchman.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-15T02:51:48Z",
+      "side": 1,
+      "message": "What\u0027s wrong with just returning `FIleInfoer` without waiting 200ms?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eac0dbf0_fc2aa1f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/watchmanutil/watchman.go",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "59d4332d2faeec8b3121d010dceb088546838674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c29e2cdd_fa2286da",
