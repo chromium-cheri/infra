@@ -1,0 +1,179 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "677650fe_820edac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-18T17:51:05Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "e70375bc25a0dc62c6e2259eb88fbe68b59153f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9088ddb4_3f1bed06",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-18T17:51:05Z",
+      "side": 1,
+      "message": "please use set from https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/recovery/namespace/namespace.go;l\u003d17",
+      "fixSuggestions": [
+        {
+          "fixId": "68544993_8b1e0829",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "\t\"infra/cmd/mallet/internal/cmd/cmdlib\"\n"
+            },
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\t\"infra/cros/recovery/namespace/namespace\"\n"
+            },
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "\tctx \u003d namespace.Set(ctx, namespace)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e70375bc25a0dc62c6e2259eb88fbe68b59153f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23cc1f0e_4eb41869",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-18T17:51:05Z",
+      "side": 1,
+      "message": "nits: if we use default value then we do not need wrap and use method directly.",
+      "fixSuggestions": [
+        {
+          "fixId": "6c607420_0f7e3484",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "\tnamespace :\u003d c.envFlags.Namespace()\n"
+            },
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 195,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e70375bc25a0dc62c6e2259eb88fbe68b59153f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65a986d_d88212c1",
+        "filename": "go/src/infra/cmd/mallet/internal/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-18T17:51:05Z",
+      "side": 1,
+      "message": "please use ufsUtil.OSNamespace as default.",
+      "range": {
+        "startLine": 119,
+        "startChar": 41,
+        "endLine": 119,
+        "endChar": 43
+      },
+      "revId": "e70375bc25a0dc62c6e2259eb88fbe68b59153f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d630f3_7fa50241",
+        "filename": "go/src/infra/cmd/mallet/internal/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-18T17:51:05Z",
+      "side": 1,
+      "message": "nits: not sure we need this check as that is debug tool with extra abilities and we can use it for experimental namespaces.",
+      "fixSuggestions": [
+        {
+          "fixId": "7ca83ea2_4504d4f1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mallet/internal/site/site.go",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e70375bc25a0dc62c6e2259eb88fbe68b59153f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
