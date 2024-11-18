@@ -73,6 +73,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8186916e_97909a09",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2024-11-18T19:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9088ddb4_3f1bed06",
+      "revId": "e70375bc25a0dc62c6e2259eb88fbe68b59153f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23cc1f0e_4eb41869",
@@ -118,6 +136,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "956aae05_3dcfa6a5",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2024-11-18T19:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23cc1f0e_4eb41869",
+      "revId": "e70375bc25a0dc62c6e2259eb88fbe68b59153f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f65a986d_d88212c1",
@@ -131,6 +167,30 @@
       "writtenOn": "2024-11-18T17:51:05Z",
       "side": 1,
       "message": "please use ufsUtil.OSNamespace as default.",
+      "range": {
+        "startLine": 119,
+        "startChar": 41,
+        "endLine": 119,
+        "endChar": 43
+      },
+      "revId": "e70375bc25a0dc62c6e2259eb88fbe68b59153f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cdcb316_a8c78fad",
+        "filename": "go/src/infra/cmd/mallet/internal/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2024-11-18T19:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f65a986d_d88212c1",
       "range": {
         "startLine": 119,
         "startChar": 41,
@@ -172,6 +232,24 @@
           ]
         }
       ],
+      "revId": "e70375bc25a0dc62c6e2259eb88fbe68b59153f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6852d73_9f5f1080",
+        "filename": "go/src/infra/cmd/mallet/internal/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2024-11-18T19:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77d630f3_7fa50241",
       "revId": "e70375bc25a0dc62c6e2259eb88fbe68b59153f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
