@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dcaa1ed8_e2131771",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-18T22:46:05Z",
+      "side": 1,
+      "message": "updated this and added a unit test. PTAL",
+      "parentUuid": "1e8d1b68_878d950a",
+      "revId": "e2b70207cdfabdb2320ae7afc0d34236136964ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5233e895_4ae5c509",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
         "patchSetId": 3
@@ -95,6 +113,24 @@
       "side": 1,
       "message": "Yes it is. We currently dont have the support of passing data from ATP config to CTP.",
       "parentUuid": "5233e895_4ae5c509",
+      "revId": "e2b70207cdfabdb2320ae7afc0d34236136964ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb2578e_cc193ba7",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-18T22:46:05Z",
+      "side": 1,
+      "message": "moved to looking at execution metadata arg instead.",
+      "parentUuid": "d95503ab_b2ef04ca",
       "revId": "e2b70207cdfabdb2320ae7afc0d34236136964ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
