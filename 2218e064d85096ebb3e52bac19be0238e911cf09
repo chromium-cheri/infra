@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c42c14ab_e4b45af2",
+        "filename": "go/src/infra/appengine/chrome-test-health/internal/coverage/client_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-18T02:56:37Z",
+      "side": 1,
+      "message": "Please add `crbug.com/379569289`.",
+      "range": {
+        "startLine": 823,
+        "startChar": 9,
+        "endLine": 823,
+        "endChar": 13
+      },
+      "revId": "2218e064d85096ebb3e52bac19be0238e911cf09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
