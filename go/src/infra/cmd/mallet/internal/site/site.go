@@ -6,10 +6,14 @@
 package site
 
 import (
+	"errors"
 	"flag"
 	"fmt"
+	"strings"
 
 	"github.com/google/uuid"
+
+	ufsUtil "infra/unifiedfleet/app/util"
 
 	"go.chromium.org/luci/auth"
 	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
@@ -105,12 +109,14 @@ var Dev = Environment{
 
 // EnvFlags controls selection of the environment: either prod (default) or dev.
 type EnvFlags struct {
-	dev bool
+	dev       bool
+	namespace string
 }
 
 // Register sets up the -dev argument.
 func (f *EnvFlags) Register(fl *flag.FlagSet) {
 	fl.BoolVar(&f.dev, "dev", false, "Run in dev environment.")
+	fl.StringVar(&f.namespace, "namespace", "", "Namespace where data resides.")
 }
 
 // Env returns the environment, either dev or prod.
@@ -119,6 +125,21 @@ func (f EnvFlags) Env() Environment {
 		return Dev
 	}
 	return Prod
+}
+
+func (f EnvFlags) Namespace() (string, error) {
+	ns := strings.ToLower(f.namespace)
+
+	if ns == "" {
+		ns = ufsUtil.OSNamespace
+	}
+
+	// This catches a namespace which the local command thinks is valid, but
+	// will be rejected by UFS.
+	if !ufsUtil.IsClientNamespace(ns) {
+		return ns, errors.New(fmt.Sprintf("Namespace %s is invalid. Valid namespaces: [%s]", ns, strings.Join(ufsUtil.ValidClientNamespaceStr(), ", ")))
+	}
+	return ns, nil
 }
 
 // DefaultAuthOptions is an auth.Options struct prefilled with chrome-infra
