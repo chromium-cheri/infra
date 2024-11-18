@@ -33,6 +33,24 @@
       "message": "So this goes from 3.8 to 3.11 -- has this been tested already?",
       "revId": "435b49d558e01f89ffc89189765a4e1d3e750476",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d7c785d_7d6c030a",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-18T23:00:50Z",
+      "side": 1,
+      "message": "It triggered full 3pp rebuilds for everything in tryjobs. So I think they have been tested.",
+      "parentUuid": "4d5fc61a_4799a432",
+      "revId": "435b49d558e01f89ffc89189765a4e1d3e750476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
