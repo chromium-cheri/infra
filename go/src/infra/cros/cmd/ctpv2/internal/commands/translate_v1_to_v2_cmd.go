@@ -328,27 +328,6 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage) (*api.SuiteRequest, er
 	extraBuildType := ""
 	extraBuildTarget := ""
 
-	if testJobMsg.Test != nil {
-		if testJobMsg.Test.Name != "" {
-			suiteName = testJobMsg.Test.Name
-		}
-
-		for _, arg := range testJobMsg.Test.Args {
-			if arg.Key == "tag_include_list" {
-				testCaseTagCriteria.Tags = append(testCaseTagCriteria.Tags, arg.Values...)
-			} else if arg.Key == "tag_exclude_list" {
-				testCaseTagCriteria.TagExcludes = append(testCaseTagCriteria.TagExcludes, arg.Values...)
-			} else if arg.Key == "test_names_include_list" {
-				testCaseTagCriteria.TestNames = append(testCaseTagCriteria.TestNames, arg.Values...)
-			} else if arg.Key == "test_names_exclude_list" {
-				testCaseTagCriteria.TestNameExcludes = append(testCaseTagCriteria.TestNameExcludes, arg.Values...)
-			}
-		}
-
-		totalShards = int(testJobMsg.Test.Shards)
-		retryCount = int(testJobMsg.Test.RunCount) - 1 // RunCount represents total count
-	}
-
 	for _, data := range testJobMsg.PluginData {
 		if data.Key == "ants_invocation_id" {
 			antsInvId = data.Values[0] // if the key is present, there should be only one value
@@ -404,6 +383,33 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage) (*api.SuiteRequest, er
 	}
 	if buildEnv != "" {
 		executionMetadata.Args = append(executionMetadata.Args, &api.Arg{Flag: "android_build_environment", Value: buildEnv})
+	}
+
+	if testJobMsg.Test != nil {
+		if testJobMsg.Test.Name != "" {
+			suiteName = testJobMsg.Test.Name
+		}
+
+		for _, arg := range testJobMsg.Test.Args {
+			if arg.Key == "tag_include_list" {
+				testCaseTagCriteria.Tags = append(testCaseTagCriteria.Tags, arg.Values...)
+			} else if arg.Key == "tag_exclude_list" {
+				testCaseTagCriteria.TagExcludes = append(testCaseTagCriteria.TagExcludes, arg.Values...)
+			} else if arg.Key == "test_names_include_list" {
+				testCaseTagCriteria.TestNames = append(testCaseTagCriteria.TestNames, arg.Values...)
+			} else if arg.Key == "test_names_exclude_list" {
+				testCaseTagCriteria.TestNameExcludes = append(testCaseTagCriteria.TestNameExcludes, arg.Values...)
+			} else {
+				// directly plumb through any other args
+				for _, value := range arg.Values {
+					// add each value separately since we don't wanna enforce any parsing rule for downstream
+					executionMetadata.Args = append(executionMetadata.Args, &api.Arg{Flag: arg.Key, Value: value})
+				}
+			}
+		}
+
+		totalShards = int(testJobMsg.Test.Shards)
+		retryCount = int(testJobMsg.Test.RunCount) - 1 // RunCount represents total count
 	}
 
 	// Validations
