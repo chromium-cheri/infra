@@ -16,6 +16,23 @@
       "message": "Hi Brian! Robbie is OOO until next year - would you like to take a look? Thanks!",
       "revId": "435b49d558e01f89ffc89189765a4e1d3e750476",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d5fc61a_4799a432",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-11-18T16:37:15Z",
+      "side": 1,
+      "message": "So this goes from 3.8 to 3.11 -- has this been tested already?",
+      "revId": "435b49d558e01f89ffc89189765a4e1d3e750476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
