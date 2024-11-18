@@ -33,6 +33,24 @@
       "message": "no need to check \"no such host\" in error message?\nI\u0027m not sure...",
       "revId": "4b5af16fef2a685c173fed1918377ea66ea25920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0691c187_f8d02eb1",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-11-18T05:33:07Z",
+      "side": 1,
+      "message": "Ah, that\u0027s true. I think it would be fine to print this error message in any case, without checking for \"no such host\".",
+      "parentUuid": "6883ec8c_3dbfe182",
+      "revId": "4b5af16fef2a685c173fed1918377ea66ea25920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
