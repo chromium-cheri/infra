@@ -16,6 +16,24 @@
       "message": "LED TESTS\n\nSimulated Kron Test:\nhttps://ci.chromium.org/b/8730809287003687985\n\nForced invocation test (encoded msg with no IDs):\nhttps://ci.chromium.org/b/8730809296811698513\n\nRegular CTP run (3d config):\nhttps://ci.chromium.org/b/8730809305938088449\n\nRegular ATP test:\nhttps://ci.chromium.org/b/8730809312945997713",
       "revId": "8de63dbe3de13ac1e55b32c1eaeaa007bdd27fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c535a46_ccef0d13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-19T22:24:04Z",
+      "side": 1,
+      "message": "Test runner ATI link:\nhttp://ci.chromium.org/b/8730803489232193521/infra",
+      "parentUuid": "09f23ebe_642c0dc9",
+      "revId": "8de63dbe3de13ac1e55b32c1eaeaa007bdd27fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
