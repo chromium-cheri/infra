@@ -16,6 +16,67 @@
       "message": "manually tested with equal code of example execs.",
       "revId": "279bcb617194973d38618ead7b7074c479424f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ce81e7_368ccaed",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-11-19T17:09:46Z",
+      "side": 1,
+      "message": "When is stepSummaryMarkdown not empty? I don\u0027t see any update after it is declared in line 180",
+      "range": {
+        "startLine": 187,
+        "startChar": 7,
+        "endLine": 187,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7d72c291_f241b753",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/engine/engine.go",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/engine/engine.go",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/engine/engine.go",
+              "range": {
+                "startLine": 289,
+                "startChar": 0,
+                "endLine": 290,
+                "endChar": 0
+              },
+              "replacement": "\t\tif step !\u003d nil {\n\t\t\tstep.Modify(func(v *build.StepView) {\n\t\t\t\tv.SummaryMarkdown \u003d fmt.Sprintf(\"Skipped: due condition %q\", conditionName)\n\t\t\t})\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "279bcb617194973d38618ead7b7074c479424f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
