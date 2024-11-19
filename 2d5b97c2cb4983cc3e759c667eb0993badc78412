@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfa90e31_2e2e668d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-19T23:51:14Z",
+      "side": 0,
+      "message": "lets keep this as fmt. Logging for some reason hasn\u0027t been working in this area so i am gonna come back and update them when I can get it confirmed working.",
+      "revId": "2d5b97c2cb4983cc3e759c667eb0993badc78412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

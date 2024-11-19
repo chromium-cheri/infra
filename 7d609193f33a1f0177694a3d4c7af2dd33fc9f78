@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "612b1a65_4f17f484",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-19T23:51:14Z",
+      "side": 1,
+      "message": "Any led testing done? if not can you please run both AL and non AL LEDs to ensure this doesn\u0027t cause any breakages.",
+      "revId": "7d609193f33a1f0177694a3d4c7af2dd33fc9f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204202a5_079ae6f5",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-19T23:51:14Z",
+      "side": 1,
+      "message": "Verify that the tree is not nil. This is a potential nil pointer exception area",
+      "range": {
+        "startLine": 316,
+        "startChar": 1,
+        "endLine": 316,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3d05f223_9b687f66",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+              "range": {
+                "startLine": 316,
+                "startChar": 0,
+                "endLine": 317,
+                "endChar": 0
+              },
+              "replacement": "\ttree :\u003d cmd.getWorkUnitTree()\n\tif tree \u003d\u003d nil {\n\t\treturn fmt.Errorf(\"wu tree was removed unexpectedly\")\n\t}\n\n\tinvocationID :\u003d tree.Head.GetWorkUnit().InvocationId\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d609193f33a1f0177694a3d4c7af2dd33fc9f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
