@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "234e6475_24c87cac",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-19T20:52:04Z",
+      "side": 1,
+      "message": "@cdelagarza@google.com is this the right way to init env here?",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "59b016cf_befee4d1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "// GeneratePublishTask generates a dynamic task to publish test results to Ants.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0a2661e77eef6b488ae5f3244b056656cc214873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
