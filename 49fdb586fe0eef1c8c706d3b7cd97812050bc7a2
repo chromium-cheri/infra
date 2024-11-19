@@ -143,6 +143,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dbd4bf0_e130c541",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-19T05:11:08Z",
+      "side": 1,
+      "message": "I feel it might not be good idea to have local cache in reapi client...\n\nWhat we want for local cache in siso would be cache that works as ccache.\n\nsiso won\u0027t set action result in RBE cache (RBE automatically sets action result in RBE cache), but want to set action result in local cache after exec.",
+      "parentUuid": "c822935c_e5c87442",
+      "revId": "49fdb586fe0eef1c8c706d3b7cd97812050bc7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cdbb837_f7421931",
