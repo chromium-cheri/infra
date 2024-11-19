@@ -101,7 +101,8 @@ func main() {
 	publishRequestUpdater := &ANTSPublishUpdater{}
 
 	fs := flag.NewFlagSet("Run ants publish filter", flag.ExitOnError)
-	fs.StringVar(&publishRequestUpdater.PublishPath, "publish-path", common.LabelProd, "SHA256 value for testing publish container")
+	// TODO: revert before rolling to prod
+	fs.StringVar(&publishRequestUpdater.PublishPath, "publish-path", common.LabelStaging, "SHA256 value for testing publish container")
 	fs.StringVar(&publishRequestUpdater.InvocationID, "invocation-id", "", "ants invocation id")
 	fs.StringVar(&publishRequestUpdater.WorkUnitID, "workunit-id", "", "parent workunit id")
 	fs.StringVar(&publishRequestUpdater.AccountID, "account-id", "", "account id")
