@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "647c0738_b23275fd",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2024-11-19T23:04:34Z",
+      "side": 1,
+      "message": "Changed as per our discussion",
+      "parentUuid": "ec1c5f15_a67d414c",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 13
+      },
+      "revId": "003bda3cec37de20c48597d072ede159bef9bc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19a7a761_3e82849e",
