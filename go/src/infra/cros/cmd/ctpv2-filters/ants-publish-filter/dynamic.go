@@ -93,11 +93,28 @@ func GeneratePublishTask(req *api.InternalTestplan, metadata *metadata.PublishAn
 		runCmd,
 	)
 
+	// Setup an env array with a default value to init it correctly.
+	gt := antsContainerBuilder.ContainerTemplate.GetGeneric()
+	gt.Env = []string{"to_be_replaced"}
+	antsContainerBuilder.SetCustomTemplate(&api.Template{Container: &api.Template_Generic{Generic: gt}})
+
 	//  Add test artifacts directory for container.
 	antsContainerBuilder.DynamicDeps = append(antsContainerBuilder.DynamicDeps,
 		&api.DynamicDep{
 			Key:   "generic.additionalVolumes",
 			Value: "FMT=${env-TEMPDIR}:/tmp/artifacts",
+		},
+		&api.DynamicDep{
+			Key:   "generic.env.0",
+			Value: "FMT=GCE_METADATA_HOST=${env-GCE_METADATA_HOST}",
+		},
+		&api.DynamicDep{
+			Key:   "generic.env",
+			Value: "FMT=GCE_METADATA_IP=${env-GCE_METADATA_IP}",
+		},
+		&api.DynamicDep{
+			Key:   "generic.env",
+			Value: "FMT=GCE_METADATA_ROOT=${env-GCE_METADATA_ROOT}",
 		},
 	)
 
