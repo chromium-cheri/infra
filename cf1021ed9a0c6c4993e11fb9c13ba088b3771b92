@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa030a3_8ffce92d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-11-19T11:01:41Z",
+      "side": 1,
+      "message": "Hi Otabek, \n\nI removed the audit part and only kept the exec for camera state. PTAL\n\nBest,\nEugene.",
+      "revId": "cf1021ed9a0c6c4993e11fb9c13ba088b3771b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
