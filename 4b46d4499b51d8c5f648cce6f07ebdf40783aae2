@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0fb5f6a_27aa794b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-20T23:24:40Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "4b46d4499b51d8c5f648cce6f07ebdf40783aae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c59ecc_f7b1cb5d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-20T23:24:40Z",
+      "side": 1,
+      "message": "please add details to explain them . also probably better to move to the function if used only there?",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 25
+      },
+      "revId": "4b46d4499b51d8c5f648cce6f07ebdf40783aae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66f0af4_4d21ce0c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-20T23:24:40Z",
+      "side": 1,
+      "message": "nits: that seem can be just return directly.",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 8
+      },
+      "revId": "4b46d4499b51d8c5f648cce6f07ebdf40783aae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
