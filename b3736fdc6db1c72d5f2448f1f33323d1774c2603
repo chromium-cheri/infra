@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f051bd_652f284b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-11-20T19:28:43Z",
+      "side": 1,
+      "message": "Hi Otabek, this chain adds several functions that will be used to implement [REFC-7616](https://www.rfc-editor.org/rfc/rfc7616.txt): HTTP Digest Access Authentication for AMT.\n\nI have a complete solution in a WIP branch but would like to land this chain first, to get the unit tests running. I will submit changes to the client that actually put the code into use separately. LMK if you would prefer that I add another CL to this chain with those changes.\n\nAlso I think the CQ failures on the other CLs are not a result of my changes? Thanks for looking!",
+      "revId": "b3736fdc6db1c72d5f2448f1f33323d1774c2603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
