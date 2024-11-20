@@ -17,18 +17,21 @@ func crosRepairPlan() *Plan {
 
 func crosRepairCriticalActions() []string {
 	actions := []string{
-		"Mark labstation as servod is in-use",
-		"Has repair-request for re-image USB-key",
-		"Has repair-request for reflash-firmware",
-		"Has repair-request for re-image by USB-key",
-		"Device is pingable",
-		"Is Android based",
-		"Chrome OS checks",
-		"Android OS checks",
-		"All repair-requests resolved",
-		"Reset DUT-state reason",
-		"Servo is in WORKING state",
-		"Set state: ready",
+		"Recovery version has OS image path",
+		"is_camerabox_tablet_on_os_version",
+		// "Recovery version has firmware image path",
+		// "Mark labstation as servod is in-use",
+		// "Has repair-request for re-image USB-key",
+		// "Has repair-request for reflash-firmware",
+		// "Has repair-request for re-image by USB-key",
+		// "Device is pingable",
+		// "Is Android based",
+		// "Chrome OS checks",
+		// "Android OS checks",
+		// "All repair-requests resolved",
+		// "Reset DUT-state reason",
+		// "Servo is in WORKING state",
+		// "Set state: ready",
 	}
 	return actions
 }
@@ -3415,9 +3418,9 @@ func crosRepairActions() map[string]*Action {
 			Docs: []string{
 				"Verify that recovery version has OS image path.",
 			},
-			Dependencies: []string{
-				"Has a stable-version service",
-			},
+			// Dependencies: []string{
+			// 	"Has a stable-version service",
+			// },
 			ExecName:      "has_stable_version_cros_image",
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},

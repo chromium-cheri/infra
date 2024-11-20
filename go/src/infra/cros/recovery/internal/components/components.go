@@ -12,6 +12,8 @@ import (
 	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
+
+	"infra/cros/recovery/tlw"
 )
 
 // Runner defines the type for a function that will execute a command
@@ -83,21 +85,11 @@ type VersionInfo struct {
 	FwVersion string
 }
 
-// VersionDeviceType is the type of device that a version governs.
-type VersionDeviceType = string
-
-const (
-	// Version for ChromeOS devices.
-	VersionDeviceCros VersionDeviceType = "cros"
-	// Version for Wifi Router devices.
-	VersionDeviceWifiRouter VersionDeviceType = "wifi_router"
-)
-
 // Versioner defines the interface to receive versions information per request.
 type Versioner interface {
 	// Cros return version info for request Chrome OS device.
 	// Deprecated. please use GetVersion.
 	Cros(ctx context.Context, resource string) (*VersionInfo, error)
 	// GetVersion return version info for the requested device.
-	GetVersion(ctx context.Context, deviceType VersionDeviceType, resource, board, model string) (*VersionInfo, error)
+	GetVersion(ctx context.Context, deviceType tlw.VersionRequest_VersionType, resource, board, model string) (*VersionInfo, error)
 }

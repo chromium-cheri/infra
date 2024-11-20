@@ -7,6 +7,7 @@ package mocks
 import (
 	context "context"
 	components "infra/cros/recovery/internal/components"
+	tlw "infra/cros/recovery/tlw"
 	reflect "reflect"
 	time "time"
 
@@ -295,7 +296,7 @@ func (mr *MockVersionerMockRecorder) Cros(ctx, resource interface{}) *gomock.Cal
 }
 
 // GetVersion mocks base method.
-func (m *MockVersioner) GetVersion(ctx context.Context, deviceType components.VersionDeviceType, resource, board, model string) (*components.VersionInfo, error) {
+func (m *MockVersioner) GetVersion(ctx context.Context, deviceType tlw.VersionRequest_VersionType, resource, board, model string) (*components.VersionInfo, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetVersion", ctx, deviceType, resource, board, model)
 	ret0, _ := ret[0].(*components.VersionInfo)

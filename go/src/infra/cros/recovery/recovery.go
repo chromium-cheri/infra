@@ -117,7 +117,7 @@ func runResource(ctx context.Context, resource string, runMetric *metrics.Action
 		return errors.Annotate(err, "run resource %q", resource).Err()
 	}
 	if runMetric != nil {
-		metricsApplyBoardModel(ctx, dut, runMetric, resource)
+		metricsApplyBoardModel(ctx, dut, runMetric)
 		runMetric.Observations = append(runMetric.Observations,
 			metrics.NewStringObservation("device_type", dut.SetupType.String()),
 			metrics.NewStringObservation("start_dut_state", string(dut.State)),
@@ -505,7 +505,7 @@ func runDUTPlanPerResource(ctx context.Context, resource, planName string, plan 
 				metrics.NewStringObservation("plan_resource", execArgs.ResourceName),
 			)
 			metric.PlanName = planName
-			metricsApplyBoardModel(ctx, execArgs.DUT, metric, resource)
+			metricsApplyBoardModel(ctx, execArgs.DUT, metric)
 			return metricSaver(metric)
 		}
 		return nil
@@ -514,19 +514,14 @@ func runDUTPlanPerResource(ctx context.Context, resource, planName string, plan 
 	return errors.Annotate(err, "run plan %q for %q", planName, execArgs.ResourceName).Err()
 }
 
-func metricsApplyBoardModel(ctx context.Context, dut *tlw.Dut, metric *metrics.Action, resource string) {
-	switch {
-	case dut.GetChromeos() != nil:
-		metric.Board = dut.GetChromeos().GetBoard()
-		metric.Model = dut.GetChromeos().GetModel()
-	case dut.GetAndroid() != nil:
-		metric.Board = dut.GetAndroid().GetBoard()
-		metric.Model = dut.GetAndroid().GetModel()
-	case dut.GetDevBoard() != nil:
-		metric.Board = dut.GetDevBoard().GetBoard()
-		metric.Model = dut.GetDevBoard().GetModel()
-	default:
-		log.Warningf(ctx, "The dut %q is neither CrOS nor Android nor DevBoard", resource)
+func metricsApplyBoardModel(ctx context.Context, dut *tlw.Dut, metric *metrics.Action) {
+	if dut == nil || metric == nil {
+		return
+	}
+	metric.Board = dut.GetBoard()
+	metric.Model = dut.GetModel()
+	if metric.Board == "" || metric.Model == "" {
+		log.Warningf(ctx, "The dut %q do not have board or model info", dut.Name)
 	}
 }
 
