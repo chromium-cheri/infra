@@ -17,6 +17,7 @@ import (
 
 	// In the device_manager library, please ONLY depend on the constants that are not specific to Scheduke.
 	"infra/device_manager/client"
+	"infra/fleetconsole/cmd/fleetconsoleserver/flags"
 )
 
 const (
@@ -34,7 +35,7 @@ type Client struct {
 }
 
 // NewClient makes a new client.
-func NewClient(ctx context.Context, baseURL string) (*Client, error) {
+func NewClient(ctx context.Context, baseURL string, port int) (*Client, error) {
 	authOpts := chromeinfra.SetDefaultAuthOptions(auth.Options{
 		UseIDTokens: true,
 		Audience:    fmt.Sprintf("https://%s", baseURL),
@@ -45,8 +46,11 @@ func NewClient(ctx context.Context, baseURL string) (*Client, error) {
 		return nil, errors.Annotate(err, "setting up DM PRPC client").Err()
 	}
 	prpcClient := &prpc.Client{
-		C:    httpClient,
-		Host: fmt.Sprintf("%s:%d", baseURL, DMLeasesPort),
+		C: httpClient,
+		Options: &prpc.Options{
+			Insecure: *flags.UseLocalDeviceManager,
+		},
+		Host: fmt.Sprintf("%s:%d", baseURL, port),
 	}
 	return &Client{
 		Leaser: api.NewDeviceLeaseServiceClient(prpcClient),
