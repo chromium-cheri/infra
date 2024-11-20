@@ -57,6 +57,30 @@
       ],
       "revId": "7d609193f33a1f0177694a3d4c7af2dd33fc9f78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c952f866_f94b0c36",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-20T01:37:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "204202a5_079ae6f5",
+      "range": {
+        "startLine": 316,
+        "startChar": 1,
+        "endLine": 316,
+        "endChar": 38
+      },
+      "revId": "7d609193f33a1f0177694a3d4c7af2dd33fc9f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
