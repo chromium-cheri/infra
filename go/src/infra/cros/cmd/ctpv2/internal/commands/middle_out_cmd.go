@@ -153,7 +153,7 @@ func (cmd *MiddleOutRequestCmd) Execute(ctx context.Context) error {
 		maxInShard: func() int {
 			maxInShard := int(cmd.InternalTestPlan.GetSuiteInfo().GetSuiteRequest().GetMaxInShard())
 			if maxInShard == 0 {
-				return 150
+				return 75
 			}
 			return maxInShard
 		}(),
