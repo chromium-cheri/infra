@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc0131a_a541b4b0",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-11-20T19:14:38Z",
+      "side": 1,
+      "message": "I am concerned that logging may increase the latency. Should we remove it for the purposes of the benchmark?",
+      "fixSuggestions": [
+        {
+          "fixId": "f41762b6_114c9b35",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "58d2ec6df5cd0fe2a3c8aebf216260b12803f89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
