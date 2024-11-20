@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0fbf20df_5e49f278",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-20T02:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38c2a368_3aa9537a",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 13
+      },
+      "revId": "434127a282fb62dae4a9134d740131823acf07cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8c716e48_8b144729",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2024-11-20T02:55:01Z",
       "side": 1,
       "message": "I don\u0027t think it\u0027s good to have this tight coupling between the caller of the ui.PrintLines method and the implementation.\n\nIMHO the right way to do this is to have two methods in UI, for example `PrintLines` and `ReprintLines` where the latter clears the last `len(msgs)` lines first.",
+      "revId": "434127a282fb62dae4a9134d740131823acf07cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "958656f4_6dc904a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-20T02:58:05Z",
+      "side": 1,
+      "message": "well, actually PrintLines (print progress with command output) will be replaced by the future ReprintLines (print progress)?\nso it won\u0027t help?",
+      "parentUuid": "8c716e48_8b144729",
       "revId": "434127a282fb62dae4a9134d740131823acf07cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
