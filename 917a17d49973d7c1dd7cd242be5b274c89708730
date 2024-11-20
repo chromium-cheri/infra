@@ -1,0 +1,351 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e322cb1_7aaaa8d1",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/step.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-20T18:27:04Z",
+      "side": 1,
+      "message": "can we just keep the direct link?\n\nappend `?api-stack\u003datp` for non-prod only.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "917a17d49973d7c1dd7cd242be5b274c89708730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf0d882_51106451",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-20T18:27:04Z",
+      "side": 1,
+      "message": "we gotta figure this out",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "917a17d49973d7c1dd7cd242be5b274c89708730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e01de52_dd6d178d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-20T18:27:04Z",
+      "side": 1,
+      "message": "annotate the errors on this func so we know which endpoint is returning the error",
+      "range": {
+        "startLine": 264,
+        "startChar": 30,
+        "endLine": 264,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f40b0e9_468d274a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"error while refreshing ATP WorkUnit\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+              "range": {
+                "startLine": 280,
+                "startChar": 0,
+                "endLine": 281,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"error while updating ATP WorkUnit\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+              "range": {
+                "startLine": 287,
+                "startChar": 0,
+                "endLine": 288,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"error while refreshing ATP Invocation\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+              "range": {
+                "startLine": 296,
+                "startChar": 0,
+                "endLine": 297,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"error while updating ATP Invocation\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "917a17d49973d7c1dd7cd242be5b274c89708730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03d61e0_ac08ff76",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-20T18:27:04Z",
+      "side": 1,
+      "message": "for my understanding, atpworkunit will only be there if created the invocation?",
+      "range": {
+        "startLine": 323,
+        "startChar": 20,
+        "endLine": 323,
+        "endChar": 31
+      },
+      "revId": "917a17d49973d7c1dd7cd242be5b274c89708730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dedfaa90_c6e106d7",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-20T18:27:04Z",
+      "side": 1,
+      "message": "Getify",
+      "range": {
+        "startLine": 363,
+        "startChar": 20,
+        "endLine": 363,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8218d878_290f8573",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+              "range": {
+                "startLine": 363,
+                "startChar": 0,
+                "endLine": 364,
+                "endChar": 0
+              },
+              "replacement": "\t\t\trunTarget \u003d unit.GetPrimaryTarget().GetSwarmingDef().GetDutInfo().GetChromeos().GetDutModel().GetBuildTarget()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "917a17d49973d7c1dd7cd242be5b274c89708730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd4f62ab_588cc92d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-20T18:27:04Z",
+      "side": 1,
+      "message": "should this be an error (not generating inv when we should have)",
+      "range": {
+        "startLine": 380,
+        "startChar": 9,
+        "endLine": 380,
+        "endChar": 12
+      },
+      "revId": "917a17d49973d7c1dd7cd242be5b274c89708730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf1c6a6_a6608a5d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-20T18:27:04Z",
+      "side": 1,
+      "message": "what does this one mean?",
+      "range": {
+        "startLine": 466,
+        "startChar": 74,
+        "endLine": 466,
+        "endChar": 85
+      },
+      "revId": "917a17d49973d7c1dd7cd242be5b274c89708730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "068b32c4_cc1f995a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-20T18:27:04Z",
+      "side": 1,
+      "message": "intentional changes? we wanted dry run errors to show up in summarize. Is the existing code not doing it?",
+      "range": {
+        "startLine": 504,
+        "startChar": 1,
+        "endLine": 521,
+        "endChar": 12
+      },
+      "revId": "917a17d49973d7c1dd7cd242be5b274c89708730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63d0165_2efa09e8",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-20T18:27:04Z",
+      "side": 1,
+      "message": "should be a const",
+      "range": {
+        "startLine": 184,
+        "startChar": 49,
+        "endLine": 184,
+        "endChar": 119
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cae0c581_8edbdaaa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "const atiLink \u003d \"https://android-build.corp.google.com/test_investigate/invocation/%s/?api-stack\u003datp\"\n\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 184,
+                "startChar": 0,
+                "endLine": 185,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tlink \u003d fmt.Sprintf(\"%s* [ATI Results direct](%s)\", link, fmt.Sprintf(atiLink, tree.Head.GetWorkUnit().InvocationId))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "917a17d49973d7c1dd7cd242be5b274c89708730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45bc5793_78e3b965",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-20T18:27:04Z",
+      "side": 1,
+      "message": "add this based on env",
+      "range": {
+        "startLine": 184,
+        "startChar": 119,
+        "endLine": 184,
+        "endChar": 132
+      },
+      "revId": "917a17d49973d7c1dd7cd242be5b274c89708730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b18fdb6_5a9193b5",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-20T18:27:04Z",
+      "side": 1,
+      "message": "logging.Infof doesn\u0027t work here either?",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 15
+      },
+      "revId": "917a17d49973d7c1dd7cd242be5b274c89708730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
