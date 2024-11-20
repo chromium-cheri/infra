@@ -174,6 +174,17 @@ var Jobs = []*cron.CronTab{
 		Job:      indexDutStates,
 	},
 	{
+		// This job is not meant to be run by the cron. This will
+		// be triggered by shivas at whatever time oncall deems
+		// appropriate. The long wait time ensures that this will not
+		// be run under normal circumstances
+		// (unless we manage to not update/reboot UFS for 200 years)
+		Name:     "ufs.benchmark.getdevicedata",
+		Time:     200 * 365 * 24 * time.Hour,
+		TrigType: cron.EVERY,
+		Job:      scanDUTBenchmark,
+	},
+	{
 		// Sync Nlyte device information
 		Name:     "ufs.nlyte_devices.sync",
 		Time:     1 * time.Hour,
