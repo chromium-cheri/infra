@@ -121,3 +121,23 @@ func (r *digestResponse) String() string {
 	}
 	return fmt.Sprintf("Digest %s", strings.Join(parts, ", "))
 }
+
+const (
+	authMode    = "auth"
+	authIntMode = "auth-int"
+)
+
+// strongestQOP returns the strongest supported quality-of-protection mode.
+func (r *digestResponse) strongestQOP() string {
+	var qop string
+	for _, v := range r.qop {
+		// auth-int is supported in AMT versions >= 14.0.
+		if v == authIntMode {
+			qop = authIntMode
+			break
+		} else if v == authMode {
+			qop = authMode
+		}
+	}
+	return qop
+}
