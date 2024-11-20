@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218d7597_1c286c61",
+        "filename": "go/src/infra/cros/cmd/cft/provision/foil-provision/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-11-20T21:08:54Z",
+      "side": 1,
+      "message": "\u003e Error return value of `opt.Run` is not checked\n\nDo we care about this err?",
+      "parentUuid": "17047f25_a3f25dcf",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "ce90d0f7dfc732058c0bbf624d3e929cdd154f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
