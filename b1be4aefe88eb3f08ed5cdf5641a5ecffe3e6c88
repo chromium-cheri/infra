@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbb7ba1_e715ec1d",
+        "filename": "go/src/infra/cros/cmd/paris/internal/tasks/local_recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2024-11-20T23:20:39Z",
+      "side": 1,
+      "message": "\u003e Error return value is not checked\n\nPlease check",
+      "parentUuid": "66625dcd_b3ee5140",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 0
+      },
+      "revId": "b1be4aefe88eb3f08ed5cdf5641a5ecffe3e6c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
