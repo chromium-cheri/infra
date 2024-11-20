@@ -1,0 +1,292 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87134ab6_09247a07",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-20T00:29:35Z",
+      "side": 1,
+      "message": "please do not pass info to components, only use Runner or HostAccess to pass and run commnds on the host like\n\nExec\n```\nha :\u003d info.NewHostAccess(info.GetDut().Name)\nerr :\u003d camera.GetCount(ctx, ha)\n```\n\nin camara.go\n```\nfunc(ctx, ha){\nha.Run(ctx, \u0027my command\u0027)\n}\n```",
+      "range": {
+        "startLine": 27,
+        "startChar": 38,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "faacd4acaa9e3d84aeacff9c914d11a8734fd427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e08616e_640255b3",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-20T00:29:35Z",
+      "side": 1,
+      "message": "nits: that is camera package so functions not need to be started with `Camera...`, and i think based on recommendation of Go we do need avoid use `Get` if possible, so i think in this case it will be something like `Count()` or `CountByConfig()`\n\n\nthe same can be applied to consts.\n\n\nwhen weuse them it will be like `camera.CountByConfig()` which explain that count of cameras per config.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "faacd4acaa9e3d84aeacff9c914d11a8734fd427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77703f43_39a3e168",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-20T00:29:35Z",
+      "side": 1,
+      "message": "nits: please initiate cameraInfo if it is nil.",
+      "fixSuggestions": [
+        {
+          "fixId": "b1d8e018_261f12ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\tif cameraInfo \u003d\u003d nil {\n\t\tcameraInfo \u003d \u0026tlw.Camera{}\n\t\tinfo.GetChromeos().SetCamera(cameraInfo)\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "faacd4acaa9e3d84aeacff9c914d11a8734fd427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ff2f9b_808a0969",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-20T00:29:35Z",
+      "side": 1,
+      "message": "nits: please annotate all errors with `audit camera`.",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9a0a120d_5a35601d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"audit camera: failed to get camera count\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "\t\t\terrs \u003d append(errs, errors.Annotate(err, \"audit camera: failed to get interface type\").Err())\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\terrs \u003d append(errs, errors.Annotate(err, \"audit camera: failed to capture frame\").Err())\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"audit camera: failed to audit camera\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "faacd4acaa9e3d84aeacff9c914d11a8734fd427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61da00e7_5955cae1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-20T00:29:35Z",
+      "side": 1,
+      "message": "please set HARDWARE_NOT_DETECTED as first state before try to read cameras. if we fail to read then we do not detect which mean it is broken and need attentions.",
+      "fixSuggestions": [
+        {
+          "fixId": "b463ff99_733dfef8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\tcameraInfo.State \u003d tlw.HardwareState_HARDWARE_NOT_DETECTED\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "faacd4acaa9e3d84aeacff9c914d11a8734fd427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1234c4fc_9db9823e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-20T00:29:35Z",
+      "side": 1,
+      "message": "do we set if we have any error? why not just set the state in the loop and break the loop if we found any error instead of checking all cameras?",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "acaaa6b3_8f599e35",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcameraInfo.State \u003d tlw.HardwareState_HARDWARE_NEED_REPLACEMENT\n\t\t\treturn err\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\t\tif interfaceType !\u003d \"usb\" {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcontinue\n\t\t}\n\t\tif err :\u003d camera.CameraCanCaptureFrame(ctx, info, cameraIndex); err !\u003d nil {\n\t\t\tcameraInfo.State \u003d tlw.HardwareState_HARDWARE_NEED_REPLACEMENT\n\t\t\treturn err\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "faacd4acaa9e3d84aeacff9c914d11a8734fd427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
