@@ -51,8 +51,6 @@ type Access interface {
 	GetDut(ctx context.Context, resourceName string) (*Dut, error)
 	// UpdateDut updates DUT info into inventory.
 	UpdateDut(ctx context.Context, dut *Dut) error
-	// Version provides versions for requested device and type of versions.
-	Version(ctx context.Context, req *VersionRequest) (*VersionResponse, error)
 	// GetCacheUrl provides URL to download requested path to file.
 	// URL will use to download image to USB-drive and provisioning.
 	GetCacheUrl(ctx context.Context, dutName, filePath string) (string, error)
@@ -136,4 +134,26 @@ func (d *Dut) GetVersionInfo() *VersionInfo {
 		return nil
 	}
 	return d.VersionInfo
+}
+
+func (d *Dut) GetBoard() string {
+	if ch := d.GetChromeos(); ch != nil {
+		return ch.GetBoard()
+	} else if db := d.GetDevBoard(); db != nil {
+		return db.GetBoard()
+	} else if a := d.GetAndroid(); a != nil {
+		return a.GetBoard()
+	}
+	return ""
+}
+
+func (d *Dut) GetModel() string {
+	if ch := d.GetChromeos(); ch != nil {
+		return ch.GetModel()
+	} else if db := d.GetDevBoard(); db != nil {
+		return db.GetModel()
+	} else if a := d.GetAndroid(); a != nil {
+		return a.GetModel()
+	}
+	return ""
 }

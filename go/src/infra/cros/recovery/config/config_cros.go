@@ -14,16 +14,16 @@ func setAllowFail(p *Plan, allowFail bool) *Plan {
 func CrosRepairConfig() *Configuration {
 	return &Configuration{
 		PlanNames: []string{
-			PlanCrOSBase,
-			PlanDolos,
-			PlanServo,
-			PlanBluetoothPeer,
-			PlanWifiRouter,
+			// PlanCrOSBase,
+			// PlanDolos,
+			// PlanServo,
+			// PlanBluetoothPeer,
+			// PlanWifiRouter,
 			PlanCrOS,
-			PlanChameleon,
-			PlanHMR,
-			PlanAMT,
-			PlanClosing,
+			// PlanChameleon,
+			// PlanHMR,
+			// PlanAMT,
+			// PlanClosing,
 		},
 		Plans: map[string]*Plan{
 			PlanServo:         setAllowFail(servoRepairPlan(), true),
@@ -35,7 +35,7 @@ func CrosRepairConfig() *Configuration {
 			PlanHMR:           setAllowFail(hmrRepairPlan(), true),
 			PlanDolos:         setAllowFail(dolosRepairPlan(), true),
 			PlanAMT:           setAllowFail(amtRepairPlan(), true),
-			PlanClosing:       setAllowFail(crosClosePlan(), true),
+			// PlanClosing:       setAllowFail(crosClosePlan(), true),
 		}}
 }
 

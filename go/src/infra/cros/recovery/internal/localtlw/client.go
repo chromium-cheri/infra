@@ -44,6 +44,7 @@ type UFSClient interface {
 // CSAClient is a client that knows how to respond to the GetStableVersion RPC call.
 type CSAClient interface {
 	GetStableVersion(ctx context.Context, in *fleet.GetStableVersionRequest, opts ...grpc.CallOption) (*fleet.GetStableVersionResponse, error)
+	GetRecoveryVersion(ctx context.Context, in *fleet.GetRecoveryVersionRequest, opts ...grpc.CallOption) (*fleet.GetRecoveryVersionResponse, error)
 }
 
 type hostType int64
@@ -70,9 +71,7 @@ type tlwClient struct {
 	devices   map[string]*tlw.Dut
 	hostTypes map[string]hostType
 	// Map to provide name if the DUT host as value and other hosts as key.
-	hostToParents map[string]string
-	// Map of version requested and received.
-	versionMap map[string]*tlw.VersionResponse
+	hostToParents map[string]string	
 	// Indicates that the client runs on a cloudbot
 	isCloudBot bool
 }
