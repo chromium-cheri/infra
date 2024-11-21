@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f8333a9_37a2136d",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-11-21T17:23:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fede78bb_eb0c8627",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "58d2ec6df5cd0fe2a3c8aebf216260b12803f89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dc0131a_a541b4b0",
@@ -101,6 +125,24 @@
       "side": 1,
       "message": "This should be negligible to overall time, but indeed the logging of detailed reason doesn\u0027t matter much in this context. It\u0027s you call.",
       "parentUuid": "8dc0131a_a541b4b0",
+      "revId": "58d2ec6df5cd0fe2a3c8aebf216260b12803f89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "171f9352_0cd66bea",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-11-21T17:23:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "686094a3_0a323eb0",
       "revId": "58d2ec6df5cd0fe2a3c8aebf216260b12803f89b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -162,6 +204,30 @@
           ]
         }
       ],
+      "revId": "58d2ec6df5cd0fe2a3c8aebf216260b12803f89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc37043e_74917a3d",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-11-21T17:23:16Z",
+      "side": 1,
+      "message": "This should be calling scanTable... Fixed",
+      "parentUuid": "88890db0_1c2878ad",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 18
+      },
       "revId": "58d2ec6df5cd0fe2a3c8aebf216260b12803f89b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
