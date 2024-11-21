@@ -15,6 +15,7 @@ import (
 	dynamic_builders "go.chromium.org/chromiumos/test/ctpv2/common/dynamic_updates/builders"
 	dynamic_common "go.chromium.org/chromiumos/test/ctpv2/common/dynamic_updates/common"
 	"go.chromium.org/chromiumos/test/ctpv2/common/dynamic_updates/generators"
+	dynamic_helpers "go.chromium.org/chromiumos/test/ctpv2/common/dynamic_updates/helpers"
 
 	androidapi "infra/cros/cmd/common_lib/android_api"
 	"infra/cros/cmd/common_lib/common"
@@ -28,25 +29,34 @@ var (
 
 // GenerateDynamicProvisionUpdates generates and updates the provision components of the request
 func GenerateDynamicProvisionUpdates(req *api.InternalTestplan, updater *ALProvisionRequestUpdater, log *log.Logger) error {
-	modifyProvisionRequest(req, updater, log)
-	updateProvisionInstallPath(req, updater, log)
+	firstSU := req.GetSuiteInfo().GetSuiteMetadata().GetSchedulingUnits()[0]
+	targets := append([]*api.Target{firstSU.GetPrimaryTarget()}, firstSU.GetCompanionTargets()...)
+	for i := range targets {
+		modifyProvisionRequest(req, updater, log, i)
+	}
+
+	updateProvisionInstallPaths(log, req, updater)
 	return nil
 }
 
-func modifyProvisionRequest(req *api.InternalTestplan, updater *ALProvisionRequestUpdater, log *log.Logger) {
+func modifyProvisionRequest(req *api.InternalTestplan, updater *ALProvisionRequestUpdater, log *log.Logger, targetPos int) {
 	log.Printf("Adding AL provisioning dynamic updates...")
 	if updater.ProvisionPath == "" {
 		return
 	}
 
-	servodId := dynamic_common.NewTaskIdentifier(common.ServoNexus).AddDeviceId(dynamic_common.NewPrimaryDeviceIdentifier())
-	taskID := dynamic_common.NewTaskIdentifier(common.CrosProvision).AddDeviceId(dynamic_common.NewPrimaryDeviceIdentifier())
+	deviceID := dynamic_common.NewPrimaryDeviceIdentifier()
+	if targetPos > 0 {
+		deviceID = dynamic_common.NewCompanionDeviceIdentifier(dynamic_helpers.Board.WithIndex(targetPos).AsPlaceholder())
+	}
+	servodID := dynamic_common.NewTaskIdentifier(common.ServoNexus).AddDeviceId(deviceID)
+	taskID := dynamic_common.NewTaskIdentifier(common.CrosProvision).AddDeviceId(deviceID)
 	generator := generators.NewModifyGenerator(
 		dynamic_common.FindByDynamicIdentifier(
 			taskID.Id))
 
 	servodContainerBuilder := dynamic_builders.NewContainerBuilder(
-		servodId.Id, common.ServoNexus, updater.ServoPath,
+		servodID.Id, common.ServoNexus, updater.ServoPath,
 		"/tmp/servod", "cros-servod server -server_port 0",
 	)
 	provisionContainerBuilder := dynamic_builders.NewContainerBuilder(
@@ -117,7 +127,7 @@ func modifyProvisionRequest(req *api.InternalTestplan, updater *ALProvisionReque
 	}
 }
 
-func updateProvisionInstallPath(req *api.InternalTestplan, updater *ALProvisionRequestUpdater, log *log.Logger) {
+func updateProvisionInstallPaths(log *log.Logger, req *api.InternalTestplan, updater *ALProvisionRequestUpdater) {
 	log.Printf("Updating provision install path...")
 
 	suiteInfo := req.GetSuiteInfo()
@@ -133,42 +143,54 @@ func updateProvisionInstallPath(req *api.InternalTestplan, updater *ALProvisionR
 		log.Printf("scheduling Units found nil")
 	}
 	for _, su := range schedulingUnits {
-		gcsPath := su.GetPrimaryTarget().GetSwReq().GetGcsPath()
-		if strings.HasPrefix(gcsPath, "android-build") {
-			applyBuildInfoFromInstallPathToTarget(su.GetPrimaryTarget(), gcsPath)
-			su.DynamicUpdateLookupTable["installPath"] = gcsPath
-			continue
-		}
-
-		// Look up latest for board as not provided in gcs path.
-		board, ok := su.GetDynamicUpdateLookupTable()["board"]
-		if !ok {
-			log.Printf("board not found")
-		}
-		branch := getBranch(su, log)
-		var latestGreenBuild int
-		var err error
-		if latestGreenBuild, ok = updater.LatestBuildsByBoard[board]; !ok {
-			latestGreenBuild, err = androidapi.GetLatestGreenBuildNumber(androidapi.CONTAINER_GCE, buildGetReq(board, branch))
-			if err != nil {
-				log.Printf("Error getting latest green build number: %v", err)
-				continue
+		targets := append([]*api.Target{su.GetPrimaryTarget()}, su.GetCompanionTargets()...)
+		for i, target := range targets {
+			branch := getBranch(su, log)
+			board, ok := su.GetDynamicUpdateLookupTable()[dynamic_helpers.Board.WithIndex(i).AsKey()]
+			if !ok {
+				log.Printf("board not found")
 			}
+			installPath, buildNumber := updateProvisionInstallPath(log, updater, board, branch, target)
+			target.GetSwReq().GcsPath = installPath
+			su.DynamicUpdateLookupTable[dynamic_helpers.LookupKey("buildNumber").WithIndex(i).AsKey()] = buildNumber
+			su.DynamicUpdateLookupTable[dynamic_helpers.InstallPath.WithIndex(i).AsKey()] = installPath
+			applyBuildInfoFromInstallPathToTarget(target, installPath)
 		}
-		su.DynamicUpdateLookupTable["buildNumber"] = fmt.Sprint(latestGreenBuild)
-		log.Printf("Latest green build number: %d\n", latestGreenBuild)
+	}
+}
 
-		log.Println("Setting build target and latest green build number")
-		boardTarget := board + "-trunk_staging-userdebug"
-		installPath := fmt.Sprintf(
-			common.AndroidBuildPrefix+"%s/%s/%s-ota-%s.zip",
-			strconv.Itoa(latestGreenBuild), boardTarget, board, strconv.Itoa(latestGreenBuild))
-		log.Printf("InstallPath value: %s", installPath)
-		su.DynamicUpdateLookupTable["installPath"] = installPath
-		su.GetPrimaryTarget().GetSwReq().GcsPath = installPath
-		applyBuildInfoFromInstallPathToTarget(su.GetPrimaryTarget(), installPath)
+func updateProvisionInstallPath(log *log.Logger, updater *ALProvisionRequestUpdater, board, branch string, target *api.Target) (installPath, buildNumber string) {
+	gcsPath := target.GetSwReq().GetGcsPath()
+	if strings.HasPrefix(gcsPath, "android-build") {
+		return gcsPath, parseBuildNumber(gcsPath)
 	}
 
+	var latestGreenBuild int
+	var err error
+	var ok bool
+	if latestGreenBuild, ok = updater.LatestBuildsByBoard[board]; !ok {
+		latestGreenBuild, err = androidapi.GetLatestGreenBuildNumber(androidapi.CONTAINER_GCE, buildGetReq(board, branch))
+		if err != nil {
+			log.Printf("Error getting latest green build number: %v", err)
+			return
+		}
+	}
+	log.Printf("Latest green build number: %d\n", latestGreenBuild)
+	log.Println("Setting build target and latest green build number")
+	boardTarget := board + "-trunk_staging-userdebug"
+	installPath = fmt.Sprintf(
+		common.AndroidBuildPrefix+"%s/%s/%s-ota-%s.zip",
+		strconv.Itoa(latestGreenBuild), boardTarget, board, strconv.Itoa(latestGreenBuild))
+	log.Printf("InstallPath value: %s", installPath)
+	return installPath, strconv.Itoa(latestGreenBuild)
+}
+
+func parseBuildNumber(androidInstallPath string) string {
+	splitBySlash := strings.Split(androidInstallPath, "/")
+	zipFileString := splitBySlash[len(splitBySlash)-1]
+	splitByDash := strings.Split(zipFileString, "-")
+	buildNumber := strings.TrimSuffix(splitByDash[len(splitByDash)-1], ".zip")
+	return buildNumber
 }
 
 // applyBuildInfoFromInstallPathToTarget extracts the buildId and buildTarget
