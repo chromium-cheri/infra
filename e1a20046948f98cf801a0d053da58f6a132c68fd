@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c2e82ae_a5acb90e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-21T00:23:29Z",
+      "side": 1,
+      "message": "LGTM  % comment",
+      "revId": "e1a20046948f98cf801a0d053da58f6a132c68fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb05752_296d7c9b",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-21T00:23:29Z",
+      "side": 1,
+      "message": "probably good to log error if it failed.",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f6dee10b_7cf9eed2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/amt/auth.go",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "\n\t\"go.chromium.org/chromiumos/infra/proto/go/chromiumos/common\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/amt/auth.go",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 168,
+                "endChar": 0
+              },
+              "replacement": "\t\tif _, err :\u003d h.Write([]byte(strings.Join(parts, \":\"))); err !\u003d nil {\n\t\t\tcommon.Log(common.Error, \"failed to write hash: %v\", err)\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e1a20046948f98cf801a0d053da58f6a132c68fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da9b0304_de779b15",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-21T00:23:29Z",
+      "side": 1,
+      "message": "i think you meant `%s\u003d%q` in this case. but i think regular concatenation will work fine in this case `p.key+\"\u003d\\\"\"+ p.value+\"\\\"\"` plus it recommended for simple cases like this. \n\nand one on line 272 and 275.",
+      "range": {
+        "startLine": 270,
+        "startChar": 38,
+        "endLine": 270,
+        "endChar": 45
+      },
+      "revId": "e1a20046948f98cf801a0d053da58f6a132c68fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c88eaf6_ebf97913",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/auth_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-21T00:23:29Z",
+      "side": 1,
+      "message": "please pick one\n1) combine cases to run positive and negative cases in single test\n2) separate test to positive and negative cases.",
+      "revId": "e1a20046948f98cf801a0d053da58f6a132c68fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
