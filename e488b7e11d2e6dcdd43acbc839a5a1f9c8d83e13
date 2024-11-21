@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2927acb2_517e5714",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-21T17:36:28Z",
+      "side": 1,
+      "message": "taking out defaults intentional?",
+      "range": {
+        "startLine": 66,
+        "startChar": 67,
+        "endLine": 67,
+        "endChar": 66
+      },
+      "revId": "e488b7e11d2e6dcdd43acbc839a5a1f9c8d83e13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a75b0a_58db2b33",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/prepare_filter_containers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-21T17:36:28Z",
+      "side": 1,
+      "message": "the logic seems to be flipped here, before: we were adding firestore arg for all except TF and pre-process but now it seems like we are only adding the arg for for them + 2.\n\nrun a partner led to make sure it\u0027s WAI.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 116
+      },
+      "revId": "e488b7e11d2e6dcdd43acbc839a5a1f9c8d83e13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
