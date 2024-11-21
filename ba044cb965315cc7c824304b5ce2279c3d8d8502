@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ffd54f_9b328724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-21T02:04:18Z",
+      "side": 1,
+      "message": "LGTM w/ nits",
+      "revId": "ba044cb965315cc7c824304b5ce2279c3d8d8502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c7e5cd_a0b3a792",
+        "filename": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-21T02:04:18Z",
+      "side": 1,
+      "message": "1. typo.\n2. nit: also say we will default to 22.",
+      "fixSuggestions": [
+        {
+          "fixId": "6a6da019_7f48370d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cft/adb/adb_container.go",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlog.Infof(ctx, \"Fail to parse ADB port from environment: %q, will use default port 22\", val)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba044cb965315cc7c824304b5ce2279c3d8d8502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
