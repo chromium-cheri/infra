@@ -22,10 +22,19 @@ import (
 )
 
 // consoleClient creates a FleetConsoleClient pointing at a specific host.
+//
+// We always authenticate, even to  local server. However, we use the HTTP as the transport protocol
+// if (and only if) we are talking to a local client.
 func consoleClient(ctx context.Context, host string, authFlags authcli.Flags, useHTTP bool) (fleetconsolerpc.FleetConsoleClient, error) {
 	var httpClient *http.Client
-	if !useHTTP {
-		var err error
+	var err error
+	switch {
+	case useHTTP:
+		httpClient, err = authenticatedLocalClient(ctx, authFlags)
+		if err != nil {
+			return nil, errors.Annotate(err, "ping").Err()
+		}
+	default: // talk to a nonlocal client.
 		httpClient, err = authenticatedClient(ctx, host, authFlags)
 		if err != nil {
 			return nil, errors.Annotate(err, "ping").Err()
@@ -43,7 +52,22 @@ func consoleClient(ctx context.Context, host string, authFlags authcli.Flags, us
 	return consoleClient, nil
 }
 
-// authenticatedClient creates an authenticated HTTP client.
+// authenticatedLocalClient creates an authenticated local client.
+func authenticatedLocalClient(ctx context.Context, authFlags authcli.Flags) (*http.Client, error) {
+	authOptions, err := authFlags.Options()
+	if err != nil {
+		return nil, errors.Annotate(err, "creating authenticated client").Err()
+	}
+	authOptions.UseIDTokens = true
+	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, authOptions)
+	httpClient, err := authenticator.Client()
+	if err != nil {
+		return nil, errors.Annotate(err, "creating authenticated client").Err()
+	}
+	return httpClient, nil
+}
+
+// authenticatedClient creates an authenticated HTTPS client.
 func authenticatedClient(ctx context.Context, host string, authFlags authcli.Flags) (*http.Client, error) {
 	authOptions, err := authFlags.Options()
 	if err != nil {
