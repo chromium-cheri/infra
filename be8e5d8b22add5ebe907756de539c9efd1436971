@@ -22,6 +22,30 @@
       },
       "revId": "be8e5d8b22add5ebe907756de539c9efd1436971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "807e285a_150450eb",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/step.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-21T21:44:45Z",
+      "side": 1,
+      "message": "I accidentally left this in my local checkout. uploaded it.",
+      "parentUuid": "e9997a11_72d9a607",
+      "range": {
+        "startLine": 20,
+        "startChar": 48,
+        "endLine": 20,
+        "endChar": 57
+      },
+      "revId": "be8e5d8b22add5ebe907756de539c9efd1436971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
