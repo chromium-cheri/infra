@@ -99,7 +99,7 @@ func (c *cmdOutputLog) String() string {
 	return sb.String()
 }
 
-func (c *cmdOutputLog) Msg(width int, console, verboseFailure bool) string {
+func (c *cmdOutputLog) Msg(width int, verboseFailure bool) string {
 	if c == nil {
 		return ""
 	}
@@ -137,18 +137,16 @@ func (c *cmdOutputLog) Msg(width int, console, verboseFailure bool) string {
 	if c.sisoRule != "" {
 		fmt.Fprintf(&sb, "siso_rule: %s\n", c.sisoRule)
 	}
-	if !console {
-		if len(c.stdout) > 0 {
-			fmt.Fprintf(&sb, "stdout:\n%s", string(c.stdout))
-			if c.stdout[len(c.stdout)-1] != '\n' {
-				fmt.Fprintf(&sb, "\n")
-			}
+	if len(c.stdout) > 0 {
+		fmt.Fprintf(&sb, "stdout:\n%s", string(c.stdout))
+		if c.stdout[len(c.stdout)-1] != '\n' {
+			fmt.Fprintf(&sb, "\n")
 		}
-		if len(c.stderr) > 0 {
-			fmt.Fprintf(&sb, "stderr:\n%s", string(c.stderr))
-			if c.stderr[len(c.stderr)-1] != '\n' {
-				fmt.Fprintf(&sb, "\n")
-			}
+	}
+	if len(c.stderr) > 0 {
+		fmt.Fprintf(&sb, "stderr:\n%s", string(c.stderr))
+		if c.stderr[len(c.stderr)-1] != '\n' {
+			fmt.Fprintf(&sb, "\n")
 		}
 	}
 	return sb.String()
@@ -190,7 +188,7 @@ func cmdOutput(ctx context.Context, result cmdOutputResult, phase string, cmd *e
 	return res
 }
 
-func (b *Builder) logOutput(ctx context.Context, cmdOutput *cmdOutputLog, console bool) string {
+func (b *Builder) logOutput(ctx context.Context, cmdOutput *cmdOutputLog) string {
 	if cmdOutput == nil {
 		return ""
 	}
@@ -204,10 +202,10 @@ func (b *Builder) logOutput(ctx context.Context, cmdOutput *cmdOutputLog, consol
 		if cmdOutput.result == cmdOutputResultFALLBACK {
 			return ""
 		}
-		return cmdOutput.Msg(width, console, b.verboseFailures)
+		return cmdOutput.Msg(width, b.verboseFailures)
 	}
 	if cmdOutput.result == cmdOutputResultFALLBACK {
 		return ""
 	}
-	return cmdOutput.Msg(width, console, true)
+	return cmdOutput.Msg(width, true)
 }

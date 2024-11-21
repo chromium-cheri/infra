@@ -85,7 +85,7 @@ func (b *Builder) execReproxy(ctx context.Context, step *Step) error {
 			if stderr := fallbackResult.GetStderrRaw(); len(stderr) > 0 {
 				res.stderr = stderr
 			}
-			b.logOutput(ctx, res, false)
+			b.logOutput(ctx, res)
 		case reproxyexec.WorkerNameLocal, reproxyexec.WorkerNameRacingLocal:
 			// TODO: Siso may want to have `racing`flag in the step metrics.
 			step.metrics.IsLocal = true
