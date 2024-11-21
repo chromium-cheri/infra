@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af7cf9b_164eb440",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-21T20:09:27Z",
+      "side": 1,
+      "message": "LED tests\n\nKron sim:\nhttp://ci.chromium.org/b/8730631082359224017/infra\n\nRegular ATP (invocation details removed):\nhttp://ci.chromium.org/b/8730631087616421025/infra\n\nRegular CrOS test (nbr-wifi)\nhttp://ci.chromium.org/b/8730638543020948913/infra\n\nTestRunner:\nhttp://ci.chromium.org/b/8730632635448816449/infra",
+      "revId": "08fc168721ffb4a47168db5fcca27a0a7403b73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
