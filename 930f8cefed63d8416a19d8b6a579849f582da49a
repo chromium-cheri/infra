@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f90cba_f1dbbc26",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-21T22:07:57Z",
+      "side": 1,
+      "message": "In addtional to MachineLses, we needs list Schedulingunits.",
+      "fixSuggestions": [
+        {
+          "fixId": "8c71b96d_4f6b18cf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "// scanChromeOSBenchmark reads the entire machineLSE table in OS namespaces, calls\n// GetChromeOSDeviceData on the LSEs, and prints the results.\nfunc scanChromeOSBenchmark(ctx context.Context) error {\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "\t\tlses, *token, err :\u003d inventory.ListMachineLSEs(ctx, pageSize, *token, nil, true)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn err\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Infof(ctx, \"scanChromeOSBenchmark -- Collected %v MachineLSEs in %s; Time taken: %s\", len(lses), ns, duration.String())\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tlogging.Errorf(ctx, \"scanChromeOSBenchmark[%s] -- Failed to fetch\", lse.GetName())\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Infof(ctx, \"scanChromeOSBenchmark -- GetChromeOSDeviceData finished; Success: %v Failure: %v; Time taken: %s\", success, failure, duration.String())\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "\n// scanSchedulingUnitBenchmark reads the entire schedulingUnit table in OS namespaces, calls\n// GetSchedulingUnitData on the schedulingUnits, and prints the results.\nfunc scanSchedulingUnitBenchmark(ctx context.Context) error {\n\tf :\u003d func(ctx context.Context, ns string, token *string) error {\n\t\tstart :\u003d time.Now()\n\t\tsus, *token, err :\u003d inventory.ListSchedulingUnits(ctx, pageSize, *token, nil, true)\n\t\tduration :\u003d time.Since(start)\n\t\tif err !\u003d nil {\n\t\t\treturn err\n\t\t}\n\t\tlogging.Infof(ctx, \"scanSchedulingUnitBenchmark -- Collected %v SchedulingUnits in %s; Time taken: %s\", len(sus), ns, duration.String())\n\n\t\tsuccess :\u003d 0\n\t\tfailure :\u003d 0\n\t\tstart \u003d time.Now()\n\t\tfor _, su :\u003d range sus {\n\t\t\t_, err :\u003d controller.GetSchedulingUnitData(ctx, \"\", su.GetName())\n\t\t\tif err !\u003d nil {\n\t\t\t\tfailure++\n\t\t\t\tlogging.Errorf(ctx, \"scanSchedulingUnitBenchmark[%s] -- Failed to fetch\", su.GetName())\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tsuccess++\n\t\t}\n\t\tduration \u003d time.Since(start)\n\t\tlogging.Infof(ctx, \"scanSchedulingUnitBenchmark -- GetSchedulingUnitData finished; Success: %v Failure: %v; Time taken: %s\", success, failure, duration.String())\n\t\treturn nil\n\t}\n\treturn scanTable(ctx, \"GetSchedulingUnitData\", f)\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "930f8cefed63d8416a19d8b6a579849f582da49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8083c6_ac21027c",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-21T22:07:57Z",
+      "side": 1,
+      "message": "Just realized this, we probably should uses `GetDeviceData` as it can handles SchedulingUnit, AttachedDevices.",
+      "range": {
+        "startLine": 66,
+        "startChar": 24,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "98b26fa5_79363033",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t_, err :\u003d controller.GetDeviceData(ctx, \"\", lse.GetName())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "930f8cefed63d8416a19d8b6a579849f582da49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
