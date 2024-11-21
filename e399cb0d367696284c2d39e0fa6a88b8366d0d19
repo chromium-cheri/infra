@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4a08aa_1f80ca33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-21T21:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "992c5f4b_009b5427",
+      "revId": "e399cb0d367696284c2d39e0fa6a88b8366d0d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8061c558_e78ee3b4",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "e399cb0d367696284c2d39e0fa6a88b8366d0d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37613ab4_fde291a0",
+        "filename": "go/src/infra/cros/recovery/version/version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-21T21:12:32Z",
+      "side": 1,
+      "message": "Fix applied. yes, it is possible.",
+      "parentUuid": "8061c558_e78ee3b4",
       "revId": "e399cb0d367696284c2d39e0fa6a88b8366d0d19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
