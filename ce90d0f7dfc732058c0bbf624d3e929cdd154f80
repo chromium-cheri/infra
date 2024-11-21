@@ -23,6 +23,30 @@
       },
       "revId": "ce90d0f7dfc732058c0bbf624d3e929cdd154f80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60114db6_1bf3f634",
+        "filename": "go/src/infra/cros/cmd/cft/provision/foil-provision/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-11-21T16:05:56Z",
+      "side": 1,
+      "message": "Not particularly, this is just a copied main.go from the platform/dev repo so did not make any logic changes.",
+      "parentUuid": "218d7597_1c286c61",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "ce90d0f7dfc732058c0bbf624d3e929cdd154f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
