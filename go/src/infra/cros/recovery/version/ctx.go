@@ -11,7 +11,6 @@ import (
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/cros/recovery/scopes"
-	"infra/cros/recovery/tlw"
 	"infra/cros/stableversion/keys"
 )
 
@@ -45,9 +44,9 @@ func GetClient(ctx context.Context) VersionClient {
 	return nil
 }
 
-func cacheKey(versionType tlw.VersionRequest_VersionType, devicename, board, model string, pools []string) string {
+func cacheKey(deviceType, devicename, board, model string, pools []string) string {
 	kb := keys.NewBuilder()
-	_ = kb.Add("vt", versionType.String())
+	_ = kb.Add("dt", deviceType)
 	_ = kb.Add("board", board)
 	_ = kb.Add("model", model)
 	for _, pool := range pools {

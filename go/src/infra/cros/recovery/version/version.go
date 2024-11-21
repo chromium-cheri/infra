@@ -6,7 +6,6 @@ package version
 
 import (
 	"context"
-	"strings"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -31,13 +30,24 @@ func ByDut(ctx context.Context, dut *tlw.Dut) (Data, error) {
 	if dut == nil {
 		return nil, errors.Reason("version by dut: dut is not provided").Err()
 	}
+	// TODO: update version type based on type of detail of the DUT.
+	versionType := tlw.VersionType_VERSION_UNSPECIFIED
 	pools := dut.ExtraAttributes[tlw.ExtraAttributePools]
-	v, err := version(ctx, dut.Name, tlw.VersionRequest_UNSPECIFIED, dut.GetBoard(), dut.GetModel(), pools)
+	v, err := version(ctx, dut.Name, versionType, dut.GetBoard(), dut.GetModel(), pools)
 	return v, errors.Annotate(err, "version by dut").Err()
 }
 
+// ByDeviceName finds version by device-name.
+func ByDeviceName(ctx context.Context, versionType tlw.VersionType, deviceName string) (Data, error) {
+	if deviceName == "" {
+		return nil, errors.Reason("version by device-name: please provide device-name").Err()
+	}
+	v, err := version(ctx, deviceName, versionType, "", "", nil)
+	return v, errors.Annotate(err, "version by device-name").Err()
+}
+
 // ByDetails finds version by board, model and pools info.
-func ByDetails(ctx context.Context, versionType tlw.VersionRequest_VersionType, deviceName, board, model string, pools []string) (Data, error) {
+func ByDetails(ctx context.Context, versionType tlw.VersionType, deviceName, board, model string, pools []string) (Data, error) {
 	if deviceName == "" {
 		if board == "" || model == "" {
 			return nil, errors.Reason("version by details: please provide board and model if device-name is not provided").Err()
@@ -47,18 +57,13 @@ func ByDetails(ctx context.Context, versionType tlw.VersionRequest_VersionType, 
 	return v, errors.Annotate(err, "version by details").Err()
 }
 
-func version(ctx context.Context, deviceName string, versionType tlw.VersionRequest_VersionType, board, model string, pools []string) (rData Data, _ error) {
+func version(ctx context.Context, deviceName string, versionType tlw.VersionType, board, model string, pools []string) (rData Data, _ error) {
 	c := GetClient(ctx)
 	if c == nil {
 		return nil, errors.Reason("version: client not found").Err()
 	}
-	if versionType == tlw.VersionRequest_UNSPECIFIED {
-		versionType = tlw.VersionRequest_CROS
-	}
-	if versionType == tlw.VersionRequest_CROS && strings.HasSuffix(deviceName, "-tablet") {
-		versionType = tlw.VersionRequest_TABLET
-	}
-	cacheKey := cacheKey(versionType, deviceName, board, model, pools)
+	deviceType := toDeviceType(validate(versionType, deviceName))
+	cacheKey := cacheKey(deviceType, deviceName, board, model, pools)
 	// Check if the version is in the cache before trying to read from outside.
 	// The cache is enabled to prevent instability between two calls that use version information.
 	if cData := getVersionFromCache(ctx, cacheKey); cData != nil {
@@ -79,7 +84,7 @@ func version(ctx context.Context, deviceName string, versionType tlw.VersionRequ
 		}
 	}
 	req := &fleet.GetRecoveryVersionRequest{
-		DeviceType: strings.ToLower(versionType.String()),
+		DeviceType: deviceType,
 		DeviceName: deviceName,
 		Board:      board,
 		Model:      model,
