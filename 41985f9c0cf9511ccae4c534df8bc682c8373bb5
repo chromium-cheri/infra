@@ -22,6 +22,30 @@
       },
       "revId": "41985f9c0cf9511ccae4c534df8bc682c8373bb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c32ee89b_e351287b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-21T09:08:03Z",
+      "side": 1,
+      "message": "in bug report?",
+      "parentUuid": "4111357e_8282833d",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 5
+      },
+      "revId": "41985f9c0cf9511ccae4c534df8bc682c8373bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
