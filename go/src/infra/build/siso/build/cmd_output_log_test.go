@@ -235,8 +235,8 @@ build step: cxx "./foo.o"
 			if res == nil {
 				t.Fatalf("res=nil; want non-nil")
 			}
-			if got := ui.StripANSIEscapeCodes(res.Msg(tc.width, false, tc.verboseFailures)); got != tc.want {
-				t.Errorf("cmdOutput.Msg(%d,concole=false,verboseFailures=%t) got:\n%s\nwant:\n%s", tc.width, tc.verboseFailures, got, tc.want)
+			if got := ui.StripANSIEscapeCodes(res.Msg(tc.width, tc.verboseFailures)); got != tc.want {
+				t.Errorf("cmdOutput.Msg(%d,verboseFailures=%t) got:\n%s\nwant:\n%s", tc.width, tc.verboseFailures, got, tc.want)
 			}
 		})
 	}
