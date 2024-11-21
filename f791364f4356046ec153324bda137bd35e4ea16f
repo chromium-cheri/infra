@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67491fce_d5c866d9",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-21T21:08:55Z",
+      "side": 0,
+      "message": "we should keep these.. this flow will only be executed for atp runs",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 2
+      },
+      "revId": "f791364f4356046ec153324bda137bd35e4ea16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
