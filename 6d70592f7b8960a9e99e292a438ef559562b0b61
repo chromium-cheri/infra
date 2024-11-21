@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c90abf_57a324b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2024-11-21T21:06:18Z",
+      "side": 1,
+      "message": "This CL added two supporting libraries for porting Tast servo library to infra. Please review. Thanks.",
+      "revId": "6d70592f7b8960a9e99e292a438ef559562b0b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
