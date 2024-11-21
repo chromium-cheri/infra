@@ -15,6 +15,7 @@ import (
 
 	"infra/fleetconsole/api/fleetconsolerpc"
 	"infra/fleetconsole/internal/site"
+	"infra/libs/antipattern"
 )
 
 // PingCommand pings the service.
@@ -35,7 +36,10 @@ type pingCommand struct {
 
 // Run is the main entrypoint to the ping.
 func (c *pingCommand) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	ctx := cli.GetContext(a, c, env)
+	ctx, ok := antipattern.GetGlobalT[context.Context]("consoleadmin-replacement-context")
+	if !ok {
+		ctx = cli.GetContext(a, c, env)
+	}
 	err := c.innerRun(ctx, a, args, env)
 	return c.Done(ctx, err)
 }
