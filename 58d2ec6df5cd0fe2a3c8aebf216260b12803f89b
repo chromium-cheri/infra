@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fede78bb_eb0c8627",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-21T00:23:28Z",
+      "side": 1,
+      "message": "Do see it in use any where?",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2388531f_5c2b83a6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "func scanTable(ctx context.Context, name string, fn scanTableFn) error {\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "\treturn scanTable(ctx, \"GetChromOSDeviceData\", f)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "58d2ec6df5cd0fe2a3c8aebf216260b12803f89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dc0131a_a541b4b0",
         "filename": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
         "patchSetId": 2
@@ -28,6 +79,85 @@
                 "endChar": 0
               },
               "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "58d2ec6df5cd0fe2a3c8aebf216260b12803f89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686094a3_0a323eb0",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-21T00:23:28Z",
+      "side": 1,
+      "message": "This should be negligible to overall time, but indeed the logging of detailed reason doesn\u0027t matter much in this context. It\u0027s you call.",
+      "parentUuid": "8dc0131a_a541b4b0",
+      "revId": "58d2ec6df5cd0fe2a3c8aebf216260b12803f89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88890db0_1c2878ad",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-21T00:23:28Z",
+      "side": 1,
+      "message": "Any context of why we wrap this into `indexTable` instead of just do it in scanDUTBenchmark?",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "82988c99_98da6e49",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "type indexTableFn func(context.Context, string, *string) error\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tfailure++\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tsuccess++\n"
             }
           ]
         }
