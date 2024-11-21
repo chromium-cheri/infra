@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992c5f4b_009b5427",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-11-21T21:04:16Z",
+      "side": 1,
+      "message": "nit: add to context \u0027on\u0027 client CLIs?",
+      "revId": "e399cb0d367696284c2d39e0fa6a88b8366d0d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8061c558_e78ee3b4",
+        "filename": "go/src/infra/cros/recovery/version/version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-11-21T21:04:16Z",
+      "side": 1,
+      "message": "Does this mean the local version file can be updated in the middle of an auto-repair task?",
+      "fixSuggestions": [
+        {
+          "fixId": "fad5fec7_bb21dad9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/version/version.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "\t// The cache is enabled to prevent instability between two calls that use version information,\n\t// for example, when the local version file is updated in the middle of a auto-repair task.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e399cb0d367696284c2d39e0fa6a88b8366d0d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
