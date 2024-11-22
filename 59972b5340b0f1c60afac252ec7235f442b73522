@@ -23,6 +23,30 @@
       },
       "revId": "59972b5340b0f1c60afac252ec7235f442b73522",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93bc430_69f3c486",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-11-22T18:21:10Z",
+      "side": 1,
+      "message": "I get the following errors for some unrelated files:\n```\n(chrome_infra.venv) josephsussman@josephsussman11:~/cr/infra/go/src/infra/cros/recovery$ golangci-lint run --fix internal/components/cros/amt\n../../../go.chromium.org/luci/luciexe/build/properties/json_subtract.go:47:22: cannot range over i (variable of type int) (typecheck)\n\t\t\t\t\t\tfor j :\u003d range i {\n\t\t\t\t\t\t               ^\n../../../go.chromium.org/luci/luciexe/build/properties/json_subtract.go:60:22: cannot range over i (variable of type int) (typecheck)\n\t\t\t\t\t\tfor j :\u003d range i {\n```",
+      "parentUuid": "9527fa7d_604103ed",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 0
+      },
+      "revId": "59972b5340b0f1c60afac252ec7235f442b73522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
