@@ -74,6 +74,24 @@
       ],
       "revId": "eb0e3170040f3e237b10eeac1db029a3b6dc12d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "462c4308_da06331d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-22T23:46:02Z",
+      "side": 1,
+      "message": "this is only for ATP flows",
+      "parentUuid": "858e35b6_ce7f4b4c",
+      "revId": "eb0e3170040f3e237b10eeac1db029a3b6dc12d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
