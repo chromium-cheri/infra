@@ -8,6 +8,7 @@ See http://dev.chromium.org/developers/how-tos/depottools/presubmit-scripts for
 details on the presubmit API built into gcl.
 """
 
+import collections
 import os
 
 DISABLED_PYLINT_WARNINGS = [
@@ -116,6 +117,15 @@ def CommandInGoEnv(input_api, output_api, name, cmd, kwargs):
       message=error_type)
 
 
+def _GoRoot(d):
+  while not os.path.isfile(os.path.join(d, ".golangci.yml")):
+    if os.path.isdir(os.path.join(d, ".git")):
+      return None
+    else:
+      d = os.path.dirname(d)
+    return d
+
+
 def GoCheckers(input_api, output_api):
   file_filter = lambda path: input_api.FilterSourceFile(
       path,
@@ -147,6 +157,30 @@ def GoCheckers(input_api, output_api):
           cmd=cmd,
           kwargs={'stdin': stdin}),
     )
+
+  cmd = ['golangci-lint', 'run']
+  # We aren't supposed to import presubmit_support.py, so do this instead of
+  # isinstance.
+  if input_api.change.__class__.__name__ == 'GitChange':
+    cmd.extend(['--new-from-rev', input_api.change.UpstreamBranch()])
+
+  packages = collections.defaultdict(list)
+  # golangci root -> affected files
+  for f in affected_files:
+    root = _GoRoot(os.path.dirname(f))
+    if root is not None:
+      packages[root].append(f)
+
+  for root, files in packages.items():
+    ret.append(
+        CommandInGoEnv(
+            input_api,
+            output_api,
+            name=f'Check golint on {root}',
+            cmd=cmd + files,
+            kwargs={'cwd': root},
+        ))
+
   return ret
 
 
