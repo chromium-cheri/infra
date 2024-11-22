@@ -16,6 +16,23 @@
       "message": "This CL port some of the Tast libraries that are required by the Tast servo library. This is a port with no functionality change. We also need to update go.mod because we need a newer version of gadb for one of the Tast libraries. After this CL, the next is to port the Tast servo library so the it can be used by servo-nexus.\n\nPlease review. Thanks.",
       "revId": "55eecdd813312c5bcd2b6bcb99f61b1a1b9cb39e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a433b292_995077ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2024-11-22T18:13:20Z",
+      "side": 1,
+      "message": "Hmm. Somehow the build failed. Maybe we have a different version of go. Looking into it now.",
+      "revId": "55eecdd813312c5bcd2b6bcb99f61b1a1b9cb39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
