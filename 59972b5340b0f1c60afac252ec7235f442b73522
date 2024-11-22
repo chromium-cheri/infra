@@ -47,6 +47,30 @@
       },
       "revId": "59972b5340b0f1c60afac252ec7235f442b73522",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34efb168_37cdc4ff",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-11-22T19:04:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f93bc430_69f3c486",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 0
+      },
+      "revId": "59972b5340b0f1c60afac252ec7235f442b73522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
