@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "929816df_8de12b35",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-11-22T18:11:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1c59ecc_f7b1cb5d",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 25
+      },
+      "revId": "4b46d4499b51d8c5f648cce6f07ebdf40783aae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d66f0af4_4d21ce0c",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5336b248_0a8ef9aa",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-11-22T18:11:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d66f0af4_4d21ce0c",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 8
+      },
+      "revId": "4b46d4499b51d8c5f648cce6f07ebdf40783aae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9703f69_78a89805",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-11-20T23:26:27Z",
       "side": 1,
       "message": "is it possible to have space in the value?\n\nnits: can we add example of multi-value to TestParseDigestResponse?",
+      "range": {
+        "startLine": 129,
+        "startChar": 18,
+        "endLine": 129,
+        "endChar": 19
+      },
+      "revId": "4b46d4499b51d8c5f648cce6f07ebdf40783aae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a16f24_db3dd111",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/auth_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-11-22T18:11:26Z",
+      "side": 1,
+      "message": "At one point while testing my changes I noticed my device return `\"auth,auth-int, auth\"`, which is why I have it like this in the test. I changed it to `auth,auth-int` to be less confusing and because `strongestQOP` will return the correct thing in either case.\n\n`parseDigestResponse` is agnostic to the contents of the `qop` string from the WWW-Authenticate challenge: it just packs it into a struct. It is `newAuthorization` that is expected to produce correct QoP mode and might potentially have an issue if multiple QoP values are ingested, but I am happy with existing coverage for `strongestQOP` and would rather not make the tests for `newAuthorization` more complicated by needing to track the provided and expected QoP values separately.",
+      "parentUuid": "b9703f69_78a89805",
       "range": {
         "startLine": 129,
         "startChar": 18,
