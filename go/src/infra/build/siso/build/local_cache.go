@@ -19,8 +19,8 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
-
 	"infra/build/siso/o11y/clog"
+
 	"infra/build/siso/o11y/iometrics"
 	"infra/build/siso/o11y/trace"
 	"infra/build/siso/reapi/digest"
