@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f718f5_ad0b85ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-22T23:27:43Z",
+      "side": 1,
+      "message": "LGTM w/ a nit.",
+      "revId": "d55deea80b62720df6c8111aa07dfcbe986ad9ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2fb04a8_5a218e0c",
+        "filename": "go/src/infra/unifiedfleet/app/external/interface_factory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-22T23:27:43Z",
+      "side": 1,
+      "message": "Maybe I missed something, but I saw there\u0027s a pattern in this file like\n\n```\nfunc (es *InterfaceFactory) NewXXXFactory(...) (...) {\n  if es.xxxFactory \u003d\u003d nil {\n     es.xxxFactory \u003d xxxImpl\n  }\n  return es.xxxFactory(ctx)\n}\n```\nSeems we want some flexibility, but I cannot see the reason. If there\u0027s no, why not do it directly (or even eliminate this factory interface)?\n```\nfunc (es *InterfaceFactory) NewXXXFactory(...) (...) {\n  return xxxFactoryImpl(ctx)\n}\n```",
+      "revId": "d55deea80b62720df6c8111aa07dfcbe986ad9ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
