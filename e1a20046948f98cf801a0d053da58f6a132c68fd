@@ -69,6 +69,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e6ec1d_28c44565",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-11-22T17:48:10Z",
+      "side": 1,
+      "message": "Per [the documentation](https://cs.opensource.google/go/go/+/go1.23.3:src/hash/hash.go;l\u003d26) for the `Hash` interface, `Write` never returns an error.",
+      "parentUuid": "1cb05752_296d7c9b",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 43
+      },
+      "revId": "e1a20046948f98cf801a0d053da58f6a132c68fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da9b0304_de779b15",
@@ -92,6 +116,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b28f33_2fc4ae70",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-11-22T17:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da9b0304_de779b15",
+      "range": {
+        "startLine": 270,
+        "startChar": 38,
+        "endLine": 270,
+        "endChar": 45
+      },
+      "revId": "e1a20046948f98cf801a0d053da58f6a132c68fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c88eaf6_ebf97913",
@@ -105,6 +153,24 @@
       "writtenOn": "2024-11-21T00:23:29Z",
       "side": 1,
       "message": "please pick one\n1) combine cases to run positive and negative cases in single test\n2) separate test to positive and negative cases.",
+      "revId": "e1a20046948f98cf801a0d053da58f6a132c68fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4298fc0_6da31e6a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/auth_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-11-22T17:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c88eaf6_ebf97913",
       "revId": "e1a20046948f98cf801a0d053da58f6a132c68fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
