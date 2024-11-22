@@ -16,6 +16,24 @@
       "message": "It is better to update\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipe_modules/infra_checkout/api.py;l\u003d273;drc\u003d6c4eebb124fe2cd8a27960b9fdd15e67c4ad8776\ntoo.",
       "revId": "6068f1ce90308e0a4a0c494d2f06b64cc40207af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d0ca67_3d693958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-11-22T08:43:25Z",
+      "side": 1,
+      "message": "Oh, thank you for catching that! I only searched in DEPS files, didn\u0027t see that there\u0027s another version pin somewhere else. Fixed!",
+      "parentUuid": "038d2b09_760bfbd9",
+      "revId": "6068f1ce90308e0a4a0c494d2f06b64cc40207af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
