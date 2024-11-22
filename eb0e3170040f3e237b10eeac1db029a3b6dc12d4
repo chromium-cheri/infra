@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "858e35b6_ce7f4b4c",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-11-22T19:24:13Z",
+      "side": 1,
+      "message": "This will mostly enable it for all main pool request. Is that what you\u0027re trying to do as the comment suggest you only want it for AL.",
+      "fixSuggestions": [
+        {
+          "fixId": "f5a13154_5b2c0e3c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+              "range": {
+                "startLine": 345,
+                "startChar": 0,
+                "endLine": 346,
+                "endChar": 0
+              },
+              "replacement": "\tctpReq.Pool \u003d getSchedulingPool(testJobMsg, ctpReq.IsAlRun)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+              "range": {
+                "startLine": 350,
+                "startChar": 0,
+                "endLine": 351,
+                "endChar": 0
+              },
+              "replacement": "\tctpReq.SchedulerInfo \u003d buildSchedulerInfo(ctpReq.Pool, ctpReq.IsAlRun)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+              "range": {
+                "startLine": 627,
+                "startChar": 0,
+                "endLine": 629,
+                "endChar": 0
+              },
+              "replacement": "func buildSchedulerInfo(pool string, isAlRun bool) *api.SchedulerInfo {\n\tif pool \u003d\u003d common.DefaultQuotaPool \u0026\u0026 isAlRun {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+              "range": {
+                "startLine": 641,
+                "startChar": 0,
+                "endLine": 642,
+                "endChar": 0
+              },
+              "replacement": "func getSchedulingPool(testJobMsg *common.TestJobMessage, isAlRun bool) string {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+              "range": {
+                "startLine": 656,
+                "startChar": 0,
+                "endLine": 656,
+                "endChar": 0
+              },
+              "replacement": "\n\tif pool \u003d\u003d \"\" \u0026\u0026 isAlRun {\n\t\tpool \u003d common.DefaultQuotaPool\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eb0e3170040f3e237b10eeac1db029a3b6dc12d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
