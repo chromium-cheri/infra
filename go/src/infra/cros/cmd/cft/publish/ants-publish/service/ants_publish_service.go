@@ -133,6 +133,10 @@ func (aps *AntsPublishService) resultEntries(module *atp.WorkUnit, token int64, 
 		}
 
 		startTime := result.GetStartTime().AsTime().Unix()
+		var skipReason *atp.SkippedReason
+		if result.Reason != "" {
+			skipReason = &atp.SkippedReason{ReasonMessage: result.Reason}
+		}
 		tr := &atp.TestResult{
 			InvocationId:     aps.metadata.GetAntsInvocationId(),
 			WorkUnitId:       parentWUID,
@@ -143,7 +147,9 @@ func (aps *AntsPublishService) resultEntries(module *atp.WorkUnit, token int64, 
 				CreationTimestamp: startTime,
 				CompleteTimestamp: startTime + result.GetDuration().GetSeconds(),
 			},
-			Properties: dutProps,
+			Properties:    dutProps,
+			SkippedReason: skipReason,
+			DebugInfo:     aps.debugInfo(result),
 		}
 
 		entries = append(entries, &atp.BatchInsertEntry{TestResult: tr, Token: token})
@@ -151,6 +157,16 @@ func (aps *AntsPublishService) resultEntries(module *atp.WorkUnit, token int64, 
 	}
 
 	return entries, token, nil
+}
+
+func (aps *AntsPublishService) debugInfo(result *api.TestCaseResult) *atp.DebugInfo {
+	if len(result.Errors) == 0 {
+		return nil
+	}
+
+	return &atp.DebugInfo{
+		ErrorMessage: result.GetErrors()[0].GetMessage(),
+	}
 }
 
 func (aps *AntsPublishService) uploadResults(ctx context.Context, entries []*atp.BatchInsertEntry, chunkSize int) error {

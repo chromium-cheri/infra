@@ -23,6 +23,7 @@ import (
 
 	androidlib "infra/cros/cmd/common_lib/android_api"
 	mock_androidapi "infra/cros/cmd/common_lib/android_api/mocks"
+	"infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
 	atp "infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
 )
 
@@ -331,14 +332,37 @@ func TestResultEntries(t *testing.T) {
 						TestClass:        parentWU.Name,
 						Method:           "tradefed.cts.CtsWrapWrapNoDebugTestCases",
 					},
-					TestStatus: "testError",
-					Properties: []*atp.Property{
-						{Name: "board", Value: "brya"},
-						{Name: "model", Value: "vell"},
-					},
+					TestStatus:       "testError",
+					Properties:       dutProps,
 					WorkUnitId:       parentWU.Id,
 					Timing:           &atp.Timing{},
 					PrimaryBuildInfo: buildInfo,
+				},
+			},
+		},
+		{
+			name: "skip",
+			results: []*api.TestCaseResult{
+				{
+					TestCaseId: &api.TestCase_Id{Value: "tradefed.cts.CtsWrapWrapNoDebugTestCases"},
+					Verdict:    &api.TestCaseResult_Skip_{},
+					Reason:     "skip reason",
+				},
+			},
+			wantResults: []*atp.TestResult{
+				{
+					TestIdentifier: &atp.TestIdentifier{
+						Module:           parentWU.Name,
+						ModuleParameters: dutProps,
+						TestClass:        parentWU.Name,
+						Method:           "tradefed.cts.CtsWrapWrapNoDebugTestCases",
+					},
+					TestStatus:       "testSkipped",
+					Properties:       dutProps,
+					WorkUnitId:       parentWU.Id,
+					Timing:           &atp.Timing{},
+					PrimaryBuildInfo: buildInfo,
+					SkippedReason:    &atp.SkippedReason{ReasonMessage: "skip reason"},
 				},
 			},
 		},
@@ -375,7 +399,8 @@ func TestResultEntries(t *testing.T) {
 				},
 				{
 					TestCaseId: &api.TestCase_Id{Value: "testcase#testname2"},
-					Verdict:    &api.TestCaseResult_Pass_{},
+					Verdict:    &api.TestCaseResult_Fail_{},
+					Errors:     []*api.TestCaseResult_Error{{Message: "error"}},
 				},
 			},
 			expectWU: &atp.WorkUnit{
@@ -405,11 +430,12 @@ func TestResultEntries(t *testing.T) {
 						TestClass:        "testcase",
 						Method:           "testname2",
 					},
-					TestStatus:       "pass",
+					TestStatus:       "fail",
 					Properties:       dutProps,
 					WorkUnitId:       returnWUID,
 					Timing:           &atp.Timing{},
 					PrimaryBuildInfo: buildInfo,
+					DebugInfo:        &androidbuildinternal.DebugInfo{ErrorMessage: "error"},
 				},
 			},
 		},
