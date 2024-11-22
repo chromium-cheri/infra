@@ -8,6 +8,7 @@ See http://dev.chromium.org/developers/how-tos/depottools/presubmit-scripts for
 details on the presubmit API built into gcl.
 """
 
+import collections
 import os
 
 DISABLED_PYLINT_WARNINGS = [
@@ -115,19 +116,18 @@ def CommandInGoEnv(input_api, output_api, name, cmd, kwargs):
       kwargs=kwargs,
       message=error_type)
 
-
 def GoCheckers(input_api, output_api):
   file_filter = lambda path: input_api.FilterSourceFile(
       path,
       files_to_check=[r'.*\.go$'],
       files_to_skip=THIRD_PARTY_DIRS + [r'.*\.pb\.go$', r'.*\.gen\.go$'])
   affected_files = sorted([
-      f.AbsoluteLocalPath() for f in input_api.AffectedFiles(
+      f for f in input_api.AffectedFiles(
           include_deletes=False, file_filter=file_filter)
   ])
   if not affected_files:
     return []
-  stdin = '\n'.join(affected_files).encode()
+  stdin = '\n'.join([f.AbsoluteLocalPath() for f in affected_files]).encode()
 
   tool_names = ['gofmt', 'govet']
   ret = []
@@ -147,6 +147,38 @@ def GoCheckers(input_api, output_api):
           cmd=cmd,
           kwargs={'stdin': stdin}),
     )
+
+    # TODO: Consider adding --fix to this.
+    # We aren't supposed to import presubmit_support.py, so do this instead of
+    # isinstance.
+    if input_api.change.__class__.__name__ == 'GitChange':
+      since = ['--new-from-rev', input_api.change.UpstreamBranch()]
+    else:
+      since = []
+
+    dirs = {
+        os.path.dirname(f.AbsoluteLocalPath()): os.path.dirname(f.LocalPath())
+        for f in affected_files
+    }
+    for absolute, pretty in sorted(dirs.items()):
+      ret.append(
+          CommandInGoEnv(
+              input_api,
+              output_api,
+              name=f'Check golint on {pretty}',
+              # This command cannot be run from any directory.
+              # Eg. for the package "infra/build/siso/build":
+              # * `golangci-lint .` from `src/infra/build/sisa/build` works
+              # * `golangci-lint siso/build` from `src/infra/build` works
+              # * `golangci-lint build/siso/build` from `src/infra` works
+              # * `golangci-lint infra/build/siso/build` from `src` doesn't
+
+              # The easiest way to bypass this problem is to just always run
+              # from the directory you're trying to lint.
+              cmd=['golangci-lint', 'run', *since, '.'],
+              kwargs={'cwd': absolute},
+          ))
+
   return ret
 
 
