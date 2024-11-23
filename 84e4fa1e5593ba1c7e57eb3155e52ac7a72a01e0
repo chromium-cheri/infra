@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "408f7a42_6489c3af",
+        "filename": "go/src/infra/libs/fleet/device_labels.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-23T05:06:47Z",
+      "side": 1,
+      "message": "Do we need type of device here? I see it in two way:\n1. If the scope of this lib is limit by its name `device_labels` then we can treat it more general that agnostic to device type, and \"type\" info could a label.\n2. If we ever plan to expand it more, e.g. based on device type they may have different fields other than label, then maybe different file name?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "84e4fa1e5593ba1c7e57eb3155e52ac7a72a01e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd038c00_8a4a90eb",
+        "filename": "go/src/infra/libs/fleet/device_labels.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-23T05:06:47Z",
+      "side": 1,
+      "message": "Should 0 be used as SOURCE_UNSPECIFIED in the case of misconfiguration?",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a7e29a3d_f79a7ec3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/fleet/device_labels.proto",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "    SOURCE_UNSPECIFIED \u003d 0;\n    SOURCE_HART \u003d 1;\n    SOURCE_HWID_SERVER \u003d 2;\n    SOURCE_MANUAL_INPUT \u003d 3;\n    SOURCE_AUTO_DETECTED \u003d 4;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "84e4fa1e5593ba1c7e57eb3155e52ac7a72a01e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
