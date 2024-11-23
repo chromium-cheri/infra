@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255312e4_b732a7e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-23T03:03:18Z",
+      "side": 1,
+      "message": "SGTM % a comment",
+      "revId": "b109db819aead954a832add9859aa164f57b9c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7e61c7_63588f19",
+        "filename": "go/src/infra/cros/recovery/version/version.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-23T03:03:18Z",
+      "side": 1,
+      "message": "I think we need to rename it to better reflect what the function does, e.g. `defaultTypeIfEmpty`? it takes me some effort to dig around given the new change in some execs will now pass an empty string in.",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e826c78d_af8da2e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/version/version.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\tversionType \u003d defaultTypeIfEmpty(versionType, resource)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/version/version.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\tdeviceType :\u003d toDeviceType(defaultTypeIfEmpty(versionType, deviceName))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b109db819aead954a832add9859aa164f57b9c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
