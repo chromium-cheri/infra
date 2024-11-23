@@ -1,0 +1,462 @@
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// This proto definition describes an interface layer
+// for schedulable labels of a device.
+
+syntax = "proto3";
+
+package fleet.device.labels;
+
+option go_package = "infra/libs/fleet/device;devicelabelpb";
+
+// NEXT TAG: 2
+message Device {
+  oneof device {
+    DeviceUnderTest dut = 1;
+  };
+}
+
+// NEXT TAG: 2
+message DeviceUnderTest {
+  Labels labels = 1;
+  RemovalReason removal_reason = 2;
+}
+
+message Labels {
+  string hostname = 1;
+  string hwid = 2;
+  string assettag = 3;
+  string board = 4;
+  string model = 5;
+  repeated string variant = 17;
+  string os_type = 6;
+  ECType ec_type = 10;
+  string arc = 8;
+  string sku = 9;
+  string hwid_sku = 27;
+  string dlm_sku_id = 40;
+  // Refer to whether this DUT is stable enough to be scheduled for a test.
+  bool stability = 37;
+  Phase phase = 16;
+  repeated string pools = 9;
+  repeated string hwid_component = 33;
+
+  string gpu_family = 3;
+  string gpu_id = 24;
+  string graphics = 4;
+  bool hotwording = 15;
+  bool internal_display = 8;
+  bool lucidsleep = 13;
+  string power = 6;
+  string storage = 5;
+  bool webcam = 9;
+  bool touchpad = 10;
+  bool touchscreen = 18;
+
+  CR50_Phase cr50_phase = 9;
+  string cr50_ro_keyid = 10;
+
+  repeated CTSABI cts_abi = 14;  
+  repeated CTSCPU cts_cpu = 21;
+  ModemInfo modeminfo = 35;
+  repeated SIMInfo siminfo = 36;
+
+  Peripherals peripherals = 19;
+  HardwareCapabilities capabilities = 5;
+  TestCoverageHints test_coverage_hints = 18;
+
+  // Come from manufacturing config: crbug.com/1046971
+  string wifi_chip = 32;
+
+  // devboard_type specifies the type of devboard
+  DevboardType devboard_type = 39;
+
+  // Indicates whether we have wifi network setup on the hosting location.
+  bool wifi_on_site = 41;
+
+  // TODO(b/350065958): Remove when bot/dut is decoupled from device manager.
+  // bot_size is used for test scheduler and device manager to assign tests to
+  // bots with enough RAM size.
+  BotSize bot_size = 42;
+}
+
+// Peripherals list peripherals connected to the device in the lab.
+message Peripherals {
+  bool chaos_dut = 7;
+  bool detachablebase = 12;
+   // Indicating if the device has fingerprint sensor.
+  bool fingerprint = 19;
+  bool flashrom = 14;
+  FormFactor form_factor = 23;
+
+
+  // Whether this device has Chromebook X capabilities
+  CbxState cbx = 21;
+  // The type of CBX branding available
+  CbxBranding cbx_branding = 22;
+
+
+  repeated VideoAcceleration video_acceleration = 11;
+
+
+  Carrier carrier = 16;
+  // A list of all carriers that can be tested on the DUT. This extends the carrier field which could previously only
+  // be used with a single carrier.
+  repeated Carrier supported_carriers = 41;
+  string starfish_slot_mapping = 1;
+  PeripheralState starfish_state = 46;
+
+
+
+  repeated string servo_component = 30;
+  bool has_chameleon = 5;
+  repeated ChameleonType chameleon_type = 10;
+  repeated ChameleonConnectionType chameleon_connection_types = 45;
+  TRRSType chameleon_trrs_type = 42;
+  PeripheralState chameleon_state = 33;
+
+  bool test_audiojack = 3;
+  bool test_hdmiaudio = 2;
+  bool test_usbaudio = 4;
+  bool test_usbprinting = 5;
+
+  bool has_audio_board = 6;
+  bool in_audio_box = 7;
+  // Is the DUT connected with a static 3.5mm audio cable.
+  bool connected_with_audio_cable = 23;
+  bool has_audio_loopback_dongle = 1;
+  PeripheralState audiobox_jackplugger_state = 35;
+  bool atrus = 17;
+  // The type of Audio Beamforming on the DUT.
+  string audio_beamforming_type = 51;
+  // The state of Audio Latency Toolkit
+  // See UFS peripherals.proto or go/teensy-in-audiobox-proposal for more context.
+  PeripheralState audio_latency_toolkit_state = 43;
+
+  bool stylus = 3;
+
+  bool mimo = 8;
+
+  bool has_servo = 2;
+  PeripheralState servo_state = 15;
+  string servo_type = 17;
+  ServoTopology servo_topology = 24;
+  ServoFwChannel servo_fw_channel = 27;
+  HardwareState servo_usb_state = 20;
+
+  
+
+  bool camerabox = 13;
+  CameraboxFacing camerabox_facing = 18;
+  CameraboxLight camerabox_light = 22;
+  bool huddly = 9;
+
+  // Whether DUT WiFi antenna is connected conductively or OTA.
+  bool conductive = 11;
+  bool in_wificell = 4;
+  bool with_router_802_11ax = 14;
+  // The overall state of all wifi router peripherals in the testbed.
+  PeripheralState peripheral_wifi_state = 31;
+  // WifiRouterFeatures that are supported by all wifi routers in the testbed.
+  //
+  // This is a copy of unifiedfleet.api.v1.rpc.Wifi.wifi_router_features.
+  //
+  // If there are no wifi routers this will be empty.
+  // If any routers have unknown features, this will just have a single
+  // WIFI_ROUTER_FEATURE_UNKNOWN entry.
+  // If any routers' features has a WIFI_ROUTER_FEATURE_INVALID feature, a
+  // WIFI_ROUTER_FEATURE_INVALID feature will be included along with the other
+  // common, valid features.
+  // If there are no common, valid features between all routers, this will just
+  // have a single WIFI_ROUTER_FEATURE_INVALID entry.
+  repeated WifiRouterFeature wifi_router_features = 40;
+  // All wifi router model names in the testbed.
+  repeated string wifi_router_models = 41;
+
+  bool has_bluetooth = 7;
+  // The overall state of all btpeer peripherals in the testbed.
+  PeripheralState peripheral_btpeer_state = 44;
+  // Indicate how many working btpeers for this device: crbug.com/1052511
+  optional int32 working_bluetooth_btpeer = 16;
+  HardwareState bluetooth_state = 29;
+
+
+  HardwareState storage_state = 19;
+  HardwareState battery_state = 26;
+  HardwareState cellular_modem_state = 34;
+  
+  // The overall state of the celular SIMs in the device.
+  PeripheralState sim_state = 48;
+  // The number of SIMs with connectable networks detected. This is only used in the converters
+  // and is not populated directly in UFS.
+  int32 working_sims = 49;
+  PeripheralState rpm_state = 25;
+
+
+  // The state of Human Motion Robot system, see go/fleet-infra-hmr-support for more context.
+  PeripheralState hmr_state = 36;
+
+  // The components supported by the PASIT testbed. This is a list of all of the
+  // components in the testbed and their count e.g. "DOCK-1, MONITOR-1, MONITOR-2..."
+  repeated string pasit_components = 47;
+
+  // The state of Intel AMT management, see go/flex-amt-enabled-repair for more context.
+  PeripheralState amt_manager_state = 50;
+}
+
+// Devices go through the phases EVT -> DVT -> PVT during early development.
+// Post launch devices are in the MP phase.
+//
+// NEXT TAG: 9
+enum Phase {
+  PHASE_INVALID = 0;
+  PHASE_EVT = 1;
+  PHASE_EVT2 = 2;
+  PHASE_DVT = 3;
+  PHASE_DVT2 = 4;
+  PHASE_PVT = 5;
+  PHASE_PVT2 = 6;
+  PHASE_PVT3 = 7;
+  PHASE_MP = 8;
+}
+
+// NEXT TAG: 6
+enum OSType {
+  OS_TYPE_INVALID = 0;
+  OS_TYPE_ANDROID = 1;
+  OS_TYPE_CROS = 2;
+  OS_TYPE_JETSTREAM = 3;
+  OS_TYPE_MOBLAB = 4;
+  OS_TYPE_LABSTATION = 5;
+}
+
+// NEXT TAG: 2
+enum ECType {
+  EC_TYPE_INVALID = 0;
+  EC_TYPE_CHROME_OS = 1;
+}
+
+// NEXT TAG: 3
+enum CTSCPU {
+  CTS_CPU_INVALID = 0;
+  CTS_CPU_ARM = 1;
+  CTS_CPU_X86 = 2;
+}
+
+// NEXT TAG: 3
+enum CTSABI {
+  CTS_ABI_INVALID = 0;
+  CTS_ABI_ARM = 1;
+  CTS_ABI_X86 = 2;
+}
+
+// NEXT TAG: 3
+enum CR50_Phase {
+  CR50_PHASE_INVALID = 0;
+  CR50_PHASE_PREPVT = 1;
+  CR50_PHASE_PVT = 2;
+}
+
+// NEXT TAG: 2
+enum BotSize {
+  BOT_SIZE_INVALID = 0;
+  BOT_SIZE_LARGE = 1;
+}
+
+// NEXT TAG: 4
+enum DevboardType {
+  DEVBOARD_TYPE_INVALID = 0;
+  DEVBOARD_TYPE_ANDREIBOARD =1;
+  DEVBOARD_TYPE_ICETOWER = 2;
+  DEVBOARD_TYPE_DRAGONCLAW = 3;
+}
+
+enum ChameleonType {
+  CHAMELEON_TYPE_INVALID = 0;
+  CHAMELEON_TYPE_DP = 1;
+  CHAMELEON_TYPE_HDMI = 2;
+  CHAMELEON_TYPE_V2 = 3;
+  CHAMELEON_TYPE_V3 = 4;
+  CHAMELEON_TYPE_RPI = 5;
+}
+
+enum ChameleonConnectionType {
+  CHAMELEON_CONNECTION_TYPE_INVALID = 0;
+  CHAMELEON_CONNECTION_TYPE_AUDIOJACK = 1;
+  CHAMELEON_CONNECTION_TYPE_USB = 2;
+  CHAMELEON_CONNECTION_TYPE_HDMI = 3;
+  CHAMELEON_CONNECTION_TYPE_DP = 4;
+}
+
+enum TRRSType {
+  TRRS_TYPE_UNSPECIFIED = 0;
+  TRRS_TYPE_CTIA = 1;
+  TRRS_TYPE_OMTP = 2;
+}
+
+// Facing of DUT's camera to be tested whose FOV should cover chart tablet's
+// screen in camerabox setup.
+// NEXT TAG: 4
+enum CameraboxFacing {
+  CAMERABOX_FACING_UNKNOWN = 0;
+  CAMERABOX_FACING_BACK = 1;
+  CAMERABOX_FACING_FRONT = 2;
+  CAMERABOX_FACING_NOCAMERA = 3;
+}
+
+// External light source in the camerabox, LED or NOLED.
+// NEXT TAG: 3
+enum CameraboxLight {
+  CAMERABOX_LIGHT_UNKNOWN = 0;
+  CAMERABOX_LIGHT_LED = 1;
+  CAMERABOX_LIGHT_NOLED = 2;
+}
+
+// Copy of chromiumos.test.lab.api.WifiRouterFeature.
+//
+// Recognized hardware and software features of WiFi router peripherals in
+// our testbeds.
+//
+// This is not an exhaustive list of features supported by these test WiFi
+// routers. The intent is to only track features that may differ between the
+// different types of WiFi router devices in our labs.
+enum WifiRouterFeature {
+  // Features are not known.
+  WIFI_ROUTER_FEATURE_UNKNOWN = 0;
+
+  // Feature was parsed from device, but it did not match any known features.
+  WIFI_ROUTER_FEATURE_INVALID = 1;
+
+  // WiFi 1 (IEEE 802.11a) support.
+  WIFI_ROUTER_FEATURE_IEEE_802_11_A = 2;
+
+  // WiFi 2 (IEEE 802.11b) support.
+  WIFI_ROUTER_FEATURE_IEEE_802_11_B = 3;
+
+  // WiFi 3 (IEEE 802.11g) support.
+  WIFI_ROUTER_FEATURE_IEEE_802_11_G = 4;
+
+  // WiFi 4 (IEEE 802.11n) support.
+  WIFI_ROUTER_FEATURE_IEEE_802_11_N = 5;
+
+  // WiFi 5 (IEEE 802.11ac) support.
+  WIFI_ROUTER_FEATURE_IEEE_802_11_AC = 6;
+
+  // WiFi 6 (IEEE 802.11ax, 2.4GHz, 5GHz) support.
+  WIFI_ROUTER_FEATURE_IEEE_802_11_AX = 7;
+
+  // WiFi 6E (IEEE 802.11ax, 6GHz) support.
+  WIFI_ROUTER_FEATURE_IEEE_802_11_AX_E = 8;
+
+  // WiFi 7 (IEEE 802.11be) support.
+  WIFI_ROUTER_FEATURE_IEEE_802_11_BE = 9;
+
+  // The CPU is fast enough to support a double bridge over veth.
+  WIFI_ROUTER_FEATURE_DOUBLE_BRIDGE_OVER_VETH = 10;
+
+  // GCMP and GCMP-256 pairwise and group cipher support.
+  WIFI_ROUTER_FEATURE_GCMP = 11;
+
+  // SAE-EXT-KEY support for AKM-24/25.
+  WIFI_ROUTER_FEATURE_SAE_EXT_KEY = 12;
+}
+
+// Next Tag: 6
+message SIMInfo {
+  optional int32 slot_id = 1;
+  optional SIMType type = 2;
+  optional string eid = 3;
+  optional bool test_esim = 4;
+  repeated SIMProfileInfo profile_info = 5;
+}
+
+// Next Tag: 6
+message SIMProfileInfo {
+  optional string iccid = 1;
+  optional string sim_pin = 2;
+  optional string sim_puk = 3;
+  optional NetworkProvider carrier_name = 4;
+  // Carrier provided number
+  optional string own_number = 5;
+}
+
+// NEXT TAG: 30
+enum Carrier {
+  CARRIER_INVALID = 0;
+  CARRIER_ATT = 1;
+  CARRIER_TMOBILE = 2;
+  CARRIER_VERIZON = 3;
+  CARRIER_SPRINT = 4;
+  CARRIER_TESTESIM = 5;
+  CARRIER_ESIM = 6;
+  CARRIER_MULTISIM = 7;
+  CARRIER_ROAMSIM = 8;
+  CARRIER_DOCOMO = 9;
+  CARRIER_SOFTBANK = 10;
+  CARRIER_KDDI = 11;
+  CARRIER_RAKUTEN = 12;
+  CARRIER_VODAFONE = 13;
+  CARRIER_EE = 14;
+  CARRIER_AMARISOFT = 15;
+  CARRIER_ROGER = 16;
+  CARRIER_BELL = 17;
+  CARRIER_TELUS = 18;
+  CARRIER_STARFISH = 19;
+  CARRIER_STARFISHPLUS = 20;
+  CARRIER_PINLOCK = 21;
+  CARRIER_FI = 22;
+  CARRIER_CMW500 = 23;
+  CARRIER_CMX500 = 24;
+  CARRIER_RAK = 25;
+  CARRIER_CBRS = 26;
+  CARRIER_LINEMO = 27;
+  CARRIER_POVO = 28;
+  CARRIER_HANSHIN = 29;
+}
+
+// NEXT TAG: 13
+enum VideoAcceleration {
+  VIDEO_ACCELERATION_INVALID = 0;
+  VIDEO_ACCELERATION_H264 = 1;
+  VIDEO_ACCELERATION_ENC_H264 = 2;
+  VIDEO_ACCELERATION_VP8 = 3;
+  VIDEO_ACCELERATION_ENC_VP8 = 4;
+  VIDEO_ACCELERATION_VP9 = 5;
+  VIDEO_ACCELERATION_ENC_VP9 = 6;
+  VIDEO_ACCELERATION_VP9_2 = 7;
+  VIDEO_ACCELERATION_ENC_VP9_2 = 8;
+  VIDEO_ACCELERATION_H265 = 9;
+  VIDEO_ACCELERATION_ENC_H265 = 10;
+  VIDEO_ACCELERATION_MJPG = 11;
+  VIDEO_ACCELERATION_ENC_MJPG = 12;
+}
+
+// Next tag: 3
+// We care about the both true/false cases, so we need a default value to
+// avoid "false" getting added to an empty struct
+enum CbxState {
+  CBX_STATE_UNSPECIFIED = 0;
+  CBX_STATE_TRUE = 1;
+  CBX_STATE_FALSE = 2;
+}
+
+// Next tag: 3
+enum CbxBranding {
+  CBX_BRANDING_UNSPECIFIED = 0;
+  CBX_BRANDING_SOFT_BRANDING = 1;
+  CBX_BRANDING_HARD_BRANDING = 2;
+}
+
+// Next tag: 8
+enum FormFactor {
+  FORM_FACTOR_UNSPECIFIED = 0;
+  FORM_FACTOR_CLAMSHELL = 1;
+  FORM_FACTOR_CONVERTIBLE = 2;
+  FORM_FACTOR_DETACHABLE = 3;
+  FORM_FACTOR_CHROMEBASE = 4;
+  FORM_FACTOR_CHROMEBOX = 5;
+  FORM_FACTOR_CHROMEBIT = 6;
+  FORM_FACTOR_CHROMESLATE = 7;
+}
