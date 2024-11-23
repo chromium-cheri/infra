@@ -1,0 +1,51 @@
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// This proto definition describes an interface layer of a device.
+
+syntax = "proto3";
+
+package fleet.device.labels;
+
+option go_package = "infra/libs/fleet/device;devicelabelpb";
+
+import "google/protobuf/any.proto";
+
+
+// NEXT TAG: 2
+message Device {
+  oneof device {
+    CROSDUT cros_dut = 1;
+  };
+}
+
+// NEXT TAG: 2
+message CROSDUT {
+  repeated DeviceLabel device_labels = 1;
+}
+
+// NEXT TAG: 7
+message DeviceLabel {
+  // The generic name of this label;
+  string key = 1;
+  // The value of this label, could be Enum, string, int, bool;
+  google.protobuf.Any value = 2;
+  // The id used in scheduling layer;
+  string schedulable_id = 3;
+
+  // NEXT TAG: 6
+  enum SOURCE {
+    SOURCE_HART = 0;
+    SOURCE_HWID_SERVER = 1;
+    SOURCE_MANUAL_INPUT = 2;
+    SOURCE_AUTO_DETECTED = 3;
+  }
+
+  // The source of this device label;
+  SOURCE source = 4;
+  // The owner of this device label;
+  string owner = 5;
+  // The reason to add this device label;
+  string reason = 6;
+}
