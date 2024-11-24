@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0a58ab_dcfe8a30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-11-24T22:59:02Z",
+      "side": 1,
+      "message": "Hi Robbie \u0026 Vadim,\n\nthe App Engine release notes say that \"Go 1.23 is now available in preview\" in both the standard and flexible environments:\n- https://cloud.google.com/appengine/docs/standard/go/release-notes\n- https://cloud.google.com/appengine/docs/flexible/go/release-notes\n\nIs it fine to submit this now? Should I update the \"go122\" statement in all these `app.yaml` files in infra in this CL, too, or what is the best way to handle this?\n\nhttps://source.chromium.org/search?q\u003dfile:app.yaml%20go122\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra_superproject",
+      "revId": "87a4821ff55e99704d2436ed66e20cc8e8a47b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
