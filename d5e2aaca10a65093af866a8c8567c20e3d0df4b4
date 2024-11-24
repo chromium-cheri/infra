@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9172e9eb_a76d4ee9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-11-24T23:23:20Z",
+      "side": 1,
+      "message": "@ukai@google.com FYI, allocBase increases from 6 to 7 in go/src/infra/build/siso/hashfs/fs_test.go on Windows when upgrading Go from 1.22 to 1.23.",
+      "revId": "d5e2aaca10a65093af866a8c8567c20e3d0df4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
