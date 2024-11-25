@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1984175_03360125",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1533163
+      },
+      "writtenOn": "2024-11-25T19:11:18Z",
+      "side": 1,
+      "message": "I had not designed or tested servo-nexus Exec API.\n\nThis code change will not work as you cannot directly run the docker run on the servoD container in satlab.\nwe need to use docker client to talk to servoD container.\n\nI will raise a CL to fix Exec API tomorrow.\n\nYou can close this CL.",
+      "fixSuggestions": [
+        {
+          "fixId": "335407d3_a622a54f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "\nfunc (s *ServodService) getServodContainerIP(ctx context.Context, containerName string) (ipaddr string, err error) {\n\ts.logger.Println(\"Getting the containerIP for \", containerName)\n\t// Create filter to get container with given hostname and in running state.\n\tf :\u003d filters.NewArgs()\n\tf.Add(\"name\", containerName)\n\tf.Add(\"status\", \"running\")\n\t// Get the list of containers based on the filter above.\n\tif s.dockerClient \u003d\u003d nil {\n\t\ts.logger.Println(\"dockerClient is null.... creating the docker client now.\")\n\t\ts.dockerClient, err \u003d s.getDockerClient()\n\t\tif err !\u003d nil {\n\t\t\ts.logger.Println(\"failed to create the docker client.\")\n\t\t\treturn \"\", fmt.Errorf(\"failed to create the docker client\")\n\t\t}\n\t}\n\tcontainers, err :\u003d s.dockerClient.ContainerList(ctx, container.ListOptions{Filters: f})\n\tif err !\u003d nil {\n\t\ts.logger.Println(\"\\n Error occurred while getting the docker containers list\")\n\t\treturn \"\", err\n\t}\n\t// Return error if the container is not found or is not in running state.\n\tif len(containers) !\u003d 1 {\n\t\treturn \"\", fmt.Errorf(\"%d number of container(s) with name %s found\", len(containers), containerName)\n\t}\n\t// Get the Docker network set to the container, this is set in the drone env variables.\n\t// If not found then fall back to default network name.\n\tcnet :\u003d os.Getenv(\"DOCKER_DEFAULT_NETWORK\")\n\tif cnet \u003d\u003d \"\" {\n\t\tcnet \u003d \"default_satlab\"\n\t}\n\tif containers[0].NetworkSettings !\u003d nil {\n\t\tsatNet :\u003d containers[0].NetworkSettings.Networks[cnet]\n\t\tif satNet !\u003d nil {\n\t\t\treturn satNet.IPAddress, nil\n\t\t}\n\t\treturn \"\", fmt.Errorf(\"could not find the %q network for the container %q. Found networks: [%v]\", cnet, containerName, containers[0].NetworkSettings.Networks)\n\t}\n\treturn \"\", fmt.Errorf(\"could not find IP address for the container %q\", containerName)\n}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "\nfunc (s *ServodService) startServod(servodDockerContainerName string) error {\n\tdockerClient, err :\u003d s.getDockerClient()\n\tif err !\u003d nil {\n\t\treturn err\n\t}\n\ts.dockerClient \u003d dockerClient\n\tif ip, err :\u003d s.getServodContainerIP(context.Background(), servodDockerContainerName); err \u003d\u003d nil \u0026\u0026 ip !\u003d \"\" {\n\t\ts.logger.Println(\"Servo Container already running.\")\n\t\treturn errors.New(jobRunning)\n\t}\n\ts.logger.Println(\"Starting servod container on Satlab.\")\n\tconn, err :\u003d grpc.Dial(SatlabRPCServer, grpc.WithInsecure())\n\tif err !\u003d nil {\n\t\treturn fmt.Errorf(\"failed to initiate communication to satlab RPC %v Error %v\", err, SatlabRPCServer)\n\t}\n\tsatlabClient :\u003d satlabrpcserver.NewSatlabRpcServiceClient(conn)\n\treq :\u003d \u0026api.StartServodRequest{ServodDockerContainerName: servodDockerContainerName}\n\tif _, err :\u003d satlabClient.StartServod(context.Background(), req); err !\u003d nil {\n\t\treturn fmt.Errorf(\"SatlabRPCServer\u0027s startServo failed: %v\", err)\n\t}\n\t_, err \u003d s.getServodContainerIP(context.Background(), servodDockerContainerName)\n\tif err !\u003d nil {\n\t\treturn fmt.Errorf(\"could not get ip address of servod container on satlab\")\n\t}\n\ts.logger.Println(\"Servod container started via satlabrpc.\")\n\treturn nil\n}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "\nfunc (s *ServodService) stopServod(servodDockerContainerName string) error {\n\tdockerClient, err :\u003d s.getDockerClient()\n\tif err !\u003d nil {\n\t\treturn err\n\t}\n\ts.dockerClient \u003d dockerClient\n\tif ip, err :\u003d s.getServodContainerIP(context.Background(), servodDockerContainerName); err \u003d\u003d nil \u0026\u0026 ip !\u003d \"\" {\n\t\ts.logger.Println(\"Servo Container already running.\")\n\t\treturn errors.New(jobRunning)\n\t}\n\ts.logger.Println(\"Stopping servod container on Satlab.\")\n\tconn, err :\u003d grpc.Dial(SatlabRPCServer, grpc.WithInsecure())\n\tif err !\u003d nil {\n\t\treturn fmt.Errorf(\"failed to initiate communication to satlab RPC %v Error %v\", err, SatlabRPCServer)\n\t}\n\tsatlabClient :\u003d satlabrpcserver.NewSatlabRpcServiceClient(conn)\n\treq :\u003d \u0026api.StopServodRequest{ServodDockerContainerName: servodDockerContainerName}\n\tif _, err :\u003d satlabClient.StopServod(context.Background(), req); err !\u003d nil {\n\t\treturn fmt.Errorf(\"SatlabRPCServer\u0027s stopServo failed: %v\", err)\n\t}\n\t_, err \u003d s.getServodContainerIP(context.Background(), servodDockerContainerName)\n\tif err !\u003d nil {\n\t\treturn fmt.Errorf(\"could not get ip address of servod container on satlab\")\n\t}\n\ts.logger.Println(\"Servod container stopped via satlabrpc.\")\n\treturn nil\n}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "\nfunc (s *ServodService) StopServo(a model.CliArgs) error {\n\tif strings.Contains(a.ServodDockerContainerName, satlab) {\n\t\treturn s.stopServodOnSatlab(a.ServodDockerContainerName)\n\t}\n\treturn s.stopServoLabStation(a)\n}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "\nfunc (s *ServodService) stopServoLabStation(a model.CliArgs) error {\n\n\tvar bOut bytes.Buffer\n\tvar bErr bytes.Buffer\n\tvar err error\n\tcommand, err :\u003d s.getStopServodCmdLabstation(a)\n\tif err !\u003d nil {\n\t\treturn err\n\t}\n\tbOut, bErr, err \u003d s.commandexecutor.Run(a.ServoHostPath, command, nil, false)\n\tif err !\u003d nil {\n\t\treturn fmt.Errorf(\"error while running command %s\\nstdOut: %s\\nstdErr: %s\\n err: %s\", command, bOut.String(), bErr.String(), err.Error())\n\t}\n\treturn nil\n}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "\t\tcommand \u003d s.getStopServodCmdLabstation(a)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "// getStartServodCmdLabstation returns either a start servo command for labstation\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+              "range": {
+                "startLine": 204,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": "\n// getStopServodCmdLabstation returns either a stop servo command for labstation\nfunc (s *ServodService) getStopServodCmdLabstation(a model.CliArgs) (string, error) {\n\tif a.Board \u003d\u003d \"\" {\n\t\treturn \"\", errors.Reason(\"Board not specified\").Err()\n\t}\n\tif a.Model \u003d\u003d \"\" {\n\t\treturn \"\", errors.Reason(\"Model not specified\").Err()\n\t}\n\tif a.SerialName \u003d\u003d \"\" {\n\t\treturn \"\", errors.Reason(\"SerialName not specified\").Err()\n\t}\n\treturn fmt.Sprintf(\"stop servod %s\", getStartServodEnv(a, \"\")), nil\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ce38295d1b43e1ae77f8f5618db744e509fa1f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
