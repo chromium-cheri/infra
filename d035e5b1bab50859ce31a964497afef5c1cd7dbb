@@ -16,6 +16,23 @@
       "message": "Not sure this is the correct fix. But as described the driver isn\u0027t available anymore.",
       "revId": "d035e5b1bab50859ce31a964497afef5c1cd7dbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10bf2d61_3cf91716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2024-11-25T19:07:40Z",
+      "side": 1,
+      "message": "I also don\u0027t know if this is the right approach, but LGTM since there isn\u0027t a reason to keep this around anymore.",
+      "revId": "d035e5b1bab50859ce31a964497afef5c1cd7dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
