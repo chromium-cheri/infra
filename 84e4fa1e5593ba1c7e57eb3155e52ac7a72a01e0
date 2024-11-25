@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "facdaaff_94e9e473",
+        "filename": "go/src/infra/libs/fleet/device_labels.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-11-25T05:38:02Z",
+      "side": 1,
+      "message": "thinking it can be also device labels of other types of devices, e.g. BROWSERDUT, should it be a type?",
+      "parentUuid": "408f7a42_6489c3af",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "84e4fa1e5593ba1c7e57eb3155e52ac7a72a01e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd038c00_8a4a90eb",
         "filename": "go/src/infra/libs/fleet/device_labels.proto",
         "patchSetId": 3
