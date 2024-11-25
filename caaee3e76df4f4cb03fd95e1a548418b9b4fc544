@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67eedb6d_217283c7",
+        "filename": "go/src/infra/cros/recovery/version/type.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-25T19:03:20Z",
+      "side": 1,
+      "message": "Unspecified and empty are the same. i kept the name just in case it will change to enum. will keep as it is.",
+      "parentUuid": "0c4f3456_41404464",
+      "range": {
+        "startLine": 38,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "caaee3e76df4f4cb03fd95e1a548418b9b4fc544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdd5d040_0d45c6f4",
@@ -94,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0535bf6_b2e924e0",
+        "filename": "go/src/infra/cros/recovery/version/version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-25T19:03:20Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "cdd5d040_0d45c6f4",
+      "revId": "caaee3e76df4f4cb03fd95e1a548418b9b4fc544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d28c4c21_e442dc76",
@@ -125,6 +167,24 @@
           ]
         }
       ],
+      "revId": "caaee3e76df4f4cb03fd95e1a548418b9b4fc544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d586737d_705d9076",
+        "filename": "go/src/infra/cros/recovery/version/version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-25T19:03:20Z",
+      "side": 1,
+      "message": "the print or proto doe snot print the field name and also print a lot of extra fields which pollute the logs. i do not think we plan extend the proto for more keys.",
+      "parentUuid": "d28c4c21_e442dc76",
       "revId": "caaee3e76df4f4cb03fd95e1a548418b9b4fc544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
