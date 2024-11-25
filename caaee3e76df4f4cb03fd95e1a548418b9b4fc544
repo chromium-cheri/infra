@@ -1,0 +1,132 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86672ec0_e58f675c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-25T18:50:41Z",
+      "side": 1,
+      "message": "LGTM w/ nits.",
+      "revId": "caaee3e76df4f4cb03fd95e1a548418b9b4fc544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4f3456_41404464",
+        "filename": "go/src/infra/cros/recovery/version/type.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-25T18:50:41Z",
+      "side": 1,
+      "message": "nit: defaultTypeIfUnspecified?",
+      "range": {
+        "startLine": 38,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "850abaca_276e923e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/version/type.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "func defaultTypeIfUnspecified(t Type, deviceName string) Type {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "caaee3e76df4f4cb03fd95e1a548418b9b4fc544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd5d040_0d45c6f4",
+        "filename": "go/src/infra/cros/recovery/version/version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-25T18:50:41Z",
+      "side": 1,
+      "message": "nit: return an error here for the case that no resource name matched for WiFi routers.",
+      "fixSuggestions": [
+        {
+          "fixId": "80407f53_9b943865",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/version/version.go",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "\t\tif model \u003d\u003d \"\" {\n\t\t\treturn nil, errors.Reason(\"version by resource: resource not found for WiFi router\").Err()\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "caaee3e76df4f4cb03fd95e1a548418b9b4fc544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d28c4c21_e442dc76",
+        "filename": "go/src/infra/cros/recovery/version/version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-11-25T18:50:41Z",
+      "side": 1,
+      "message": "nit: log the whole struct w/ %v?",
+      "fixSuggestions": [
+        {
+          "fixId": "9ae1ba0e_1581c3b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/version/version.go",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Debugf(ctx, \"Version uses request: %v\", req)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "caaee3e76df4f4cb03fd95e1a548418b9b4fc544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
