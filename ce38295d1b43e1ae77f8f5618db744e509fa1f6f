@@ -104,6 +104,24 @@
       ],
       "revId": "ce38295d1b43e1ae77f8f5618db744e509fa1f6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a73df2a_dc1ea458",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2024-11-25T19:38:47Z",
+      "side": 1,
+      "message": "You are incorrect. This cl should fix ExecCmd.",
+      "parentUuid": "f1984175_03360125",
+      "revId": "ce38295d1b43e1ae77f8f5618db744e509fa1f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
