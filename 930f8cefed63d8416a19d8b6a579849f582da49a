@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdb92722_d825c1a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-25T21:42:50Z",
+      "side": 1,
+      "message": "But we don\u0027t have a \"ListDeviceData\" interface yet, are you suggesting to create the API first and measure directly in ufs-service by calling that API? e.g. from shivas.",
+      "parentUuid": "57a62d80_eb6911a4",
+      "revId": "930f8cefed63d8416a19d8b6a579849f582da49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0f90cba_f1dbbc26",
         "filename": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
         "patchSetId": 4
