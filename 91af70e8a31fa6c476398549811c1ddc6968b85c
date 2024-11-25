@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c0f88b_a8cf108b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-25T19:03:49Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 528,
+        "startChar": 1,
+        "endLine": 528,
+        "endChar": 40
+      },
+      "revId": "91af70e8a31fa6c476398549811c1ddc6968b85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
