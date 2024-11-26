@@ -46,6 +46,30 @@
       },
       "revId": "51789f154ebc0c3307bd7997899bdf4d6446c49e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eaf0965_4faa37b4",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-11-26T03:57:25Z",
+      "side": 1,
+      "message": "No, that cipd package is just the raw binary used, so its proper to be `cros-test`. Just need this config name and the Dockerfile to be updated to reflect `tradefed`",
+      "parentUuid": "ddd6f4a2_a8603363",
+      "range": {
+        "startLine": 258,
+        "startChar": 10,
+        "endLine": 258,
+        "endChar": 19
+      },
+      "revId": "51789f154ebc0c3307bd7997899bdf4d6446c49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
