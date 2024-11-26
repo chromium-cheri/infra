@@ -290,6 +290,9 @@ func GetDeviceLeaseRecordByID(ctx context.Context, db *sql.DB, recordID string) 
 		&expirationTime,
 		&lastUpdatedTime,
 	)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, nil
+	}
 	if err != nil {
 		logging.Debugf(ctx, "GetDeviceLeaseRecordByID: failed to get DeviceLeaseRecord %s: %s", recordID, err)
 		return nil, fmt.Errorf("get device lease record by id %q: %w", recordID, err)

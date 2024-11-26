@@ -122,7 +122,7 @@ func TestGetExtendLeaseRequestByIdemKey(t *testing.T) {
 
 			record, err := GetExtendLeaseRequestByIdemKey(ctx, db, "fe20140c-b1aa-4953-90fc-d15677df0c6a")
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, record, should.Equal(ExtendLeaseRequest{
+			assert.Loosely(t, record, should.Match(&ExtendLeaseRequest{
 				ID:             "test-extend-record-1",
 				LeaseID:        "test-lease-record-1",
 				IdempotencyKey: "fe20140c-b1aa-4953-90fc-d15677df0c6a",
@@ -166,8 +166,8 @@ func TestGetExtendLeaseRequestByIdemKey(t *testing.T) {
 				WillReturnRows(rows)
 
 			record, err := GetExtendLeaseRequestByIdemKey(ctx, db, "fe20140c-b1aa-4953-90fc-d15677df0c6a")
-			assert.Loosely(t, err, should.ErrLike("no rows in result set"))
-			assert.Loosely(t, record, should.Equal(ExtendLeaseRequest{}))
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, record, should.BeNil)
 		})
 	})
 }
