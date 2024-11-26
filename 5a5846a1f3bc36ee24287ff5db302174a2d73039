@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f43293_a5085371",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-11-26T19:04:23Z",
+      "side": 1,
+      "message": "since we are updating invocation props in CTP now and not ants-publish. Do we need this here?",
+      "revId": "5a5846a1f3bc36ee24287ff5db302174a2d73039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
