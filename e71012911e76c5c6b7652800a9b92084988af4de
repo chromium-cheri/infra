@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc6a5325_3412ca0b",
+        "filename": "go/src/infra/fleetconsole/internal/devicemanagerclient/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-26T16:23:39Z",
+      "side": 1,
+      "message": "This option does not work.",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "e71012911e76c5c6b7652800a9b92084988af4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec652ac_1a27f005",
+        "filename": "go/src/infra/fleetconsole/internal/devicemanagerclient/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-26T16:23:39Z",
+      "side": 1,
+      "message": "This is just wrong. Remove!",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "e71012911e76c5c6b7652800a9b92084988af4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
