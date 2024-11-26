@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c12176df_26b63cdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-11-26T01:47:43Z",
+      "side": 1,
+      "message": "Hmmm.. if we measure a single function(e.g. controller.GetChromeOSDeviceData) and then extrapolate by multiple that with # of DUTs would that make it much slower than batch read?\n\nGood point on datastore transaction limit(I wasn\u0027t aware of that), so if we proceed with maximum page size(close to 10 MB) than it satisfy measure the \"minimum time needed for UFS to read all data internally?\n\nBascially I think we\u0027re comparing:\n* Read all raw format(e.g. GetDeviceDataResponse) -\u003e convert to dimensions(labels) use existing libs -\u003e feed to frontend server(can compress to get over with size limitation).\n* Read all raw format(e.g. GetDeviceDataResponse) from in-memory store -\u003e convert to labels(dimensions) data use existing libs -\u003e feed to frontend server(can compress to get over with size limitation).\n* Read all label data from in-memory store --\u003e feed to frontend server(can compress to get over with size limitation).",
+      "parentUuid": "596c664a_7823e0f4",
+      "revId": "930f8cefed63d8416a19d8b6a579849f582da49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0f90cba_f1dbbc26",
         "filename": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
         "patchSetId": 4
