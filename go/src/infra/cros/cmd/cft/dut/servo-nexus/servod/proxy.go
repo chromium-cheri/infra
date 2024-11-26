@@ -12,7 +12,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cros/cmd/cft/dut/cros-servod/ssh"
+	"infra/cros/cmd/cft/dut/servo-nexus/ssh"
 )
 
 // proxy holds info to perform proxy confection to servod daemon.
