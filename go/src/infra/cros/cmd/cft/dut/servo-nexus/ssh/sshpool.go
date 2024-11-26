@@ -4,7 +4,7 @@
 
 // Package ssh helps manage a pool of SSH clients.
 // This file was copy-pasted from go/src/infra/libs of chromium repo to make
-// cros-servod build. Let's call this "vendoring a pinned version of sshpool".
+// servo-nexus build. Let's call this "vendoring a pinned version of sshpool".
 package ssh
 
 import (
