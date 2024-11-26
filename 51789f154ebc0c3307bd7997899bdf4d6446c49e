@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "164e6dea_1e22b6c9",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-11-26T00:15:33Z",
+      "side": 1,
+      "message": "Let\u0027s change this to `tradefed`. `cros-test` should be reserved for a default cros-test container, whereas this is packaged to be tradefed",
+      "range": {
+        "startLine": 258,
+        "startChar": 10,
+        "endLine": 258,
+        "endChar": 19
+      },
+      "revId": "51789f154ebc0c3307bd7997899bdf4d6446c49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
