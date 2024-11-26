@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "596c664a_7823e0f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-11-26T00:23:37Z",
+      "side": 1,
+      "message": "No, That would be one way of estimating what the time taken would be (and probably better way). I\u0027m suggesting that we measure the time for each of the time consuming functions like `controller.GetChromeOSDeviceData` and then extrapolate.\n\nThis will also be running in dumper (which is a different binary and a process). I assume this API will work through UFS. \n\nWe could do it this way, but then what do we use this time for? We cannot compare it to full RPC time (Because this is only a for loop). It only tells us the time taken to fetch all the data for given `pagesize`. We don\u0027t know if this will work (because transaction limit is 10MB, and RPC too (I think)).",
+      "parentUuid": "cdb92722_d825c1a3",
+      "revId": "930f8cefed63d8416a19d8b6a579849f582da49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0f90cba_f1dbbc26",
         "filename": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
         "patchSetId": 4
