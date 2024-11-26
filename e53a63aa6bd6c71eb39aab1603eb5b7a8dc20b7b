@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14af105_b58b3e50",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1533163
+      },
+      "writtenOn": "2024-11-26T03:32:26Z",
+      "side": 1,
+      "message": "Why are we relanding this change?\n\nIt will not work.\n\nI am working on a solution for satlab Exec cmd. \n\nPlease wait for couple of days.",
+      "fixSuggestions": [
+        {
+          "fixId": "9f082055_d088c58a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+              "range": {
+                "startLine": 221,
+                "startChar": 0,
+                "endLine": 224,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e53a63aa6bd6c71eb39aab1603eb5b7a8dc20b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
