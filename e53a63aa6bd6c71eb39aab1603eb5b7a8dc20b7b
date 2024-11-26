@@ -52,6 +52,42 @@
       "parentUuid": "c14af105_b58b3e50",
       "revId": "e53a63aa6bd6c71eb39aab1603eb5b7a8dc20b7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "975aa15d_99777fc1",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1533163
+      },
+      "writtenOn": "2024-11-26T05:15:13Z",
+      "side": 1,
+      "message": "just saw your comment on the other CL.",
+      "parentUuid": "147676fa_710b7ed7",
+      "revId": "e53a63aa6bd6c71eb39aab1603eb5b7a8dc20b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e307a09_53a8fa31",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1533163
+      },
+      "writtenOn": "2024-11-26T05:15:13Z",
+      "side": 1,
+      "message": "Just saw your comment on the other CL.\n\nThe reason I say it will not work in a test runner workflow for satlab is:\n\n the servo-nexus/cros-test/provision is running inside a drone container. However the servoD container is running on the top level of the host.\n\nSo theoretically servonexus cannot directly run \"docker exec\" against a top level docker container (due to security policies). \n\nI did test this code change: https://ci.chromium.org/ui/p/chromeos/builders/test_runner.shadow/test_runner/b8730233718160996561/overview\n\nThe exec commands fails with following expected error:\n\n```\nMaking CallServod Call with req servo_host_path:\"satlab-0wgatfqi2208805a-host3-docker_servod:22\" servod_docker_container_name:\"satlab-0wgatfqi2208805a-host3-docker_servod\" command:\"ls\" req.ServodDockerContainerName : satlab-0wgatfqi2208805a-host3-docker_servod\n2024/11/26 05:03:09 setup_usb_state.go:49: \u003cfoil-provision\u003ePrint std out\n2024/11/26 05:03:09 setup_usb_state.go:50: \u003cfoil-provision\u003e[]\n2024/11/26 05:03:09 setup_usb_state.go:51: \u003cfoil-provision\u003ePrint std err\n2024/11/26 05:03:09 setup_usb_state.go:52: \u003cfoil-provision\u003e[]\n2024/11/26 05:03:09 setup_usb_state.go:53: \u003cfoil-provision\u003ePrint GetExitInfo\n2024/11/26 05:03:09 setup_usb_state.go:54: \u003cfoil-provision\u003e\u003cnil\u003e\n2024/11/26 05:03:09 setup_usb_state.go:57: \u003cfoil-provision\u003ePrinting the error for execCmd  rpc error: code \u003d Unknown desc \u003d dial tcp 192.168.100.7:22: connect: connection refused\n```\n\nTo solve this, satlab team have introduced a hack, where they allow us to create a docker client over tcp(on port 2375). They opened 2375 port just for this usecase. I am going to make a change to use docker client to execute command against top level container (servod) from within a DinD servo-nexus.",
+      "parentUuid": "147676fa_710b7ed7",
+      "revId": "e53a63aa6bd6c71eb39aab1603eb5b7a8dc20b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
