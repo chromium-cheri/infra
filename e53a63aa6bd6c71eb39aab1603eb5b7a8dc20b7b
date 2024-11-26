@@ -34,6 +34,24 @@
       ],
       "revId": "e53a63aa6bd6c71eb39aab1603eb5b7a8dc20b7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147676fa_710b7ed7",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-servod/servodserver/servodserver_cli.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1533163
+      },
+      "writtenOn": "2024-11-26T03:46:25Z",
+      "side": 1,
+      "message": "First, I am doing a big refactoring:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/6051233\n\nAfter this code change is pushed I will work on to support ExecCmd api for satlab.\n\nETA is 1 week.",
+      "parentUuid": "c14af105_b58b3e50",
+      "revId": "e53a63aa6bd6c71eb39aab1603eb5b7a8dc20b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
