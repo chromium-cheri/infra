@@ -560,7 +560,7 @@ func (cmd *AlStatusUpdateCmd) Execute(ctx context.Context) error {
 		}
 	}
 
-	if cmd.AlStateInfo.DoneTesting {
+	if cmd.AlStateInfo.DoneTesting && !cmd.AlStateInfo.TreeClosed {
 		service, err := androidapi.NewAndroidBuildService(ctx, androidapi.SERVICEACCOUNT, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
 		if err != nil {
 			return err
@@ -574,6 +574,10 @@ func (cmd *AlStatusUpdateCmd) Execute(ctx context.Context) error {
 				return err
 			}
 		}
+
+		// Mark the tree as closed so that we do not try to close it again if we
+		// are in a cleanup command
+		cmd.AlStateInfo.TreeClosed = true
 
 		err = cmd.updateInvocationProperties(ctx, service)
 		if err != nil {

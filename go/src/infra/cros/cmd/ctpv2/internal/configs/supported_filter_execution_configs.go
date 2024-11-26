@@ -68,7 +68,11 @@ func GenerateFilterConfigs(ctx context.Context, totalFilters int) *common_config
 	mainConfigs = append(mainConfigs, ScheduleTasks_NoExecutor)
 	mainConfigs = append(mainConfigs, AlStatusUpdate_NoExecutor)
 
-	return &common_configs.Configs{MainConfigs: mainConfigs, CleanupConfigs: []*common_configs.CommandExecutorPairedConfig{}}
+	cleanUpCommands := []*common_configs.CommandExecutorPairedConfig{
+		AlStatusUpdate_NoExecutor,
+	}
+
+	return &common_configs.Configs{MainConfigs: mainConfigs, CleanupConfigs: cleanUpCommands}
 }
 
 // GeneratePreConfigs generates pre cmd execution for ctpv2.

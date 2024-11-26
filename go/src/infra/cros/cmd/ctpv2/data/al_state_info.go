@@ -16,6 +16,7 @@ import (
 type AlStateInfo struct {
 	IsAlRun     bool
 	DoneTesting bool
+	TreeClosed  bool
 
 	// Input test job that should not change during execution and only be used as reader
 	InputTestJob *common.TestJobMessage
