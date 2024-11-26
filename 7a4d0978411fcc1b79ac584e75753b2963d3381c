@@ -22,6 +22,30 @@
       },
       "revId": "7a4d0978411fcc1b79ac584e75753b2963d3381c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd59371_398f09cb",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-11-26T18:32:27Z",
+      "side": 1,
+      "message": "it that why ABTD falling back to this? \n\nDo we have any HW testing going on in release? (I think the answer is no)\n\nSeparating Presubmit from release testing could be interesting.. for now will only do this when trigger type is WORK_NODE which presubmit uses.\n\nSounds good?",
+      "parentUuid": "8d1c6162_7fee6459",
+      "range": {
+        "startLine": 408,
+        "startChar": 1,
+        "endLine": 408,
+        "endChar": 43
+      },
+      "revId": "7a4d0978411fcc1b79ac584e75753b2963d3381c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
