@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c878cb1f_5833b950",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-11-26T21:34:54Z",
+      "side": 1,
+      "message": "\u003e Hmmm.. if we measure a single function(e.g. controller.GetChromeOSDeviceData) and then extrapolate by multiple that with # of DUTs would that make it much slower than batch read?\n\nI don\u0027t know. But, I\u0027d assume it is. What\u0027s the benefit of batching otherwise\n\n\u003e Bascially I think we\u0027re comparing:\n\u003e * Read all raw format(e.g. GetDeviceDataResponse) -\u003e convert to dimensions(labels) use existing libs -\u003e feed to frontend server(can compress to get over with size limitation).\n\u003e * Read all raw format(e.g. GetDeviceDataResponse) from in-memory store -\u003e convert to labels(dimensions) data use existing libs -\u003e feed to frontend server(can compress to get over with size limitation).\n\u003e * Read all label data from in-memory store --\u003e feed to frontend server(can compress to get over with size limitation).\n\nConsider that there are 3 major time consuming steps for this.\n* RPC transit time: This would be the time taken to send the message from client to the service + the response time from service to client. Excluding the time taken to process the RPC + datastore time (which we think is \u003c 5s) [let\u0027s call this x]\n* Datastore fetch time: This would be the time taken to fetch all the necessary data from datastore backend [let\u0027s call this y]\n* RPC processing time: This would be time taken by all the code in UFS eg: converting to dimensions [let\u0027s call this z]\n\nSuch that x + y + z \u003d RPC latency measured at client.\n\nCase 1: y \u003e\u003e\u003e x + z\n\nWe would benefit from adding a cache here and see a lot of benefits.\n\nCase 2: z \u003e\u003e\u003e x + y\n\nWe would benefit from adding a pre-computed table here for this conversion. It doesn\u0027t have to be a in-memory cache if z \u003e\u003e\u003e y (could be another table).\n\nCase 3: x \u003e\u003e\u003e y + z\n\nWe do nothing, it\u0027s as good as it gets\n\nNow the question is, how do we measure this. Ideally, we implement the RPC first and then see if it needs an improvement. If we don\u0027t have that data, we should estimate x, y and z\n\nBut, if we just want an answer for will the cache help us. We could estimate y by adding a metric or using the CL. We could benchmark one of the RPCs roundtrip from UI (Use the current number from the UI study?) or shivas (Benchmark the RPC time for any one RPC that could be representative of the desired RPC (ListMachineLSEs?)). We just need to estimate y/(x+y), which is the ratio of the time for database query (my take is it should be at least 0.1 for us to think about speeding it up). \n\nHere are my thoughts on estimating all 3 of them\n* y: We estimate latency for each of the functions. Similar to what is presented in this CL. Preferably real time data (vs experimental approach in here)\n* z: I assume this is basically something that looks like (https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go;l\u003d764). If that is the case, we estimate latency for this function. If the idea is to rewrite this into a new function that only spits out key value-list pairs for filtering. Then it\u0027s hard to estimate this without implementing it.\n* x: The only way to correctly estimate this would be to implement the thing. But, we could get a rough idea if we add this metric to shivas. It would give us a client side RPC latency. (We could also add the size of the http response to the metric)\n\nI say we estimate x and y first. That will let us decide if we should implement a datastore cache. If we think cache will help here, then we can go ahead in that direction. Irrespective of what that shows, we still need to estimate z. And the best way to do that would be to implement the full RPC IMO. (My gut feeling is that z will be the smallest one. Because all operations are done by CPU in memory and the logic is basically O(1) as it is format conversion)",
+      "parentUuid": "c12176df_26b63cdc",
+      "revId": "930f8cefed63d8416a19d8b6a579849f582da49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0f90cba_f1dbbc26",
         "filename": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
         "patchSetId": 4
