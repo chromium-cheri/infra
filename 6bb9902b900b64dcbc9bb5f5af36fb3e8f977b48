@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff33a92_63f4cc46",
+        "filename": "go/src/infra/cros/servo/xmlrpc/xmlrpc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1533163
+      },
+      "writtenOn": "2024-11-26T03:36:52Z",
+      "side": 1,
+      "message": "Why do you need this?\nServo-nexus already has xmlrpc imported.\nsee : infra/cros/cmd/cft/dut/cros-servod/xmlrpc/xmlrpc.go",
+      "fixSuggestions": [
+        {
+          "fixId": "9745c8a4_06188c75",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/servo/xmlrpc/xmlrpc.go",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 5,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6bb9902b900b64dcbc9bb5f5af36fb3e8f977b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
