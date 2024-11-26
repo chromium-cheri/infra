@@ -177,13 +177,13 @@ func (s *Server) ReleaseDevice(ctx context.Context, r *api.ReleaseDeviceRequest)
 func (s *Server) ExtendLease(ctx context.Context, r *api.ExtendLeaseRequest) (*api.ExtendLeaseResponse, error) {
 	logging.Debugf(ctx, "ExtendLease: received ExtendLeaseRequest %v", r)
 
-	// Check idempotency of ExtendLeaseRequest. Return request if it is a
-	// duplicate.
+	// Check idempotency of ExtendLeaseRequest. Return the existing request if it
+	// is a duplicate.
 	rsp, err := controller.CheckExtensionIdempotency(ctx, s.ServiceClients.DBClient.Conn, r.GetIdempotencyKey())
 	if err != nil {
-		return nil, err
+		return nil, status.Errorf(codes.Internal, "ExtendLease: %s", err)
 	}
-	if rsp.GetLeaseId() != "" {
+	if rsp != nil {
 		return rsp, nil
 	}
 

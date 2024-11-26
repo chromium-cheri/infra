@@ -268,22 +268,23 @@ func allDevicesHaveErrors(resps []*api.LeaseDeviceResponse) bool {
 // the leased state on a device.
 func ExtendLease(ctx context.Context, db *sql.DB, r *api.ExtendLeaseRequest) (*api.ExtendLeaseResponse, error) {
 	// TODO (b/328662436): Collect metrics
-	record, err := model.GetDeviceLeaseRecordByID(ctx, db, r.GetLeaseId())
+	leaseID := r.GetLeaseId()
+	record, err := model.GetDeviceLeaseRecordByID(ctx, db, leaseID)
 	if err != nil {
-		return &api.ExtendLeaseResponse{}, err
+		return nil, status.Errorf(codes.Internal, "extend lease: %s", err)
+	}
+	if record == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "extend lease: unexisting lease id: %s", leaseID)
 	}
 
 	timeNow := time.Now()
 	if record.ExpirationTime.Before(timeNow) {
-		return &api.ExtendLeaseResponse{
-			LeaseId:        r.GetLeaseId(),
-			ExpirationTime: timestamppb.New(record.ExpirationTime),
-		}, errors.New("ExtendLease: lease is already expired")
+		return nil, status.Errorf(codes.InvalidArgument, "lease %q is alread expired at %s", leaseID, record.ExpirationTime)
 	}
 
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
-		return nil, errors.New("ExtendLease: failed to start database transaction")
+		return nil, status.Errorf(codes.Internal, "failed to start database transaction: %s", err)
 	}
 	defer func() {
 		if err := tx.Rollback(); err != nil {
@@ -296,7 +297,7 @@ func ExtendLease(ctx context.Context, db *sql.DB, r *api.ExtendLeaseRequest) (*a
 	newExpirationTime := record.ExpirationTime.Add(time.Second * time.Duration(extendDur))
 	newRequest := model.ExtendLeaseRequest{
 		ID:             uuid.New().String(),
-		LeaseID:        r.GetLeaseId(),
+		LeaseID:        leaseID,
 		IdempotencyKey: r.GetIdempotencyKey(),
 		ExtendDuration: extendDur,
 		ExpirationTime: newExpirationTime,
@@ -305,30 +306,30 @@ func ExtendLease(ctx context.Context, db *sql.DB, r *api.ExtendLeaseRequest) (*a
 	err = model.CreateExtendLeaseRequest(ctx, tx, newRequest)
 	if err != nil {
 		logging.Errorf(ctx, "ExtendLease: failed to create ExtendLeaseRequest %s", err)
-		return nil, err
+		return nil, fmt.Errorf("extend lease: %w", err)
 	}
 
 	// Update DeviceLeaseRecord with new expiration time
 	updatedRec := model.DeviceLeaseRecord{
-		ID:             r.GetLeaseId(),
+		ID:             leaseID,
 		ExpirationTime: newExpirationTime,
 	}
 
 	err = model.ExtendLease(ctx, tx, updatedRec)
 	if err != nil {
 		logging.Errorf(ctx, "ExtendLease: failed to update DeviceLeaseRecord %s: %s", updatedRec.ID, err)
-		return nil, err
+		return nil, fmt.Errorf("extend lease: %w", err)
 	}
 
 	if err = tx.Commit(); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("extend lease: %w", err)
 	}
 
 	// log success after commit success
 	logging.Debugf(ctx, "ExtendLease: created ExtendLeaseRequest %v", newRequest)
 
 	return &api.ExtendLeaseResponse{
-		LeaseId:        r.GetLeaseId(),
+		LeaseId:        leaseID,
 		ExpirationTime: timestamppb.New(newRequest.ExpirationTime),
 	}, nil
 }
@@ -459,13 +460,16 @@ func CheckLeaseIdempotency(ctx context.Context, db *sql.DB, idemKey string) (*ap
 // record, it will return an empty response and no error.
 func CheckExtensionIdempotency(ctx context.Context, db *sql.DB, idemKey string) (*api.ExtendLeaseResponse, error) {
 	existingRecord, err := model.GetExtendLeaseRequestByIdemKey(ctx, db, idemKey)
-	if err == nil {
-		return &api.ExtendLeaseResponse{
-			LeaseId:        existingRecord.LeaseID,
-			ExpirationTime: timestamppb.New(existingRecord.ExpirationTime),
-		}, nil
+	if err != nil {
+		return nil, fmt.Errorf("check extension idempotency: %w", err)
 	}
-	return &api.ExtendLeaseResponse{}, nil
+	if existingRecord == nil {
+		return nil, nil
+	}
+	return &api.ExtendLeaseResponse{
+		LeaseId:        existingRecord.LeaseID,
+		ExpirationTime: timestamppb.New(existingRecord.ExpirationTime),
+	}, nil
 }
 
 // ExpireLeases marks expired leases as released and releases Devices in the DB.

@@ -258,7 +258,7 @@ func TestGetDeviceLeaseRecordByID(t *testing.T) {
 				WillReturnRows(rows)
 
 			record, err := GetDeviceLeaseRecordByID(ctx, db, "test-lease-record-1")
-			assert.Loosely(t, err, should.ErrLike("no rows in result set"))
+			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, record, should.BeNil)
 		})
 	})
