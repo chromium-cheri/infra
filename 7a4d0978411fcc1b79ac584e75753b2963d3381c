@@ -46,6 +46,30 @@
       },
       "revId": "7a4d0978411fcc1b79ac584e75753b2963d3381c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf46cab_759e2700",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2024-11-26T18:36:30Z",
+      "side": 1,
+      "message": "We probably don\u0027t have any release testing right now, but I think it is coming soon. And yes just when trigger type is worknode SGTM for now.",
+      "parentUuid": "fbd59371_398f09cb",
+      "range": {
+        "startLine": 408,
+        "startChar": 1,
+        "endLine": 408,
+        "endChar": 43
+      },
+      "revId": "7a4d0978411fcc1b79ac584e75753b2963d3381c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
