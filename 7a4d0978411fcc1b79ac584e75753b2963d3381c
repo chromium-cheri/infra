@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d1c6162_7fee6459",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2024-11-26T01:16:44Z",
+      "side": 1,
+      "message": "Is this just for presubmit or all AL requests?\n\nI think the release builds don\u0027t have the target release \"trunk_staging\" in their names.\nhttp://android-build/build_explorer/branch/git_main-al-test-release/?gridSize\u003d20\u0026selectionType\u003dMOST_RECENT_N_BUILDS\u0026numBuilds\u003d20\u0026buildType\u003ddefault",
+      "range": {
+        "startLine": 408,
+        "startChar": 1,
+        "endLine": 408,
+        "endChar": 43
+      },
+      "revId": "7a4d0978411fcc1b79ac584e75753b2963d3381c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
