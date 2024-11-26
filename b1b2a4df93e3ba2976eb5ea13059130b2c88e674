@@ -40,6 +40,30 @@
       ],
       "revId": "b1b2a4df93e3ba2976eb5ea13059130b2c88e674",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc97970_92941c29",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/get_stable_version_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-11-26T18:10:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bba7963b_02772db3",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "b1b2a4df93e3ba2976eb5ea13059130b2c88e674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
