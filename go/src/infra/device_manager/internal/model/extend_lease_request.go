@@ -7,6 +7,7 @@ package model
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"time"
 
 	"go.chromium.org/luci/common/logging"
@@ -55,7 +56,7 @@ func CreateExtendLeaseRequest(ctx context.Context, tx *sql.Tx, request ExtendLea
 }
 
 // GetExtendLeaseRequestByIdemKey gets a ExtendLeaseRequest from the database by idempotency key.
-func GetExtendLeaseRequestByIdemKey(ctx context.Context, db *sql.DB, idemKey string) (ExtendLeaseRequest, error) {
+func GetExtendLeaseRequestByIdemKey(ctx context.Context, db *sql.DB, idemKey string) (*ExtendLeaseRequest, error) {
 	var (
 		record         ExtendLeaseRequest
 		requestTime    sql.NullTime
@@ -81,7 +82,7 @@ func GetExtendLeaseRequestByIdemKey(ctx context.Context, db *sql.DB, idemKey str
 	)
 	if err != nil {
 		logging.Debugf(ctx, "GetExtendLeaseRequestByIdemKey: failed to get ExtendLeaseRequest with Idempotency Key %s: %s", idemKey, err)
-		return record, err
+		return nil, fmt.Errorf("check extend lease request by idemKey %q: %w", idemKey, err)
 	}
 
 	// Handle possible null times
@@ -93,5 +94,5 @@ func GetExtendLeaseRequestByIdemKey(ctx context.Context, db *sql.DB, idemKey str
 	}
 
 	logging.Debugf(ctx, "GetExtendLeaseRequestByIdemKey: success: %v", record)
-	return record, nil
+	return &record, nil
 }
