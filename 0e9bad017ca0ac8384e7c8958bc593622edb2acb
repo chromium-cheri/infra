@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9e97902_ff1935a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-27T19:27:46Z",
+      "side": 1,
+      "message": "do you just want a failure in one command or test all 19 failing individually? \n\nI set the failure in this line which should act the same as if any of those filters failed.\n\nhttp://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/common_lib/common_configs/commands_execution_configs.go?l\u003d162",
+      "parentUuid": "338075fd_4dccfa74",
+      "revId": "0e9bad017ca0ac8384e7c8958bc593622edb2acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f24ea9f5_e77e0e02",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
         "patchSetId": 1
@@ -49,6 +67,30 @@
       "writtenOn": "2024-11-27T19:07:18Z",
       "side": 1,
       "message": "these publishes depends on other cmd updating the state of testJobMsg and testJobEvent\n\nif the cmd is running as cleanup cmd, we should set the state to Error. We gotta somehow figure out how the cmd would know if this is running as cleanup cmd.",
+      "range": {
+        "startLine": 600,
+        "startChar": 1,
+        "endLine": 634,
+        "endChar": 0
+      },
+      "revId": "0e9bad017ca0ac8384e7c8958bc593622edb2acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a78a14a_86d4ef68",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-11-27T19:27:46Z",
+      "side": 1,
+      "message": "i was trying to see if i could set the command to know if it was in clean up but there wasn\u0027t really a great way. The best solution i could think of was to change execute to have a cleanup flag but then every single command will need to update. The other option is to duplicate this command and make a clean up al status update but we\u0027d need to talk about which command should be migrated.",
+      "parentUuid": "f24ea9f5_e77e0e02",
       "range": {
         "startLine": 600,
         "startChar": 1,
