@@ -13,6 +13,7 @@ import (
 	"testing"
 
 	"infra/cros/recovery/models"
+	"infra/cros/satlab/common/utils/misc"
 )
 
 // TestWriteLocalStableVersion tests stable version file creation
@@ -36,7 +37,7 @@ func TestWriteLocalStableVersion(t *testing.T) {
 		t.Errorf("Unexpected err: %v", err)
 	}
 
-	err = writeLocalStableVersion(rv, path)
+	err = misc.WriteLocalStableVersion(rv, path)
 	if err != nil {
 		t.Errorf("Unexpected err: %v", err)
 	}
