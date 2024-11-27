@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d7e053_825e18e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2024-11-27T19:27:27Z",
+      "side": 1,
+      "message": "This CL port tast servo library to infra which will be used by servo nexus later.\n\n    - Changed reference to the Tast library to local library.\n    - Removed servo.GetTypeCInfo because it requires a dut connection\n    - Added window implemenation of testexec\n    - Fixed linter issues\n\nPlease review. Thanks.",
+      "revId": "aa8395142eedb670a7f0a0f4daa5fe9055a3f6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
