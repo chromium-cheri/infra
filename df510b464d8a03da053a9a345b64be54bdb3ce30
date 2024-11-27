@@ -16,6 +16,24 @@
       "message": "You probably want to fix the help message :)",
       "revId": "df510b464d8a03da053a9a345b64be54bdb3ce30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80ec622e_f3f7b87d",
+        "filename": "go/src/infra/cros/cmd/paris/internal/tasks/local_recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-11-27T19:07:17Z",
+      "side": 1,
+      "message": "honestly i made mistake last time and message was wrong lasttime, as by default is is not disabling anything and to disable user need specify `-no-cft`. So now that message is correct.",
+      "parentUuid": "6e13e951_94a24b83",
+      "revId": "df510b464d8a03da053a9a345b64be54bdb3ce30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
