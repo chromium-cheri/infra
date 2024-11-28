@@ -559,6 +559,7 @@ SPECS.update({
                 ],
                 local=[],
             ),
+            default=False, # source for c code unavailable
         ),
         SourceOrPrebuilt(
             'gevent',
@@ -609,6 +610,7 @@ SPECS.update({
             ),
             packaged=[],
             pyversions=['py3'],
+            default=False, # incompatible with newer Cython
         ),
         SourceOrPrebuilt(
             'gevent',
@@ -1883,7 +1885,7 @@ SPECS.update({
         UniversalSource('PyYAML', '5.3.1', pyversions=['py3']),
         UniversalSource('PyYAML', '6.0.1', pyversions=['py3']),
         UniversalSource('Pympler', '0.8'),
-        UniversalSource('absl-py', '0.7.1'),
+        UniversalSource('absl-py', '0.7.1', default=False), # https://github.com/abseil/abseil-py/issues/161
         UniversalSource('apache-beam', '2.0.0'),
         UniversalSource('backports.ssl_match_hostname', '3.5.0.1'),
         UniversalSource('beartype', '0.15.0', pyversions=['py3']),
