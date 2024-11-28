@@ -559,6 +559,7 @@ SPECS.update({
                 ],
                 local=[],
             ),
+            default=False, # source for c code unavailable
         ),
         SourceOrPrebuilt(
             'gevent',
