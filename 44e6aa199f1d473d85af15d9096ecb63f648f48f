@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "935bc4e7_c537c25c",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-11-28T04:25:07Z",
+      "side": 1,
+      "message": "if failedCommandsFile \u003d\u003d \"\" then\n\n\tif !filepath.IsAbs(fname) {\n\t\tfname \u003d filepath.Join(c.logDir, fname)\n\t}\n\tif startDir \u003d\u003d \"\" {\n\t\treturn fname\n\t}\n\t\nmeans that c.logDir will be returned, right?\n\nEven for\n\n    v, _ :\u003d filepath.Rel(\"\", \"\")\n    \nThis will return `.`\n\nSo, failedCommandsFile can\u0027t ever be \"\"?",
+      "range": {
+        "startLine": 243,
+        "startChar": 25,
+        "endLine": 243,
+        "endChar": 64
+      },
+      "revId": "44e6aa199f1d473d85af15d9096ecb63f648f48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
