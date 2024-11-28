@@ -125,7 +125,8 @@ func androidActions(actions map[string]*Action) {
 			},
 			ExecName: "ctr_foil_provision_install",
 			ExecTimeout: &durationpb.Duration{
-				// The provisioning process may take not more than 15 minutes.
+				// Provoision now requires USB-drive by defaut!
+				// The provisioning may take about 15 minutes.
 				Seconds: 900,
 			},
 		},
