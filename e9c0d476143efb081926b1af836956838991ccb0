@@ -96,6 +96,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b14ac7b7_aee5f37b",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-28T10:25:52Z",
+      "side": 1,
+      "message": "You\u0027re right, fixed!",
+      "parentUuid": "3da26a0d_6159b916",
+      "revId": "e9c0d476143efb081926b1af836956838991ccb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed9c2bc8_42e08d7c",
@@ -187,6 +205,24 @@
           ]
         }
       ],
+      "revId": "e9c0d476143efb081926b1af836956838991ccb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a02784_0ab2578a",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-28T10:25:52Z",
+      "side": 1,
+      "message": "You\u0027re right, fixed!",
+      "parentUuid": "ed9c2bc8_42e08d7c",
       "revId": "e9c0d476143efb081926b1af836956838991ccb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
