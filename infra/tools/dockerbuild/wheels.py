@@ -559,6 +559,7 @@ SPECS.update({
                 ],
                 local=[],
             ),
+            default=False, # source for c code unavailable
         ),
         SourceOrPrebuilt(
             'gevent',
@@ -609,6 +610,7 @@ SPECS.update({
             ),
             packaged=[],
             pyversions=['py3'],
+            default=False, # incompatible with newer Cython
         ),
         SourceOrPrebuilt(
             'gevent',
