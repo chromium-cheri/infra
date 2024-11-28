@@ -189,6 +189,41 @@
       ],
       "revId": "e9c0d476143efb081926b1af836956838991ccb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adbb93da_4756b1c1",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-28T10:25:15Z",
+      "side": 1,
+      "message": "Also here you can use the `make` function as you know the expected size of the map, so it will prevent map resizing operations.",
+      "fixSuggestions": [
+        {
+          "fixId": "8c23df52_70984a44",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "\tdimensionMapResponse :\u003d make(map[string]*fleetconsolerpc.LabelValues, len(*dimensionMap))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9c0d476143efb081926b1af836956838991ccb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
