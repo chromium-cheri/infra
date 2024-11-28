@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0071b0ef_b9a131e1",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-28T13:15:48Z",
+      "side": 1,
+      "message": "Should it print a warning message if the file does not exist?",
+      "range": {
+        "startLine": 145,
+        "startChar": 11,
+        "endLine": 145,
+        "endChar": 22
+      },
+      "revId": "0d35c5f54754ff2b3f1412c4d0e0b3ab43fcdb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b21d7fa7_121ac73a",
         "filename": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
         "patchSetId": 1
@@ -20,6 +43,117 @@
         "endLine": 164,
         "endChar": 22
       },
+      "revId": "0d35c5f54754ff2b3f1412c4d0e0b3ab43fcdb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e789f66_db9f4117",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-28T13:15:48Z",
+      "side": 1,
+      "message": "Can\u0027t we use fs.WalkDir as isolate subcommand does? \nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/build/siso/subcmd/isolate/isolate.go;l\u003d337;drc\u003de8827a58e51f92cc53a44fb40db89dbde507f800",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4921c2ec_639ac91f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\t\"infra/build/siso/build/build\"\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "\tstm :\u003d build.StateMap(st)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "\t\t\terr :\u003d filepath.Walk(fullpath, func(path string, info os.FileInfo, err error) error {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\treturn err\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tif info.IsDir() {\n\t\t\t\t\treturn nil\n\t\t\t\t}\n\t\t\t\trel, err :\u003d filepath.Rel(fullpath, path)\n\t\t\t\tif err !\u003d nil {\n\t\t\t\t\treturn err\n\t\t\t\t}\n\t\t\t\tent, ok :\u003d stm[rel]\n\t\t\t\tif !ok {\n\t\t\t\t\treturn nil\n\t\t\t\t}\n\t\t\t\tfmt.Printf(\"%s ...\", rel)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tc.flushEntry(ctx, cacheStore, rel, ent)\n\t\t\t\treturn nil\n\t\t\t})\n\t\t\tif err !\u003d nil {\n\t\t\t\tfmt.Printf(\"err: %v\\n\", err)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
       "revId": "0d35c5f54754ff2b3f1412c4d0e0b3ab43fcdb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
