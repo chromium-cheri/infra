@@ -1,0 +1,194 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da26a0d_6159b916",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-28T10:11:07Z",
+      "side": 1,
+      "message": "nit: I believe you don\u0027t need to pass a pointer here.",
+      "fixSuggestions": [
+        {
+          "fixId": "9a18f21b_051954f9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\taddDimension :\u003d func(dimensionMap map[string]map[string]bool, key string, value string) {\n\t\tif _, ok :\u003d dimensionMap[key]; !ok {\n\t\t\tdimensionMap[key] \u003d map[string]bool{}\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\t\tdimensionMap[key][value] \u003d true\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\t\t\taddDimension(baseDimensions, dimensionDescriptor.ID, dimensionDescriptor.StringValueGetter(device))\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\taddDimension(labels, labelKey, labelValue)\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "\t\tBaseDimensions: mapDimensionMapToLabelValues(baseDimensions),\n\t\tLabels:         mapDimensionMapToLabelValues(labels),\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "func mapDimensionMapToLabelValues(dimensionMap map[string]map[string]bool) map[string]*fleetconsolerpc.LabelValues {\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "\tfor key, values :\u003d range dimensionMap {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9c0d476143efb081926b1af836956838991ccb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9c2bc8_42e08d7c",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-28T10:11:07Z",
+      "side": 1,
+      "message": "nit: Passing a pointer here is also redundant.",
+      "fixSuggestions": [
+        {
+          "fixId": "1313feea_a9f0cf10",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\taddDimension :\u003d func(dimensionMap map[string]map[string]bool, key string, value string) {\n\t\tif _, ok :\u003d dimensionMap[key]; !ok {\n\t\t\tdimensionMap[key] \u003d map[string]bool{}\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\t\tdimensionMap[key][value] \u003d true\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\t\t\taddDimension(baseDimensions, dimensionDescriptor.ID, dimensionDescriptor.StringValueGetter(device))\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\taddDimension(labels, labelKey, labelValue)\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "\t\tBaseDimensions: mapDimensionMapToLabelValues(baseDimensions),\n\t\tLabels:         mapDimensionMapToLabelValues(labels),\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "func mapDimensionMapToLabelValues(dimensionMap map[string]map[string]bool) map[string]*fleetconsolerpc.LabelValues {\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "\tfor key, values :\u003d range dimensionMap {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9c0d476143efb081926b1af836956838991ccb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
