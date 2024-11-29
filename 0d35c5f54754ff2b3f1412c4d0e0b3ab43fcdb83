@@ -276,6 +276,29 @@
       },
       "revId": "0d35c5f54754ff2b3f1412c4d0e0b3ab43fcdb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b684802_a37c6a84",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-11-29T03:41:23Z",
+      "side": 1,
+      "message": "This sorting is not necessary. But sorting could be useful to stop the scan at an appropriate point. I\u0027m not asking the optimization in this CL. So, let\u0027s use a normal loop.\ne.g. \n```\nfor fname :\u003d range stm {\n...\n}\n```",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 0
+      },
+      "revId": "0d35c5f54754ff2b3f1412c4d0e0b3ab43fcdb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
