@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f939e20b_ee712bb7",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-29T02:52:50Z",
+      "side": 1,
+      "message": "I don\u0027t think so? will be flushed later?",
+      "parentUuid": "0071b0ef_b9a131e1",
+      "range": {
+        "startLine": 145,
+        "startChar": 11,
+        "endLine": 145,
+        "endChar": 22
+      },
+      "revId": "0d35c5f54754ff2b3f1412c4d0e0b3ab43fcdb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b21d7fa7_121ac73a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-28T09:10:11Z",
       "side": 1,
       "message": "Why do we need Sync here?\nAlso better to check error?",
+      "range": {
+        "startLine": 164,
+        "startChar": 18,
+        "endLine": 164,
+        "endChar": 22
+      },
+      "revId": "0d35c5f54754ff2b3f1412c4d0e0b3ab43fcdb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de70319_667eda8f",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-29T02:52:50Z",
+      "side": 1,
+      "message": "need sync to print line not ended with newline\nerror check may not necessary",
+      "parentUuid": "b21d7fa7_121ac73a",
       "range": {
         "startLine": 164,
         "startChar": 18,
@@ -154,6 +202,30 @@
           ]
         }
       ],
+      "revId": "0d35c5f54754ff2b3f1412c4d0e0b3ab43fcdb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6a0a5f_110cc641",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-29T02:52:50Z",
+      "side": 1,
+      "message": "I\u0027m afraid it would make slower for many hashfs stat...",
+      "parentUuid": "1e789f66_db9f4117",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 17
+      },
       "revId": "0d35c5f54754ff2b3f1412c4d0e0b3ab43fcdb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
