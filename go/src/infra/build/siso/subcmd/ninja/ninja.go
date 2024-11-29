@@ -60,6 +60,7 @@ import (
 	"infra/build/siso/reapi"
 	"infra/build/siso/reapi/digest"
 	"infra/build/siso/reapi/merkletree"
+	"infra/build/siso/toolsupport/artfsutil"
 	"infra/build/siso/toolsupport/cogutil"
 	"infra/build/siso/toolsupport/ninjautil"
 	"infra/build/siso/toolsupport/watchmanutil"
@@ -148,6 +149,9 @@ type ninjaCmdRun struct {
 	reCacheEnableRead bool
 	// reCacheEnableWrite bool
 	reproxyAddr string
+
+	artfsDir      string
+	artfsEndpoint string
 
 	enableCloudLogging bool
 	enableResultstore  bool
@@ -724,6 +728,13 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 		ui.Default.PrintLines(ui.SGR(ui.Yellow, fmt.Sprintf("build in cog: %s\n", cogfs.Info())))
 		c.fsopt.CogFS = cogfs
 	}
+	if c.artfsDir != "" && c.artfsEndpoint != "" {
+		artfs, err := artfsutil.New(ctx, c.artfsDir, c.artfsEndpoint)
+		if err != nil {
+			return stats, err
+		}
+		c.fsopt.ArtFS = artfs
+	}
 
 	if fsmonitor := os.Getenv("SISO_FSMONITOR"); fsmonitor != "" {
 		var fsmonitorPath string
@@ -1070,6 +1081,9 @@ func (c *ninjaCmdRun) init() {
 	// reclient_helper.py sets the RBE_server_address
 	// https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/e13840bd9a04f464e3bef22afac1976fc15a96a0/reclient_helper.py#138
 	c.reproxyAddr = os.Getenv("RBE_server_address")
+
+	c.Flags.StringVar(&c.artfsDir, "artfs_dir", "", "artfs mount point")
+	c.Flags.StringVar(&c.artfsEndpoint, "artfs_endpoint", "localhost:65001", "artfs server endpoint")
 
 	c.Flags.DurationVar(&c.traceThreshold, "trace_threshold", 1*time.Minute, "threshold for trace record")
 	c.Flags.DurationVar(&c.traceSpanThreshold, "trace_span_threshold", 100*time.Millisecond, "theshold for trace span record")
