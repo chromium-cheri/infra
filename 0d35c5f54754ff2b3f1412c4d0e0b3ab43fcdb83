@@ -347,6 +347,30 @@
       },
       "revId": "0d35c5f54754ff2b3f1412c4d0e0b3ab43fcdb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e48d297_53c52786",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-11-29T03:53:33Z",
+      "side": 1,
+      "message": "I prefer consistent order..",
+      "parentUuid": "4b684802_a37c6a84",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 0
+      },
+      "revId": "0d35c5f54754ff2b3f1412c4d0e0b3ab43fcdb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
