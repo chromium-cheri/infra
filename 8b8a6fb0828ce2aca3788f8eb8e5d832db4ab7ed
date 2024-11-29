@@ -16,6 +16,24 @@
       "message": "I\u0027m not fully sure I get the failure, but looks like google-cloud-bigquery\u003d\u003d2.7.0 is not compatible with 3.11?\nI imagined we need to add an explicit py311 tag (or noPy311) or so for versions that are only working in either 3.8 or 3.11.",
       "revId": "8b8a6fb0828ce2aca3788f8eb8e5d832db4ab7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2a007f_370c6ca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-11-29T00:45:03Z",
+      "side": 1,
+      "message": "The problem is py3 is not platform, and universal platform doesn\u0027t include python version because they are, universal. It will be quite headache to figure out the combination between pyversion and python version in plaform if we allow pyversion specify a python version.\n\nThis happened because the change triggered a full rebuild which many wheels will fail for various reasons. Usually we set them to not be built by default as the mitigation. We are working on a overhaul to fix all these limitations.",
+      "parentUuid": "cc3657ac_ba63222f",
+      "revId": "8b8a6fb0828ce2aca3788f8eb8e5d832db4ab7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
