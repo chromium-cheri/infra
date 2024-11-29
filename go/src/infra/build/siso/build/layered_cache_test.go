@@ -5,9 +5,12 @@
 package build
 
 import (
+	"bytes"
 	"context"
 	"io"
 	"testing"
+
+	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
 
 	"infra/build/siso/build/cachestore"
 	"infra/build/siso/reapi/digest"
@@ -18,6 +21,7 @@ const SecondOnly = "secondonly"
 const Both = "both"
 const Neither = "neither"
 const NewlyAdded = "newly_added"
+const ActionResult = "action_result"
 
 func makeDigest(s string) digest.Digest {
 	return digest.FromBytes(s, []byte(s)).Digest()
@@ -92,5 +96,59 @@ func TestLayeredCache(t *testing.T) {
 		if string(gotContent) != tc {
 			t.Errorf("io.ReadAll(Source(%v).Open()) = %v, want %v", tc, gotContent, tc)
 		}
+	}
+}
+
+func TestActionResultCache(t *testing.T) {
+	ctx := context.Background()
+	cache := NewLayeredCache()
+
+	first, err := NewLocalCache(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	cache.AddLayer(first)
+
+	second, err := NewLocalCache(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	wantStdout := []byte("a")
+	if err := second.SetActionResult(ctx, makeDigest(ActionResult), &rpb.ActionResult{StdoutRaw: wantStdout}); err != nil {
+		t.Fatal(err)
+	}
+
+	cache.AddLayer(second)
+
+	// It should initially only exist in the second cache
+	_, err = first.GetActionResult(ctx, makeDigest(ActionResult))
+	if err == nil {
+		t.Errorf("first.GetActionResult(%v) succeeded, want failure", ActionResult)
+	}
+	ar, err := second.GetActionResult(ctx, makeDigest(ActionResult))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(ar.StdoutRaw, wantStdout) {
+		t.Errorf("second.GetActionResult(%v).StdoutRaw = %v, want %v", ActionResult, ar.StdoutRaw, wantStdout)
+	}
+
+	ar, err = cache.GetActionResult(ctx, makeDigest(ActionResult))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(ar.StdoutRaw, wantStdout) {
+		t.Errorf("cache.GetActionResult(%v).StdoutRaw = %v, want %v", ActionResult, ar.StdoutRaw, wantStdout)
+	}
+
+	// While reading from the second layer of the cache, it should have written
+	// to the first layer of the cache, so it should now exist.
+	ar, err = first.GetActionResult(ctx, makeDigest(ActionResult))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(ar.StdoutRaw, wantStdout) {
+		t.Errorf("first.GetActionResult(%v).StdoutRaw = %v, want %v", ActionResult, ar.StdoutRaw, wantStdout)
 	}
 }
