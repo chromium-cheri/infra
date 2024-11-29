@@ -38,6 +38,13 @@ func (c CacheStore) GetActionResult(ctx context.Context, d digest.Digest) (*rpb.
 	return c.client.GetActionResult(ctx, d)
 }
 
+// SetActionResult sets action result for the action identified by the digest.
+func (c CacheStore) SetActionResult(ctx context.Context, d digest.Digest, result *rpb.ActionResult) error {
+	// This isn't currently needed because for now, the remote cache is always the
+	// final layer in the cache.
+	return fmt.Errorf("SetActionResult not implemented for remote cache")
+}
+
 // GetContent gets contents for the fname identified by the digest.
 func (c CacheStore) GetContent(ctx context.Context, d digest.Digest, fname string) ([]byte, error) {
 	return c.client.Get(ctx, d, fname)
