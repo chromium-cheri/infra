@@ -85,6 +85,24 @@ func (c *LocalCache) GetActionResult(ctx context.Context, d digest.Digest) (*rpb
 	return result, nil
 }
 
+// SetActionResult sets the action result of the action identified by the digest.
+// It is the caller's responsibility to ensure that they do not cache failure
+// results.
+func (c *LocalCache) SetActionResult(ctx context.Context, d digest.Digest, result *rpb.ActionResult) error {
+	if c == nil {
+		return status.Error(codes.NotFound, "cache is not configured")
+	}
+	fname := c.actionCacheFilename(d)
+	b, err := proto.Marshal(result)
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(fname), 0755); err != nil {
+		return err
+	}
+	return os.WriteFile(fname, b, 0644)
+}
+
 // GetContent returns content of the fname identified by the digest.
 func (c *LocalCache) GetContent(ctx context.Context, d digest.Digest, _ string) ([]byte, error) {
 	_, span := trace.NewSpan(ctx, "cache-get-content")
