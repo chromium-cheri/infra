@@ -9,6 +9,8 @@ import (
 	"io"
 	"testing"
 
+	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
+
 	"infra/build/siso/build/cachestore"
 	"infra/build/siso/reapi/digest"
 )
@@ -18,6 +20,7 @@ const SecondOnly = "secondonly"
 const Both = "both"
 const Neither = "neither"
 const NewlyAdded = "newly_added"
+const ActionResult = "action_result"
 
 func makeDigest(s string) digest.Digest {
 	return digest.FromBytes(s, []byte(s)).Digest()
@@ -92,5 +95,57 @@ func TestLayeredCache(t *testing.T) {
 		if string(gotContent) != tc {
 			t.Errorf("io.ReadAll(Source(%v).Open()) = %v, want %v", tc, gotContent, tc)
 		}
+	}
+}
+
+func TestActionResultCache(t *testing.T) {
+	ctx := context.Background()
+	cache := NewLayeredCache()
+
+	first, err := NewLocalCache(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	cache.AddLayer(first)
+
+	second, err := NewLocalCache(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := second.SetActionResult(ctx, makeDigest(ActionResult), &rpb.ActionResult{ExitCode: 1}); err != nil {
+		t.Fatal(err)
+	}
+
+	cache.AddLayer(second)
+
+	// It should initially only exist in the second cache
+	_, err = first.GetActionResult(ctx, makeDigest(ActionResult))
+	if err == nil {
+		t.Errorf("first.GetActionResult(%v).ExitCode succeeded, want failure", ActionResult)
+	}
+	ar, err := second.GetActionResult(ctx, makeDigest(ActionResult))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ar.ExitCode != 1 {
+		t.Errorf("second.GetActionResult(%v).ExitCode = %d, want 1", ActionResult, ar.ExitCode)
+	}
+
+	ar, err = cache.GetActionResult(ctx, makeDigest(ActionResult))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ar.ExitCode != 1 {
+		t.Errorf("cache.GetActionResult(%v).ExitCode = %d, want 1", ActionResult, ar.ExitCode)
+	}
+
+	// While reading from the second layer of the cache, it should have written
+	// to the first layer of the cache, so it should now exist.
+	ar, err = first.GetActionResult(ctx, makeDigest(ActionResult))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ar.ExitCode != 1 {
+		t.Errorf("first.GetActionResult(%v).ExitCode = %d, want 1", ActionResult, ar.ExitCode)
 	}
 }

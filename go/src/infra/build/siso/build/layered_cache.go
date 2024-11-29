@@ -15,6 +15,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	"infra/build/siso/build/cachestore"
+	"infra/build/siso/o11y/clog"
 	"infra/build/siso/reapi/digest"
 )
 
@@ -41,13 +42,31 @@ func isNotExist(err error) bool {
 
 // GetActionResult gets the action result of the action identified by the digest.
 func (lc *LayeredCache) GetActionResult(ctx context.Context, d digest.Digest) (ar *rpb.ActionResult, err error) {
-	for _, cache := range lc.caches {
+	for i, cache := range lc.caches {
 		ar, err = cache.GetActionResult(ctx, d)
 		if err == nil || !isNotExist(err) {
+			// If it exists in a slow cache, write it to all faster caches.
+			for j := range i {
+				if err := lc.caches[j].SetActionResult(ctx, d, ar); err != nil {
+					clog.Warningf(ctx, "failed to write action result with digest %s to cache: %v", d.String(), err)
+				}
+			}
 			return ar, err
 		}
 	}
 	return nil, fmt.Errorf("no caches to retrieve content from")
+}
+
+// SetActionResult gets the action result of the action identified by the digest.
+func (lc *LayeredCache) SetActionResult(ctx context.Context, d digest.Digest, ar *rpb.ActionResult) error {
+	// Intentionally only write to the first layer of the cache to improve
+	// performance.
+	if len(lc.caches) > 0 {
+		if err := lc.caches[0].SetActionResult(ctx, d, ar); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // GetContent gets the content of the file identified by the digest.
