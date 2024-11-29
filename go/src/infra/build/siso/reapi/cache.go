@@ -38,6 +38,16 @@ func (c CacheStore) GetActionResult(ctx context.Context, d digest.Digest) (*rpb.
 	return c.client.GetActionResult(ctx, d)
 }
 
+// SetActionResult sets action result for the action identified by the digest.
+func (c CacheStore) SetActionResult(ctx context.Context, d digest.Digest, result *rpb.ActionResult) error {
+	// REAPI intentionally doesn't allow this for security reasons.
+	// If any developer could write ActionResults to a shared cache, a malicious
+	// actor could write a mapping digest -> <ActionResult containing digest of
+	// compromised binary>, and thus get a remote code execution exploit.
+	// Thus, only trusted workers can upload ActionResults.
+	return nil
+}
+
 // GetContent gets contents for the fname identified by the digest.
 func (c CacheStore) GetContent(ctx context.Context, d digest.Digest, fname string) ([]byte, error) {
 	return c.client.Get(ctx, d, fname)
