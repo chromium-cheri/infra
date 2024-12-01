@@ -52,14 +52,14 @@ func New(dataDir string) (*ActionCache, error) {
 	}, nil
 }
 
-// path returns the path to the file with digest d in the action cache.
-func (c *ActionCache) path(d digest.Digest) string {
-	return filepath.Join(c.dataDir, d.Hash[:2], d.Hash)
+// pathFor returns the path to the file with digest d in the action cache.
+func (ac *ActionCache) pathFor(d digest.Digest) string {
+	return filepath.Join(ac.dataDir, d.Hash[:2], d.Hash)
 }
 
 // Get returns the cached ActionResult for the given digest.
-func (c *ActionCache) Get(actionDigest digest.Digest) (*repb.ActionResult, error) {
-	p := c.path(actionDigest)
+func (ac *ActionCache) Get(actionDigest digest.Digest) (*repb.ActionResult, error) {
+	p := ac.pathFor(actionDigest)
 
 	// Read the action result for the requested action into a byte slice.
 	buf, err := os.ReadFile(p)
@@ -77,8 +77,8 @@ func (c *ActionCache) Get(actionDigest digest.Digest) (*repb.ActionResult, error
 }
 
 // Put stores the given ActionResult for the given digest.
-func (c *ActionCache) Put(actionDigest digest.Digest, ar *repb.ActionResult) error {
-	_, err, _ := c.syncer.Do(actionDigest.Hash, func() (interface{}, error) {
+func (ac *ActionCache) Put(actionDigest digest.Digest, ar *repb.ActionResult) error {
+	_, err, _ := ac.syncer.Do(actionDigest.Hash, func() (interface{}, error) {
 		// Marshal the action result. We use deterministic marshalling to ensure
 		// that the below comparison works correctly.
 		actionResultRaw, err := proto.MarshalOptions{Deterministic: true}.Marshal(ar)
@@ -89,7 +89,7 @@ func (c *ActionCache) Put(actionDigest digest.Digest, ar *repb.ActionResult) err
 		// Check if the action result is already in the cache. If yes
 		// and it is the same as the one we want to store, we can skip
 		// writing it to disk.
-		buf, err := os.ReadFile(c.path(actionDigest))
+		buf, err := os.ReadFile(ac.pathFor(actionDigest))
 		if err != nil && !errors.Is(err, fs.ErrNotExist) {
 			return nil, err
 		}
@@ -99,13 +99,13 @@ func (c *ActionCache) Put(actionDigest digest.Digest, ar *repb.ActionResult) err
 		}
 
 		// Store the action result in our action cache.
-		err = atomicio.WriteFile(c.path(actionDigest), actionResultRaw)
+		err = atomicio.WriteFile(ac.pathFor(actionDigest), actionResultRaw)
 		return nil, err
 	})
 	return err
 }
 
 // Remove deletes the cached ActionResult for the given digest.
-func (c *ActionCache) Remove(d digest.Digest) error {
+func (ac *ActionCache) Remove(d digest.Digest) error {
 	return fmt.Errorf("not implemented yet")
 }
