@@ -153,7 +153,7 @@ func (s Service) updateActionResult(request *repb.UpdateActionResultRequest) (*r
 		}
 	}
 
-	// TODO: Check that all the output files are present in our CAS.
+	// TODO: Check that all the output files and directories are present in our CAS.
 
 	// Store the action result.
 	if err := s.ac.Put(actionDigest, request.ActionResult); err != nil {
