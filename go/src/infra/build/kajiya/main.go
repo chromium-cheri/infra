@@ -43,6 +43,7 @@ var (
 	cpuprofile      = flag.String("cpuprofile", "", "write cpu profile to file")
 	tlsCertFile     = flag.String("tls_cert_file", "", "TLS certificate file")
 	tlsKeyFile      = flag.String("tls_key_file", "", "TLS key file")
+	sandboxStrategy = flag.String("sandbox", "overlayfs", "sandbox strategy to use (one of: files, overlayfs, nested-overlayfs)")
 )
 
 func getDefaultDataDir() string {
@@ -192,7 +193,7 @@ func createServer(dataDir string) (*grpc.Server, error) {
 	// Execution service.
 	if *enableExecution {
 		execDir := filepath.Join(dataDir, "exec")
-		executor, err := execution.New(execDir, cas)
+		executor, err := execution.New(execDir, cas, *sandboxStrategy)
 		if err != nil {
 			return nil, err
 		}

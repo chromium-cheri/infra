@@ -104,25 +104,29 @@ func (s *Service) execute(request *repb.ExecuteRequest, executeServer repb.Execu
 		return status.Errorf(codes.InvalidArgument, "hash function %q is not supported", request.DigestFunction.String())
 	}
 
-	// Parse the action digest.
+	// Fetch the Action from the CAS.
 	actionDigest, err := digest.NewFromProto(request.ActionDigest)
 	if err != nil {
-		return status.Errorf(codes.InvalidArgument, "invalid action digest: %v", err)
+		return err
+	}
+	a, err := s.cas.GetAction(actionDigest)
+	if err != nil {
+		return err
 	}
 
-	// Fetch the Action from the CAS.
-	action := &repb.Action{}
-	if err := s.cas.Proto(actionDigest, action); err != nil {
+	// Generate a unique identifier for this operation.
+	opName, err := uuid.NewV7()
+	if err != nil {
 		return err
 	}
 
 	// If we're not supposed to cache the result, just execute the action and return the result.
-	if action.DoNotCache {
-		ar, err := s.executor.Execute(action)
+	if a.DoNotCache {
+		ar, err := s.executor.Execute(a)
 		if err != nil {
 			return err
 		}
-		reply, err := wrapActionResult(actionDigest, ar, false)
+		reply, err := wrapActionResult(request.ActionDigest, opName, ar, false)
 		if err != nil {
 			return err
 		}
@@ -140,18 +144,18 @@ func (s *Service) execute(request *repb.ExecuteRequest, executeServer repb.Execu
 				return nil, fmt.Errorf("failed to get action from cache: %w", err)
 			}
 			if ar != nil {
-				return wrapActionResult(actionDigest, ar, true)
+				return wrapActionResult(request.ActionDigest, opName, ar, true)
 			}
 		}
 
 		// Cache miss, so we have to execute the action.
-		ar, err := s.executor.Execute(action)
+		ar, err := s.executor.Execute(a)
 		if err != nil {
 			return nil, err
 		}
 
 		// Store the result in the action cache if possible. We only cache successful
-		// result, as it's always possible that a failed action is due to a transient
+		// results, as it's always possible that a failed action is due to a transient
 		// issue that will be resolved on the next execution.
 		if s.actionCache != nil && ar.ExitCode == 0 {
 			if err = s.actionCache.Put(actionDigest, ar); err != nil {
@@ -159,7 +163,7 @@ func (s *Service) execute(request *repb.ExecuteRequest, executeServer repb.Execu
 			}
 		}
 
-		return wrapActionResult(actionDigest, ar, false)
+		return wrapActionResult(request.ActionDigest, opName, ar, false)
 	})
 	if err != nil {
 		return err
@@ -191,11 +195,11 @@ func formatMissingBlobsError(e *blobstore.MissingBlobsError) error {
 	return st.Err()
 }
 
-func wrapActionResult(d digest.Digest, r *repb.ActionResult, cached bool) (*longrunningpb.Operation, error) {
+func wrapActionResult(actionDigest *repb.Digest, opName uuid.UUID, r *repb.ActionResult, cached bool) (*longrunningpb.Operation, error) {
 	// Construct some metadata for the execution operation and wrap it in an Any.
 	md, err := anypb.New(&repb.ExecuteOperationMetadata{
 		Stage:        repb.ExecutionStage_COMPLETED,
-		ActionDigest: d.ToProto(),
+		ActionDigest: actionDigest,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("failed to marshal metadata: %w", err)
@@ -208,13 +212,6 @@ func wrapActionResult(d digest.Digest, r *repb.ActionResult, cached bool) (*long
 	})
 	if err != nil {
 		return nil, fmt.Errorf("failed to marshal response: %w", err)
-	}
-
-	// Generate a unique operation name.
-	// TODO: Use a real operation ID that's consistent across the lifetime of the operation.
-	opName, err := uuid.NewV7()
-	if err != nil {
-		return nil, fmt.Errorf("failed to generate operation ID: %w", err)
 	}
 
 	// Wrap all the protos in another proto and return it.
