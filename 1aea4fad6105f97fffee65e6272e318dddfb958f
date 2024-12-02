@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1546a45_2e36417d",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-02T06:46:09Z",
+      "side": 1,
+      "message": "now?",
+      "parentUuid": "05992ab2_b69e573e",
+      "range": {
+        "startLine": 336,
+        "startChar": 18,
+        "endLine": 336,
+        "endChar": 23
+      },
+      "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebc4fd1b_1f39e347",
@@ -65,6 +89,54 @@
         "startChar": 56,
         "endLine": 339,
         "endChar": 67
+      },
+      "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1ccc88_e13def31",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-02T06:46:09Z",
+      "side": 1,
+      "message": "yes.\nnot including cache hit by GetActionResult\n(but including cache hit when by Execute call)",
+      "parentUuid": "ce963b97_056af9b1",
+      "range": {
+        "startLine": 339,
+        "startChar": 56,
+        "endLine": 339,
+        "endChar": 67
+      },
+      "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78b1ad04_052ab774",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-02T06:46:09Z",
+      "side": 1,
+      "message": "no?",
+      "parentUuid": "ebc4fd1b_1f39e347",
+      "range": {
+        "startLine": 339,
+        "startChar": 47,
+        "endLine": 339,
+        "endChar": 51
       },
       "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
