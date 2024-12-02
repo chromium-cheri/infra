@@ -34,6 +34,24 @@
       ],
       "revId": "dbe63bbba2b2a7db03cfb20cfe4d488ca901e933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf14138_0704a510",
+        "filename": "go/src/infra/cros/recovery/ctr/serviceinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-02T18:15:23Z",
+      "side": 1,
+      "message": "Fix applied. right, good catch.",
+      "parentUuid": "a568975f_c78a9bdf",
+      "revId": "dbe63bbba2b2a7db03cfb20cfe4d488ca901e933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
