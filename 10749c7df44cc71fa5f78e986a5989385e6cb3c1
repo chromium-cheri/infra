@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e870b82d_cab8ebfa",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-02T21:42:21Z",
+      "side": 1,
+      "message": "use 2K for this instead of 1k?\n\nIs there a way to make the max global across the errors instead?",
+      "fixSuggestions": [
+        {
+          "fixId": "8202820d_bda1f6b4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 198,
+                "startChar": 0,
+                "endLine": 199,
+                "endChar": 0
+              },
+              "replacement": "\t\t\ttruncatedMessage :\u003d truncateString(e.Message, max(maxErrorMessageBytes, maxErrorsBytes/errorsSize/2))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "10749c7df44cc71fa5f78e986a5989385e6cb3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
