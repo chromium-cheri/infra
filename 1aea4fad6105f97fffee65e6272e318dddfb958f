@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b2fe9d_444b2001",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-02T07:27:42Z",
+      "side": 1,
+      "message": "since implies that?",
+      "parentUuid": "9ec423ce_1a4a484b",
+      "range": {
+        "startLine": 336,
+        "startChar": 18,
+        "endLine": 336,
+        "endChar": 23
+      },
+      "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebc4fd1b_1f39e347",
@@ -250,6 +274,78 @@
         "startChar": 47,
         "endLine": 339,
         "endChar": 51
+      },
+      "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7507db_4d91b1b0",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-02T07:27:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ebd78d9_34211025",
+      "range": {
+        "startLine": 339,
+        "startChar": 47,
+        "endLine": 339,
+        "endChar": 51
+      },
+      "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7be9aff_249cafdc",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-02T07:27:42Z",
+      "side": 1,
+      "message": "not reset, but accumulated.",
+      "parentUuid": "12857dbe_0efd7bcd",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 69
+      },
+      "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4718d2c2_651f4586",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-02T07:27:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceb90c62_367f2bf6",
+      "range": {
+        "startLine": 339,
+        "startChar": 56,
+        "endLine": 339,
+        "endChar": 67
       },
       "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
