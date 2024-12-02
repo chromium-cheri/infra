@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "425bd052_05ac11dc",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_conversions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-12-02T18:31:59Z",
+      "side": 1,
+      "message": "nit: OSTypeTagKey\n\n(upper case so we can export it)",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f4e6888c_ce26260f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/scheduke_conversions.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\tOSTypeTagKey           \u003d \"os_type\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/scheduke_conversions.go",
+              "range": {
+                "startLine": 175,
+                "startChar": 0,
+                "endLine": 176,
+                "endChar": 0
+              },
+              "replacement": "\t\tif t.GetKey() \u003d\u003d OSTypeTagKey {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "28f9d20098a40e5e2741ea944adc344583556f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f51197_8b83d0bc",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_conversions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-12-02T18:31:59Z",
+      "side": 1,
+      "message": "let\u0027s return schedukeapi.OsType here instead of int32 to keep the logic internal to this function.",
+      "range": {
+        "startLine": 173,
+        "startChar": 48,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "59191484_e9c99209",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/scheduke_conversions.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "\tschedukeapi \"go.chromium.org/chromiumos/config/go/test/api\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/scheduke_conversions.go",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "// trOSType returns corresponding scheduke os type enum.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/scheduke_conversions.go",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": "func trOSType(tags []*buildbucketpb.StringPair) schedukeapi.OsType {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/scheduke_conversions.go",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\treturn schedukeapi.OsType_OS_TYPE_AL\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/scheduke_conversions.go",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\treturn schedukeapi.OsType_OS_TYPE_UNSPECIFIED\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/scheduke_conversions.go",
+              "range": {
+                "startLine": 184,
+                "startChar": 0,
+                "endLine": 185,
+                "endChar": 0
+              },
+              "replacement": "\treturn schedukeapi.OsType_OS_TYPE_UNSPECIFIED\n"
+            }
+          ]
+        }
+      ],
+      "revId": "28f9d20098a40e5e2741ea944adc344583556f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8804491_87f0e2c2",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-12-02T18:31:59Z",
+      "side": 1,
+      "message": "use common.OSTypeTagKey",
+      "range": {
+        "startLine": 1073,
+        "startChar": 23,
+        "endLine": 1073,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "756dfd39_c0d5670a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+              "range": {
+                "startLine": 1073,
+                "startChar": 0,
+                "endLine": 1074,
+                "endChar": 0
+              },
+              "replacement": "\t\ttags \u003d append(tags, common.OSTypeTagKey+\":al\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+              "range": {
+                "startLine": 1075,
+                "startChar": 0,
+                "endLine": 1076,
+                "endChar": 0
+              },
+              "replacement": "\t\ttags \u003d append(tags, common.OSTypeTagKey+\":chromeos\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "28f9d20098a40e5e2741ea944adc344583556f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
