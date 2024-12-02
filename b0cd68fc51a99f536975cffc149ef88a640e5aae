@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e69ad5_3a6fd77a",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-12-02T05:31:23Z",
+      "side": 1,
+      "message": "Could you add explanation comment about the different between Dur and ExecDur?",
+      "range": {
+        "startLine": 336,
+        "startChar": 1,
+        "endLine": 336,
+        "endChar": 8
+      },
+      "revId": "b0cd68fc51a99f536975cffc149ef88a640e5aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f786815_b6e3bbbe",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-12-02T05:31:23Z",
+      "side": 1,
+      "message": "Could you add comment explaining which exec this is?",
+      "range": {
+        "startLine": 150,
+        "startChar": 1,
+        "endLine": 150,
+        "endChar": 10
+      },
+      "revId": "b0cd68fc51a99f536975cffc149ef88a640e5aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
