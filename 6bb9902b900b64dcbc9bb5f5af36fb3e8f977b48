@@ -34,6 +34,24 @@
       ],
       "revId": "6bb9902b900b64dcbc9bb5f5af36fb3e8f977b48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02fd2f62_6132c857",
+        "filename": "go/src/infra/cros/servo/xmlrpc/xmlrpc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2024-12-02T17:40:44Z",
+      "side": 1,
+      "message": "It is strict port. We can do refactor in future.",
+      "parentUuid": "5ff33a92_63f4cc46",
+      "revId": "6bb9902b900b64dcbc9bb5f5af36fb3e8f977b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
