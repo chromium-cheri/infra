@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d89dc4_ed4e15fd",
+        "filename": "go/src/infra/cros/satlab/common/site/site.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1529142
+      },
+      "writtenOn": "2024-12-02T14:27:23Z",
+      "side": 1,
+      "message": "Does this fail if service account key is not there?",
+      "revId": "07515a871ca32f0d8820de335c4de18c063d0524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
