@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb55ac7e_88de9995",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-02T20:43:45Z",
+      "side": 1,
+      "message": "This is the format expected by the Divo pipeline (xts results pipeline). Added comments clarifying this.",
+      "parentUuid": "3259d031_2ef161e3",
+      "range": {
+        "startLine": 373,
+        "startChar": 3,
+        "endLine": 373,
+        "endChar": 34
+      },
+      "revId": "9945f5fd0f6f5770c87b773a9fc5aec5f85e9838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cddec227_c0d68543",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da5b3127_ad317519",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-02T20:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cddec227_c0d68543",
+      "range": {
+        "startLine": 376,
+        "startChar": 60,
+        "endLine": 376,
+        "endChar": 63
+      },
+      "revId": "9945f5fd0f6f5770c87b773a9fc5aec5f85e9838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6ce0a4f_315a3464",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-12-02T19:03:30Z",
       "side": 1,
       "message": "looks like repeated code.. consider having a func in common_lib and calling that func from both places that needs to set these",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 127
+      },
+      "revId": "9945f5fd0f6f5770c87b773a9fc5aec5f85e9838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d7bc53_3213a5ba",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-02T20:43:45Z",
+      "side": 1,
+      "message": "These are slightly different than how the dynamic flow handles these as different objects are passed in either flow.",
+      "parentUuid": "d6ce0a4f_315a3464",
       "range": {
         "startLine": 80,
         "startChar": 0,
