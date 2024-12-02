@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a568975f_c78a9bdf",
+        "filename": "go/src/infra/cros/recovery/ctr/serviceinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2024-12-02T18:14:04Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be NoSudo: true if you don\u0027t want sudo?",
+      "fixSuggestions": [
+        {
+          "fixId": "9f6eddf9_a8b1c4af",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/ctr/serviceinfo.go",
+              "range": {
+                "startLine": 265,
+                "startChar": 0,
+                "endLine": 266,
+                "endChar": 0
+              },
+              "replacement": "\t\tNoSudo: true,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dbe63bbba2b2a7db03cfb20cfe4d488ca901e933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
