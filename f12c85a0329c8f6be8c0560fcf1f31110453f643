@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e05d0d_749c1f2d",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-12-02T23:21:52Z",
+      "side": 1,
+      "message": "this should unblock it: https://crrev.com/c/6064925\n\nlet\u0027s push this along with mentioned CL to staging today",
+      "parentUuid": "f873af45_244809e2",
+      "range": {
+        "startLine": 80,
+        "startChar": 15,
+        "endLine": 80,
+        "endChar": 45
+      },
+      "revId": "f12c85a0329c8f6be8c0560fcf1f31110453f643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb6d57bc_5400b7fd",
