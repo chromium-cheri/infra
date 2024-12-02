@@ -93,14 +93,25 @@ def RunInfraFrontendTests(api, root_path):
 
 def RunLuciGoTests(api, root_path):
   """This function runs UI tests in the `luci-go` project.
+  If the UI project is configured to test a build and be linted,
+  then this function will run those commands on the UI too.
   """
 
   cwd = root_path.joinpath('analysis', 'frontend', 'ui')
   RunFrontendTests(api, cwd, 'analysis')
 
   cwd = root_path.joinpath('milo', 'ui')
+  BuildAndLintFrontend(api, cwd, 'milo')
   RunFrontendTests(api, cwd, 'milo')
 
+
+def BuildAndLintFrontend(api, cwd, app_name):
+  """Build and run ESLint on a UI.
+  """
+  with api.context(cwd=cwd):
+    api.step(('%s npm install' % app_name), ['npm', 'ci'])
+    api.step(('%s lint' % app_name), api.resultdb.wrap(['npm', 'run', 'lint']))
+    api.step(('%s lint' % app_name), api.resultdb.wrap(['npm', 'run', 'build']))
 
 def RunFrontendTests(api, cwd, app_name):
   with api.context(cwd=cwd):
