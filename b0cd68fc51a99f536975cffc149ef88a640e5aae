@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f52dbca_117242c9",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-02T05:34:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49e69ad5_3a6fd77a",
+      "range": {
+        "startLine": 336,
+        "startChar": 1,
+        "endLine": 336,
+        "endChar": 8
+      },
+      "revId": "b0cd68fc51a99f536975cffc149ef88a640e5aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f786815_b6e3bbbe",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-02T05:31:23Z",
       "side": 1,
       "message": "Could you add comment explaining which exec this is?",
+      "range": {
+        "startLine": 150,
+        "startChar": 1,
+        "endLine": 150,
+        "endChar": 10
+      },
+      "revId": "b0cd68fc51a99f536975cffc149ef88a640e5aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6cb8e6_1ef0582d",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-02T05:34:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f786815_b6e3bbbe",
       "range": {
         "startLine": 150,
         "startChar": 1,
