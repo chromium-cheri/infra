@@ -349,6 +349,30 @@
       },
       "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2030ba63_26f9428e",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-12-02T07:40:13Z",
+      "side": 1,
+      "message": "Oh, I mis-understood the logic. Hmm, I\u0027m not sure if that\u0027s also confusing for users.",
+      "parentUuid": "f7be9aff_249cafdc",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 69
+      },
+      "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
