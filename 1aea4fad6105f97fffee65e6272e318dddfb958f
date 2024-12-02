@@ -140,6 +140,47 @@
       },
       "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12857dbe_0efd7bcd",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-12-02T06:56:08Z",
+      "side": 1,
+      "message": "When a retry or a local fallback happens, the duration gets reset.",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e94edbf2_4e3f4c72",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/progress.go",
+              "range": {
+                "startLine": 339,
+                "startChar": 0,
+                "endLine": 340,
+                "endChar": 0
+              },
+              "replacement": "\t// step accumulated execution duration (local exec, or remote call)\n\t// since when it\u0027s ready to run.\n\t// When a retry or a local fallback happens, the duration gets reset.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
