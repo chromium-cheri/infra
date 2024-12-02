@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26494b23_62009e9f",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_conversions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-12-02T18:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "425bd052_05ac11dc",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "28f9d20098a40e5e2741ea944adc344583556f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87f51197_8b83d0bc",
@@ -143,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f41f3a8_6e6b8633",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_conversions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-12-02T18:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f51197_8b83d0bc",
+      "range": {
+        "startLine": 173,
+        "startChar": 48,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "28f9d20098a40e5e2741ea944adc344583556f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8804491_87f0e2c2",
@@ -190,6 +238,30 @@
           ]
         }
       ],
+      "revId": "28f9d20098a40e5e2741ea944adc344583556f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeccb498_ff474cbd",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2024-12-02T18:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8804491_87f0e2c2",
+      "range": {
+        "startLine": 1073,
+        "startChar": 23,
+        "endLine": 1073,
+        "endChar": 30
+      },
       "revId": "28f9d20098a40e5e2741ea944adc344583556f0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
