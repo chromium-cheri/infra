@@ -7,6 +7,7 @@ package ctr
 import (
 	"context"
 	"os"
+	"os/exec"
 	"path/filepath"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
@@ -211,7 +212,12 @@ func (c *serviceInfoImpl) GetContainer(ctx context.Context, name string) (BaseCo
 
 // StopContainer stops a container.
 func (c *serviceInfoImpl) StopContainer(ctx context.Context, name string) error {
-	if err := c.ctr.StopContainer(ctx, name); err != nil {
+	if name == "" {
+		log.Infof(ctx, "Container name is empty. Skipping!")
+		return nil
+	}
+	stopCmd := exec.CommandContext(ctx, "docker", "stop", name)
+	if _, _, err := common.RunCommand(ctx, stopCmd, "docker-stop-container", nil, false); err != nil {
 		return errors.Annotate(err, "stop container %q", name).Err()
 	}
 	// Clear the cache if it is listed there.
