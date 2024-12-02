@@ -28,6 +28,7 @@ const (
 	deviceNameDimensionKey = "dut_name"
 	poolDimensionKey       = "label-pool"
 	quotaAccountTagKey     = "qs_account"
+	osType                 = "os_type"
 	// SchedukeTaskRequestKey is the key all Scheduke tasks are launched with.
 	// Scheduke supports batch task creation, but we send individually for now, so
 	// we use this key.
@@ -164,6 +165,23 @@ func trQSAccount(tags []*buildbucketpb.StringPair) string {
 		}
 	}
 	return ""
+}
+
+// trOSType returns corresponding enum int value to scheduke os type enum.
+// This information is used by the scheduler to prioritize scheduling devices with
+// the same OS.
+func trOSType(tags []*buildbucketpb.StringPair) int32 {
+	for _, t := range tags {
+		if t.GetKey() == osType {
+			switch t.GetKey() {
+			case "al":
+				return 1
+			default:
+				return 0
+			}
+		}
+	}
+	return 0
 }
 
 // trBuildIsPeriodic checks if the given build is trBuildIsPeriodic by seeing if
