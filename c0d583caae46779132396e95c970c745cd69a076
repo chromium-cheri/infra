@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d4a8c8_be84e9a5",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:41:38Z",
+      "side": 1,
+      "message": "Is reason also using prop? \n\nTechnically doesn\u0027t really matter as it\u0027s just a number but a little confusing since the name has prop here if it doesn\u0027t",
+      "fixSuggestions": [
+        {
+          "fixId": "b83de34c_68b99541",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 190,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": "\t\t\ttestCaseResult.GetReason(), maxErrorMessageBytes)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c0d583caae46779132396e95c970c745cd69a076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3260132d_f1c4e016",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:41:38Z",
+      "side": 1,
+      "message": "optional: any other name for this to use since it\u0027s not always going to be truncated (and most often shouldn\u0027t if the analysis is correct).",
+      "fixSuggestions": [
+        {
+          "fixId": "024f9b89_c8ecde3f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "\t\ttruncatedErrorList :\u003d make([]*apipb.TestCaseResult_Error, 0, errorsSize)\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 207,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": "\t\t\ttruncatedErrorList \u003d append(truncatedErrorList, truncatedError)\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 210,
+                "startChar": 0,
+                "endLine": 211,
+                "endChar": 0
+              },
+              "replacement": "\t\ttestCaseResult.Errors \u003d truncatedErrorList\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c0d583caae46779132396e95c970c745cd69a076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e271a1_6baf7d2d",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:41:38Z",
+      "side": 1,
+      "message": "Just truncate up to maxPropErrorMessageBytes?\n\nThe assumption is that we\u0027d prioritize the first few errors rather than truncating each?",
+      "fixSuggestions": [
+        {
+          "fixId": "b9eea734_fce08156",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 198,
+                "startChar": 0,
+                "endLine": 199,
+                "endChar": 0
+              },
+              "replacement": "\t\t\ttruncatedMessage :\u003d truncateString(e.Message, maxPropErrorMessageBytes)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c0d583caae46779132396e95c970c745cd69a076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23c975b3_ffbd8e2b",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:41:38Z",
+      "side": 1,
+      "message": "typo: covert\n\nnit: add up to P99.9",
+      "fixSuggestions": [
+        {
+          "fixId": "4ff1fe3b_804997b3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "\t// bytes which can cover up to P99.9 of error messages for Android test results.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c0d583caae46779132396e95c970c745cd69a076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f07498_b7435de0",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:41:38Z",
+      "side": 1,
+      "message": "optional: 2*1024",
+      "fixSuggestions": [
+        {
+          "fixId": "7e0afba7_272e3b29",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "\tmaxPropErrorMessageBytes \u003d 2 * 1024\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "\tmaxPropErrorsBytes \u003d 4*1024 + 100 // 4096\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c0d583caae46779132396e95c970c745cd69a076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
