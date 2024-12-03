@@ -482,6 +482,12 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 			}()
 		}
 	}
+
+	err = c.setupCrashOutput()
+	if err != nil {
+		return stats, err
+	}
+
 	buildPath := build.NewPath(execRoot, c.dir)
 
 	if err = uuid.Validate(c.buildID); err != nil {
@@ -2055,4 +2061,16 @@ func (c *ninjaCmdRun) commandLines() []*rspb.CommandLine {
 	cmdline.Args = append(cmdline.Args, c.Flags.Args()...)
 	cmdlines = append(cmdlines, cmdline)
 	return cmdlines
+}
+
+func (c *ninjaCmdRun) setupCrashOutput() error {
+	crashFile, err := os.Create(filepath.Join(c.logDir, ".siso_crash"))
+	if err != nil {
+		return err
+	}
+	err = debug.SetCrashOutput(crashFile, debug.CrashOptions{})
+	if err != nil {
+		return err
+	}
+	return crashFile.Close()
 }
