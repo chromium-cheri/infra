@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b93c75d_782e214c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-12-03T18:22:31Z",
+      "side": 1,
+      "message": "Updated Test (forces failure in schedule tasks):\nhttp://ci.chromium.org/b/8729550204468129649/infra",
+      "parentUuid": "e9e97902_ff1935a7",
+      "revId": "0e9bad017ca0ac8384e7c8958bc593622edb2acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f24ea9f5_e77e0e02",
@@ -91,6 +109,30 @@
       "side": 1,
       "message": "i was trying to see if i could set the command to know if it was in clean up but there wasn\u0027t really a great way. The best solution i could think of was to change execute to have a cleanup flag but then every single command will need to update. The other option is to duplicate this command and make a clean up al status update but we\u0027d need to talk about which command should be migrated.",
       "parentUuid": "f24ea9f5_e77e0e02",
+      "range": {
+        "startLine": 600,
+        "startChar": 1,
+        "endLine": 634,
+        "endChar": 0
+      },
+      "revId": "0e9bad017ca0ac8384e7c8958bc593622edb2acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89294df_ae0220d5",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-12-03T18:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a78a14a_86d4ef68",
       "range": {
         "startLine": 600,
         "startChar": 1,
