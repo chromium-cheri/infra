@@ -24,9 +24,8 @@ var Summarize_NoExecutor = &common_configs.CommandExecutorPairedConfig{CommandTy
 var CtrStartAsync_CtrExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: common_commands.CtrServiceStartAsyncCmdType, ExecutorType: common_executors.CtrExecutorType}
 var CtrStop_CtrExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: common_commands.CtrServiceStopCmdType, ExecutorType: common_executors.CtrExecutorType}
 var GcloudAuth_CtrExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: common_commands.GcloudAuthCmdType, ExecutorType: common_executors.CtrExecutorType}
-var ContainerStart_ContainerExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: common_commands.ContainerStartCmdType, ExecutorType: common_executors.ContainerExecutorType}
-var ContainerReadLogs_ContainerExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: common_commands.ContainerReadLogsCmdType, ExecutorType: common_executors.ContainerExecutorType}
-var ContainerCloseLogs_ContainerExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: common_commands.ContainerCloseLogsCmdType, ExecutorType: common_executors.ContainerExecutorType}
+var ContainerManagerStart_ContainerManagerExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: common_commands.ContainerManagerStartCmdType, ExecutorType: common_executors.ContainerManagerExecutorType}
+var ContainerManagerStop_ContainerManagerExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: common_commands.ContainerManagerStopCmdType, ExecutorType: common_executors.ContainerManagerExecutorType}
 
 var MiddleOut_NoExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.MiddleoutExecutionType, ExecutorType: common_executors.NoExecutorType}
 var GenerateTrv2Reqs_NoExecutor = &common_configs.CommandExecutorPairedConfig{CommandType: commands.GenerateTrv2RequestsCmdType, ExecutorType: common_executors.NoExecutorType}
@@ -46,18 +45,15 @@ func GenerateFilterConfigs(ctx context.Context, totalFilters int) *common_config
 	mainConfigs = append(mainConfigs,
 		PrepareFilterContainers_NoExecutor)
 
-	mainConfigs = append(mainConfigs,
-		ContainerReadLogs_ContainerExecutor)
-
 	for i := 0; i < totalFilters; i++ {
 		mainConfigs = append(mainConfigs,
-			ContainerStart_ContainerExecutor,
 			ExecuteFilter_FilterExecutor,
 		)
 	}
 
+	// Done sending requests to the container manager
 	mainConfigs = append(mainConfigs,
-		ContainerCloseLogs_ContainerExecutor.WithRequired(true))
+		ContainerManagerStop_ContainerManagerExecutor.WithRequired(true))
 
 	// Middleout
 	mainConfigs = append(mainConfigs, MiddleOut_NoExecutor)
@@ -80,7 +76,8 @@ func GeneratePreConfigs(ctx context.Context) *common_configs.Configs {
 	mainConfigs = append(mainConfigs,
 		TranslateV1toV2Request_NoExecutor,
 		CtrStartAsync_CtrExecutor,
-		GcloudAuth_CtrExecutor)
+		GcloudAuth_CtrExecutor,
+		ContainerManagerStart_ContainerManagerExecutor)
 
 	// Cleanup configs
 	cleanupConfigs = append(cleanupConfigs,

@@ -14,6 +14,7 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
 	"go.chromium.org/luci/luciexe/build"
 
+	commontypes "infra/cros/cmd/common_lib/common_types"
 	"infra/cros/cmd/common_lib/interfaces"
 	"infra/cros/cmd/common_lib/tools/crostoolrunner"
 )
@@ -47,11 +48,11 @@ type FilterStateKeeper struct {
 	BuildState *build.State
 
 	// Container info queue
-	ContainerInfoQueue *list.List
+	ContainerInfoQueue      *list.List
+	ContainerRequestChannel chan commontypes.ContainerManagementRequest
 
 	// Dictionaries
 	ContainerMetadataMap map[string]*buildapi.ContainerImageInfo
-	ContainerInfoMap     *ContainerInfoMap
 
 	// Tools and their related dependencies
 	Ctr *crostoolrunner.CrosToolRunner
