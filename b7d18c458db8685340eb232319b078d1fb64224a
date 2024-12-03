@@ -16,6 +16,23 @@
       "message": "Adding Congbin for code owner review",
       "revId": "b7d18c458db8685340eb232319b078d1fb64224a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da726df8_72724287",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-12-03T06:41:53Z",
+      "side": 1,
+      "message": "nit: add background for the change. I checked the bug also, but it\u0027s pretty empty.",
+      "revId": "b7d18c458db8685340eb232319b078d1fb64224a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
