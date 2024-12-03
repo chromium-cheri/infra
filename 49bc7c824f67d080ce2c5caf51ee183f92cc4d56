@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3edba777_70cbbb00",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-03T01:43:45Z",
+      "side": 1,
+      "message": "of?",
+      "parentUuid": "ab40a52a_c46fb5ca",
+      "range": {
+        "startLine": 341,
+        "startChar": 35,
+        "endLine": 341,
+        "endChar": 38
+      },
+      "revId": "49bc7c824f67d080ce2c5caf51ee183f92cc4d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d0ad294_133eaa9e",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-02T07:50:52Z",
       "side": 1,
       "message": "of the latest step execution including retry?",
+      "range": {
+        "startLine": 150,
+        "startChar": 16,
+        "endLine": 150,
+        "endChar": 19
+      },
+      "revId": "49bc7c824f67d080ce2c5caf51ee183f92cc4d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f765e3fa_6a8e7230",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-03T01:43:45Z",
+      "side": 1,
+      "message": "what do you mean latest?\nThis is per-step data.",
+      "parentUuid": "7d0ad294_133eaa9e",
       "range": {
         "startLine": 150,
         "startChar": 16,
