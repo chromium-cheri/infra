@@ -141,9 +141,9 @@ func (c *run) render(ctx context.Context, lines []string, activeSteps []build.Ac
 	headings := len(lines)
 	for _, as := range activeSteps {
 		if c.termui {
-			lines = append(lines, fmt.Sprintf("%10s %9s %s", as.Dur, as.Phase, as.Desc))
+			lines = append(lines, fmt.Sprintf("%10s %9s %s", as.ExecDur, as.Phase, as.Desc))
 		} else {
-			lines = append(lines, fmt.Sprintf("%10s %9s %s\n", as.Dur, as.Phase, as.Desc))
+			lines = append(lines, fmt.Sprintf("%10s %9s %s\n", as.ExecDur, as.Phase, as.Desc))
 		}
 		if c.n > 0 && len(lines) >= c.n {
 			break
