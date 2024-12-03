@@ -32,7 +32,7 @@ func NewServodCommandExecutor(logger *log.Logger) ServodCommandExecutor {
 
 // Run executes a given command either on a remote host specified by addr
 // or locally when addr is empty or "localhost".
-func (s ServodCommandExecutor) Run(addr string, command string, stdin io.Reader, routeToStd bool) (*bytes.Buffer, *bytes.Buffer, error) {
+func (s ServodCommandExecutor) Run(addr string, command string, stdin io.Reader, routeToStd bool) (bytes.Buffer, bytes.Buffer, error) {
 	var bOut bytes.Buffer
 	var bErr bytes.Buffer
 	var err error
@@ -64,14 +64,14 @@ func (s ServodCommandExecutor) Run(addr string, command string, stdin io.Reader,
 		client, err = ssh.Dial("tcp", addr, config)
 		if err != nil {
 			s.logger.Print("Failed to dial: ", err)
-			return &bOut, &bErr, err
+			return bOut, bErr, err
 		}
 		defer client.Close()
 		var session *ssh.Session
 		session, err = client.NewSession()
 		if err != nil {
 			s.logger.Print("Failed to create session: ", err)
-			return &bOut, &bErr, err
+			return bOut, bErr, err
 		}
 		defer session.Close()
 		// Route the incoming Stdin to system Stdin
@@ -101,5 +101,5 @@ func (s ServodCommandExecutor) Run(addr string, command string, stdin io.Reader,
 		s.logger.Print(bErr.String())
 	}
 
-	return &bOut, &bErr, err
+	return bOut, bErr, err
 }
