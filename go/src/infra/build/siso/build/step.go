@@ -146,18 +146,44 @@ type stepState struct {
 	mu               sync.Mutex
 	phase            stepPhase
 	weightedDuration time.Duration
+
+	// start time of the step's current execution.
+	// i.e. local exec, or remote call.
+	execStart time.Time
+
+	// accumulated exec duration in the step.
+	execDuration time.Duration
 }
 
 func (s *stepState) SetPhase(phase stepPhase) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.phase = phase
+	switch phase {
+	case stepLocalRun, stepRemoteRun, stepREWrapperRun, stepFallbackRun, stepRetryRun:
+		s.execStart = time.Now()
+	default:
+		if !s.execStart.IsZero() {
+			s.execDuration += time.Since(s.execStart)
+		}
+		s.execStart = time.Time{}
+	}
 }
 
 func (s *stepState) Phase() stepPhase {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	return s.phase
+}
+
+func (s *stepState) ExecDuration() time.Duration {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	dur := s.execDuration
+	if !s.execStart.IsZero() {
+		dur += time.Since(s.execStart)
+	}
+	return dur
 }
 
 // NumWaits returns number of waits for the step.
@@ -273,6 +299,10 @@ func (s *Step) setPhase(phase stepPhase) {
 // phase returns the phase of the step.
 func (s *Step) phase() stepPhase {
 	return s.state.Phase()
+}
+
+func (s *Step) execDuration() time.Duration {
+	return s.state.ExecDuration()
 }
 
 // Done checks the step is done.

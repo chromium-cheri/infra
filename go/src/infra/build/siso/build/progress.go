@@ -125,9 +125,14 @@ func (p *progress) update(ctx context.Context, b *Builder) {
 				continue
 			}
 			lastStepUpdate = time.Now()
-			dur := time.Since(si.step.startTime).Round(d)
 			phase := si.step.phase()
-			msg := fmt.Sprintf("%s[%s]: %s", ui.FormatDuration(dur), phase, si.desc)
+			dur := si.step.execDuration()
+			var msg string
+			if dur > 0 {
+				msg = fmt.Sprintf("%s[%s]: %s", ui.FormatDuration(dur), phase, si.desc)
+			} else {
+				msg = fmt.Sprintf("[%s]: %s", phase, si.desc)
+			}
 			switch phase {
 			case stepFallbackWait, stepFallbackRun, stepRetryWait, stepRetryRun:
 				msg = ui.SGR(ui.Red, msg)
@@ -327,7 +332,15 @@ type ActiveStepInfo struct {
 	ID    string
 	Desc  string
 	Phase string
-	Dur   string
+
+	// step duration since when it's ready to run.
+	Dur string
+
+	// step accumulated execution duration (local exec, or remote call).
+	// not including local execution queue, remote cache lookup by
+	// GetActionResult, but including all of remote call (reapi or
+	// reproxy).
+	ExecDur string
 }
 
 func (p *progress) ActiveSteps() []ActiveStepInfo {
@@ -354,11 +367,16 @@ func (p *progress) ActiveSteps() []ActiveStepInfo {
 		if phase == "done" {
 			continue
 		}
+		var execDur string
+		if dur := s.step.execDuration(); dur > 0 {
+			execDur = ui.FormatDuration(dur)
+		}
 		activeSteps = append(activeSteps, ActiveStepInfo{
-			ID:    s.step.String(),
-			Desc:  s.desc,
-			Phase: phase,
-			Dur:   ui.FormatDuration(now.Sub(s.step.startTime)),
+			ID:      s.step.String(),
+			Desc:    s.desc,
+			Phase:   phase,
+			Dur:     ui.FormatDuration(now.Sub(s.step.startTime)),
+			ExecDur: execDur,
 		})
 	}
 	return activeSteps
