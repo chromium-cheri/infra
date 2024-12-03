@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a287453_03eac624",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-03T06:07:27Z",
+      "side": 1,
+      "message": "hmm. do we really need to introduce layered cache?\n\nseems like unnecessary abstraction (so need to break abstraction for some cases?)",
+      "revId": "7891f7ff80ab087a777dc3d221136f2463180e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
