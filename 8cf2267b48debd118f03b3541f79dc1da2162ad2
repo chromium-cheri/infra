@@ -16,6 +16,24 @@
       "message": "Is it better to have this in more wider scope rather than ninja subcommand only?",
       "revId": "8cf2267b48debd118f03b3541f79dc1da2162ad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "233aea8f_6e09a36f",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-03T07:09:15Z",
+      "side": 1,
+      "message": "maybe unnecessary as we didn\u0027t need this for other subcommand yet?",
+      "parentUuid": "aac64415_f0e5c48b",
+      "revId": "8cf2267b48debd118f03b3541f79dc1da2162ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
