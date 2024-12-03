@@ -33,6 +33,24 @@
       "message": "nit: add background for the change. I checked the bug also, but it\u0027s pretty empty.",
       "revId": "b7d18c458db8685340eb232319b078d1fb64224a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a650aa77_d310c7a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-12-03T08:19:13Z",
+      "side": 1,
+      "message": "ack. Added more context in the bug.",
+      "parentUuid": "da726df8_72724287",
+      "revId": "b7d18c458db8685340eb232319b078d1fb64224a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
