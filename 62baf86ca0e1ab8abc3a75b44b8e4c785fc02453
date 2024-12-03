@@ -1,0 +1,853 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c0a0e5_d79e2735",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "optional: just ProductName but can stick with Get... convention if that\u0027s used by the pkg",
+      "fixSuggestions": [
+        {
+          "fixId": "863b353d_cfc578a9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+              "range": {
+                "startLine": 372,
+                "startChar": 0,
+                "endLine": 373,
+                "endChar": 0
+              },
+              "replacement": "// ProductName gets the product/device name in the following format:\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+              "range": {
+                "startLine": 377,
+                "startChar": 0,
+                "endLine": 378,
+                "endChar": 0
+              },
+              "replacement": "func ProductName(dutModel *labapi.DutModel, botDims []*buildbucketpb.StringPair, build string) string {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8d6c28_0250fd9c",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "these work as expected for AL?",
+      "fixSuggestions": [
+        {
+          "fixId": "56674042_9f2cb51d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+              "range": {
+                "startLine": 372,
+                "startChar": 0,
+                "endLine": 413,
+                "endChar": 0
+              },
+              "replacement": "// GetProductName gets the product/device name from the dutModel.\nfunc GetProductName(dutModel *labapi.DutModel) string {\n\treturn dutModel.GetModelName()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab8f8ea_bbd02e7d",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "nit: could omit the continue?",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10248af5_fac87dc3",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "is this the right regex?",
+      "fixSuggestions": [
+        {
+          "fixId": "608a8911_553e2a70",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+              "range": {
+                "startLine": 401,
+                "startChar": 0,
+                "endLine": 402,
+                "endChar": 0
+              },
+              "replacement": "\tvariantRegexp :\u003d regexp.MustCompile(fmt.Sprintf(`^%s(.*)\\/.*`, board)) // e.g. \"hatch-release/R114-15437.0.0\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca82a21_8c9e89f0",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "do you need else or assign to default?",
+      "fixSuggestions": [
+        {
+          "fixId": "2f235fe7_df5dd31e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+              "range": {
+                "startLine": 406,
+                "startChar": 0,
+                "endLine": 406,
+                "endChar": 0
+              },
+              "replacement": "\t} else {\n\t\tvariant \u003d \"\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88380283_6c5b5bf2",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "If I recall properly, there are some variants that we\u0027d want to tag to the board while there are \"special cases\" variants to tag to the model. Perhaps could verify with the CTS team (kinaba/shaochuan) if all of them are migrated to the model one (or at least the ones for the releases are).",
+      "fixSuggestions": [
+        {
+          "fixId": "b0944d1e_be961388",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tname: \"Variant with release build and board variant\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tbotDims:  nil,\n\t\t\t\tbuild:    \"brya-arc-t-release/R133-16104.0.0\",\n\t\t\t\twantName: \"brya.gimble-arc-t\",\n\t\t\t},\n\t\t\t{\n\t\t\t\tname: \"Variant with release build and model variant\",\n\t\t\t\tdutModel: \u0026labapi.DutModel{\n\t\t\t\t\tBuildTarget: \"brya\",\n\t\t\t\t\tModelName:   \"gimble\",\n\t\t\t\t},\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\twantName: \"brya.gimble-kernelnext-release\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb6467b_bfa88653",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "should it take the board name if it\u0027s in the build?",
+      "fixSuggestions": [
+        {
+          "fixId": "e1a874f5_b3575c03",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tname:     \"Missing board name in DUT model\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\twantName: \"brya.gimble\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tname:     \"Missing model name in DUT model\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b391e639_929c0239",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "nit: rm extra line?",
+      "fixSuggestions": [
+        {
+          "fixId": "b586bac5_61aacdcf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0cfc934_e59d7752",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "optional: is map supported?",
+      "fixSuggestions": [
+        {
+          "fixId": "feed33e1_4c8448e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+              "range": {
+                "startLine": 835,
+                "startChar": 0,
+                "endLine": 836,
+                "endChar": 0
+              },
+              "replacement": "\t\tEnableXtsArchiver: builder.BuildExperiments[common.EnableXTSArchiverExperiment],\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8336035e_d8461e49",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "do you need to check the err here?",
+      "fixSuggestions": [
+        {
+          "fixId": "a22f4eca_4bc725d9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tbotDims, err :\u003d protoutil.BotDimensions(st.Build())\n\t\t\tif err !\u003d nil {\n\t\t\t\treturn err\n\t\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54361c01_8d1bc1bf",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "Is there a clear convention on the GCS use, I\u0027m seeing variations e.g. gcs, GCS, gs, GS, etc.\n\nDitto for some of the xts \u0026 apfe",
+      "fixSuggestions": [
+        {
+          "fixId": "3a137d61_ba80887f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "// GCSPublishUploadCmd represents gcs publish upload cmd.\ntype GCSPublishUploadCmd struct {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "\tGCSURL               string\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\tXTSResultsGCSBucket  string\n\tXTSAPFEGCSBucket     string\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "func (cmd *GCSPublishUploadCmd) ExtractDependencies(\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "func (cmd *GCSPublishUploadCmd) extractDepsFromHwTestStateKeeper(\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "\tif sk.GCSURL \u003d\u003d \"\" {\n\t\treturn fmt.Errorf(\"Cmd %q missing dependency: GCSURL\", cmd.GetCommandType())\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "\tcmd.GCSURL \u003d sk.GCSURL\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "\tcmd.XTSResultsGCSBucket \u003d \"chromeos-cts-staging\"\n\tcmd.XTSAPFEGCSBucket \u003d \"chromeos-cts-staging\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "func NewGCSPublishUploadCmd(executor interfaces.ExecutorInterface) *GCSPublishUploadCmd {\n\tsingleCmdByExec :\u003d interfaces.NewSingleCmdByExecutor(GCSPublishUploadCmdType, executor)\n\tcmd :\u003d \u0026GCSPublishUploadCmd{SingleCmdByExecutor: singleCmdByExec}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce83f29_ad9509ab",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "optional: break early if both are found?",
+      "fixSuggestions": [
+        {
+          "fixId": "20e57e3a_304f9309",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t}\n\t\t\tif tag.GetKey() \u003d\u003d \"parent_task_id\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac896e6d_3a36e8b5",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "Ditto should it stick with IsAlRun?",
+      "fixSuggestions": [
+        {
+          "fixId": "559db822_8d8807d8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "\tIsAlRun              bool\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "\tcmd.IsAlRun \u003d sk.IsAlRun\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a17ed3_51be4108",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "I think this should be GcsPublish...? Unless that\u0027s planned to be changed?",
+      "fixSuggestions": [
+        {
+          "fixId": "87eeffdf_bae96b90",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd_test.go",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "\tftt.Run(\"GcsPublishUploadCmd extract deps\", t, func(t *ftt.Test) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50cd9cea_15277f4a",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "should this be XTSArchiverMetadata?",
+      "fixSuggestions": [
+        {
+          "fixId": "32531776_ced05d08",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "\t\tXTSArchiverMetadata: \u0026testapi.XTSArchiverMetadata{\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd65ab12_1a379d90",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "If not enabled, would this be nil or the fields will be nil?",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87cd120_becb21b6",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "IsALRun?",
+      "fixSuggestions": [
+        {
+          "fixId": "b46cd696_6b62fc82",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tIsALRun:              cmd.IsALRun,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b53895_fa5ca3e0",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "nit: ID?",
+      "fixSuggestions": [
+        {
+          "fixId": "6a368529_ed1cdd37",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tParentSwarmingTaskID: cmd.ParentSwarmingTaskID,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755ab565_c3a37537",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "ResultGCSPrefix?",
+      "fixSuggestions": [
+        {
+          "fixId": "583459cc_90f060a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tResultGcsPrefix:     cmd.XTSResultGCSPrefix,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47573528_0b42ff93",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "APFEGCSPrefix?",
+      "fixSuggestions": [
+        {
+          "fixId": "ca5c1322_08d9a115",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tAPFEGCSPrefix:        cmd.XTSAPFEGCSPrefix,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8646f1d0_986f2efa",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-03T03:27:24Z",
+      "side": 1,
+      "message": "nit: EnableXTSArchiver?",
+      "fixSuggestions": [
+        {
+          "fixId": "143b916e_5f830996",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "\t\tEnableXTSArchiver: cmd.EnableXTSArchiver,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
