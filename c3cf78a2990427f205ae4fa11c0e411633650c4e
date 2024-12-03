@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d4c78f_d8b471ca",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-12-03T23:19:14Z",
+      "side": 1,
+      "message": "[nit] this var is not needed",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 186,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3fdd48c8_c056bed4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 186,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "\ttestCaseResult :\u003d testRun.GetTestCaseInfo().GetTestCaseResult()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c3cf78a2990427f205ae4fa11c0e411633650c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3684cd0_ee29ff63",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-12-03T23:19:14Z",
+      "side": 1,
+      "message": "[nit] move this after the if condition",
+      "range": {
+        "startLine": 201,
+        "startChar": 3,
+        "endLine": 201,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "af41b88a_07f209b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 209,
+                "startChar": 0,
+                "endLine": 209,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tpropError :\u003d \u0026apipb.TestCaseResult_Error{\n\t\t\t\tMessage: propMessage,\n\t\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c3cf78a2990427f205ae4fa11c0e411633650c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b2c655_5ddfb74f",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-12-03T23:19:14Z",
+      "side": 1,
+      "message": "Why are errors published as properties?",
+      "range": {
+        "startLine": 212,
+        "startChar": 17,
+        "endLine": 212,
+        "endChar": 23
+      },
+      "revId": "c3cf78a2990427f205ae4fa11c0e411633650c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c97591de_ef42b461",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-12-03T23:19:14Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "c3cf78a2990427f205ae4fa11c0e411633650c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40fd8ca_49e20a7e",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-12-03T23:19:14Z",
+      "side": 1,
+      "message": "[nit] The only thing different between cases is the reason and errors. Can we just take those as input instead and form the structs once before calling the method under test? This will make it a lot smaller and easier to read",
+      "range": {
+        "startLine": 657,
+        "startChar": 0,
+        "endLine": 659,
+        "endChar": 29
+      },
+      "revId": "c3cf78a2990427f205ae4fa11c0e411633650c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
