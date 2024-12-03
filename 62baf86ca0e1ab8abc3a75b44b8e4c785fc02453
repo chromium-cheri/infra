@@ -46,6 +46,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cb77b5_bd79220e",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "The `Get` prefix is used for helper methods within this pkg, keeping it for consistency.",
+      "parentUuid": "f3c0a0e5_d79e2735",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c8d6c28_0250fd9c",
@@ -81,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7406bfd6_2354e643",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "I believe so for now, e.g. build:\n\nhttps://ci.chromium.org/ui/p/chromeos/builders/test_runner/test_runner/b8729668657212874401/infra",
+      "parentUuid": "2c8d6c28_0250fd9c",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aab8f8ea_bbd02e7d",
@@ -94,6 +130,24 @@
       "writtenOn": "2024-12-03T03:27:24Z",
       "side": 1,
       "message": "nit: could omit the continue?",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ce8d2a_d5d50257",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aab8f8ea_bbd02e7d",
       "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -133,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb25a05_8e2b84bd",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "Yes I believe so, at least for ChromeOS. Added an example.",
+      "parentUuid": "10248af5_fac87dc3",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ca82a21_8c9e89f0",
@@ -164,6 +236,24 @@
           ]
         }
       ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df30e5ef_1c125361",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "The default empty string is expected outcome of else so it can be omitted.",
+      "parentUuid": "6ca82a21_8c9e89f0",
       "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -223,6 +313,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f159a1f_88b825dd",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "Ack, will confirm with them.\n\nThat said if the model has the variant, the format works as expected without any required modification because it is in:\n\n\u003cproduct_name\u003e \u003d \u003cboard_name\u003e.\u003cmodel_name_with_variant\u003e",
+      "parentUuid": "88380283_6c5b5bf2",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fb6467b_bfa88653",
@@ -278,6 +386,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b2590ee_92f5172e",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "I was thinking to make the board name the only source of truth, since if it is missing there is probably something wrong already. \n\nThis means two scenarios have predictable outcome:\n\n1. board name is missing from the tags but is it present in the build name -\u003e No Board (i.e. empty board name in tags).\n\n2. board name is different from the one provided in the build name -\u003e Uses the board name in tags.",
+      "parentUuid": "6fb6467b_bfa88653",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b391e639_929c0239",
@@ -309,6 +435,24 @@
           ]
         }
       ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f9c119_a5507b03",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b391e639_929c0239",
       "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -358,6 +502,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfaba36c_61e9e4dc",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "The build experiments is a slice of strings set in the parent proto to this. Converting it to map and then checking for presence here has the same overhead as the contains here.",
+      "parentUuid": "e0cfc934_e59d7752",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8336035e_d8461e49",
@@ -389,6 +551,24 @@
           ]
         }
       ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab38bcf_30d2a0cd",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "If it errors out, it can use the empty botDims instead. Do no want to interrupt the test execution for the archiver flow.",
+      "parentUuid": "8336035e_d8461e49",
       "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -508,6 +688,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba3fd77f_5acc35b9",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "Per go/go-style/decisions#initialisms\n\nExported acronyms could be all small if unexported or capital if exported (like here).\n\nThe only discrepancy happens when we use the proto fields as the go generated package just CamelCases the snake_case proto names.\n\nI did not change existing names to comply with the convention to limit the code footprint for this.",
+      "parentUuid": "54361c01_8d1bc1bf",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ce83f29_ad9509ab",
@@ -539,6 +737,24 @@
           ]
         }
       ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2dfb61_0cf46c9d",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ce83f29_ad9509ab",
       "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -588,6 +804,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae2f92b_56f0a088",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "Any new code snippets here complies with go/go-style/decisions#initialisms while I kept the existing ones since it is referenced in many unrelated places to this change.",
+      "parentUuid": "ac896e6d_3a36e8b5",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88a17ed3_51be4108",
@@ -619,6 +853,24 @@
           ]
         }
       ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2b4de3_fac2b307",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88a17ed3_51be4108",
       "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -675,6 +927,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "078e73c2_436b5658",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "Even if not enabled, it will attempt to populate the fields, it is upto the service to handle these info. e.g. if not enabled logging that it is skipping archive for these fields.",
+      "parentUuid": "fd65ab12_1a379d90",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d52e087e_ac6d657e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "The field name is from the proto package.",
+      "parentUuid": "50cd9cea_15277f4a",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a87cd120_becb21b6",
@@ -706,6 +994,24 @@
           ]
         }
       ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4776253_3cae6d12",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "this is from proto, bool field `al_run` is converted to `AlRun` when go pkg is generated.",
+      "parentUuid": "a87cd120_becb21b6",
       "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -745,6 +1051,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de82607c_64e56644",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "Similarly this is from proto as well.",
+      "parentUuid": "64b53895_fa5ca3e0",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "755ab565_c3a37537",
@@ -776,6 +1100,24 @@
           ]
         }
       ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99e4075_fed1b3dc",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "755ab565_c3a37537",
       "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -815,6 +1157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f5fa60_aba07ffe",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "47573528_0b42ff93",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8646f1d0_986f2efa",
@@ -846,6 +1206,24 @@
           ]
         }
       ],
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6643f376_d2490b81",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-03T17:15:29Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "8646f1d0_986f2efa",
       "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
