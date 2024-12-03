@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac64415_f0e5c48b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-12-03T07:00:46Z",
+      "side": 1,
+      "message": "Is it better to have this in more wider scope rather than ninja subcommand only?",
+      "revId": "8cf2267b48debd118f03b3541f79dc1da2162ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
