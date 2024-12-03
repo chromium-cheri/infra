@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbfd2103_d20df808",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1541867
+      },
+      "writtenOn": "2024-12-03T21:53:01Z",
+      "side": 1,
+      "message": "Should we explicitly test for the else clause where args will 1",
+      "fixSuggestions": [
+        {
+          "fixId": "c4633aae_13de2eae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic_test.go",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t} else {\n\t\t\t\tgotArgs :\u003d req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata().GetArgs()\n\t\t\t\tif len(gotArgs) !\u003d 1 {\n\t\t\t\t\tt.Errorf(\"Unexpected execution metadata args len: got(%d), want(1)\", len(gotArgs))\n\t\t\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "20fb02f7c64a0668420c40ac348b9cf1100862da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
