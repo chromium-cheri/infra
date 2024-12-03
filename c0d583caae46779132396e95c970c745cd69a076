@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "432be898_dc30e9ba",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-12-03T04:41:47Z",
+      "side": 1,
+      "message": "Yes, we store the whole test result object in the properties field, so we want to truncate the reason as well in case it\u0027s too long.",
+      "parentUuid": "a2d4a8c8_be84e9a5",
+      "revId": "c0d583caae46779132396e95c970c745cd69a076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3260132d_f1c4e016",
@@ -91,6 +109,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f06e57_f37a5d41",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-12-03T04:41:47Z",
+      "side": 1,
+      "message": "Changed it to `propXXXX`.",
+      "parentUuid": "3260132d_f1c4e016",
+      "revId": "c0d583caae46779132396e95c970c745cd69a076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1e271a1_6baf7d2d",
@@ -126,6 +162,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd30d69f_e47d5518",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-12-03T04:41:47Z",
+      "side": 1,
+      "message": "Done.\n\nYes, that\u0027s my intention of my previous impl. That\u0027s because I found the current tradefed driver only populates the 1 error, so I planned to capture the first error message as much as possible for the outliers. The `maxPropErrorMessageBytes` can cover up to P99.9, so the size limit we choose here won\u0027t impact normal error messages.",
+      "parentUuid": "f1e271a1_6baf7d2d",
+      "revId": "c0d583caae46779132396e95c970c745cd69a076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23c975b3_ffbd8e2b",
@@ -157,6 +211,24 @@
           ]
         }
       ],
+      "revId": "c0d583caae46779132396e95c970c745cd69a076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5035dab4_46a18a01",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-12-03T04:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23c975b3_ffbd8e2b",
       "revId": "c0d583caae46779132396e95c970c745cd69a076",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -202,6 +274,24 @@
           ]
         }
       ],
+      "revId": "c0d583caae46779132396e95c970c745cd69a076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf1925bd_47e45217",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-12-03T04:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4f07498_b7435de0",
       "revId": "c0d583caae46779132396e95c970c745cd69a076",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
