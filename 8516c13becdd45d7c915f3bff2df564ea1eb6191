@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981ebeb5_70418b79",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-12-03T09:11:45Z",
+      "side": 1,
+      "message": "How about displaying more intuitive labels? \n\ne.g. \n```\n [0/98782] 5.86s START CXX obj/third_party/protobuf/protoc_lib/csharp_map_field.o\n [0/98782] 5.86s CACHE CXX obj/third_party/protobuf/protoc_lib/csharp_map_field.o\n [0/98782] 5.86s RETRY CXX obj/third_party/protobuf/protoc_lib/csharp_map_field.o\n [0/98782] 5.86s FALLBACK CXX obj/third_party/protobuf/protoc_lib/csharp_map_field.o\n [0/98782] 5.86s FINISH CXX obj/third_party/protobuf/protoc_lib/csharp_map_field.o\n```",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 0
+      },
+      "revId": "8516c13becdd45d7c915f3bff2df564ea1eb6191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
