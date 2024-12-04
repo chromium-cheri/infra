@@ -16,6 +16,24 @@
       "message": "hmm. do we really need to introduce layered cache?\n\nseems like unnecessary abstraction (so need to break abstraction for some cases?)",
       "revId": "7891f7ff80ab087a777dc3d221136f2463180e4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7919847_7a47b5ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-04T00:01:20Z",
+      "side": 1,
+      "message": "I see your point, but I think there\u0027s significant value in it still, as there\u0027s only one very specific situation where you need to slightly break the abstraction (non remotable actions shouldn\u0027t check the remote cache), and in every other situation, it significantly simplifies the code and makes it much more readable and abstracted.\n\nBased on your feedback, however, I\u0027ve significantly simplified it so it should be a much better abstraction.",
+      "parentUuid": "7a287453_03eac624",
+      "revId": "7891f7ff80ab087a777dc3d221136f2463180e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
