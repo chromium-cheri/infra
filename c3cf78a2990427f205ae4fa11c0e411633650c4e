@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1fb06de_150b9234",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-12-04T00:07:44Z",
+      "side": 1,
+      "message": "Merged it into the line below",
+      "parentUuid": "02d4c78f_d8b471ca",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 186,
+        "endChar": 13
+      },
+      "revId": "c3cf78a2990427f205ae4fa11c0e411633650c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3684cd0_ee29ff63",
@@ -93,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c26bdf5_8f01d253",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-12-04T00:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3684cd0_ee29ff63",
+      "range": {
+        "startLine": 201,
+        "startChar": 3,
+        "endLine": 201,
+        "endChar": 12
+      },
+      "revId": "c3cf78a2990427f205ae4fa11c0e411633650c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52b2c655_5ddfb74f",
@@ -106,6 +154,30 @@
       "writtenOn": "2024-12-03T23:19:14Z",
       "side": 1,
       "message": "Why are errors published as properties?",
+      "range": {
+        "startLine": 212,
+        "startChar": 17,
+        "endLine": 212,
+        "endChar": 23
+      },
+      "revId": "c3cf78a2990427f205ae4fa11c0e411633650c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c3c276_595c72a1",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-12-04T00:07:44Z",
+      "side": 1,
+      "message": "The properties field is used to store the whole testRun object which contains the error messages (http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/chromiumos/config/proto/chromiumos/test/artifact/test_result.proto?l\u003d152-179). That\u0027s because RDB schema is to flexible enough for our use case so we have to store our info into the JSON field.",
+      "parentUuid": "52b2c655_5ddfb74f",
       "range": {
         "startLine": 212,
         "startChar": 17,
@@ -139,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3a19ac_20d326d9",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-12-04T00:07:44Z",
+      "side": 1,
+      "message": "Don\u0027t plan to update the year. The change here is to fix the linting warning.",
+      "parentUuid": "c97591de_ef42b461",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "c3cf78a2990427f205ae4fa11c0e411633650c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d40fd8ca_49e20a7e",
@@ -152,6 +248,30 @@
       "writtenOn": "2024-12-03T23:19:14Z",
       "side": 1,
       "message": "[nit] The only thing different between cases is the reason and errors. Can we just take those as input instead and form the structs once before calling the method under test? This will make it a lot smaller and easier to read",
+      "range": {
+        "startLine": 657,
+        "startChar": 0,
+        "endLine": 659,
+        "endChar": 29
+      },
+      "revId": "c3cf78a2990427f205ae4fa11c0e411633650c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6731e856_9291e59f",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-12-04T00:07:44Z",
+      "side": 1,
+      "message": "Sounds good! updated.",
+      "parentUuid": "d40fd8ca_49e20a7e",
       "range": {
         "startLine": 657,
         "startChar": 0,
