@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62baa12_d4ebab3b",
+        "filename": "go/src/infra/tools/result_adapter/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-04T02:32:39Z",
+      "side": 1,
+      "message": "should there be a space between the `*`?",
+      "fixSuggestions": [
+        {
+          "fixId": "5863e63a_4742c2ac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "\tmaxErrorsBytes \u003d 3 * 1024 + 100\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/util.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "\tmaxPropErrorsBytes \u003d 4 * 1024 + 100\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7e93c7d0e3d26858d0ed60310f97bd8a513955e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
