@@ -137,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1029e9e5_60589cbd",
+        "filename": "go/src/infra/cros/cmd/ctpv2/data/al_state_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-12-04T20:18:32Z",
+      "side": 1,
+      "message": "Ideally we\u0027d pass in the error that caused the clean up but I don\u0027t believe that information is passed to the clean up commands. Correct me if i\u0027m wrong though.",
+      "parentUuid": "8bf3a0f2_f5bee859",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 198,
+        "endChar": 2
+      },
+      "revId": "988cc734b88ea3ac418991f5f723d117914c0fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2aae209_49e311ff",
@@ -150,6 +174,30 @@
       "writtenOn": "2024-12-04T17:32:18Z",
       "side": 1,
       "message": "will this work if WUTree is already closed by main config cmd?",
+      "range": {
+        "startLine": 102,
+        "startChar": 23,
+        "endLine": 102,
+        "endChar": 34
+      },
+      "revId": "988cc734b88ea3ac418991f5f723d117914c0fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ffb59a5_6d7ae52a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_cleanup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-12-04T20:18:32Z",
+      "side": 1,
+      "message": "Chatted about this offline. but now it will since we are checking the invocation status before closing the tree.",
+      "parentUuid": "d2aae209_49e311ff",
       "range": {
         "startLine": 102,
         "startChar": 23,
