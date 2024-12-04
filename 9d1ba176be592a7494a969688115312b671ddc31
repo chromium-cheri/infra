@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c6ff84_113f0b1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2024-12-04T17:28:03Z",
+      "side": 1,
+      "message": "I tried putting the go.mod and go.sum changes in a separate CL but CQ fails saying to run `go mod tidy`.",
+      "revId": "9d1ba176be592a7494a969688115312b671ddc31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
