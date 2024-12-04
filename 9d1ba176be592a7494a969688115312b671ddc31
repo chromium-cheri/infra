@@ -16,6 +16,69 @@
       "message": "I tried putting the go.mod and go.sum changes in a separate CL but CQ fails saying to run `go mod tidy`.",
       "revId": "9d1ba176be592a7494a969688115312b671ddc31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb758059_c61e3cd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-04T18:11:20Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "9d1ba176be592a7494a969688115312b671ddc31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b63c3ff2_3ab970a1",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-04T18:11:20Z",
+      "side": 1,
+      "message": "please add description for the field.",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 3
+      },
+      "revId": "9d1ba176be592a7494a969688115312b671ddc31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54b17a76_0897c72f",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-04T18:11:20Z",
+      "side": 1,
+      "message": "nits: maybe wrap it as small struct to avoid miss-read data and mistaken in usages",
+      "range": {
+        "startLine": 125,
+        "startChar": 52,
+        "endLine": 125,
+        "endChar": 71
+      },
+      "revId": "9d1ba176be592a7494a969688115312b671ddc31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
