@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e0f371_32adbd34",
+        "filename": "go/src/infra/cros/cmd/ctpv2/data/al_state_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-12-04T17:46:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fb774fc_b6ffdb62",
+      "range": {
+        "startLine": 130,
+        "startChar": 35,
+        "endLine": 130,
+        "endChar": 38
+      },
+      "revId": "988cc734b88ea3ac418991f5f723d117914c0fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4421c089_a46c01b2",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-12-04T17:32:18Z",
       "side": 1,
       "message": "If I understand correctly, this will mark any running node with error status, right? and then propagate that up above the tree?\n\nso if error happens before attempt node is created, attempt nodes will never be created and shard nodes will have the error status?",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 198,
+        "endChar": 2
+      },
+      "revId": "988cc734b88ea3ac418991f5f723d117914c0fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ac74bd_14790dcf",
+        "filename": "go/src/infra/cros/cmd/ctpv2/data/al_state_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-12-04T17:46:01Z",
+      "side": 1,
+      "message": "This will mark any running leaf node with an error and yeah propagate it up. I say leaf specifically because of the example you listed where shards become the bottommost layer where attempts normally would be.\n\nIn the example LED run this is actually what happened since I forced an error just after step creation in the schedule_task.Execute() function. We could give a more verbose error but IMO this is the general behavior we want. Thoughts?",
+      "parentUuid": "4421c089_a46c01b2",
       "range": {
         "startLine": 194,
         "startChar": 1,
