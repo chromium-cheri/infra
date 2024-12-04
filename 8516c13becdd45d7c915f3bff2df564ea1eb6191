@@ -22,6 +22,30 @@
       },
       "revId": "8516c13becdd45d7c915f3bff2df564ea1eb6191",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff19644_db566cd8",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-12-04T08:17:45Z",
+      "side": 1,
+      "message": "Yeah, I think only one character is not understandable for many users.",
+      "parentUuid": "981ebeb5_70418b79",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 0
+      },
+      "revId": "8516c13becdd45d7c915f3bff2df564ea1eb6191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
