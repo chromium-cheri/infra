@@ -135,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd90aaec_6ea6b8de",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-04T15:46:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36ab602e_5c24be1c",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aab8f8ea_bbd02e7d",
@@ -436,6 +454,24 @@
       "side": 1,
       "message": "Is there a way to verify this?\nWhat would no board map to? For VMs, is it using placeholder or it needs to rely on the build?",
       "parentUuid": "6b2590ee_92f5172e",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5784fff_907ecd54",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-04T15:46:32Z",
+      "side": 1,
+      "message": "\u003e Is there a way to verify this?\n\nRight now this experiment is disabled, after this CL merges we can verify the metadata produced by this matches the existing archiver by querying the bb tables.\n\n\u003e What would no board map to? \n\nNo board in the tags will just use the model name as the device name.\n\n\u003e For VMs, is it using placeholder or it needs to rely on the build?\n\nDo VM results need to be archived? I thought xTS qual is only relevant for hardware testing.",
+      "parentUuid": "c27f3212_fd7ba6b1",
       "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -760,6 +796,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81ad2cb_cdcadeb8",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-04T15:46:32Z",
+      "side": 1,
+      "message": "Right, though supposedly such acronyms are well known so the readers eye can distinguish them easily. If you look at the first example by the styleguide, the correct name for xml api is `XMLAPI`",
+      "parentUuid": "7dfcc441_df76dbe6",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ce83f29_ad9509ab",
@@ -1031,6 +1085,24 @@
       "side": 1,
       "message": "Ok, would it make sense to make the metadata nil instead?",
       "parentUuid": "078e73c2_436b5658",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf98be6_07fcd205",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-04T15:46:32Z",
+      "side": 1,
+      "message": "At least for now even when disabled, we want to check the produced metadata to ensure it matches the one used by the existing archiver.",
+      "parentUuid": "c8fed69b_781a5e9d",
       "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
