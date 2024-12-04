@@ -119,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36ab602e_5c24be1c",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-04T02:20:40Z",
+      "side": 1,
+      "message": "Add TODO to revisit for AL?",
+      "parentUuid": "7406bfd6_2354e643",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aab8f8ea_bbd02e7d",
         "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
         "patchSetId": 5
@@ -400,6 +418,24 @@
       "side": 1,
       "message": "I was thinking to make the board name the only source of truth, since if it is missing there is probably something wrong already. \n\nThis means two scenarios have predictable outcome:\n\n1. board name is missing from the tags but is it present in the build name -\u003e No Board (i.e. empty board name in tags).\n\n2. board name is different from the one provided in the build name -\u003e Uses the board name in tags.",
       "parentUuid": "6fb6467b_bfa88653",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27f3212_fd7ba6b1",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-04T02:20:40Z",
+      "side": 1,
+      "message": "Is there a way to verify this?\nWhat would no board map to? For VMs, is it using placeholder or it needs to rely on the build?",
+      "parentUuid": "6b2590ee_92f5172e",
       "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -706,6 +742,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dfcc441_df76dbe6",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-04T02:20:40Z",
+      "side": 1,
+      "message": "Ok. Though the first field is GcsURL while it\u0027s using GCS here and below so they\u0027re a bit inconsistent. Arguably GcsURL is more readable than GCSURL but it makes it a bit harder to know what to expect.",
+      "parentUuid": "ba3fd77f_5acc35b9",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ce83f29_ad9509ab",
@@ -959,6 +1013,24 @@
       "side": 1,
       "message": "The field name is from the proto package.",
       "parentUuid": "50cd9cea_15277f4a",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8fed69b_781a5e9d",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/cros_publish_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-04T02:20:40Z",
+      "side": 1,
+      "message": "Ok, would it make sense to make the metadata nil instead?",
+      "parentUuid": "078e73c2_436b5658",
       "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

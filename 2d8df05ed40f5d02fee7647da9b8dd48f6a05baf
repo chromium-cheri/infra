@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cce28c9_f6a07cde",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-04T02:20:40Z",
+      "side": 1,
+      "message": "nit: move this after the else if?",
+      "fixSuggestions": [
+        {
+          "fixId": "4d016f94_7fa64354",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "\n\t\t\tif buildName !\u003d \"\" \u0026\u0026 parentTaskID !\u003d \"\" {\n\t\t\t\tbreak\n\t\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d8df05ed40f5d02fee7647da9b8dd48f6a05baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
