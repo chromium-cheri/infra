@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb774fc_b6ffdb62",
+        "filename": "go/src/infra/cros/cmd/ctpv2/data/al_state_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-12-04T17:32:18Z",
+      "side": 1,
+      "message": "nit: work units",
+      "range": {
+        "startLine": 130,
+        "startChar": 35,
+        "endLine": 130,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b49a0dba_1fa24e0b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/data/al_state_info.go",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tErrorMessage: \"Not all children work units passed\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "988cc734b88ea3ac418991f5f723d117914c0fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4421c089_a46c01b2",
+        "filename": "go/src/infra/cros/cmd/ctpv2/data/al_state_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-12-04T17:32:18Z",
+      "side": 1,
+      "message": "If I understand correctly, this will mark any running node with error status, right? and then propagate that up above the tree?\n\nso if error happens before attempt node is created, attempt nodes will never be created and shard nodes will have the error status?",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 198,
+        "endChar": 2
+      },
+      "revId": "988cc734b88ea3ac418991f5f723d117914c0fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2aae209_49e311ff",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_cleanup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-12-04T17:32:18Z",
+      "side": 1,
+      "message": "will this work if WUTree is already closed by main config cmd?",
+      "range": {
+        "startLine": 102,
+        "startChar": 23,
+        "endLine": 102,
+        "endChar": 34
+      },
+      "revId": "988cc734b88ea3ac418991f5f723d117914c0fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
