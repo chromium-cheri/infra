@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bf3a0f2_f5bee859",
+        "filename": "go/src/infra/cros/cmd/ctpv2/data/al_state_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-12-04T19:13:04Z",
+      "side": 1,
+      "message": "if we can catch any error string and append it to the node where it occurred, that would be great. \n\nwe have a generic failure now \"child WUs didn\u0027t pass\". having a specific error msg appended here would help a lot.",
+      "parentUuid": "09ac74bd_14790dcf",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 198,
+        "endChar": 2
+      },
+      "revId": "988cc734b88ea3ac418991f5f723d117914c0fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2aae209_49e311ff",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_cleanup.go",
         "patchSetId": 3
