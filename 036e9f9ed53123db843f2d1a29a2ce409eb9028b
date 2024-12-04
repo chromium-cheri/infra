@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c104cf5_cc1e756e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-12-04T15:31:09Z",
+      "side": 1,
+      "message": "This is only for testing purpose, so team can check out the code.\n\nTo connect the frontend, it\u0027s good to only display eg. 25 devices, so that the amount of devices doesn\u0027t break the grid.\n\nAdd this change to Milo\u0027s file: fleet/components/device_table/device_table.tsx\n\n-   const { devices \u003d [], nextPageToken \u003d \u0027\u0027 } \u003d devicesQuery.data || {};\n+   const devices \u003d devicesQuery.data?.devices.slice(0, 25) || [];\n+   const nextPageToken \u003d \u0027\u0027;",
+      "revId": "036e9f9ed53123db843f2d1a29a2ce409eb9028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
