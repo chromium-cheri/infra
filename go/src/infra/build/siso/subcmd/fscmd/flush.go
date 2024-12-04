@@ -210,11 +210,14 @@ func childEntries(ctx context.Context, stm map[string]*pb.Entry, fullpath string
 }
 
 func (c *flushRun) flushEntry(ctx context.Context, cacheStore reapi.CacheStore, fname string, ent *pb.Entry) {
-	_, err := os.Lstat(ent.Name)
-	if !c.force && err == nil {
+	mtime := time.Unix(0, ent.GetId().GetModTime())
+	fi, err := os.Lstat(ent.Name)
+	if !c.force && err == nil && !fi.ModTime().Before(mtime) {
+		// disk is same or newer than state.
 		fmt.Printf("exists\n")
 		return
 	}
+	// no disk, or disk is older than state.
 	if ent.Target != "" {
 		err := os.Symlink(ent.Target, ent.Name)
 		if err != nil {
