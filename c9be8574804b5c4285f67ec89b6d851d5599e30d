@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c9785e0_7f873434",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-12-04T22:46:34Z",
+      "side": 1,
+      "message": "[nit] This method is called alInvocationInformation. Ideally we should not use Get, Set in golan (https://go.dev/doc/effective_go#Getters)",
+      "range": {
+        "startLine": 179,
+        "startChar": 3,
+        "endLine": 179,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b514cdf6_638f3412",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "// alInvocationInformation fetches the required Invocation generation from\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9be8574804b5c4285f67ec89b6d851d5599e30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
