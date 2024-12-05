@@ -1,6 +1,6 @@
-// Copyright 2020 The LUCI Authors. All rights reserved.
-// Use of this source code is governed under the Apache License, Version 2.0
-// that can be found in the LICENSE file.
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 
 package main
 
@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"strings"
+	"time"
 
 	"github.com/maruel/subcommands"
 	"google.golang.org/grpc/metadata"
@@ -21,6 +22,14 @@ import (
 	"go.chromium.org/luci/common/system/signals"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/lucictx"
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/types/known/anypb"
+	"google.golang.org/protobuf/types/known/fieldmaskpb"
+	"google.golang.org/protobuf/types/known/structpb"
+	"google.golang.org/protobuf/types/known/timestamppb"
+
+	exception_occurrences_pb "infra/tools/result_adapter/proto"
+
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
 )
 
@@ -139,6 +148,47 @@ func (r *baseRun) done(err error) int {
 	return 0
 }
 
+func (r *baseRun) reportException(ctx context.Context, report_err error) {
+	exceptions := &exception_occurrences_pb.ExceptionOccurrences{
+		Datapoints: []*exception_occurrences_pb.ExceptionOccurrence{
+			{
+				Name:         report_err.Error(),
+				Stacktrace:   errors.RenderStack(report_err),
+				OccurredTime: timestamppb.New(time.Now()),
+			},
+		},
+	}
+	// Convert exceptions to jsonpb
+	exceptions_any, err := anypb.New(exceptions)
+	if err != nil {
+		logging.Warningf(ctx, "Warning: failed to construct exceptions report.")
+		return
+	}
+	jsonpb, err := protojson.Marshal(exceptions_any)
+	if err != nil {
+		logging.Warningf(ctx, "Warning: failed to convert exceptions as jsonpb.")
+		return
+	}
+	exceptions_struct := new(structpb.Struct)
+	if err = exceptions_struct.UnmarshalJSON(jsonpb); err != nil {
+		logging.Warningf(ctx, "Warning: failed to construct exceptions struct.")
+		return
+	}
+
+	if _, err := r.sinkC.UpdateInvocation(ctx, &sinkpb.UpdateInvocationRequest{
+		Invocation: &sinkpb.Invocation{
+			ExtendedProperties: map[string]*structpb.Struct{
+				"exception_occurrences": exceptions_struct,
+			},
+		},
+		UpdateMask: &fieldmaskpb.FieldMask{
+			Paths: []string{"extended_properties.exception_occurrences"},
+		},
+	}); err != nil {
+		logging.Warningf(ctx, "Warning: failed to report converter exceptions.")
+	}
+}
+
 func (r *baseRun) run(ctx context.Context, args []string, f converter) (ret int) {
 	if err := r.initSinkClient(ctx); err != nil {
 		return r.done(err)
@@ -153,6 +203,7 @@ func (r *baseRun) run(ctx context.Context, args []string, f converter) (ret int)
 	trs, err := f(ctx, out)
 	switch {
 	case err != nil:
+		r.reportException(ctx, err)
 		return r.done(err)
 	case len(trs) == 0:
 		return ec
