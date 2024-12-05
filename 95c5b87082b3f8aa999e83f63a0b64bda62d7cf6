@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02428f4c_037a6d23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2024-12-05T23:18:31Z",
+      "side": 1,
+      "message": "Hi Patrick,\n\nCould you help review this change to add exception reports from `result_adapter`?\n\nThere are two things I\u0027m not sure how to proceed with:\n\n1.  How do I test it? I\u0027m not sure if it\u0027s the expected input for `UpdateInvocation`.\n2.  How do I test `r.run`? Go doesn\u0027t have an inherent model like other OOP languages. How could I mock `initSinkClient` and `runTestCmd` to test the `baseRun.run` method?",
+      "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
