@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d177cbf3_bcbc4e4f",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-05T22:11:20Z",
+      "side": 1,
+      "message": "can this be adapted to be similar to the Ro/RwVersion above? e.g. `ap_ro_fwid` or other convention?",
+      "fixSuggestions": [
+        {
+          "fixId": "469e4232_20dc280f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 391,
+                "startChar": 0,
+                "endLine": 393,
+                "endChar": 0
+              },
+              "replacement": "\t\tnewTags \u003d AppendTags(newTags, \"ap_ro_fwid\", firmware.GetApRoVersion())\n\t\tnewTags \u003d AppendTags(newTags, \"ap_rw_fwid\", firmware.GetApRwVersion())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "196b40dcf1dfeeea266548335d577c60071032c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
