@@ -131,20 +131,20 @@ func TestSkipAntsPublish(t *testing.T) {
 		{
 			name:     "missingAccountID",
 			metadata: &metadata.PublishAntsMetadata{},
-			wantSkip: false,
+			wantSkip: true,
 		},
 		{
 			name: "externalPartner",
 			metadata: &metadata.PublishAntsMetadata{
 				AccountId: "2",
 			},
-			wantSkip: true,
 		},
 		{
 			name: "success",
 			metadata: &metadata.PublishAntsMetadata{
 				AccountId: "1",
 			},
+			wantSkip: true,
 		},
 	}
 
@@ -152,7 +152,7 @@ func TestSkipAntsPublish(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			gotSkip := skipAntsPublish(tc.metadata, log)
+			gotSkip := addAntsPublish(tc.metadata, log)
 
 			if gotSkip != tc.wantSkip {
 				t.Errorf("Unexpected error: got %v want %v", gotSkip, tc.wantSkip)
