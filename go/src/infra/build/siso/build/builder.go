@@ -1168,3 +1168,29 @@ func (b *Builder) ActiveSteps() []ActiveStepInfo {
 func (b *Builder) localFallbackEnabled() bool {
 	return !experiments.Enabled("no-fallback", "") && !b.hashFS.OnCog()
 }
+
+func (b *Builder) cachedRun(ctx context.Context, cmd *execute.Cmd, executor execute.Executor) error {
+	if !cmd.Pure {
+		// Bypass the cache entirely.
+		return executor.Run(ctx, cmd)
+	}
+
+	d, err := b.cache.digest(ctx, cmd)
+	if err != nil {
+		return nil
+	}
+	if err := b.cache.getActionResult(ctx, cmd, d); err == nil {
+		return nil
+	}
+
+	if err := executor.Run(ctx, cmd); err == nil {
+		ar, _ := cmd.ActionResult()
+		if ar == nil {
+			clog.Errorf(ctx, "The run command failed to set the action result")
+		}
+		if err := b.cache.store.SetActionResult(ctx, d, ar); err != nil {
+			clog.Warningf(ctx, "Unable to write action result for digest %v: %v", d, err)
+		}
+	}
+	return nil
+}

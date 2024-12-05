@@ -85,7 +85,7 @@ func (b *Builder) execLocal(ctx context.Context, step *Step) error {
 		if step.metrics.ActionStartTime == 0 {
 			step.metrics.ActionStartTime = IntervalMetric(started.Sub(b.start))
 		}
-		err := b.localExec.Run(ctx, step.cmd)
+		err := b.cachedRun(ctx, step.cmd, b.localExec)
 		dur = time.Since(started)
 		step.setPhase(stepOutput)
 		if step.cmd.Console {
