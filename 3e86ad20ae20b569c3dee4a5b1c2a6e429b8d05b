@@ -22,6 +22,30 @@
       },
       "revId": "3e86ad20ae20b569c3dee4a5b1c2a6e429b8d05b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63bb9a74_e7559e6a",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-12-05T23:29:35Z",
+      "side": 1,
+      "message": "we should do it in both. This just makes sure that even if we land here for some reason, we do not perform the publish steps.",
+      "parentUuid": "a8f2a799_c718bfde",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 2
+      },
+      "revId": "3e86ad20ae20b569c3dee4a5b1c2a6e429b8d05b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
