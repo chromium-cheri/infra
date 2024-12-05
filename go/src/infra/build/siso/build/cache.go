@@ -59,8 +59,7 @@ func NewCache(ctx context.Context, opts CacheOptions) (*Cache, error) {
 	}, nil
 }
 
-// GetActionResult gets action result for the cmd from cache.
-func (c *Cache) GetActionResult(ctx context.Context, cmd *execute.Cmd) error {
+func (c *Cache) getActionResult(ctx context.Context, cmd *execute.Cmd, d digest.Digest) error {
 	now := time.Now()
 	if c == nil || c.store == nil {
 		return status.Error(codes.NotFound, "cache is not configured")
@@ -71,15 +70,6 @@ func (c *Cache) GetActionResult(ctx context.Context, cmd *execute.Cmd) error {
 	ctx, span := trace.NewSpan(ctx, "cache-get")
 	defer span.Close(nil)
 
-	var d digest.Digest
-	err := c.sema.Do(ctx, func(ctx context.Context) error {
-		var err error
-		d, err = cmd.Digest(ctx, nil)
-		return err
-	})
-	if err != nil {
-		return err
-	}
 	if !needOutputUpdate(ctx, cmd, d, now) {
 		clog.Infof(ctx, "skip: no need to update")
 		return nil
@@ -105,6 +95,64 @@ func (c *Cache) GetActionResult(ctx context.Context, cmd *execute.Cmd) error {
 		return err
 	}
 	return nil
+}
+
+func (c *Cache) digest(ctx context.Context, cmd *execute.Cmd) (digest.Digest, error) {
+	var d digest.Digest
+	err := c.sema.Do(ctx, func(ctx context.Context) error {
+		var err error
+		d, err = cmd.Digest(ctx, nil)
+		return err
+	})
+	return d, err
+}
+
+// GetActionResult gets the cached action result for the cmd.
+// If the entry is not present in the cache, returns nil.
+// If the entry is present in the action cache, but the files aren't present in the CAS, returns nil.
+func (c *Cache) GetActionResult(ctx context.Context, cmd *execute.Cmd) (*rpb.ActionResult, error) {
+	if !cmd.Pure {
+		return nil, nil
+	}
+	d, err := c.digest(ctx, cmd)
+	if err != nil {
+		return nil, err
+	}
+	if err := c.getActionResult(ctx, cmd, d); err != nil {
+		if isNotExist(err) {
+			return nil, nil
+		}
+		return nil, err
+	}
+	ar, cached := cmd.ActionResult()
+	if cached {
+		for _, f := range ar.GetOutputFiles() {
+			if !c.store.HasContent(ctx, digest.FromProto(f.GetDigest())) {
+				// Un-cache it.
+				cmd.SetActionResult(nil, false)
+				return nil, nil
+			}
+		}
+	}
+	return ar, nil
+}
+
+// SetActionResult puts the ActionResult in the cache.
+func (c *Cache) SetActionResult(ctx context.Context, cmd *execute.Cmd) error {
+	if !cmd.Pure {
+		return nil
+	}
+	ar, cached := cmd.ActionResult()
+	if cached {
+		return nil
+	}
+	d, err := c.digest(ctx, cmd)
+	if err != nil {
+		return err
+	}
+	return c.sema.Do(ctx, func(ctx context.Context) error {
+		return c.store.SetActionResult(ctx, d, ar)
+	})
 }
 
 func (c *Cache) setActionResultStdout(ctx context.Context, cmd *execute.Cmd, result *rpb.ActionResult) {

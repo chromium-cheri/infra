@@ -73,6 +73,16 @@ func (b *Builder) execLocal(ctx context.Context, step *Step) error {
 	queueTime := time.Now()
 	var dur time.Duration
 	step.setPhase(phase.wait())
+	ar, err := b.cache.GetActionResult(ctx, step.cmd)
+	if err != nil {
+		clog.Warningf(ctx, "Error while accessing cache: %v", err)
+	}
+	if ar != nil {
+		step.metrics.Cached = true
+		step.metrics.RunTime = IntervalMetric(0)
+		step.metrics.done(ctx, step, b.start)
+		return nil
+	}
 	err = sema.Do(ctx, func(ctx context.Context) error {
 		clog.Infof(ctx, "step state: %s", stateMessage)
 		step.setPhase(phase)
@@ -93,6 +103,7 @@ func (b *Builder) execLocal(ctx context.Context, step *Step) error {
 		}
 		step.metrics.IsLocal = true
 		result, cached := step.cmd.ActionResult()
+		b.cache.SetActionResult(ctx, step.cmd)
 		if cached {
 			step.metrics.Cached = true
 		}
