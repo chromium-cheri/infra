@@ -476,6 +476,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ddd7dcc_b2c8303e",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-05T16:54:33Z",
+      "side": 1,
+      "message": "Merging this CL in to monitor the metadata, will revisit this if needed for VM builds.",
+      "parentUuid": "e5784fff_907ecd54",
+      "revId": "62baf86ca0e1ab8abc3a75b44b8e4c785fc02453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b391e639_929c0239",
