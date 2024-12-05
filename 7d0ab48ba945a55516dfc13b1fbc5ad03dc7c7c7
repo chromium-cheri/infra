@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a6e04c_28907e52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-05T17:37:39Z",
+      "side": 1,
+      "message": "This should have something about it being applied to RTS for people looking at the top level log of the repo can ignore it. I\u0027d suggest `rts: Add a command line argument test_suite`.\n\nAlso nit, it\u0027s also always good practice to fill out the description though the title is fairly self explanatory",
+      "revId": "7d0ab48ba945a55516dfc13b1fbc5ad03dc7c7c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
