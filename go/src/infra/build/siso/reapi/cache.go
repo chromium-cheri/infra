@@ -38,6 +38,14 @@ func (c CacheStore) GetActionResult(ctx context.Context, d digest.Digest) (*rpb.
 	return c.client.GetActionResult(ctx, d)
 }
 
+// SetActionResult sets action result for the action identified by the digest.
+func (c CacheStore) SetActionResult(ctx context.Context, d digest.Digest, ar *rpb.ActionResult) error {
+	// Intentionally no-op. Setting the action result could allow a malicious
+	// actor to perform arbitrary code execution.
+	// May reconsider in the future for trusted workers, but for now, do nothing.
+	return nil
+}
+
 // GetContent gets contents for the fname identified by the digest.
 func (c CacheStore) GetContent(ctx context.Context, d digest.Digest, fname string) ([]byte, error) {
 	return c.client.Get(ctx, d, fname)

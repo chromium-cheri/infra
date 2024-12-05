@@ -85,6 +85,34 @@ func (c *LocalCache) GetActionResult(ctx context.Context, d digest.Digest) (*rpb
 	return result, nil
 }
 
+// SetActionResult sets the action result of the action identified by the digest.
+func (c *LocalCache) SetActionResult(ctx context.Context, d digest.Digest, ar *rpb.ActionResult) error {
+	b, err := proto.Marshal(ar)
+	if err != nil {
+		return nil
+	}
+
+	fname := c.actionCacheFilename(d)
+	_, err, _ = c.singleflight.Do(fname, func() (any, error) {
+		if err := os.MkdirAll(filepath.Dir(fname), 0777); err != nil {
+			return nil, err
+		}
+		// Write to a temporary file first before renaming to perform an atomic
+		// write.
+		tmp := fname + ".tmp"
+		if err := os.WriteFile(tmp, b, 0644); err != nil {
+			os.Remove(tmp)
+			return nil, err
+		}
+		if err := os.Rename(tmp, fname); err != nil {
+			os.Remove(tmp)
+			return nil, err
+		}
+		return nil, nil
+	})
+	return err
+}
+
 // GetContent returns content of the fname identified by the digest.
 func (c *LocalCache) GetContent(ctx context.Context, d digest.Digest, _ string) ([]byte, error) {
 	_, span := trace.NewSpan(ctx, "cache-get-content")

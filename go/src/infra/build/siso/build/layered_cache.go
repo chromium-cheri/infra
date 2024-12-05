@@ -50,6 +50,16 @@ func (lc *LayeredCache) GetActionResult(ctx context.Context, d digest.Digest) (a
 	return nil, fmt.Errorf("no caches to retrieve content from")
 }
 
+// SetActionResult gets the action result of the action identified by the digest.
+func (lc *LayeredCache) SetActionResult(ctx context.Context, d digest.Digest, ar *rpb.ActionResult) error {
+	// Intentionally only write to the first layer of the cache.
+	// See SetContent for rationale.
+	if len(lc.caches) > 0 {
+		return lc.caches[0].SetActionResult(ctx, d, ar)
+	}
+	return nil
+}
+
 // GetContent gets the content of the file identified by the digest.
 func (lc *LayeredCache) GetContent(ctx context.Context, d digest.Digest, f string) (content []byte, err error) {
 	for _, cache := range lc.caches {
