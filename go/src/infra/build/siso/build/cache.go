@@ -59,8 +59,7 @@ func NewCache(ctx context.Context, opts CacheOptions) (*Cache, error) {
 	}, nil
 }
 
-// GetActionResult gets action result for the cmd from cache.
-func (c *Cache) GetActionResult(ctx context.Context, cmd *execute.Cmd) error {
+func (c *Cache) getActionResult(ctx context.Context, cmd *execute.Cmd, d digest.Digest) error {
 	now := time.Now()
 	if c == nil || c.store == nil {
 		return status.Error(codes.NotFound, "cache is not configured")
@@ -71,15 +70,6 @@ func (c *Cache) GetActionResult(ctx context.Context, cmd *execute.Cmd) error {
 	ctx, span := trace.NewSpan(ctx, "cache-get")
 	defer span.Close(nil)
 
-	var d digest.Digest
-	err := c.sema.Do(ctx, func(ctx context.Context) error {
-		var err error
-		d, err = cmd.Digest(ctx, nil)
-		return err
-	})
-	if err != nil {
-		return err
-	}
 	if !needOutputUpdate(ctx, cmd, d, now) {
 		clog.Infof(ctx, "skip: no need to update")
 		return nil
@@ -103,6 +93,52 @@ func (c *Cache) GetActionResult(ctx context.Context, cmd *execute.Cmd) error {
 	if err != nil {
 		clog.Infof(ctx, "cache get %s: %v", time.Since(now), err)
 		return err
+	}
+	return nil
+}
+
+func (c *Cache) digest(ctx context.Context, cmd *execute.Cmd) (digest.Digest, error) {
+	var d digest.Digest
+	err := c.sema.Do(ctx, func(ctx context.Context) error {
+		var err error
+		d, err = cmd.Digest(ctx, nil)
+		return err
+	})
+	return d, err
+}
+
+// GetActionResult gets action result for the cmd from cache.
+func (c *Cache) GetActionResult(ctx context.Context, cmd *execute.Cmd) error {
+	d, err := c.digest(ctx, cmd)
+	if err != nil {
+		return err
+	}
+	return c.getActionResult(ctx, cmd, d)
+}
+
+// RunIfRequired executes the executor, but additionally does caching for it.
+func (c *Cache) RunIfRequired(ctx context.Context, cmd *execute.Cmd, e execute.Executor) error {
+	if !cmd.Pure {
+		// Bypass the cache entirely.
+		return e.Run(ctx, cmd)
+	}
+
+	d, err := c.digest(ctx, cmd)
+	if err != nil {
+		return nil
+	}
+	if err := c.getActionResult(ctx, cmd, d); err == nil {
+		return nil
+	}
+
+	if err := e.Run(ctx, cmd); err != nil {
+		ar, _ := cmd.ActionResult()
+		if ar == nil {
+			clog.Errorf(ctx, "The run command failed to set the action result")
+		}
+		if err := c.store.SetActionResult(ctx, d, ar); err != nil {
+			clog.Warningf(ctx, "Unable to write action result for digest %v: %v", d, err)
+		}
 	}
 	return nil
 }
