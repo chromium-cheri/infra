@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94d891c_61da8e72",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-12-06T18:31:43Z",
+      "side": 1,
+      "message": "This is just to check the passed in accout id",
+      "parentUuid": "acd891b2_568b0be7",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "9f2b39e887f6c63977abd4fdd644aa0785bec4a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e54c8a33_2c707a31",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-12-06T00:01:44Z",
       "side": 1,
       "message": "Update the name to match inverted function name addAntsPublish",
+      "revId": "9f2b39e887f6c63977abd4fdd644aa0785bec4a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "759dfc01_847ea31b",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-12-06T18:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e54c8a33_2c707a31",
       "revId": "9f2b39e887f6c63977abd4fdd644aa0785bec4a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
