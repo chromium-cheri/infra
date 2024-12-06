@@ -1712,6 +1712,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			RecoveryActions: []string{
 				"Cold reset by servo and wait for ping",
+				"Provision OS if needed",
 			},
 			ExecTimeout: &durationpb.Duration{
 				Seconds: 180,
