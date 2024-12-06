@@ -487,7 +487,9 @@ func TestResultEntries(t *testing.T) {
 }
 
 func TestUploadResults(t *testing.T) {
-	ctx := context.Background()
+	parentCtx := context.Background()
+	ctx, cancel := context.WithCancel(parentCtx)
+	defer cancel() // cancel when we are finished consuming integers
 	invID := "I123"
 	okResp := &atp.TestResultBatchInsertResponse{ServerResponse: googleapi.ServerResponse{HTTPStatusCode: 200}}
 
@@ -548,7 +550,7 @@ func TestUploadResults(t *testing.T) {
 				tc.expectations()
 			}
 
-			err := aps.uploadResults(ctx, tc.entries, tc.chunkSize)
+			err := aps.uploadResults(parentCtx, tc.entries, tc.chunkSize)
 			if err != nil {
 				t.Errorf("Unexpected error for uploadResults(): %q", err)
 			}
