@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c32715_a7e49683",
+        "filename": "go/src/infra/libs/fleet/device_labels.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-12-06T02:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb981392_4f4bb613",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "84e4fa1e5593ba1c7e57eb3155e52ac7a72a01e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd038c00_8a4a90eb",
@@ -109,6 +133,30 @@
           ]
         }
       ],
+      "revId": "84e4fa1e5593ba1c7e57eb3155e52ac7a72a01e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10bfde0d_acd1df69",
+        "filename": "go/src/infra/libs/fleet/device_labels.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-12-06T02:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd038c00_8a4a90eb",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 20
+      },
       "revId": "84e4fa1e5593ba1c7e57eb3155e52ac7a72a01e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
