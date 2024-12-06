@@ -16,6 +16,176 @@
       "message": "Hi Patrick,\n\nCould you help review this change to add exception reports from `result_adapter`?\n\nThere are two things I\u0027m not sure how to proceed with:\n\n1.  How do I test it? I\u0027m not sure if it\u0027s the expected input for `UpdateInvocation`.\n2.  How do I test `r.run`? Go doesn\u0027t have an inherent model like other OOP languages. How could I mock `initSinkClient` and `runTestCmd` to test the `baseRun.run` method?",
       "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bfcba7a_d17180f5",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-12-06T00:59:54Z",
+      "side": 1,
+      "message": "If the errors here are long, they may be rejected by UpdateInvocation as the proto would be too long. Truncation before upload would be safer -- but I\u0027ll leave to your judgement.",
+      "fixSuggestions": [
+        {
+          "fixId": "bd43a75f_baeeb827",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 12,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": "\t\"runtime/debug\"\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tName: reportErr.Error(),\n\t\t\t\t// Stacktrace is truncated to 10000 characters.\n\t\t\t\tStacktrace:   debug.Stack(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60f82c5_e6aa7eeb",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-12-06T00:59:54Z",
+      "side": 1,
+      "message": "Do we need to be concerned about overwriting exception data set elsewhere (recipes or otherwise)?\n\nThere is also a call here, which looks like it may interract because it replaces all extended_properties keys?\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/cli/cmd_stream.go;l\u003d416?q\u003drdb%20stream%20lang:go\n\n(Could be solved my changing how masks are set or by changing this to dump the exception out to a file and lettting rdb stream pick it up.\n\nAlbeit error handling would need to change to do the upload even if the test command fails:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/cli/cmd_stream.go;l\u003d411 )",
+      "fixSuggestions": [
+        {
+          "fixId": "20efca07_ba3163fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/common/proto/mask\"\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "func (r *baseRun) reportException(ctx context.Context, reportErr error) error {\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"failed to construct exceptions report\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"failed to convert exceptions as jsonpb\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 175,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"failed to construct exceptions struct\").Err()\n\t}\n\n\tinv, err :\u003d r.sinkC.GetInvocation(ctx, \u0026sinkpb.GetInvocationRequest{Name: r.sinkCtx.Invocation})\n\tif err !\u003d nil {\n\t\treturn errors.Annotate(err, \"failed to get invocation\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tName: r.sinkCtx.Invocation,\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 186,
+                "endChar": 0
+              },
+              "replacement": "\t\tUpdateMask: mask.Must(inv, \"extended_properties.exception_occurrences\"),\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"failed to report converter exceptions\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 189,
+                "endChar": 0
+              },
+              "replacement": "\treturn nil\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 206,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err :\u003d r.reportException(ctx, err); err !\u003d nil {\n\t\t\tlogging.Warningf(ctx, \"Warning: failed to report converter exceptions: %v\", err)\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
