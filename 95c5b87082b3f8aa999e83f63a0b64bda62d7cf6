@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8194a1c6_8251c922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2024-12-06T17:44:12Z",
+      "side": 1,
+      "message": "I also have some questions here.",
+      "parentUuid": "02428f4c_037a6d23",
+      "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bfcba7a_d17180f5",
         "filename": "go/src/infra/tools/result_adapter/baserun.go",
         "patchSetId": 5
@@ -59,6 +77,24 @@
           ]
         }
       ],
+      "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91183bda_8409b579",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2024-12-06T17:44:12Z",
+      "side": 1,
+      "message": "The stacktrace from the error shouldn\u0027t be long, I do want to capture the stderr for command as stacktrace later, that I will do from there.",
+      "parentUuid": "1bfcba7a_d17180f5",
       "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -184,6 +220,24 @@
           ]
         }
       ],
+      "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3205170_ce19c842",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2024-12-06T17:44:12Z",
+      "side": 1,
+      "message": "Right, it\u0027s also possible to be overwritten by https://source.chromium.org/chromium/chromium/src/+/main:build/util/lib/results/result_sink.py\n\nI discussed this with hypan@google.com, and we agree a better way to handle it is to merge the existing `exception_occurrences` from the ResultDB API. However, it seems unlikely a test would use multiple exception update methods simultaneously. It\u0027s fine to update and overwrite for now.",
+      "parentUuid": "c60f82c5_e6aa7eeb",
       "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
