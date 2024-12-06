@@ -50,6 +50,24 @@
       "message": "Is it worth making your team an owner of this file? I don\u0027t think you should need LUCI Test approval for changes to the translation logic here...",
       "revId": "43d33a12e0dc2da06ae7580d1806419b582aa156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22aee616_24fe68b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2024-12-06T02:12:51Z",
+      "side": 1,
+      "message": "That makes sense. I will make a change to the owner file later.",
+      "parentUuid": "46b20cd6_e830133e",
+      "revId": "43d33a12e0dc2da06ae7580d1806419b582aa156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
