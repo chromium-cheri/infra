@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4263e071_a98c3e63",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/foil-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-12-06T23:24:32Z",
+      "side": 1,
+      "message": "\u003e Error return value of `generator.AddModification` is not checked\n\nPlease fix.",
+      "parentUuid": "ac39670c_3fe37a22",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "7e098c776668224142c88a9071d7c70a0eeb7828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
