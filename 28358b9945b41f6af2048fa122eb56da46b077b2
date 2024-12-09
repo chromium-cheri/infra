@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7de76e7_6a98cc5c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/observability.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-12-09T17:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d26645cb_48d621cb",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "28358b9945b41f6af2048fa122eb56da46b077b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ec89579_2b9c6094",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
       "parentUuid": "724e2acf_97f22589",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "28358b9945b41f6af2048fa122eb56da46b077b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0faf4fa7_de75ad84",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/observability.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-12-09T17:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ec89579_2b9c6094",
       "range": {
         "startLine": 40,
         "startChar": 0,
