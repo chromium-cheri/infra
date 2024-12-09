@@ -86,9 +86,8 @@ func (cmd *GcsPublishUploadCmd) extractDepsFromHwTestStateKeeper(
 	cmd.Product = common.GetProductName(sk.PrimaryDutModel, botDims, buildName)
 	cmd.Build = buildName
 	cmd.ParentSwarmingTaskID = parentTaskID
-	// TODO: b/379711782 - Get the GCS paths from common config
-	cmd.XTSResultsGCSPrefix = "gs://chromeos-cts-staging"
-	cmd.XTSAPFEGCSPrefix = "gs://chromeos-cts-staging"
+	cmd.XTSResultsGCSPrefix = sk.CommonConfig.GetXtsArchiveConfig().GetResultsGcsPrefix()
+	cmd.XTSAPFEGCSPrefix = sk.CommonConfig.GetXtsArchiveConfig().GetApfeGcsPrefix()
 	cmd.EnableXTSArchiver = slices.Contains(sk.BuildState.Build().GetInput().GetExperiments(), common.EnableXTSArchiverExperiment)
 
 	return nil

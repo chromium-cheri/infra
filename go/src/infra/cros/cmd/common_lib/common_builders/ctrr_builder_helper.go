@@ -828,9 +828,8 @@ func DefaultDynamicGcsPublishTask(builder *DynamicTrv2Builder) []*api.CrosTestRu
 			Product:              product,
 			Build:                builder.BuildString,
 			ParentSwarmingTaskId: builder.Keyvals["parent_job_id"],
-			// TODO: b/379711782 - Get the GCS paths from common config
-			ResultsGcsPrefix: "gs://chromeos-cts-staging",
-			ApfeGcsPrefix:    "gs://chromeos-cts-staging",
+			ResultsGcsPrefix:     builder.CommonConfig.GetXtsArchiveConfig().GetResultsGcsPrefix(),
+			ApfeGcsPrefix:        builder.CommonConfig.GetXtsArchiveConfig().GetApfeGcsPrefix(),
 		},
 		EnableXtsArchiver: slices.Contains(builder.BuildExperiments, common.EnableXTSArchiverExperiment),
 	})
