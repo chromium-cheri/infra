@@ -15,41 +15,6 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api/metadata"
 )
 
-func TestIsInternal(t *testing.T) {
-	testCases := []struct {
-		name      string
-		accountID string
-		want      bool
-	}{
-		{
-			name:      "internal",
-			accountID: "1",
-			want:      true,
-		},
-		{
-			name:      "external",
-			accountID: "2",
-			want:      false,
-		},
-		{
-			name:      "missing",
-			accountID: "",
-			want:      true,
-		},
-	}
-
-	log := log.New(os.Stdout, "test", 1)
-
-	for _, tc := range testCases {
-		t.Run(tc.name, func(t *testing.T) {
-			got := isInternal(tc.accountID, log)
-			if got != tc.want {
-				t.Errorf("Unexpected. want %v got %v", tc.want, got)
-			}
-		})
-	}
-}
-
 func TestGeneratePublishTask(t *testing.T) {
 	testCases := []struct {
 		name   string
@@ -122,29 +87,24 @@ func TestGeneratePublishTask(t *testing.T) {
 	}
 }
 
-func TestSkipAntsPublish(t *testing.T) {
+func TestAddAntsPublish(t *testing.T) {
 	testCases := []struct {
-		name     string
-		metadata *metadata.PublishAntsMetadata
-		wantAdd  bool
+		name         string
+		isPartnerRun string
+		wantAdd      bool
 	}{
 		{
-			name:     "missingAccountID",
-			metadata: &metadata.PublishAntsMetadata{},
-			wantAdd:  true,
-		},
-		{
-			name: "externalPartner",
-			metadata: &metadata.PublishAntsMetadata{
-				AccountId: "2",
-			},
-		},
-		{
-			name: "success",
-			metadata: &metadata.PublishAntsMetadata{
-				AccountId: "1",
-			},
+			name:    "missingAccountID",
 			wantAdd: true,
+		},
+		{
+			name:         "externalPartner",
+			isPartnerRun: "true",
+		},
+		{
+			name:         "success",
+			isPartnerRun: "false",
+			wantAdd:      true,
 		},
 	}
 
@@ -152,7 +112,7 @@ func TestSkipAntsPublish(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			gotAdd := addAntsPublish(tc.metadata, log)
+			gotAdd := addAntsPublish(tc.isPartnerRun, log)
 
 			if gotAdd != tc.wantAdd {
 				t.Errorf("Unexpected error: got %v want %v", gotAdd, tc.wantAdd)
