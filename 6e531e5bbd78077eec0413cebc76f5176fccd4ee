@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "715c7e0b_67ab8231",
+        "filename": "go/src/infra/libs/fleet/devicelabel/device_label_applier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-12-09T13:18:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5eaf3d7_190b6852",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "6e531e5bbd78077eec0413cebc76f5176fccd4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2eede00a_d87c1953",
@@ -66,6 +90,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69432dd_e478f891",
+        "filename": "go/src/infra/libs/fleet/devicelabel/device_label_applier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-12-09T13:18:41Z",
+      "side": 1,
+      "message": "oops, removed. It\u0027s automatically added by vscode...",
+      "parentUuid": "2eede00a_d87c1953",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 63
+      },
+      "revId": "6e531e5bbd78077eec0413cebc76f5176fccd4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0e70fc4_6207dd21",
@@ -97,6 +145,24 @@
           ]
         }
       ],
+      "revId": "6e531e5bbd78077eec0413cebc76f5176fccd4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09689c8d_47e1b8a7",
+        "filename": "go/src/infra/libs/fleet/devicelabel/device_label_converter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-12-09T13:18:41Z",
+      "side": 1,
+      "message": "good point, updated.",
+      "parentUuid": "b0e70fc4_6207dd21",
       "revId": "6e531e5bbd78077eec0413cebc76f5176fccd4ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
