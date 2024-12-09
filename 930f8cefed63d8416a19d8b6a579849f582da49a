@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a3e05a8_341da54d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-12-09T05:33:44Z",
+      "side": 1,
+      "message": "I think I agree with your points that in case 2(y \u003e\u003e\u003e x + z) --\u003e cache, case 3(z \u003e\u003e\u003e x + y) --\u003e pre-compute data.\n\nMy thought/idea was kind of a y + z, an in memory cache of pre-computed data. I think Yang is going with implement the RPC(since that enable fleet console end-to-end development) right now, so we can measure x, y and z after that and iterate from there.",
+      "parentUuid": "c878cb1f_5833b950",
+      "revId": "930f8cefed63d8416a19d8b6a579849f582da49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0f90cba_f1dbbc26",
         "filename": "go/src/infra/unifiedfleet/app/dumper/benchmark.go",
         "patchSetId": 4
