@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8801ab08_f171e0a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-12-09T13:31:25Z",
+      "side": 1,
+      "message": "\u003e \"exmaple\" is a possible misspelling of \"example\".\n\nPlease fix.",
+      "parentUuid": "274ae9e6_0513b374",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "c5e9400b108fb52ff6a090f105d48e4ccaa7ce73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35670cd8_c875757f",
+        "filename": "go/src/infra/libs/fleet/devicelabel/device_label_converter_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-12-09T13:31:25Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix libs/fleet/devicelabel` to fix this.\n\nPlease fix.",
+      "parentUuid": "1efc510f_c7514446",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "c5e9400b108fb52ff6a090f105d48e4ccaa7ce73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7e56f5_08e52a2b",
+        "filename": "go/src/infra/libs/fleet/devicelabel/device_label_converter_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-12-09T13:31:25Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix libs/fleet/devicelabel` to fix this.\n\nPlease fix.",
+      "parentUuid": "a44f514f_c0f95611",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "c5e9400b108fb52ff6a090f105d48e4ccaa7ce73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
