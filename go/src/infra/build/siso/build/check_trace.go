@@ -133,6 +133,37 @@ outputs:
 
 	ruleBuf := step.def.RuleFix(ctx, inadds, outadds)
 
+	// Annotate inputs with GN target if found.
+	var inaddsAnnotated []string
+	for _, inadd := range inadds {
+		// All paths are relative to execroot, need to make them relative to outdir.
+		normalizedPath, err := filepath.Rel(b.path.Dir, inadd)
+		if err != nil {
+			clog.Warningf(ctx, "couldn't make %s relative to outdir: %v", inadd, err)
+			inaddsAnnotated = append(inaddsAnnotated, inadd)
+			continue
+		}
+		// If path is not inside outdir, then likely source file. Try hat target.
+		if strings.HasPrefix(normalizedPath, "../") {
+			normalizedPath = fmt.Sprintf("%s^", normalizedPath)
+		}
+		targets, err := b.graph.Targets(ctx, normalizedPath)
+		if err == nil {
+			// Annotate with all potential targets.
+			for _, target := range targets {
+				step, _, _, outputs, err := b.graph.StepDef(ctx, target, nil)
+				if len(outputs) > 0 && len(step.Binding("gn_target")) > 0 {
+					inadd = fmt.Sprintf("%s (gn target: %s)", inadd, step.Binding("gn_target"))
+				} else if err != nil {
+					clog.Warningf(ctx, "get StepDef for inadd %s failed: %v", inadd, err)
+				}
+			}
+		} else {
+			clog.Warningf(ctx, "couldn't fetch targets for %s: %v", normalizedPath, err)
+		}
+		inaddsAnnotated = append(inaddsAnnotated, inadd)
+	}
+
 	var buf bytes.Buffer
 	fmt.Fprintf(&buf, `cmd: %s pure:%t/false restat:%t %s
 action: %s %s
@@ -156,7 +187,7 @@ allInputs:
 		command, dur.Milliseconds(),
 		len(allInputs), len(inouts), len(allOutputs),
 		len(inerrs), len(outerrs),
-		strings.Join(inadds, "\n+"),
+		strings.Join(inaddsAnnotated, "\n+"),
 		strings.Join(indels, "\n-"),
 		strings.Join(outadds, "\n+"),
 		strings.Join(outdels, "\n-"),
