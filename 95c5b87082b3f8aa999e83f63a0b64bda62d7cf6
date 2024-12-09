@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb1a199d_a0bad92b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-12-09T22:53:13Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t see this. This command doesn\u0027t have great unit/integration testing, try to do the best you can and maybe run some tests manually.\n\n## Manual testing\n\nIt should be possible to run rdb stream + result_adapter + testing command locally.\n\nSteps are approximately:\n```\nrdb auth-login\n```\n\nThen\n```\nrdb stream -new -realm \"chromium:try\" -- \\\n   result_adapter gtest -result-file \u003cpath to output file to upload\u003e -artifact-directory \u003cartifacts to upload\u003e -- \\\n   \u003cyour gtest command or maybe just a command that dumps some test to stderr and returns an error\u003e\n```\n\nYou can cross-reference swarming tasks if you want to try to replicate a particular configuration: https://chromium-swarm.appspot.com/task?id\u003d6dc5fbd603f67f11",
+      "parentUuid": "8194a1c6_8251c922",
+      "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bfcba7a_d17180f5",
         "filename": "go/src/infra/tools/result_adapter/baserun.go",
         "patchSetId": 5
@@ -238,6 +256,24 @@
       "side": 1,
       "message": "Right, it\u0027s also possible to be overwritten by https://source.chromium.org/chromium/chromium/src/+/main:build/util/lib/results/result_sink.py\n\nI discussed this with hypan@google.com, and we agree a better way to handle it is to merge the existing `exception_occurrences` from the ResultDB API. However, it seems unlikely a test would use multiple exception update methods simultaneously. It\u0027s fine to update and overwrite for now.",
       "parentUuid": "c60f82c5_e6aa7eeb",
+      "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087070e7_4f4dde50",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-12-09T22:53:13Z",
+      "side": 1,
+      "message": "OK.\n\nIf we need to evolve the RDB API, I think we\u0027d prefer to allow safe read-modify-write via etags (https://google.aip.dev/154) and let the client do the merge on its end.",
+      "parentUuid": "f3205170_ce19c842",
       "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
