@@ -1,0 +1,104 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5eaf3d7_190b6852",
+        "filename": "go/src/infra/libs/fleet/devicelabel/device_label_applier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-12-09T05:13:25Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix, add a doc.go?",
+      "parentUuid": "afa14b80_ea2b6d99",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "6e531e5bbd78077eec0413cebc76f5176fccd4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eede00a_d87c1953",
+        "filename": "go/src/infra/libs/fleet/devicelabel/device_label_applier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-12-09T05:13:25Z",
+      "side": 1,
+      "message": "nit: Rename seems not necessary here?",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a8303818_0abcfc7b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/fleet/devicelabel/device_label_applier.go",
+              "range": {
+                "startLine": 8,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "\t\"google.golang.org/protobuf/reflect/protoreflect\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6e531e5bbd78077eec0413cebc76f5176fccd4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e70fc4_6207dd21",
+        "filename": "go/src/infra/libs/fleet/devicelabel/device_label_converter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-12-09T05:13:25Z",
+      "side": 1,
+      "message": "Should this be `ConvertChromeOS` since it takes `ChromeOSDeviceData`?",
+      "fixSuggestions": [
+        {
+          "fixId": "9aae02bd_e9936355",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/fleet/devicelabel/device_label_converter.go",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "// ConvertChromeOS converts a UFS entity to a device representation with labels stored as key-value pairs.\nfunc ConvertChromeOS(data *ufspb.ChromeOSDeviceData) (*fleet.Device, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6e531e5bbd78077eec0413cebc76f5176fccd4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
