@@ -16235,6 +16235,38 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                             - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Fix FW on the DUT to match stable-version and wait to boot ('sample_pass')
+                          dependencies:
+                            - name: Fix FW on the DUT to match stable-version (Allow to fail) ('cros_update_firmware_from_firmware_image') (time:'2h0m0s')
+                              conditions:
+                                - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Recovery version has firmware image path ('has_stable_version_fw_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                              dependencies:
+                                - name: Provision OS if needed ('sample_pass')
+                                  conditions:
+                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                    - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                      dependencies:
+                                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                    - name: DUT not on stable version ('cros_not_on_stable_version')
+                                  dependencies:
+                                    - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                    - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
+                                    - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                                  dependencies:
+                                    - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                                  dependencies:
+                                    - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                 - name: Update cellular sim labels if missing ('sample_pass')
                   conditions:
                     - name: Is in cellular pool ('dut_is_in_pool_regex') (RUN_ONCE)
@@ -16669,6 +16701,38 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                             - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Fix FW on the DUT to match stable-version and wait to boot ('sample_pass')
+                          dependencies:
+                            - name: Fix FW on the DUT to match stable-version (Allow to fail) ('cros_update_firmware_from_firmware_image') (time:'2h0m0s')
+                              conditions:
+                                - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Recovery version has firmware image path ('has_stable_version_fw_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                              dependencies:
+                                - name: Provision OS if needed ('sample_pass')
+                                  conditions:
+                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                    - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                      dependencies:
+                                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                    - name: DUT not on stable version ('cros_not_on_stable_version')
+                                  dependencies:
+                                    - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                    - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
+                                    - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                                  dependencies:
+                                    - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                                  dependencies:
+                                    - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Update cellular sim labels ('cros_update_cellular_sim_labels') (RUN_ONCE) (time:'6m0s')
                       conditions:
                         - name: Is in cellular pool ('dut_is_in_pool_regex') (RUN_ONCE)
@@ -17106,6 +17170,38 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                                 - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Fix FW on the DUT to match stable-version and wait to boot ('sample_pass')
+                              dependencies:
+                                - name: Fix FW on the DUT to match stable-version (Allow to fail) ('cros_update_firmware_from_firmware_image') (time:'2h0m0s')
+                                  conditions:
+                                    - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                      dependencies:
+                                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                    - name: Recovery version has firmware image path ('has_stable_version_fw_image')
+                                      dependencies:
+                                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                  dependencies:
+                                    - name: Provision OS if needed ('sample_pass')
+                                      conditions:
+                                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                        - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                          dependencies:
+                                            - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                        - name: DUT not on stable version ('cros_not_on_stable_version')
+                                      dependencies:
+                                        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                        - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
+                                        - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                    - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                                      dependencies:
+                                        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                    - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                                      dependencies:
+                                        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: cros_has_only_one_sim_profile
                 - name: Update cellular modem labels if missing ('sample_pass')
                   conditions:
@@ -17541,6 +17637,38 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                             - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Fix FW on the DUT to match stable-version and wait to boot ('sample_pass')
+                          dependencies:
+                            - name: Fix FW on the DUT to match stable-version (Allow to fail) ('cros_update_firmware_from_firmware_image') (time:'2h0m0s')
+                              conditions:
+                                - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Recovery version has firmware image path ('has_stable_version_fw_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                              dependencies:
+                                - name: Provision OS if needed ('sample_pass')
+                                  conditions:
+                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                    - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                      dependencies:
+                                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                    - name: DUT not on stable version ('cros_not_on_stable_version')
+                                  dependencies:
+                                    - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                    - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
+                                    - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                                  dependencies:
+                                    - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                                  dependencies:
+                                    - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Update cellular modem labels ('cros_update_cellular_modem_labels') (RUN_ONCE)
                       conditions:
                         - name: Is in cellular pool ('dut_is_in_pool_regex') (RUN_ONCE)
@@ -17974,6 +18102,38 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                                 - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Fix FW on the DUT to match stable-version and wait to boot ('sample_pass')
+                              dependencies:
+                                - name: Fix FW on the DUT to match stable-version (Allow to fail) ('cros_update_firmware_from_firmware_image') (time:'2h0m0s')
+                                  conditions:
+                                    - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                      dependencies:
+                                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                    - name: Recovery version has firmware image path ('has_stable_version_fw_image')
+                                      dependencies:
+                                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                  dependencies:
+                                    - name: Provision OS if needed ('sample_pass')
+                                      conditions:
+                                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                        - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                          dependencies:
+                                            - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                        - name: DUT not on stable version ('cros_not_on_stable_version')
+                                      dependencies:
+                                        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                        - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
+                                        - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                    - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                                      dependencies:
+                                        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                    - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                                      dependencies:
+                                        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                 - name: Audit cellular network connection (Allow to fail) ('cros_audit_cellular_connection') (time:'3m0s')
                   conditions:
                     - name: Is in cellular pool ('dut_is_in_pool_regex') (RUN_ONCE)
@@ -18815,6 +18975,38 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                             - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Fix FW on the DUT to match stable-version and wait to boot ('sample_pass')
+                          dependencies:
+                            - name: Fix FW on the DUT to match stable-version (Allow to fail) ('cros_update_firmware_from_firmware_image') (time:'2h0m0s')
+                              conditions:
+                                - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Recovery version has firmware image path ('has_stable_version_fw_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                              dependencies:
+                                - name: Provision OS if needed ('sample_pass')
+                                  conditions:
+                                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                    - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                      dependencies:
+                                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                    - name: DUT not on stable version ('cros_not_on_stable_version')
+                                  dependencies:
+                                    - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                    - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
+                                    - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                                  dependencies:
+                                    - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                                  dependencies:
+                                    - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Cellular modem is not in failed state ('cros_modem_state_not_in')
                       conditions:
                         - name: Is in cellular pool ('dut_is_in_pool_regex') (RUN_ONCE)
@@ -19651,6 +19843,38 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                                 - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Fix FW on the DUT to match stable-version and wait to boot ('sample_pass')
+                              dependencies:
+                                - name: Fix FW on the DUT to match stable-version (Allow to fail) ('cros_update_firmware_from_firmware_image') (time:'2h0m0s')
+                                  conditions:
+                                    - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                      dependencies:
+                                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                    - name: Recovery version has firmware image path ('has_stable_version_fw_image')
+                                      dependencies:
+                                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                  dependencies:
+                                    - name: Provision OS if needed ('sample_pass')
+                                      conditions:
+                                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                        - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                          dependencies:
+                                            - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                        - name: DUT not on stable version ('cros_not_on_stable_version')
+                                      dependencies:
+                                        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                        - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
+                                        - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                    - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                                      dependencies:
+                                        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                    - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                                      dependencies:
+                                        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                                - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                 - name: Audit cellular starfish (Allow to fail) ('cros_audit_cellular_starfish')
                   conditions:
                     - name: Is in cellular pool ('dut_is_in_pool_regex') (RUN_ONCE)

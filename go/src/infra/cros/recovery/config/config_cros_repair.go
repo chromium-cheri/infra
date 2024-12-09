@@ -1712,6 +1712,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			RecoveryActions: []string{
 				"Cold reset by servo and wait for ping",
+				"Fix FW on the DUT to match stable-version and wait to boot",
 			},
 			ExecTimeout: &durationpb.Duration{
 				Seconds: 180,
