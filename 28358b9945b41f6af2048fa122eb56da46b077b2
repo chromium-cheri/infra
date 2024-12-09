@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d26645cb_48d621cb",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/observability.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-12-09T12:45:08Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cros/cmd/caching-backend/downloader` to fix this.\n\nPlease fix.",
+      "parentUuid": "ede40e6b_b4b743a5",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "28358b9945b41f6af2048fa122eb56da46b077b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec89579_2b9c6094",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/observability.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-12-09T12:45:08Z",
+      "side": 1,
+      "message": "\u003e non-wrapping format verb for fmt.Errorf. Use `%w` to format errors\n\nPlease fix.",
+      "parentUuid": "724e2acf_97f22589",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "28358b9945b41f6af2048fa122eb56da46b077b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
