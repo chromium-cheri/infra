@@ -46,6 +46,30 @@
       },
       "revId": "8516c13becdd45d7c915f3bff2df564ea1eb6191",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "831c27c2_6dd98cdc",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-12-10T07:04:11Z",
+      "side": 1,
+      "message": "I think that\u0027s a good idea, and I agree, but I think we don\u0027t have to block this CL on it (as we would have to change the existing ones, too). I\u0027ve filed b/383241051 to track this idea.",
+      "parentUuid": "9ff19644_db566cd8",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 0
+      },
+      "revId": "8516c13becdd45d7c915f3bff2df564ea1eb6191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
