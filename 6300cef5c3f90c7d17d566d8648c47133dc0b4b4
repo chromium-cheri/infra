@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a8b443_2e6a44f4",
+        "filename": "go/src/infra/build/siso/build/check_trace.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-10T04:03:26Z",
+      "side": 1,
+      "message": "b.path.MaybeToWD ?",
+      "revId": "6300cef5c3f90c7d17d566d8648c47133dc0b4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c922a37f_c94dadd3",
+        "filename": "go/src/infra/build/siso/build/check_trace.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-10T04:03:26Z",
+      "side": 1,
+      "message": "hashfs stat and check the FileInfo has CmdHash or not? (source doesn\u0027t have CmdHash)",
+      "revId": "6300cef5c3f90c7d17d566d8648c47133dc0b4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
