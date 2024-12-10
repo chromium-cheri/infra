@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc68edae_40cb34d6",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-10T18:09:41Z",
+      "side": 1,
+      "message": "Is this proposing removing test suites?",
+      "range": {
+        "startLine": 5,
+        "startChar": 17,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c187173f_547143fb",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-10T18:09:41Z",
+      "side": 1,
+      "message": "Here it\u0027s called rts-cc but elsewhere rts-test-mapping. What\u0027s the difference and can we stick with one?",
+      "range": {
+        "startLine": 18,
+        "startChar": 16,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca3cf62_517ad326",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-10T18:09:41Z",
+      "side": 1,
+      "message": "I think it would be worth abstracting the other README for the shared sub commands to avoid duplicate documentation for maintainability. For instance, since test_suite was added, rts-chromium should now support that flag too but won\u0027t be documented. We could also stick the common subcommands in a parent folder or the common folder and refence it from here",
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb16fe10_6e36ddd8",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-10T18:09:41Z",
+      "side": 1,
+      "message": "This looks significantly different from the ShortDesc. I think it should just be a more verbose descriptions",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 119
+      },
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "876bb4c3_023ac682",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-10T18:09:41Z",
+      "side": 1,
+      "message": "nit: the testSuite doesn\u0027t seem relevant here",
+      "range": {
+        "startLine": 61,
+        "startChar": 79,
+        "endLine": 61,
+        "endChar": 89
+      },
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1523d0d_b3bd8ed4",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-10T18:09:41Z",
+      "side": 1,
+      "message": "Why not just stick the value there and use its presence as the bool? Better yet, since I think you have a value of similarity, why not store that in this map and apply that as the Affectedness Distance? Then you can know how similar tests need to be for you to care. Look at how rts-chromium is different from rts-suite-analysis. I think you want this eval to look a lot more like rts-chromium",
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f2e61c_5027ff07",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-10T18:09:41Z",
+      "side": 1,
+      "message": "This is a hash of the exact files in the CL. This looks like it would only be helpful for memoizing the eval right? You can\u0027t easily incorporate this into your model since some of these attempts could be running at the same time and you couldn\u0027t use information from one attempt in a simultaneous attempt. I\u0027m not sure what this is supposed to be doing",
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac60d576_e795aa6c",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-10T18:09:41Z",
+      "side": 1,
+      "message": "I\u0027m struggling to understand what you\u0027re trying to do with this. It looks like you\u0027re tracking if you\u0027ve seen the same set of changed files (in the same order too which might be true but I\u0027m not sure if that\u0027s guaranteed). That\u0027s being used to track when they\u0027ve failed in the same attempt?",
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d60c2e38_77671f65",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-10T18:09:41Z",
+      "side": 1,
+      "message": "\u003e ST1003: should not use underscores in Go names; range var test_id should be testID\n\nPlease fix.",
+      "parentUuid": "edacdabf_5b84dfd2",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 0
+      },
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
