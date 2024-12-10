@@ -16,7 +16,7 @@ import (
 
 // Runner defines the type for a function that will execute a command
 // on a host, and returns the result as a single line.
-type Runner func(context.Context, time.Duration, string, ...string) (string, error)
+type Runner func(ctx context.Context, timeout time.Duration, command string, args ...string) (string, error)
 
 // SSHRunResponse represents results of executed command by SSH.
 type SSHRunResponse interface {
