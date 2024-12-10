@@ -373,6 +373,30 @@
       },
       "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d65123c8_68ac671f",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-12-10T07:33:55Z",
+      "side": 1,
+      "message": "I also think it might be better to get reset, but worry that it might have some side-effects that make other things worse again.. it would definitely be interesting to try.\n\nMaybe we could try to get this \"accumulating variant\" into a shape where it is clearly better than the current version, and submit it, then take the next steps from there?\n\nFrom trying this version out and discussing with Ukai-san, we noticed that there is one issue: If the \"longest running step\" is busy with a phase that doesn\u0027t accumulate time, like \"outputs\", then it results in a confusing situation. The UI will show a \"running\" action, but its time doesn\u0027t increase! The user might wonder: What is it doing? Is it hanging?\n\nWe thought that this might work well:\n- Always accumulate duration, except when in \"waiting for resources\" state. So, the action duration should go up during scandeps, execute, retry, outputs, ...\n- Never show actions that are waiting for resources, because that is not actionable for the user and will hide the culprit for *why* the action is waiting to long for resources (usually because the \"second longest\" action is taking too long to finish?).\n\n---\n\nSome thoughts about (when to) reset vs. accumulate duration below, not intended to block this CL, but as some input for a separate design discussion.\n\nIf an action takes 50s to run scandeps, then that\u0027s a problem (so I want to see it and then maybe I can do something about it).\n\nBut when scandeps is complete, and the action is executing, then I no longer care about scandeps. It would be misleading if the action would be shown as executing for \u003e50s, when the compiler has only just been started. If I have not seen the long scandeps before, I might wonder \"Why is clang so slow for this action? I should try to find out and optimize clang so it compiles this faster\", which would be the wrong conclusion.\n\nAlternatively, and I think that might be the best solution: Show both. That\u0027s what Buck does, for example (https://buck.build/static/buck-build-15fps.gif):\n\n```\n$ buck build buck\n[-] Parsing BUILD files... finished 0.6s\n[+] Building... 9.3s\n |\u003d\u003e //src/baz:baz...  15.5s (downloading outputs[5.0s]) \n |\u003d\u003e //src/hello:foobar...  3.5s (running clang[1.0s])\n |\u003d\u003e //src/hello:world...  1.5s (running scandeps[1.5s])\n...\n```\n\nThis tells the user with one view:\n- What are the overall longest running actions (these might be making my build slow, maybe I should optimize them).\n- What are they doing (scandeps, clang, downloading, ...).\n- How long is each phase of the action taking.\n\nThe important question to always ask is: What does the user need to know, and how can the UI show them the information in the best way?",
+      "parentUuid": "2030ba63_26f9428e",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 69
+      },
+      "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
