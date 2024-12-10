@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5952b52c_6d91a4f7",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/tpm/fwmp_owner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-12-10T17:49:29Z",
+      "side": 1,
+      "message": "Missing doc",
+      "fixSuggestions": [
+        {
+          "fixId": "2e2d16d1_7a5e0b7b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/tpm/fwmp_owner.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "// NewFWMPCleaner creates a new FWMP cleaner.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3671e8e98193b74fb075624c2099b7564b54fba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
