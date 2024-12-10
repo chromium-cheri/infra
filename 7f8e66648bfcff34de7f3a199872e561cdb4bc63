@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a9c95a8_d95cce9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-12-10T18:40:35Z",
+      "side": 1,
+      "message": "LGTM % typo",
+      "revId": "7f8e66648bfcff34de7f3a199872e561cdb4bc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f15643e_5b63a09d",
+        "filename": "go/src/infra/device_manager/internal/controller/device.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-12-10T18:40:35Z",
+      "side": 1,
+      "message": "Typo: truncate",
+      "range": {
+        "startLine": 100,
+        "startChar": 32,
+        "endLine": 100,
+        "endChar": 39
+      },
+      "revId": "7f8e66648bfcff34de7f3a199872e561cdb4bc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
