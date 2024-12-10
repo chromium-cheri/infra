@@ -34,6 +34,24 @@
       "parentUuid": "b65018cc_3628b516",
       "revId": "b37370ff4003bf76d2a0ad6defd86dc3e637defc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58a03c8b_7eacc403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-10T22:25:37Z",
+      "side": 1,
+      "message": "OK.\n\nThere is a package for running servers for tests that will setup all the stuff similar to how it works in the production server https://pkg.go.dev/go.chromium.org/luci/server/servertest#RunServer But it may require you to restructure your code a bit. Also it was primarily intended for running client \u003c-\u003e server tests.",
+      "parentUuid": "b179ec76_6212efde",
+      "revId": "b37370ff4003bf76d2a0ad6defd86dc3e637defc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
