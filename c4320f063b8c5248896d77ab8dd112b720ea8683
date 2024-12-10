@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baf383bb_aaf3e0d8",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-12-10T07:34:20Z",
+      "side": 1,
+      "message": "It seems that some recipes modules are already using a walrus operator.\n: https://source.chromium.org/search?q\u003d%22:%3D%22\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra_superproject:recipes-py%2F\n\nnit, but\n```\nfor issue in issues\n    ...\n    if (fromLinter :\u003d issue[\u0027FromLinter\u0027]) \u003d\u003d \u0027gci\u0027:\n        ...\n    else:\n       text f\u0027Linter: {fromLinter}\\n\\n{text}\u0027    \n```",
+      "range": {
+        "startLine": 366,
+        "startChar": 15,
+        "endLine": 366,
+        "endChar": 57
+      },
+      "revId": "c4320f063b8c5248896d77ab8dd112b720ea8683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
