@@ -16,6 +16,24 @@
       "message": "Does this still needs Docker daemon (or equivalent) to run? It is a bit sad that so many transitive dependencies are needed instead of just calling \"docker\" or \"podman\" binary (e.g. like in https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/common/spantest/emulator/container.go).",
       "revId": "720138ec7c696f948a8606b4e917e49d768b0370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69b0d1f_92a817de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-12-10T20:01:06Z",
+      "side": 1,
+      "message": "Per https://golang.testcontainers.org/system_requirements/using_podman/, it depends on docker by default, but also supports podman and some other runtimes.\n\nYes it is much more complicated than calling `docker` or `podman`, but per its statements, it has many good features (though they are not used in this particular CL).",
+      "parentUuid": "e2ee18ea_85595816",
+      "revId": "720138ec7c696f948a8606b4e917e49d768b0370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
