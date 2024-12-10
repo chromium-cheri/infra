@@ -16,6 +16,24 @@
       "message": "Note that \"devsecret-text://\u003cyour-plain-text-local-test-secret\u003e\" should work as well. Running stuff locally is what it is for.",
       "revId": "b37370ff4003bf76d2a0ad6defd86dc3e637defc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b179ec76_6212efde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-12-10T22:18:51Z",
+      "side": 1,
+      "message": "I expected so, but it depends on some LUCI server context (otherwise it returns an error to complain something is not installed?). I tried to do it in my e2e test (https://crrev.com/c/6082164) but it seemed not trivial. That\u0027s the reason I returned the secret directly if it\u0027s plain.",
+      "parentUuid": "b65018cc_3628b516",
+      "revId": "b37370ff4003bf76d2a0ad6defd86dc3e637defc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
