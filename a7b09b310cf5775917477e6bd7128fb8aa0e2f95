@@ -16,6 +16,24 @@
       "message": "b.hashFS.Stat(ctx, b.path.ExecRoot, inadd)\n?",
       "revId": "a7b09b310cf5775917477e6bd7128fb8aa0e2f95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b81d51_1abbc996",
+        "filename": "go/src/infra/build/siso/build/check_trace.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-12-10T04:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81e378db_1b2a1a9e",
+      "revId": "a7b09b310cf5775917477e6bd7128fb8aa0e2f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
