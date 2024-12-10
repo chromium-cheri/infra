@@ -34,6 +34,23 @@
       "parentUuid": "c9618653_65e2ab57",
       "revId": "097696ff19200821515265d6a3167e044e34abb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ba7ccf_ca63083a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-12-10T00:03:53Z",
+      "side": 1,
+      "message": "try-job failed\n\niiuc vpython spec is required here: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/3pp/amd_rx_7600_drivers/.vpython3",
+      "revId": "097696ff19200821515265d6a3167e044e34abb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
