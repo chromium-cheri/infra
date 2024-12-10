@@ -34,6 +34,24 @@
       ],
       "revId": "1d86e3f4d12c8d495cc2ffc7d89bfaf440b46edc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd67f904_7a8219e9",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/ping_ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-12-10T12:23:15Z",
+      "side": 1,
+      "message": "good idea! Done",
+      "parentUuid": "72531db0_de8d369b",
+      "revId": "1d86e3f4d12c8d495cc2ffc7d89bfaf440b46edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
