@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "546859d3_8bd3e871",
+        "filename": "go/src/infra/build/siso/build/check_trace.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-12-10T04:24:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2a8b443_2e6a44f4",
+      "revId": "6300cef5c3f90c7d17d566d8648c47133dc0b4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c922a37f_c94dadd3",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-10T04:03:26Z",
       "side": 1,
       "message": "hashfs stat and check the FileInfo has CmdHash or not? (source doesn\u0027t have CmdHash)",
+      "revId": "6300cef5c3f90c7d17d566d8648c47133dc0b4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d4204f_5410dec5",
+        "filename": "go/src/infra/build/siso/build/check_trace.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-12-10T04:24:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c922a37f_c94dadd3",
       "revId": "6300cef5c3f90c7d17d566d8648c47133dc0b4b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
