@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc0e0b1b_2fde8d0d",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2024-12-10T19:12:55Z",
+      "side": 1,
+      "message": "Combination of -desktop + no image + no build will remove image from CTP request. For now it defaults to BOARD-release/R-. Did you test such case?",
+      "fixSuggestions": [
+        {
+          "fixId": "1fb6e72d_86e98dfb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 621,
+                "startChar": 0,
+                "endLine": 621,
+                "endChar": 0
+              },
+              "replacement": "\t\t} else {\n\t\t\tc.Image \u003d fmt.Sprintf(\"%s-release/R%s-%s\", c.Board, c.Milestone, c.Build)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d1b28e06077bc255669364e2597d83a259b3f895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
