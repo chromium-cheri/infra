@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbca7197_56b5856d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-11T19:13:38Z",
+      "side": 1,
+      "message": "that make sure RO FW which already verified match by `\"RO Firmware version matches the recovery-version\"` does RO FW brackage can lead to issue of cellular or we need update RW FW?\n\nalso does not match to description as planned to update OS.",
+      "range": {
+        "startLine": 1715,
+        "startChar": 5,
+        "endLine": 1715,
+        "endChar": 65
+      },
+      "revId": "8cd17912292dd313328e111901f724365c201b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
