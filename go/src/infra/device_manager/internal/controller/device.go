@@ -119,37 +119,6 @@ func SendNotifications(
 	opts *NotifierOpts,
 ) {
 	var (
-		// queryTime is what will be used as notification time. It is important to
-		// get this before sending the query to avoid missing notifications in case
-		// devices do get updated by while we are sending notifications.
-		queryTime = time.Now()
-		query     = `
-			SELECT
-				id,
-				dut_id,
-				device_address,
-				device_type,
-				device_state,
-				schedulable_labels,
-				is_active,
-				last_updated_time
-			FROM "Devices"
-			WHERE
-				is_active = true
-			  AND (
-					last_updated_time > last_notification_time
-					OR last_notification_time IS NULL
-					OR NOW() - last_notification_time > '30m'
-				);`
-		lastUpdatedTime sql.NullTime
-	)
-	rows, err := db.QueryContext(ctx, query)
-	if err != nil {
-		panic(fmt.Errorf("notifier_service: failed to get devices to notify on: [%w]", err))
-	}
-	defer rows.Close()
-
-	var (
 		// Each worker gets a spot in input and output channels
 		publishDevice = make(chan *model.Device, *opts.PublishWorkersN)
 		updateDevice  = make(chan *model.Device, *opts.PublishWorkersN)
@@ -163,8 +132,39 @@ func SendNotifications(
 	for range *opts.PublishWorkersN {
 		go publishDeviceWorker(ctx, &wg, psClient, publishDevice, updateDevice)
 	}
+	// queryTime is what will be used as notification time. It is important to
+	// get this before sending the query to avoid missing notifications in case
+	// devices do get updated by while we are sending notifications.
+	queryTime := time.Now()
 	go updateWorker(ctx, &wg, db, queryTime, updateDevice, *opts)
 
+	query := `
+			SELECT
+				id,
+				dut_id,
+				device_address,
+				device_type,
+				device_state,
+				schedulable_labels,
+				is_active,
+				last_notification_time,
+				last_updated_time
+			FROM "Devices"
+			WHERE
+				is_active = true
+			  AND (
+					last_updated_time > last_notification_time
+					OR last_notification_time IS NULL
+					OR NOW() - last_notification_time > '30m'
+				);`
+	rows, err := db.QueryContext(ctx, query)
+	if err != nil {
+		panic(fmt.Errorf("notifier_service: failed to get devices to notify on: [%w]", err))
+	}
+	defer rows.Close()
+
+	// sql.NullTime has no effective w/ time.Time, see
+	// https://groups.google.com/g/golang-nuts/c/vOTFu2SMNeA
 	for rows.Next() {
 		var device model.Device
 		err = rows.Scan(
@@ -175,14 +175,11 @@ func SendNotifications(
 			&device.DeviceState,
 			&device.SchedulableLabels,
 			&device.IsActive,
-			&lastUpdatedTime,
+			&device.LastNotificationTime,
+			&device.LastUpdatedTime,
 		)
 		if err != nil {
 			panic(fmt.Errorf("notifier_service: failed to get scan row of devices to notify on: [%w]", err))
-		}
-
-		if lastUpdatedTime.Valid {
-			device.LastUpdatedTime = lastUpdatedTime.Time
 		}
 
 		wg.Add(1)
