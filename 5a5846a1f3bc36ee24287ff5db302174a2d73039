@@ -105,6 +105,30 @@
       },
       "revId": "5a5846a1f3bc36ee24287ff5db302174a2d73039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a339ffb5_a7ebd573",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-12-11T23:37:37Z",
+      "side": 1,
+      "message": "Cool. Thanks for checking",
+      "parentUuid": "12ee0d07_d556c001",
+      "range": {
+        "startLine": 194,
+        "startChar": 35,
+        "endLine": 194,
+        "endChar": 53
+      },
+      "revId": "5a5846a1f3bc36ee24287ff5db302174a2d73039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
