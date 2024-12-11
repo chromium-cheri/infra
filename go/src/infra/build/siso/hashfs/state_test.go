@@ -383,7 +383,10 @@ func TestState_Symlink(t *testing.T) {
 				t.Errorf("close=%v", err)
 			}
 		}()
-
+		err = hashFS.WaitReady(ctx)
+		if err != nil {
+			t.Fatalf("WaitReady=%v; want nil", err)
+		}
 		fi, err := hashFS.Stat(ctx, dir, "symlink")
 		if err != nil {
 			t.Fatalf("Stat(%q)=%v", "symlink", err)
