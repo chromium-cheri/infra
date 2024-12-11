@@ -16,6 +16,47 @@
       "message": "since we are updating invocation props in CTP now and not ants-publish. Do we need this here?",
       "revId": "5a5846a1f3bc36ee24287ff5db302174a2d73039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c2b68af_1b0c680c",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-12-11T23:17:49Z",
+      "side": 1,
+      "message": "do we care about others in scheduling metadata or only the args?",
+      "range": {
+        "startLine": 194,
+        "startChar": 35,
+        "endLine": 194,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "860a0160_e2b66533",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tKey:   \"publishRequest.metadata.schedulingMetadata\",\n\t\t\tValue: \"schedulingMetadata\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5a5846a1f3bc36ee24287ff5db302174a2d73039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
