@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74808c01_9b5148ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2024-12-11T23:32:42Z",
+      "side": 1,
+      "message": "I understand the reasoning but this introduces a lot of effort on the user side.  Can you have it read a config file or env vars as well if this is the way forward?",
+      "revId": "3869703fcfc6b8c3da5e3d5ecf658b4c6f377580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
