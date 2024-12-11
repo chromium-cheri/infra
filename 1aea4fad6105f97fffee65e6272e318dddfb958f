@@ -397,6 +397,30 @@
       },
       "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fdce76_7080c302",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-11T02:33:51Z",
+      "side": 1,
+      "message": "change to show serv duration (i.e. excluding waiting time for local/remote semaphore).\n\nbuck solution would be good if step descriptions are short...",
+      "parentUuid": "d65123c8_68ac671f",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 69
+      },
+      "revId": "1aea4fad6105f97fffee65e6272e318dddfb958f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
