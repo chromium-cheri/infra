@@ -276,6 +276,24 @@
       "parentUuid": "f3205170_ce19c842",
       "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf7f1e1_7daaf68f",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2024-12-11T21:45:44Z",
+      "side": 1,
+      "message": "After the discussion with hypan@google.com, adding etags is a good solution to prevent unintended overwrites. However, due to the current usage of this field, it is unlikely or unimportant if it has been overwritten.\n\nHence, we would like to land changes but ignore the overwrite issue when updating the field. However, we still want to add etag support so that when such a case happens, the API returns an error and logged somewhere.",
+      "parentUuid": "087070e7_4f4dde50",
+      "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
