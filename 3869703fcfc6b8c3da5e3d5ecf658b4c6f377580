@@ -34,6 +34,23 @@
       "parentUuid": "74808c01_9b5148ef",
       "revId": "3869703fcfc6b8c3da5e3d5ecf658b4c6f377580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c452aef1_94e1ad6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2024-12-11T23:45:37Z",
+      "side": 1,
+      "message": "FWIW, after V2 API changes, I want to have it also support reading from a local unexpired cache instead of doing live queries every time. This would be configurable with a user supplied flag of course (i.e. do live queries every time).",
+      "revId": "3869703fcfc6b8c3da5e3d5ecf658b4c6f377580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
