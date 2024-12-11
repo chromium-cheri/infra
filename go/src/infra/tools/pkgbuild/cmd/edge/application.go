@@ -13,6 +13,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"slices"
+	"strings"
 	"time"
 
 	"google.golang.org/grpc"
@@ -78,6 +79,12 @@ func (a *Application) Parse(args []string) error {
 	fs.StringVar(&a.CipdService, "cipd-service", a.CipdService, "CIPD service URL for downloading and uploading packages.")
 	fs.StringVar(&a.CipdPackagePrefix, "cipd-package-prefix", a.CipdPackagePrefix, "Required; The prefix to use for uploading built packages.")
 
+	if a.UpdateSourcePlatforms == nil {
+		a.UpdateSourcePlatforms = []string{platform.CurrentPlatform(), a.TargetPlatform}
+	}
+	updateSourcePlatforms := strings.Join(a.UpdateSourcePlatforms, ",")
+	fs.StringVar(&updateSourcePlatforms, "update-source-platforms", updateSourcePlatforms, "Comma-separated list of platforms for which packages will be updated")
+
 	fs.StringVar(&a.SnoopyService, "snoopy-service", a.SnoopyService, "Snoopy service URL for reporting artifact hash.")
 
 	fs.BoolVar(&a.Help, "help", false, "Display help message.")
@@ -92,6 +99,7 @@ func (a *Application) Parse(args []string) error {
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
+
 	if a.Help {
 		fs.Usage()
 		return nil
@@ -115,6 +123,8 @@ func (a *Application) Parse(args []string) error {
 		fs.Usage()
 		return fmt.Errorf("cipd-package-prefix is required")
 	}
+
+	a.UpdateSourcePlatforms = strings.Split(updateSourcePlatforms, ",")
 
 	a.Packages = fs.Args()
 
