@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d845c1_c325bad4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-11T22:11:43Z",
+      "side": 1,
+      "message": "Can you add a description, maybe a link to a design doc for anyone that might stumble upon this?",
+      "revId": "4bab842091c0ebba044fa76c2833b3cc9b0e20eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34ea147_f55b4234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-11T22:11:43Z",
+      "side": 1,
+      "message": "lgtm, I\u0027ll give it another look over after my nits are addressed to make sure I don\u0027t miss anything though",
+      "revId": "4bab842091c0ebba044fa76c2833b3cc9b0e20eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1098cb_d88fc846",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-11T22:11:43Z",
+      "side": 1,
+      "message": "nit: there\u0027s some more rts-cc references in this doc",
+      "revId": "4bab842091c0ebba044fa76c2833b3cc9b0e20eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a16d2690_0f32bd67",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-11T22:11:43Z",
+      "side": 1,
+      "message": "This isn\u0027t changing per TestVariant so this can be moved out of the loop (same with affectedBuilder)",
+      "revId": "4bab842091c0ebba044fa76c2833b3cc9b0e20eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6fd77a5_6f4ec8d6",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-11T22:11:43Z",
+      "side": 1,
+      "message": "This might be better as a check in validateFlags rather than a comment here. I don\u0027t think this is what\u0027s causing the restriction though so it might be better to remove it",
+      "range": {
+        "startLine": 157,
+        "startChar": 40,
+        "endLine": 157,
+        "endChar": 80
+      },
+      "revId": "4bab842091c0ebba044fa76c2833b3cc9b0e20eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c068d1_c84016c3",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-11T22:11:43Z",
+      "side": 1,
+      "message": "Do we know this is already sorted? Might be worth sorting yourself if not",
+      "revId": "4bab842091c0ebba044fa76c2833b3cc9b0e20eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
