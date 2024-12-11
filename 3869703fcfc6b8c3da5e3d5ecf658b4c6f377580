@@ -16,6 +16,24 @@
       "message": "I understand the reasoning but this introduces a lot of effort on the user side.  Can you have it read a config file or env vars as well if this is the way forward?",
       "revId": "3869703fcfc6b8c3da5e3d5ecf658b4c6f377580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b73a20e_06b73566",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2024-12-11T23:41:17Z",
+      "side": 1,
+      "message": "Yeah. You want it now or later? Since this is not currently being built and put in cipd automatically and therefore also not pulled down by puppet, then changing it now vs in another CL will not actually have any current impact to users.\n\nI figured, at first, we could just make `findswarm` in /usr/local/bin on the ssh bastions a shell script that ran findswarm at its cipd installed path and provide the flags for the common set of servers (somewhat like the way we do for govc). Then, at least on ssh-* bastions, the behavior will feel the same.\n\nUsing an env var is pretty easy, but a user defined config file is not far off either.",
+      "parentUuid": "74808c01_9b5148ef",
+      "revId": "3869703fcfc6b8c3da5e3d5ecf658b4c6f377580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
