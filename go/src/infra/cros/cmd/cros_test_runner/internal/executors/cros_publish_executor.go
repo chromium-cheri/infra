@@ -231,6 +231,7 @@ func (ex *CrosPublishExecutor) rdbPublishUploadCommandExecution(
 		Sources:              cmd.Sources,
 		BaseVariant:          cmd.BaseVariant,
 		PostProcessResponses: cmd.PostProcessResponses,
+		FirmwareProvisionResponse: cmd.FirmwareProvisionResponse,
 	})
 	if err != nil {
 		return errors.Annotate(err, "Creating publish rdb metadata err: ").Err()

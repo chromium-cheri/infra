@@ -33,11 +33,12 @@ type RdbPublishUploadCmd struct {
 	*interfaces.SingleCmdByExecutor
 
 	// Deps
-	CurrentInvocationId  string
-	TesthausURL          string
-	Sources              *testapi_metadata.PublishRdbMetadata_Sources
-	BaseVariant          map[string]string
-	PostProcessResponses *testapi.RunActivitiesResponse
+	CurrentInvocationId       string
+	TesthausURL               string
+	Sources                   *testapi_metadata.PublishRdbMetadata_Sources
+	BaseVariant               map[string]string
+	PostProcessResponses      *testapi.RunActivitiesResponse
+	FirmwareProvisionResponse *testapi.FirmwareProvisionResponse
 
 	// Either constructed TestResultForRdb is required,
 	TestResultForRdb *artifactpb.TestResult
@@ -109,10 +110,22 @@ func (cmd *RdbPublishUploadCmd) extractDepsFromHwTestStateKeeper(
 		sk.BaseVariant = constructBaseVariantFromStateKeeper(ctx, sk)
 	}
 
-	cmd.PostProcessResponses = &testapipb.RunActivitiesResponse{}
+	// Populate the following fields by fetching data from the dependency
+	// injection stored in memory.
 	sk.Injectables.LoadInjectables()
-	if err = common.Inject(cmd.PostProcessResponses, "", sk.Injectables, common.NewTaskIdentifier(common.PostProcess).GetRpcResponse("runActivities")); err != nil {
+	cmd.PostProcessResponses = &testapipb.RunActivitiesResponse{}
+	cmd.FirmwareProvisionResponse = &testapi.FirmwareProvisionResponse{}
+
+	// Example: "post-process_runActivities"
+	postProcessRepsKey := common.NewTaskIdentifier(common.PostProcess).GetRpcResponse("runActivities")
+	if err = common.Inject(cmd.PostProcessResponses, "", sk.Injectables, postProcessRepsKey); err != nil {
 		logging.Infof(ctx, "Failed to inject into PostProcessResponses, %s", err)
+	}
+
+	// Example: "cros-fw-provision_primary_install"
+	fwProvisionRepsKey := common.NewTaskIdentifier(common.FwProvision).AddDeviceId(common.NewPrimaryDeviceIdentifier()).GetRpcResponse("install", "metadata")
+	if err = common.Inject(cmd.FirmwareProvisionResponse, "", sk.Injectables, fwProvisionRepsKey); err != nil {
+		logging.Infof(ctx, "Failed to inject into FirmwareProvisionResponse, %s", err)
 	}
 
 	cmd.CurrentInvocationId = sk.CurrentInvocationId
