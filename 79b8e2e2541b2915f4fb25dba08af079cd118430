@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74417d41_2556b8ae",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2024-12-11T20:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc68edae_40cb34d6",
+      "range": {
+        "startLine": 5,
+        "startChar": 17,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c187173f_547143fb",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-10T18:09:41Z",
       "side": 1,
       "message": "Here it\u0027s called rts-cc but elsewhere rts-test-mapping. What\u0027s the difference and can we stick with one?",
+      "range": {
+        "startLine": 18,
+        "startChar": 16,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802696c7_82915af4",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2024-12-11T20:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c187173f_547143fb",
       "range": {
         "startLine": 18,
         "startChar": 16,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83daa5dc_49cd6f5c",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2024-12-11T20:11:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bca3cf62_517ad326",
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb16fe10_6e36ddd8",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-12-10T18:09:41Z",
       "side": 1,
       "message": "This looks significantly different from the ShortDesc. I think it should just be a more verbose descriptions",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 119
+      },
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d1dfbb9_85aa0114",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2024-12-11T20:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb16fe10_6e36ddd8",
       "range": {
         "startLine": 58,
         "startChar": 14,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "147e00f1_8f420cbc",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2024-12-11T20:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "876bb4c3_023ac682",
+      "range": {
+        "startLine": 61,
+        "startChar": 79,
+        "endLine": 61,
+        "endChar": 89
+      },
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1523d0d_b3bd8ed4",
@@ -123,6 +237,24 @@
       "writtenOn": "2024-12-10T18:09:41Z",
       "side": 1,
       "message": "Why not just stick the value there and use its presence as the bool? Better yet, since I think you have a value of similarity, why not store that in this map and apply that as the Affectedness Distance? Then you can know how similar tests need to be for you to care. Look at how rts-chromium is different from rts-suite-analysis. I think you want this eval to look a lot more like rts-chromium",
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c373fa7f_7fe75d9d",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2024-12-11T20:11:40Z",
+      "side": 1,
+      "message": "to generate a test-to-test similarity, that requires more calculation. Also, the capacitor currently does not store the test-to-test similarity score. It currently just store the capacitor that contains a set of test_id(s)\n\nin order to get that similarity_score vs affectedness distance algorithms, that requires some considerable amount of effort. I will spend a bit more on this, after landing this cl, as my current project might not give me the time to go that depth.",
+      "parentUuid": "d1523d0d_b3bd8ed4",
       "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +276,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76cc1204_95009283",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2024-12-11T20:11:40Z",
+      "side": 1,
+      "message": "this hash is to allow a round robin. the current approach is to always find the first test from the cluster, and then disallow its buddy tests. using this approach, it makes sure to use a different/bland new sync.Map for each inSignature. Because the arriving tv.Id is different, so the one being used as allowed test is different for different commit hash. It give chance for a new test to be picked up instead of always picking the same test for future commit evals.",
+      "parentUuid": "57f2e61c_5027ff07",
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac60d576_e795aa6c",
@@ -157,6 +307,24 @@
       "writtenOn": "2024-12-10T18:09:41Z",
       "side": 1,
       "message": "I\u0027m struggling to understand what you\u0027re trying to do with this. It looks like you\u0027re tracking if you\u0027ve seen the same set of changed files (in the same order too which might be true but I\u0027m not sure if that\u0027s guaranteed). That\u0027s being used to track when they\u0027ve failed in the same attempt?",
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b6bea8_e93880e1",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2024-12-11T20:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac60d576_e795aa6c",
       "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -175,6 +343,30 @@
       "side": 1,
       "message": "\u003e ST1003: should not use underscores in Go names; range var test_id should be testID\n\nPlease fix.",
       "parentUuid": "edacdabf_5b84dfd2",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 0
+      },
+      "revId": "79b8e2e2541b2915f4fb25dba08af079cd118430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61973141_a29e39f1",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2024-12-11T20:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d60c2e38_77671f65",
       "range": {
         "startLine": 193,
         "startChar": 0,
