@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "586526f2_43570ccb",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-12T04:27:59Z",
+      "side": 1,
+      "message": "how long does it take?\n\nI also concern about lint report is not always good.\n\ne.g.\n\nnon-wrapping format verb for fmt.Errorf. Use `%w` to format errors (errorlint)\n\nit might not be good idea to wrap error blindly.\ncf. go/go-style/best-practices#error-extra-info\nThis can be very useful at times, but in other cases these details are misleading or uninteresting to the caller. See the blog post on error wrapping for more information.",
+      "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
