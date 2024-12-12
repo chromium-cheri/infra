@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4af6ba_6ab5676f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-12T05:08:30Z",
+      "side": 1,
+      "message": "btw, what is your plan about cache eviction / garbage collection?",
+      "revId": "ab81e9510fa2d749116b451315ea9fb8ce9de03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aee6a7e_27c7ae7c",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-12T05:08:30Z",
+      "side": 1,
+      "message": "is it caller\u0027s responsibility not cache failure result?",
+      "revId": "ab81e9510fa2d749116b451315ea9fb8ce9de03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a89cc8_b9f7fb66",
+        "filename": "go/src/infra/build/siso/build/layered_cache_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-12T05:08:30Z",
+      "side": 1,
+      "message": "better to compare *rpb.ActionResult fully?",
+      "revId": "ab81e9510fa2d749116b451315ea9fb8ce9de03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b1f8fc1_2e5c7d94",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-12T05:08:30Z",
+      "side": 1,
+      "message": "is it caller\u0027s responsibility not cache failure result?",
+      "revId": "ab81e9510fa2d749116b451315ea9fb8ce9de03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670e2856_2cc21b96",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-12T05:08:30Z",
+      "side": 1,
+      "message": "0755 or 0700 ?",
+      "revId": "ab81e9510fa2d749116b451315ea9fb8ce9de03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
