@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c2a5658_e8fcfab8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-12-12T18:21:28Z",
+      "side": 1,
+      "message": "LGTM % question",
+      "revId": "f787bd7c5e84f3c10d823df7fb26be8d9133d0e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23514c73_6bc2e8b4",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/docker/Dockerfile",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-12-12T18:21:28Z",
+      "side": 1,
+      "message": "Does Alpine w/ BusyBox work for your use case? Or do you need to use the GNU core utilities?",
+      "revId": "f787bd7c5e84f3c10d823df7fb26be8d9133d0e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
