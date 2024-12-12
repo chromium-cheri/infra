@@ -52,6 +52,24 @@
       "parentUuid": "ea4742d4_2103ff20",
       "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e83229d_784e47b6",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-12T05:09:58Z",
+      "side": 1,
+      "message": "It\u0027s my beliefthat it\u0027s a disservice to a reviewer if you intentionally didn\u0027t address a lint, gerrit commented on it, and now a reviewer has to work out:\n* Is it intentional?\n* Is it correct?\n* Why did they do this?\n\nAnd sure, you could add a comment to your CL justifying why, but then you\u0027ve literally done the work anyway to address it, but only to the person reviewing your code right now, and not to anyone reading your code in the future.\n\nAlso, as a future author of code in the repository, I want to make sure that *my* code is good quality and passes lint checks, and seeing someone else\u0027s lint failures polluting these failures makes things harder - even if there\u0027s existing failures, I would probably want to fix those failures if it\u0027s near the code I\u0027m touching, and if it was intentional should therefore be told *why* I shouldn\u0027t do that.",
+      "parentUuid": "58b0578a_745bf808",
+      "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
