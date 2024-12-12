@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47aaa4c5_1bcec4ff",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-12T04:42:15Z",
+      "side": 1,
+      "message": "prefer less indent for normal flow?\n\nif isNotExit(err) {\n   continue\n}\nif err !\u003d nil {\n   return nil, err\n}\n// set cache and return",
+      "revId": "7dffeb586bc6a3c49f0811fa0d5663913733567c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61bc2b9_f208946b",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-12T04:42:15Z",
+      "side": 1,
+      "message": "above comment says it only writes to the first layer?",
+      "revId": "7dffeb586bc6a3c49f0811fa0d5663913733567c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
