@@ -33,6 +33,24 @@
       "message": "move this comment?",
       "revId": "001edafd0896b4e830e5f8ecddc0b48bcc495efa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a83693_b6580730",
+        "filename": "go/src/infra/build/siso/build/check_trace.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-12-12T04:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4091d0d_2862f0aa",
+      "revId": "001edafd0896b4e830e5f8ecddc0b48bcc495efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
