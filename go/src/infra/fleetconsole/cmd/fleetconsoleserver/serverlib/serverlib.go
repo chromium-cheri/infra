@@ -19,6 +19,7 @@ import (
 	"go.chromium.org/luci/server/auth/rpcacl"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
+	"go.chromium.org/luci/server/secrets"
 
 	"infra/fleetconsole/cmd/fleetconsoleserver/flags"
 	"infra/fleetconsole/internal/consoleserver"
@@ -36,6 +37,7 @@ func Options() *server.Options {
 func Modules() []module.Module {
 	return []module.Module{
 		gaeemulation.NewModuleFromFlags(),
+		secrets.NewModuleFromFlags(),
 	}
 }
 
