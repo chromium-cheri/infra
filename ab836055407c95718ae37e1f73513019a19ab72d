@@ -34,6 +34,24 @@
       "parentUuid": "586526f2_43570ccb",
       "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b0578a_745bf808",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-12T04:53:39Z",
+      "side": 1,
+      "message": "I think it would be ok to run by yourself,\nor gerrit adds comment by lint,\nbut don\u0027t like to run lint for blocking in presubmit...",
+      "parentUuid": "ea4742d4_2103ff20",
+      "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
