@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de42e6a_8ea4814e",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-12T03:59:55Z",
+      "side": 1,
+      "message": "should not set if !isNotExist(err) ?",
+      "revId": "df7bb091e933ebb4ee9146e9560ceff2007494e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16bb7baf_e0a0f885",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-12T03:59:55Z",
+      "side": 1,
+      "message": "sets ?",
+      "revId": "df7bb091e933ebb4ee9146e9560ceff2007494e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a598ee_0657ca1c",
+        "filename": "go/src/infra/build/siso/build/layered_cache_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-12T03:59:55Z",
+      "side": 1,
+      "message": "do we want to cache failure result?\n\nRBE won\u0027t cache such action result.",
+      "revId": "df7bb091e933ebb4ee9146e9560ceff2007494e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c12b3c_cc97515e",
+        "filename": "go/src/infra/build/siso/reapi/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-12T03:59:55Z",
+      "side": 1,
+      "message": "better to return some non-nil error?",
+      "revId": "df7bb091e933ebb4ee9146e9560ceff2007494e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
