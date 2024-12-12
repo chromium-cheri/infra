@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdd567b4_c8fff619",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-12-12T06:03:35Z",
+      "side": 1,
+      "message": "Yeah, I was about to ask this question. \nWe can consider remote cache storage infinite. But the local cache storage is limited.",
+      "parentUuid": "3c4af6ba_6ab5676f",
+      "revId": "ab81e9510fa2d749116b451315ea9fb8ce9de03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6aee6a7e_27c7ae7c",
         "filename": "go/src/infra/build/siso/build/layered_cache.go",
         "patchSetId": 7
