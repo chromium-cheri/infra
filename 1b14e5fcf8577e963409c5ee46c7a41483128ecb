@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7512d8a0_4bd37c67",
+        "filename": "go/src/infra/fleet/findswarm/findswarm.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2024-12-12T15:31:33Z",
+      "side": 1,
+      "message": "Can you append instead of replace in case `ENV` and `ss` are provided?",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "1b14e5fcf8577e963409c5ee46c7a41483128ecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
