@@ -46,6 +46,30 @@
       },
       "revId": "1b14e5fcf8577e963409c5ee46c7a41483128ecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "204aa56a_91976d29",
+        "filename": "go/src/infra/fleet/findswarm/findswarm.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2024-12-12T22:12:25Z",
+      "side": 1,
+      "message": "Ah that makes sense.  SGTM to not append.",
+      "parentUuid": "a6119808_a9ce0660",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "1b14e5fcf8577e963409c5ee46c7a41483128ecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
