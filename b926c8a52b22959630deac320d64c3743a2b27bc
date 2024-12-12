@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a32a9e68_2d15218a",
+        "filename": "go/src/infra/fleet/findswarm/findswarm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2024-12-12T11:13:52Z",
+      "side": 1,
+      "message": "I added an env var check for `FINDSWARM_SERVERS`. Let me know if you prefer to use a different env var (e.g. the swarming cli has `SWARMING_SERVER`).",
+      "revId": "b926c8a52b22959630deac320d64c3743a2b27bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
