@@ -22,6 +22,30 @@
       },
       "revId": "1b14e5fcf8577e963409c5ee46c7a41483128ecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6119808_a9ce0660",
+        "filename": "go/src/infra/fleet/findswarm/findswarm.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2024-12-12T16:22:13Z",
+      "side": 1,
+      "message": "The `swarming` CLI only uses the env var if the flag value was not provided. I was mirroring that behavior plus a little extra. I make the env var the default value for the flag. Running `-help` shows what is derived from the environment. So if you set `-ss` it will override that. That is expected behavior in other tools.\n\nOne downside to an append is when you have 4 servers in the env var, but want to provide a flag to just hit one server. We could add some extra flags to ignore the env var or use append vs replace, but that feels a little complicated from a user perspective to have to remember to add extra flags for the different env vs flag behaviors.",
+      "parentUuid": "7512d8a0_4bd37c67",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "1b14e5fcf8577e963409c5ee46c7a41483128ecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -34,6 +34,24 @@
       "parentUuid": "a32a9e68_2d15218a",
       "revId": "b926c8a52b22959630deac320d64c3743a2b27bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4bcb94e_fbf8a079",
+        "filename": "go/src/infra/fleet/findswarm/findswarm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2024-12-12T16:22:13Z",
+      "side": 1,
+      "message": "Since it will be a comma separated list and the `swarming` CLI already expects a single server when using `SWARMING_SERVER`, I changed it to `SWARMING_SERVERS` (plural) to distinguish it.",
+      "parentUuid": "aee44ccc_11bd2a04",
+      "revId": "b926c8a52b22959630deac320d64c3743a2b27bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
