@@ -6,10 +6,16 @@ package main
 import (
 	"context"
 	"fmt"
+	"io"
 	"log"
 	"net/http"
 	"net/url"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strconv"
 	"strings"
+	"time"
 
 	"infra/libs/otil"
 )
@@ -20,18 +26,43 @@ func (c *archiveServer) mkfsHandler(w http.ResponseWriter, r *http.Request) {
 	defer func() { otil.EndSpan(span, nil) }()
 
 	id := generateTraceID(r)
+	startTime := time.Now()
+	log.Printf("%s request started", id)
+	defer func() { log.Printf("%s request completed in %fs", id, time.Since(startTime).Seconds()) }()
+
 	maker, sources, err := parseMkfsRequest(id, r)
 	if err != nil {
-		errStr := fmt.Sprintf("make file system: %s", err)
-		http.Error(w, errStr, http.StatusBadRequest)
-		log.Print(errStr)
+		httpError(w, fmt.Sprintf("make file system: %s", err), http.StatusBadRequest)
 		return
 	}
 
 	// TODO b/369899216 - Normalize the query strings so difference order of them
 	// will go to the same cache.
 
-	_ = maker(ctx, w, sources...)
+	streams := []*sourceFifo{}
+	for _, s := range sources {
+		req := fmt.Sprintf("%s/download/%s", c.cacheServerURL, s)
+		if err != nil {
+			httpError(w, fmt.Sprintf("make file system: can't create sub download request for %q: %s", s, err), http.StatusBadRequest)
+			return
+		}
+		res := downloadURL(ctx, c.httpClient, w, req, id, r)
+		if res == nil {
+			httpError(w, fmt.Sprintf("make file system: empty sub download: %q", s), http.StatusInternalServerError)
+			return
+		}
+		if res.StatusCode != http.StatusOK {
+			httpError(w, fmt.Sprintf("make file system: sub download %q: code %d", s, res.StatusCode), http.StatusInternalServerError)
+			return
+		}
+		s := &sourceFifo{fileName: s, stream: res.Body}
+		defer s.close()
+
+		streams = append(streams, s)
+	}
+	if err = maker(ctx, w, streams...); err != nil {
+		httpError(w, fmt.Sprintf("mkfs: %s", err), http.StatusInternalServerError)
+	}
 }
 
 // parseMkfsRequest parses the request and returns the proper file system maker
@@ -90,20 +121,151 @@ var filesystemMakers = map[string]mkfsFunc{
 	"erofs":    mkfsErofs,
 }
 
-type mkfsFunc func(ctx context.Context, w http.ResponseWriter, sources ...string) error
+type mkfsFunc func(ctx context.Context, w http.ResponseWriter, sources ...*sourceFifo) error
 
-func mkfsExt2(ctx context.Context, w http.ResponseWriter, sources ...string) error {
+func mkfsExt2(ctx context.Context, w http.ResponseWriter, sources ...*sourceFifo) error {
 	return nil
 }
-func mkfsExt3(ctx context.Context, w http.ResponseWriter, sources ...string) error {
+func mkfsExt3(ctx context.Context, w http.ResponseWriter, sources ...*sourceFifo) error {
 	return nil
 }
-func mkfsExt4(ctx context.Context, w http.ResponseWriter, sources ...string) error {
+func mkfsExt4(ctx context.Context, w http.ResponseWriter, sources ...*sourceFifo) error {
 	return nil
 }
-func mkfsSquarshfs(ctx context.Context, w http.ResponseWriter, sources ...string) error {
+
+func mkfsSquarshfs(ctx context.Context, w http.ResponseWriter, sources ...*sourceFifo) error {
+	// We need to create some temp files as the input of mksquash command.
+	dir, err := os.MkdirTemp("", "mksquashfs-")
+	if err != nil {
+		return fmt.Errorf("mkfs squashfs: create result dir: %w", err)
+	}
+	defer func() {
+		if err := os.RemoveAll(dir); err != nil {
+			log.Printf("mkfs squashfs: failed to clean up temp dir %q: %s", dir, err)
+		}
+	}()
+
+	// We use the "pseudo file" to tell mksquashfs what to do.
+	// See
+	// https://manpages.debian.org/testing/squashfs-tools/mksquashfs.1.en.html#PSEUDO_FILE_DEFINITION_FORMAT
+	// for the pseudo file definition.
+	pseudoFiles := []string{
+		// The root directory of the result filesystem. Must have.
+		"/ d 0755 root root",
+	}
+	// For each source, we write them to a fifo and use pseudo file to ask
+	// `mksquashfs` to read the fifo.
+	for _, s := range sources {
+		// Create all necessary parent dir. The order doesn't matter.
+		// TODO dedupe the dirs.
+		for d := filepath.Dir(s.fileName); d != "." && d != "/"; d = filepath.Dir(d) {
+			pseudoFiles = append(pseudoFiles, d+" d 0755 root root")
+		}
+		fifoPath, err := createFifoForSource(dir, s)
+		if err != nil {
+			return fmt.Errorf("mkfs squashfs: %w", err)
+		}
+		// "f" means read the output of the specified command as the file content.
+		pseudoFiles = append(pseudoFiles, fmt.Sprintf("%s f 0644 root root cat %s", s.fileName, fifoPath))
+
+		if err := s.writeToFiFo(ctx, fifoPath); err != nil {
+			return fmt.Errorf("mkfs squashfs: write %q to fifo: %w", s.fileName, err)
+		}
+	}
+	// mksquashfs command requires the result file must be seek-able, so we cannot
+	// write the result to a pipe to streamline the whole process.
+	resultFile := filepath.Join(dir, "result.sqfs")
+	cmd := exec.Command("mksquashfs", "-", resultFile, "-pf", "-", "-quiet", "-no-progress")
+
+	cmd.Stdin = strings.NewReader(strings.Join(pseudoFiles, "\n"))
+	stderr, err := cmd.StderrPipe()
+	if err != nil {
+		return fmt.Errorf("mkfs squashfs: get stderr of %q: %w", cmd, err)
+	}
+
+	if err := cmd.Start(); err != nil {
+		log.Printf("mkfs squashfs: run %q with input: %v", cmd, pseudoFiles)
+		return fmt.Errorf("mkfs squashfs: %q: %w", cmd, err)
+	}
+
+	msg, _ := io.ReadAll(stderr)
+	if err := cmd.Wait(); err != nil {
+		return fmt.Errorf("mkfs squashfs: cmd %q failed: %w: %s", cmd, err, msg)
+	}
+
+	stat, err := os.Stat(resultFile)
+	if err != nil {
+		return fmt.Errorf("mkfs squashfs: stat the result file: %w", err)
+	}
+	fd, err := os.Open(resultFile)
+	if err != nil {
+		return fmt.Errorf("mkfs squashfs: read the result file: %w", err)
+	}
+	defer fd.Close()
+
+	w.Header().Set("Content-Type", "application/octet-stream")
+	w.Header().Set("Content-Length", strconv.FormatInt(stat.Size(), 10))
+	w.WriteHeader(http.StatusOK)
+	bytes, err := fd.WriteTo(w)
+	if err != nil {
+		return fmt.Errorf("mkfs squashfs failed after writing %d bytes: %w", bytes, err)
+	}
 	return nil
 }
-func mkfsErofs(ctx context.Context, w http.ResponseWriter, sources ...string) error {
+
+func mkfsErofs(ctx context.Context, w http.ResponseWriter, sources ...*sourceFifo) error {
+	return nil
+}
+
+func httpError(w http.ResponseWriter, error string, code int) {
+	log.Print(error)
+	http.Error(w, error, code)
+}
+
+type sourceFifo struct {
+	fileName    string
+	stream      io.ReadCloser
+	writingDone chan struct{}
+}
+
+// writeToFiFo wirtes the stream to the named pipe (fifo)
+// It can only be called ONCE!
+func (s *sourceFifo) writeToFiFo(ctx context.Context, fifoPath string) error {
+	s.writingDone = make(chan struct{})
+	go func() {
+		defer close(s.writingDone)
+		f, err := os.OpenFile(fifoPath, os.O_WRONLY, os.ModeNamedPipe)
+		if err != nil {
+			log.Printf("Write source %q to fifo: open: %s", s.fileName, err)
+			return
+		}
+		defer f.Close()
+
+		bytes, err := io.Copy(f, s.stream)
+		if err != nil {
+			log.Printf("Write %q to fifo failed at byte %d: %s", s.fileName, bytes, err)
+		}
+	}()
+
+	go func() {
+		select {
+		case <-ctx.Done():
+			log.Printf("Write %q to fifo aborted: context done", s.fileName)
+			if err := s.stream.Close(); err != nil {
+				log.Printf("Write %q to fifo aborted: closing the stream: %s", s.fileName, err)
+			}
+		case <-s.writingDone:
+		}
+	}()
+	return nil
+}
+
+// close closes the stream and ensure all goroutines are terminated.
+func (s *sourceFifo) close() error {
+	// Close the stream so the io.Copy in the writing goroutine can exit.
+	s.stream.Close()
+	if s.writingDone != nil {
+		<-s.writingDone
+	}
 	return nil
 }
