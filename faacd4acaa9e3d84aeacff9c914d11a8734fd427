@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2720e10a_0393577d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-12T17:52:34Z",
+      "side": 1,
+      "message": "please keep ha.Run oin the function insted of calling CameraRunCmd as i think that is redundant.",
+      "parentUuid": "373b1971_8113e10f",
+      "range": {
+        "startLine": 27,
+        "startChar": 38,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "faacd4acaa9e3d84aeacff9c914d11a8734fd427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e08616e_640255b3",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
         "patchSetId": 4
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Hi Otabek, Thanks! Updated please check [4..5](http://crrev/c/6000244/4..5)\n\n1. `CameraGetCount` renames to `CountByConfig`\n2. `CameraGetInterfaceType` renames to `InterfaceType`\n3. `CameraCanCaptureFrame` renames to `TryCaptureFrame`",
       "parentUuid": "8e08616e_640255b3",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "faacd4acaa9e3d84aeacff9c914d11a8734fd427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fe9521_81af6793",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-12T17:52:34Z",
+      "side": 1,
+      "message": "thanks.",
+      "parentUuid": "626af666_10b84711",
       "range": {
         "startLine": 37,
         "startChar": 5,
@@ -260,6 +308,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94fb4aff_506df458",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-12T17:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e85799e3_d1e35f6e",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "faacd4acaa9e3d84aeacff9c914d11a8734fd427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61da00e7_5955cae1",
@@ -319,6 +391,24 @@
       "side": 1,
       "message": "Hi Otabek, Thanks! Updated please check [4..6](http://crrev/c/6000244/4..6)\n\nThis statement(`HARDWARE_NOT_DETECTED`) moved to before `camera.CountByConfig(ctx, ha)`",
       "parentUuid": "61da00e7_5955cae1",
+      "revId": "faacd4acaa9e3d84aeacff9c914d11a8734fd427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08da45e3_e9f89182",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-12T17:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4b56893_6f2a79be",
       "revId": "faacd4acaa9e3d84aeacff9c914d11a8734fd427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -428,6 +518,30 @@
       "side": 1,
       "message": "The benefit of this checking is to make sure this repair exec shows all possible errors which can reduce the time(ie. less round trip) for engs/lab maintainers checking.",
       "parentUuid": "1234c4fc_9db9823e",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "faacd4acaa9e3d84aeacff9c914d11a8734fd427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00047b17_ffc6c114",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-12T17:52:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3cefaa1b_6bb2f152",
       "range": {
         "startLine": 55,
         "startChar": 2,
