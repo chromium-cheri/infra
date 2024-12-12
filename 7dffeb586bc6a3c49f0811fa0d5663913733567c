@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6271d994_c48ab110",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-12T04:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47aaa4c5_1bcec4ff",
+      "revId": "7dffeb586bc6a3c49f0811fa0d5663913733567c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d61bc2b9_f208946b",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-12T04:42:15Z",
       "side": 1,
       "message": "above comment says it only writes to the first layer?",
+      "revId": "7dffeb586bc6a3c49f0811fa0d5663913733567c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da3eebef_0f8acbc3",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-12T04:51:19Z",
+      "side": 1,
+      "message": "That was referring to a call to SetContent. Updated the wording to be more clear.",
+      "parentUuid": "d61bc2b9_f208946b",
       "revId": "7dffeb586bc6a3c49f0811fa0d5663913733567c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
