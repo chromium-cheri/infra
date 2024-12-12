@@ -11,7 +11,7 @@ From the root directory for this repo.
 
 ```sh
 go build ./cmd/fleetconsoleserver
-./fleetconsoleserver
+./fleetconsoleserver -primary-tink-aead-key=sm://tink-aead-primary -cloud-project=fleet-console-dev
 ```
 
 ### Run the web client
