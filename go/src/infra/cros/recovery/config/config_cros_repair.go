@@ -1437,6 +1437,17 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "sample_pass",
 		},
+		"Provision OS and wait for reboot": {
+			Docs: []string{
+				"Perform provision OS if device is not running on it.",
+			},
+			Dependencies: []string{
+				"Quick provision OS",
+				"Simple reboot",
+				"Wait to be SSHable (normal boot)",
+			},
+			ExecName: "sample_pass",
+		},
 		"Verify present of gsctool": {
 			Docs: []string{
 				"Confirm that the GSC tool is function.",
@@ -1712,6 +1723,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			RecoveryActions: []string{
 				"Cold reset by servo and wait for ping",
+				"Provision OS and wait for reboot",
 			},
 			ExecTimeout: &durationpb.Duration{
 				Seconds: 180,
