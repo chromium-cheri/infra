@@ -70,6 +70,30 @@
       },
       "revId": "8cd17912292dd313328e111901f724365c201b63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "110226ed_ce90969d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-12-12T22:29:24Z",
+      "side": 1,
+      "message": "1. Switched to `Provision OS`.\n2. We try a simple reboot in action #1 (which works most time)\n3. This seems to be an infra-only issue. I can open a separate bug for it if you think neccessary, but it only happens using `Call provision for DUT`. Basically, after flashing from 131 -\u003e 133 the modem isn\u0027t immedieatly available until after a reboot. It doesn\u0027t happen when using `mallet provision -os xxyy` or `cros_flash`",
+      "parentUuid": "bed09689_f4308610",
+      "range": {
+        "startLine": 1715,
+        "startChar": 5,
+        "endLine": 1715,
+        "endChar": 65
+      },
+      "revId": "8cd17912292dd313328e111901f724365c201b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
