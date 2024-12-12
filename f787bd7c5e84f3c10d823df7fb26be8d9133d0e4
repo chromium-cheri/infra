@@ -33,6 +33,24 @@
       "message": "Does Alpine w/ BusyBox work for your use case? Or do you need to use the GNU core utilities?",
       "revId": "f787bd7c5e84f3c10d823df7fb26be8d9133d0e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34084a7f_6bc334eb",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/docker/Dockerfile",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-12-12T18:26:11Z",
+      "side": 1,
+      "message": "Usually we can only select the base image from this list: https://chromium.googlesource.com/infra/infra/+/HEAD/build/images/pins.yaml\n\nFor other images, we have to make another CL and/or pass a security review. \n\nAlso, alpine is not encourage to use by Google (at least some Google teams): http://go/gke-ssci:container-base-image#why-not-alpine",
+      "parentUuid": "23514c73_6bc2e8b4",
+      "revId": "f787bd7c5e84f3c10d823df7fb26be8d9133d0e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
