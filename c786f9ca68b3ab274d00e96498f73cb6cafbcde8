@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc5e64a1_b273a0e9",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-12T04:14:32Z",
+      "side": 1,
+      "message": "err \u003d\u003d nil ?",
+      "revId": "c786f9ca68b3ab274d00e96498f73cb6cafbcde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5dc5c54_44fcea0b",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2024-12-12T04:14:32Z",
+      "side": 1,
+      "message": "func (b *Builder) localCachedRun(ctx context.Context, cmd *execute.Cmd) error {\n  // almost same as RunIfRequired\n\ninstead of having RunIfRequired method on cache?\n?",
+      "revId": "c786f9ca68b3ab274d00e96498f73cb6cafbcde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
