@@ -16,6 +16,24 @@
       "message": "how long does it take?\n\nI also concern about lint report is not always good.\n\ne.g.\n\nnon-wrapping format verb for fmt.Errorf. Use `%w` to format errors (errorlint)\n\nit might not be good idea to wrap error blindly.\ncf. go/go-style/best-practices#error-extra-info\nThis can be very useful at times, but in other cases these details are misleading or uninteresting to the caller. See the blog post on error wrapping for more information.",
       "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4742d4_2103ff20",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-12T04:45:28Z",
+      "side": 1,
+      "message": "It\u0027s relatively quick, maybe 2 or 3 seconds from memory.\n\nI believe that linters should *always* be a blocking issue. I absolutely agree that you\u0027re right that there are times that we shouldn\u0027t follow a lint, but IMO if you don\u0027t want to follow a lint, you should be required to put a comment in the code to show that it was intentional.\n\nAdding a `// nolint:errorlint` to a line indicates \"yes, I know what I\u0027m doing, trust me\", and also highlights this to a reviewer.\n\nI believe that we should be doing the same linting in presubmits that we do on gerrit. If you\u0027re of the opinion that errorlint isn\u0027t useful enough to be linted, I\u0027m not familiar enough with go to disagree, but that particular lint rather than just not enabling the linter in presubmits.",
+      "parentUuid": "586526f2_43570ccb",
+      "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
