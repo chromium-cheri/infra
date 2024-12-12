@@ -22,6 +22,30 @@
       },
       "revId": "8cd17912292dd313328e111901f724365c201b63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c857e60_eea66beb",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2024-12-12T18:09:45Z",
+      "side": 1,
+      "message": "FW update isn\u0027t needed for cellular, just OS. Changed to a separate action \"Provision OS if needed and wait for reboot\".\n\nFor some reason additional reboot is needed after OS provision to bring module back up, but verified is working on lab devices. PTAL.",
+      "parentUuid": "dbca7197_56b5856d",
+      "range": {
+        "startLine": 1715,
+        "startChar": 5,
+        "endLine": 1715,
+        "endChar": 65
+      },
+      "revId": "8cd17912292dd313328e111901f724365c201b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
