@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd3bea38_a6d77e7d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-12-12T19:27:36Z",
+      "side": 1,
+      "message": "Is there any `/mkfs-` option this excludes?",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2ed42034_db7ef4ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "\tmux.HandleFunc(\"/mkfs-ext2/\", c.mkfsHandler)\n\tmux.HandleFunc(\"/mkfs-ext3/\", c.mkfsHandler)\n\tmux.HandleFunc(\"/mkfs-ext4/\", c.mkfsHandler)\n\tmux.HandleFunc(\"/mkfs-squashfs/\", c.mkfsHandler)\n\tmux.HandleFunc(\"/mkfs-erofs/\", c.mkfsHandler)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "194d5d864de8204535dfd68836cc1afc5ec53308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
