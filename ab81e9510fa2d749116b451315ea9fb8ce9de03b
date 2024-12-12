@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e94977_56654a74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-12T10:15:28Z",
+      "side": 1,
+      "message": "It won\u0027t be in the layered cache, it will be in the local cache implementation. Haven\u0027t yet wrote it, will address it in a future CL. It\u0027d be easier with my daemon proposal since we could clean it up in the background while we\u0027re not doing anything.",
+      "parentUuid": "cdd567b4_c8fff619",
+      "revId": "ab81e9510fa2d749116b451315ea9fb8ce9de03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6aee6a7e_27c7ae7c",
@@ -49,6 +67,24 @@
       "writtenOn": "2024-12-12T05:08:30Z",
       "side": 1,
       "message": "is it caller\u0027s responsibility not cache failure result?",
+      "revId": "ab81e9510fa2d749116b451315ea9fb8ce9de03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bc1fe7d_1ae0a7d9",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-12T10:15:28Z",
+      "side": 1,
+      "message": "Yes, added comment to the code to clarify.",
+      "parentUuid": "6aee6a7e_27c7ae7c",
       "revId": "ab81e9510fa2d749116b451315ea9fb8ce9de03b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d9aed54_04314722",
+        "filename": "go/src/infra/build/siso/build/layered_cache_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-12T10:15:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3a89cc8_b9f7fb66",
+      "revId": "ab81e9510fa2d749116b451315ea9fb8ce9de03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b1f8fc1_2e5c7d94",
@@ -87,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f94e53_559ffaa6",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-12T10:15:28Z",
+      "side": 1,
+      "message": "Yes, added comment to the code to clarify.",
+      "parentUuid": "4b1f8fc1_2e5c7d94",
+      "revId": "ab81e9510fa2d749116b451315ea9fb8ce9de03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "670e2856_2cc21b96",
@@ -100,6 +172,24 @@
       "writtenOn": "2024-12-12T05:08:30Z",
       "side": 1,
       "message": "0755 or 0700 ?",
+      "revId": "ab81e9510fa2d749116b451315ea9fb8ce9de03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca93697_7bfbbceb",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-12T10:15:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "670e2856_2cc21b96",
       "revId": "ab81e9510fa2d749116b451315ea9fb8ce9de03b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
