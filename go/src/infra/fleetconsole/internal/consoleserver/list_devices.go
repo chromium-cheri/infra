@@ -10,6 +10,9 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/server/secrets"
+	"google.golang.org/grpc/codes"
 
 	"infra/fleetconsole/api/fleetconsolerpc"
 	"infra/fleetconsole/internal/consoleserver/filtering"
@@ -25,7 +28,11 @@ func (frontend *FleetConsoleFrontend) ListDevices(ctx context.Context, req *flee
 	if err != nil {
 		return nil, errors.Annotate(err, "list devices").Err()
 	}
-	afterDeviceID := pageTokenToDeviceID(req.PageToken)
+
+	afterDeviceID, err := pageTokenToDeviceID(ctx, req.PageToken)
+	if err != nil {
+		return nil, err
+	}
 
 	d, err := deviceManagerClient.Leaser.ListDevices(ctx, &api.ListDevicesRequest{})
 
@@ -58,7 +65,11 @@ func (frontend *FleetConsoleFrontend) ListDevices(ctx context.Context, req *flee
 
 	nextPageToken := ""
 	if len(devicesPage) > 0 && devicesPage[len(devicesPage)-1].Id != devices[len(devices)-1].Id { // not reached the end of the collection yet
-		nextPageToken = devicesPage[len(devicesPage)-1].Id // TODO: b/378633906 - obfuscate the page token
+		deviceId := devicesPage[len(devicesPage)-1].Id
+		nextPageToken, err = deviceIdToPageToken(ctx, deviceId)
+		if err != nil {
+			return nil, err
+		}
 	}
 
 	return &fleetconsolerpc.ListDevicesResponse{
@@ -67,10 +78,31 @@ func (frontend *FleetConsoleFrontend) ListDevices(ctx context.Context, req *flee
 	}, nil
 }
 
-// TODO: b/378633906 - this is a stub method, which in future will unpack an obfuscated page token
-// Uses last device ID from a previous page as a cursor
-func pageTokenToDeviceID(pageToken string) string {
-	return pageToken
+// cryptoAdditionalData is used to verify integrity of the page tokens.
+var cryptoAdditionalData = []byte("cv-proto-token")
+
+func pageTokenToDeviceID(ctx context.Context, pageToken string) (string, error) {
+	if pageToken == "" {
+		return "", nil
+	}
+
+	pageTokenBytes, err := secrets.URLSafeDecrypt(ctx, pageToken, cryptoAdditionalData)
+
+	if err != nil {
+		return "", appstatus.Attachf(err, codes.InvalidArgument, "invalid page token")
+	}
+
+	return string(pageTokenBytes), nil
+}
+
+func deviceIdToPageToken(ctx context.Context, pageToken string) (string, error) {
+	nextPageToken, err := secrets.URLSafeEncrypt(ctx, []byte(pageToken), cryptoAdditionalData)
+
+	if err != nil {
+		return "", errors.Annotate(err, "failed to encrypt page token").Err()
+	}
+
+	return nextPageToken, nil
 }
 
 func getPage(devices []*fleetconsolerpc.Device, afterDeviceID string, pageSize int) ([]*fleetconsolerpc.Device, error) {
