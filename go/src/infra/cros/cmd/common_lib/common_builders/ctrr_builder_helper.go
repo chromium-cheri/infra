@@ -818,6 +818,18 @@ func DefaultDynamicRdbPublishTaskWrapper(gsPath string, isDeploymentDirty, is3DR
 
 // DefaultDynamicGcsPublishTask creates the default gsc publish task.
 func DefaultDynamicGcsPublishTask(builder *DynamicTrv2Builder) []*api.CrosTestRunnerDynamicRequest_Task {
+	parentJobID := ""
+	if builder.Keyvals != nil {
+		parentJobID = builder.Keyvals["parent_job_id"]
+	}
+
+	resultsGCS := ""
+	apfeGCS := ""
+	if builder.CommonConfig != nil {
+		resultsGCS = builder.CommonConfig.GetXtsArchiveConfig().GetResultsGcsPrefix()
+		apfeGCS = builder.CommonConfig.GetXtsArchiveConfig().GetApfeGcsPrefix()
+	}
+
 	product := common.GetProductName(builder.PrimaryDut, builder.BotDims, builder.BuildString)
 	gcsPublishMetadata, _ := anypb.New(&api.PublishGcsMetadata{
 		GcsPath: &_go.StoragePath{
@@ -827,10 +839,9 @@ func DefaultDynamicGcsPublishTask(builder *DynamicTrv2Builder) []*api.CrosTestRu
 			AlRun:                builder.IsALRun,
 			Product:              product,
 			Build:                builder.BuildString,
-			ParentSwarmingTaskId: builder.Keyvals["parent_job_id"],
-			// TODO: b/379711782 - Get the GCS paths from common config
-			ResultsGcsPrefix: "gs://chromeos-cts-staging",
-			ApfeGcsPrefix:    "gs://chromeos-cts-staging",
+			ParentSwarmingTaskId: parentJobID,
+			ResultsGcsPrefix:     resultsGCS,
+			ApfeGcsPrefix:        apfeGCS,
 		},
 		EnableXtsArchiver: slices.Contains(builder.BuildExperiments, common.EnableXTSArchiverExperiment),
 	})
