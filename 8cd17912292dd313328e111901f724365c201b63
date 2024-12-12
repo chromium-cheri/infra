@@ -46,6 +46,30 @@
       },
       "revId": "8cd17912292dd313328e111901f724365c201b63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed09689_f4308610",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-12T18:17:52Z",
+      "side": 1,
+      "message": "if i may propose\n\n1) use \"Quick provision OS\" as \"Provision OS if needed\" will not work always and probably did not work for you and required reboot.\n2) did we try just add reboot as first tries in this case?\n3) if something required double reboot then i will file a bug to cellular team first before add something in paris and hide the issue.",
+      "parentUuid": "7c857e60_eea66beb",
+      "range": {
+        "startLine": 1715,
+        "startChar": 5,
+        "endLine": 1715,
+        "endChar": 65
+      },
+      "revId": "8cd17912292dd313328e111901f724365c201b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
