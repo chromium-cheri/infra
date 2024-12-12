@@ -294,6 +294,24 @@
       "parentUuid": "087070e7_4f4dde50",
       "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b78e8e3_a835d9fe",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-12-12T05:11:15Z",
+      "side": 1,
+      "message": "Thanks for the summary, Kuan. I will work on the CL to add the etag support.",
+      "parentUuid": "0bf7f1e1_7daaf68f",
+      "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
