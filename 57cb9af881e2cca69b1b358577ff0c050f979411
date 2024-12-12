@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ce854c_fd5a0a25",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-12-12T17:28:18Z",
+      "side": 1,
+      "message": "check nil",
+      "range": {
+        "startLine": 830,
+        "startChar": 33,
+        "endLine": 830,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0f0b73de_26f89c4d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+              "range": {
+                "startLine": 830,
+                "startChar": 0,
+                "endLine": 831,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tParentSwarmingTaskId: builder.Keyvals[common.ParentJobID],\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57cb9af881e2cca69b1b358577ff0c050f979411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30946f40_edc3ad2d",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/gcs_publish_upload_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-12-12T17:28:18Z",
+      "side": 1,
+      "message": "check if this is nil",
+      "range": {
+        "startLine": 89,
+        "startChar": 30,
+        "endLine": 89,
+        "endChar": 42
+      },
+      "revId": "57cb9af881e2cca69b1b358577ff0c050f979411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
