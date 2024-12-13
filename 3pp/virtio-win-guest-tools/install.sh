@@ -9,4 +9,4 @@ set -o pipefail
 
 PREFIX="$1"
 
-cp *.msi $PREFIX/virtio.msi
+cp *.exe $PREFIX/guesttools.exe
