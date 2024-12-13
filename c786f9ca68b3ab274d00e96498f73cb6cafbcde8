@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca41c5a_e9ebbbb8",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-13T04:26:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc5e64a1_b273a0e9",
+      "revId": "c786f9ca68b3ab274d00e96498f73cb6cafbcde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5dc5c54_44fcea0b",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-12T04:14:32Z",
       "side": 1,
       "message": "func (b *Builder) localCachedRun(ctx context.Context, cmd *execute.Cmd) error {\n  // almost same as RunIfRequired\n\ninstead of having RunIfRequired method on cache?\n?",
+      "revId": "c786f9ca68b3ab274d00e96498f73cb6cafbcde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a6d9b8_de2eb2e7",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-13T04:26:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5dc5c54_44fcea0b",
       "revId": "c786f9ca68b3ab274d00e96498f73cb6cafbcde8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
