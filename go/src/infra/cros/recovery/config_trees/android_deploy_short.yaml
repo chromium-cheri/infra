@@ -137,7 +137,7 @@ plans:
                   dependencies:
                     - name: android_associated_host_schedule_reboot
           recoveries:
-            - name: Reboot device if in fastboot mode ('sample_pass') (time:'11m30s')
+            - name: Reboot device if in fastboot mode ('sample_pass')
               dependencies:
                 - name: android_device_in_fastboot_mode
                 - name: android_reboot_device_via_fastboot
@@ -265,7 +265,7 @@ plans:
                       dependencies:
                         - name: android_associated_host_schedule_reboot
               recoveries:
-                - name: Reboot device if in fastboot mode ('sample_pass') (time:'11m30s')
+                - name: Reboot device if in fastboot mode ('sample_pass')
                   dependencies:
                     - name: android_device_in_fastboot_mode
                     - name: android_reboot_device_via_fastboot
@@ -387,7 +387,7 @@ plans:
                               conditions:
                                 - name: android_associated_host_has_no_other_locks
           recoveries:
-            - name: Unlock DUT screen ('sample_pass') (time:'11m30s')
+            - name: Unlock DUT screen ('sample_pass')
               conditions:
                 - name: DUT has userdebug build ('android_dut_has_userdebug_build')
                   dependencies:

@@ -3,13 +3,11 @@ plans:
       criticalactions:
         - name: dut_state_needs_deploy
           exec_name: dut_state_needs_deploy
-        - name: check_host_info
+        - name: check_host_info (RUN_ONCE)
           exec_name: sample_pass
           docs:
             - Check basic info for deployment.
           dependencies:
-            - name: dut_has_name
-              exec_name: dut_has_name
             - name: dut_has_board_name
               exec_name: dut_has_board_name
             - name: dut_has_model_name
@@ -99,8 +97,6 @@ plans:
           docs:
             - Updating device info in inventory.
           dependencies:
-            - name: cros_ssh
-              exec_name: cros_ssh
             - name: cros_update_hwid_to_inventory
               exec_name: cros_update_hwid_to_inventory
             - name: cros_update_serial_number_inventory

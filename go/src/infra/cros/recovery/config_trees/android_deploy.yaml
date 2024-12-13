@@ -445,7 +445,7 @@ plans:
                     - name: android_associated_host_schedule_reboot
                       exec_name: android_associated_host_schedule_reboot
           recoveries:
-            - name: Reboot device if in fastboot mode (time:'11m30s')
+            - name: Reboot device if in fastboot mode
               exec_name: sample_pass
               docs:
                 - Reboot the device via fastboot if the device is in fastboot mode.
@@ -867,7 +867,7 @@ plans:
                         - name: android_associated_host_schedule_reboot
                           exec_name: android_associated_host_schedule_reboot
               recoveries:
-                - name: Reboot device if in fastboot mode (time:'11m30s')
+                - name: Reboot device if in fastboot mode
                   exec_name: sample_pass
                   docs:
                     - Reboot the device via fastboot if the device is in fastboot mode.
@@ -1257,7 +1257,7 @@ plans:
                                 - name: android_associated_host_has_no_other_locks
                                   exec_name: android_associated_host_has_no_other_locks
           recoveries:
-            - name: Unlock DUT screen (time:'11m30s')
+            - name: Unlock DUT screen
               exec_name: sample_pass
               docs:
                 - Unlocks DUT screen.

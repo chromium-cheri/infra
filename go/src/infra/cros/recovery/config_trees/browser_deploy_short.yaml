@@ -29212,6 +29212,7 @@ plans:
                 - name: Verify that DUT is not in DEV mode ('cros_is_not_in_dev_mode')
                   conditions:
                     - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Pools required to be in Secure mode ('sample_fail')
                       conditions:
                         - name: Pools allowed to stay in DEV mode ('dut_is_in_pool')
@@ -29821,11 +29822,6 @@ plans:
                     - name: Not Satlab device ('sample_fail')
                       conditions:
                         - name: Is Satlab device ('dut_regex_name_match')
-                    - name: Read OS version ('cros_read_os_version')
-                      dependencies:
-                        - name: Internal storage is responsive ('cros_is_file_system_writable')
-                          dependencies:
-                            - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
                     - name: Is HWID empty ('sample_fail') (ALWAYS_RUN)
                       conditions:
                         - name: Is HWID known ('dut_has_hwid') (ALWAYS_RUN)
@@ -29834,14 +29830,10 @@ plans:
                 - name: Missing serial-number ('sample_fail')
                   conditions:
                     - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Not Satlab device ('sample_fail')
                       conditions:
                         - name: Is Satlab device ('dut_regex_name_match')
-                    - name: Read OS version ('cros_read_os_version')
-                      dependencies:
-                        - name: Internal storage is responsive ('cros_is_file_system_writable')
-                          dependencies:
-                            - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
                     - name: Is serial-number empty ('sample_fail') (ALWAYS_RUN)
                       conditions:
                         - name: Is serial-number known ('dut_has_serial_number') (ALWAYS_RUN)
@@ -29850,11 +29842,6 @@ plans:
                 - name: Match HWID (Allow to fail) ('cros_match_hwid_to_inventory')
                   conditions:
                     - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
-                    - name: Read OS version ('cros_read_os_version')
-                      dependencies:
-                        - name: Internal storage is responsive ('cros_is_file_system_writable')
-                          dependencies:
-                            - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
                     - name: Is HWID known ('dut_has_hwid') (ALWAYS_RUN)
                   recoveries:
                     - name: Restore HWID from inventory ('cros_match_hwid_to_inventory')
@@ -29878,11 +29865,7 @@ plans:
                 - name: Match serial-number (Allow to fail) ('cros_match_serial_number_inventory')
                   conditions:
                     - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
-                    - name: Read OS version ('cros_read_os_version')
-                      dependencies:
-                        - name: Internal storage is responsive ('cros_is_file_system_writable')
-                          dependencies:
-                            - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
                     - name: Is serial-number known ('dut_has_serial_number') (ALWAYS_RUN)
                   recoveries:
                     - name: Restore serial-number ('cros_restore_serial_number')
@@ -34031,6 +34014,1268 @@ plans:
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: Reset provisioned info ('cros_reset_provision_info') (ALWAYS_RUN)
+            - name: Verify system info ('sample_pass')
+              conditions:
+                - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+              dependencies:
+                - name: Default boot set as internal storage ('cros_is_default_boot_from_disk')
+                  conditions:
+                    - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                  dependencies:
+                    - name: Internal storage is responsive ('cros_is_file_system_writable')
+                      dependencies:
+                        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                          recoveries:
+                            - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Cold reset DUT by servo ('servo_power_state_reset') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Install OS in recovery mode by booting from servo USB-drive (no storage check) ('sample_pass') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                                - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Servo USB-Key needs to be reflashed ('sample_pass')
+                                  conditions:
+                                    - name: It is time to update USB-drive image ('cros_is_time_to_force_download_image_to_usbkey')
+                                  dependencies:
+                                    - name: Download stable image to USB-key (Allow to fail) ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                          dependencies:
+                                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                              dependencies:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                                  conditions:
+                                                    - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                        - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Download stable version OS image to servo usbkey if necessary (allow fail) (Allow to fail) ('sample_pass') (RUN_ONCE)
+                                  conditions:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                    - name: Stable version image is missing from servo usbkey ('sample_fail')
+                                      conditions:
+                                        - name: Servo usbkey has stable image ('servo_usbkey_has_stable_image')
+                                  dependencies:
+                                    - name: servo_servod_echo_host
+                                    - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                      dependencies:
+                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                              conditions:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                    - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                            - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
+                              conditions:
+                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                                - name: Recovery version has firmware image path ('has_stable_version_fw_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Flash EC (FW) by servo (allowed failed) (Allow to fail) ('cros_update_fw_with_fw_image_by_servo') (time:'1h50m0s')
+                                  conditions:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                  dependencies:
+                                    - name: Recovery version has firmware image path ('has_stable_version_fw_image')
+                                      dependencies:
+                                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Sleep 60 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'1m10s')
+                                - name: Disable software write protection via servo (Allow to fail) ('cros_disable_software_write_protection_by_servo') (ALWAYS_RUN) (time:'1m0s')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Flash AP (FW) with GBB 0x18 by servo (Allow to fail) ('cros_update_fw_with_fw_image_by_servo') (time:'1h30m0s')
+                                  conditions:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                  dependencies:
+                                    - name: Recovery version has firmware image path ('has_stable_version_fw_image')
+                                      dependencies:
+                                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                            - name: Update fingerpprint FW from USB drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'16m40s')
+                              conditions:
+                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Set fw_wp_state to force_off ('servo_set')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Install OS in recovery mode by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                                - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Servo USB-Key needs to be reflashed ('sample_pass')
+                                  conditions:
+                                    - name: It is time to update USB-drive image ('cros_is_time_to_force_download_image_to_usbkey')
+                                  dependencies:
+                                    - name: Download stable image to USB-key (Allow to fail) ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                          dependencies:
+                                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                              dependencies:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                                  conditions:
+                                                    - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                        - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Download stable version OS image to servo usbkey if necessary (allow fail) (Allow to fail) ('sample_pass') (RUN_ONCE)
+                                  conditions:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                    - name: Stable version image is missing from servo usbkey ('sample_fail')
+                                      conditions:
+                                        - name: Servo usbkey has stable image ('servo_usbkey_has_stable_image')
+                                  dependencies:
+                                    - name: servo_servod_echo_host
+                                    - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                      dependencies:
+                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                              conditions:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                    - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                            - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                              dependencies:
+                                - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: Servo USB-Key needs to be reflashed ('sample_pass')
+                                  conditions:
+                                    - name: It is time to update USB-drive image ('cros_is_time_to_force_download_image_to_usbkey')
+                                  dependencies:
+                                    - name: Download stable image to USB-key (Allow to fail) ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                          dependencies:
+                                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                              dependencies:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                                  conditions:
+                                                    - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                        - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Download stable version OS image to servo usbkey if necessary (allow fail) (Allow to fail) ('sample_pass') (RUN_ONCE)
+                                  conditions:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                    - name: Stable version image is missing from servo usbkey ('sample_fail')
+                                      conditions:
+                                        - name: Servo usbkey has stable image ('servo_usbkey_has_stable_image')
+                                  dependencies:
+                                    - name: servo_servod_echo_host
+                                    - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                      dependencies:
+                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                              conditions:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                    - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Direct USB-drive to DUT ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Power-off the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
+                                - name: Power-on the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
+                                - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
+                                - name: Is Flex booted from USB-drive ('cros_run_command') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Run chromeos-install for Flex ('cros_run_command') (ALWAYS_RUN) (time:'10m0s')
+                                  dependencies:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
+                                - name: Power-off the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Power-on the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                            - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                                - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Boot DUT from USB in DEV mode ('cros_dev_mode_boot_from_servo_usb_drive') (ALWAYS_RUN) (time:'10m50s')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: Run install after boot from USB-drive ('cros_run_chromeos_install_command_after_boot_usbdrive') (ALWAYS_RUN) (time:'20m0s')
+                                - name: Cold reset DUT by servo and wait to boot ('sample_pass') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                  dependencies:
+                                    - name: Cold reset DUT by servo ('servo_power_state_reset') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                              conditions:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                            - name: Reset power using servo if booted from USB ('sample_pass')
+                              conditions:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Cold reset DUT by servo ('servo_power_state_reset') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                      recoveries:
+                        - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
+                          conditions:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  conditions:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                          dependencies:
+                            - name: Cold reset DUT by servo ('servo_power_state_reset') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Quick provision OS ('sample_pass')
+                          conditions:
+                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                            - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                              dependencies:
+                                - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                            - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Internal storage is responsive ('cros_is_file_system_writable')
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                          dependencies:
+                            - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
+                            - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                        - name: Repair by powerwash ('sample_pass')
+                          conditions:
+                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                            - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Internal storage is responsive ('cros_is_file_system_writable')
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                          dependencies:
+                            - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
+                            - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
+                            - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                        - name: Install OS in recovery mode by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
+                          conditions:
+                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                            - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                            - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                              dependencies:
+                                - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  conditions:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                          dependencies:
+                            - name: Servo USB-Key needs to be reflashed ('sample_pass')
+                              conditions:
+                                - name: It is time to update USB-drive image ('cros_is_time_to_force_download_image_to_usbkey')
+                              dependencies:
+                                - name: Download stable image to USB-key (Allow to fail) ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                      dependencies:
+                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                              conditions:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                    - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                            - name: Download stable version OS image to servo usbkey if necessary (allow fail) (Allow to fail) ('sample_pass') (RUN_ONCE)
+                              conditions:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Stable version image is missing from servo usbkey ('sample_fail')
+                                  conditions:
+                                    - name: Servo usbkey has stable image ('servo_usbkey_has_stable_image')
+                              dependencies:
+                                - name: servo_servod_echo_host
+                                - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                            - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                            - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                        - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
+                          conditions:
+                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                            - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                            - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                              dependencies:
+                                - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  conditions:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                          dependencies:
+                            - name: Boot DUT from USB in DEV mode ('cros_dev_mode_boot_from_servo_usb_drive') (ALWAYS_RUN) (time:'10m50s')
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: Run install after boot from USB-drive ('cros_run_chromeos_install_command_after_boot_usbdrive') (ALWAYS_RUN) (time:'20m0s')
+                            - name: Cold reset DUT by servo and wait to boot ('sample_pass') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Cold reset DUT by servo ('servo_power_state_reset') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                  recoveries:
+                    - name: Set default boot as disk ('cros_update_crossystem')
+                    - name: Quick provision OS ('sample_pass')
+                      conditions:
+                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                        - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                          dependencies:
+                            - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                        - name: Internal storage is responsive ('cros_is_file_system_writable')
+                          dependencies:
+                            - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                      dependencies:
+                        - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
+                        - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                    - name: Restore HWID from inventory ('cros_match_hwid_to_inventory')
+                      dependencies:
+                        - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                        - name: Is HWID known ('dut_has_hwid') (ALWAYS_RUN)
+                        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                        - name: Set HWID of the DUT from inventory ('cros_update_hwid_from_inventory_to_host') (time:'4m0s')
+                          dependencies:
+                            - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                        - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                        - name: Sleep 1s (Allow to fail) ('sample_sleep') (ALWAYS_RUN)
+                        - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                - name: Verify that DUT is not in DEV mode ('cros_is_not_in_dev_mode')
+                  conditions:
+                    - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                    - name: Pools required to be in Secure mode ('sample_fail')
+                      conditions:
+                        - name: Pools allowed to stay in DEV mode ('dut_is_in_pool')
+                  dependencies:
+                    - name: Internal storage is responsive ('cros_is_file_system_writable')
+                      dependencies:
+                        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                          recoveries:
+                            - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Cold reset DUT by servo ('servo_power_state_reset') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Install OS in recovery mode by booting from servo USB-drive (no storage check) ('sample_pass') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                                - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Servo USB-Key needs to be reflashed ('sample_pass')
+                                  conditions:
+                                    - name: It is time to update USB-drive image ('cros_is_time_to_force_download_image_to_usbkey')
+                                  dependencies:
+                                    - name: Download stable image to USB-key (Allow to fail) ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                          dependencies:
+                                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                              dependencies:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                                  conditions:
+                                                    - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                        - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Download stable version OS image to servo usbkey if necessary (allow fail) (Allow to fail) ('sample_pass') (RUN_ONCE)
+                                  conditions:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                    - name: Stable version image is missing from servo usbkey ('sample_fail')
+                                      conditions:
+                                        - name: Servo usbkey has stable image ('servo_usbkey_has_stable_image')
+                                  dependencies:
+                                    - name: servo_servod_echo_host
+                                    - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                      dependencies:
+                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                              conditions:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                    - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                            - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
+                              conditions:
+                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                                - name: Recovery version has firmware image path ('has_stable_version_fw_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Flash EC (FW) by servo (allowed failed) (Allow to fail) ('cros_update_fw_with_fw_image_by_servo') (time:'1h50m0s')
+                                  conditions:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                  dependencies:
+                                    - name: Recovery version has firmware image path ('has_stable_version_fw_image')
+                                      dependencies:
+                                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Sleep 60 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'1m10s')
+                                - name: Disable software write protection via servo (Allow to fail) ('cros_disable_software_write_protection_by_servo') (ALWAYS_RUN) (time:'1m0s')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Flash AP (FW) with GBB 0x18 by servo (Allow to fail) ('cros_update_fw_with_fw_image_by_servo') (time:'1h30m0s')
+                                  conditions:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                  dependencies:
+                                    - name: Recovery version has firmware image path ('has_stable_version_fw_image')
+                                      dependencies:
+                                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                            - name: Update fingerpprint FW from USB drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'16m40s')
+                              conditions:
+                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Set fw_wp_state to force_off ('servo_set')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Install OS in recovery mode by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                                - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Servo USB-Key needs to be reflashed ('sample_pass')
+                                  conditions:
+                                    - name: It is time to update USB-drive image ('cros_is_time_to_force_download_image_to_usbkey')
+                                  dependencies:
+                                    - name: Download stable image to USB-key (Allow to fail) ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                          dependencies:
+                                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                              dependencies:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                                  conditions:
+                                                    - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                        - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Download stable version OS image to servo usbkey if necessary (allow fail) (Allow to fail) ('sample_pass') (RUN_ONCE)
+                                  conditions:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                    - name: Stable version image is missing from servo usbkey ('sample_fail')
+                                      conditions:
+                                        - name: Servo usbkey has stable image ('servo_usbkey_has_stable_image')
+                                  dependencies:
+                                    - name: servo_servod_echo_host
+                                    - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                      dependencies:
+                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                              conditions:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                    - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                            - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                              dependencies:
+                                - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: Servo USB-Key needs to be reflashed ('sample_pass')
+                                  conditions:
+                                    - name: It is time to update USB-drive image ('cros_is_time_to_force_download_image_to_usbkey')
+                                  dependencies:
+                                    - name: Download stable image to USB-key (Allow to fail) ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                          dependencies:
+                                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                              dependencies:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                                  conditions:
+                                                    - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                        - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Download stable version OS image to servo usbkey if necessary (allow fail) (Allow to fail) ('sample_pass') (RUN_ONCE)
+                                  conditions:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                    - name: Stable version image is missing from servo usbkey ('sample_fail')
+                                      conditions:
+                                        - name: Servo usbkey has stable image ('servo_usbkey_has_stable_image')
+                                  dependencies:
+                                    - name: servo_servod_echo_host
+                                    - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                      dependencies:
+                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                              conditions:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                    - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                                - name: Direct USB-drive to DUT ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Power-off the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
+                                - name: Power-on the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
+                                - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
+                                - name: Is Flex booted from USB-drive ('cros_run_command') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Run chromeos-install for Flex ('cros_run_command') (ALWAYS_RUN) (time:'10m0s')
+                                  dependencies:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
+                                - name: Power-off the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Power-on the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                            - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                                - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                                - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                                  dependencies:
+                                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Boot DUT from USB in DEV mode ('cros_dev_mode_boot_from_servo_usb_drive') (ALWAYS_RUN) (time:'10m50s')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: Run install after boot from USB-drive ('cros_run_chromeos_install_command_after_boot_usbdrive') (ALWAYS_RUN) (time:'20m0s')
+                                - name: Cold reset DUT by servo and wait to boot ('sample_pass') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                  dependencies:
+                                    - name: Cold reset DUT by servo ('servo_power_state_reset') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                              conditions:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                            - name: Reset power using servo if booted from USB ('sample_pass')
+                              conditions:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Cold reset DUT by servo ('servo_power_state_reset') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                      recoveries:
+                        - name: Cold reset by servo and wait for ping ('sample_pass') (ALWAYS_RUN)
+                          conditions:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  conditions:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                          dependencies:
+                            - name: Cold reset DUT by servo ('servo_power_state_reset') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Quick provision OS ('sample_pass')
+                          conditions:
+                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                            - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                              dependencies:
+                                - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                            - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Internal storage is responsive ('cros_is_file_system_writable')
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                          dependencies:
+                            - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
+                            - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                        - name: Repair by powerwash ('sample_pass')
+                          conditions:
+                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                            - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Internal storage is responsive ('cros_is_file_system_writable')
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                          dependencies:
+                            - name: Write factory-install-reset to file system (Allow to fail) ('cros_run_shell_command')
+                            - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
+                            - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                        - name: Install OS in recovery mode by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
+                          conditions:
+                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                            - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                            - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                              dependencies:
+                                - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  conditions:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                          dependencies:
+                            - name: Servo USB-Key needs to be reflashed ('sample_pass')
+                              conditions:
+                                - name: It is time to update USB-drive image ('cros_is_time_to_force_download_image_to_usbkey')
+                              dependencies:
+                                - name: Download stable image to USB-key (Allow to fail) ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                      dependencies:
+                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                              conditions:
+                                                - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                    - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                            - name: Download stable version OS image to servo usbkey if necessary (allow fail) (Allow to fail) ('sample_pass') (RUN_ONCE)
+                              conditions:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                                - name: Stable version image is missing from servo usbkey ('sample_fail')
+                                  conditions:
+                                    - name: Servo usbkey has stable image ('servo_usbkey_has_stable_image')
+                              dependencies:
+                                - name: servo_servod_echo_host
+                                - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
+                                - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                            - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                            - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                        - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
+                          conditions:
+                            - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                            - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                            - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                              dependencies:
+                                - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  conditions:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                          dependencies:
+                            - name: Boot DUT from USB in DEV mode ('cros_dev_mode_boot_from_servo_usb_drive') (ALWAYS_RUN) (time:'10m50s')
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: Run install after boot from USB-drive ('cros_run_chromeos_install_command_after_boot_usbdrive') (ALWAYS_RUN) (time:'20m0s')
+                            - name: Cold reset DUT by servo and wait to boot ('sample_pass') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      conditions:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                              dependencies:
+                                - name: Cold reset DUT by servo ('servo_power_state_reset') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present')
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          conditions:
+                                            - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                  recoveries:
+                    - name: Switch to secure-mode and reboot ('sample_pass')
+                      conditions:
+                        - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                        - name: Pools required to be in Secure mode ('sample_fail')
+                          conditions:
+                            - name: Pools allowed to stay in DEV mode ('dut_is_in_pool')
+                        - name: Is not booted in secure mode (condition) ('sample_fail') (ALWAYS_RUN)
+                          conditions:
+                            - name: Booted in secure mode (condition) ('cros_is_booted_in_secure_mode') (ALWAYS_RUN)
+                      dependencies:
+                        - name: Reset GBB flags by host (Allow to fail) ('cros_set_gbb_flags') (time:'3m0s')
+                          dependencies:
+                            - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                        - name: Disables booting into DEV-mode (Allow to fail) ('cros_switch_to_secure_mode')
+                        - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                        - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Quick provision OS ('sample_pass')
+                      conditions:
+                        - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                        - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                          dependencies:
+                            - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                        - name: Internal storage is responsive ('cros_is_file_system_writable')
+                          dependencies:
+                            - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                      dependencies:
+                        - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
+                        - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+                - name: Missing HWID ('sample_fail')
+                  conditions:
+                    - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                    - name: Not Satlab device ('sample_fail')
+                      conditions:
+                        - name: Is Satlab device ('dut_regex_name_match')
+                    - name: Is HWID empty ('sample_fail') (ALWAYS_RUN)
+                      conditions:
+                        - name: Is HWID known ('dut_has_hwid') (ALWAYS_RUN)
+                  dependencies:
+                    - name: 'Set state: needs_deploy (''dut_set_state'') (RUN_ONCE)'
+                - name: Missing serial-number ('sample_fail')
+                  conditions:
+                    - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                    - name: Not Satlab device ('sample_fail')
+                      conditions:
+                        - name: Is Satlab device ('dut_regex_name_match')
+                    - name: Is serial-number empty ('sample_fail') (ALWAYS_RUN)
+                      conditions:
+                        - name: Is serial-number known ('dut_has_serial_number') (ALWAYS_RUN)
+                  dependencies:
+                    - name: 'Set state: needs_deploy (''dut_set_state'') (RUN_ONCE)'
+                - name: Match HWID (Allow to fail) ('cros_match_hwid_to_inventory')
+                  conditions:
+                    - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                    - name: Is HWID known ('dut_has_hwid') (ALWAYS_RUN)
+                  recoveries:
+                    - name: Restore HWID from inventory ('cros_match_hwid_to_inventory')
+                      dependencies:
+                        - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                        - name: Is HWID known ('dut_has_hwid') (ALWAYS_RUN)
+                        - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                        - name: Set HWID of the DUT from inventory ('cros_update_hwid_from_inventory_to_host') (time:'4m0s')
+                          dependencies:
+                            - name: Disable software-controlled write-protect for 'internal' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                            - name: Disable software-controlled write-protect for 'ec' (Allow to fail) ('cros_disable_fprom_write_protect') (ALWAYS_RUN) (time:'5m0s')
+                              dependencies:
+                                - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                        - name: Simple reboot ('cros_run_command') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                        - name: Sleep 1s (Allow to fail) ('sample_sleep') (ALWAYS_RUN)
+                        - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                - name: Match serial-number (Allow to fail) ('cros_match_serial_number_inventory')
+                  conditions:
+                    - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                    - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
+                    - name: Is serial-number known ('dut_has_serial_number') (ALWAYS_RUN)
+                  recoveries:
+                    - name: Restore serial-number ('cros_restore_serial_number')
         - name: All repair-requests resolved ('dut_has_no_repair_requests')
         - name: Reset DUT-state reason ('dut_reset_state_reason')
         - name: Servo is in WORKING state ('servo_match_state')
@@ -34042,15 +35287,14 @@ plans:
             - name: Reset DUT-state reason ('dut_reset_state_reason')
     - name: chameleon (Allow to fail)
       criticalactions:
-        - name: Mark as bad ('chameleon_state_broken')
+        - name: Mark as bad ('chameleon_state_broken') (RUN_ONCE)
         - name: Device is pingable ('cros_ping') (time:'15s')
           recoveries:
-            - name: Chameleon RPM power cycle ('sample_pass')
+            - name: Chameleon RPM power cycle ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
               conditions:
                 - name: Has chameleon rpm info ('device_has_rpm_info')
               dependencies:
                 - name: Power cycle chameleon by RPM ('device_rpm_power_cycle')
-                - name: Wait for SSHable (after rpm cycle) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
         - name: cros_ssh
         - name: Update AudioBox JackPlugger State (Allow to fail) ('chameleon_check_audiobox_jackplugger')
         - name: Mark as good ('chameleon_state_working')
@@ -34232,10 +35476,10 @@ plans:
           conditions:
             - name: Is not in cellular pool ('dut_not_in_pool_regex')
             - name: has_cellular_info
-        - name: Close Servo-host (Allow to fail) ('sample_pass')
+        - name: Close Servo-host (Allow to fail) ('servo_host_servod_stop') (ALWAYS_RUN)
           conditions:
             - name: Servo-host known ('dut_servo_host_present')
-            - name: Servo-host is sshable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+            - name: Servo-host is sshable ('cros_ssh') (RUN_ONCE) (time:'15s')
           dependencies:
             - name: Copy messages from servo-host (Allow to fail) ('cros_copy_to_logs')
               conditions:
@@ -34257,12 +35501,6 @@ plans:
             - name: Turn off servo usbkey power (Allow to fail) ('servo_set') (ALWAYS_RUN)
               conditions:
                 - name: Servo-host known ('dut_servo_host_present')
-            - name: Stop servod (Allow to fail) ('servo_host_servod_stop') (ALWAYS_RUN)
+            - name: Save UART capture (Allow to fail) ('servod_save_uart_capture')
               dependencies:
-                - name: Save UART capture (Allow to fail) ('servod_save_uart_capture')
-                  dependencies:
-                    - name: Stop UART capture (Allow to fail) ('servod_stop_uart_capture')
-        - name: Stop CFT containers ('sample_pass')
-          dependencies:
-            - name: Stop Servo-Nexus (Allow to fail) ('ctr_servo_nexus_stop_container')
-            - name: Stop ADB-base (Allow to fail) ('ctr_stop_adb_container')
+                - name: Stop UART capture (Allow to fail) ('servod_stop_uart_capture')

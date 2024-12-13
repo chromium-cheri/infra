@@ -2,11 +2,6 @@ plans:
     - name: cros
       criticalactions:
         - name: dut_state_repair_failed (RUN_ONCE)
-        - name: check_host_info ('sample_pass')
-          dependencies:
-            - name: dut_has_name
-            - name: dut_has_board_name
-            - name: dut_has_model_name
         - name: Collect logs (before) (Allow to fail) ('sample_pass') (RUN_ONCE)
           conditions:
             - name: Device is SSHable ('cros_ssh') (ALWAYS_RUN) (time:'30s')

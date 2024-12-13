@@ -487,7 +487,7 @@ plans:
                     - name: android_associated_host_schedule_reboot
                       exec_name: android_associated_host_schedule_reboot
           recoveries:
-            - name: Reboot device if in fastboot mode (time:'11m30s')
+            - name: Reboot device if in fastboot mode
               exec_name: sample_pass
               docs:
                 - Reboot the device via fastboot if the device is in fastboot mode.
@@ -909,7 +909,7 @@ plans:
                         - name: android_associated_host_schedule_reboot
                           exec_name: android_associated_host_schedule_reboot
               recoveries:
-                - name: Reboot device if in fastboot mode (time:'11m30s')
+                - name: Reboot device if in fastboot mode
                   exec_name: sample_pass
                   docs:
                     - Reboot the device via fastboot if the device is in fastboot mode.
@@ -1299,7 +1299,7 @@ plans:
                                 - name: android_associated_host_has_no_other_locks
                                   exec_name: android_associated_host_has_no_other_locks
           recoveries:
-            - name: Unlock DUT screen (time:'11m30s')
+            - name: Unlock DUT screen
               exec_name: sample_pass
               docs:
                 - Unlocks DUT screen.
@@ -1534,28 +1534,23 @@ plans:
                     - timeout:600
                   docs:
                     - Waits for DUT to become available.
-        - name: Configure DUT (time:'11m30s')
+        - name: Configure DUT
           exec_name: sample_pass
           docs:
             - Configures DUT after reset.
           dependencies:
-            - name: Wait for DUT to reboot (time:'11m30s')
-              exec_name: sample_pass
+            - name: Wait for Offline DUT (ALWAYS_RUN) (time:'1m30s')
+              exec_name: android_wait_for_offline_dut
+              exec_args:
+                - timeout:90
               docs:
-                - Waits for DUT till it reboots.
-              dependencies:
-                - name: Wait for Offline DUT (ALWAYS_RUN) (time:'1m30s')
-                  exec_name: android_wait_for_offline_dut
-                  exec_args:
-                    - timeout:90
-                  docs:
-                    - Waits for DUT to become offline.
-                - name: Wait for Online DUT (ALWAYS_RUN) (time:'10m0s')
-                  exec_name: android_wait_for_online_dut
-                  exec_args:
-                    - timeout:600
-                  docs:
-                    - Waits for DUT to become available.
+                - Waits for DUT to become offline.
+            - name: Wait for Online DUT (ALWAYS_RUN) (time:'10m0s')
+              exec_name: android_wait_for_online_dut
+              exec_args:
+                - timeout:600
+              docs:
+                - Waits for DUT to become available.
             - name: Connect to WiFi network (time:'3m0s')
               exec_name: android_connect_wifi_network
               exec_args:
@@ -1937,7 +1932,7 @@ plans:
                             - name: android_associated_host_schedule_reboot
                               exec_name: android_associated_host_schedule_reboot
                   recoveries:
-                    - name: Reboot device if in fastboot mode (time:'11m30s')
+                    - name: Reboot device if in fastboot mode
                       exec_name: sample_pass
                       docs:
                         - Reboot the device via fastboot if the device is in fastboot mode.
@@ -2362,7 +2357,7 @@ plans:
                                 - name: android_associated_host_schedule_reboot
                                   exec_name: android_associated_host_schedule_reboot
                       recoveries:
-                        - name: Reboot device if in fastboot mode (time:'11m30s')
+                        - name: Reboot device if in fastboot mode
                           exec_name: sample_pass
                           docs:
                             - Reboot the device via fastboot if the device is in fastboot mode.

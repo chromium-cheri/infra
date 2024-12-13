@@ -302,7 +302,8 @@ func crosRepairActions() map[string]*Action {
 				"Stateful partition has enough free space",
 				"Stateful partition (encrypted) has enough free space",
 			},
-			ExecName: "sample_pass",
+			ExecName:      "sample_pass",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Stop if DUT needs replacement": {
 			Docs: []string{
@@ -434,7 +435,8 @@ func crosRepairActions() map[string]*Action {
 				"Match HWID",
 				"Match serial-number",
 			},
-			ExecName: "sample_pass",
+			ExecName:      "sample_pass",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Restore HWID from inventory": {
 			Docs: []string{
@@ -682,7 +684,8 @@ func crosRepairActions() map[string]*Action {
 				"Power is recognized by DUT",
 				"Battery is changing or have accepted level",
 			},
-			ExecName: "sample_pass",
+			ExecName:      "sample_pass",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Battery is changing or have accepted level": {
 			Docs: []string{
@@ -854,7 +857,8 @@ func crosRepairActions() map[string]*Action {
 				"RO Firmware version matches the recovery-version",
 				"Verify servo keyboard firmware",
 			},
-			ExecName: "sample_pass",
+			ExecName:      "sample_pass",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Ensure firmware is in good state": {
 			Docs: []string{
@@ -1730,6 +1734,7 @@ func crosRepairActions() map[string]*Action {
 				"Cellular modem is up",
 			},
 			ExecName:               "sample_pass",
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 			AllowFailAfterRecovery: true,
 		},
 		"Audit cellular modem on non-cellular pools": {
@@ -1979,6 +1984,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			Conditions: []string{
 				"Is a Chromebook",
+				"Is Chrome based",
 				"Pools required to be in Secure mode",
 			},
 			Dependencies: []string{
@@ -2009,18 +2015,18 @@ func crosRepairActions() map[string]*Action {
 		},
 		"Missing HWID": {
 			Docs: []string{
-				"Verify if device missing HWID because deployment was missed.",
+				"Verify if device missing HWID because deployment was skipped.",
 			},
 			Conditions: []string{
 				"Is a Chromebook",
 				"Not Satlab device",
-				"Read OS version",
 				"Is HWID empty",
 			},
 			Dependencies: []string{
 				"Set state: needs_deploy",
 			},
-			ExecName: "sample_fail",
+			ExecName:      "sample_fail",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR},
 		},
 		"Match HWID": {
 			Docs: []string{
@@ -2029,7 +2035,6 @@ func crosRepairActions() map[string]*Action {
 			},
 			Conditions: []string{
 				"Is a Chromebook",
-				"Read OS version",
 				"Is HWID known",
 			},
 			ExecName: "cros_match_hwid_to_inventory",
@@ -2040,12 +2045,12 @@ func crosRepairActions() map[string]*Action {
 		},
 		"Missing serial-number": {
 			Docs: []string{
-				"Verify if device missing serial number because deployment was missed.",
+				"Verify if device missing serial number because deployment was skipped.",
 			},
 			Conditions: []string{
 				"Is a Chromebook",
+				"Is Chrome based",
 				"Not Satlab device",
-				"Read OS version",
 				"Is serial-number empty",
 			},
 			Dependencies: []string{
@@ -2059,7 +2064,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			Conditions: []string{
 				"Is a Chromebook",
-				"Read OS version",
+				"Is Chrome based",
 				"Is serial-number known",
 			},
 			ExecName: "cros_match_serial_number_inventory",
@@ -2088,8 +2093,9 @@ func crosRepairActions() map[string]*Action {
 			Conditions: []string{
 				"Is HWID known",
 			},
-			ExecName:   "sample_fail",
-			RunControl: RunControl_ALWAYS_RUN,
+			ExecName:      "sample_fail",
+			RunControl:    RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Is serial-number known": {
 			Docs: []string{
@@ -2107,8 +2113,9 @@ func crosRepairActions() map[string]*Action {
 			Conditions: []string{
 				"Is serial-number known",
 			},
-			ExecName:   "sample_fail",
-			RunControl: RunControl_ALWAYS_RUN,
+			ExecName:      "sample_fail",
+			RunControl:    RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Not Satlab device": {
 			Docs: []string{
@@ -2255,7 +2262,8 @@ func crosRepairActions() map[string]*Action {
 				"Read dlm_sku_id",
 				"Update RO_VPD from DUT to Inventory",
 			},
-			ExecName: "sample_pass",
+			ExecName:      "sample_pass",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Read Cr50 PHASE": {
 			Docs: []string{
@@ -2356,7 +2364,8 @@ func crosRepairActions() map[string]*Action {
 			Dependencies: []string{
 				"Download stable image to USB-key",
 			},
-			ExecName: "sample_pass",
+			ExecName:      "sample_pass",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Stable version image is missing from servo usbkey": {
 			Docs: []string{
@@ -2397,7 +2406,8 @@ func crosRepairActions() map[string]*Action {
 				"Call servod to download image to USB-key",
 				"Remove UPDATE_USBKEY_IMAGE repair-request",
 			},
-			ExecName: "sample_pass",
+			ExecName:      "sample_pass",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Call servod to download image to USB-key": {
 			Docs: []string{
@@ -2452,6 +2462,7 @@ func crosRepairActions() map[string]*Action {
 			ExecName:               "sample_pass",
 			AllowFailAfterRecovery: true,
 			RunControl:             RunControl_RUN_ONCE,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Download stable image to USB-key": {
 			Docs: []string{
@@ -2470,6 +2481,7 @@ func crosRepairActions() map[string]*Action {
 			ExecName:               "sample_pass",
 			RunControl:             RunControl_ALWAYS_RUN,
 			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"It is time to update USB-drive image": {
 			Docs: []string{
@@ -2594,9 +2606,10 @@ func crosRepairActions() map[string]*Action {
 				"Try to wait device to be sshable after the device being rebooted.",
 				"Waiting time 150 seconds.",
 			},
-			ExecName:    "cros_ssh",
-			ExecTimeout: &durationpb.Duration{Seconds: 150},
-			RunControl:  RunControl_ALWAYS_RUN,
+			ExecName:      "cros_ssh",
+			ExecTimeout:   &durationpb.Duration{Seconds: 150},
+			RunControl:    RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Wait to be pingable (normal boot)": {
 			// No recovery actions as that is help action.
@@ -2604,9 +2617,10 @@ func crosRepairActions() map[string]*Action {
 				"Wait DUT to be pingable after some action on it.",
 				"Waiting time 150 seconds.",
 			},
-			ExecName:    "cros_ping",
-			ExecTimeout: &durationpb.Duration{Seconds: 150},
-			RunControl:  RunControl_ALWAYS_RUN,
+			ExecName:      "cros_ping",
+			ExecTimeout:   &durationpb.Duration{Seconds: 150},
+			RunControl:    RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Trigger kernel panic to reset the whole board and try ssh to DUT": {
 			Docs: []string{
@@ -3887,7 +3901,8 @@ func crosRepairActions() map[string]*Action {
 				"Audit RPM config (with battery)",
 				"Audit RPM config (without battery)",
 			},
-			ExecName: "sample_pass",
+			ExecName:      "sample_pass",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Is servod running": {
 			Docs: []string{
@@ -3897,8 +3912,9 @@ func crosRepairActions() map[string]*Action {
 				"Setup has servo info",
 				"Verify servod is responsive",
 			},
-			ExecName:   "sample_pass",
-			RunControl: RunControl_ALWAYS_RUN,
+			ExecName:      "sample_pass",
+			RunControl:    RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Setup has servo info": {
 			ExecName: "dut_servo_host_present",
@@ -4152,6 +4168,7 @@ func crosRepairActions() map[string]*Action {
 			ExecName:               "sample_pass",
 			RunControl:             RunControl_RUN_ONCE,
 			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Collect logs from DUT on /var/log/*": {
 			Docs: []string{
@@ -4299,9 +4316,7 @@ func crosRepairActions() map[string]*Action {
 				"is_enabled:true",
 			},
 			AllowFailAfterRecovery: true,
-			MetricsConfig: &MetricsConfig{
-				UploadPolicy: MetricsConfig_SKIP_ALL,
-			},
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Disable verbose shill logs": {
 			Docs: []string{
@@ -4316,9 +4331,7 @@ func crosRepairActions() map[string]*Action {
 				"is_enabled:false",
 			},
 			AllowFailAfterRecovery: true,
-			MetricsConfig: &MetricsConfig{
-				UploadPolicy: MetricsConfig_SKIP_ALL,
-			},
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Disable verbose ModemManager logs": {
 			Docs: []string{
@@ -4333,9 +4346,7 @@ func crosRepairActions() map[string]*Action {
 				"is_enabled:false",
 			},
 			AllowFailAfterRecovery: true,
-			MetricsConfig: &MetricsConfig{
-				UploadPolicy: MetricsConfig_SKIP_ALL,
-			},
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Enable verbose network logging for cellular DUTs": {
 			Docs: []string{
@@ -4351,9 +4362,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName:               "sample_pass",
 			AllowFailAfterRecovery: true,
-			MetricsConfig: &MetricsConfig{
-				UploadPolicy: MetricsConfig_SKIP_ALL,
-			},
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Disable verbose network logging for cellular DUTs": {
 			Docs: []string{
@@ -4368,9 +4377,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName:               "sample_pass",
 			AllowFailAfterRecovery: true,
-			MetricsConfig: &MetricsConfig{
-				UploadPolicy: MetricsConfig_SKIP_ALL,
-			},
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Collect dmesg": {
 			Docs: []string{
@@ -4734,7 +4741,8 @@ func crosRepairActions() map[string]*Action {
 			Dependencies: []string{
 				"Install OS in recovery mode by booting from servo USB-drive (Flex with AMT)",
 			},
-			ExecName: "sample_pass",
+			ExecName:      "sample_pass",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"RPM config present": {
 			Docs: []string{

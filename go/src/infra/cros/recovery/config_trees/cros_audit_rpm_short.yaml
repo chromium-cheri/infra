@@ -2129,10 +2129,10 @@ plans:
                 - name: 'RPM set state: WRONG_CONFIG (''set_rpm_state'')'
     - name: close (Allow to fail)
       criticalactions:
-        - name: Close Servo-host (Allow to fail) ('sample_pass')
+        - name: Close Servo-host (Allow to fail) ('servo_host_servod_stop') (ALWAYS_RUN)
           conditions:
             - name: Servo-host known ('dut_servo_host_present')
-            - name: Servo-host is sshable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+            - name: Servo-host is sshable ('cros_ssh') (RUN_ONCE) (time:'15s')
           dependencies:
             - name: Copy messages from servo-host (Allow to fail) ('cros_copy_to_logs')
               conditions:
@@ -2154,12 +2154,6 @@ plans:
             - name: Turn off servo usbkey power (Allow to fail) ('servo_set') (ALWAYS_RUN)
               conditions:
                 - name: Servo-host known ('dut_servo_host_present')
-            - name: Stop servod (Allow to fail) ('servo_host_servod_stop') (ALWAYS_RUN)
+            - name: Save UART capture (Allow to fail) ('servod_save_uart_capture')
               dependencies:
-                - name: Save UART capture (Allow to fail) ('servod_save_uart_capture')
-                  dependencies:
-                    - name: Stop UART capture (Allow to fail) ('servod_stop_uart_capture')
-        - name: Stop CFT containers ('sample_pass')
-          dependencies:
-            - name: Stop Servo-Nexus (Allow to fail) ('ctr_servo_nexus_stop_container')
-            - name: Stop ADB-base (Allow to fail) ('ctr_stop_adb_container')
+                - name: Stop UART capture (Allow to fail) ('servod_stop_uart_capture')

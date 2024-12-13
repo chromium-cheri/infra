@@ -34,23 +34,24 @@ func LabstationDeployConfig() *Configuration {
 			Docs: []string{
 				"Check basic info for deployment.",
 			},
-			ExecName: "sample_pass",
 			Dependencies: []string{
-				"dut_has_name",
 				"dut_has_board_name",
 				"dut_has_model_name",
 			},
+			ExecName:      "sample_pass",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			RunControl:    RunControl_RUN_ONCE,
 		},
 		"Update inventory info": {
 			Docs: []string{
 				"Updating device info in inventory.",
 			},
-			ExecName: "sample_pass",
 			Dependencies: []string{
-				"cros_ssh",
 				"cros_update_hwid_to_inventory",
 				"cros_update_serial_number_inventory",
 			},
+			ExecName:      "sample_pass",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Installed OS is stable": {
 			Docs: []string{
