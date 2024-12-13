@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62518d24_b10e5ccb",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-13T04:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aa91005_bbaf6e25",
+      "revId": "eed247f2e316d08fd7249280b1a0478509422a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3873854_fc6b7d68",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-12T04:05:37Z",
       "side": 1,
       "message": "should not be world writable.\n0755 or 0700 ?",
+      "revId": "eed247f2e316d08fd7249280b1a0478509422a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a31929_d1e0c087",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-13T04:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3873854_fc6b7d68",
       "revId": "eed247f2e316d08fd7249280b1a0478509422a15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "106568ef_603e3add",
+        "filename": "go/src/infra/build/siso/build/local_cache_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-13T04:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a470d05c_678ad234",
+      "revId": "eed247f2e316d08fd7249280b1a0478509422a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "857c6703_a6cad79a",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc92855_144780e8",
+        "filename": "go/src/infra/build/siso/build/local_cache_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-13T04:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "857c6703_a6cad79a",
+      "revId": "eed247f2e316d08fd7249280b1a0478509422a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95200d1f_641a3262",
@@ -82,6 +154,24 @@
       "writtenOn": "2024-12-12T04:05:37Z",
       "side": 1,
       "message": "better to return non-nil error?",
+      "revId": "eed247f2e316d08fd7249280b1a0478509422a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e64d42_7c00553b",
+        "filename": "go/src/infra/build/siso/reapi/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-13T04:17:30Z",
+      "side": 1,
+      "message": "This was intentionallly nil, added a comment to clarify.",
+      "parentUuid": "95200d1f_641a3262",
       "revId": "eed247f2e316d08fd7249280b1a0478509422a15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
