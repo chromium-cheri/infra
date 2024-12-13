@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7659212d_938c750b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2024-12-13T00:46:24Z",
+      "side": 1,
+      "message": "The invocation was successfully created, but I\u0027m getting:\n\n```\n[I2024-12-13T00:42:13.940442Z 1290756 0 cmd_stream.go:492] rdb-stream: starting the test command - [\"./result_adapter\" \"gtest\" \"-result-file\" \"not-exists.txt\" \"-artifact-directory\" \"./\" \"--\" \"luci-auth\" \"context\" \"--\" \"/usr/bin/echo\"]\n\n[W2024-12-13T00:42:14.091989Z 1290756 0 encoding.go:226] prpc: responding with Unauthenticated error (HTTP 401): Authorization header is missing\nRPC failed permanently: rpc error: code \u003d Unauthenticated desc \u003d Authorization header is missing {\"host\":\"localhost:40567\", \"method\":\"UpdateInvocation\", \"service\":\"luci.resultsink.v1.Sink\"}\nWarning: failed to report converter exceptions.\nresult_adapter: open result file: open not-exists.txt: no such file or directory\n[I2024-12-13T00:42:14.094252Z 1290756 0 cmd_stream.go:488] rdb-stream: the test process terminated\n```\n\nfor command: `rdb stream -new -realm \"chromium:try\" -- ./result_adapter gtest -result-file not-exists.txt -artifact-directory ./ -- /usr/bin/echo`",
+      "parentUuid": "eb1a199d_a0bad92b",
+      "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bfcba7a_d17180f5",
         "filename": "go/src/infra/tools/result_adapter/baserun.go",
         "patchSetId": 5
