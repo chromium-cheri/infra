@@ -9,4 +9,8 @@ set -o pipefail
 
 PREFIX="$1"
 
-cp *.msi $PREFIX/virtio.msi
+7zr x virtio-win.iso "-o$PREFIX/tmp" -y
+cp $PREFIX/tmp/virtio-win-gt-x64.msi $PREFIX/virtio-win-gt-x64.msi
+cp $PREFIX/tmp/virtio-win-guest-tools.exe $PREFIX/virtio-win-guest-tools.exe
+rm -rf $PREFIX/tmp
+rm -f virtio-win.iso
