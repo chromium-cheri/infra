@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f08183_35db3466",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/fifo_windows.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-12-13T23:28:25Z",
+      "side": 1,
+      "message": "It\u0027s intend to call panic here, because we don\u0027t suppose the code run on Windows machines. (If we don\u0027t have this file, our build system will complain because the go code in infra/infra will be built both Linux and Windows)\n\nAnyway, I made a change to make the AI readability happy.",
+      "parentUuid": "21e178fd_4dd7d832",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "201f7b72d96fedeafc8ec30d974f4af360e15bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "668103b0_b395d882",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "201f7b72d96fedeafc8ec30d974f4af360e15bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "833274c0_be372849",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/filesystem.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-12-13T23:28:25Z",
+      "side": 1,
+      "message": "This is good catch!\n\nI guess it was there because I previously tried to make a request, but later I changed to just compose a URL string.",
+      "parentUuid": "668103b0_b395d882",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 3
+      },
       "revId": "201f7b72d96fedeafc8ec30d974f4af360e15bd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
