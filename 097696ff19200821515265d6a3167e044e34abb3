@@ -51,6 +51,24 @@
       "message": "try-job failed\n\niiuc vpython spec is required here: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/3pp/amd_rx_7600_drivers/.vpython3",
       "revId": "097696ff19200821515265d6a3167e044e34abb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "862f45fa_b29d99a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540127
+      },
+      "writtenOn": "2024-12-13T22:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64ba7ccf_ca63083a",
+      "revId": "097696ff19200821515265d6a3167e044e34abb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
