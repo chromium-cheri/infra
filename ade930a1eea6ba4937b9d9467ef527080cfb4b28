@@ -33,6 +33,24 @@
       "message": "Any test associated?",
       "revId": "ade930a1eea6ba4937b9d9467ef527080cfb4b28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c45291_377ecc00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3681646
+      },
+      "writtenOn": "2024-12-13T05:48:26Z",
+      "side": 1,
+      "message": "There are no tests for the helper files. I am looking into running some manual tests.",
+      "parentUuid": "7c85caa2_10f16f29",
+      "revId": "ade930a1eea6ba4937b9d9467ef527080cfb4b28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
