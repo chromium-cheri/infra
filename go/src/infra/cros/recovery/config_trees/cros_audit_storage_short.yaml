@@ -8,15 +8,11 @@ plans:
           conditions:
             - name: Is not cloudbot ('env_is_not_cloudbot') (RUN_ONCE)
             - name: CrosToolRunner is up ('ctr_is_up')
-          dependencies:
-            - name: Stop ADB-base (Allow to fail) ('ctr_stop_adb_container')
         - name: Start Servo-Nexus ('ctr_servo_nexus_start_container')
           conditions:
             - name: Is not cloudbot ('env_is_not_cloudbot') (RUN_ONCE)
             - name: Testbed has Servo ('dut_servo_host_present') (RUN_ONCE)
             - name: CrosToolRunner is up ('ctr_is_up')
-          dependencies:
-            - name: Stop Servo-Nexus (Allow to fail) ('ctr_servo_nexus_stop_container')
     - name: cros_audit
       criticalactions:
         - name: Device is pingable (simple) ('cros_ping') (ALWAYS_RUN) (time:'15s')
