@@ -220,6 +220,7 @@ func binaryName(name string, build int) string {
 
 // CreateContainerRequest creates container request from provided ctp filter.
 func CreateContainerRequest(requestedFilter *api.CTPFilter, build int) *api.ContainerRequest {
+	imagePath, _ := CreateImagePath(requestedFilter.GetContainerInfo().GetContainer())
 	return &api.ContainerRequest{
 		DynamicIdentifier: requestedFilter.GetContainerInfo().GetContainer().GetName(),
 		Container: &api.Template{
@@ -238,8 +239,9 @@ func CreateContainerRequest(requestedFilter *api.CTPFilter, build int) *api.Cont
 			},
 		},
 		// TODO (azrahman): figure this out (not being used right now).
-		ContainerImageKey: requestedFilter.GetContainerInfo().GetContainer().GetName(),
-		Network:           "host",
+		ContainerImageKey:  requestedFilter.GetContainerInfo().GetContainer().GetName(),
+		ContainerImagePath: imagePath,
+		Network:            "host",
 	}
 }
 
@@ -253,6 +255,7 @@ func needBackwardsCompatibility(build int) bool {
 // TODO (azrahman): Merge this into a generic container request creator that will
 // work for all containers.
 func CreateTTCPContainerRequest(requestedFilter *api.CTPFilter) *api.ContainerRequest {
+	imagePath, _ := CreateImagePath(requestedFilter.GetContainerInfo().GetContainer())
 	return &api.ContainerRequest{
 		DynamicIdentifier: requestedFilter.GetContainerInfo().GetContainer().GetName(),
 		Container: &api.Template{
@@ -274,8 +277,9 @@ func CreateTTCPContainerRequest(requestedFilter *api.CTPFilter) *api.ContainerRe
 			},
 		},
 		// TODO (azrahman): figure this out (not being used right now).
-		ContainerImageKey: requestedFilter.GetContainerInfo().GetContainer().GetName(),
-		Network:           "host",
+		ContainerImageKey:  requestedFilter.GetContainerInfo().GetContainer().GetName(),
+		ContainerImagePath: imagePath,
+		Network:            "host",
 	}
 }
 

@@ -114,6 +114,20 @@ func (cfg *CommandConfig) GetCommand(
 		}
 		cmd = common_commands.NewContainerCloseLogsCmd(exec)
 
+	case common_commands.ContainerManagerStartCmdType:
+		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
+		if err != nil {
+			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+		}
+		cmd = common_commands.NewContainerManagerStartCmd(exec)
+
+	case common_commands.ContainerManagerStopCmdType:
+		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
+		if err != nil {
+			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+		}
+		cmd = common_commands.NewContainerManagerStopCmd(exec)
+
 	default:
 		return nil, fmt.Errorf("Command type %s not supported in command configs!", cmdType)
 	}
