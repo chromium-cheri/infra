@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03abad49_5aad5ef9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-16T18:10:57Z",
+      "side": 1,
+      "message": "will this change work for androidOS?",
+      "revId": "927da3249b0545d7c02b847ec0c40659809ade89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59249c4c_d0e8199b",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
         "patchSetId": 7
