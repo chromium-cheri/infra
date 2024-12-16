@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a09f91_9d225e00",
+        "filename": "3pp/win_adk/install_win.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2024-12-16T15:01:51Z",
+      "side": 1,
+      "message": "Is there a better way to do this? It appears to work but I\u0027m open to changing it.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 151
+      },
+      "revId": "e405ed47d60bd916d6e1c6a74742ab0f3d028329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
