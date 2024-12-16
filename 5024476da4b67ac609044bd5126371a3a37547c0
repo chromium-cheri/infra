@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d428b186_0232eb63",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-16T18:20:13Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: Linter: stylecheck\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: stylecheck\n\nST1020: comment on exported function FilterBotBySkipHosts should be of the form \"FilterBotBySkipHosts ...\"",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 0
+      },
+      "revId": "5024476da4b67ac609044bd5126371a3a37547c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
