@@ -16,6 +16,24 @@
       "message": "Big suite LED: https://ci.chromium.org/ui/p/chromeos/builders/testplatform.shadow/cros_test_platform/b8730161887248556001/infra",
       "revId": "bd7e33bda11a94be780c54613cd4e262040ec548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dcb943b_843f141a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-12-16T23:41:31Z",
+      "side": 1,
+      "message": "New Big Suite LED: https://ci.chromium.org/ui/p/chromeos/builders/testplatform.shadow/cros_test_platform/b8728351551446281185/infra",
+      "parentUuid": "851cb96f_748e66c9",
+      "revId": "bd7e33bda11a94be780c54613cd4e262040ec548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
