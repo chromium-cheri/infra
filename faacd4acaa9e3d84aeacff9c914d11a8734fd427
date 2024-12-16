@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7494c6_908ae7f3",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-16T18:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eda9c24_d939bb99",
+      "range": {
+        "startLine": 27,
+        "startChar": 38,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "faacd4acaa9e3d84aeacff9c914d11a8734fd427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e08616e_640255b3",

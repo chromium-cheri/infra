@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d8d1616_dce8d05e",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-16T18:10:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "04ff057b_d63cf55a",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "revId": "cbac8d2449c54f9ee4379ac3b785a2e63223f678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd555408_0d43e460",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "Thanks, added a debug log. Please check [6..7](http://crrev/c/6000244/6..7)",
       "parentUuid": "bd555408_0d43e460",
+      "revId": "cbac8d2449c54f9ee4379ac3b785a2e63223f678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "367aca7e_971fa1ad",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-16T18:10:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0c9df5c2_9829ad29",
       "revId": "cbac8d2449c54f9ee4379ac3b785a2e63223f678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -165,6 +207,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e8a173_903e4736",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-16T18:10:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "657d6c7b_33049b61",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "cbac8d2449c54f9ee4379ac3b785a2e63223f678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ae7c351_04209c97",
@@ -214,6 +280,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b1fd080_791c408a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-16T18:10:33Z",
+      "side": 1,
+      "message": "the expected line should be `err \u003d errors.Annotate(err, interfaceTypeErrorMsg, cameraIndex).Err()` no `fmt.Sprintf` required to be used for errors",
+      "parentUuid": "17b94a2d_91e49afc",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "cbac8d2449c54f9ee4379ac3b785a2e63223f678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf38344a_da9ee70c",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
         "patchSetId": 6
@@ -249,6 +339,30 @@
       "side": 1,
       "message": "Thanks, I have fixed but how do I run them again? CQ Dry Run seems not working.",
       "parentUuid": "bf38344a_da9ee70c",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "cbac8d2449c54f9ee4379ac3b785a2e63223f678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec690472_adea6ef7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-16T18:10:33Z",
+      "side": 1,
+      "message": "same as above",
+      "parentUuid": "9141c0a9_ac1d3d66",
       "range": {
         "startLine": 55,
         "startChar": 0,
