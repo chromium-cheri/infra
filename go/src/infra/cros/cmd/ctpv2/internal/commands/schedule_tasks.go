@@ -11,10 +11,10 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
-	"sync"
 	"time"
 
 	"cloud.google.com/go/bigquery"
+	"golang.org/x/sync/semaphore"
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/protobuf/proto"
 
@@ -315,7 +315,7 @@ func (cmd *ScheduleTasksCmd) Execute(ctx context.Context) error {
 
 	// Todo: batch call
 	resultsChan := make(chan *data.TestResults)
-	wg := &sync.WaitGroup{}
+	// wg := &sync.WaitGroup{}
 
 	// b/377196624 - coolOffLimit defines number of test runners scheduled after which execution should stop for coolOffDuration time.
 	// this is to stop causing oom while multiple ScheduleAndMonitor goroutines are invoked
@@ -328,9 +328,50 @@ func (cmd *ScheduleTasksCmd) Execute(ctx context.Context) error {
 		return err
 	}
 	counter := 0
+
+	// ********** SEMAPHORE SET UP **********
+
+	// Determine and endtime for the suites based on the input requests
+	endTime := time.Time{}
+	if cmd.BuildsMap != nil {
+		for _, req := range cmd.BuildsMap {
+			if req == nil {
+				continue
+			}
+
+			endTime = time.Now().Add(req.SuiteInfo.GetSuiteRequest().MaximumDuration.AsDuration())
+		}
+	}
+
+	// If there is no given in the request then grant a day for a time out. This
+	// will  likely not get hit as the builder has a shorter timeout.
+	if endTime.IsZero() {
+		endTime = time.Now().Add(Day)
+	}
+
+	logging.Infof(ctx, "now is %s", time.Now().Local().String())
+	logging.Infof(ctx, "end time is %s", endTime.Local().String())
+
+	// Create a separate context for the semaphore so that we can force a
+	// timeout of the semaphore.
+	semCtx, cancel := context.WithDeadline(ctx, endTime)
+	defer cancel()
+
+	maxWorkers := int64(len(cmd.BuildsMap))
+	sem := semaphore.NewWeighted(maxWorkers)
+
+	// ********** SEMAPHORE SET UP **********
+
 	for k, v := range cmd.BuildsMap {
-		wg.Add(1)
-		go cmd.ScheduleAndMonitor(ctx, k, v, wg, resultsChan, 0, dmc, len(cmd.BuildsMap), bbClient)
+		err := sem.Acquire(semCtx, 1)
+		if err != nil {
+			return err
+		}
+
+		go func(sem *semaphore.Weighted) {
+			_ = cmd.ScheduleAndMonitor(semCtx, k, v, resultsChan, 0, dmc, len(cmd.BuildsMap), bbClient)
+			sem.Release(1)
+		}(sem)
 
 		counter++
 		if counter >= coolOffLimit {
@@ -341,10 +382,12 @@ func (cmd *ScheduleTasksCmd) Execute(ctx context.Context) error {
 		}
 	}
 
-	go func() {
-		wg.Wait()
-		close(resultsChan) // Close the channel when all workers are done
-	}()
+	// Acquire all workers, i.e. close the semaphore
+	if err := sem.Acquire(semCtx, maxWorkers); err != nil {
+		return err
+	}
+
+	close(resultsChan) // Close the channel when all workers are done
 
 	// Read results
 	for result := range resultsChan {
@@ -399,8 +442,7 @@ func (cmd *ScheduleTasksCmd) getATPShardFromCMDState(key string) *androidapi.Wor
 	return nil
 }
 
-func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key string, buildReq *data.BuildRequest, wg *sync.WaitGroup, resultsChan chan<- *data.TestResults, retryNum int, dmc *dm.Client, buildsMapLen int, bbClient buildbucketpb.BuildsClient) error {
-	defer wg.Done()
+func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key string, buildReq *data.BuildRequest, resultsChan chan<- *data.TestResults, retryNum int, dmc *dm.Client, buildsMapLen int, bbClient buildbucketpb.BuildsClient) error {
 	var err error
 
 	defer func(err error) {
@@ -600,6 +642,12 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 		// b/377196624 - ease memory execution by adding sleep of 10 secs, there can be several goroutines doing same execution at same time, which may lead to oom.
 		time.Sleep(5 * time.Second)
 
+		// If the context has been closed then exit early.
+		if err := ctx.Err(); err != nil {
+			err = fmt.Errorf("user configured maximum duration exceeded. Cancelling")
+			return setTopLevelError(ctx, step, result, resultsChan, err, attemptNode)
+		}
+
 		buildInfo, err := CheckBuildInfoIfBuildEnded(ctx, statusReq, bbClient)
 		if err != nil || buildInfo == nil {
 			// this means the build didn't end
@@ -768,8 +816,7 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 			if newBuildReq != nil && newBuildReq.ScheduleBuildRequest != nil {
 				logging.Infof(ctx, "total retry left after current retry: %d", buildReq.SuiteInfo.GetSuiteRequest().GetRetryCount()-int64(retryNum))
 				// Schedule retry
-				wg.Add(1)
-				go cmd.ScheduleAndMonitor(rootCtx, newBuildReq.Key, newBuildReq, wg, resultsChan, retryNum+1, dmc, buildsMapLen, bbClient)
+				go cmd.ScheduleAndMonitor(rootCtx, newBuildReq.Key, newBuildReq, resultsChan, retryNum+1, dmc, buildsMapLen, bbClient)
 			}
 		}
 
