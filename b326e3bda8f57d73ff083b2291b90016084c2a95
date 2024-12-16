@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d97ae286_7eb9fb40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-12-16T20:17:13Z",
+      "side": 1,
+      "message": "we should see how to get this build crash error on the step. will confuse the users.",
+      "revId": "b326e3bda8f57d73ff083b2291b90016084c2a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a42792c7_210ccd23",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
         "patchSetId": 1
