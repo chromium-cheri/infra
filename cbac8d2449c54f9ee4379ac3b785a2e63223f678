@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04ff057b_d63cf55a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-12-16T09:25:52Z",
+      "side": 1,
+      "message": "Thanks, this `CameraRunCmd` function is removed, so do these logs. Please check [6..7](http://crrev/c/6000244/6..7)",
+      "parentUuid": "a1983105_23ffa42a",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "revId": "cbac8d2449c54f9ee4379ac3b785a2e63223f678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd555408_0d43e460",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
         "patchSetId": 6
@@ -54,6 +78,24 @@
       "writtenOn": "2024-12-12T17:52:34Z",
       "side": 1,
       "message": "nits: print it to debug log to know about missing field.",
+      "revId": "cbac8d2449c54f9ee4379ac3b785a2e63223f678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9df5c2_9829ad29",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-12-16T09:25:52Z",
+      "side": 1,
+      "message": "Thanks, added a debug log. Please check [6..7](http://crrev/c/6000244/6..7)",
+      "parentUuid": "bd555408_0d43e460",
       "revId": "cbac8d2449c54f9ee4379ac3b785a2e63223f678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -101,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "657d6c7b_33049b61",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-12-16T09:25:52Z",
+      "side": 1,
+      "message": "Thanks, added a log when camera not detected. Please check [6..7](http://crrev/c/6000244/6..7)",
+      "parentUuid": "736b6cdb_41f18667",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "cbac8d2449c54f9ee4379ac3b785a2e63223f678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ae7c351_04209c97",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
         "patchSetId": 6
@@ -124,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17b94a2d_91e49afc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-12-16T09:25:52Z",
+      "side": 1,
+      "message": "Thanks, I have fixed but how do I run them again? CQ Dry Run seems not working.",
+      "parentUuid": "1ae7c351_04209c97",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "cbac8d2449c54f9ee4379ac3b785a2e63223f678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf38344a_da9ee70c",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
         "patchSetId": 6
@@ -135,6 +225,30 @@
       "writtenOn": "2024-12-12T17:52:34Z",
       "side": 1,
       "message": "Please fix this WARNING reported by golangci-lint: Linter: govet\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: govet\n\nprintf: non-constant format string in call to go.chromium.org/luci/common/errors.Annotate",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "cbac8d2449c54f9ee4379ac3b785a2e63223f678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9141c0a9_ac1d3d66",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-12-16T09:25:52Z",
+      "side": 1,
+      "message": "Thanks, I have fixed but how do I run them again? CQ Dry Run seems not working.",
+      "parentUuid": "bf38344a_da9ee70c",
       "range": {
         "startLine": 55,
         "startChar": 0,
