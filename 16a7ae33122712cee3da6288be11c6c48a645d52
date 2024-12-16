@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0715669a_c1bbfcda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-12-16T23:25:33Z",
+      "side": 1,
+      "message": "Thanks for clean up this! LGTM % a rename nit.",
+      "revId": "16a7ae33122712cee3da6288be11c6c48a645d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5727b985_9213c7f0",
+        "filename": "go/src/infra/cros/recovery/config/config_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-12-16T23:25:33Z",
+      "side": 1,
+      "message": "nit: rename this to `addCommonActions`?",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ce5a1fec_abd3530d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_dut.go",
+              "range": {
+                "startLine": 7,
+                "startChar": 0,
+                "endLine": 8,
+                "endChar": 0
+              },
+              "replacement": "func addCommonActions(actions map[string]*Action) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "16a7ae33122712cee3da6288be11c6c48a645d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
