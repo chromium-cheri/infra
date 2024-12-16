@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42792c7_210ccd23",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-12-16T20:16:04Z",
+      "side": 1,
+      "message": "nit: 24",
+      "range": {
+        "startLine": 55,
+        "startChar": 18,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e26ee230_93682305",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "\tDay            \u003d 24 * time.Hour\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b326e3bda8f57d73ff083b2291b90016084c2a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e622bc7_15354149",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-12-16T20:16:04Z",
+      "side": 1,
+      "message": "I think all requests in buildsMap will have the same suiteInfo so may be reading one would be enough instead of looping through it",
+      "range": {
+        "startLine": 336,
+        "startChar": 1,
+        "endLine": 342,
+        "endChar": 89
+      },
+      "revId": "b326e3bda8f57d73ff083b2291b90016084c2a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07fb485_c7c659d8",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-12-16T20:16:04Z",
+      "side": 1,
+      "message": "I don\u0027t think we need semaphore here as we are not trying to limit number of goroutines to access shared resources. Workgroup(with ctx created with deadline) should be good enough for the use-case we have.",
+      "range": {
+        "startLine": 361,
+        "startChar": 8,
+        "endLine": 361,
+        "endChar": 29
+      },
+      "revId": "b326e3bda8f57d73ff083b2291b90016084c2a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265b3ca3_cd0ab93d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-12-16T20:16:04Z",
+      "side": 1,
+      "message": "we want the result collection to happen after this so we shouldn\u0027t return error here. can definitely log though.",
+      "range": {
+        "startLine": 385,
+        "startChar": 1,
+        "endLine": 388,
+        "endChar": 2
+      },
+      "revId": "b326e3bda8f57d73ff083b2291b90016084c2a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
