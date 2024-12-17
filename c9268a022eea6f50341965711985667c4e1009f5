@@ -64,6 +64,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e67974d_875ccb01",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/lab_qual_services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2024-12-17T00:30:35Z",
+      "side": 1,
+      "message": "Okay, I will make a change. As the type of `Suite` and `TestArgs` are string, I change a little bit here. Can you help me to take a look at it to see if this is what you want?",
+      "parentUuid": "7e4d097b_3d0c08df",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 7
+      },
+      "revId": "c9268a022eea6f50341965711985667c4e1009f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "725c9527_d2ddead7",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/lab_qual_services.go",
         "patchSetId": 5
@@ -75,6 +99,30 @@
       "writtenOn": "2024-12-16T13:06:02Z",
       "side": 1,
       "message": "Insted of `Harness`, add `TagIncludes: []string{\"group:labqual_stable\"},`",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "c9268a022eea6f50341965711985667c4e1009f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "505d3a59_efcb5f9d",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/lab_qual_services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2024-12-17T00:30:35Z",
+      "side": 1,
+      "message": "Okay, I will make a change.",
+      "parentUuid": "725c9527_d2ddead7",
       "range": {
         "startLine": 38,
         "startChar": 2,
