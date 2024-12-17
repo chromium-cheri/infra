@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f761a0f_75d38c77",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-12-17T11:45:43Z",
+      "side": 1,
+      "message": "just curious if there is any specific reason to go with a separate rpc instead of having it as part of ListDevices?\nHaving it separately means that we would fetch and filter devices on the backend side twice with every filter change, but at the same time, decoulping these requests might bring other advantages in the future, like client side caching etc. Not sure exactly what we will need so I\u0027m fine with this approach and we can react when we know more",
+      "revId": "92aa86be3ff81c6ab75c20a5c30ba4cfc5337b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
