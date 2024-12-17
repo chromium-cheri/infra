@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b48d0c8_238fc313",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-17T20:07:23Z",
+      "side": 1,
+      "message": "This doesn\u0027t really tell me what changed",
+      "revId": "88116e3fd228538e901f6cedb66c4f62a25d7cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f50a86e_50eb4988",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-17T20:07:23Z",
+      "side": 1,
+      "message": "Can you move these functions in a separate CL or patchset so I can more easily see what changed (and anything else you can do to keep the change small)? This is a lot of code to absorb",
+      "revId": "88116e3fd228538e901f6cedb66c4f62a25d7cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
