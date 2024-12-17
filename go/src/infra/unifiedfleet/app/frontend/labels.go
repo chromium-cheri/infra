@@ -18,6 +18,7 @@ import (
 	"infra/cros/dutstate"
 	"infra/libs/fleet/device/attacheddevice"
 	"infra/libs/fleet/device/dut"
+	"infra/libs/fleet/device/schedulingunit"
 	"infra/libs/skylab/inventory/swarming"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
@@ -78,7 +79,15 @@ func getChromeBrowserLabels(ctx context.Context, hostname string) (rsp *ufsAPI.G
 func getChromeOSLabels(ctx context.Context, hostname string) (rsp *ufsAPI.GetDeviceLabelsResponse, err error) {
 	lse, err := controller.GetMachineLSE(ctx, hostname)
 	if err != nil {
-		return nil, fmt.Errrof("getChromeOSLabels: SchdulingUnits not implemented")
+		// Try to query and return SchedulingUnit if failed to fetch lse
+		su, err := controller.GetSchedulingUnit(ctx, hostname)
+		if err != nil {
+			return nil, grpcStatus.Error(codes.NotFound, "no valid device found")
+		}
+		if su == nil {
+			return nil, fmt.Errorf("failed to get scheduling unit for %s", hostname)
+		}
+		return getSchedulingUnitLabels(ctx, su)
 	}
 
 	// Get data based on device type
@@ -122,6 +131,52 @@ func getBrowserLabelsResponse(hostname, state, zone string) *ufsAPI.GetDeviceLab
 			},
 		},
 	}
+}
+
+func getSchedulingUnitLabels(ctx context.Context, su *ufspb.SchedulingUnit) (*ufsAPI.GetDeviceLabelsResponse, error) {
+	dims, err := getSchedulingUnitSwarmingDimensions(ctx, su)
+	if err != nil {
+		return nil, err
+	}
+	deviceLabels := convertSwarmingDimensionsToDeviceLabels(dims)
+	deviceLabels.Hostname = su.GetName()
+	// botstate labels from library
+	dutstate := schedulingunit.GetSchedulingUnitBotState(su)
+	for k, v := range dutstate {
+		deviceLabels.Labels[k] = &ufsAPI.LabelValues{Value: v}
+	}
+	return &ufsAPI.GetDeviceLabelsResponse{DeviceLabels: deviceLabels}, nil
+}
+
+func getSchedulingUnitSwarmingDimensions(ctx context.Context, su *ufspb.SchedulingUnit) (*swarming.Dimensions, error) {
+	var dutsDims []swarming.Dimensions
+	var botDimensions swarming.Dimensions
+	for _, hostname := range su.GetMachineLSEs() {
+		lse, err := controller.GetMachineLSE(ctx, hostname)
+		if err != nil {
+			return nil, err
+		}
+
+		// Get data based on device type
+		if lse.GetChromeosMachineLse() != nil {
+			device, err := controller.GetChromeOSDeviceData(ctx, "", hostname)
+			if err != nil {
+				return nil, errors.Annotate(err, "getSchedulingUnitSwarmingDimensions: failed to get chromeos device data").Err()
+			}
+			botDimensions = *getChromeOSBotSwarmingDimensions(ctx, device)
+		} else if lse.GetAttachedDeviceLse() != nil {
+			device, err := controller.GetAttachedDeviceData(ctx, lse)
+			if err != nil {
+				return nil, errors.Annotate(err, "getSchedulingUnitSwarmingDimensions: failed to get attached device data").Err()
+			}
+			botDimensions = *getAttachedDeviceSwarmingDimensions(ctx, device)
+		} else {
+			return nil, fmt.Errorf("getSchedulingUnitSwarmingDimensions: SchedulingUnit %s MachineLSE %s not recognized", su.GetName(), hostname)
+		}
+		dutsDims = append(dutsDims, botDimensions)
+	}
+	dims := swarming.Dimensions(schedulingunit.GetSchedulingUnitDimensions(su, dutsDims))
+	return &dims, nil
 }
 
 func getChromeOSBotLabels(ctx context.Context, deviceData *ufspb.ChromeOSDeviceData) *ufsAPI.GetDeviceLabelsResponse {
