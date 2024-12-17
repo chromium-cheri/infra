@@ -57,6 +57,30 @@
       ],
       "revId": "16a7ae33122712cee3da6288be11c6c48a645d52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1665481e_71710939",
+        "filename": "go/src/infra/cros/recovery/config/config_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-17T01:36:18Z",
+      "side": 1,
+      "message": "that is only actions to update state. are you ok if i will name it as `addDUTStates`?",
+      "parentUuid": "5727b985_9213c7f0",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "16a7ae33122712cee3da6288be11c6c48a645d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
