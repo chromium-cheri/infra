@@ -105,6 +105,30 @@
       },
       "revId": "16a7ae33122712cee3da6288be11c6c48a645d52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0012b1a7_b8ce7da6",
+        "filename": "go/src/infra/cros/recovery/config/config_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-17T02:12:32Z",
+      "side": 1,
+      "message": "renamed to `addStateActions`. please review.",
+      "parentUuid": "c2814335_9bb0ab98",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "16a7ae33122712cee3da6288be11c6c48a645d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
