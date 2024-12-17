@@ -46,6 +46,30 @@
       },
       "revId": "e405ed47d60bd916d6e1c6a74742ab0f3d028329",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f28688_09c8d041",
+        "filename": "3pp/win_adk/install_win.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-12-17T09:19:54Z",
+      "side": 1,
+      "message": "This is actually a combination of problems. pkgbuild tightly controls what\u0027s available in the environmen and installer implicitly requires SYSTEMDRIVE (its error log is not helpful at all). Also installer writes error log into Setup_*_Failed.txt instead of printing out causing me confused.\n\nSo powershell works because it sets its own environment variables, which unfortunately adds another layer of confusion.\n\nBTW I assume the the content should be extracted into ${PREFIX}, not \"extracted\". Feel free to change the CL if I\u0027m wrong.",
+      "parentUuid": "be11e53e_d2c3c921",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 151
+      },
+      "revId": "e405ed47d60bd916d6e1c6a74742ab0f3d028329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
