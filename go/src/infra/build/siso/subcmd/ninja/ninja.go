@@ -1820,7 +1820,7 @@ type dataSource struct {
 func (c *ninjaCmdRun) initDataSource(ctx context.Context, credential cred.Cred) (dataSource, error) {
 	layeredCache := build.NewLayeredCache()
 	if c.localCacheEnable {
-		cache, err := build.NewLocalCache(c.cacheDir)
+		cache, err := build.NewLocalCache(ctx, c.cacheDir)
 		if err != nil {
 			clog.Warningf(ctx, "failed to create local cache - no local cache enabled: %v", err)
 		} else {
