@@ -16,6 +16,23 @@
       "message": "+bryner for pkgbuild change. (I should update the owners file 😐)",
       "revId": "c22e681d4d01f87bb63c3d04eed2b87db502d5ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f276996_c273f0e4",
+        "filename": "3pp/win_adk/install_win.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2024-12-17T16:53:03Z",
+      "side": 1,
+      "message": "My concern with running it this way is if you do Windows will fork this process and run it in the background and this script will continue on. Meanwhile it should be downloading all the components for ADK but I don\u0027t know how the build will be aware of that. I\u0027m assuming the build will think it\u0027s done and start the finish, meanwhile the components are still downloading and may not all get packed up into CIPD correctly.",
+      "revId": "c22e681d4d01f87bb63c3d04eed2b87db502d5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
