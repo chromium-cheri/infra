@@ -40,6 +40,30 @@
       ],
       "revId": "b0cf165df65161962161d84029a13810f42b3c79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f918f6a5_2f9d3b1d",
+        "filename": "go/src/infra/fleetconsole/integrationtest/integration_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-12-17T02:01:32Z",
+      "side": 1,
+      "message": "Fixed: https://chromium-review.googlesource.com/c/infra/infra/+/6098824",
+      "parentUuid": "6ed1208b_344235da",
+      "range": {
+        "startLine": 37,
+        "startChar": 35,
+        "endLine": 37,
+        "endChar": 55
+      },
+      "revId": "b0cf165df65161962161d84029a13810f42b3c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
