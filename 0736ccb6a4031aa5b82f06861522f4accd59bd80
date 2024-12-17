@@ -16,6 +16,24 @@
       "message": "Removing `netbsd-armv6l` seems to have broken `cipd selfupdate-roll` (see http://b/383199467) because the CIPD package is no longer being published for that platform, but `selfupdate-roll` expects the CIPD client package to be published all platforms into eternity.",
       "revId": "0736ccb6a4031aa5b82f06861522f4accd59bd80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4191906f_c0864f95",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-17T22:35:44Z",
+      "side": 0,
+      "message": "Ack. I\u0027ll reply on the bug.",
+      "parentUuid": "a6b2abbb_83283b79",
+      "revId": "0736ccb6a4031aa5b82f06861522f4accd59bd80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
