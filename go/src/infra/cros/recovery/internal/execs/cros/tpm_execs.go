@@ -32,7 +32,10 @@ func matchDevTPMKernelVersionExec(ctx context.Context, info *execs.ExecInfo) err
 // incorrect tpm_fwver may fail due to firmware rollback protection.
 func matchDevTPMFirmwareVersionExec(ctx context.Context, info *execs.ExecInfo) error {
 	err := cros.MatchCrossystemValueToExpectation(ctx, info.DefaultRunner(), "tpm_fwver", "0x00010001")
-	return errors.Annotate(err, "match dev tpm firmware version").Err()
+	if err != nil {
+		return errors.Annotate(err, "match dev tpm firmware version").Err()
+	}
+	return nil
 }
 
 // isTPMPresentExec confirms that the given DUT's TPM is present.
