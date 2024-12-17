@@ -302,6 +302,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce8410d_1887679e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-12-17T09:27:30Z",
+      "side": 1,
+      "message": "Thanks I checked the source of Annotate seems that there is `Sprintf inside. Fixed in [7..8](http://crrev/c/6000244/7..8)",
+      "parentUuid": "7b1fd080_791c408a",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "cbac8d2449c54f9ee4379ac3b785a2e63223f678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf38344a_da9ee70c",
@@ -363,6 +387,30 @@
       "side": 1,
       "message": "same as above",
       "parentUuid": "9141c0a9_ac1d3d66",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "cbac8d2449c54f9ee4379ac3b785a2e63223f678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae51899_b4e3b7ea",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-12-17T09:27:30Z",
+      "side": 1,
+      "message": "Thanks I checked the source of Annotate seems that there is `Sprintf inside. Fixed in [7..8](http://crrev/c/6000244/7..8)",
+      "parentUuid": "ec690472_adea6ef7",
       "range": {
         "startLine": 55,
         "startChar": 0,
