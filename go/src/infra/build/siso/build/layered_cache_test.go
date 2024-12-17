@@ -35,7 +35,7 @@ func TestLayeredCache(t *testing.T) {
 	ctx := context.Background()
 	cache := NewLayeredCache()
 
-	first, err := NewLocalCache(t.TempDir())
+	first, err := NewLocalCache(ctx, t.TempDir())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -47,7 +47,7 @@ func TestLayeredCache(t *testing.T) {
 	}
 	cache.AddLayer(first)
 
-	second, err := NewLocalCache(t.TempDir())
+	second, err := NewLocalCache(ctx, t.TempDir())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -110,13 +110,13 @@ func TestWriteThroughCache(t *testing.T) {
 	ctx := context.Background()
 	cache := NewLayeredCache()
 
-	first, err := NewLocalCache(t.TempDir())
+	first, err := NewLocalCache(ctx, t.TempDir())
 	if err != nil {
 		t.Fatal(err)
 	}
 	cache.AddLayer(first)
 
-	second, err := NewLocalCache(t.TempDir())
+	second, err := NewLocalCache(ctx, t.TempDir())
 	if err != nil {
 		t.Fatal(err)
 	}
