@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda463b8_ed4a2a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-17T02:21:34Z",
+      "side": 1,
+      "message": "removed wrong changes and also chekc for board/model as that is already validated by UFS and shivas.",
+      "revId": "ed8a6f36b6241e5ef40b44dadf8122585220167d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
