@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a00f74b6_ba5d5aee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2024-12-17T00:48:11Z",
+      "side": 1,
+      "message": "OK, there is one more issue with the timestamp format. The timestamp in goland is printing 9 digits of fractional precision of seconds. But bigquery timestamp only support 6 when parsing the timestamp.",
+      "parentUuid": "6f4d6f7d_f9442604",
+      "revId": "95c5b87082b3f8aa999e83f63a0b64bda62d7cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bfcba7a_d17180f5",
         "filename": "go/src/infra/tools/result_adapter/baserun.go",
         "patchSetId": 5
