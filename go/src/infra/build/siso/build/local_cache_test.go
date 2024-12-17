@@ -6,15 +6,20 @@ package build
 
 import (
 	"context"
+	"path/filepath"
 	"testing"
+	"time"
 
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
 	"google.golang.org/protobuf/proto"
+
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/clock/testclock"
 )
 
 func TestActionResultCache(t *testing.T) {
 	ctx := context.Background()
-	cache, err := NewLocalCache(t.TempDir())
+	cache, err := NewLocalCache(ctx, t.TempDir())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -34,5 +39,56 @@ func TestActionResultCache(t *testing.T) {
 	got, err := cache.GetActionResult(ctx, digest)
 	if err != nil || !proto.Equal(got, want) {
 		t.Errorf("cache.GetActionResult(%v) = %v, %v; want %v, nil", digest, got, err, want)
+	}
+}
+
+func TestGarbageCollector(t *testing.T) {
+	ctx := context.Background()
+	ctx = clock.Set(ctx, testclock.New(time.Date(2024, time.January, 1, 0, 0, 0, 0, time.UTC)))
+	d := filepath.Join(t.TempDir(), "cache")
+	cache, err := NewLocalCache(ctx, d)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if cache.needsGarbageCollection(time.Hour * 23) {
+		t.Errorf("cache.NeedsGarbageCollection(23 hours) = true; want false")
+	}
+
+	oneDayLaterCtx := clock.Set(ctx, testclock.New(time.Date(2024, time.January, 2, 0, 0, 0, 0, time.UTC)))
+	oneDayLater, err := NewLocalCache(oneDayLaterCtx, d)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// It shouldn't need garbage collection since the cache doesn't yet exist on
+	// disk.
+	if oneDayLater.needsGarbageCollection(time.Hour * 23) {
+		t.Errorf("oneDayLater.NeedsGarbageCollection(23 hours) = true; want false")
+	}
+
+	digest := makeDigest("newly added")
+	if err := cache.SetContent(ctx, digest, "foo", []byte("foo")); err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := cache.GetContent(ctx, digest, "foo"); err != nil {
+		t.Fatal(err)
+	}
+
+	if !oneDayLater.needsGarbageCollection(time.Hour * 23) {
+		t.Errorf("oneDayLater.NeedsGarbageCollection(23 hours) = false; want true")
+	}
+
+	// Nothing should happen.
+	oneDayLater.garbageCollect(oneDayLaterCtx, time.Hour*25)
+	if !cache.HasContent(ctx, digest) {
+		t.Errorf("cache.HasContent() should return false after successful GC")
+	}
+
+	// Now they're expired since we garbage collect with a lower TTL
+	oneDayLater.garbageCollect(oneDayLaterCtx, time.Hour*23)
+	if cache.HasContent(ctx, digest) {
+		t.Errorf("cache.HasContent() should return false after successful GC")
 	}
 }

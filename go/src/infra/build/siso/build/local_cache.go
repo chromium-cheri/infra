@@ -13,12 +13,16 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strconv"
+	"time"
 
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
 	"golang.org/x/sync/singleflight"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
+
+	"go.chromium.org/luci/common/clock"
 
 	"infra/build/siso/o11y/clog"
 	"infra/build/siso/o11y/iometrics"
@@ -32,16 +36,21 @@ type LocalCache struct {
 
 	singleflight singleflight.Group
 	m            *iometrics.IOMetrics
+	timestamp    time.Time
 }
 
+const localCacheTTL = time.Hour * 24 * 7
+
 // NewLocalCache returns new local cache.
-func NewLocalCache(dir string) (*LocalCache, error) {
+func NewLocalCache(ctx context.Context, dir string) (*LocalCache, error) {
 	if dir == "" {
 		return nil, errors.New("local cache is not configured")
 	}
 	return &LocalCache{
 		dir: dir,
 		m:   iometrics.New("local-cache"),
+		// Use the same timestamp throughout the build. Makes things simpler.
+		timestamp: clock.Now(ctx),
 	}, nil
 }
 
@@ -81,6 +90,10 @@ func (c *LocalCache) GetActionResult(ctx context.Context, d digest.Digest) (*rpb
 	err = proto.Unmarshal(b, result)
 	if err != nil {
 		return nil, fmt.Errorf("failed to unmarshal %s: %w", fname, err)
+	}
+
+	if err := os.Chtimes(fname, c.timestamp, c.timestamp); err != nil {
+		clog.Warningf(ctx, "Failed to update ctime for %s: %v", fname, err)
 	}
 	return result, nil
 }
@@ -144,6 +157,11 @@ func (c *LocalCache) GetContent(ctx context.Context, d digest.Digest, _ string) 
 	buf, err := io.ReadAll(gr)
 	// TODO(b/274060507): local cache metric: iometrics uses compressed size or uncompressed size?
 	c.m.ReadDone(len(buf), err)
+	if err == nil {
+		if err := os.Chtimes(cname, c.timestamp, c.timestamp); err != nil {
+			clog.Warningf(ctx, "Failed to update ctime for %s: %v", cname, err)
+		}
+	}
 	return buf, err
 }
 
@@ -194,6 +212,69 @@ func (c *LocalCache) HasContent(ctx context.Context, d digest.Digest) bool {
 	_, err := os.Stat(cname)
 	c.m.OpsDone(err)
 	return err == nil
+}
+
+func garbageCollect(ctx context.Context, dir string, threshold time.Time) {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		clog.Warningf(ctx, "Failed to read %s: %v", dir, err)
+		return
+	}
+
+	for _, entry := range entries {
+		path := filepath.Join(dir, entry.Name())
+		if entry.IsDir() {
+			garbageCollect(ctx, path, threshold)
+		} else {
+			// There's no OS-independent way to use atime, so we just use ctime and
+			// ensure that when we read a file we also update the ctime.
+			info, err := os.Stat(path)
+			if err != nil {
+				clog.Warningf(ctx, "Failed to stat file %s: %v", path, err)
+				continue
+			}
+			if info.ModTime().Before(threshold) {
+				if err := os.Remove(filepath.Join(dir, entry.Name())); err != nil {
+					clog.Warningf(ctx, "Failed to delete %s: %v", filepath.Join(dir, entry.Name()), err)
+				}
+			}
+		}
+	}
+}
+
+func (c *LocalCache) needsGarbageCollection(ttl time.Duration) bool {
+	if c == nil {
+		return false
+	}
+	bytes, err := os.ReadFile(filepath.Join(c.dir, "lastgc"))
+	if err != nil {
+		if _, err := os.Stat(c.dir); os.IsNotExist(err) {
+			return false
+		}
+		return true
+	}
+	lastgc, err := strconv.ParseInt(string(bytes), 10, 64)
+	return err != nil || c.timestamp.UnixNano()-lastgc >= ttl.Nanoseconds()
+}
+
+func (c *LocalCache) garbageCollect(ctx context.Context, ttl time.Duration) {
+	if c == nil {
+		return
+	}
+	// God this is gross. time.Sub only takes in times, and time.Add only takes
+	// in durations.
+	threshold := c.timestamp.Add(-ttl)
+	garbageCollect(ctx, filepath.Join(c.dir, "contents"), threshold)
+	garbageCollect(ctx, filepath.Join(c.dir, "actions"), threshold)
+	if err := os.WriteFile(filepath.Join(c.dir, "lastgc"), []byte(fmt.Sprint(c.timestamp.UnixNano())), 0755); err != nil {
+		clog.Warningf(ctx, "Failed to record last garbage collection event: %v", err)
+	}
+}
+
+func (c *LocalCache) GarbageCollectIfRequired(ctx context.Context) {
+	if c.needsGarbageCollection(localCacheTTL) {
+		c.garbageCollect(ctx, localCacheTTL)
+	}
 }
 
 // Source returns digest source for fname identified by the digest.
