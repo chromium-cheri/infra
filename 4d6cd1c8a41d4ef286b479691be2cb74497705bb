@@ -33,6 +33,24 @@
       "message": "why do we delete this file?",
       "revId": "4d6cd1c8a41d4ef286b479691be2cb74497705bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf7ddf1_7e9f6534",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/tpm_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2024-12-17T18:43:10Z",
+      "side": 1,
+      "message": "Is it deleted or removed from the CL? I want to remove from this CL",
+      "parentUuid": "d886e3c9_02a820bd",
+      "revId": "4d6cd1c8a41d4ef286b479691be2cb74497705bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
