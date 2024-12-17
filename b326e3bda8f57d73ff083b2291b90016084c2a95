@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c5aee0_5d5d8e53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-12-17T18:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d97ae286_7eb9fb40",
+      "revId": "b326e3bda8f57d73ff083b2291b90016084c2a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a42792c7_210ccd23",
@@ -59,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "908282d1_84b88a49",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-12-17T18:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a42792c7_210ccd23",
+      "range": {
+        "startLine": 55,
+        "startChar": 18,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "b326e3bda8f57d73ff083b2291b90016084c2a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e622bc7_15354149",
@@ -72,6 +114,30 @@
       "writtenOn": "2024-12-16T20:16:04Z",
       "side": 1,
       "message": "I think all requests in buildsMap will have the same suiteInfo so may be reading one would be enough instead of looping through it",
+      "range": {
+        "startLine": 336,
+        "startChar": 1,
+        "endLine": 342,
+        "endChar": 89
+      },
+      "revId": "b326e3bda8f57d73ff083b2291b90016084c2a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "984d5f53_0fd3bcdf",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-12-17T18:27:51Z",
+      "side": 1,
+      "message": "Done. added a break statement to exit out of the builds map after the first one.",
+      "parentUuid": "3e622bc7_15354149",
       "range": {
         "startLine": 336,
         "startChar": 1,
@@ -105,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae2e417_ddfed68f",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-12-17T18:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e07fb485_c7c659d8",
+      "range": {
+        "startLine": 361,
+        "startChar": 8,
+        "endLine": 361,
+        "endChar": 29
+      },
+      "revId": "b326e3bda8f57d73ff083b2291b90016084c2a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "265b3ca3_cd0ab93d",
@@ -118,6 +208,30 @@
       "writtenOn": "2024-12-16T20:16:04Z",
       "side": 1,
       "message": "we want the result collection to happen after this so we shouldn\u0027t return error here. can definitely log though.",
+      "range": {
+        "startLine": 385,
+        "startChar": 1,
+        "endLine": 388,
+        "endChar": 2
+      },
+      "revId": "b326e3bda8f57d73ff083b2291b90016084c2a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "703d306e_206af556",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2024-12-17T18:27:51Z",
+      "side": 1,
+      "message": "Done. Removed semaphore so longer an issue.",
+      "parentUuid": "265b3ca3_cd0ab93d",
       "range": {
         "startLine": 385,
         "startChar": 1,
