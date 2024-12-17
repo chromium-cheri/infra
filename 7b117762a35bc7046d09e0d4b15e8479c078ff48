@@ -16,6 +16,24 @@
       "message": "Bryce, PTAL, I had to update the patches. Also, do you know if it\u0027s expected that `clang-cl` is not present on the 3pp Win ARM64 bot?\n\nGreg, FYI.",
       "revId": "7b117762a35bc7046d09e0d4b15e8479c078ff48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eef6f03_caf219bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116066
+      },
+      "writtenOn": "2024-12-17T19:07:54Z",
+      "side": 1,
+      "message": "It looks like the requirement for clang-cl on arm64 Windows was added in 24.03.",
+      "parentUuid": "1637d818_b3310c75",
+      "revId": "7b117762a35bc7046d09e0d4b15e8479c078ff48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
