@@ -64,6 +64,30 @@
       },
       "revId": "6b41a230ecdd6bf65da684812b0e930edb1d16e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe97006_c3f3b3e0",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/lab_qual_services.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-12-17T07:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58b77df3_675f48e6",
+      "range": {
+        "startLine": 32,
+        "startChar": 17,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "6b41a230ecdd6bf65da684812b0e930edb1d16e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
