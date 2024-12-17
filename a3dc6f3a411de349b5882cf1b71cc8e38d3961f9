@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a47e6411_1575602d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/tpm_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-17T17:55:01Z",
+      "side": 1,
+      "message": "Annotate has logic inside that annotate only if error is not nil, otherwizse retunr nil\n\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/5db0dc5ebfd4/common/errors/annotate.go#605",
+      "revId": "a3dc6f3a411de349b5882cf1b71cc8e38d3961f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
