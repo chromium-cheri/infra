@@ -1,0 +1,145 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf293ab4_692982d3",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-12-17T09:53:16Z",
+      "side": 1,
+      "message": "nit: RBE?",
+      "range": {
+        "startLine": 91,
+        "startChar": 36,
+        "endLine": 91,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9e1c7d8b_eb2293f1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/local_cache.go",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "\t// Don\u0027t cache failing actions, as RBE won\u0027t either.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e94a2f603849030ab9d8be961798487e66940e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77773f93_3ad2d6f0",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-12-17T09:53:16Z",
+      "side": 1,
+      "message": "Why not checking the existing cache as `SetContent` does?\n\n```\n\t_, err :\u003d os.Stat(fname)\n\tc.m.OpsDone(err)\n\tif err \u003d\u003d nil {\n\t\treturn nil\n\t}\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "df5215c8_f6d26966",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/local_cache.go",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "\t_, err \u003d os.Stat(fname)\n\tc.m.OpsDone(err)\n\tif err \u003d\u003d nil {\n\t\treturn nil\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e94a2f603849030ab9d8be961798487e66940e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e3f915_7b6e3c6e",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-12-17T09:53:16Z",
+      "side": 1,
+      "message": "Pleae add `c.m.OpsDone(err)` other places.",
+      "fixSuggestions": [
+        {
+          "fixId": "f0a19b76_e6d4c020",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/local_cache.go",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tc.m.OpsDone(err)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/local_cache.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tc.m.OpsDone(err)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/local_cache.go",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tc.m.OpsDone(err)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/local_cache.go",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "\t\tc.m.OpsDone(nil)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e94a2f603849030ab9d8be961798487e66940e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
