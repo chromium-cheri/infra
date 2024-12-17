@@ -13,6 +13,7 @@ import (
 	"io"
 	"log"
 	"math"
+	"math/rand"
 	"os"
 	"slices"
 	"sort"
@@ -33,13 +34,17 @@ import (
 
 type analyzeCommandRun struct {
 	subcommands.CommandRunBase
-	authOpt                 *auth.Options
-	ev                      eval.Eval
-	builder                 string
-	osStr                   string
-	similarityJSONFile      string
-	debugMode               bool
-	testSelectionPerCluster int
+	authOpt                    *auth.Options
+	ev                         eval.Eval
+	builder                    string
+	osStr                      string
+	similarityJSONFile         string
+	debugMode                  bool
+	testSelectionPerCluster    int
+	refinedMode                bool
+	favoriteTestsJSONFile      string
+	testSelectionEnagedCluster int
+	testSelectionRestCluster   int
 }
 
 type debugEntry struct {
@@ -56,7 +61,7 @@ type variantEntry struct {
 
 func cmdAnalyze(authOpt *auth.Options) *subcommands.Command {
 	return &subcommands.Command{
-		UsageLine: `analyze -rejections <path> -durations <path> -builder <name> -os <os_string> [-similarity_json <path>]`,
+		UsageLine: `analyze -rejections <path> -durations <path> [-builder <name>] [-os <os_string>] -similarity_json <path> [-refined] [-favorite_json <path>]`,
 		ShortDesc: `Prints the expected recall and savings on the test mapping CQ run`,
 		LongDesc: text.Doc(`
 			This process uses a provided JSON file containing test cluster data to determine which tests to run during a CQ (Commit Queue) run, aiming to increase efficiency and resource savings.
@@ -65,64 +70,21 @@ func cmdAnalyze(authOpt *auth.Options) *subcommands.Command {
 		`),
 		CommandRun: func() subcommands.CommandRun {
 			r := &analyzeCommandRun{authOpt: authOpt}
-			r.Flags.StringVar(&r.builder, "builder", "", "(optional)Builder running the testSuite to exclude from tests")
-			r.Flags.StringVar(&r.osStr, "os", "", "(optional)The os sub string value such as Ubuntu for linux, Win for windows, Mac for MacOS, etc.")
-			r.Flags.StringVar(&r.similarityJSONFile, "similarity_json", "", "(required)A json file containing similarity between test case ids, such as {test_id_1: [test_id_2]}")
-			r.Flags.IntVar(&r.testSelectionPerCluster, "test_per_cluster", 1, "(optional)The count of tests to be selected to run per cluster.")
-			r.Flags.BoolVar(&r.debugMode, "debug_mode", false, "(optional)A flag to indicate whether to have debug output.")
+			r.Flags.StringVar(&r.builder, "builder", "", "(Optional)Builder running the testSuite to exclude from tests")
+			r.Flags.BoolVar(&r.debugMode, "debug_mode", false, "(Optional)A flag to indicate whether to have debug output.")
+			r.Flags.StringVar(&r.favoriteTestsJSONFile, "favorite_json", "", "(Optional)A json file containing depot filepath and its favorite tests.")
+			r.Flags.StringVar(&r.osStr, "os", "", "(Optional)The os sub string value such as Ubuntu for linux, Win for windows, Mac for MacOS, etc.")
+			r.Flags.BoolVar(&r.refinedMode, "refined", false, "(Optional)A flag to indicate whether to run on random algorithm or refined algorithm.")
+			r.Flags.StringVar(&r.similarityJSONFile, "similarity_json", "", "(Required)A json file containing similarity between test case ids, such as {test_id_1: [test_id_2]}")
+			r.Flags.IntVar(&r.testSelectionPerCluster, "test_per_cluster", 1, "(Optional)The count of tests to be selected to run per cluster.")
+			r.Flags.IntVar(&r.testSelectionEnagedCluster, "test_per_engaged_cluster", 3, "(Optional)The count of tests to be selected to run per engaged cluster.")
+			r.Flags.IntVar(&r.testSelectionRestCluster, "test_per_rest_cluster", 5, "(Optional)The count of tests to be selected to run per rest cluster.")
 			r.ev.LogProgressInterval = 1000
 			if err := r.ev.RegisterFlags(&r.Flags); err != nil {
 				logging.Warningf(context.Background(), "RegisterFlags() return: %s", err.Error())
 			}
 			return r
 		},
-	}
-}
-
-// Stores a debugEntry into entries list.
-func logDebugEntry(m *sync.RWMutex, tv *evalpb.TestVariant, reason int, suite string, entries map[string][]debugEntry, changedFiles []*evalpb.SourceFile) {
-	m.Lock()
-	defer m.Unlock()
-	d, ok := entries[tv.FileName]
-	if !ok {
-		d = make([]debugEntry, 0)
-	}
-	e := new(debugEntry)
-	// Stop using tv.FileName as that is the test source file.
-	files := []string{}
-	for _, f := range changedFiles {
-		files = append(files, f.Path)
-	}
-	slices.Sort(files)
-	ck := signatureFromSourceFiles(changedFiles)
-	e.filePath = strings.Join(files[:], ",")
-	e.optimizedReason = reason
-	e.testSuites = suite
-	e.testIds = tv.Id
-	entries[ck] = append(d, *e)
-}
-
-// Validates input command line flags.
-func (r *analyzeCommandRun) validateFlags() error {
-	if err := r.ev.ValidateFlags(); err != nil {
-		return err
-	}
-	switch {
-	case r.similarityJSONFile == "":
-		return errors.New("-similarity_json is required.")
-	case r.testSelectionPerCluster < 1:
-		return errors.New("-test_per_cluster could not be less than 1.")
-	default:
-		return nil
-	}
-}
-
-func addValuesToMap(data map[string]map[string]bool, key string, values []string) {
-	if _, ok := data[key]; !ok {
-		data[key] = map[string]bool{}
-	}
-	for _, value := range values {
-		data[key][value] = true
 	}
 }
 
@@ -136,6 +98,7 @@ func (r *analyzeCommandRun) Run(a subcommands.Application, args []string, env su
 
 	fileDebuggingEntries := make(map[string][]debugEntry)
 	testClusterMapping := make(map[string]map[string]bool)
+	fileFavoriteTestsMapping := make(map[string][]string)
 	var mu = &sync.RWMutex{}
 	var err error
 	if r.similarityJSONFile != "" {
@@ -145,21 +108,129 @@ func (r *analyzeCommandRun) Run(a subcommands.Application, args []string, env su
 			return 1
 		}
 		for key, values := range testSimilarityMappingTemp {
-			addValuesToMap(testClusterMapping, key, values)
+			if _, ok := testClusterMapping[key]; !ok {
+				testClusterMapping[key] = map[string]bool{}
+			}
+			for _, value := range values {
+				testClusterMapping[key][value] = true
+			}
 		}
 	}
-	variantHashDisallowedTests := sync.Map{}
+	// Debugging only
+	distinctTests := make(map[string]bool)
+	if r.favoriteTestsJSONFile != "" {
+		fileFavoriteTestsMappingTemp, err := loadFromJSONFile(r.favoriteTestsJSONFile)
+		if err != nil {
+			logging.Infof(ctx, err.Error())
+			return 1
+		}
+		for key, values := range fileFavoriteTestsMappingTemp {
+			fileFavoriteTestsMapping[key] = values
+			for _, v := range values {
+				distinctTests[v] = true
+			}
+		}
+	}
+	logging.Infof(ctx, "Size of favorite_tests: %d", len(fileFavoriteTestsMapping))
+	logging.Infof(ctx, "Number of distinct tests: %d", len(distinctTests))
+	// Build a {cluster_id: test_ids} table
+	testClusterIDsMapping := clusterTests(testClusterMapping)
 	unchangedVariantCount := 0
 	changedVariantCount := 0
-	// Build testClusterIdMapping from testClusterMapping
 	res, err := r.ev.Run(ctx, func(ctx context.Context, in eval.Input, out *eval.Output) error {
+		// Build allowedTests and skippedTests.
 		optimizedReason := -1
+		affectedBuilder := r.builder
+		skippedTests := make(map[string]bool)
+		allowedTests := make(map[string]bool)
+		cqTests := make(map[string]bool)
+		for _, tv := range in.TestVariants {
+			cqTests[tv.Id] = true
+		}
+		if r.refinedMode {
+			// Refined algorithm to select allowedTests and skippedTests.
+			//
+			// Generate a list of allowedTests via a FER formula:
+			//   F for favorite tests from joining the table with in.ChangedFiles,
+			//   E for tests from engaged clusters,
+			//   R for tests from rest clusters.
+			// allowedTests = F + E + R.
+
+			// For F tests: retrieve from changed files join fileFavoriteTestsMapping.
+			allowedTests = testsFromChangedFiles(in.ChangedFiles, fileFavoriteTestsMapping)
+			engagedClusters := make(map[string]bool)
+			restClusters := make(map[string]bool)
+			allClusters := make(map[string]bool)
+			for id, tests := range testClusterIDsMapping {
+				allClusters[id] = true
+
+				for t := range tests {
+					if _, ok := allowedTests[t]; ok {
+						// Mark the cluster as engaged cluster
+						engagedClusters[id] = true
+						break
+					}
+				}
+			}
+			restClusters = diffMap(allClusters, engagedClusters)
+			for id := range engagedClusters {
+				// For E tests: retrieve from engaged clusters.
+				tests := testClusterIDsMapping[id]
+				base := intersectMaps(tests, cqTests)
+				testPerCluster := r.testSelectionEnagedCluster
+				if testPerCluster > len(base) {
+					testPerCluster = len(base)
+				}
+				selected := randomSelectFromMap(base, testPerCluster)
+				extendMapFromList(allowedTests, selected)
+				for t := range tests {
+					if _, ok := allowedTests[t]; !ok {
+						skippedTests[t] = true
+					}
+				}
+			}
+			for id := range restClusters {
+				// For R tests: retrieve from other clusters.
+				tests := testClusterIDsMapping[id]
+				base := intersectMaps(tests, cqTests)
+				testPerCluster := r.testSelectionRestCluster
+				if testPerCluster > len(base) {
+					testPerCluster = len(base)
+				}
+				selected := randomSelectFromMap(base, testPerCluster)
+				extendMapFromList(allowedTests, selected)
+				for t := range tests {
+					if _, ok := allowedTests[t]; !ok {
+						skippedTests[t] = true
+					}
+				}
+			}
+		} else {
+			// Random algorithms to select allowedTests and skippedTests.
+			for _, tests := range testClusterIDsMapping {
+				base := intersectMaps(tests, cqTests)
+				testPerCluster := r.testSelectionPerCluster
+				if testPerCluster > len(base) {
+					testPerCluster = len(base)
+				}
+				selected := randomSelectFromMap(base, testPerCluster)
+				extendMapFromList(allowedTests, selected)
+				for t := range tests {
+					if _, ok := allowedTests[t]; !ok {
+						skippedTests[t] = true
+					}
+				}
+			}
+		}
+		if r.debugMode {
+			logging.Infof(ctx, "The number of tests in allowedTests: %d\n", len(allowedTests))
+			logging.Infof(ctx, "The number of tests in skippedTests: %d\n", len(skippedTests))
+		}
 
 		for i, tv := range in.TestVariants {
 			variantBuilderSuite := getBuilderSuiteString(tv.Variant)
 			osString := getOsString(tv.Variant)
-			affectedBuilder := r.builder
-			inSignature := signatureFromSourceFiles(in.ChangedFiles)
+
 			if !strings.Contains(variantBuilderSuite, affectedBuilder) || !strings.Contains(osString, r.osStr) {
 				if !strings.Contains(variantBuilderSuite, affectedBuilder) {
 					optimizedReason = -3
@@ -173,37 +244,11 @@ func (r *analyzeCommandRun) Run(a subcommands.Application, args []string, env su
 				continue
 			}
 
-			if _, ok := variantHashDisallowedTests.Load(inSignature); !ok {
-				// If this inSignature was never saw before, create a variantEntry for this inSignature entry
-				entry := variantEntry{}
-				entry.candidates = &sync.Map{}
-				entry.lock = &sync.RWMutex{}
-				variantHashDisallowedTests.Store(inSignature, entry)
-			}
-			testToBeTrimmedTemp, _ := variantHashDisallowedTests.Load(inSignature)
-			disallowedTestList := testToBeTrimmedTemp.(variantEntry)
-			// If this test_id is already in testToBeTrimmed, skip this test run.
-			disallowedTestList.lock.RLock()
-			if _, ok := disallowedTestList.candidates.Load(tv.Id); ok {
+			if _, ok := skippedTests[tv.Id]; ok {
 				out.TestVariantAffectedness[i] = rts.Affectedness{Distance: math.Inf(1)}
 				optimizedReason = 0
 				logDebugEntry(mu, tv, optimizedReason, variantBuilderSuite, fileDebuggingEntries, in.ChangedFiles)
-				disallowedTestList.lock.RUnlock()
 				continue
-			}
-			disallowedTestList.lock.RUnlock()
-			// If this test id has an entry in testSimilarityMapping, disallow its buddies.
-			if _, ok := testClusterMapping[tv.Id]; ok {
-				countToDisallow := len(testClusterMapping[tv.Id]) - r.testSelectionPerCluster
-				for testID := range testClusterMapping[tv.Id] {
-					if countToDisallow <= 0 {
-						break
-					}
-					disallowedTestList.lock.Lock()
-					disallowedTestList.candidates.Store(testID, true)
-					disallowedTestList.lock.Unlock()
-					countToDisallow -= 1
-				}
 			}
 			out.TestVariantAffectedness[i] = rts.Affectedness{Distance: 0}
 			unchangedVariantCount += 1
@@ -241,12 +286,147 @@ func (r *analyzeCommandRun) Run(a subcommands.Application, args []string, env su
 				}
 			}
 		}
-		variantHashDisallowedTests.Range(func(key, value any) bool {
-			fmt.Println("Signature:", key, "Tests to remove:", value)
-			return true // Continue iteration
-		})
 	}
 	return 0
+}
+
+// Stores a debugEntry into entries list.
+func logDebugEntry(m *sync.RWMutex, tv *evalpb.TestVariant, reason int, suite string, entries map[string][]debugEntry, changedFiles []*evalpb.SourceFile) {
+	m.Lock()
+	defer m.Unlock()
+	d, ok := entries[tv.FileName]
+	if !ok {
+		d = make([]debugEntry, 0)
+	}
+	e := new(debugEntry)
+	// Stop using tv.FileName as that is the test source file.
+	files := []string{}
+	for _, f := range changedFiles {
+		files = append(files, f.Path)
+	}
+	slices.Sort(files)
+	ck := signatureFromSourceFiles(changedFiles)
+	e.filePath = strings.Join(files[:], ",")
+	e.optimizedReason = reason
+	e.testSuites = suite
+	e.testIds = tv.Id
+	entries[ck] = append(d, *e)
+}
+
+// Validates input command line flags.
+func (r *analyzeCommandRun) validateFlags() error {
+	if err := r.ev.ValidateFlags(); err != nil {
+		return err
+	}
+	switch {
+	case r.similarityJSONFile == "":
+		return errors.New("-similarity_json is required.")
+	case r.testSelectionPerCluster < 1:
+		return errors.New("-test_per_cluster could not be less than 1.")
+	case r.refinedMode && r.favoriteTestsJSONFile == "":
+		return errors.New("-favorite_json is required when -refined is specified.")
+	default:
+		return nil
+	}
+}
+
+// Builds a cluster sequence of {cluster_id : [test_id]} from input dict.
+func clusterTests(input map[string]map[string]bool) map[string]map[string]bool {
+	clusters := make(map[string]map[string]bool)
+	clusterID := 0
+	// Input is {test_id_1 : {test_id_2: true, test_id_3: true}}
+	// Output is {cluster_id_1: {test_id_1: true, test_id_2: true, test_id_3: true}}
+	for key, values := range input {
+		found := false
+
+		for _, cluster := range clusters {
+			if _, ok := cluster[key]; ok {
+				extendMap(cluster, map[string]bool{key: true})
+				extendMap(cluster, values)
+				found = true
+			}
+		}
+		if !found {
+			c := make(map[string]bool)
+			extendMap(c, map[string]bool{key: true})
+			extendMap(c, values)
+			clusters[fmt.Sprint(clusterID)] = c
+			clusterID += 1
+		}
+	}
+	return clusters
+}
+
+// Randomly selects n entries from input.
+func randomSelectFromMap(input map[string]bool, n int) []string {
+	if n <= 0 || n > len(input) {
+		return nil // Handle invalid input
+	}
+
+	keys := make([]string, 0, len(input))
+	for k := range input {
+		keys = append(keys, k)
+	}
+
+	rand.Shuffle(len(keys), func(i, j int) { keys[i], keys[j] = keys[j], keys[i] })
+
+	return keys[:n]
+}
+
+// Generates a map that is the output of source - target.
+func diffMap(source map[string]bool, target map[string]bool) map[string]bool {
+	results := make(map[string]bool)
+	for k, v := range source {
+		if _, ok := target[k]; !ok {
+			results[k] = v
+		}
+	}
+	return results
+}
+
+// Generates a map that is the interact between map1 and map2.
+func intersectMaps(map1, map2 map[string]bool) map[string]bool {
+	intersection := make(map[string]bool)
+
+	for key := range map1 {
+		if _, ok := map2[key]; ok {
+			intersection[key] = true
+		}
+	}
+
+	return intersection
+}
+
+// Extends src into dest.
+func extendMap(dest map[string]bool, src map[string]bool) {
+	for k := range src {
+		dest[k] = true
+	}
+}
+
+// Extends src into dest.
+func extendMapFromList(dest map[string]bool, src []string) {
+	for _, k := range src {
+		dest[k] = true
+	}
+}
+
+// Returns a dict of tests from changedFiles
+func testsFromChangedFiles(sourceFiles []*evalpb.SourceFile, lookup map[string][]string) map[string]bool {
+	candidates := make(map[string]bool)
+	var paths []string
+	for _, f := range sourceFiles {
+		paths = append(paths, f.Path)
+	}
+	for _, p := range paths {
+		if _, ok := lookup[p]; ok {
+			for _, k := range lookup[p] {
+				candidates[k] = true
+			}
+		}
+	}
+	return candidates
+
 }
 
 // Uses a list of path from sourceFiles to generate a SHA256 hash.
