@@ -50,6 +50,30 @@
       ],
       "revId": "92ec634791ff3ce768e9bcd85cb59145f9fb7fe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1098254_e76558a0",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2024-12-17T07:53:58Z",
+      "side": 1,
+      "message": "Okay, I will change the comments.",
+      "parentUuid": "d6274aef_6a92d9c0",
+      "range": {
+        "startLine": 143,
+        "startChar": 5,
+        "endLine": 143,
+        "endChar": 66
+      },
+      "revId": "92ec634791ff3ce768e9bcd85cb59145f9fb7fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
