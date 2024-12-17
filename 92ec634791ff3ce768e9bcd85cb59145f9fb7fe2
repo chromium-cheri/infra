@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6274aef_6a92d9c0",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2024-12-17T07:36:48Z",
+      "side": 1,
+      "message": "If the milestones are in the partner bucket - they are staged.",
+      "range": {
+        "startLine": 143,
+        "startChar": 5,
+        "endLine": 143,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "afda26b6_29a1cd1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": "\t\t// If the milestones are in the partner bucket - they are staged.\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+              "range": {
+                "startLine": 266,
+                "startChar": 0,
+                "endLine": 267,
+                "endChar": 0
+              },
+              "replacement": "\t\t// If the builds are in the partner bucket - they are staged.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "92ec634791ff3ce768e9bcd85cb59145f9fb7fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
