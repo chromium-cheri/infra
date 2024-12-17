@@ -16,6 +16,24 @@
       "message": "I specifically used the diff mode in the golangci-lint invocation, so it shouldn\u0027t pick up existing lint errors.\n\nBut LGTM anyway since the stuff that\u0027s fixable is generally the stuff you want to require.",
       "revId": "f1a9ce10cfe1a00b255d0fe58f4525bc7540ca64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94eda4ae_e7059699",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-12-17T06:36:31Z",
+      "side": 1,
+      "message": "Yeah, but it broke CQ somehow.",
+      "parentUuid": "0be73dad_de826ccd",
+      "revId": "f1a9ce10cfe1a00b255d0fe58f4525bc7540ca64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
