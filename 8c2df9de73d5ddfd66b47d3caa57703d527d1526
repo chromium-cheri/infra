@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4c34e6_d870aa29",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-18T00:31:49Z",
+      "side": 1,
+      "message": "please add docs and specify that method for fleet console prototype and should not used by anythong else.",
+      "range": {
+        "startLine": 448,
+        "startChar": 1,
+        "endLine": 450,
+        "endChar": 33
+      },
+      "revId": "8c2df9de73d5ddfd66b47d3caa57703d527d1526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b421722d_80eae5fd",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2634,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-18T00:31:49Z",
+      "side": 1,
+      "message": "wonder if we want to create a separate method for that instead of mixing it in simple list request as i think responses expecetd to be different.",
+      "range": {
+        "startLine": 2632,
+        "startChar": 2,
+        "endLine": 2634,
+        "endChar": 21
+      },
+      "revId": "8c2df9de73d5ddfd66b47d3caa57703d527d1526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
