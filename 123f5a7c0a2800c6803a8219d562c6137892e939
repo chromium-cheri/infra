@@ -16,6 +16,24 @@
       "message": "can i also ask to try to push the change to pros when we merge it?",
       "revId": "123f5a7c0a2800c6803a8219d562c6137892e939",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1c0278_f8725cc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2024-12-18T16:54:13Z",
+      "side": 1,
+      "message": "Prod rollouts are quite limited coming up to the freeze. Please check in with Derek as TSE\u0027s current oncall to see if your circumstances are pressing enough for a release.",
+      "parentUuid": "234acd63_543f9c63",
+      "revId": "123f5a7c0a2800c6803a8219d562c6137892e939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
