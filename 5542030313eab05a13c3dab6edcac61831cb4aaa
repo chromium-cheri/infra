@@ -104,6 +104,24 @@
       "parentUuid": "74f6abbd_25b8a858",
       "revId": "5542030313eab05a13c3dab6edcac61831cb4aaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "998edf83_f601b371",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-18T21:59:00Z",
+      "side": 1,
+      "message": "I mean literally the word \"map\" in these function names changed to \"set\" since the map is being treated as an implementation of a set. Then you don\u0027t have to think about the map when reading extendSet. More of a suggestion, lgtm either way",
+      "parentUuid": "acbe470a_23ebc664",
+      "revId": "5542030313eab05a13c3dab6edcac61831cb4aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
