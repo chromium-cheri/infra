@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc684cbd_ab2553b0",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2024-12-18T21:15:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7e0ccc1_4e0bb5ec",
+      "revId": "5542030313eab05a13c3dab6edcac61831cb4aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ca0abca_cc003b70",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "917043f7_957cc984",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2024-12-18T21:15:57Z",
+      "side": 1,
+      "message": "good catch. I forget to add that back. that was in the follow up cl",
+      "parentUuid": "1ca0abca_cc003b70",
+      "revId": "5542030313eab05a13c3dab6edcac61831cb4aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74f6abbd_25b8a858",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-12-18T19:04:22Z",
       "side": 1,
       "message": "I think it would really help with readability if map were changed to set (and like mentioned before, the bool turned into an empty struct). I keep reading these and wondering how a map could be extended with a list and remembering this is functionally a set",
+      "revId": "5542030313eab05a13c3dab6edcac61831cb4aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acbe470a_23ebc664",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2024-12-18T21:15:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74f6abbd_25b8a858",
       "revId": "5542030313eab05a13c3dab6edcac61831cb4aaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
