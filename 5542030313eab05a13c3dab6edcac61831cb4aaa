@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e0ccc1_4e0bb5ec",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-18T19:04:22Z",
+      "side": 1,
+      "message": "nit: A set being constructed from a dict with a bool type allows for 2 ways of removing an object from the set (removing it from the collection or setting it to false) which is more error prone. If you make this a struct{} instead, the test can either be in the set or not. It also saves a little memory and makes the intention of the structure clear",
+      "revId": "5542030313eab05a13c3dab6edcac61831cb4aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ca0abca_cc003b70",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-18T19:04:22Z",
+      "side": 1,
+      "message": "cqTests doesn\u0027t look like it\u0027s ever populated, what should it be doing?",
+      "revId": "5542030313eab05a13c3dab6edcac61831cb4aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f6abbd_25b8a858",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-12-18T19:04:22Z",
+      "side": 1,
+      "message": "I think it would really help with readability if map were changed to set (and like mentioned before, the bool turned into an empty struct). I keep reading these and wondering how a map could be extended with a list and remembering this is functionally a set",
+      "revId": "5542030313eab05a13c3dab6edcac61831cb4aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
