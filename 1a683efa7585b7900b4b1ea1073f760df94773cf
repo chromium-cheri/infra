@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef4a3af_95696e94",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-12-18T00:07:21Z",
+      "side": 1,
+      "message": "Maybe reword this?\n\"Skips HWID check to verify on the re-run\"",
+      "range": {
+        "startLine": 409,
+        "startChar": 7,
+        "endLine": 409,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4cbd961f_5356600f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 409,
+                "startChar": 0,
+                "endLine": 410,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Skips HWID check to verify on the re-run.\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1a683efa7585b7900b4b1ea1073f760df94773cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
