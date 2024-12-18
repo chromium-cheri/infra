@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78eb6454_3baf9ed4",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-18T01:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf293ab4_692982d3",
+      "range": {
+        "startLine": 91,
+        "startChar": 36,
+        "endLine": 91,
+        "endChar": 44
+      },
+      "revId": "e94a2f603849030ab9d8be961798487e66940e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77773f93_3ad2d6f0",
@@ -73,6 +97,24 @@
           ]
         }
       ],
+      "revId": "e94a2f603849030ab9d8be961798487e66940e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10175ae7_b0708a7b",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-18T01:56:47Z",
+      "side": 1,
+      "message": "You may find yourself generating a file that alrueady exists, so you can call SetContent on a digest that already exists. A perfect example is if I add a comment to a file. In that case, we need to rerun the action, we regenerate the output file, but it happens to be the same so we can skip it.\n\nHowever, the same doesn\u0027t apply for actions, because the digest for an action is always known *before* actually calculating the action. If we find that it already exists in the cache, then we should have just used it when running the action.",
+      "parentUuid": "77773f93_3ad2d6f0",
       "revId": "e94a2f603849030ab9d8be961798487e66940e06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +180,24 @@
           ]
         }
       ],
+      "revId": "e94a2f603849030ab9d8be961798487e66940e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2983d392_387829aa",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-18T01:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5e3f915_7b6e3c6e",
       "revId": "e94a2f603849030ab9d8be961798487e66940e06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
