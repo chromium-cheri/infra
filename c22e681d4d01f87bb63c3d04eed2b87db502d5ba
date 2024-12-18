@@ -87,6 +87,24 @@
       "parentUuid": "5681c1db_e3704143",
       "revId": "c22e681d4d01f87bb63c3d04eed2b87db502d5ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d552302_fb656eb8",
+        "filename": "3pp/win_adk/install_win.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-12-18T02:55:52Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/6096564\n\nSorry about the chaos I brought into the situation :(",
+      "parentUuid": "6007f578_54589536",
+      "revId": "c22e681d4d01f87bb63c3d04eed2b87db502d5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

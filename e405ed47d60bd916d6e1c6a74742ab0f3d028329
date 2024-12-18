@@ -94,6 +94,30 @@
       },
       "revId": "e405ed47d60bd916d6e1c6a74742ab0f3d028329",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f27e554d_cd16a6d1",
+        "filename": "3pp/win_adk/install_win.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-12-18T02:55:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b73db001_6a03017f",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 151
+      },
+      "revId": "e405ed47d60bd916d6e1c6a74742ab0f3d028329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
