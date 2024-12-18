@@ -52,6 +52,24 @@
       "parentUuid": "1e0fcd2c_f954cffc",
       "revId": "92aa86be3ff81c6ab75c20a5c30ba4cfc5337b36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85063b0f_72e97e29",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-12-18T18:27:28Z",
+      "side": 1,
+      "message": "SGTM, agreed that we can eaisly change this later - I\u0027m happy to keep this as is for now, and we can adjust as we have more certainty.",
+      "parentUuid": "e25f6c55_4a4e8a18",
+      "revId": "92aa86be3ff81c6ab75c20a5c30ba4cfc5337b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
