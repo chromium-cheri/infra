@@ -34,6 +34,24 @@
       "parentUuid": "3f761a0f_75d38c77",
       "revId": "92aa86be3ff81c6ab75c20a5c30ba4cfc5337b36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e25f6c55_4a4e8a18",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-12-18T09:30:16Z",
+      "side": 1,
+      "message": "My logic is that whether we want to keep the two calls separate or not depends on the final implementation and that is not yet set in stone.\nI went for two separate calls because, if we want to change our aproach in the future, deprecating CountDevices and adding data to ListDevices seems easier than removing data from ListDevices.\n\nIf we are committed to the in memory filtering and counting and we are sure that combining the data will not result in performance problems I\u0027m happy to change this and add all the info to ListDevices LMK.",
+      "parentUuid": "1e0fcd2c_f954cffc",
+      "revId": "92aa86be3ff81c6ab75c20a5c30ba4cfc5337b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
