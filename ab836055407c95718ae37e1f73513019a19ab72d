@@ -105,6 +105,24 @@
       "parentUuid": "7e83229d_784e47b6",
       "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "701f6a9a_d5290f48",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-18T00:21:27Z",
+      "side": 1,
+      "message": "I don\u0027t think you can make individual lints warnings instead of errors.\n\nBut I think that in order to submit this CLl without making @ukai unhappy, let\u0027s just make all lints non-blocking for now. I *definitely* want to revisit this later, but it\u0027s a significant improvement over the current state for now.",
+      "parentUuid": "a45e06a0_49708a2c",
+      "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
