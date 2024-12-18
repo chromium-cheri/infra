@@ -20,6 +20,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa0eaf95_c2284c91",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-12-18T06:07:00Z",
+      "side": 1,
+      "message": "Why not use b.cache.GetActionResult()?",
+      "range": {
+        "startLine": 1178,
+        "startChar": 0,
+        "endLine": 1185,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "24e67076_058aaf34",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/builder.go",
+              "range": {
+                "startLine": 1178,
+                "startChar": 0,
+                "endLine": 1183,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d b.cache.GetActionResult(ctx, cmd); err \u003d\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/builder.go",
+              "range": {
+                "startLine": 1191,
+                "startChar": 0,
+                "endLine": 1193,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err :\u003d b.cache.SetActionResult(ctx, cmd, ar); err !\u003d nil {\n\t\t\tclog.Warningf(ctx, \"Unable to write action result for digest %v: %v\", cmd.Digest, err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e49bf261b436afb54eb0cf92f1432bd9cabb764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7a8cc3f_3dbdf38e",
         "filename": "go/src/infra/build/siso/build/siso",
         "patchSetId": 3
