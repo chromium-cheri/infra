@@ -71,6 +71,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73147311_1e425825",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-12-18T06:33:50Z",
+      "side": 1,
+      "message": "This is a local execution semaphore, which has a limited capcity (\u003d number of CPUs).\nSo, the cache check should be done before this semaphore.\n\nAlso, checking remote cache should be done inside `b.cacheSema.Do()` like remote execution.\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/build/siso/build/exec_remote.go;l\u003d107;drc\u003d92e1f330c78947341494510dc3ecfa360aac3b49\n\n\n```\n# Check local exec cache.\nerr :\u003d b.cacheSema.Do(ctx, func(ctx context.Context) error) {\n  ...\n  err :\u003d b.cache.GetActionResult(ctx, step.cmd)\n  ...\n}\nif err \u003d\u003d nil {\n  # Cache hit\n  return nil\n}\n# Run local exec\n```\n\nYou may want to add the cache check logic at `runLocal` in `run_cmd.go` to be aligned with `runRemote`. \nNote that `execLocal` is called from `runRemote` for local fallback etc.\nSo, you need to replace all `execLocal` calls with `runLocal` to utilize local caches at all places, I think.",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 15
+      },
+      "revId": "0e49bf261b436afb54eb0cf92f1432bd9cabb764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7a8cc3f_3dbdf38e",
         "filename": "go/src/infra/build/siso/build/siso",
         "patchSetId": 3
