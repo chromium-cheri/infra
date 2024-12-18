@@ -122,6 +122,24 @@
       "parentUuid": "acbe470a_23ebc664",
       "revId": "5542030313eab05a13c3dab6edcac61831cb4aaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cdf9fc2_332696bd",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2024-12-18T22:04:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "998edf83_f601b371",
+      "revId": "5542030313eab05a13c3dab6edcac61831cb4aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
