@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11627225_ca815204",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-12-18T19:20:46Z",
+      "side": 0,
+      "message": "why are you removing this? is it bcz your local isn\u0027t synced to ToT?",
+      "range": {
+        "startLine": 38,
+        "startChar": 79,
+        "endLine": 38,
+        "endChar": 124
+      },
+      "revId": "98aefafbf872ced99280f23c1580c3961d8cf027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
