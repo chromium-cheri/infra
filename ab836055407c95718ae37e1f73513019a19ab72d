@@ -141,6 +141,24 @@
       "parentUuid": "701f6a9a_d5290f48",
       "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91df3a7d_2d381dff",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-18T04:05:34Z",
+      "side": 1,
+      "message": "Those sound like great suggestions, but I think we should wait until @ukai comes back to decide on this.",
+      "parentUuid": "d9d76372_4784af60",
+      "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
