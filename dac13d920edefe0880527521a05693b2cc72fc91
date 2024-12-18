@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f20cdeb_5f2b150b",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-12-18T05:35:05Z",
+      "side": 1,
+      "message": "It won\u0027t happen that failure results are returned at higher layer (\u003d remote cache).\nBut, this checks makes sense in general.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 67
+      },
+      "revId": "dac13d920edefe0880527521a05693b2cc72fc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
