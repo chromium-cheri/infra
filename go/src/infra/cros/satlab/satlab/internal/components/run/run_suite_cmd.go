@@ -80,6 +80,7 @@ func (c *run) innerRun(a subcommands.Application, positionalArgs []string, env s
 		TagExcludes:      c.tagExcludes,
 		TestNameIncludes: c.testNameIncludes,
 		TestNameExcludes: c.testNameExcludes,
+		MaxInShard:       c.maxInShard,
 	}
 	buildLink, err := r.TriggerRun(ctx)
 	fmt.Printf("\n-- BUILD LINK --\n%s\n\n", buildLink)
