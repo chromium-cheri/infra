@@ -16,6 +16,23 @@
       "message": "Pleaes add a bug number here.",
       "revId": "0e49bf261b436afb54eb0cf92f1432bd9cabb764",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a8cc3f_3dbdf38e",
+        "filename": "go/src/infra/build/siso/build/siso",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-12-18T05:41:03Z",
+      "side": 1,
+      "message": "Hmm, this file was added unexpectedly.",
+      "revId": "0e49bf261b436afb54eb0cf92f1432bd9cabb764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
