@@ -123,6 +123,24 @@
       "parentUuid": "a45e06a0_49708a2c",
       "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d76372_4784af60",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-12-18T04:03:48Z",
+      "side": 1,
+      "message": "In order to make other useful checks errors, the following configs can be useful?\n\nThis config disables only the wrapping error check.\n```\n❯ git diff ../../.golangci.yml\ndiff --git a/go/src/infra/.golangci.yml b/go/src/infra/.golangci.yml\nindex f7b6798a63..22f0715382 100644\n--- a/go/src/infra/.golangci.yml\n+++ b/go/src/infra/.golangci.yml\n@@ -26,6 +26,10 @@ linters-settings:\n     # If `true`, make the section order the same as the order of `sections`.\n     # Default: false\n     custom-order: true\n+  errorlint:\n+    # Wrapping error check is not always useful.\n+    # https://go.dev/blog/go1.13-errors#whether-to-wrap\n+    errorf: false\n```\n\nThis config changes the severity of `errorlint` to warning. \n(I\u0027m not 100% sure about what \"severity\" means, though.)\n\n```\ndiff --git a/go/src/infra/.golangci.yml b/go/src/infra/.golangci.yml\nindex f7b6798a63..a003f275aa 100644\n--- a/go/src/infra/.golangci.yml\n+++ b/go/src/infra/.golangci.yml\n@@ -45,3 +52,10 @@ issues:\n\n   # Maximum count of issues with the same text. Set to 0 to disable. Default is 3.\n   max-same-issues: 0\n+\n+severity:\n+  default-severity: error\n+  rules:\n+    - linters:\n+        - errorlint\n+      severity: warning\n```",
+      "parentUuid": "701f6a9a_d5290f48",
+      "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
