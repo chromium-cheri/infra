@@ -22,6 +22,30 @@
       },
       "revId": "98aefafbf872ced99280f23c1580c3961d8cf027",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd70ab5_a02545fe",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-18T19:57:38Z",
+      "side": 0,
+      "message": "The client is synced.\n\nThis is not needed anymore, it was added in my earlier [CL](https://chromium-review.googlesource.com/c/infra/infra/+/6049836) to derive the gcs buckets but it is now going to be injected into the dynamic deps.",
+      "parentUuid": "11627225_ca815204",
+      "range": {
+        "startLine": 38,
+        "startChar": 79,
+        "endLine": 38,
+        "endChar": 124
+      },
+      "revId": "98aefafbf872ced99280f23c1580c3961d8cf027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

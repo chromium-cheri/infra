@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4364849e_de1e6508",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/executions/hw_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-18T19:57:38Z",
+      "side": 1,
+      "message": "These are temp, will be removed shortly as part of this [CL](https://chromium-review.googlesource.com/c/infra/infra/+/6079085) (which needs to be updated after this merge) as the TODO suggests.",
+      "parentUuid": "c5415afd_daf3a222",
+      "range": {
+        "startLine": 421,
+        "startChar": 79,
+        "endLine": 421,
+        "endChar": 104
+      },
+      "revId": "e6befc94f996ba148c669dbe4d88c4e6d980459c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bf4ca7f_941acdb3",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-12-18T19:20:46Z",
       "side": 1,
       "message": "this was added before and not part of this CL I blv?",
+      "range": {
+        "startLine": 724,
+        "startChar": 2,
+        "endLine": 724,
+        "endChar": 36
+      },
+      "revId": "e6befc94f996ba148c669dbe4d88c4e6d980459c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e773ede_59e53633",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-12-18T19:57:38Z",
+      "side": 1,
+      "message": "It is added new in this CL.\n\nLooking at the current ToT, it is not included:\n\nhttps://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go;l\u003d721",
+      "parentUuid": "0bf4ca7f_941acdb3",
       "range": {
         "startLine": 724,
         "startChar": 2,
