@@ -120,6 +120,24 @@
       "message": "That\u0027s not the vote I meant to leave.",
       "revId": "ccff7e4b80b40eeababfb64315a21b800866ef56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5e617c_ae0deb2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-12-19T21:35:38Z",
+      "side": 1,
+      "message": "Code-Review+1 (aka LGTM), but I can\u0027t leave the vote right now (likely due to change for b/379193065).",
+      "parentUuid": "efe64c14_4a177204",
+      "revId": "ccff7e4b80b40eeababfb64315a21b800866ef56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
