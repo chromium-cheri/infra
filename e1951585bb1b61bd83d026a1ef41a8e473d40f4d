@@ -16,6 +16,24 @@
       "message": "Hey, I suspect this CL may have broken AFDO builders. Specifically, I\u0027m looking at [this build](https://ci.chromium.org/ui/p/chromeos/builders/testplatform/cros_test_platform/b8728156096311408769/infra).\n\nThe input to `ctpv2 sub-build (async)|Translate v1 to v2 request (if required)` prompts the log message `reqKey:benchmark-afdo-generate-toolchain.hw.AFDO_record`, but `FinalMap` lists it as `benchmark-afdo-generate-toolchain.hw.afdo_record`.\n\nThis, in my understanding, causes test output to be categorized under `benchmark-afdo-generate-toolchain.hw.afdo_record`, which leads to failed map lookups in recipe code (b/384904859#comment7)\n\nNot sure what this CL was trying to address, but a practical implication seems to be \"any test with a `displayName` with capital letters in it will be seen as failed by orchestrators.\"\n\nIs it best to remove the capital letters from AFDO_record\u0027s test name?",
       "revId": "e1951585bb1b61bd83d026a1ef41a8e473d40f4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d1527d_33260dd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-12-19T20:52:46Z",
+      "side": 1,
+      "message": "You are correct that if matching of request is case-sensitive, this will affect it. This was a fix to one of the issue found in our staging env.\n\nIf you make your request key lowercase or use strings.lower() on both values that you are doing a matching on, that should resolve it.\n\nI will see on our side if I can revert it and fix the issue that this was trying to solve, solve in another way.",
+      "parentUuid": "2d6912ee_14258cd5",
+      "revId": "e1951585bb1b61bd83d026a1ef41a8e473d40f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
