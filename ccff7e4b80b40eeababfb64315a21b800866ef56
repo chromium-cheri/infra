@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14105fd_4fae92d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1568172
+      },
+      "writtenOn": "2024-12-19T21:14:06Z",
+      "side": 1,
+      "message": "nit: s/robust to that/robust enough to handle that/",
+      "range": {
+        "startLine": 13,
+        "startChar": 44,
+        "endLine": 13,
+        "endChar": 58
+      },
+      "revId": "ccff7e4b80b40eeababfb64315a21b800866ef56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9038244_de6bf17e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568172
+      },
+      "writtenOn": "2024-12-19T21:14:06Z",
+      "side": 1,
+      "message": "LGTM. I don\u0027t have permission to vote.",
+      "revId": "ccff7e4b80b40eeababfb64315a21b800866ef56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
