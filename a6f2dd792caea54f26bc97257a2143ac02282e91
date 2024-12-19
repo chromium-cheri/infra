@@ -1,0 +1,351 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0534d7c5_9496989c",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/file.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2024-12-19T21:06:24Z",
+      "side": 1,
+      "message": "nit: sp",
+      "range": {
+        "startLine": 506,
+        "startChar": 40,
+        "endLine": 506,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d6ac037d_1313bbfc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 506,
+                "startChar": 0,
+                "endLine": 507,
+                "endChar": 0
+              },
+              "replacement": "// NonDeterministicInPlaceRandomization randomizes the provided list of strings in place.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a6f2dd792caea54f26bc97257a2143ac02282e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b0b3c6_652ad5f3",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/file.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2024-12-19T21:06:24Z",
+      "side": 1,
+      "message": "Me and Tim disagree on this, I feel a changing seed is ok but FYI.",
+      "range": {
+        "startLine": 508,
+        "startChar": 36,
+        "endLine": 508,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7afd4008_d478bc5a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "// GlobalTempDir is the global temp dir used for creating temp dirs.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "// ContainerMetadataCache already fetched container metadata info from gcs.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "// CreateUniquePrefixedName creates a unique name with provided pattern.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "// AddFileContentsToLog adds contents of the file of fileName to log.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "// FindFile finds file path in rootDir of fileName.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 174,
+                "startChar": 0,
+                "endLine": 175,
+                "endChar": 0
+              },
+              "replacement": "\t// Create channel and waitgroup for proper communication.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "\t// Find file in root dir.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 189,
+                "endChar": 0
+              },
+              "replacement": "\t// Open the file for reading.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 197,
+                "endChar": 0
+              },
+              "replacement": "\t// Kick off async reading the file and writing contents to writer.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 201,
+                "endChar": 0
+              },
+              "replacement": "\t// file reading and writing.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 221,
+                "startChar": 0,
+                "endLine": 222,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// Delay reading as we do not want to overwhelm io resources.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 223,
+                "startChar": 0,
+                "endLine": 224,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// Foreground task is done. prepare to conclude file reading.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "\t// Write remaining unwritten bytes if any.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "\t// File exists.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 248,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "\t\t// File does not exist.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 251,
+                "startChar": 0,
+                "endLine": 252,
+                "endChar": 0
+              },
+              "replacement": "\t\t// Unexpected error.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 320,
+                "startChar": 0,
+                "endLine": 321,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO (azrahman): use exponential backoff retry.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 322,
+                "startChar": 0,
+                "endLine": 323,
+                "endChar": 0
+              },
+              "replacement": "\tretryCount :\u003d 50 // This number is currently a bit high due to drone\u0027s lower than expected performance.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 410,
+                "startChar": 0,
+                "endLine": 410,
+                "endChar": 0
+              },
+              "replacement": "// Decompress decompresses the provided base64 encoded zlib compressed string.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 481,
+                "startChar": 0,
+                "endLine": 481,
+                "endChar": 0
+              },
+              "replacement": "// DecodeTestJobMsg decodes the provided base64 encoded TestJobMessage.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 482,
+                "startChar": 0,
+                "endLine": 483,
+                "endChar": 0
+              },
+              "replacement": "\t// Decode the Base64 string.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 489,
+                "startChar": 0,
+                "endLine": 490,
+                "endChar": 0
+              },
+              "replacement": "\t// Unmarshal the JSON data into a TestJobMessage.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/file.go",
+              "range": {
+                "startLine": 498,
+                "startChar": 0,
+                "endLine": 498,
+                "endChar": 0
+              },
+              "replacement": "// GetPrefixBasedOnDelim returns the prefix of the string based on the provided delimiter.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a6f2dd792caea54f26bc97257a2143ac02282e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc62256_623c721f",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2024-12-19T21:06:24Z",
+      "side": 1,
+      "message": "Maybe just move this up into the if then you can just say \"tests will be randomly distributed before sharding\".",
+      "fixSuggestions": [
+        {
+          "fixId": "94abd113_32f82f2e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 182,
+                "startChar": 0,
+                "endLine": 182,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Infof(ctx, \"tests will be randomly distributed before sharding\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 185,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a6f2dd792caea54f26bc97257a2143ac02282e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
