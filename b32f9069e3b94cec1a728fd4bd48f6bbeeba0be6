@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6d73bb_59b46547",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2024-12-19T18:30:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d9ee9b7_c74decba",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "b32f9069e3b94cec1a728fd4bd48f6bbeeba0be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f930293_dea1a7ae",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-12-19T16:50:13Z",
       "side": 1,
       "message": "Should this be moved to line 70, similar to the declaration of other methods assigned to `redirect_app`?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "b32f9069e3b94cec1a728fd4bd48f6bbeeba0be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0319313_e91317f6",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2024-12-19T18:30:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f930293_dea1a7ae",
       "range": {
         "startLine": 90,
         "startChar": 0,
