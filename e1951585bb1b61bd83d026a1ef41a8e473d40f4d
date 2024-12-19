@@ -34,6 +34,24 @@
       "parentUuid": "2d6912ee_14258cd5",
       "revId": "e1951585bb1b61bd83d026a1ef41a8e473d40f4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02e58bd_4d33cff0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2024-12-19T21:30:20Z",
+      "side": 1,
+      "message": "ack, thanks. It doesn\u0027t seem too difficult to make keys lower-case (or check for both upper-case and lower-case in matching logic), so I\u0027m happy to give that a shot. Do you have a reference to the behavior this is fixing, by chance? Would be nice to include that on the CL.",
+      "parentUuid": "92d1527d_33260dd2",
+      "revId": "e1951585bb1b61bd83d026a1ef41a8e473d40f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
