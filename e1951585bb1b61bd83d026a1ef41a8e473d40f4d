@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6912ee_14258cd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2024-12-19T17:14:36Z",
+      "side": 1,
+      "message": "Hey, I suspect this CL may have broken AFDO builders. Specifically, I\u0027m looking at [this build](https://ci.chromium.org/ui/p/chromeos/builders/testplatform/cros_test_platform/b8728156096311408769/infra).\n\nThe input to `ctpv2 sub-build (async)|Translate v1 to v2 request (if required)` prompts the log message `reqKey:benchmark-afdo-generate-toolchain.hw.AFDO_record`, but `FinalMap` lists it as `benchmark-afdo-generate-toolchain.hw.afdo_record`.\n\nThis, in my understanding, causes test output to be categorized under `benchmark-afdo-generate-toolchain.hw.afdo_record`, which leads to failed map lookups in recipe code (b/384904859#comment7)\n\nNot sure what this CL was trying to address, but a practical implication seems to be \"any test with a `displayName` with capital letters in it will be seen as failed by orchestrators.\"\n\nIs it best to remove the capital letters from AFDO_record\u0027s test name?",
+      "revId": "e1951585bb1b61bd83d026a1ef41a8e473d40f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
