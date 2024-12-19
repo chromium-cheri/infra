@@ -16,6 +16,24 @@
       "message": "Can you replace references to \"advanced\" with, I think, FER? that gives users a better sense of what\u0027s happening. Advanced could be really anything and you easily could have multiple advaned or refined algorithms.\n\nAlso is FER a well known algorithm that you\u0027re adopting or something you\u0027re designing? I\u0027ve not heard of it before",
       "revId": "98b4d35945d06e59691867dcf1829e32b2f1610c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "897cfdd4_2d549749",
+        "filename": "go/src/infra/rts/cmd/rts-test-mapping/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2024-12-19T19:44:56Z",
+      "side": 1,
+      "message": "yeah. Let me do so.",
+      "parentUuid": "b1752e79_d844a716",
+      "revId": "98b4d35945d06e59691867dcf1829e32b2f1610c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
