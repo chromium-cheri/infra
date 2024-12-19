@@ -16,6 +16,69 @@
       "message": "Tested:\nhttps://70597-66cd9c6-tainted-dtu-monorail-dot-monorail-dev.appspot.com/\nhttps://70597-66cd9c6-tainted-dtu-monorail-dot-monorail-dev.appspot.com/pigweed/196\nhttps://70597-66cd9c6-tainted-dtu-monorail-dot-monorail-dev.appspot.com/p/pigweed/issues/detail?id\u003d196",
       "revId": "b32f9069e3b94cec1a728fd4bd48f6bbeeba0be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ef2c44_60a50064",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2024-12-19T16:50:13Z",
+      "side": 1,
+      "message": "Thanks for your patch notes, it made the review a lot simpler",
+      "revId": "b32f9069e3b94cec1a728fd4bd48f6bbeeba0be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d9ee9b7_c74decba",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2024-12-19T16:50:13Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "b32f9069e3b94cec1a728fd4bd48f6bbeeba0be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f930293_dea1a7ae",
+        "filename": "appengine/monorail/redirect/redirect.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2024-12-19T16:50:13Z",
+      "side": 1,
+      "message": "Should this be moved to line 70, similar to the declaration of other methods assigned to `redirect_app`?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "b32f9069e3b94cec1a728fd4bd48f6bbeeba0be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
