@@ -37,6 +37,8 @@ type MiddleOutRequestCmd struct {
 
 	// Deps
 	InternalTestPlan *api.InternalTestplan
+	IsAlRun          bool
+	CtpReq           *api.CTPRequest
 
 	// Updates
 	MiddledOutResp *data.MiddleOutResponse
@@ -117,9 +119,14 @@ func (cmd *MiddleOutRequestCmd) extractDepsFromFilterStateKeeper(
 	if sk.BQClient != nil {
 		cmd.BQClient = sk.BQClient
 	}
-	cmd.BuildState = sk.BuildState
+	if sk.CtpReq != nil {
+		cmd.CtpReq = sk.CtpReq
+	}
 
+	cmd.BuildState = sk.BuildState
 	cmd.ExecutionError = sk.ExecutionError
+	cmd.IsAlRun = sk.IsAlRun
+
 	return nil
 }
 
@@ -168,8 +175,15 @@ func (cmd *MiddleOutRequestCmd) Execute(ctx context.Context) error {
 		}(),
 		pool: pool,
 	}
+	// Figure out if we need randomize the list of tests before sharding them
+	randomizeTestsBeforeSharding := false
+	if cmd.CtpReq.GetSchedulerInfo().GetQsAccount() == common.PcqQsAccount && !cmd.IsAlRun {
+		randomizeTestsBeforeSharding = true
+	}
 
-	trReqs, err := middleOut(ctx, cmd.InternalTestPlan, cfg)
+	logging.Infof(ctx, "tests will be randomly distributed before sharding: %v", randomizeTestsBeforeSharding)
+
+	trReqs, err := middleOut(ctx, cmd.InternalTestPlan, cfg, randomizeTestsBeforeSharding)
 	if err != nil {
 		status = analytics.Fail
 		if cmd.BQClient != nil {
@@ -299,7 +313,7 @@ func oldProto(targs []*api.HWRequirements) bool {
 }
 
 // middleOut creates TRRequest(S) from a ctpv2 internal test plan.
-func middleOut(ctx context.Context, resp *api.InternalTestplan, cfg distroCfg) ([]*data.TrRequest, error) {
+func middleOut(ctx context.Context, resp *api.InternalTestplan, cfg distroCfg, randomizeTestsBeforeSharding bool) ([]*data.TrRequest, error) {
 	solverData := newMiddleOutData()
 	solverData.cfg = cfg
 	for _, tc := range resp.GetTestCases() {
@@ -360,7 +374,7 @@ func middleOut(ctx context.Context, resp *api.InternalTestplan, cfg distroCfg) (
 		}
 	}
 
-	return createTrRequests(greedyDistro(ctx, solverData), solverData)
+	return createTrRequests(greedyDistro(ctx, solverData, randomizeTestsBeforeSharding), solverData)
 }
 
 // createTrRequests translates a final {hw:[[shard], [shard]]} map into a flat list of TrRequests.
@@ -394,7 +408,7 @@ func createTrRequests(distro map[uint64][][]string, solverData *middleOutData) (
 }
 
 // Given the class map, and the tc map, gather the lab loading for the devices, and make our best guess at assigning tests to HW.
-func greedyDistro(ctx context.Context, solverData *middleOutData) map[uint64][][]string {
+func greedyDistro(ctx context.Context, solverData *middleOutData, randomizeTestsBeforeSharding bool) map[uint64][][]string {
 
 	populateLabAvalability(ctx, solverData)
 	orderedHw := hwSearchOrdering(solverData.hwEquivalenceMap)
@@ -404,6 +418,11 @@ func greedyDistro(ctx context.Context, solverData *middleOutData) map[uint64][][
 		// Find the TCS that require this class, and assign them devices.
 		hwHash := hwS.key
 		tcs := solverData.hwToTCMap[hwHash]
+
+		// Randomize if required
+		if randomizeTestsBeforeSharding {
+			tcs = common.NonDeterministicInPlaceRandomization(tcs)
+		}
 
 		// Currently we will not try anymore than basic sharding.
 		// As in, we won't attempt to "fill" a pod, then spill over.

@@ -502,3 +502,14 @@ func GetPrefixBasedOnDelim(str, delim string) string {
 	}
 	return str[:index]
 }
+
+// NonDeterministicInPlaceRandomization randmizes the provided list of strings in place.
+func NonDeterministicInPlaceRandomization(strings []string) []string {
+	randGen := rand.New(rand.NewSource(time.Now().UnixNano()))
+	// Shuffle the list in place.
+	randGen.Shuffle(len(strings), func(i, j int) {
+		strings[i], strings[j] = strings[j], strings[i]
+	})
+
+	return strings
+}

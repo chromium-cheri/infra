@@ -769,7 +769,7 @@ func TestGreedyDistroOld(t *testing.T) {
 	solverData.cfg = cfg
 	solverData.flatHWUUIDMap = flatHWUUIDMap
 
-	finalAssignments := greedyDistro(makeCtx(), solverData)
+	finalAssignments := greedyDistro(makeCtx(), solverData, false)
 
 	expected := []*allowedAssignment{
 		{
@@ -805,7 +805,7 @@ func TestGreedyDistroOld(t *testing.T) {
 	solverData.cfg = cfg
 
 	solverData.finalAssignments = make(map[uint64][][]string)
-	finalAssignments = greedyDistro(makeCtx(), solverData)
+	finalAssignments = greedyDistro(makeCtx(), solverData, false)
 	correct, err = validateDistro(finalAssignments, flatHWUUIDMap, cfg, expectedTcs, expected)
 	if !correct {
 		t.Fatal(err)
@@ -844,7 +844,7 @@ func TestGreedyDistro(t *testing.T) {
 	solverData.cfg = cfg
 	solverData.flatHWUUIDMap = flatHWUUIDMap
 
-	finalAssignments := greedyDistro(makeCtx(), solverData)
+	finalAssignments := greedyDistro(makeCtx(), solverData, false)
 
 	expected := []*allowedAssignment{
 		{
@@ -880,7 +880,7 @@ func TestGreedyDistro(t *testing.T) {
 	solverData.cfg = cfg
 
 	solverData.finalAssignments = make(map[uint64][][]string)
-	finalAssignments = greedyDistro(makeCtx(), solverData)
+	finalAssignments = greedyDistro(makeCtx(), solverData, false)
 	correct, err = validateDistro(finalAssignments, flatHWUUIDMap, cfg, expectedTcs, expected)
 	if !correct {
 		t.Fatal(err)
