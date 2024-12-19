@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78410bad_7eb84152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2024-12-19T00:24:46Z",
+      "side": 1,
+      "message": "This CL implements the API SaveLogs \n\n1. This CL does not implement LogCheckPoint so it will just download the entire /var/log/messages from a lab station. \n\n2. This CL also adds a mock client for servo. We can use it to generate an example request file and send requests from an request file to Servo Nexus\n\nHere is how I test it\n\n1. Generate a request file\n\n```\ngo run mock_servod_client.go generate -servo_host_path localhost:2223 -servo_port 9994 -board dedede -model galtic360 -serial SERVOV4P1-S-2103241726\n```\n\n2. Start servo nexus\n\n```\ncros-servod server -server_port 2229 -log_path ./cros_servod_log\n```\n\n3. Send requests to servo nexus\n\n```\ngo run mock_servod_client.go run -input req.json -servo_nexus_host localhost:2229\n```\n\nPlease review.\n\nThanks.",
+      "revId": "0eace928e0a849492834b8805721e1e9f5cd6302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
