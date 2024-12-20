@@ -17,6 +17,7 @@ import (
 
 	"infra/cros/recovery/ctr"
 	"infra/cros/recovery/internal/components/cft"
+	"infra/cros/recovery/internal/components/cft/adb/runner"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
 )
@@ -44,7 +45,7 @@ func ExecCommand(ctx context.Context, adbClient api.ADBServiceClient, timeout ti
 //
 // Error is provided only if service fail to execute command or timeout.
 // Command execution always represented as exec-code in response.
-func RunCommand(ctx context.Context, adbClient api.ADBServiceClient, timeout time.Duration, command string, args ...string) (ADBResponse, error) {
+func RunCommand(ctx context.Context, _ api.ADBServiceClient, timeout time.Duration, command string, args ...string) (ADBResponse, error) {
 	if command == "" {
 		return nil, errors.Reason("exec adb command: command is empty").Err()
 	}
@@ -55,10 +56,10 @@ func RunCommand(ctx context.Context, adbClient api.ADBServiceClient, timeout tim
 	log.Infof(ctx, "Prepare to run adb command: %q", fullCmd)
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
-	res, err := adbClient.ExecCommand(ctx, &api.ADBCommandRequest{
-		Command: command,
-		Args:    args,
-	})
+
+	newArgs := []string{command}
+	newArgs = append(newArgs, args...)
+	res, err := runner.Run(ctx, newArgs...)
 	if res != nil {
 		log.Debugf(ctx, "STDOUT: %s", res.GetStdout())
 		log.Debugf(ctx, "STDERR: %s", res.GetStderr())

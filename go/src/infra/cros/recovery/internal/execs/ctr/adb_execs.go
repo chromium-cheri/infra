@@ -102,16 +102,13 @@ func stopADBContainerExec(ctx context.Context, info *execs.ExecInfo) error {
 
 // adbCommandExec execs custom command with arguments.
 func adbCommandExec(ctx context.Context, info *execs.ExecInfo) error {
-	client, err := cft.ADBClientFromScope(ctx, info.GetDut())
-	if err != nil {
-		return errors.Annotate(err, "adb command").Err()
-	}
 	// Minus 5 seconds as we expect 5 seconds to get container info.
 	timeout := info.GetExecTimeout() - (5 * time.Second)
 	argsMap := info.GetActionArgs(ctx)
 	command := argsMap.AsString(ctx, "command", "")
 	commandArgs := argsMap.AsStringSlice(ctx, "args", []string{})
-	_, err = adb.ExecCommand(ctx, client, timeout, command, commandArgs...)
+	var client api.ADBServiceClient
+	_, err := adb.ExecCommand(ctx, client, timeout, command, commandArgs...)
 	return errors.Annotate(err, "adb command").Err()
 }
 
@@ -120,17 +117,13 @@ func adbConnectExec(ctx context.Context, info *execs.ExecInfo) error {
 	if dut == nil {
 		return errors.Reason("adb connect: dut is not provided").Err()
 	}
-	client, err := cft.ADBClientFromScope(ctx, dut)
-	if err != nil {
-		return errors.Annotate(err, "adb connect").Err()
-	}
-
 	adbPort := adb.Port(ctx)
 	argsMap := info.GetActionArgs(ctx)
 	retryCount := argsMap.AsInt(ctx, "retry_count", 1)
 	retryinterval := argsMap.AsDuration(ctx, "retry_interval", 1, time.Second)
 	// Set 10 seconds so in total is 60 seconds, but mostly will run faster.
 	timeout := argsMap.AsDuration(ctx, "timeout", 2, time.Second)
+	var client api.ADBServiceClient
 	connect := func() error {
 		if _, err := adb.ExecCommand(ctx, client, timeout, "kill-server"); err != nil {
 			log.Debugf(ctx, "adb devices error: %s", err)
