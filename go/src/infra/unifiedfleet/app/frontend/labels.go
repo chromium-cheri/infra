@@ -58,7 +58,7 @@ func (*FleetServerImpl) ListDeviceLabels(ctx context.Context, req *ufsAPI.ListDe
 	if ns == util.BrowserNamespace {
 		labelsList, err = listChromeBrowserLabels(ctx)
 	} else {
-		return nil, grpcStatus.Error(codes.Unimplemented, "ListDeviceLabels ChromeOS not implemented")
+		labelsList, err = listChromeOSLabels(ctx)
 	}
 	if err != nil {
 		return nil, err
@@ -98,6 +98,40 @@ func listChromeBrowserLabels(ctx context.Context) (devicesLabels []*ufsAPI.Devic
 		},
 	)
 	return append(lsesLabels, vmsLabels...), nil
+}
+
+func listChromeOSLabels(ctx context.Context) (devicesLabels []*ufsAPI.DeviceLabels, err error) {
+	lsesLabels, err := listLabelsRoutine(
+		ctx,
+		func(ctx context.Context, pageToken string) ([]proto.Message, string, error) {
+			lses, pageToken, err := controller.ListMachineLSEs(ctx, util.MaxPageSize, pageToken, "", false, false)
+			pms := make([]proto.Message, len(lses))
+			for i, lse := range lses {
+				pms[i] = lse
+			}
+			return pms, pageToken, err
+		},
+		func(ctx context.Context, pm proto.Message) (*ufsAPI.DeviceLabels, error) {
+			lse := pm.(*ufspb.MachineLSE)
+			return getMachineLSELabels(ctx, lse)
+		},
+	)
+	susLabels, err := listLabelsRoutine(
+		ctx,
+		func(ctx context.Context, pageToken string) ([]proto.Message, string, error) {
+			sus, pageToken, err := controller.ListSchedulingUnits(ctx, util.MaxPageSize, pageToken, "", false)
+			pms := make([]proto.Message, len(sus))
+			for i, su := range sus {
+				pms[i] = su
+			}
+			return pms, pageToken, err
+		},
+		func(ctx context.Context, pm proto.Message) (*ufsAPI.DeviceLabels, error) {
+			su := pm.(*ufspb.SchedulingUnit)
+			return getSchedulingUnitLabels(ctx, su)
+		},
+	)
+	return append(lsesLabels, susLabels...), nil
 }
 
 type token struct{}
