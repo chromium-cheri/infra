@@ -16,6 +16,8 @@ import (
 	"go.chromium.org/luci/grpc/grpcutil"
 
 	"infra/cros/dutstate"
+	"infra/libs/fleet/device/attacheddevice"
+	"infra/libs/skylab/inventory/swarming"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/controller"
@@ -77,7 +79,12 @@ func getMachineLSELabels(ctx context.Context, lse *ufspb.MachineLSE) (*ufsAPI.De
 	} else if lse.GetChromeosMachineLse() != nil {
 		return nil, errors.New("ChromeOS labels not implemented")
 	} else if lse.GetAttachedDeviceLse() != nil {
-		return nil, errors.New("attacheddevice labels not implemented")
+		device, err := controller.GetAttachedDeviceData(ctx, lse)
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to get attached device data").Err()
+		}
+		return getAttachedDeviceLabels(ctx, device), nil
+
 	}
 	return nil, grpcStatus.Error(codes.NotFound, "no valid device found")
 }
@@ -104,4 +111,39 @@ func getBrowserLabelsResponse(hostname, state, zone string) *ufsAPI.DeviceLabels
 			"ufs_zone":  {Value: []string{zone}},
 		},
 	}
+}
+
+func getAttachedDeviceLabels(ctx context.Context, deviceData *ufsAPI.AttachedDeviceData) *ufsAPI.DeviceLabels {
+	dims := getAttachedDeviceSwarmingDimensions(ctx, deviceData)
+	deviceLabels := convertSwarmingDimensionsToDeviceLabels(dims)
+	deviceLabels.Hostname = deviceData.GetLabConfig().GetName()
+	// botstate labels from shivas internal-print-bot-info
+	deviceLabels.Labels["lab_config_version_index"] = &ufsAPI.LabelValues{Value: []string{deviceData.GetLabConfig().GetUpdateTime().AsTime().Format(util.TimestampBasedVersionKeyFormat)}}
+	deviceLabels.Labels["dut_state_version_index"] = &ufsAPI.LabelValues{Value: []string{deviceData.GetDutState().GetUpdateTime().AsTime().Format(util.TimestampBasedVersionKeyFormat)}}
+	return deviceLabels
+}
+
+func getAttachedDeviceSwarmingDimensions(ctx context.Context, deviceData *ufsAPI.AttachedDeviceData) *swarming.Dimensions {
+	r := func(e error) {
+		logging.Warningf(ctx, "Problem getting device data for AttachedDevice %s: %s", deviceData.GetLabConfig().GetName(), e.Error())
+	}
+	dutState := dutstate.Info{
+		State:    dutstate.ConvertFromUFSState(deviceData.GetLabConfig().GetResourceState()),
+		Time:     deviceData.GetLabConfig().GetUpdateTime().Seconds,
+		DeviceId: deviceData.GetLabConfig().GetMachines()[0],
+	}
+	dims := attacheddevice.GetAttachedDeviceBotDims(ctx, r, dutState, deviceData)
+	return &dims
+}
+
+func convertSwarmingDimensionsToDeviceLabels(dims *swarming.Dimensions) *ufsAPI.DeviceLabels {
+	deviceLabels := &ufsAPI.DeviceLabels{
+		Hostname: "",
+		Labels:   make(map[string]*ufsAPI.LabelValues),
+	}
+	for k, v := range *dims {
+		deviceLabels.Labels[k] = &ufsAPI.LabelValues{Value: v}
+	}
+	return deviceLabels
+
 }
