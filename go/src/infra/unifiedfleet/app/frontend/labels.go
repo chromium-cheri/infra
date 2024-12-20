@@ -10,6 +10,7 @@ import (
 
 	"google.golang.org/grpc/codes"
 	grpcStatus "google.golang.org/grpc/status"
+	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -50,7 +51,123 @@ func (*FleetServerImpl) ListDeviceLabels(ctx context.Context, req *ufsAPI.ListDe
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	return nil, errors.New("ListDeviceLabels not implemented")
+
+	ns := util.GetNamespaceFromCtx(ctx)
+	logging.Infof(ctx, "querying namespace %q", ns)
+	var labelsList []*ufsAPI.DeviceLabels
+	if ns == util.BrowserNamespace {
+		labelsList, err = listChromeBrowserLabels(ctx)
+	} else {
+		return nil, grpcStatus.Error(codes.Unimplemented, "ListDeviceLabels ChromeOS not implemented")
+	}
+	if err != nil {
+		return nil, err
+	}
+	return &ufsAPI.ListDeviceLabelsResponse{DevicesLabels: labelsList}, nil
+}
+
+func listChromeBrowserLabels(ctx context.Context) (devicesLabels []*ufsAPI.DeviceLabels, err error) {
+	lsesLabels, err := listLabelsRoutine(
+		ctx,
+		func(ctx context.Context, pageToken string) ([]proto.Message, string, error) {
+			lses, pageToken, err := controller.ListMachineLSEs(ctx, util.MaxPageSize, pageToken, "", false, false)
+			pms := make([]proto.Message, len(lses))
+			for i, lse := range lses {
+				pms[i] = lse
+			}
+			return pms, pageToken, err
+		},
+		func(ctx context.Context, pm proto.Message) (*ufsAPI.DeviceLabels, error) {
+			lse := pm.(*ufspb.MachineLSE)
+			return getMachineLSELabels(ctx, lse)
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	vmsLabels, err := listLabelsRoutine(
+		ctx,
+		func(ctx context.Context, pageToken string) ([]proto.Message, string, error) {
+			vms, pageToken, err := controller.ListVMs(ctx, util.MaxPageSize, pageToken, "", false)
+			pms := make([]proto.Message, len(vms))
+			for i, vm := range vms {
+				pms[i] = vm
+			}
+			return pms, pageToken, err
+		},
+		func(ctx context.Context, pm proto.Message) (*ufsAPI.DeviceLabels, error) {
+			vm := pm.(*ufspb.VM)
+			return getBrowserVMLabels(vm), nil
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return append(lsesLabels, vmsLabels...), nil
+}
+
+type token struct{}
+type listControllerFunc func(ctx context.Context, pageToken string) ([]proto.Message, string, error)
+type getLabelsFunc func(ctx context.Context, pm proto.Message) (*ufsAPI.DeviceLabels, error)
+
+// Limit number of go routines
+const (
+	workerLimit = 100
+)
+
+func listLabelsRoutine(ctx context.Context, listController listControllerFunc, getLabels getLabelsFunc) (devicesLabels []*ufsAPI.DeviceLabels, err error) {
+	// DeviceLabel queue
+	queue := make(chan *ufsAPI.DeviceLabels, util.MaxPageSize)
+	// worker limits with semaphore via buffered channel
+	sem := make(chan token, workerLimit)
+	defer close(sem)
+
+	go func() {
+		var pms []proto.Message
+		var pageToken string
+		for {
+			//pms, pageToken, err = controller.ListMachineLSEs(ctx, util.MaxPageSize, pageToken, "", false, false)
+			pms, pageToken, err = listController(ctx, pageToken)
+			if err != nil {
+				break
+			}
+			for _, pm := range pms {
+				// blocks once we hit the worker limit
+				sem <- token{}
+				go func(pm proto.Message) {
+					labels, err := getLabels(ctx, pm)
+					if err != nil {
+						logging.Warningf(ctx, "listChromeBrowserLabels: Error getting labels")
+					} else {
+						// blocks until consumed
+						queue <- labels
+					}
+					// semaphore release
+					<-sem
+				}(pm)
+			}
+			if pageToken == "" {
+				break
+			}
+		}
+
+		// blocks until all semaphores are released
+		for n := workerLimit; n > 0; n-- {
+			sem <- token{}
+		}
+		close(queue)
+	}()
+
+	// aggregate results
+	devicesLabels = make([]*ufsAPI.DeviceLabels, 0)
+	for labels := range queue {
+		devicesLabels = append(devicesLabels, labels)
+	}
+
+	if err != nil {
+		return nil, err
+	}
+	return devicesLabels, nil
 }
 
 func getChromeBrowserLabels(ctx context.Context, hostname string) (*ufsAPI.DeviceLabels, error) {
@@ -106,7 +223,7 @@ func getMachineLSELabels(ctx context.Context, lse *ufspb.MachineLSE) (*ufsAPI.De
 		return getAttachedDeviceLabels(ctx, device), nil
 
 	}
-	return nil, grpcStatus.Error(codes.NotFound, "no valid device found")
+	return nil, fmt.Errorf("no valid device found")
 }
 
 func getBrowserVMLabels(vm *ufspb.VM) *ufsAPI.DeviceLabels {
