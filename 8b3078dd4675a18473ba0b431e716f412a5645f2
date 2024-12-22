@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c785e5c4_49e1cba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-12-22T21:03:30Z",
+      "side": 1,
+      "message": "I\u0027m probably not the right person to review this.  If you submit it, then please fix the builder that it breaks, as it is needed to release other infra.\n\nPerhaps Vadim?",
+      "revId": "8b3078dd4675a18473ba0b431e716f412a5645f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
