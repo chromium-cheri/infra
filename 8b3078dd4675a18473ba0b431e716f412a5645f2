@@ -16,6 +16,24 @@
       "message": "I\u0027m probably not the right person to review this.  If you submit it, then please fix the builder that it breaks, as it is needed to release other infra.\n\nPerhaps Vadim?",
       "revId": "8b3078dd4675a18473ba0b431e716f412a5645f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6616e8d1_7f8fb5f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-12-23T00:21:03Z",
+      "side": 1,
+      "message": "Failure to build monorail (or any other project) doesn\u0027t block other projects. Broken builds are just skipped (the builder still has overall failed status to indicate there\u0027s a problem, but functionaly it doesn\u0027t block anything).",
+      "parentUuid": "c785e5c4_49e1cba8",
+      "revId": "8b3078dd4675a18473ba0b431e716f412a5645f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
