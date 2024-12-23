@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "209bfef4_512e0527",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-12-23T15:37:03Z",
+      "side": 0,
+      "message": "Nit: Any reason for removing the log? If it\u0027s not relevant, do we need to reword the error?",
+      "fixSuggestions": [
+        {
+          "fixId": "96b15228_7bafaa90",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+              "range": {
+                "startLine": 416,
+                "startChar": 0,
+                "endLine": 416,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Debugf(ctx, \"cros switch to secure mode: success\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5907a01df16014e62d6463a547c0643ef6e20ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
