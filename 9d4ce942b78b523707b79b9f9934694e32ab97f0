@@ -33,6 +33,24 @@
       "message": "A brief comment here discussing the risk of overwriting other exceptions and why this was ignored would be good",
       "revId": "9d4ce942b78b523707b79b9f9934694e32ab97f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d39cda2b_600f1e36",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2024-12-23T21:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d73dd20c_5e1748af",
+      "revId": "9d4ce942b78b523707b79b9f9934694e32ab97f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
