@@ -34,6 +34,24 @@
       ],
       "revId": "5907a01df16014e62d6463a547c0643ef6e20ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "278d9fa0_80a87e7b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-23T22:49:07Z",
+      "side": 0,
+      "message": "the erro message tells the same. so removed as it is just extra.",
+      "parentUuid": "209bfef4_512e0527",
+      "revId": "5907a01df16014e62d6463a547c0643ef6e20ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
