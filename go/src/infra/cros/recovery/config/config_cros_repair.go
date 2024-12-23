@@ -113,6 +113,15 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "cros_set_as_android_based",
 		},
+		"Mark as Android based OS": {
+			Docs: []string{
+				"Mark DUT as Android based.",
+			},
+			ExecName:               "cros_set_as_android_based",
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
 		"Mark as Chrome based OS": {
 			Docs: []string{
 				"Mark DUT as Chrome based.",
@@ -394,6 +403,7 @@ func crosRepairActions() map[string]*Action {
 			Dependencies: []string{
 				"Default boot set as internal storage",
 				"Verify that DUT is not in DEV mode",
+				"Verify that DUT has clear GBB flags",
 				"Missing HWID",
 				"Missing serial-number",
 				"Match HWID",
@@ -1951,7 +1961,6 @@ func crosRepairActions() map[string]*Action {
 			},
 			Conditions: []string{
 				"Is a Chromebook",
-				"Is Chrome based",
 				"Pools required to be in Secure mode",
 			},
 			Dependencies: []string{
@@ -1960,6 +1969,22 @@ func crosRepairActions() map[string]*Action {
 			ExecName: "cros_is_not_in_dev_mode",
 			RecoveryActions: []string{
 				"Switch to secure-mode and reboot",
+				"Provision Android OS",
+				"Quick provision OS",
+			},
+		},
+		"Verify that DUT has clear GBB flags": {
+			Docs: []string{
+				"Check if the device booted with 0x0 GBB flags.",
+			},
+			Conditions: []string{
+				"Is a Chromebook",
+				"Pools required to manage FW on the device",
+			},
+			ExecName: "cros_is_booted_in_secure_mode",
+			RecoveryActions: []string{
+				"Switch to secure-mode and reboot",
+				"Provision Android OS",
 				"Quick provision OS",
 			},
 		},
@@ -2503,10 +2528,11 @@ func crosRepairActions() map[string]*Action {
 				"Reset GBB flags by host",
 				"Disables booting into DEV-mode",
 				"Simple reboot",
-				"Wait to be pingable (normal boot)",
-				"Wait to be SSHable (normal boot)",
+				"ADB Connect DUT",
 			},
-			ExecName: "sample_pass",
+			ExecName:    "cros_ssh",
+			ExecTimeout: &durationpb.Duration{Seconds: 150},
+			RunControl:  RunControl_ALWAYS_RUN,
 		},
 		"Reset GBB flags by host": {
 			Docs: []string{
@@ -2521,6 +2547,7 @@ func crosRepairActions() map[string]*Action {
 				"gbb_flags:0x0",
 			},
 			ExecTimeout:            &durationpb.Duration{Seconds: 180},
+			RunControl:             RunControl_ALWAYS_RUN,
 			AllowFailAfterRecovery: true,
 		},
 		"Disables booting into DEV-mode": {
@@ -2528,6 +2555,7 @@ func crosRepairActions() map[string]*Action {
 				"This action disables booting into dev-mode.",
 			},
 			ExecName:               "cros_switch_to_secure_mode",
+			RunControl:             RunControl_ALWAYS_RUN,
 			AllowFailAfterRecovery: true,
 		},
 		"Is Flex device": {
@@ -3412,9 +3440,6 @@ func crosRepairActions() map[string]*Action {
 		"Simple reboot": {
 			Docs: []string{
 				"Simple un-blocker reboot.",
-			},
-			Dependencies: []string{
-				"Device is SSHable",
 			},
 			ExecName: "cros_run_command",
 			ExecExtraArgs: []string{
