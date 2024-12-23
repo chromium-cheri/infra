@@ -22,6 +22,8 @@ func androidActions(actions map[string]*Action) {
 				"Device Uptime",
 				"Has repair-request for re-provision",
 				"Reset provisioned info",
+				"Verify that DUT is not in DEV mode",
+				"Verify that DUT has clear GBB flags",
 				"Missing HWID",
 				"Match HWID",
 			},
