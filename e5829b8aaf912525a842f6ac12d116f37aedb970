@@ -16,6 +16,41 @@
       "message": "I fixed the test. PTAL",
       "revId": "e5829b8aaf912525a842f6ac12d116f37aedb970",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cfb068c_9ac9222c",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2024-12-23T22:33:25Z",
+      "side": 1,
+      "message": "Nit: might be cleaner to write the following instead\n\n```\nif !validateRemoteActionResult(ar) {\n  return ar, err\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "60e95dbf_15391ca0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/layered_cache.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "\t\tif !validateRemoteActionResult(ar) {\n\t\t\treturn ar, err\n\t\t}\n\t\tfor j :\u003d range i {\n\t\t\tif err :\u003d lc.caches[j].SetActionResult(ctx, d, ar); err !\u003d nil {\n\t\t\t\tclog.Warningf(ctx, \"failed to write action result with digest %s to cache: %v\", d.String(), err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e5829b8aaf912525a842f6ac12d116f37aedb970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
