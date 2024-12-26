@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a122373_58eba926",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2536,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2024-12-26T22:26:39Z",
+      "side": 1,
+      "message": "Does this works for AL?",
+      "range": {
+        "startLine": 2536,
+        "startChar": 17,
+        "endLine": 2536,
+        "endChar": 25
+      },
+      "revId": "3c51e59e37db0bec05fd4febabf51b5fc419cd8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
