@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eb2a1469_5e144396",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-26T22:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dcd0c22_f028c7e3",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "a0f18d6afcb8e540f6248da882b1d75853822832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3334248c_db3e4869",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "740df5b2_9d977aec",
+        "filename": "go/src/infra/cros/recovery/config_trees/browser_deploy.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 87891,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-26T22:20:23Z",
+      "side": 1,
+      "message": "that is generated code. why do we need it here?\n\nDo you want first recovery is from USB-drive and second from installed OS?",
+      "parentUuid": "d4feec6a_01dbaac0",
+      "range": {
+        "startLine": 87891,
+        "startChar": 22,
+        "endLine": 87891,
+        "endChar": 31
+      },
+      "revId": "a0f18d6afcb8e540f6248da882b1d75853822832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b50c60c1_ac3f1336",
         "filename": "go/src/infra/cros/recovery/config_trees/browser_deploy.yaml",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2024-12-26T20:29:43Z",
       "side": 1,
       "message": "please add dependencies for this recovery step:\n```\n                      dependencies:\n                        - name: Set fw_wp_state to force_off\n                          exec_name: servo_set\n                          exec_args:\n                            - command:fw_wp_state\n                            - string_value:force_off\n                          docs:\n                            - Force disable wp of FW by servo.\n                          dependencies:\n                            - name: Setup has servo info\n                              exec_name: dut_servo_host_present\n```",
+      "range": {
+        "startLine": 87895,
+        "startChar": 22,
+        "endLine": 87895,
+        "endChar": 26
+      },
+      "revId": "a0f18d6afcb8e540f6248da882b1d75853822832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8837e220_334d81eb",
+        "filename": "go/src/infra/cros/recovery/config_trees/browser_deploy.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 87895,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-26T22:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b50c60c1_ac3f1336",
       "range": {
         "startLine": 87895,
         "startChar": 22,
