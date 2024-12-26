@@ -16,6 +16,24 @@
       "message": "if we can focus it to particular pools then it will be better.",
       "revId": "6468069875e6ad43807479f1a1eccf8814677704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b9a30ab_4aaea1ff",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 4934,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-26T22:09:40Z",
+      "side": 1,
+      "message": "no focus, so we will first collect data about duts.",
+      "parentUuid": "bddc8e32_423896b1",
+      "revId": "6468069875e6ad43807479f1a1eccf8814677704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
