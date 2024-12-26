@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84fc0309_538f7368",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-12-26T10:36:05Z",
+      "side": 1,
+      "message": "Hi Otabek, I abandoned old audit plan and use a exec inplace for this audit camera. Please take a look 😄. \n\nThe abandoned CL: [5829348](https://chromium-review.googlesource.com/c/infra/infra/+/5829348)",
+      "revId": "4c2976a7681ab5b2cb8cfe263f501848feafaa69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
