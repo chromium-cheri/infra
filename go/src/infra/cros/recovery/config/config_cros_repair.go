@@ -70,6 +70,7 @@ func crosRepairActions() map[string]*Action {
 				"Audit bluetooth",
 				"Audit cellular",
 				"Audit cellular modem on non-cellular pools",
+				"Audit camera",
 				"Stop if DUT needs replacement",
 				"Firmware validations",
 				"Check if OS on required version for camerabox tablet",
