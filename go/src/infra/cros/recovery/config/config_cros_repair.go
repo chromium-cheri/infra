@@ -17,13 +17,11 @@ func crosRepairPlan() *Plan {
 
 func crosRepairCriticalActions() []string {
 	actions := []string{
+		"Mark as Android based OS",
 		"Mark labstation as servod is in-use",
-		"Has repair-request for re-image USB-key",
-		"Has repair-request for reflash-firmware",
-		"Has repair-request for re-image by USB-key",
 		"Device is pingable",
-		"Is Android based",
-		"Chrome OS checks",
+		"Provision Android OS",
+		"ADB Connect DUT",
 		"Android OS checks",
 		"All repair-requests resolved",
 		"Reset DUT-state reason",
