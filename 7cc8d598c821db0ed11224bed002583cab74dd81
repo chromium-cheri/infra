@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c94aaf8_6275fcc4",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-27T18:13:36Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by SpellChecker: \"runned\" is a possible misspelling of \"ran\", \"run\", or \"ruined\".\n\nAnalyzer Description: Linter to check common spelling mistakes\nOwner: chops-source-team@google.com\n\n\"runned\" is a possible misspelling of \"ran\", \"run\", or \"ruined\".",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 60,
+        "endChar": 54
+      },
+      "revId": "7cc8d598c821db0ed11224bed002583cab74dd81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

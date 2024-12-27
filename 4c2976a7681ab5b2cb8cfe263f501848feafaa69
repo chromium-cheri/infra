@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d9b661e_631de935",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-27T18:13:36Z",
+      "side": 1,
+      "message": "let keep audit run only once a week and if we want to run somthing else then it should be manual trigered runs for lab but not automated.\n\nif we run it only in special pool then it i sok but if that is quota pool then only once a week. imagine the DUT had a bad camera then it will take a long time always till someone fixed it.\n\nif we strongly need to run it in schedule then probably run it as sepaartae audit task. but that will lead to change in scheduling and shivas",
+      "parentUuid": "2bd1cce2_94de28d5",
+      "range": {
+        "startLine": 65,
+        "startChar": 93,
+        "endLine": 65,
+        "endChar": 125
+      },
+      "revId": "4c2976a7681ab5b2cb8cfe263f501848feafaa69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c688003_f8771f27",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
         "patchSetId": 1
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "Sure, I have fixed this 😄. Please check [1..2](https://chromium-review.googlesource.com/c/infra/infra/+/6121391/1..2)",
       "parentUuid": "8c688003_f8771f27",
+      "range": {
+        "startLine": 73,
+        "startChar": 37,
+        "endLine": 73,
+        "endChar": 57
+      },
+      "revId": "4c2976a7681ab5b2cb8cfe263f501848feafaa69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a39569fd_280a954d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-27T18:13:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cbe2f14d_e6c588fc",
       "range": {
         "startLine": 73,
         "startChar": 37,
