@@ -17,14 +17,21 @@ func crosRepairPlan() *Plan {
 
 func crosRepairCriticalActions() []string {
 	actions := []string{
-		"Mark labstation as servod is in-use",
+		"Set Android based",
+		// "Mark labstation as servod is in-use",
 		"Has repair-request for re-image USB-key",
 		"Has repair-request for reflash-firmware",
 		"Has repair-request for re-image by USB-key",
 		"Device is pingable",
-		"Is Android based",
-		"Chrome OS checks",
-		"Android OS checks",
+		"ADB Connect DUT",
+		"Android is accessable",
+		"ADB set Android as always awake",
+		"Read bootId",
+		"Device Uptime",
+		"Has repair-request for re-provision",
+		"Missing HWID",
+		"Match HWID",
+		"Reset provisioned info",
 		"All repair-requests resolved",
 		"Reset DUT-state reason",
 		"Servo is in WORKING state",
@@ -100,16 +107,9 @@ func crosRepairActions() map[string]*Action {
 			ExecName:      "sample_pass",
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR},
 		},
-		"Is Android based": {
+		"Set Android based": {
 			Docs: []string{
-				"Mark DUT as Android, based on ADB responses.",
-			},
-			Conditions: []string{
-				"Is not cloudbot",
-				// Always reset first.
-				"Mark as Chrome based OS",
-				"DUT is not SSHable (simple)",
-				"ADB Connect DUT",
+				"Mark DUT as Android",
 			},
 			ExecName: "cros_set_as_android_based",
 		},
