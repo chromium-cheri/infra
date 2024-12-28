@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e6d2a3_e388aff8",
+        "filename": "go/src/infra/cros/recovery/config_trees/browser_deploy.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 87891,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2024-12-28T01:06:08Z",
+      "side": 1,
+      "message": "If these exec_args are generated, then we should not need to add them.\n\nWe only need one recovery. Ideally, it should be from installed OS. If we fail to flash from the installed OS, we could try installing from USB or reimaging the entire machine. First, I think we should try recovering from installed OS and see what issues arise.",
+      "parentUuid": "740df5b2_9d977aec",
+      "range": {
+        "startLine": 87891,
+        "startChar": 22,
+        "endLine": 87891,
+        "endChar": 31
+      },
+      "revId": "a0f18d6afcb8e540f6248da882b1d75853822832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b50c60c1_ac3f1336",
