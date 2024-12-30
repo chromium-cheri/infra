@@ -173,6 +173,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb857d4a_714fee2d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2024-12-30T12:19:12Z",
+      "side": 1,
+      "message": "Sure, thanks for the explaination, we can consider running weekly. \n\nWhich means for now, the only condition for the camera audit to run is the last execution time being more than a week.\n\nRemoving the criteria for detecting if previous camera state is broken. Modified in [2..4](https://chromium-review.googlesource.com/c/infra/infra/+/6121391/2..4)\n\nDo you mind to share how we can run this exec it manually? Which we can recover the state from broken to normal if its fixed?",
+      "parentUuid": "7d9b661e_631de935",
+      "range": {
+        "startLine": 65,
+        "startChar": 93,
+        "endLine": 65,
+        "endChar": 125
+      },
+      "revId": "4c2976a7681ab5b2cb8cfe263f501848feafaa69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c688003_f8771f27",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
         "patchSetId": 1
