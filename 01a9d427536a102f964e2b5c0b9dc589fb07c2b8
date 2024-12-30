@@ -39,6 +39,30 @@
       },
       "revId": "01a9d427536a102f964e2b5c0b9dc589fb07c2b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d036a65b_e7200967",
+        "filename": "recipes/recipe_modules/windows_adk/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-12-30T19:20:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "83179a20_877a1d4e",
+      "range": {
+        "startLine": 57,
+        "startChar": 50,
+        "endLine": 57,
+        "endChar": 74
+      },
+      "revId": "01a9d427536a102f964e2b5c0b9dc589fb07c2b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
