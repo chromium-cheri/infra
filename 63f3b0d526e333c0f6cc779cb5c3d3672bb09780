@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "364a47dd_7fe702c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-30T19:50:52Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "63f3b0d526e333c0f6cc779cb5c3d3672bb09780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a83ad5_f07c74b2",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-30T19:50:52Z",
+      "side": 1,
+      "message": "i think we need return false in this case.",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0feddc5b_f832f916",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn false, errors.Annotate(err, \"should run camera audit: metric search failed\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "63f3b0d526e333c0f6cc779cb5c3d3672bb09780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2380fa_9450591d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-30T19:50:52Z",
+      "side": 1,
+      "message": "please add log to tell that no previous run found.",
+      "revId": "63f3b0d526e333c0f6cc779cb5c3d3672bb09780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fdcd33d_7cf6baa3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-30T19:50:52Z",
+      "side": 1,
+      "message": "please get it from actionsArgs.",
+      "range": {
+        "startLine": 40,
+        "startChar": 85,
+        "endLine": 40,
+        "endChar": 89
+      },
+      "revId": "63f3b0d526e333c0f6cc779cb5c3d3672bb09780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11adeb13_3e04f823",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-30T19:50:52Z",
+      "side": 1,
+      "message": "nits: extr aline.",
+      "revId": "63f3b0d526e333c0f6cc779cb5c3d3672bb09780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

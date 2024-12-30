@@ -195,6 +195,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d850ea42_8a2cf377",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-30T19:50:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bb857d4a_714fee2d",
+      "range": {
+        "startLine": 65,
+        "startChar": 93,
+        "endLine": 65,
+        "endChar": 125
+      },
+      "revId": "4c2976a7681ab5b2cb8cfe263f501848feafaa69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c688003_f8771f27",
@@ -321,6 +345,30 @@
       "side": 1,
       "message": "Similar as the comment [here](https://chromium-review.googlesource.com/c/infra/infra/+/6121391/comment/d063b101_c19982e4/) about the parameter `previousCameraState`.",
       "parentUuid": "0130ca71_389c27c5",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "4c2976a7681ab5b2cb8cfe263f501848feafaa69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3204e0d9_eb691492",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-12-30T19:50:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4112b8b6_45f76c26",
       "range": {
         "startLine": 83,
         "startChar": 1,
