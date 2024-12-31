@@ -68,7 +68,23 @@ func androidActions(actions map[string]*Action) {
 				"Install OS in recovery mode by booting from servo USB-drive",
 			},
 		},
+		"Mark DUT as Android if Andoid based": {
+			Docs: []string{
+				"Mark DUT as Android, based on ADB responses.",
+			},
+			Conditions: []string{
+				"Is not cloudbot",
+				// Always reset first.
+				"Mark as Chrome based OS",
+				"DUT is not SSHable (simple)",
+				"ADB Connect DUT",
+			},
+			ExecName: "cros_set_as_android_based",
+		},
 		"Is Andoid based": {
+			Docs: []string{
+				"Check if DUT marked as an Android based device.",
+			},
 			ExecName:      "cros_is_android_based",
 			RunControl:    RunControl_ALWAYS_RUN,
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR},

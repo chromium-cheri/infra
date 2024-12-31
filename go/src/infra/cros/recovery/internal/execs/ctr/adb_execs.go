@@ -102,16 +102,13 @@ func stopADBContainerExec(ctx context.Context, info *execs.ExecInfo) error {
 
 // adbCommandExec execs custom command with arguments.
 func adbCommandExec(ctx context.Context, info *execs.ExecInfo) error {
-	client, err := cft.ADBClientFromScope(ctx, info.GetDut())
-	if err != nil {
-		return errors.Annotate(err, "adb command").Err()
-	}
 	// Minus 5 seconds as we expect 5 seconds to get container info.
 	timeout := info.GetExecTimeout() - (5 * time.Second)
 	argsMap := info.GetActionArgs(ctx)
 	command := argsMap.AsString(ctx, "command", "")
 	commandArgs := argsMap.AsStringSlice(ctx, "args", []string{})
-	_, err = adb.ExecCommand(ctx, client, timeout, command, commandArgs...)
+	var client api.ADBServiceClient
+	_, err := adb.ExecCommand(ctx, client, timeout, command, commandArgs...)
 	return errors.Annotate(err, "adb command").Err()
 }
 
@@ -120,11 +117,11 @@ func adbConnectExec(ctx context.Context, info *execs.ExecInfo) error {
 	if dut == nil {
 		return errors.Reason("adb connect: dut is not provided").Err()
 	}
-	client, err := cft.ADBClientFromScope(ctx, dut)
-	if err != nil {
-		return errors.Annotate(err, "adb connect").Err()
-	}
-
+	var client api.ADBServiceClient
+	// client, err := cft.ADBClientFromScope(ctx, dut)
+	// if err != nil {
+	// 	return errors.Annotate(err, "adb connect").Err()
+	// }
 	adbPort := adb.Port(ctx)
 	argsMap := info.GetActionArgs(ctx)
 	retryCount := argsMap.AsInt(ctx, "retry_count", 1)
@@ -143,12 +140,12 @@ func adbConnectExec(ctx context.Context, info *execs.ExecInfo) error {
 			log.Debugf(ctx, "Device is not connected!")
 		}
 	}
-	if _, err := adb.ExecCommand(ctx, client, timeout, "kill-server"); err != nil {
-		log.Debugf(ctx, "adb devices error: %s", err)
-	}
-	if _, err := adb.ExecCommand(ctx, client, timeout, "start-server"); err != nil {
-		log.Debugf(ctx, "adb devices error: %s", err)
-	}
+	// if _, err := adb.ExecCommand(ctx, client, timeout, "kill-server"); err != nil {
+	// 	log.Debugf(ctx, "adb devices error: %s", err)
+	// }
+	// if _, err := adb.ExecCommand(ctx, client, timeout, "start-server"); err != nil {
+	// 	log.Debugf(ctx, "adb devices error: %s", err)
+	// }
 	connect := func() error {
 		log.Infof(ctx, "Try to connect to %q by adb", dut.Name)
 		if _, err := adb.ExecCommand(ctx, client, timeout, "connect", deviceName); err != nil {
