@@ -14,7 +14,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/components"
-	"infra/cros/recovery/internal/components/cft"
 	"infra/cros/recovery/internal/components/cft/adb"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
@@ -140,19 +139,13 @@ func (b *hostAccess) run(ctx context.Context, inBackground bool, timeout time.Du
 	// TODO(otabek): apply code logic from SSH run.
 	adbRun := func() (components.SSHRunResponse, *errors.Annotator) {
 		fullCmd = "adb shell " + fullCmd
-		client, err := cft.ADBClientFromScope(ctx, b.dut)
-		if err != nil {
-			return &adbResponse{
-				err:  err.Error(),
-				code: -1,
-			}, errors.Annotate(err, "runner")
-		}
-		params := []string{command}
+		deviceName := b.dut.Name + ":22"
+		params := []string{deviceName, "shell", command}
 		if len(args) > 0 {
 			params = append(params, args...)
 		}
 		// Response doe snot contains exit code.
-		res, err := adb.RunCommand(ctx, client, timeout, "shell", params...)
+		res, err := adb.RunCommand(ctx, nil, timeout, "-s", params...)
 		if err != nil {
 			return &adbResponse{
 				err:  err.Error(),
