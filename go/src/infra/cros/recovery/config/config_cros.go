@@ -14,15 +14,15 @@ func setAllowFail(p *Plan, allowFail bool) *Plan {
 func CrosRepairConfig() *Configuration {
 	return &Configuration{
 		PlanNames: []string{
-			PlanCrOSBase,
-			PlanDolos,
+			// PlanCrOSBase,
+			// PlanDolos,
 			PlanServo,
-			PlanBluetoothPeer,
-			PlanWifiRouter,
+			// PlanBluetoothPeer,
+			// PlanWifiRouter,
 			PlanCrOS,
-			PlanChameleon,
-			PlanHMR,
-			PlanAMT,
+			// PlanChameleon,
+			// PlanHMR,
+			// PlanAMT,
 			PlanClosing,
 		},
 		Plans: map[string]*Plan{
@@ -111,10 +111,10 @@ func CrosDeployConfig() *Configuration {
 func crosClosePlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
-			"Update AMT state",
-			"Update peripheral wifi state",
-			"Update wifi router features",
-			"Update chameleon state for chameleonless dut",
+			// "Update AMT state",
+			// "Update peripheral wifi state",
+			// "Update wifi router features",
+			// "Update chameleon state for chameleonless dut",
 			"Update DUT state based on servo state",
 			"Update DUT state for failures more than threshold",
 			"Update cellular modem state for non-cellular pools",
