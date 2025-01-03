@@ -6,8 +6,10 @@ package devicelabel
 
 import (
 	"fmt"
+
 	"infra/libs/fleet"
 	ufspb "infra/unifiedfleet/api/v1/models"
+	ufslabconfigpb "infra/unifiedfleet/api/v1/models/chromeos/lab"
 )
 
 var noArcBoardMap = map[string]bool{
@@ -147,4 +149,96 @@ func applyModel(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error)
 	return &fleet.SchedulableValue{
 		SwarmingLabels: []string{model},
 	}, nil
+}
+
+func applyLicense(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	dut := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut()
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	for _, l := range dut.GetLicenses() {
+		values.SwarmingLabels = append(values.SwarmingLabels, l.GetType().String())
+	}
+	return values, nil
+}
+
+func applyPool(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	dut := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut()
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	for _, p := range dut.GetPools() {
+		values.SwarmingLabels = append(values.SwarmingLabels, p)
+	}
+	return values, nil
+}
+
+func applyCableAudiojack(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	peri := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	cableValue := cableToBoolString(peri.GetCable(), ufslabconfigpb.CableType_CABLE_AUDIOJACK)
+	if len(cableValue) > 0 {
+		values.SwarmingLabels = append(values.SwarmingLabels, cableValue)
+	}
+	return values, nil
+}
+
+func applyCableHDMIAudio(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	peri := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	cableValue := cableToBoolString(peri.GetCable(), ufslabconfigpb.CableType_CABLE_HDMIAUDIO)
+	if len(cableValue) > 0 {
+		values.SwarmingLabels = append(values.SwarmingLabels, cableValue)
+	}
+	return values, nil
+}
+
+func applyCableUSBAudio(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	peri := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	cableValue := cableToBoolString(peri.GetCable(), ufslabconfigpb.CableType_CABLE_USBAUDIO)
+	if len(cableValue) > 0 {
+		values.SwarmingLabels = append(values.SwarmingLabels, cableValue)
+	}
+	return values, nil
+}
+
+func applyChameleonTrrsType(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	peri := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	if trrsType := peri.GetChameleon().GetTrrsType(); trrsType != ufslabconfigpb.Chameleon_TRRS_TYPE_UNSPECIFIED {
+		values.SwarmingLabels = append(values.SwarmingLabels, trrsTypeToSwarmingString(trrsType))
+	}
+	return values, nil
+}
+
+func applyWifiOnSite(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	if zone := data.GetMachine().GetLocation().GetZone(); zone != ufspb.Zone_ZONE_IAD65_OS {
+		values.SwarmingLabels = append(values.SwarmingLabels, trueString)
+	}
+	return values, nil
+}
+
+func applyWificell(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	peri := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	if wifi := peri.GetWifi(); wifi != nil {
+		if wifi.GetWificell() {
+			values.SwarmingLabels = append(values.SwarmingLabels, trueString)
+		}
+	}
+	return values, nil
 }

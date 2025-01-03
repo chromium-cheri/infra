@@ -15,7 +15,7 @@ import (
 	ufslabconfigpb "infra/unifiedfleet/api/v1/models/chromeos/lab"
 )
 
-const expectedTotalConvertedLabelNum = 19
+const expectedTotalConvertedLabelNum = 27
 
 // TestConvert tests that Convert can successfully converts a UFS entry to a label-based representation.
 func TestConvert(t *testing.T) {
@@ -60,6 +60,26 @@ var fakeChromeOSDataForConvert = &ufspb.ChromeOSDeviceData{
 										AudioBox:   false,
 										AudioCable: true,
 									},
+									Chameleon: &ufslabconfigpb.Chameleon{
+										TrrsType: ufslabconfigpb.Chameleon_TRRS_TYPE_CTIA,
+									},
+									Wifi: &ufslabconfigpb.Wifi{
+										Wificell: true,
+									},
+									Cable: []*ufslabconfigpb.Cable{
+										{
+											Type: ufslabconfigpb.CableType_CABLE_AUDIOJACK,
+										},
+									},
+								},
+								Pools: []string{
+									"DUT_POOL_CQ",
+									"test",
+								},
+								Licenses: []*ufslabconfigpb.License{
+									{
+										Type: ufslabconfigpb.LicenseType_LICENSE_TYPE_WINDOWS_10_PRO,
+									},
 								},
 							},
 						},
@@ -102,4 +122,10 @@ var expectedLabelsForConvert = map[string][]string{
 	"label-fingerprint":              {},
 	"label-board":                    {"fizz-labstation"},
 	"label-model":                    {"fizz-model"},
+	"label-license":                  {"LICENSE_TYPE_WINDOWS_10_PRO"},
+	"label-pool":                     {"DUT_POOL_CQ", "test"},
+	"label-test_audiojack":           {"True"},
+	"label-wifi_on_site":             {"True"},
+	"label-trrs_type":                {"CTIA"},
+	"label-wificell":                 {"True"},
 }

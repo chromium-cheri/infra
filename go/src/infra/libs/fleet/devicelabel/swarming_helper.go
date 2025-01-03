@@ -18,10 +18,17 @@ func peripheralStateToBoolString(ps ufslabconfigpb.PeripheralState) string {
 	return trueString
 }
 
-var hardwareStatePrefixLength = len("HARDWARE_")
+var (
+	hardwareStatePrefixLength = len("HARDWARE_")
+	trrsTypePrefixLength      = len("TRRS_TYPE_")
+)
 
 func hardwareStateToSwarmingString(hs ufslabconfigpb.HardwareState) string {
 	return hs.String()[hardwareStatePrefixLength:]
+}
+
+func trrsTypeToSwarmingString(t ufslabconfigpb.Chameleon_TRRSType) string {
+	return t.String()[trrsTypePrefixLength:]
 }
 
 func boolToSwarmingString(b bool) string {
@@ -29,4 +36,14 @@ func boolToSwarmingString(b bool) string {
 		return trueString
 	}
 	return falseString
+}
+
+func cableToBoolString(cables []*ufslabconfigpb.Cable, targetType ufslabconfigpb.CableType) string {
+	for _, c := range cables {
+		switch c.GetType() {
+		case targetType:
+			return trueString
+		}
+	}
+	return ""
 }
