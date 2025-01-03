@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a97acb_5cdd7a9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-03T19:05:27Z",
+      "side": 1,
+      "message": "LGTM % commenst. feelf free to merge when changes addressed.",
+      "revId": "77c8c15e17927ffc9eafa8174ff2258d59922aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c58dcd1_b4a185ac",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-03T19:05:27Z",
+      "side": 1,
+      "message": "please add log to tell hwy we decided to run.",
+      "fixSuggestions": [
+        {
+          "fixId": "79e5a6b7_17ecc3b2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Debugf(ctx, \"should run camera audit: last audit was done %s ago, which is more than %s ago\", now.Sub(mostRecentExecutionTime), auditInterval)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "77c8c15e17927ffc9eafa8174ff2258d59922aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

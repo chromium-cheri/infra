@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb2fbb6f_c0679763",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-03T19:05:27Z",
+      "side": 1,
+      "message": "i think good it we specify it name of args like `audit_interval_hours` or `audit_interval_days` (alos it can be short like `h` or `d`) to be clear when yo read configs",
+      "parentUuid": "565f267c_926770c7",
+      "range": {
+        "startLine": 40,
+        "startChar": 85,
+        "endLine": 40,
+        "endChar": 89
+      },
+      "revId": "63f3b0d526e333c0f6cc779cb5c3d3672bb09780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11adeb13_3e04f823",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
         "patchSetId": 4
