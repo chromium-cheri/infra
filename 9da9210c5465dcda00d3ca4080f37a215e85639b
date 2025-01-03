@@ -45,6 +45,29 @@
       },
       "revId": "9da9210c5465dcda00d3ca4080f37a215e85639b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bec5e30_8f129c9c",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-03T03:07:03Z",
+      "side": 1,
+      "message": "maybe just `%s npm install for test`?\n(if we decide to use multiple install runs)",
+      "range": {
+        "startLine": 126,
+        "startChar": 15,
+        "endLine": 126,
+        "endChar": 43
+      },
+      "revId": "9da9210c5465dcda00d3ca4080f37a215e85639b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
