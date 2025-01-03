@@ -5,6 +5,7 @@
 package devicelabel
 
 import (
+	"fmt"
 	"testing"
 
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -15,7 +16,7 @@ import (
 	ufslabconfigpb "infra/unifiedfleet/api/v1/models/chromeos/lab"
 )
 
-const expectedTotalConvertedLabelNum = 27
+const expectedTotalConvertedLabelNum = 34
 
 // TestConvert tests that Convert can successfully converts a UFS entry to a label-based representation.
 func TestConvert(t *testing.T) {
@@ -32,6 +33,7 @@ func TestConvert(t *testing.T) {
 }
 
 func verifyForConvert(t *testing.T, k string, v *fleet.SchedulableValue) {
+	fmt.Println("Verifying Schedulable ID ", k)
 	assert.Loosely(t, v.GetSwarmingLabels(), should.Match(expectedLabelsForConvert[k]))
 }
 
@@ -100,6 +102,12 @@ var fakeChromeOSDataForConvert = &ufspb.ChromeOSDeviceData{
 		ServoUsbState:          ufslabconfigpb.HardwareState_HARDWARE_NORMAL,
 		WorkingBluetoothBtpeer: 4,
 	},
+	HwidData: &ufspb.HwidData{
+		Sku:      "123456",
+		Stylus:   true,
+		Touchpad: true,
+		Variant:  "fake-variant",
+	},
 }
 
 var expectedLabelsForConvert = map[string][]string{
@@ -128,4 +136,8 @@ var expectedLabelsForConvert = map[string][]string{
 	"label-wifi_on_site":             {"True"},
 	"label-trrs_type":                {"CTIA"},
 	"label-wificell":                 {"True"},
+	"label-hwid_sku":                 {"123456"},
+	"label-stylus":                   {"True"},
+	"label-touchpad":                 {"True"},
+	"label-variant":                  {"fake-variant"},
 }

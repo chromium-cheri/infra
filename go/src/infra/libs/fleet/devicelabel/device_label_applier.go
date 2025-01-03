@@ -242,3 +242,69 @@ func applyWificell(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, err
 	}
 	return values, nil
 }
+
+func applyHWIDSku(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	if hwidsku := data.GetHwidData().GetSku(); hwidsku != "" {
+		values.SwarmingLabels = append(values.SwarmingLabels, hwidsku)
+	}
+	return values, nil
+}
+
+func applyPhase(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	// TODO: change the source from manufacturing config info to hwid info
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	return values, nil
+}
+
+func applyStylus(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	if stylus := data.GetHwidData().GetStylus(); stylus {
+		values.SwarmingLabels = append(values.SwarmingLabels, trueString)
+	}
+	return values, nil
+}
+
+func applyTouchpad(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	if touchpad := data.GetHwidData().GetTouchpad(); touchpad {
+		values.SwarmingLabels = append(values.SwarmingLabels, trueString)
+	}
+	return values, nil
+}
+
+func applyTouchscreen(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	if touchscreen := data.GetHwidData().GetTouchscreen(); touchscreen {
+		values.SwarmingLabels = append(values.SwarmingLabels, trueString)
+	}
+	return values, nil
+}
+
+func applyVariant(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	if v := data.GetHwidData().GetVariant(); v != "" {
+		values.SwarmingLabels = append(values.SwarmingLabels, v)
+	}
+	return values, nil
+}
+
+func applyWifiChip(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	// TODO: change the source from manufacturing config info to hwid info
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	return values, nil
+}
