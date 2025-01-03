@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6d8776_08ff4112",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-03T02:59:13Z",
+      "side": 1,
+      "message": "let\u0027s use `make link`  and then document in the makefile that this is used in bots.",
+      "range": {
+        "startLine": 118,
+        "startChar": 56,
+        "endLine": 118,
+        "endChar": 76
+      },
+      "revId": "9da9210c5465dcda00d3ca4080f37a215e85639b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "508c44b9_3f555372",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-03T02:59:13Z",
+      "side": 1,
+      "message": "optional: can we share a single install run?",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 29
+      },
+      "revId": "9da9210c5465dcda00d3ca4080f37a215e85639b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
