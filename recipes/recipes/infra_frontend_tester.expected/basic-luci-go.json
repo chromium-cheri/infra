@@ -324,6 +324,36 @@
   },
   {
     "cmd": [
+      "npm",
+      "ci"
+    ],
+    "cwd": "[CACHE]/builder/infra/go/src/go.chromium.org/luci/analysis/frontend/ui",
+    "env": {
+      "npm_config_cache": "[CACHE]/npmcache/npm",
+      "npm_config_prefix": "[CACHE]/npmcache/pfx"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[CACHE]/npmcache/pfx/bin",
+        "[CACHE]/nodejs/bin"
+      ]
+    },
+    "luci_context": {
+      "realm": {
+        "name": "infra/luci/luci-go:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "test analysis npm install for test"
+  },
+  {
+    "cmd": [
       "rdb",
       "stream",
       "--",
@@ -385,6 +415,102 @@
       }
     },
     "name": "milo npm install"
+  },
+  {
+    "cmd": [
+      "rdb",
+      "stream",
+      "--",
+      "make",
+      "lint"
+    ],
+    "cwd": "[CACHE]/builder/infra/go/src/go.chromium.org/luci/milo/ui",
+    "env": {
+      "npm_config_cache": "[CACHE]/npmcache/npm",
+      "npm_config_prefix": "[CACHE]/npmcache/pfx"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[CACHE]/npmcache/pfx/bin",
+        "[CACHE]/nodejs/bin"
+      ]
+    },
+    "luci_context": {
+      "realm": {
+        "name": "infra/luci/luci-go:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "milo lint"
+  },
+  {
+    "cmd": [
+      "rdb",
+      "stream",
+      "--",
+      "make",
+      "build"
+    ],
+    "cwd": "[CACHE]/builder/infra/go/src/go.chromium.org/luci/milo/ui",
+    "env": {
+      "npm_config_cache": "[CACHE]/npmcache/npm",
+      "npm_config_prefix": "[CACHE]/npmcache/pfx"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[CACHE]/npmcache/pfx/bin",
+        "[CACHE]/nodejs/bin"
+      ]
+    },
+    "luci_context": {
+      "realm": {
+        "name": "infra/luci/luci-go:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "milo build"
+  },
+  {
+    "cmd": [
+      "npm",
+      "ci"
+    ],
+    "cwd": "[CACHE]/builder/infra/go/src/go.chromium.org/luci/milo/ui",
+    "env": {
+      "npm_config_cache": "[CACHE]/npmcache/npm",
+      "npm_config_prefix": "[CACHE]/npmcache/pfx"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[CACHE]/npmcache/pfx/bin",
+        "[CACHE]/nodejs/bin"
+      ]
+    },
+    "luci_context": {
+      "realm": {
+        "name": "infra/luci/luci-go:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "test milo npm install for test"
   },
   {
     "cmd": [
