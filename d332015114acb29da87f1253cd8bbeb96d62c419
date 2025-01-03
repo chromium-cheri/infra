@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd6ced3_bffd83c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529142
+      },
+      "writtenOn": "2025-01-03T08:38:11Z",
+      "side": 1,
+      "message": "Otabek, please take a look?\n\nWe\u0027re hitting 1-minute timeouts for example here: https://ci.chromium.org/ui/p/chromeos/builders/external-77-inventechp/deploy/b8726780015620153297/overview\n\n2 minutes should be enough.",
+      "revId": "d332015114acb29da87f1253cd8bbeb96d62c419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
