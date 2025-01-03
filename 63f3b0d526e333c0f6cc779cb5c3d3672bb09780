@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10bf57e1_6aac4f89",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-01-03T07:37:06Z",
+      "side": 1,
+      "message": "Sure, so we should not run when there is error in the search. Please check [4..5](https://chromium-review.googlesource.com/c/infra/infra/+/6121391/4..5)",
+      "parentUuid": "e4a83ad5_f07c74b2",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 13
+      },
+      "revId": "63f3b0d526e333c0f6cc779cb5c3d3672bb09780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a2380fa_9450591d",
@@ -72,6 +96,24 @@
       "writtenOn": "2024-12-30T19:50:52Z",
       "side": 1,
       "message": "please add log to tell that no previous run found.",
+      "revId": "63f3b0d526e333c0f6cc779cb5c3d3672bb09780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f9267b_11255467",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-01-03T07:37:06Z",
+      "side": 1,
+      "message": "Thanks Otabek, sure I have added a log. Please check [4..5](https://chromium-review.googlesource.com/c/infra/infra/+/6121391/4..5)",
+      "parentUuid": "4a2380fa_9450591d",
       "revId": "63f3b0d526e333c0f6cc779cb5c3d3672bb09780",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -101,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "565f267c_926770c7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-01-03T07:37:06Z",
+      "side": 1,
+      "message": "Sure, now ShouldRunAudit passes the audit interval as `time.Duration` objects. Please check [4..5](https://chromium-review.googlesource.com/c/infra/infra/+/6121391/4..5)",
+      "parentUuid": "4fdcd33d_7cf6baa3",
+      "range": {
+        "startLine": 40,
+        "startChar": 85,
+        "endLine": 40,
+        "endChar": 89
+      },
+      "revId": "63f3b0d526e333c0f6cc779cb5c3d3672bb09780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11adeb13_3e04f823",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
         "patchSetId": 4
@@ -112,6 +178,24 @@
       "writtenOn": "2024-12-30T19:50:52Z",
       "side": 1,
       "message": "nits: extr aline.",
+      "revId": "63f3b0d526e333c0f6cc779cb5c3d3672bb09780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb378e2d_961c49c9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-01-03T07:37:06Z",
+      "side": 1,
+      "message": "Thanks, this is removed.",
+      "parentUuid": "11adeb13_3e04f823",
       "revId": "63f3b0d526e333c0f6cc779cb5c3d3672bb09780",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
