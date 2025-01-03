@@ -113,3 +113,38 @@ func applyWorkingBluetoothBTPeer(data *ufspb.ChromeOSDeviceData) (*fleet.Schedul
 		SwarmingLabels: []string{fmt.Sprint(s.GetWorkingBluetoothBtpeer())},
 	}, nil
 }
+
+func applyBluetooth(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	hasBluetooth := data.GetMachine().GetChromeosMachine().GetHasWifiBt()
+	return &fleet.SchedulableValue{
+		SwarmingLabels: []string{boolToSwarmingString(hasBluetooth)},
+	}, nil
+}
+
+func applyCbx(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	hasCbx := data.GetMachine().GetChromeosMachine().GetIsCbx()
+	return &fleet.SchedulableValue{
+		SwarmingLabels: []string{boolToSwarmingString(hasCbx)},
+	}, nil
+}
+
+func applyFingerprint(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	// TODO: change the source from asset info to machine info
+	return &fleet.SchedulableValue{
+		SwarmingLabels: []string{},
+	}, nil
+}
+
+func applyBoard(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	board := data.GetMachine().GetChromeosMachine().GetBuildTarget()
+	return &fleet.SchedulableValue{
+		SwarmingLabels: []string{board},
+	}, nil
+}
+
+func applyModel(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	model := data.GetMachine().GetChromeosMachine().GetModel()
+	return &fleet.SchedulableValue{
+		SwarmingLabels: []string{model},
+	}, nil
+}

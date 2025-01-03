@@ -15,14 +15,17 @@ import (
 	ufslabconfigpb "infra/unifiedfleet/api/v1/models/chromeos/lab"
 )
 
+const expectedTotalConvertedLabelNum = 19
+
 // TestConvert tests that Convert can successfully converts a UFS entry to a label-based representation.
 func TestConvert(t *testing.T) {
 	t.Parallel()
 
 	device, err := ConvertChromeOS(fakeChromeOSDataForConvert)
+
 	assert.Loosely(t, err, should.BeNil)
 	assert.Loosely(t, device, should.NotBeNil)
-	assert.Loosely(t, len(device.GetDeviceLabels()), should.Equal(14))
+	assert.Loosely(t, len(device.GetDeviceLabels()), should.Equal(expectedTotalConvertedLabelNum))
 	for _, l := range device.GetDeviceLabels() {
 		verifyForConvert(t, l.GetSchedulableId(), l.GetSchedulableValue())
 	}
@@ -38,6 +41,9 @@ var fakeChromeOSDataForConvert = &ufspb.ChromeOSDeviceData{
 		Device: &ufspb.Machine_ChromeosMachine{
 			ChromeosMachine: &ufspb.ChromeOSMachine{
 				BuildTarget: "fizz-labstation",
+				Model:       "fizz-model",
+				HasWifiBt:   false,
+				IsCbx:       true,
 			},
 		},
 	},
@@ -91,4 +97,9 @@ var expectedLabelsForConvert = map[string][]string{
 	"label-servo_state":              {"NO_SSH"},
 	"label-servo_usb_state":          {"NORMAL"},
 	"label-working_bluetooth_btpeer": {"4"},
+	"label-bluetooth":                {"False"},
+	"label-cbx":                      {"True"},
+	"label-fingerprint":              {},
+	"label-board":                    {"fizz-labstation"},
+	"label-model":                    {"fizz-model"},
 }
