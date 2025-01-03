@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1845b119_eee08b5f",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-01-03T05:52:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec6d8776_08ff4112",
+      "range": {
+        "startLine": 118,
+        "startChar": 56,
+        "endLine": 118,
+        "endChar": 76
+      },
+      "revId": "9da9210c5465dcda00d3ca4080f37a215e85639b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "508c44b9_3f555372",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f197c861_f86d587a",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-01-03T05:52:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "508c44b9_3f555372",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 29
+      },
+      "revId": "9da9210c5465dcda00d3ca4080f37a215e85639b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bec5e30_8f129c9c",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-01-03T03:07:03Z",
       "side": 1,
       "message": "maybe just `%s npm install for test`?\n(if we decide to use multiple install runs)",
+      "range": {
+        "startLine": 126,
+        "startChar": 15,
+        "endLine": 126,
+        "endChar": 43
+      },
+      "revId": "9da9210c5465dcda00d3ca4080f37a215e85639b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3099980_29e12be2",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-01-03T05:52:10Z",
+      "side": 1,
+      "message": "I restructured the npm install step",
+      "parentUuid": "0bec5e30_8f129c9c",
       "range": {
         "startLine": 126,
         "startChar": 15,
