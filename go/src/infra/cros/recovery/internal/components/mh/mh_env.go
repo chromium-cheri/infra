@@ -12,9 +12,16 @@ import (
 // Path to ADB CLI in MH container.
 const ADBPath = "/usr/local/google/mobileharness/ate/adb"
 
+var isMHContainerCache = ""
+
+// IsMH tells if execution is in MH container.
 func IsMH() bool {
-	if _, err := os.Stat(ADBPath); err == nil {
-		return true
+	if isMHContainerCache == "" {
+		if _, err := os.Stat(ADBPath); err == nil {
+			isMHContainerCache = "yes"
+		} else {
+			isMHContainerCache = "no"
+		}
 	}
-	return false
+	return isMHContainerCache == "yes"
 }

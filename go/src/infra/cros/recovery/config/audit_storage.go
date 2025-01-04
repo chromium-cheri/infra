@@ -16,7 +16,7 @@ func CrosAuditStorageConfig() *Configuration {
 			PlanCrOSAudit: {
 				CriticalActions: []string{
 					"Device is pingable (simple)",
-					"Is Android based",
+					"Mark DUT as Android if Andoid based",
 					"Audit storage",
 				},
 				Actions: crosRepairActions(),
