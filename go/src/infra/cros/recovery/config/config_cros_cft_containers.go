@@ -4,6 +4,12 @@
 
 package config
 
+import (
+	"time"
+
+	durationpb "google.golang.org/protobuf/types/known/durationpb"
+)
+
 // Actions to start and stop cft containers.
 func addCrosCftContainers(actions map[string]*Action) {
 	am := map[string]*Action{
@@ -25,7 +31,8 @@ func addCrosCftContainers(actions map[string]*Action) {
 			Dependencies: []string{
 				"Stop ADB-base",
 			},
-			ExecName: "ctr_start_adb_container",
+			ExecName:    "ctr_start_adb_container",
+			ExecTimeout: durationpb.New(time.Minute * 2),
 		},
 		"Stop ADB-base": {
 			Docs: []string{
@@ -46,7 +53,8 @@ func addCrosCftContainers(actions map[string]*Action) {
 			Dependencies: []string{
 				"Stop Servo-Nexus",
 			},
-			ExecName: "ctr_servo_nexus_start_container",
+			ExecName:    "ctr_servo_nexus_start_container",
+			ExecTimeout: durationpb.New(time.Minute * 2),
 		},
 		"Stop Servo-Nexus": {
 			Docs: []string{
