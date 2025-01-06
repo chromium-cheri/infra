@@ -90,7 +90,9 @@ def _try_promote_staging_to_prod(api, gae_dir):
       cmd=[
           gae_dir / 'scripts' / 'promote.py',
           '--canary',
-          '--stable',
+          # Do not promote the stable channel because we use it to track a
+          # X-weeks-old LUCI UI version. See b/381131084.
+          # '--stable',
           '--json',
           'luci-milo',
           # Promote the UI service only.
