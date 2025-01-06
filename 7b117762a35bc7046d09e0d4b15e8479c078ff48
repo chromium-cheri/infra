@@ -34,6 +34,24 @@
       "parentUuid": "1637d818_b3310c75",
       "revId": "7b117762a35bc7046d09e0d4b15e8479c078ff48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc2259c_4973b981",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-01-06T02:42:44Z",
+      "side": 1,
+      "message": "I tested `nmake PLATFORM\u003d$BUILD_DIR NO_ASM_GNU\u003d1` for win arm64 and it works fine. If performance isn\u0027t critical here could this be the workaround?",
+      "parentUuid": "3eef6f03_caf219bd",
+      "revId": "7b117762a35bc7046d09e0d4b15e8479c078ff48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
