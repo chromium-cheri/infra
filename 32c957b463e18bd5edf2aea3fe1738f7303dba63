@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "792a3c31_cdaf52cd",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_cft_containers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-06T17:42:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "35d8a85b_67711e3a",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "32c957b463e18bd5edf2aea3fe1738f7303dba63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02ff7e59_543ada0d",
@@ -113,6 +137,30 @@
       "side": 1,
       "message": "Okay, I will make a change here.",
       "parentUuid": "02ff7e59_543ada0d",
+      "range": {
+        "startLine": 51,
+        "startChar": 44,
+        "endLine": 51,
+        "endChar": 47
+      },
+      "revId": "32c957b463e18bd5edf2aea3fe1738f7303dba63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f96a3e07_65f73d23",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_cft_containers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-06T17:42:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "63ca5536_36f2af69",
       "range": {
         "startLine": 51,
         "startChar": 44,
