@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "13d620e7c8eeaa32510f8461355c39446274c310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d378e162_9637de27",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2189,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-01-06T09:50:37Z",
+      "side": 1,
+      "message": "drive-by formatting since git cl upload complained.",
+      "range": {
+        "startLine": 2188,
+        "startChar": 0,
+        "endLine": 2189,
+        "endChar": 53
+      },
+      "revId": "13d620e7c8eeaa32510f8461355c39446274c310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
