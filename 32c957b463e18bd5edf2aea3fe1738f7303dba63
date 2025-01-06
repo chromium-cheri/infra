@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ffa027_8d5c8bca",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_cft_containers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-06T00:17:49Z",
+      "side": 1,
+      "message": "why do we need 2 minutes to start adb?",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "32c957b463e18bd5edf2aea3fe1738f7303dba63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02ff7e59_543ada0d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_cft_containers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-06T00:17:49Z",
+      "side": 1,
+      "message": "i assume we need more time as it also time to create container. mabe set 3-4 minutes as it also can takes time to pull image.",
+      "range": {
+        "startLine": 51,
+        "startChar": 44,
+        "endLine": 51,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ce587a1d_860dd509",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_cft_containers.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tExecTimeout: durationpb.New(time.Minute * 4),\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_cft_containers.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tExecTimeout: durationpb.New(time.Minute * 4),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32c957b463e18bd5edf2aea3fe1738f7303dba63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
