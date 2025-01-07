@@ -258,46 +258,58 @@ func (cmd *SummarizeCmd) RestructureResultsMap(testResultMap map[string][]*data.
 func ProcessResultsMap(ctx context.Context, keys []string, resultMap map[string][]*data.TestResults) error {
 	var err error
 	for _, key := range keys {
-		step, _ := build.StartStep(ctx, key)
-		defer func() { step.End(err) }()
 
 		resultsList := resultMap[key]
 		// sort by attempt
 		sort.Sort(data.ByAttempt(resultsList))
-		links := []string{}
-
-		for _, result := range resultsList {
-			// regardless of error/non-error, log the testCases
-			LogTestCasesIfAny(ctx, result, step)
-			err = result.GetFailureErr()
-			if result.TopLevelError != nil {
-				DisplayError(ctx, result, step)
-				continue
-			}
-			buildUrl := result.BuildUrl
-
-			linkStr := "* "
-			if result.Attempt > 0 {
-				linkStr = fmt.Sprintf("%sretry #%d: ", linkStr, result.Attempt)
-			}
-
-			logLink := result.Results.GetLogData().GetTesthausUrl()
-			if logLink != "" {
-				linkStr = fmt.Sprintf("%s[log link](%s),", linkStr, logLink)
-			}
-
-			if buildUrl != "" {
-				linkStr = fmt.Sprintf("%s [task link](%s)", linkStr, buildUrl)
-			}
-
-			if linkStr != "* " {
-				links = append(links, linkStr)
-			}
-
+		if resultErr := DisplayResult(ctx, key, resultsList); resultErr != nil {
+			err = resultErr
 		}
-		if len(links) > 0 {
-			step.SetSummaryMarkdown(strings.Join(links, "\n"))
+	}
+
+	return err
+}
+
+func DisplayResult(ctx context.Context, key string, resultsList []*data.TestResults) error {
+	var err error
+	step, _ := build.StartStep(ctx, key)
+	defer func() { step.End(err) }()
+
+	links := []string{}
+
+	for _, result := range resultsList {
+		// regardless of error/non-error, log the testCases
+		LogTestCasesIfAny(ctx, result, step)
+		if resultErr := result.GetFailureErr(); resultErr != nil {
+			err = resultErr
 		}
+		if result.TopLevelError != nil {
+			DisplayError(ctx, result, step)
+			continue
+		}
+		buildUrl := result.BuildUrl
+
+		linkStr := "* "
+		if result.Attempt > 0 {
+			linkStr = fmt.Sprintf("%sretry #%d: ", linkStr, result.Attempt)
+		}
+
+		logLink := result.Results.GetLogData().GetTesthausUrl()
+		if logLink != "" {
+			linkStr = fmt.Sprintf("%s[log link](%s),", linkStr, logLink)
+		}
+
+		if buildUrl != "" {
+			linkStr = fmt.Sprintf("%s [task link](%s)", linkStr, buildUrl)
+		}
+
+		if linkStr != "* " {
+			links = append(links, linkStr)
+		}
+
+	}
+	if len(links) > 0 {
+		step.SetSummaryMarkdown(strings.Join(links, "\n"))
 	}
 
 	return err
