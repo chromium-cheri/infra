@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2c7704_7fc8aa37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-01-07T06:52:13Z",
+      "side": 1,
+      "message": "kythe v0.0.68 blocked try-job because they haven\u0027t uploaded the artifact yet. We can wait for some days or set it to an older version.",
+      "revId": "3bc0c4781ee2654cb089cf34bc2b6b194a0333be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
