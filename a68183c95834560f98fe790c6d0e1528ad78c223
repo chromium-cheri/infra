@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8e5f97c_7f8fae19",
+        "filename": "go/src/infra/cros/recovery/config_trees/browser_repair.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 74831,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2025-01-07T23:17:17Z",
+      "side": 1,
+      "message": "we can skip this command if we make the modification in [cros_is_valid_fingerprint_board](https://chromium-review.googlesource.com/c/infra/infra/+/6153297/comment/3b4a78c9_28626d3e/)",
+      "range": {
+        "startLine": 74827,
+        "startChar": 0,
+        "endLine": 74831,
+        "endChar": 81
+      },
+      "revId": "a68183c95834560f98fe790c6d0e1528ad78c223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a384d5e8_81b7c65a",
         "filename": "go/src/infra/cros/recovery/config_trees/browser_repair.yaml",
         "patchSetId": 1
