@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c62129c9_7c024a53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-07T00:00:01Z",
+      "side": 1,
+      "message": "can you elaborate a bit here about the feature that this CL is intending to add, why and how it will be used?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "3c1b811c4f6b4379b2469d588ac3d4996ba0e454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c924a07_c7eadc1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-07T00:00:01Z",
+      "side": 1,
+      "message": "lgtm w/ comments",
+      "revId": "3c1b811c4f6b4379b2469d588ac3d4996ba0e454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72810763_b6d44d72",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-07T00:00:01Z",
+      "side": 1,
+      "message": "we do have https://pkg.go.dev/go.chromium.org/luci/common/flag#StringSlice for this sort of thing btw",
+      "revId": "3c1b811c4f6b4379b2469d588ac3d4996ba0e454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
