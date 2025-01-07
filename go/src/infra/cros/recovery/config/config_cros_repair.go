@@ -4890,10 +4890,19 @@ func crosRepairActions() map[string]*Action {
 		},
 		"Collect fingerprint": {
 			Docs: []string{
-				"Collect fingerprintBoard, fingerprintMcu, and fingerprintSensor, verify they match cros_config fingerprint board, and add to UFS and recoveries's fingerprint labels.",
+				"Collect data for fingerprintBoard, fingerprintMcu, and fingerprintSensor labels.",
+				"Verify they data matches cros_config fingerprint board.",
 			},
 			ExecName:               "cros_collect_fingerprint",
 			AllowFailAfterRecovery: true,
+		},
+		"Has valid Fingerprint board value": {
+			Docs: []string{
+				"Validate if fingerprint has valid value.",
+			},
+			ExecName:      "cros_is_valid_fingerprint_board",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			RunControl:    RunControl_ALWAYS_RUN,
 		},
 		"Power-off the DUT using AMT": {
 			Docs: []string{
@@ -4960,6 +4969,10 @@ func crosRepairActions() map[string]*Action {
 		"FPMCU is working": {
 			Docs: []string{
 				"Check FPMCU is working and can provide version info.",
+			},
+			Conditions: []string{
+				"Collect fingerprint",
+				"Has valid Fingerprint board value",
 			},
 			ExecName: "cros_run_command",
 			ExecExtraArgs: []string{
