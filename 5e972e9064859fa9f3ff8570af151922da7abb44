@@ -1,0 +1,139 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27ac8424_23c563b5",
+        "filename": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-07T21:46:58Z",
+      "side": 1,
+      "message": "nit: use full name",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f395f990_62d63cc1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "\tDuration        float64\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "\t\tdurs[resp.Normalized_test] \u003d resp.Duration\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5e972e9064859fa9f3ff8570af151922da7abb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf4d201_176219a3",
+        "filename": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-07T21:46:58Z",
+      "side": 1,
+      "message": "parameterize it?",
+      "range": {
+        "startLine": 103,
+        "startChar": 100,
+        "endLine": 103,
+        "endChar": 101
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cbb37ef3_9b297835",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "const (\n\tdataset         \u003d \"analytics\"\n\tresultsTable     \u003d \"CTPV2Metrics\"\n\ttaskResultsTable \u003d \"CTPV2TaskMetrics\"\n\tsaProject       \u003d \"chromeos-test-platform-data\"\n\tsaFile          \u003d \"/creds/service_accounts/service-account-chromeos.json\"\n\tStart           \u003d \"START\"\n\tSuccess         \u003d \"SUCCESS\"\n\tFail            \u003d \"FAIL\"\n\tPanic           \u003d \"PANIC\"\n\tminDuration     \u003d 1\n)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "\tcmd :\u003d fmt.Sprintf(\"SELECT * FROM chromeos-test-platform-data.analytics.DurationCache WHERE  dur \u003e %d and harness \u003d \\\"%s\\\" ORDER BY dur DESC\", minDuration, harness)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "\t\tcmd \u003d fmt.Sprintf(\"SELECT * FROM chromeos-test-platform-data.analytics.DurationCache WHERE board \u003d \\\"%s\\\" and dur \u003e %d and harness \u003d \\\"%s\\\" ORDER BY dur DESC\", board, minDuration, harness)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5e972e9064859fa9f3ff8570af151922da7abb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb315bc_bcd397a7",
+        "filename": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-07T21:46:58Z",
+      "side": 1,
+      "message": "parameterize",
+      "range": {
+        "startLine": 105,
+        "startChar": 118,
+        "endLine": 105,
+        "endChar": 119
+      },
+      "revId": "5e972e9064859fa9f3ff8570af151922da7abb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
