@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94502f33_d06b1acc",
+        "filename": "go/src/infra/cros/recovery/config_trees/browser_repair.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 74831,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-07T23:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8e5f97c_7f8fae19",
+      "range": {
+        "startLine": 74827,
+        "startChar": 0,
+        "endLine": 74831,
+        "endChar": 81
+      },
+      "revId": "a68183c95834560f98fe790c6d0e1528ad78c223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a384d5e8_81b7c65a",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-07T23:16:07Z",
       "side": 1,
       "message": "spelling\n```suggestion\n                        - Validate if fingerprint has valid value.\n```",
+      "range": {
+        "startLine": 74835,
+        "startChar": 61,
+        "endLine": 74835,
+        "endChar": 67
+      },
+      "revId": "a68183c95834560f98fe790c6d0e1528ad78c223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b044c2d_45189086",
+        "filename": "go/src/infra/cros/recovery/config_trees/browser_repair.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 74835,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-07T23:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a384d5e8_81b7c65a",
       "range": {
         "startLine": 74835,
         "startChar": 61,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b74ea5_f60db2fc",
+        "filename": "go/src/infra/cros/recovery/config_trees/cros_deploy.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 87752,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-07T23:59:47Z",
+      "side": 1,
+      "message": "Done. yaml is just generated code for validation of changes. the logic stay in the golang files.",
+      "parentUuid": "e5f086cb_87e371cf",
+      "range": {
+        "startLine": 87752,
+        "startChar": 54,
+        "endLine": 87752,
+        "endChar": 67
+      },
+      "revId": "a68183c95834560f98fe790c6d0e1528ad78c223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6af4842a_0092de88",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f22f23f_cc0e55dc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-07T23:59:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6af4842a_0092de88",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 49
+      },
+      "revId": "a68183c95834560f98fe790c6d0e1528ad78c223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b4a78c9_28626d3e",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-01-07T23:16:07Z",
       "side": 1,
       "message": "It looks like this grabs board from the Fingerprint.Board assigned in \"cros_collect_fingerprint\" action. Board will not be assigned if fpmcu is not operational (see above comment, line 109).\n\nAnother option would be to run the command which gets fingerprint board:\n```\n\tconst boardCmd \u003d `cros_config /fingerprint board`\n\tboard, err :\u003d r(ctx, info.GetExecTimeout(), boardCmd)\n\tif err !\u003d nil || board \u003d \"\" {\n\t\t// Device does not have fingerprint.\n\t\treturn errors.Reason(\"is fingerprint board specified: invalid board value\").Err()\n\t\t}\n```",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 56
+      },
+      "revId": "a68183c95834560f98fe790c6d0e1528ad78c223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24566c8f_0e3109b5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-07T23:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b4a78c9_28626d3e",
       "range": {
         "startLine": 119,
         "startChar": 1,
