@@ -22,6 +22,71 @@
       },
       "revId": "149e40f6f67fdfde8d4047e51197fde17b13d549",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e872892_b95ad317",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-01-07T10:19:13Z",
+      "side": 1,
+      "message": "Yes, this usually only needed when there is config changes in the plans. I think your changes doesnt\u0027 change the config which should be alright without it. What do you think Garry?",
+      "parentUuid": "8de20ee2_aed12fa1",
+      "range": {
+        "startLine": 22,
+        "startChar": 38,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "149e40f6f67fdfde8d4047e51197fde17b13d549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc0320a_2b67bb2b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-01-07T10:19:13Z",
+      "side": 1,
+      "message": "extra `Legacy`",
+      "range": {
+        "startLine": 168,
+        "startChar": 3,
+        "endLine": 168,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2020ed0a_18a728c2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "// updateAudioBeamformingTypeExec updates the DUT\u0027s Audio Beamforming type\n"
+            }
+          ]
+        }
+      ],
+      "revId": "149e40f6f67fdfde8d4047e51197fde17b13d549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
