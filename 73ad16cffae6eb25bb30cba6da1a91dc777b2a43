@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "508ea4e6_7c9a2e08",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-01-07T06:21:15Z",
+      "side": 1,
+      "message": "Just noticed this.\nThere\u0027s no point wrapping this command under ResultDB.\nThis create an extra invocation with no benefit.",
+      "range": {
+        "startLine": 127,
+        "startChar": 37,
+        "endLine": 127,
+        "endChar": 55
+      },
+      "revId": "73ad16cffae6eb25bb30cba6da1a91dc777b2a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
