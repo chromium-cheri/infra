@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5999a1c8_b04b2767",
+        "filename": "go/src/infra/cros/cmd/ctpv2/data/test_results.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-07T21:43:27Z",
+      "side": 1,
+      "message": "why ? a publish error should be a blocking error",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "831baf96af136967174e55b1e5030995b171aef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2eee31f_b5a97a80",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-07T21:43:27Z",
+      "side": 1,
+      "message": "explain this?",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 81
+      },
+      "revId": "831baf96af136967174e55b1e5030995b171aef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529b7493_1f508521",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-07T21:43:27Z",
+      "side": 1,
+      "message": "why are we splitting these into 2? whats the goal/usecase we are tyrying to solve here?",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 13
+      },
+      "revId": "831baf96af136967174e55b1e5030995b171aef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
