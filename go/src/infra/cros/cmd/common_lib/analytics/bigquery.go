@@ -6,12 +6,14 @@ package analytics
 
 import (
 	"context"
+	"fmt"
 	"strconv"
 	"strings"
 	"time"
 
 	"cloud.google.com/go/bigquery"
 	"cloud.google.com/go/civil"
+	"google.golang.org/api/iterator"
 	"google.golang.org/api/option"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
@@ -87,6 +89,43 @@ func InsertCTPMetrics(c *bigquery.Client, data []*BqData) error {
 		return err
 	}
 	return nil
+}
+
+type resSchema struct {
+	Normalized_test string
+	Dur             float64
+}
+
+// ReadDurationMetrics.
+func ReadDurationMetrics(c *bigquery.Client, board string, harness string) (map[string]float64, error) {
+	ctx := context.Background()
+	durs := make(map[string]float64)
+	cmd := fmt.Sprintf("SELECT * FROM chromeos-test-platform-data.analytics.DurationCache WHERE  dur > 1 and harness = \"%s\" ORDER BY dur DESC", harness)
+	if board != "" {
+		cmd = fmt.Sprintf("SELECT * FROM chromeos-test-platform-data.analytics.DurationCache WHERE board = \"%s\" and dur > 1 and harness = \"%s\" ORDER BY dur DESC", board, harness)
+	}
+
+	bqQ := c.Query(cmd)
+	// Execute the query.
+	it, err := bqQ.Read(ctx)
+	if err != nil {
+		fmt.Printf("INFORMATIONAL: query error: %s", err)
+	}
+
+	for {
+		var resp resSchema
+		err := it.Next(&resp)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			fmt.Println("found this err while parsing", err)
+			return nil, err
+		}
+		durs[resp.Normalized_test] = resp.Dur
+	}
+
+	return durs, nil
 }
 
 // InsertCTPMetrics will insert the CTP Analytics Data into the CTPv2TaskMetrics Table.
