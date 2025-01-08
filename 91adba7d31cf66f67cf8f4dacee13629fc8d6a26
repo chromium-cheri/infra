@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99dc61e1_29dd33a7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labels.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-08T22:59:33Z",
+      "side": 1,
+      "message": "Unfortunately, this is not accurate. The `MachineLSE.UpdateTime` value gets set as part of the data access layer (`unifiedfleet/app/model/inventory`), where it gets set immediately before it gets sent to the database.\n\nThere are two ways to fix it. 1) Modify the data access layer or 2) set this field as part of any read function. I think 2) probably makes the most sense.",
+      "fixSuggestions": [
+        {
+          "fixId": "c52a5cbf_f123886a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/labels.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/labels.go",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/labels.go",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "\t\tTime:     deviceData.GetDutState().GetUpdateTime().Seconds,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "91adba7d31cf66f67cf8f4dacee13629fc8d6a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
