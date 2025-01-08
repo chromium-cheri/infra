@@ -227,13 +227,7 @@ func (cmd *SummarizeCmd) RestructureResultsMap(testResultMap map[string][]*data.
 			} else {
 				// Processing non-3d results
 				resultBMVkey := common.ExtractPrefixUntilDelimiter(result.Key, "-shard")
-				if _, ok := reqChain[resultBMVkey]; !ok && resultBMVkey != common.EnumerationErrKey {
-					// should not happen
-					return nil, fmt.Errorf("result key %s not found in request chain!", resultBMVkey)
-				}
-				if resultBMVkey == common.EnumerationErrKey {
-					// in this case there won't be any individual test results for each BMVs.
-					// so we need to copy the same result of each (similar to 3d procressing).
+				if DoesResultBelongToAllRequestsInChain(reqChain, resultBMVkey) {
 					for _, chainedKey := range reqChain {
 						if _, ok := ret[chainedKey]; !ok {
 							ret[chainedKey] = []*data.TestResults{}
@@ -253,6 +247,19 @@ func (cmd *SummarizeCmd) RestructureResultsMap(testResultMap map[string][]*data.
 	}
 
 	return ret, nil
+}
+
+func DoesResultBelongToAllRequestsInChain(reqChain map[string]string, resultBMVkey string) bool {
+	// resultBMVkey not found means the target was changed by one of the filter.
+	// right now, this is done by autovm_test_shifter_filter in non-3D scenario.
+	// in that case, the result should apply to all the requests in the chain (as same board).
+
+	// for Enum error, the key won't be in request chain either.
+	// in this case, there won't be any individual test results for each BMVs.
+	// so we need to copy the same result of each (similar to 3d procressing).
+	_, isBmvInReqChain := reqChain[resultBMVkey]
+	return !isBmvInReqChain
+
 }
 
 func ProcessResultsMap(ctx context.Context, keys []string, resultMap map[string][]*data.TestResults) error {

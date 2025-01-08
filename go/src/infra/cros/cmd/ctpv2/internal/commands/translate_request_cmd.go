@@ -155,6 +155,13 @@ func (cmd *TranslateRequestCmd) Execute(ctx context.Context) error {
 
 	cmd.InternalTestPlan = internalStruct
 
+	// Validations
+	if len(suitemd.GetSchedulingUnits()) == 0 {
+		logging.Infof(ctx, fmt.Sprintf("no scheduling units found at the end of translation. check logs to see if all of the targets are dropped."))
+		err = fmt.Errorf("No device targets found at the end of translation. Perhaps invalid targets provided in request.")
+		step.SetSummaryMarkdown(err.Error())
+	}
+
 	return err
 }
 
