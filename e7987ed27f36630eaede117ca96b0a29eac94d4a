@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b16f6b_467f74fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-08T01:35:53Z",
+      "side": 1,
+      "message": "SGTM % nit",
+      "revId": "e7987ed27f36630eaede117ca96b0a29eac94d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5846595e_de66e104",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-08T01:35:53Z",
+      "side": 1,
+      "message": "nit: Should this happen after err check? So we don\u0027t log it twice(once with empty res) on error.",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 173,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e96cd0de_4a86efdc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "\tinfo.GetChromeos().GetAudio().Beamforming \u003d strings.TrimSpace(res)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e7987ed27f36630eaede117ca96b0a29eac94d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
