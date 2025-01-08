@@ -159,10 +159,13 @@ func createBrowserServer(ctx context.Context, lse *ufspb.MachineLSE, nwOpt *ufsA
 		} else {
 			lse.ResourceState = ufspb.State_STATE_REGISTERED
 		}
+		// Generate scheduling labels
+		lse.Labels = getBrowserHostLabels(lse)
 
 		// Create the vms, update machine, update machine lses
 		if vms != nil {
 			for _, vm := range vms {
+				vm.Labels = getBrowserVMLabels(vm)
 				hc.LogVMChanges(nil, vm)
 			}
 			if _, err := inventory.BatchUpdateVMs(ctx, vms); err != nil {
@@ -249,7 +252,7 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 
 	var oldMachinelse *ufspb.MachineLSE
 	var updatedMachinelse *ufspb.MachineLSE
-	// If its a Chrome browser host, ChromeOS server or a ChormeOS labstation
+	// If its a Chrome browser host, ChromeOS server or a ChromeOS labstation
 	// ChromeBrowserMachineLSE, ChromeOSMachineLSE for a Server and Labstation
 	f := func(ctx context.Context) error {
 		hc := getHostHistoryClient(machinelse)
@@ -350,6 +353,11 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 		// Update state
 		if err := hc.stUdt.updateStateHelper(ctx, machinelse.GetResourceState()); err != nil {
 			return errors.Annotate(err, "Fail to update state to host %s", machinelse.GetName()).Err()
+		}
+
+		// Generate scheduling labels
+		if machinelse.Labels, err = getMachineLSELabels(ctx, machinelse); err != nil {
+			return errors.Annotate(err, "CreateDUT: Error generating scheduling labels").Err()
 		}
 
 		// Update machinelse entry
