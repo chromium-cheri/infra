@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e533d1a9_f1d187af",
+        "filename": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-08T00:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27ac8424_23c563b5",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 4
+      },
+      "revId": "5e972e9064859fa9f3ff8570af151922da7abb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbf4d201_176219a3",
@@ -113,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2678dfc6_8ca34f82",
+        "filename": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-08T00:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbf4d201_176219a3",
+      "range": {
+        "startLine": 103,
+        "startChar": 100,
+        "endLine": 103,
+        "endChar": 101
+      },
+      "revId": "5e972e9064859fa9f3ff8570af151922da7abb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fb315bc_bcd397a7",
@@ -126,6 +174,30 @@
       "writtenOn": "2025-01-07T21:46:58Z",
       "side": 1,
       "message": "parameterize",
+      "range": {
+        "startLine": 105,
+        "startChar": 118,
+        "endLine": 105,
+        "endChar": 119
+      },
+      "revId": "5e972e9064859fa9f3ff8570af151922da7abb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "896479fc_4f52ca27",
+        "filename": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-08T00:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fb315bc_bcd397a7",
       "range": {
         "startLine": 105,
         "startChar": 118,
