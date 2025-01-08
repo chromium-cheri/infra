@@ -51,6 +51,24 @@
       ],
       "revId": "77c8c15e17927ffc9eafa8174ff2258d59922aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9c63e9_cc114efe",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/camera/camera.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-01-08T07:38:02Z",
+      "side": 1,
+      "message": "Thanks, I have added the debug log. Please check [5..7](https://chromium-review.googlesource.com/c/infra/infra/+/6121391/5..7)",
+      "parentUuid": "6c58dcd1_b4a185ac",
+      "revId": "77c8c15e17927ffc9eafa8174ff2258d59922aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
