@@ -24,7 +24,12 @@ import (
 // CreateSchedulingUnit creates a new SchedulingUnit in datastore.
 func CreateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit) (*ufspb.SchedulingUnit, error) {
 	f := func(ctx context.Context) error {
+		var err error
 		if err := validateCreateSchedulingUnit(ctx, su); err != nil {
+			return err
+		}
+		// Generate scheduling labels
+		if su.Labels, err = getSchedulingUnitLabels(ctx, su); err != nil {
 			return err
 		}
 		if _, err := inventory.BatchUpdateSchedulingUnits(ctx, []*ufspb.SchedulingUnit{su}); err != nil {
@@ -43,6 +48,7 @@ func CreateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit) (*ufspb
 // UpdateSchedulingUnit updates existing SchedulingUnit in datastore.
 func UpdateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit, mask *field_mask.FieldMask) (*ufspb.SchedulingUnit, error) {
 	f := func(ctx context.Context) error {
+		var err error
 		// Get old/existing SchedulingUnit for logging and partial update.
 		oldsu, err := inventory.GetSchedulingUnit(ctx, su.GetName())
 		if err != nil {
@@ -67,6 +73,10 @@ func UpdateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit, mask *f
 			if err != nil {
 				return err
 			}
+		}
+		// Regenerate scheduling labels
+		if su.Labels, err = getSchedulingUnitLabels(ctx, su); err != nil {
+			return err
 		}
 		if _, err := inventory.BatchUpdateSchedulingUnits(ctx, []*ufspb.SchedulingUnit{su}); err != nil {
 			return err
