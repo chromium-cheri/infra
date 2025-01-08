@@ -257,6 +257,17 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 			return errors.Annotate(err, "unable to batch update machine %s", machine.Name).Err()
 		}
 
+		// Update DUT labels if applicable
+		if machine.GetChromeosMachine() != nil {
+			machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", machine.GetName(), false)
+			if err != nil && len(machinelses) != 0 {
+				lse := machinelses[0]
+				if err = updateDutLabels(ctx, lse, machine); err != nil {
+					logging.Errorf(ctx, "UpdateMachine - Unable to update DUT labels: %s", err)
+				}
+			}
+		}
+
 		updatedMachine = machine
 		hc.LogMachineChanges(oldMachineCopy, machine)
 		return hc.SaveChangeEvents(ctx)

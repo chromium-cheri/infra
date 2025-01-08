@@ -1444,3 +1444,22 @@ func validateUpdateTestData(ctx context.Context, hostname string) error {
 
 	return nil
 }
+
+// updateDutLabels updates the DUT MachineLSE labels
+// This function must be used in a transaction
+func updateDutLabels(ctx context.Context, lse *ufspb.MachineLSE, machine *ufspb.Machine) error {
+	var err error
+	if lse == nil {
+		return fmt.Errorf("UpdateDutLabels - lse is nil")
+	}
+	// Generate scheduling labels
+	if lse.Labels, err = getChromeOSBotLabelsWithLSEAndMachine(ctx, lse, machine); err != nil {
+		return errors.Annotate(err, "UpdateDutLabels: Error generating scheduling labels for DUT").Err()
+	}
+	// Update DUT
+	_, err = inventory.UpdateMachineLSE(ctx, lse)
+	if err != nil {
+		logging.Errorf(ctx, "UpdateDutLabels: Failed to update MachineLSE DUT in datastore: %s", err)
+	}
+	return nil
+}

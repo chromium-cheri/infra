@@ -119,6 +119,13 @@ func UpdateDutState(ctx context.Context, ds *chromeosLab.DutState) (*chromeosLab
 			return errors.Annotate(err, "Unable to update dut state for %s", ds.GetId().GetValue()).Err()
 		}
 		hc.LogDutStateChanges(oldDS, ds)
+
+		// If DUT exists, regenerate labels
+		if machineLSE != nil {
+			if err = updateDutLabels(ctx, machineLSE, nil); err != nil {
+				logging.Errorf(ctx, "UpdateDutState - Unable to update DUT labels: %s", err)
+			}
+		}
 		return hc.SaveChangeEvents(ctx)
 	}
 
