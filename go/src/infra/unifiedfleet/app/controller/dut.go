@@ -124,6 +124,10 @@ func CreateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 		if err := dolosHostValidation(ctx, machinelse, nil); err != nil {
 			return err
 		}
+		// Generate scheduling labels
+		if machinelse.Labels, err = getChromeOSBotLabelsWithLSEAndMachine(ctx, machinelse, machine); err != nil {
+			return errors.Annotate(err, "Error generating scheduling labels").Err()
+		}
 
 		// BatchUpdate both DUT (and its machine), and Labstation
 		if _, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine}); err != nil {
@@ -331,6 +335,11 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 				return err
 			}
 			machinelses = append(machinelses, newLabstationMachinelse)
+		}
+
+		// Generate scheduling labels
+		if machinelse.Labels, err = getChromeOSBotLabelsWithLSEAndMachine(ctx, machinelse, machine); err != nil {
+			return errors.Annotate(err, "UpdateDUT - Error generating scheduling labels").Err()
 		}
 
 		// BatchUpdate both DUT and Labstation(s)
