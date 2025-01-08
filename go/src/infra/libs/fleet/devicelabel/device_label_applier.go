@@ -6,6 +6,7 @@ package devicelabel
 
 import (
 	"fmt"
+	"strings"
 
 	"infra/libs/fleet"
 	ufspb "infra/unifiedfleet/api/v1/models"
@@ -308,3 +309,188 @@ func applyWifiChip(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, err
 	}
 	return values, nil
 }
+
+func applyRaccEnabledStatus(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	if v := data.GetHwidData().GetRaccEnabledStatus(); v != "" {
+		values.SwarmingLabels = append(values.SwarmingLabels, v)
+	}
+	return values, nil
+}
+
+func applyDLMSkuID(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	if v := data.GetMachine().GetChromeosMachine().GetDlmSkuId(); v != "" {
+		values.SwarmingLabels = append(values.SwarmingLabels, v)
+	}
+	return values, nil
+}
+
+func applyFingerprintBoard(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	if v := data.GetDutState().GetFingerprintBoard(); v != "" {
+		values.SwarmingLabels = append(values.SwarmingLabels, v)
+	}
+	return values, nil
+}
+
+func applyModemType(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	t := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut().GetModeminfo().GetType()
+	if t != ufslabconfigpb.ModemType_MODEM_TYPE_UNSPECIFIED {
+		values.SwarmingLabels = append(values.SwarmingLabels, t.String())
+	}
+	return values, nil
+}
+
+func applyServoComponent(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	c := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().GetServoComponent()
+	values.SwarmingLabels = append(values.SwarmingLabels, c...)
+	return values, nil
+}
+
+func applySku(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	if sku := data.GetMachine().GetChromeosMachine().GetSku(); sku != "" {
+		values.SwarmingLabels = append(values.SwarmingLabels, sku)
+	}
+	return values, nil
+}
+
+func applySupportedCarriers(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	peri := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
+	for _, c := range peri.GetSupportedCarriers() {
+		values.SwarmingLabels = append(values.SwarmingLabels, fmt.Sprintf("CARRIER_%s", strings.ToUpper(c)))
+	}
+	return values, nil
+}
+
+func applyWifiRouterFeatures(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	peri := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
+	for _, f := range peri.Wifi.GetWifiRouterFeatures() {
+		values.SwarmingLabels = append(values.SwarmingLabels, f.String())
+	}
+	return values, nil
+}
+
+func applyWifiRouterModels(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	peri := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
+	for _, r := range peri.Wifi.GetWifiRouters() {
+		if r.GetModel() != "" {
+			values.SwarmingLabels = append(values.SwarmingLabels, r.GetModel())
+		}
+	}
+	return values, nil
+}
+
+func applyWifiState(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	return &fleet.SchedulableValue{
+		SwarmingLabels: []string{hardwareStateToSwarmingString(data.GetDutState().GetWifiState())},
+	}, nil
+}
+
+func applyBotSize(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	hive := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut().GetHive()
+	if strings.HasSuffix(hive, "large") || !strings.HasPrefix(hive, "cloudbots") {
+		values.SwarmingLabels = append(values.SwarmingLabels, "BOT_SIZE_LARGE")
+	}
+	return values, nil
+}
+
+func applyCameraboxFacing(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	peri := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
+	if facing := peri.GetCameraboxInfo().GetFacing(); facing != ufslabconfigpb.Camerabox_FACING_UNKNOWN {
+		values.SwarmingLabels = append(values.SwarmingLabels, fmt.Sprintf("CAMERABOX_%s", facing.String()))
+	}
+	return values, nil
+}
+
+func applyCarrier(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	peri := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
+	if peri.GetCarrier() != "" {
+		values.SwarmingLabels = append(values.SwarmingLabels, fmt.Sprintf("CARRIER_%s", strings.ToUpper(peri.GetCarrier())))
+	}
+	return values, nil
+}
+
+func applyChameleonConnectionTypes(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+	values := &fleet.SchedulableValue{
+		SwarmingLabels: nil,
+	}
+	peri := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
+	for _, c := range peri.GetChameleon().GetChameleonConnectionTypes() {
+		if c != ufslabconfigpb.ChameleonConnectionType_CHAMELEON_CONNECTION_TYPE_INVALID {
+			values.SwarmingLabels = append(values.SwarmingLabels, c.String())
+		}
+	}
+	return values, nil
+}
+
+// TODO: Device config-based label generation needs some refactoring in UFS
+//
+// func applyCTSABI(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+// 	values := &fleet.SchedulableValue{
+// 		SwarmingLabels: nil,
+// 	}
+// 	devConfig := data.GetDe
+// 	return values, nil
+// }
+
+// func applyCTSCPU(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+// 	values := &fleet.SchedulableValue{
+// 		SwarmingLabels: nil,
+// 	}
+// 	return values, nil
+// }
+
+// func applyDeviceStability(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+// 	values := &fleet.SchedulableValue{
+// 		SwarmingLabels: nil,
+// 	}
+// 	return values, nil
+// }
+
+// func applyPower(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+// 	values := &fleet.SchedulableValue{
+// 		SwarmingLabels: nil,
+// 	}
+// 	return values, nil
+// }
+
+// func applyStorage(data *ufspb.ChromeOSDeviceData) (*fleet.SchedulableValue, error) {
+// 	values := &fleet.SchedulableValue{
+// 		SwarmingLabels: nil,
+// 	}
+// 	return values, nil
+// }
