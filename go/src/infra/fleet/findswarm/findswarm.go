@@ -23,6 +23,10 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
+
+	"go.chromium.org/luci/common/retry"
+	"go.chromium.org/luci/grpc/prpc"
+	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 type stringList []string
@@ -54,77 +58,28 @@ func init() {
 	flag.Var(&fServers, "ss", "Comma separated list of swarming servers (default value from SWARMING_SERVERS env var).")
 }
 
-var taskStates = map[string]string{
-	// This means the task is done in some manner.
-	"BOT_DIED":          "DONE",
-	"CANCELED":          "DONE",
-	"COMPLETED":         "DONE",
-	"COMPLETED_FAILURE": "DONE",
-	"COMPLETED_SUCCESS": "DONE",
-	"DEDUPED":           "DONE",
-	"EXPIRED":           "DONE",
-	"KILLED":            "DONE",
-	"NO_RESOURCE":       "DONE",
-	"TIMED_OUT":         "DONE",
+var taskStates = map[swarmingv2.TaskState]bool{
+	// These states mean the task is not done.
+	swarmingv2.TaskState_PENDING: false,
+	swarmingv2.TaskState_RUNNING: false,
 
-	// This means the task is not done.
-	"PENDING":         "NOT_DONE",
-	"PENDING_RUNNING": "NOT_DONE",
-	"RUNNING":         "NOT_DONE",
-	"":                "NOT_DONE",
+	// These states mean the task is done in some manner.
+	swarmingv2.TaskState_BOT_DIED:     true,
+	swarmingv2.TaskState_CANCELED:     true,
+	swarmingv2.TaskState_COMPLETED:    true,
+	swarmingv2.TaskState_EXPIRED:      true,
+	swarmingv2.TaskState_KILLED:       true,
+	swarmingv2.TaskState_NO_RESOURCE:  true,
+	swarmingv2.TaskState_TIMED_OUT:    true,
+	swarmingv2.TaskState_CLIENT_ERROR: true,
 }
 
-func taskIsNotDone(t string) bool {
-	return taskStates[t] == "NOT_DONE"
-}
-
-type swarmingTime struct {
-	time.Time
-}
-
-const swarmingTimeFmt = `2006-01-02T15:04:05.999999`
-
-// UnmarshalJSON implements the json.Unmarshaler interface.
-func (st *swarmingTime) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		return nil
-	}
-	var err error
-
-	st.Time, err = time.Parse(`"`+swarmingTimeFmt+`"`, string(data))
-	return err
-}
-
-type swarmingTask struct {
-	TaskID      string       `json:"task_id"`
-	Name        string       `json:"name,omitempty"`
-	State       string       `json:"state,omitempty"`
-	BotID       string       `json:"bot_id,omitempty"`
-	Tags        []string     `json:"tags,omitempty"`
-	CreatedTS   swarmingTime `json:"created_ts,omitempty"`
-	ModifiedTS  swarmingTime `json:"modified_ts,omitempty"`
-	CompletedTS swarmingTime `json:"completed_ts,omitempty"`
-	StartedTS   swarmingTime `json:"started_ts,omitempty"`
-}
-
-type swarmingTasks struct {
-	Items []swarmingTask `json:"items"`
+func taskIsDone(t swarmingv2.TaskState) bool {
+	return taskStates[t]
 }
 
 type swarmingBot struct {
-	AuthenticatedAs string              `json:"authenticated_as,omitempty"`
-	BotID           string              `json:"bot_id"`
-	Deleted         bool                `json:"deleted,omitempty"`
-	Dimensions      []swarmingDimension `json:"dimensions,omitempty"`
-	ExternalIP      string              `json:"external_ip,omitempty"`
-	FirstSeenTS     swarmingTime        `json:"first_seen_ts,omitempty"`
-	IsDead          bool                `json:"is_dead,omitempty"`
-	LastSeenTS      swarmingTime        `json:"last_seen_ts,omitempty"`
-	Quarantined     bool                `json:"quarantined,omitempty"`
-	State           string              `json:"state,omitempty"`
-	TaskID          string              `json:"task_id,omitempty"`
-	TaskName        string              `json:"task_name,omitempty"`
-	Version         string              `json:"version,omitempty"`
+	*swarmingv2.BotInfo
 }
 
 func (sb swarmingBot) CurrentState() string {
@@ -140,106 +95,92 @@ func (sb swarmingBot) CurrentState() string {
 	return "ALIVE"
 }
 
-type swarmingDimension struct {
-	Key   string   `json:"key"`
-	Value []string `json:"value"`
+// Terminate task names take two forms.
+//  1. "Terminate bot_id"
+//  2. "Terminate bot_id: reason"
+func isTerminateTask(taskName, botName string) bool {
+	pfx := fmt.Sprintf("Terminate %s", botName)
+	return taskName == pfx || strings.HasPrefix(taskName, pfx+":")
 }
 
 type swarmingClient struct {
-	addr string
-	c    *http.Client
+	addr  string
+	bots  swarmingv2.BotsClient
+	tasks swarmingv2.TasksClient
 }
 
-func (sc *swarmingClient) decodeResp(v interface{}, resp *http.Response) error {
-	defer func() {
-		err := resp.Body.Close()
-		if err != nil {
-			log.Fatal(err)
-		}
-	}()
-	if resp.StatusCode != http.StatusOK {
-		return errors.New(resp.Status)
-	}
-	return json.NewDecoder(resp.Body).Decode(v)
-}
-
-func (sc *swarmingClient) getAndDecode(v interface{}, url string) error {
-	resp, err := sc.c.Get(url)
+func (sc *swarmingClient) IsSwarming(ctx context.Context, bot string) (bool, error) {
+	sb, err := sc.Info(ctx, bot)
 	if err != nil {
-		return err
+		return false, err
 	}
-	return sc.decodeResp(v, resp)
-}
 
-func (sc *swarmingClient) postAndDecode(v interface{}, url, contentType string, body io.Reader) error {
-	resp, err := sc.c.Post(url, contentType, body)
-	if err != nil {
-		return err
-	}
-	return sc.decodeResp(v, resp)
-}
-
-func (sc *swarmingClient) isSwarming(bi swarmingBot) (bool, error) {
-	if bi.IsDead || bi.Deleted || bi.Quarantined {
+	if sb.GetIsDead() || sb.GetDeleted() || sb.GetQuarantined() {
 		return false, nil
 	}
-	lt, err := sc.LastBotTask(bi.BotID)
+
+	lt, err := sc.LastBotTask(ctx, bot)
 	if err != nil {
 		return false, err
 	}
 	if lt == nil {
 		return true, nil
 	}
-	if lt.State == "COMPLETED" && lt.Name == fmt.Sprintf("Terminate %s", bi.BotID) {
-		if !bi.LastSeenTS.After(lt.CompletedTS.Add(20 * time.Second)) {
+
+	if lt.GetState() == swarmingv2.TaskState_COMPLETED && isTerminateTask(lt.GetName(), bot) {
+		if !sb.GetLastSeenTs().AsTime().After(lt.GetCompletedTs().AsTime().Add(20 * time.Second)) {
 			return false, nil
 		}
 	}
+
 	return true, nil
 }
 
-func (sc *swarmingClient) IsSwarming(bot string) (bool, error) {
-	sb, err := sc.Info(bot)
-	if err != nil {
-		return false, err
-	}
-	return sc.isSwarming(sb)
+func (sc *swarmingClient) Info(ctx context.Context, bot string) (*swarmingv2.BotInfo, error) {
+	return sc.bots.GetBot(ctx, &swarmingv2.BotRequest{
+		BotId: bot,
+	})
 }
 
-func (sc *swarmingClient) Info(bot string) (swarmingBot, error) {
-	var sb swarmingBot
-	return sb, sc.getAndDecode(&sb, fmt.Sprintf("https://%s/_ah/api/swarming/v1/bot/%s/get", sc.addr, bot))
+func (sc *swarmingClient) BotTasks(ctx context.Context, bot string, limit int) (*swarmingv2.TaskListResponse, error) {
+	return sc.bots.ListBotTasks(ctx, &swarmingv2.BotTasksRequest{
+		BotId: bot,
+		Limit: int32(limit),
+		State: swarmingv2.StateQuery_QUERY_ALL,
+	})
 }
 
-func (sc *swarmingClient) BotTasks(bot string, limit int) (swarmingTasks, error) {
-	var tasks swarmingTasks
-	return tasks, sc.getAndDecode(&tasks, fmt.Sprintf("https://%s/_ah/api/swarming/v1/bot/%s/tasks?limit=%d", sc.addr, bot, limit))
-}
-
-func (sc *swarmingClient) LastBotTask(bot string) (*swarmingTask, error) {
-	tasks, err := sc.BotTasks(bot, 1)
+func (sc *swarmingClient) LastBotTask(ctx context.Context, bot string) (*swarmingTask, error) {
+	tasks, err := sc.BotTasks(ctx, bot, 1)
 	if err != nil {
 		return nil, err
 	}
-	if len(tasks.Items) < 1 {
+	if len(tasks.GetItems()) < 1 {
 		return nil, nil
 	}
-	return &tasks.Items[0], nil
+	return tasks.GetItems()[0], nil
 }
 
-func (sc *swarmingClient) TaskResult(taskID string) (swarmingTask, error) {
-	var task swarmingTask
-	return task, sc.getAndDecode(&task, fmt.Sprintf("https://%s/_ah/api/swarming/v1/task/%s/result", sc.addr, taskID))
+func (sc *swarmingClient) TaskResult(ctx context.Context, taskId string) (*swarmingv2.TaskResultResponse, error) {
+	return sc.tasks.GetResult(ctx, &swarmingv2.TaskIdWithPerfRequest{
+		TaskId:                  taskId,
+		IncludePerformanceStats: false,
+	})
 }
 
-func (sc *swarmingClient) Terminate(bot string) (swarmingTask, error) {
-	var task swarmingTask
-	return task, sc.postAndDecode(&task, fmt.Sprintf("https://%s/_ah/api/swarming/v1/bot/%s/terminate", sc.addr, bot), "application/json", nil)
+func (sc *swarmingClient) Terminate(ctx context.Context, bot, reason string) (*swarmingv2.TerminateResponse, error) {
+	return sc.bots.TerminateBot(ctx, &swarmingv2.TerminateRequest{
+		BotId:  bot,
+		Reason: reason,
+	})
 }
 
-func (sc *swarmingClient) PendingTaskForBot(bot string) (swarmingTasks, error) {
-	var tasks swarmingTasks
-	return tasks, sc.getAndDecode(&tasks, fmt.Sprintf("https://%s/_ah/api/swarming/v1/tasks/list?limit=1&state=PENDING&tags=id%%3A%s&fields=items", sc.addr, bot))
+func (sc *swarmingClient) PendingTaskForBot(ctx context.Context, bot string) (*swarmingv2.TaskListResponse, error) {
+	return sc.tasks.ListTasks(ctx, &swarmingv2.TasksWithPerfRequest{
+		Limit: 1,
+		State: swarmingv2.StateQuery_QUERY_PENDING,
+		Tags:  []string{fmt.Sprintf("id:%s", bot)},
+	})
 }
 
 func (sc *swarmingClient) TerminateAndWait(bot string) error {
