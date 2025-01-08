@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3630e618_a0c4724e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2025-01-08T02:38:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b9b16f6b_467f74fd",
+      "revId": "e7987ed27f36630eaede117ca96b0a29eac94d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5846595e_de66e104",
@@ -65,6 +83,30 @@
           ]
         }
       ],
+      "revId": "e7987ed27f36630eaede117ca96b0a29eac94d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6c4d5f_7159320c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2025-01-08T02:38:08Z",
+      "side": 1,
+      "message": "Done, also moved TrimSpace.",
+      "parentUuid": "5846595e_de66e104",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 173,
+        "endChar": 65
+      },
       "revId": "e7987ed27f36630eaede117ca96b0a29eac94d4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
