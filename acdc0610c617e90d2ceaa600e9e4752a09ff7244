@@ -16,6 +16,197 @@
       "message": "led: http://ci.chromium.org/b/8726344112351891457/infra",
       "revId": "acdc0610c617e90d2ceaa600e9e4752a09ff7244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd873a52_5641160b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-08T17:35:03Z",
+      "side": 1,
+      "message": "getting close to unreadable. Hiding this behind a method could be helpful, especially as we have issues in this space before that were difficult to debug",
+      "range": {
+        "startLine": 230,
+        "startChar": 7,
+        "endLine": 230,
+        "endChar": 87
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "21b22a88_68c0df2a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "func getResultsMapFromList(resultsList []*data.TestResults) map[string][]*data.TestResults {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "\t\tresultsMap, err \u003d cmd.restructureResultsMap(cmd.AllTestResults)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "\tcmd.ExecuteResponses \u003d toExecuteResponses(resultsMap)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 175,
+                "endChar": 0
+              },
+              "replacement": "\t\ttestResultsMap :\u003d getResultsMapFromList(testResults)\n\t\tnonErrorResultKeys, nonErrorResultMap, errorResultKeys, errorResultMap :\u003d groupErrAndNonErrResults(testResultsMap)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 178,
+                "endChar": 0
+              },
+              "replacement": "\t\terrResultErr :\u003d processResultsMap(ctx, errorResultKeys, errorResultMap)\n\t\tnonErrResultErr :\u003d processResultsMap(ctx, nonErrorResultKeys, nonErrorResultMap)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 210,
+                "startChar": 0,
+                "endLine": 211,
+                "endChar": 0
+              },
+              "replacement": "func (cmd *SummarizeCmd) restructureResultsMap(testResultMap map[string][]*data.TestResults) (map[string][]*data.TestResults, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 231,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tif cmd.shouldApplyResultToAllRequests(resultBMVkey, reqChain) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 258,
+                "startChar": 0,
+                "endLine": 259,
+                "endChar": 0
+              },
+              "replacement": "func (cmd *SummarizeCmd) shouldApplyResultToAllRequests(resultBMVkey string, reqChain map[string]string) bool {\n\t_, ok :\u003d reqChain[resultBMVkey]\n\treturn !ok || resultBMVkey \u003d\u003d common.EnumerationErrKey\n}\n\nfunc processResultsMap(ctx context.Context, keys []string, resultMap map[string][]*data.TestResults) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlogTestCasesIfAny(ctx, result, step)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 274,
+                "startChar": 0,
+                "endLine": 275,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tdisplayError(ctx, result, step)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 306,
+                "startChar": 0,
+                "endLine": 307,
+                "endChar": 0
+              },
+              "replacement": "func groupErrAndNonErrResults(inputMap map[string][]*data.TestResults) ([]string, map[string][]*data.TestResults, []string, map[string][]*data.TestResults) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 364,
+                "startChar": 0,
+                "endLine": 365,
+                "endChar": 0
+              },
+              "replacement": "func logTestCasesIfAny(ctx context.Context, result *data.TestResults, step *build.Step) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 372,
+                "startChar": 0,
+                "endLine": 373,
+                "endChar": 0
+              },
+              "replacement": "func displayError(ctx context.Context, result *data.TestResults, step *build.Step) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 394,
+                "startChar": 0,
+                "endLine": 395,
+                "endChar": 0
+              },
+              "replacement": "func toExecuteResponses(testResultMap map[string][]*data.TestResults) *steps.ExecuteResponses {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 402,
+                "startChar": 0,
+                "endLine": 403,
+                "endChar": 0
+              },
+              "replacement": "\t\t\ttaskResult :\u003d trResultToErTaskResult(testResult)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 430,
+                "startChar": 0,
+                "endLine": 431,
+                "endChar": 0
+              },
+              "replacement": "func trResultToErTaskResult(testResult *data.TestResults) *steps.ExecuteResponse_TaskResult {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "acdc0610c617e90d2ceaa600e9e4752a09ff7244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
