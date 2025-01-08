@@ -65,5 +65,18 @@ func getChromeBrowserLabels(ctx context.Context, hostname string) (*ufspb.Device
 }
 
 func getChromeOSLabels(ctx context.Context, hostname string) (*ufspb.DeviceLabels, error) {
-	return nil, errors.New("getChromeOSLabels not implemented")
+	// Find LSE for hostname/asset tag
+	lse, err := controller.GetMachineLSE(ctx, hostname)
+	if err != nil {
+		// Try to query and return SchedulingUnit if failed to fetch lse
+		su, err := controller.GetSchedulingUnit(ctx, hostname)
+		if err != nil {
+			return nil, grpcStatus.Error(codes.NotFound, "no valid device found")
+		}
+		if su == nil {
+			return nil, fmt.Errorf("failed to get scheduling unit for %s", hostname)
+		}
+		return su.GetLabels(), nil
+	}
+	return lse.GetLabels(), nil
 }
