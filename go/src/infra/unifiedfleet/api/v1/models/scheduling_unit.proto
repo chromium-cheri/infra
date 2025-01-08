@@ -11,10 +11,12 @@ option go_package = "infra/unifiedfleet/api/v1/models;ufspb";
 import "google/protobuf/timestamp.proto";
 import "google/api/resource.proto";
 import "google/api/field_behavior.proto";
+import "infra/unifiedfleet/api/v1/models/machine_lse.proto";
 
 // SchedulingUnit is used for supporting multi-DUT setup in ChromeOS lab.
 //
 // A SchedulingUnit will have one or more DUTs associated with it.
+// Next Tag: 13;
 message SchedulingUnit {
   option (google.api.resource) = {
         type: "unified-fleet-system.appspot.com/SchedulingUnit"
@@ -60,6 +62,8 @@ message SchedulingUnit {
   bool wificell = 10;
   // Indicates the scheduling unit is in a cellular testbed with a specific carrier.
   string carrier = 11;
+  DeviceLabels labels = 12 [
+      (google.api.field_behavior) = OUTPUT_ONLY];
 }
 
 enum SchedulingUnitType {
