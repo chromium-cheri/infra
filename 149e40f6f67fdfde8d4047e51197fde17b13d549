@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dcdb83d_316ce923",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-01-08T07:08:18Z",
+      "side": 1,
+      "message": "I usually didn\u0027t commit the protobuf changes either, because I didn\u0027t modify them and it will be confusing if the changes appears here. Usually what happens is that we create a new CL solely for those proto changes.\n\nI ran the protobuf generation, seems that its only the version change for `protoc` which shouldn\u0027t block this CL.",
+      "parentUuid": "0e872892_b95ad317",
+      "range": {
+        "startLine": 22,
+        "startChar": 38,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "149e40f6f67fdfde8d4047e51197fde17b13d549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbc0320a_2b67bb2b",
