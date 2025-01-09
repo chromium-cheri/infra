@@ -18,6 +18,7 @@ import (
 	"infra/cros/recovery/internal/components/cros"
 	"infra/cros/recovery/internal/components/linux"
 	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/gbb"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/version"
@@ -398,7 +399,7 @@ func crosSetGbbFlagsExec(ctx context.Context, info *execs.ExecInfo) error {
 	run := info.NewRunner(info.GetDut().Name)
 	actionArgs := info.GetActionArgs(ctx)
 	// The expected value in hex format. (eg. 0x18)
-	gbbHex := actionArgs.AsString(ctx, "gbb_flags", "0x0")
+	gbbHex := actionArgs.AsString(ctx, "gbb_flags", fmt.Sprintf("0x%08x", gbb.DefaultFlags))
 	checkTimeout := 15 * time.Second
 	runTimeout := info.GetExecTimeout() - checkTimeout
 	// New CMD supported from R111-15306.0.0 of ChromeOS.
