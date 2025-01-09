@@ -330,7 +330,9 @@ type tableRow struct {
 
 func parseRow(data []byte, insertID string) (*tableRow, error) {
 	row := make(map[string]bigquery.Value)
-	if err := json.Unmarshal(data, &row); err != nil {
+	d := json.NewDecoder(bytes.NewReader(data))
+	d.UseNumber()
+	if err := d.Decode(&row); err != nil {
 		return nil, fmt.Errorf("bad JSON - %s", err)
 	}
 	return &tableRow{row, insertID}, nil
