@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf72783_8f13948c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-09T23:27:08Z",
+      "side": 1,
+      "message": "This no longer builds on 32-bit platforms, e.g. https://ci.chromium.org/ui/p/infra/builders/ci/infra-continuous-win10-64/51285/overview\n\n```\n# infra/cros/recovery/internal/gbb\ncros\\recovery\\internal\\gbb\\gbb.go:98:20: cannot use VB2_GBB_FLAG_ENABLE_ADB (untyped int constant 2147483648) as int value in variable declaration (overflows)\n```\n\nPlease either fix the code to explicitly use int64 for DefaultFlags or remove 32-bit platforms from https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/packages/shivas.yaml#3 if you don\u0027t actually need them.",
+      "revId": "8a8ea25d576e1a21c6f59562478bfaf5f3cd74b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
