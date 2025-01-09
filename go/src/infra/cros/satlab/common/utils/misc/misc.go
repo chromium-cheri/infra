@@ -18,6 +18,7 @@ import (
 	"infra/cros/recovery/models"
 	"infra/cros/satlab/common/services/build_service"
 	"infra/cros/satlab/common/site"
+	"infra/cros/satlab/common/utils/parser"
 )
 
 // StageAndWriteLocalStableVersion stages a recovery image to partner bucket and writes the associated rv metadata locally
@@ -27,12 +28,19 @@ func StageAndWriteLocalStableVersion(
 	rv *models.RecoveryVersion,
 ) error {
 	buildVersion := strings.Split(rv.OsImage, "-")[1]
+	fwImageBuildVersion, err := parser.ExtractFwImageBuildVersionFrom(rv.FwImage)
+	if err != nil {
+		return errors.Annotate(err, "get firmware image build version").Err()
+	}
 	bucket := site.GetGCSImageBucket()
 	if bucket == "" {
 		return errors.New("GCS_IMAGE_BUCKET not found")
 	}
-	if _, err := service.StageBuild(ctx, rv.Board, rv.Model, buildVersion, bucket, build_service.Unset); err != nil {
+	if _, err := service.StageBuild(ctx, rv.Board, rv.Model, buildVersion, bucket, build_service.Release); err != nil {
 		return errors.Annotate(err, "stage stable version image to bucket").Err()
+	}
+	if _, err := service.StageBuild(ctx, rv.Board, rv.Model, fwImageBuildVersion, bucket, build_service.Firmware); err != nil {
+		return errors.Annotate(err, "stage stable version firmware image to bucket").Err()
 	}
 	if err := WriteLocalStableVersion(rv, site.RecoveryVersionDirectory); err != nil {
 		return errors.Annotate(err, "write local stable version").Err()
