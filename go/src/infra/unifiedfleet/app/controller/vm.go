@@ -57,6 +57,8 @@ func CreateVM(ctx context.Context, vm *ufspb.VM, nwOpt *ufsAPI.NetworkOption) (*
 				vm.MacAddress = macAddr
 			}
 		}
+		// Generate scheduling labels
+		vm.Labels = getBrowserVMLabels(vm)
 
 		// Update ip configs
 		if nwOpt.GetVlan() != "" || nwOpt.GetIp() != "" {
@@ -130,6 +132,8 @@ func UpdateVM(ctx context.Context, vm *ufspb.VM, mask *field_mask.FieldMask) (*u
 				vm.Zone = machine.GetLocation().GetZone().String()
 			}
 		}
+		// Regenerate labels
+		vm.Labels = getBrowserVMLabels(vm)
 
 		// update state
 		if err := hc.stUdt.updateStateHelper(ctx, vm.GetResourceState()); err != nil {
