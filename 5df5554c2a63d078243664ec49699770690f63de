@@ -16,6 +16,24 @@
       "message": "Please try building shivas locally with `GOARCH\u003d386 go build .` to confirm it all works before landing. There\u0027s no presubmit checks for 386 builds.",
       "revId": "5df5554c2a63d078243664ec49699770690f63de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f00b844_28c1f34a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-09T23:41:35Z",
+      "side": 1,
+      "message": "Mallet builds and works. This code is not a transitive dependency of shivas.",
+      "parentUuid": "967120de_a9727658",
+      "revId": "5df5554c2a63d078243664ec49699770690f63de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
