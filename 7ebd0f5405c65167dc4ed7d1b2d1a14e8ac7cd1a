@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b016d5_eff47fe0",
+        "filename": "go/src/infra/cros/recovery/config_trees/browser_deploy.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 100081,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2025-01-09T00:11:20Z",
+      "side": 0,
+      "message": "why have you deleted this? I believe it documents \"cros_collect_fingerprint\" which should add labels to UFS and recovery fingerprint labels.",
+      "range": {
+        "startLine": 100081,
+        "startChar": 131,
+        "endLine": 100081,
+        "endChar": 183
+      },
+      "revId": "7ebd0f5405c65167dc4ed7d1b2d1a14e8ac7cd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
