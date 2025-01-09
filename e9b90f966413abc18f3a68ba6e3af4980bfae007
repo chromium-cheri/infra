@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56d5fee_a8ec16f2",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-09T01:32:09Z",
+      "side": 1,
+      "message": "Would it be better to store this as standalone entity compare as a field in each type of existing entities? I guess this depends on how do you plan to implement \"listAll\".",
+      "fixSuggestions": [
+        {
+          "fixId": "ad80edb7_8c67f5d3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "// Next tag: 27\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 168,
+                "endChar": 0
+              },
+              "replacement": "// Next Tag: 20\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+              "range": {
+                "startLine": 286,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "// NEXT TAG: 9\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+              "range": {
+                "startLine": 294,
+                "startChar": 0,
+                "endLine": 295,
+                "endChar": 0
+              },
+              "replacement": "  chrome.chromeos_infra.skylab.proto.inventory.DeviceUnderTest dut_v1 \u003d 7;\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+              "range": {
+                "startLine": 299,
+                "startChar": 0,
+                "endLine": 300,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+              "range": {
+                "startLine": 342,
+                "startChar": 0,
+                "endLine": 343,
+                "endChar": 0
+              },
+              "replacement": "// Next Tag: 4\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+              "range": {
+                "startLine": 346,
+                "startChar": 0,
+                "endLine": 346,
+                "endChar": 0
+              },
+              "replacement": "  bool respect_automated_schedulable_labels \u003d 3;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9b90f966413abc18f3a68ba6e3af4980bfae007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
