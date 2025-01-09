@@ -159,6 +159,24 @@
       "parentUuid": "d9d76372_4784af60",
       "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f65aac9_754d0bdd",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-01-09T06:41:37Z",
+      "side": 1,
+      "message": "I\u0027m back from vacation now. I agree with Matt on this and think this CL is a good improvement.\n\nFundamentally: I think the linters that run on Gerrit should also be part of local presubmits. Usually I want to fix any errors, warnings, findings before uploading, so that the CL is \"clean\" and the reviewer can focus on the logic of my code, instead of just clicking \"Please fix\" on 20 warnings that I was going to fix anyway.\n\nI can understand ukai@ that sometimes you want to upload a CL without addressing all lint warnings first. However, in these cases, we can always override the failing presubmit check, right? I remember that `git cl upload` asks \"do you want to upload anyway?\" and you can just answer \"y\".\n\nFor the error wrapping linter, I think there\u0027s still value even if sometimes the right decision is to explicitly not use `%w`: In most cases where an error is not wrapped, the developer will just have forgotten to use `%w` rather than having made the conscious decision to *not* use `%w`. So, the linter will cause them to think about it - and if the correct answer is really to not use `%w`, they can add a comment to mute the warning and also explain why.\n\nAs Matt explains, this doesn\u0027t add more work and reduces code review round-trips, because the reviewer would have clicked \"Please fix\" anyway, and then you\u0027d have to give the same explanation in a code review comment. In the worst case, someone else later runs the linter on our whole code base, notices that there\u0027s a `%w` missing and thinks \"Nice, that\u0027s an easy fix!\", because they don\u0027t know about the discussion that happened in the code review.",
+      "parentUuid": "91df3a7d_2d381dff",
+      "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
