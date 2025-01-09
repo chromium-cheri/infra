@@ -2558,7 +2558,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "cros_set_gbb_flags",
 			ExecExtraArgs: []string{
-				"gbb_flags:0x0",
+				"gbb_flags:" + DefaultGBBFlags,
 			},
 			ExecTimeout:            &durationpb.Duration{Seconds: 180},
 			RunControl:             RunControl_ALWAYS_RUN,
@@ -2771,7 +2771,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "cros_set_gbb_by_servo",
 			ExecExtraArgs: []string{
-				"gbb_flags:0x18",
+				"gbb_flags:" + fmt.Sprintf("0x%0*x", 8, gbb.DefaultFlags + gbb.VB2_GBB_FLAG_FORCE_DEV_SWITCH_ON + gbb.VB2_GBB_FLAG_FORCE_DEV_BOOT_USB)
 			},
 			ExecTimeout:            &durationpb.Duration{Seconds: 300},
 			AllowFailAfterRecovery: true,
@@ -3554,7 +3554,7 @@ func crosRepairActions() map[string]*Action {
 			ExecExtraArgs: []string{
 				"update_ap_attempt_count:3",
 				"download_timeout:600",
-				"gbb_flags:0x18",
+				"gbb_flags:" + fmt.Sprintf("0x%0*x", 8, gbb.DefaultFlags + gbb.VB2_GBB_FLAG_FORCE_DEV_SWITCH_ON + gbb.VB2_GBB_FLAG_FORCE_DEV_BOOT_USB),
 				"use_cache_extractor:true",
 				"use_fw_targets_from_inventory:true",
 			},
@@ -3579,7 +3579,7 @@ func crosRepairActions() map[string]*Action {
 			ExecExtraArgs: []string{
 				"update_ap_attempt_count:3",
 				"download_timeout:600",
-				"gbb_flags:0x18",
+				"gbb_flags:" + fmt.Sprintf("0x%0*x", 8, gbb.DefaultFlags + gbb.VB2_GBB_FLAG_FORCE_DEV_SWITCH_ON + gbb.VB2_GBB_FLAG_FORCE_DEV_BOOT_USB),
 				"use_cache_extractor:true",
 				"use_serial_fw_target:true",
 				"use_fw_targets_from_inventory:true",
@@ -3651,7 +3651,7 @@ func crosRepairActions() map[string]*Action {
 				"update_ec_attempt_count:0",
 				"update_ap_attempt_count:3",
 				"download_timeout:600",
-				"gbb_flags:0x18",
+				"gbb_flags:" + fmt.Sprintf("0x%0*x", 8, gbb.DefaultFlags + gbb.VB2_GBB_FLAG_FORCE_DEV_SWITCH_ON + gbb.VB2_GBB_FLAG_FORCE_DEV_BOOT_USB),
 				"use_cache_extractor:true",
 				"use_fw_targets_from_inventory:true",
 			},
