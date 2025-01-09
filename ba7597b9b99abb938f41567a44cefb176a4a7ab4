@@ -519,6 +519,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de0ff0e9_13fab885",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2776,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-01-09T19:50:27Z",
+      "side": 1,
+      "message": "Yes, that is what I meant. gbb.DevUsbDefault or something",
+      "parentUuid": "00a8a902_3bf06dd2",
+      "range": {
+        "startLine": 2776,
+        "startChar": 44,
+        "endLine": 2776,
+        "endChar": 137
+      },
+      "revId": "ba7597b9b99abb938f41567a44cefb176a4a7ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "576cc008_ea0c3058",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 4

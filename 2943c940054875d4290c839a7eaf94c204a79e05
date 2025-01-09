@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3cb590_70dd88c7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-01-09T19:50:27Z",
+      "side": 1,
+      "message": "not zero any more",
+      "range": {
+        "startLine": 212,
+        "startChar": 75,
+        "endLine": 212,
+        "endChar": 82
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "92f0b621_2782341c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Reason(\"is booted in secure mode: gbb flags are not set to %v\", gbb.DefaultFlags).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2943c940054875d4290c839a7eaf94c204a79e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
