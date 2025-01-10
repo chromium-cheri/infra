@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69eb7b5f_a5144df3",
+        "filename": "3pp/wimboot/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2025-01-10T21:11:41Z",
+      "side": 0,
+      "message": "Incorrect architecture",
+      "range": {
+        "startLine": 6,
+        "startChar": 15,
+        "endLine": 6,
+        "endChar": 28
+      },
+      "revId": "3ac4d28fdc96a931a79ce53ac197810278817e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
