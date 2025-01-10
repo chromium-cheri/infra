@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeedb9ca_0a89a146",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-10T01:50:03Z",
+      "side": 1,
+      "message": "better to return error, rather than using \"\" as sentinel?",
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9059807_bcc567b5",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-10T01:50:03Z",
+      "side": 1,
+      "message": "|| flags.Tracelog !\u003d \"\" \n?",
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05af365c_f5394717",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-10T01:50:03Z",
+      "side": 1,
+      "message": "if flags.Root !\u003d \"\" \n?",
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f86d30_91324a18",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-10T01:50:03Z",
+      "side": 1,
+      "message": "if flags.Dotfile \u003d\u003d \"\"",
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b98446_ac495489",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-10T01:50:03Z",
+      "side": 1,
+      "message": "not loading ?",
+      "fixSuggestions": [
+        {
+          "fixId": "4bff33b7_548b60ec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/gong/gn/setup.go",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\treturn fmt.Errorf(\"could not find dotfile: %w\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ef38db5_93e49bc1",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-10T01:50:03Z",
+      "side": 1,
+      "message": "no need to include err ?",
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8440c32f_d29fd00a",
+        "filename": "go/src/infra/build/gong/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-10T01:50:03Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: Linter: unused\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: unused\n\nconst `versionID` is unused",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba0ce386_df3b6def",
+        "filename": "go/src/infra/build/gong/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-10T01:50:03Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: Linter: unused\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: unused\n\nconst `versionStr` is unused",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
