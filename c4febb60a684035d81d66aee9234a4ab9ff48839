@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b829e5_04b0a1a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-10T19:30:42Z",
+      "side": 1,
+      "message": "In response to our discussion here: https://chromium-review.googlesource.com/c/infra/infra/+/6158169/comment/b56d5fee_a8ec16f2/\n\nI\u0027ve begun a different approach where we\u0027ll store the data in a separate table.",
+      "revId": "c4febb60a684035d81d66aee9234a4ab9ff48839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
