@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30aafcc5_10613a28",
+        "filename": "go/src/infra/build/gong/gn/input_file.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-10T06:08:38Z",
+      "side": 1,
+      "message": "drop \"returning true on success\" ?\n\nno need to protect by mutex in *InputFile?",
+      "revId": "a8ab2983bbfd4c7eb760134d9ee7b8a0df773cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4611ac11_06f3ee29",
+        "filename": "go/src/infra/build/gong/gn/source_file.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-10T06:08:38Z",
+      "side": 1,
+      "message": "no need to check value starts with / ?",
+      "revId": "a8ab2983bbfd4c7eb760134d9ee7b8a0df773cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295a170b_b5a4a34d",
+        "filename": "go/src/infra/build/gong/gn/source_file.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-10T06:08:38Z",
+      "side": 1,
+      "message": "filepath will clean path, so // -\u003e /\nis it ok?",
+      "revId": "a8ab2983bbfd4c7eb760134d9ee7b8a0df773cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d54b913_2a715fc5",
+        "filename": "go/src/infra/build/gong/gn/symtab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-10T06:08:38Z",
+      "side": 1,
+      "message": "you can use unique as we already use go 1.23.x?\n\nhttps://pkg.go.dev/unique",
+      "revId": "a8ab2983bbfd4c7eb760134d9ee7b8a0df773cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
