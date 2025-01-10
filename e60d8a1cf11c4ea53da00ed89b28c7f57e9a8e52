@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83771c5c_ac9a2c5e",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-10T16:53:42Z",
+      "side": 0,
+      "message": "keep this. Need this in general.",
+      "range": {
+        "startLine": 215,
+        "startChar": 3,
+        "endLine": 218,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9685820a_9206256e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 215,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tresultBMVkey :\u003d common.ExtractPrefixUntilDelimiter(result.Key, \"-shard\")\n\t\t\tif _, ok :\u003d reqChain[resultBMVkey]; !ok \u0026\u0026 resultBMVkey !\u003d common.EnumerationErrKey {\n\t\t\t\t// should not happen\n\t\t\t\treturn nil, fmt.Errorf(\"result key %s not found in request chain!\", resultBMVkey)\n\t\t\t}\n\t\t\tif resultBMVkey \u003d\u003d common.EnumerationErrKey {\n\t\t\t\t// in this case there won\u0027t be any individual test results for each BMVs.\n\t\t\t\t// so we need to copy the same result of each (similar to 3d procressing).\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t// if no enum error, let\u0027s try to match with each BMV.\n\t\t\t\toriginalKey :\u003d reqChain[resultBMVkey]\n\t\t\t\tif _, ok :\u003d ret[originalKey]; !ok {\n\t\t\t\t\tret[originalKey] \u003d []*data.TestResults{}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+              "range": {
+                "startLine": 247,
+                "startChar": 0,
+                "endLine": 247,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tret[originalKey] \u003d append(ret[originalKey], result)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e60d8a1cf11c4ea53da00ed89b28c7f57e9a8e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
