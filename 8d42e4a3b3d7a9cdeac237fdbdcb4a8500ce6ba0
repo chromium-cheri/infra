@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6baee93_77465025",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-10T02:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeedb9ca_0a89a146",
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9059807_bcc567b5",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-10T01:50:03Z",
       "side": 1,
       "message": "|| flags.Tracelog !\u003d \"\" \n?",
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9145b8b_d30f73fc",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-10T02:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9059807_bcc567b5",
       "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa47546c_f68ba7c6",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-10T02:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05af365c_f5394717",
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36f86d30_91324a18",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-01-10T01:50:03Z",
       "side": 1,
       "message": "if flags.Dotfile \u003d\u003d \"\"",
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd049356_450fcd93",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-10T02:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36f86d30_91324a18",
       "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c017675_2ac2d69f",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-10T02:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12b98446_ac495489",
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ef38db5_93e49bc1",
@@ -117,6 +207,24 @@
       "writtenOn": "2025-01-10T01:50:03Z",
       "side": 1,
       "message": "no need to include err ?",
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50d46ae_aa4d16dc",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-10T02:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ef38db5_93e49bc1",
       "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b04c6e_8d3e2a2e",
+        "filename": "go/src/infra/build/gong/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-10T02:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8440c32f_d29fd00a",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba0ce386_df3b6def",
@@ -157,6 +289,30 @@
       "writtenOn": "2025-01-10T01:50:03Z",
       "side": 1,
       "message": "Please fix this WARNING reported by golangci-lint: Linter: unused\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: unused\n\nconst `versionStr` is unused",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "8d42e4a3b3d7a9cdeac237fdbdcb4a8500ce6ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec40132_1839d031",
+        "filename": "go/src/infra/build/gong/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-10T02:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba0ce386_df3b6def",
       "range": {
         "startLine": 24,
         "startChar": 0,
