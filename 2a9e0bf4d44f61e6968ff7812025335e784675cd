@@ -45,6 +45,23 @@
       },
       "revId": "2a9e0bf4d44f61e6968ff7812025335e784675cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32fb28b4_af599ac6",
+        "filename": "go/src/infra/cmd/bqupload/main_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-10T01:33:10Z",
+      "side": 1,
+      "message": "no need to fix here too?",
+      "revId": "2a9e0bf4d44f61e6968ff7812025335e784675cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
