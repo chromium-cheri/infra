@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bbb8f71_645faaae",
+        "filename": "go/src/infra/unifiedfleet/app/util/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-01-13T21:26:24Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "74ce343f_22178e7a",
+      "range": {
+        "startLine": 240,
+        "startChar": 1,
+        "endLine": 240,
+        "endChar": 35
+      },
+      "revId": "4736d6849313e8e22412ef581711c4fd2be809e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e1010df_3b7efce1",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "4736d6849313e8e22412ef581711c4fd2be809e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b35f2e_f80fe650",
+        "filename": "go/src/infra/unifiedfleet/app/util/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-01-13T21:26:24Z",
+      "side": 1,
+      "message": "This is the hostname (DUT name) prefix, not the hive value.",
+      "parentUuid": "1e1010df_3b7efce1",
+      "range": {
+        "startLine": 253,
+        "startChar": 32,
+        "endLine": 253,
+        "endChar": 44
+      },
       "revId": "4736d6849313e8e22412ef581711c4fd2be809e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
