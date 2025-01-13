@@ -68,6 +68,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9da024a8_7b61b242",
+        "filename": "go/src/infra/unifiedfleet/app/util/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-13T21:26:26Z",
+      "side": 1,
+      "message": "\"chromeos1-\"",
+      "range": {
+        "startLine": 240,
+        "startChar": 25,
+        "endLine": 240,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "617f770d_ed15f135",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/util/common.go",
+              "range": {
+                "startLine": 240,
+                "startChar": 0,
+                "endLine": 241,
+                "endChar": 0
+              },
+              "replacement": "\tchromeos1Hive string \u003d \"chromeos1-\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4736d6849313e8e22412ef581711c4fd2be809e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e1010df_3b7efce1",
         "filename": "go/src/infra/unifiedfleet/app/util/common.go",
         "patchSetId": 1
