@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ce343f_22178e7a",
+        "filename": "go/src/infra/unifiedfleet/app/util/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-13T21:08:24Z",
+      "side": 1,
+      "message": "Maybe add simple comment like the other predefined hives.",
+      "range": {
+        "startLine": 240,
+        "startChar": 1,
+        "endLine": 240,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5f1b81af_de929444",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/util/common.go",
+              "range": {
+                "startLine": 240,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "\t// chromeos1Hive hive value for a chromeos1 DUT.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4736d6849313e8e22412ef581711c4fd2be809e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1010df_3b7efce1",
+        "filename": "go/src/infra/unifiedfleet/app/util/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-13T21:08:24Z",
+      "side": 1,
+      "message": "`chromeos1Hive`",
+      "range": {
+        "startLine": 253,
+        "startChar": 32,
+        "endLine": 253,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d091d8b5_40e0b554",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/util/common.go",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": "\tif strings.HasPrefix(hostname, chromeos1Hive) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4736d6849313e8e22412ef581711c4fd2be809e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
