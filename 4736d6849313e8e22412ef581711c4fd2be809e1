@@ -133,6 +133,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4c0b945_291e4b89",
+        "filename": "go/src/infra/unifiedfleet/app/util/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-01-13T22:06:34Z",
+      "side": 1,
+      "message": "Maybe not? as chromeos15 devices\u0027 hive is \"\" (empty)?",
+      "parentUuid": "0995c64d_ff155f5b",
+      "range": {
+        "startLine": 240,
+        "startChar": 25,
+        "endLine": 240,
+        "endChar": 34
+      },
+      "revId": "4736d6849313e8e22412ef581711c4fd2be809e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e1010df_3b7efce1",
         "filename": "go/src/infra/unifiedfleet/app/util/common.go",
         "patchSetId": 1
