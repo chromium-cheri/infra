@@ -18,6 +18,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 
 	"golang.org/x/exp/slices"
@@ -389,6 +390,19 @@ Testing any Go packages inside such modules is not supported.`, m.Path, m.RepoRe
 		return err
 	}
 
+	// If we're supposed to upgrade to the latest language version of Go, fetch
+	//
+	var goModUpgradeVersion string
+	if spec.inputs.UpgradeGoModLang {
+		if spec.inputs.GoBranch != mainBranch {
+			return infraErrorf("requested to upgrade go.mod language, but not running against Go tip")
+		}
+		goModUpgradeVersion, err = getTipGoLangVersion(ctx)
+		if err != nil {
+			return err
+		}
+	}
+
 	// Test modules in this specific subrepo.
 	// If testing any one nested module or port fails, keep going and report all at the end.
 	if spec.inputs.CompileOnly {
@@ -399,6 +413,16 @@ Testing any Go packages inside such modules is not supported.`, m.Path, m.RepoRe
 	var testErrors []error
 	for _, m := range modules {
 		ctx := setupModuleEnv(ctx, m)
+
+		// Upgrade go.mod language version if needed before running tests.
+		if goModUpgradeVersion != "" {
+			upgradeCmd := spec.goCmd(ctx, m.RootDir, "mod", "edit", "-go="+goModUpgradeVersion)
+			if err := cmdStepRun(ctx, "go mod edit -go="+goModUpgradeVersion, upgradeCmd, false); err != nil {
+				return err
+			}
+		}
+
+		// Run tests.
 		jsonDumpFile := filepath.Join(spec.workdir, "go.testjson")
 		testCmd := spec.wrapTestCmd(ctx, spec.goCmd(ctx, m.RootDir, spec.goTestArgs("./...")...), jsonDumpFile)
 		if err := cmdStepRun(ctx, fmt.Sprintf("test %s module", m.Path), testCmd, false, jsonDumpFile); err != nil {
@@ -406,6 +430,32 @@ Testing any Go packages inside such modules is not supported.`, m.Path, m.RepoRe
 		}
 	}
 	return attachTestsFailed(errors.Join(testErrors...))
+}
+
+func getTipGoLangVersion(ctx context.Context) (version string, err error) {
+	step, ctx := build.StartStep(ctx, "fetch stable go releases")
+	defer endInfraStep(step, &err) // Any failure in this function is an infrastructure failure.
+
+	releases, err := fetchStableGoReleases(ctx)
+	if err != nil {
+		return "", err
+	}
+	if len(releases) == 0 {
+		return "", fmt.Errorf("found no stable go releases")
+	}
+	components := strings.SplitN(releases[0].Version, ".", 3)
+	if len(components) != 3 {
+		return "", fmt.Errorf("unexpected format for Go version: expected 2 '.': %s", releases[0].Version)
+	}
+	if lang, err := strconv.Atoi(components[0]); err != nil || lang != 1 {
+		return "", fmt.Errorf("unexpected format for Go version: expected first component to be '1': %s", releases[0].Version)
+	}
+	major, err := strconv.Atoi(components[1])
+	if err != nil {
+		return "", fmt.Errorf("unexpected format for Go version: major version is not numeric: %s", releases[0].Version)
+	}
+	// Return one past the latest stable release version.
+	return fmt.Sprintf("1.%d", major+1), nil
 }
 
 func logSkippedModule(ctx context.Context, modulePath, skipReason string) {
