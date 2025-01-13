@@ -43,7 +43,7 @@ This is an automated CL created by the recipe roller. This CL rolls
 recipe changes from upstream projects (%(roll_projects)s) into this repository.
 
 The build that created this CL was
-https://ci.chromium.org/b/%(build_id)s
+https://crbug.com/%(build_id)s
 """)
 
 NON_TRIVIAL_MESSAGE = ("""
