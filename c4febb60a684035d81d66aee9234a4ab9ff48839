@@ -16,6 +16,84 @@
       "message": "In response to our discussion here: https://chromium-review.googlesource.com/c/infra/infra/+/6158169/comment/b56d5fee_a8ec16f2/\n\nI\u0027ve begun a different approach where we\u0027ll store the data in a separate table.",
       "revId": "c4febb60a684035d81d66aee9234a4ab9ff48839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d48544_18a9e7bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-13T23:43:39Z",
+      "side": 1,
+      "message": "SGTM % nit",
+      "revId": "c4febb60a684035d81d66aee9234a4ab9ff48839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56247a08_bd03fcc1",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/device_labels.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-13T23:43:39Z",
+      "side": 1,
+      "message": "Sort of nit here, I\u0027m thinking whether create a new message type like `DeviceLabelValues` to use in here for below reasons:\n* `SchedulableLabelValues` is in machinelse proto, while here is more generic that covers all type of thing we have.\n* Search around `SchedulableLabelValues` usage and see it has been used in some code that actually dead path(nothing depends on it?).. so use it in here may lead some confusion?",
+      "range": {
+        "startLine": 17,
+        "startChar": 14,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "55f58f95_0d183fa0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/device_labels.proto",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/device_labels.proto",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "  map\u003cstring, DeviceLabelValues\u003e labels \u003d 3;\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/device_labels.proto",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\n// Next Tag: 2\nmessage DeviceLabelValues {\n  repeated string values \u003d 1;\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c4febb60a684035d81d66aee9234a4ab9ff48839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
