@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "817a9ca3_33521abd",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-14T07:06:19Z",
+      "side": 1,
+      "message": "\u003e it looks better than current code?\n\nIt does not handle `sourceRoot !\u003d \"\"`.\n\nCannot use `filepath.ToSlash` if runtime.GOOS !\u003d \"windows\", otherwise behavior will diverge from GN.",
+      "parentUuid": "e4601866_9e1428b9",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a229a42c_dc3e63ce",
