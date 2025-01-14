@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00a7785_658efb52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-01-14T08:17:25Z",
+      "side": 1,
+      "message": "@vadimsh@chromium.org\n\nCan you give (again?) advice about what to check carefully about updating those Go depednencies? \nIIRC, you have changed the logic to handle `toolchain XXX` before for the AppEngine Go applications. So, it\u0027s not clear for me what we should keep in mind for the AppEngine.\n\nIs it fine to just try updating the Go deps?",
+      "revId": "0de092b8c091f33d9a596720eaa4290c50cf13b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
