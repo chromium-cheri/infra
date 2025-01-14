@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb59132_be6f708e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-01-14T21:12:39Z",
+      "side": 1,
+      "message": "Had ran a led job before. Running a new one today - http://ci.chromium.org/b/8725736016795625681",
+      "parentUuid": "92b44061_abeb6299",
+      "revId": "3d507677e680e1fc8fba507027ff9252f8915d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db291949_835fc89b",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "642dd98d_6d2b8328",
+        "filename": "go/src/infra/cros/cmd/ctpv2/data/al_state_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-01-14T21:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db291949_835fc89b",
+      "range": {
+        "startLine": 220,
+        "startChar": 1,
+        "endLine": 220,
+        "endChar": 6
+      },
+      "revId": "3d507677e680e1fc8fba507027ff9252f8915d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "704cd8e1_48880c94",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-01-14T19:36:30Z",
       "side": 1,
       "message": "log if not nil",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 12
+      },
+      "revId": "3d507677e680e1fc8fba507027ff9252f8915d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba101cf_1b3502f5",
+        "filename": "go/src/infra/cros/cmd/ctpv2/data/al_state_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-01-14T21:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "704cd8e1_48880c94",
       "range": {
         "startLine": 229,
         "startChar": 2,
