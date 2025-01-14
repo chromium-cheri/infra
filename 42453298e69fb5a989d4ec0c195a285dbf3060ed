@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8714e90_4dd17cfa",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-14T06:56:44Z",
+      "side": 1,
+      "message": "it looks better than current code?\n\nfor backslash normalization, can use filepath.ToSlash?",
+      "parentUuid": "90051bca_60609bb0",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a229a42c_dc3e63ce",
         "filename": "go/src/infra/build/gong/gn/filesystem_utils_test.go",
         "patchSetId": 7
@@ -242,6 +260,24 @@
       "side": 1,
       "message": "SourceFile should be responsible for guarding slashes?",
       "parentUuid": "115c3a55_a25ddd7c",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a0339d_fa932a2b",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-14T06:56:44Z",
+      "side": 1,
+      "message": "I mean\n\n```\nfunc newInputFile(name, fpaht string) (*InputFile, error) {\n   source, err :\u003d makeSourceFile(name)\n   if err !\u003d nil { return nil, err }\n   inputFile :\u003d \u0026InputFile{ name: source }\n   err :\u003d inputFile.Load(fpath)\n   if err !\u003d nil { return nil, err }\n   return inuptFile, nil\n}\n```\n\nor fpath could be normalized path with root?",
+      "parentUuid": "c1f36fe0_f0cd7ea8",
       "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
