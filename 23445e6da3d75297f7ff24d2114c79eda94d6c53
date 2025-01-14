@@ -119,6 +119,29 @@
       },
       "revId": "23445e6da3d75297f7ff24d2114c79eda94d6c53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fd2b6f_10896a04",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-14T19:58:41Z",
+      "side": 1,
+      "message": "Was making this a non-infra failure intentional? It seems to be a closer fit to infra to me, since go mod edit should never fail (unless the bug is in cmd/go itself, but this runmod is mainly for x/ repos). I might\u0027ve overlooked something so if non-infra is right, please keep it.",
+      "range": {
+        "startLine": 424,
+        "startChar": 81,
+        "endLine": 424,
+        "endChar": 86
+      },
+      "revId": "23445e6da3d75297f7ff24d2114c79eda94d6c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
