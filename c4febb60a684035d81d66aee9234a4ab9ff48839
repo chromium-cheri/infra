@@ -118,6 +118,30 @@
       },
       "revId": "c4febb60a684035d81d66aee9234a4ab9ff48839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed048bb8_7101837c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/device_labels.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-14T16:24:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efa972be_6613ab7b",
+      "range": {
+        "startLine": 17,
+        "startChar": 14,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "c4febb60a684035d81d66aee9234a4ab9ff48839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
