@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67ce262b_eb03b0d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-14T19:54:03Z",
+      "side": 1,
+      "message": "This description needs updating to match the latest implementation.",
+      "range": {
+        "startLine": 11,
+        "startChar": 49,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "23445e6da3d75297f7ff24d2114c79eda94d6c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57269ee6_40c984e8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -14,6 +37,86 @@
       "writtenOn": "2025-01-14T18:31:31Z",
       "side": 1,
       "message": "I need to try out a build and just make sure this doesn\u0027t break anything.",
+      "revId": "23445e6da3d75297f7ff24d2114c79eda94d6c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a0d8a5_88fee569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-14T19:54:03Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "23445e6da3d75297f7ff24d2114c79eda94d6c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23309d8_2305e8db",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-14T19:54:03Z",
+      "side": 1,
+      "message": "(minor) Possibly somewhere higher up, like here, is a slihtly better place to move the `var goModUpgradeVersion string; if spec.inputs.UpgradeGoModLang { ... }` block to. That way it there\u0027s less code that gets in the flow between discovering modules, fetching dependencies, and starting to run the tests.",
+      "revId": "23445e6da3d75297f7ff24d2114c79eda94d6c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9ae8b0_20cdaa96",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-14T19:54:03Z",
+      "side": 1,
+      "message": "This sentence seems incomplete. Also likely s/fetch/read/ by now.",
+      "range": {
+        "startLine": 396,
+        "startChar": 71,
+        "endLine": 397,
+        "endChar": 3
+      },
+      "revId": "23445e6da3d75297f7ff24d2114c79eda94d6c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc19a6b_8604de6a",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-14T19:54:03Z",
+      "side": 1,
+      "message": "Now that the language version is being read from internal/goversion, we could choose to let this runmod work on any branch, and it should just work. It\u0027s fine to keep that unsupported until we there\u0027s a need, since we don\u0027t expect it to be useful on anything but the main branch. (Having it here has the benefit that it might catch mistakes during invocation.)",
+      "range": {
+        "startLine": 400,
+        "startChar": 2,
+        "endLine": 402,
+        "endChar": 3
+      },
       "revId": "23445e6da3d75297f7ff24d2114c79eda94d6c53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
