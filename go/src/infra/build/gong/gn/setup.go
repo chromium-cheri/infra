@@ -8,6 +8,9 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+
+	"infra/build/gong/gn/fs"
+	"infra/build/gong/gn/syntax"
 )
 
 const gnFile = ".gn"
@@ -111,15 +114,21 @@ func (s *Setup) FillSourceDir(flags *CommonFlags) error {
 
 // RunConfigFile runs the config file.
 func (s *Setup) RunConfigFile() error {
-	sourceFile, err := makeSourceFile("//.gn")
+	sourceFile, err := fs.MakeSourceFile("//.gn")
 	if err != nil {
 		return fmt.Errorf("could not make SourceFile: %w", err)
 	}
-	dotfileInputFile := InputFile{
-		name: sourceFile,
+	dotfileInputFile := fs.InputFile{
+		Name: sourceFile,
 	}
 	if err = dotfileInputFile.Load(s.dotfileName); err != nil {
 		return fmt.Errorf("could not load dotfile: %w", err)
 	}
-	return fmt.Errorf("RunConfigFile not implemented")
+
+	dotfileTokens, err := syntax.Tokenize(dotfileInputFile)
+	if err != nil {
+		return fmt.Errorf("tokenize failed: %w", err)
+	}
+
+	return fmt.Errorf("RunConfigFile not implemented, tokens: %v", dotfileTokens)
 }
