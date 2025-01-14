@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "395c3a27_ce7d1903",
+        "filename": "go/src/infra/cros/cmd/caching-backend/backend-scanner/backend-template.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-14T21:52:02Z",
+      "side": 1,
+      "message": "what does level 3 set to 2 mean?",
+      "range": {
+        "startLine": 58,
+        "startChar": 52,
+        "endLine": 58,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11ed95ac_9a35d2fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/caching-backend/backend-scanner/backend-template.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "  proxy_temp_path   /var/cache/nginx/proxy_temp 1 2 2; # 1:2 means 1 disk, 2 in-memory\n"
+            }
+          ]
+        }
+      ],
+      "revId": "084bec605277e2cc1a0f29e9819497afa703575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
