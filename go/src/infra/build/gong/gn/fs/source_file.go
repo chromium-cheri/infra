@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package gn
+package fs
 
 import (
 	"fmt"
@@ -16,7 +16,8 @@ type SourceFile struct {
 	value unique.Handle[string]
 }
 
-func makeSourceFile(value string) (SourceFile, error) {
+// MakeSourceFile makes a SourceFile.
+func MakeSourceFile(value string) (SourceFile, error) {
 	if !strings.HasPrefix(value, "/") {
 		return SourceFile{}, fmt.Errorf("should start with slash")
 	}
@@ -26,4 +27,9 @@ func makeSourceFile(value string) (SourceFile, error) {
 	return SourceFile{
 		value: unique.Make(NormalizePath(value)),
 	}, nil
+}
+
+// Value returns the source file name.
+func (s SourceFile) Value() string {
+	return s.value.Value()
 }
