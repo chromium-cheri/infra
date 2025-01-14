@@ -5,8 +5,13 @@ package androidapi
 
 import (
 	"context"
+	"log"
+	"time"
 
 	atp "infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
+
+	"go.chromium.org/luci/common/retry"
+	"go.chromium.org/luci/common/retry/transient"
 )
 
 type InvocationState int
@@ -67,7 +72,16 @@ func (w *InvocationServiceImpl) Get(resourceID string) (*atp.Invocation, error) 
 
 	call := w.client.Get(resourceID)
 
-	return call.Do()
+	var inv *atp.Invocation
+	err := retry.Retry(context.TODO(), transient.Only(retry.Default), func() error {
+		var err error
+		inv, err = call.Do()
+		return err
+	}, func(err error, d time.Duration) {
+		log.Printf("retrying in %s...", d)
+	})
+
+	return inv, err
 }
 
 // Insert implementation for invocations.
