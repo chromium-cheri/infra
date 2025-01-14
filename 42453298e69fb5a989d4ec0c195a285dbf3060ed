@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "617a16dd_c76e8405",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-14T06:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00b5625c_9126b032",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "479af12f_9a8e73cf",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-14T05:21:54Z",
       "side": 1,
       "message": "can we make it just check // prefix, use filepath.ToSlash(filepath.Clean(path)), and handle // prefix?",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90051bca_60609bb0",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-14T06:22:15Z",
+      "side": 1,
+      "message": "No, this will not handle sourceRoot case.\n\nEven non-sourceRoot case still requires special-casing, see https://paste.googleplex.com/6704077891960832",
+      "parentUuid": "479af12f_9a8e73cf",
       "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d029be24_74b5ce5f",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-14T06:22:15Z",
+      "side": 1,
+      "message": "Do not allow .. to be normalized outside root dir.",
+      "parentUuid": "a229a42c_dc3e63ce",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0c6afbd_c6bf189a",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-01-14T05:21:54Z",
       "side": 1,
       "message": "no test case for absolute path?",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ede2010d_31f5396f",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-14T06:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0c6afbd_c6bf189a",
       "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c1c784_fc9f8b54",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-14T06:22:15Z",
+      "side": 1,
+      "message": "Yes https://source.chromium.org/gn/gn/+/main:src/gn/filesystem_utils_unittest.cc;l\u003d367;drc\u003d8b973aa51d02aa1ab327100007d4070c24b862b0",
+      "parentUuid": "a87de2c5_837e1e43",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6d282ca_9dc5a5cd",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd55f08_77f6bf79",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-14T06:22:15Z",
+      "side": 1,
+      "message": "Yes https://source.chromium.org/search?q\u003d%22%2Fc:%22\u0026ss\u003dgn",
+      "parentUuid": "e6d282ca_9dc5a5cd",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "115c3a55_a25ddd7c",
@@ -116,6 +224,24 @@
       "writtenOn": "2025-01-14T05:21:54Z",
       "side": 1,
       "message": "no need to have a func, e.g.\n\nfunc newInputFile(name, fpath string) (*InputFile, error) { .. }",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f36fe0_f0cd7ea8",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-14T06:22:15Z",
+      "side": 1,
+      "message": "SourceFile should be responsible for guarding slashes?",
+      "parentUuid": "115c3a55_a25ddd7c",
       "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
