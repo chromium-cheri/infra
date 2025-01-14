@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2579ddcb_23fea887",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-14T01:27:33Z",
+      "side": 1,
+      "message": "Maybe this would be better merged into above with `sourceRoot` and `sourceRootWindows` params instead, otherwise easier to forget to add corresponding tests to both platforms?",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 44
+      },
+      "revId": "28a54c98fcaaaec42a1490bfd84a225786862666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
