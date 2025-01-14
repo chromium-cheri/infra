@@ -16,6 +16,24 @@
       "message": "@vadimsh@chromium.org\n\nCan you give (again?) advice about what to check carefully about updating those Go depednencies? \nIIRC, you have changed the logic to handle `toolchain XXX` before for the AppEngine Go applications. So, it\u0027s not clear for me what we should keep in mind for the AppEngine.\n\nIs it fine to just try updating the Go deps?",
       "revId": "0de092b8c091f33d9a596720eaa4290c50cf13b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b227ba64_3e705d8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-14T18:40:02Z",
+      "side": 1,
+      "message": "Right now appengine is on go1.23 as well (e.g. https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/buildbucket/appengine/frontend/app.yaml#2). Any go code passing presubmit checks should work fine.\n\n\u003e Is it fine to just try updating the Go deps?\n\nYes, as long as they pass presubmit checks. If they fail at runtime, staging versions of services will have issues, and someone will likely notice them and revert this change.",
+      "parentUuid": "f00a7785_658efb52",
+      "revId": "0de092b8c091f33d9a596720eaa4290c50cf13b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
