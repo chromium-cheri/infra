@@ -40,6 +40,30 @@
       ],
       "revId": "084bec605277e2cc1a0f29e9819497afa703575e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b52fc4e5_656f098a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/backend-scanner/backend-template.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-01-14T23:16:53Z",
+      "side": 1,
+      "message": "It shows how many letters will be used in the directories of this level. In our case, the diretory name can be `proxy_temp/0/12/34/abcd01234`, https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_temp_path",
+      "parentUuid": "395c3a27_ce7d1903",
+      "range": {
+        "startLine": 58,
+        "startChar": 52,
+        "endLine": 58,
+        "endChar": 53
+      },
+      "revId": "084bec605277e2cc1a0f29e9819497afa703575e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
