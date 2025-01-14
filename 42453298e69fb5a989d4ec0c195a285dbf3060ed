@@ -298,6 +298,24 @@
       "parentUuid": "c1f36fe0_f0cd7ea8",
       "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3e23ea_a8ae13ca",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-14T07:03:50Z",
+      "side": 1,
+      "message": "Ah, would be nicer but not ideal since InputFile might need to be virtual e.g. https://source.chromium.org/gn/gn/+/main:src/gn/setup.cc;l\u003d575;drc\u003ded1abc107815210dc66ec439542bee2f6cbabc00 ?\n\nAlternatively `newInputFile` + `newVirtualInputFile`?",
+      "parentUuid": "c0a0339d_fa932a2b",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
