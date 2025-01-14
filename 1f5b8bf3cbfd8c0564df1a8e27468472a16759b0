@@ -16,6 +16,24 @@
       "message": "I noticed that the script didn\u0027t appear to execute as none of the files got renamed correctly, let me know if this will fix it.",
       "revId": "1f5b8bf3cbfd8c0564df1a8e27468472a16759b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b052e610_7d67bcfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-01-14T00:50:28Z",
+      "side": 1,
+      "message": "This should work ok. Or you can use an empty `build {}` without renaming the script to `install_win.sh` because by default the install script is `install.sh`.\n\nIf there is build section is totally ommited, 3pp will simply use the source as package content.",
+      "parentUuid": "da464b7a_31b8fec6",
+      "revId": "1f5b8bf3cbfd8c0564df1a8e27468472a16759b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
