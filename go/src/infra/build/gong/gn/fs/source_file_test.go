@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package gn
+package fs
 
 import "testing"
 
@@ -35,7 +35,7 @@ func TestMakeSourceFile(t *testing.T) {
 		tc := tc
 		t.Run(tc.path, func(t *testing.T) {
 			t.Parallel()
-			s, err := makeSourceFile(tc.path)
+			s, err := MakeSourceFile(tc.path)
 			if err != nil {
 				if !tc.wantErr {
 					t.Errorf("makeSourceFile(%q).value.Value()=_, %v; want=%v, nil", tc.path, err, tc.want)
