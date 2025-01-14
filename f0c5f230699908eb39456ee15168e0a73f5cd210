@@ -44,6 +44,24 @@
       ],
       "revId": "f0c5f230699908eb39456ee15168e0a73f5cd210",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5785e4ab_53c9e1ea",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/device_labels.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-14T17:53:02Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "0661ac3c_a294dd04",
+      "revId": "f0c5f230699908eb39456ee15168e0a73f5cd210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
