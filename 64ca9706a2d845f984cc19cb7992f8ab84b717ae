@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c847ae8_f0595e0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-01-14T18:30:34Z",
+      "side": 1,
+      "message": "I agree that that is better, especially since other tools already rely on it. PTAL.",
+      "parentUuid": "8c61f7d4_7cea9f76",
+      "revId": "64ca9706a2d845f984cc19cb7992f8ab84b717ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "428c6f32_72f82e9a",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c97c8f_16673960",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-01-14T18:30:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "428c6f32_72f82e9a",
+      "revId": "64ca9706a2d845f984cc19cb7992f8ab84b717ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "096308b8_b6649729",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-13T21:24:26Z",
       "side": 1,
       "message": "By the time `runSubrepoTests` runs, `getGo` must\u0027ve successfully run and completed, meaning we have the toolchain on disk and can read its files.\n\nI suggest we use the Go language version specified in the toolchain directly, since that seems simple and predictable. Going over the go.dev/dl/ API isn\u0027t that different, but it seems we don\u0027t really need to in this particular case.\n\nWe\u0027re intentionally not making unneccessary changes to the internal/goversion package, knowing that the Go build system (in addition to the Go tree itself) is its consumer. See [updatestd](https://cs.opensource.google/go/x/build/+/master:cmd/updatestd/updatestd.go;l\u003d230-264?q\u003d%22goversion.go%22\u0026ss\u003dgo%2Fx%2Fbuild), [relnote](https://cs.opensource.google/go/x/build/+/master:cmd/relnote/relnote.go;l\u003d44-53?q\u003d%22goversion.go%22\u0026ss\u003dgo%2Fx%2Fbuild) and [cmd/dist](https://cs.opensource.google/go/go/+/master:src/cmd/dist/build.go;l\u003d438-449;drc\u003d4d6170427f4d02e79454b25391b56e7d1c5ceb39) as places that read the language version from there.\n\n```suggestion\n\tstep, ctx :\u003d build.StartStep(ctx, \"read go toolchain language version\")\n```\n\nOne minor benefit is that this removes the network and temporary network errors, which may happen sometimes, especially without retries, as a reason these builds may ocassionally fail.",
+      "revId": "64ca9706a2d845f984cc19cb7992f8ab84b717ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7379c6a1_a789a0a5",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-01-14T18:30:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "096308b8_b6649729",
       "revId": "64ca9706a2d845f984cc19cb7992f8ab84b717ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
