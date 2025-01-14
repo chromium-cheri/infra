@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/ioutil"
 	"log"
 	"math"
 	"math/rand"
@@ -32,6 +33,18 @@ import (
 	evalpb "infra/rts/presubmit/eval/proto"
 )
 
+type Algorithm int
+
+const (
+	RND Algorithm = iota // 0. Stands for Random algorithm.
+	FER                  // 1. Stands for FER algorithm.
+	DL                   // 2. Stands for Disallowed tests algorithm.
+)
+
+func (d Algorithm) String() string {
+	return [...]string{"RND", "FER", "DL"}[d]
+}
+
 type analyzeCommandRun struct {
 	subcommands.CommandRunBase
 	authOpt                    *auth.Options
@@ -40,11 +53,14 @@ type analyzeCommandRun struct {
 	favoriteTestsJSONFile      string
 	ev                         eval.Eval
 	osStr                      string
-	refinedMode                bool
+	algorithm                  string
 	similarityJSONFile         string
 	testSelectionEnagedCluster int
 	testSelectionPerCluster    int
 	testSelectionRestCluster   int
+	dlDisallowTestPercent      int
+	dlJSONFile                 string
+	rebalance                  bool
 }
 
 type debugEntry struct {
@@ -55,15 +71,32 @@ type debugEntry struct {
 }
 
 type decisionEngine struct {
-	advancedAlgorithm          bool
-	allowedTests               map[string]struct{}
-	cqTests                    map[string]struct{}
-	fileFavoriteTestsMapping   map[string][]string
-	skippedTests               map[string]struct{}
-	testClusterIDsMapping      map[string]map[string]struct{}
-	testSelectionEnagedCluster int
-	testSelectionPerCluster    int
-	testSelectionRestCluster   int
+	algorithm                     Algorithm
+	allowedTests                  *sync.Map // map[string]struct{}
+	allowedTestsDelta             *sync.Map
+	cqTests                       *sync.Map                      // map[string]struct{}
+	dlClusterTestsMapping         map[string]map[string]struct{} // for DL algorithm
+	dlDisallowTestPercent         int                            // for DL algorithm
+	dlTestClusterMapping          map[string]string              // for DL algorithm
+	rebalance                     bool                           // Whether to rebalance allowedTests per CQ runs
+	ferFileFavoriteTestsMapping   map[string][]string            // for FER algorithm
+	ferTestSelectionRestCluster   int                            // for FER algorithm
+	ferTestSelectionEnagedCluster int                            // for FER algorithm
+	rndTestSelectionPerCluster    int                            // for RND algorithm
+	skippedTests                  *sync.Map                      // map[string]struct{}
+	testClusterIDsMapping         map[string]map[string]struct{}
+	statsSkippedClusters          int // for stats purpose
+	statsHittedClusters           int // for stats purpose
+}
+
+func AlgorithmFromString(algorithm string) (Algorithm, error) {
+	algorithm = strings.ToUpper(algorithm) // Case-insensitive comparison
+	for a := RND; a <= DL; a++ {
+		if a.String() == algorithm {
+			return a, nil
+		}
+	}
+	return -1, fmt.Errorf("invalid algorithm: %s", algorithm)
 }
 
 func cmdAnalyze(authOpt *auth.Options) *subcommands.Command {
@@ -78,14 +111,17 @@ func cmdAnalyze(authOpt *auth.Options) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			r := &analyzeCommandRun{authOpt: authOpt}
 			r.Flags.StringVar(&r.builder, "builder", "", "(Optional)Builder running the testSuite to exclude from tests")
-			r.Flags.BoolVar(&r.debugMode, "debug_mode", false, "(Optional)A flag to indicate whether to have debug output.")
-			r.Flags.StringVar(&r.favoriteTestsJSONFile, "favorite_json", "", "(Optional)A json file containing depot filepath and its favorite tests.")
-			r.Flags.StringVar(&r.osStr, "os", "", "(Optional)The os sub string value such as Ubuntu for linux, Win for windows, Mac for MacOS, etc.")
-			r.Flags.BoolVar(&r.refinedMode, "refined", false, "(Optional)A flag to indicate whether to run on random algorithm or refined algorithm.")
+			r.Flags.BoolVar(&r.debugMode, "debug_mode", false, "(Optional)A flag to indicate whether to have debug output")
+			r.Flags.StringVar(&r.favoriteTestsJSONFile, "favorite_json", "", "(Optional)A json file containing depot filepath and its favorite tests")
+			r.Flags.StringVar(&r.osStr, "os", "", "(Optional)The os sub string value such as Ubuntu for linux, Win for windows, Mac for MacOS, etc")
+			r.Flags.StringVar(&r.algorithm, "algorithm", "", "(Required)A flag to indicate what algorithm to use. Possibile value is any of {RND, FER, DL}")
 			r.Flags.StringVar(&r.similarityJSONFile, "similarity_json", "", "(Required)A json file containing similarity between test case ids, such as {test_id_1: [test_id_2]}")
 			r.Flags.IntVar(&r.testSelectionPerCluster, "test_per_cluster", 1, "(Optional)The count of tests to be selected to run per cluster.")
-			r.Flags.IntVar(&r.testSelectionEnagedCluster, "test_per_engaged_cluster", 3, "(Optional)The count of tests to be selected to run per engaged cluster.")
-			r.Flags.IntVar(&r.testSelectionRestCluster, "test_per_rest_cluster", 5, "(Optional)The count of tests to be selected to run per rest cluster.")
+			r.Flags.IntVar(&r.testSelectionEnagedCluster, "test_per_engaged_cluster", 3, "(Optional)The count of tests to be selected to run per engaged cluster")
+			r.Flags.IntVar(&r.testSelectionRestCluster, "test_per_rest_cluster", 5, "(Optional)The count of tests to be selected to run per rest cluster")
+			r.Flags.IntVar(&r.dlDisallowTestPercent, "disallow_percent", 0, "(Optional) The percentage of tests to be selected into disallowed test list in DL algorithm")
+			r.Flags.StringVar(&r.dlJSONFile, "dl_json", "", "(Optional) The json file containing {cluster_id: [test_id1, test_id2, ...]} for DL algorithm")
+			r.Flags.BoolVar(&r.rebalance, "rebalance", false, "(Optional)A flag indicates whether to adjust allowTests/skippedTests per cq")
 			r.ev.LogProgressInterval = 1000
 			if err := r.ev.RegisterFlags(&r.Flags); err != nil {
 				logging.Warningf(context.Background(), "RegisterFlags() return: %s", err.Error())
@@ -106,6 +142,8 @@ func (r *analyzeCommandRun) Run(a subcommands.Application, args []string, env su
 	fileDebuggingEntries := make(map[string][]debugEntry)
 	testClusterMapping := make(map[string]map[string]struct{})
 	fileFavoriteTestsMapping := make(map[string][]string)
+	dlTestClusterMapping := make(map[string]string)               // {test_id: cluster_id}
+	dlClusterTestsMapping := make(map[string]map[string]struct{}) // {cluster_id: {test_id: struct{}}}
 	var mu = &sync.RWMutex{}
 	var err error
 	if r.similarityJSONFile != "" {
@@ -140,29 +178,81 @@ func (r *analyzeCommandRun) Run(a subcommands.Application, args []string, env su
 	}
 	logging.Infof(ctx, "Size of favorite_tests: %d", len(fileFavoriteTestsMapping))
 	logging.Infof(ctx, "Number of distinct tests: %d", len(distinctTests))
+	if r.dlJSONFile != "" {
+		testClusterMappingTemp, err := loadFromDLJSONFile(r.dlJSONFile)
+		if err != nil {
+			logging.Infof(ctx, "loadFromDLJSONFile run into err: %v", err.Error())
+			return 1
+		}
+		for cluster, tests := range testClusterMappingTemp {
+			if _, ok := dlClusterTestsMapping[cluster]; !ok {
+				dlClusterTestsMapping[cluster] = map[string]struct{}{}
+			}
+			for _, t := range tests {
+				dlTestClusterMapping[t["test_id"]] = cluster
+				dlClusterTestsMapping[cluster][t["test_id"]] = struct{}{}
+			}
+		}
+	}
 	// Build a {cluster_id: test_ids} table
 	testClusterIDsMapping := clusterTests(testClusterMapping)
 	unchangedVariantCount := 0
 	changedVariantCount := 0
+	algorithm, err := AlgorithmFromString(r.algorithm)
+	if err != nil {
+		logging.Infof(ctx, err.Error())
+		return 1
+	}
+	e := decisionEngine{
+		algorithm:                     algorithm,
+		allowedTests:                  new(sync.Map), // make(map[string]struct{}),
+		allowedTestsDelta:             new(sync.Map),
+		cqTests:                       new(sync.Map), //make(map[string]struct{}),
+		dlClusterTestsMapping:         dlClusterTestsMapping,
+		dlDisallowTestPercent:         r.dlDisallowTestPercent,
+		dlTestClusterMapping:          dlTestClusterMapping,
+		ferFileFavoriteTestsMapping:   fileFavoriteTestsMapping,
+		ferTestSelectionEnagedCluster: r.testSelectionEnagedCluster,
+		ferTestSelectionRestCluster:   r.testSelectionRestCluster,
+		rndTestSelectionPerCluster:    r.testSelectionPerCluster,
+		skippedTests:                  new(sync.Map), // make(map[string]struct{}),
+		rebalance:                     r.rebalance,
+		testClusterIDsMapping:         testClusterIDsMapping,
+		statsHittedClusters:           0,
+		statsSkippedClusters:          0,
+	}
+	// Maybe build allowedTests and skippedTests.;
+	e.init()
+	lengthSkipped := 0
+	e.skippedTests.Range(func(_, _ interface{}) bool {
+		lengthSkipped++
+		return true // Continue iteration
+	})
+	logging.Infof(ctx, "Generated Skipped test set has %v tests", lengthSkipped)
+	lengthAllowed := 0
+	e.allowedTests.Range(func(_, _ interface{}) bool {
+		lengthAllowed++
+		return true // Continue iteration
+	})
+	logging.Infof(ctx, "Generated Allowed test set has %v tests", lengthAllowed)
 	res, err := r.ev.Run(ctx, func(ctx context.Context, in eval.Input, out *eval.Output) error {
-		// Build allowedTests and skippedTests.
+		// Update allowedTests and skippedTests.
 		optimizedReason := -1
 		affectedBuilder := r.builder
-		e := decisionEngine{
-			advancedAlgorithm:          r.refinedMode,
-			allowedTests:               make(map[string]struct{}),
-			cqTests:                    make(map[string]struct{}),
-			fileFavoriteTestsMapping:   fileFavoriteTestsMapping,
-			skippedTests:               make(map[string]struct{}),
-			testClusterIDsMapping:      testClusterIDsMapping,
-			testSelectionEnagedCluster: r.testSelectionEnagedCluster,
-			testSelectionPerCluster:    r.testSelectionPerCluster,
-			testSelectionRestCluster:   r.testSelectionRestCluster,
-		}
 		e.update(in)
 		if r.debugMode {
-			logging.Infof(ctx, "The number of tests in allowedTests: %d\n", len(e.allowedTests))
-			logging.Infof(ctx, "The number of tests in skippedTests: %d\n", len(e.skippedTests))
+			allowedTestCount := 0
+			skippedTestCount := 0
+			e.allowedTests.Range(func(_, _ interface{}) bool {
+				allowedTestCount++
+				return true // Continue iteration
+			})
+			e.skippedTests.Range(func(_, _ interface{}) bool {
+				skippedTestCount++
+				return true // Continue iteration
+			})
+			logging.Infof(ctx, "The number of tests in allowedTests: %d\n", allowedTestCount)
+			logging.Infof(ctx, "The number of tests in skippedTests: %d\n", skippedTestCount)
 		}
 
 		for i, tv := range in.TestVariants {
@@ -181,8 +271,14 @@ func (r *analyzeCommandRun) Run(a subcommands.Application, args []string, env su
 				logDebugEntry(mu, tv, optimizedReason, variantBuilderSuite, fileDebuggingEntries, in.ChangedFiles)
 				continue
 			}
-
-			if _, ok := e.skippedTests[tv.Id]; ok {
+			if _, ok := e.allowedTestsDelta.Load(tv.Id); ok {
+				out.TestVariantAffectedness[i] = rts.Affectedness{Distance: 0}
+				unchangedVariantCount += 1
+				optimizedReason = -5
+				logDebugEntry(mu, tv, optimizedReason, variantBuilderSuite, fileDebuggingEntries, in.ChangedFiles)
+				continue
+			}
+			if _, ok := e.skippedTests.Load(tv.Id); ok {
 				out.TestVariantAffectedness[i] = rts.Affectedness{Distance: math.Inf(1)}
 				optimizedReason = 0
 				logDebugEntry(mu, tv, optimizedReason, variantBuilderSuite, fileDebuggingEntries, in.ChangedFiles)
@@ -212,6 +308,8 @@ func (r *analyzeCommandRun) Run(a subcommands.Application, args []string, env su
 
 	fmt.Printf("No behavior change Test variant run count (baseline): %d\n", unchangedVariantCount)
 	fmt.Printf("Behavior change Test variant run count (saving): %d\n", changedVariantCount)
+	fmt.Printf("Number of clusters being skipped: %d\n", e.statsSkippedClusters)
+	fmt.Printf("Number of clusters being hitted: %d\n", e.statsHittedClusters)
 	if r.debugMode {
 		for _, vs := range fileDebuggingEntries {
 			for _, v := range vs {
@@ -228,9 +326,9 @@ func (r *analyzeCommandRun) Run(a subcommands.Application, args []string, env su
 	return 0
 }
 
-// Uses advanced algorithm to pick up tests into allowedTests and skippedTests.
-func (r *decisionEngine) updateInAdvancedAlgorithm(in eval.Input) {
-	// Advanced algorithm to select allowedTests and skippedTests.
+// Uses FER algorithm to pick up tests into allowedTests and skippedTests.
+func (r *decisionEngine) updateInFERAlgorithm(in eval.Input) {
+	// FER algorithm to select allowedTests and skippedTests.
 	//
 	// Generate a list of allowedTests via a FER formula:
 	//   F for favorite tests from joining the table with in.ChangedFiles,
@@ -239,14 +337,14 @@ func (r *decisionEngine) updateInAdvancedAlgorithm(in eval.Input) {
 	// allowedTests = F + E + R.
 
 	// For F tests: retrieve from changed files join fileFavoriteTestsMapping.
-	r.allowedTests = testsFromChangedFiles(in.ChangedFiles, r.fileFavoriteTestsMapping)
+	r.allowedTests = testsFromChangedFiles(in.ChangedFiles, r.ferFileFavoriteTestsMapping)
 	engagedClusters := make(map[string]struct{})
 	allClusters := make(map[string]struct{})
 	for id, tests := range r.testClusterIDsMapping {
 		allClusters[id] = struct{}{}
 
 		for t := range tests {
-			if _, ok := r.allowedTests[t]; ok {
+			if _, ok := r.allowedTests.Load(t); ok {
 				// Mark the cluster as engaged cluster
 				engagedClusters[id] = struct{}{}
 				break
@@ -258,15 +356,20 @@ func (r *decisionEngine) updateInAdvancedAlgorithm(in eval.Input) {
 		// For E tests: retrieve from engaged clusters.
 		tests := r.testClusterIDsMapping[id]
 		base := intersectSets(tests, r.cqTests)
-		testPerCluster := r.testSelectionEnagedCluster
-		if testPerCluster > len(base) {
-			testPerCluster = len(base)
+		testPerCluster := r.ferTestSelectionEnagedCluster
+		length := 0
+		base.Range(func(_, _ interface{}) bool {
+			length++
+			return true // Continue iteration
+		})
+		if testPerCluster > length {
+			testPerCluster = length
 		}
-		selected := randomSelectFromSet(base, testPerCluster)
+		selected := randomSelectFromSyncMap(base, testPerCluster)
 		extendSetFromList(r.allowedTests, selected)
 		for t := range tests {
-			if _, ok := r.allowedTests[t]; !ok {
-				r.skippedTests[t] = struct{}{}
+			if _, ok := r.allowedTests.Load(t); !ok {
+				r.skippedTests.Store(t, struct{}{})
 			}
 		}
 	}
@@ -274,15 +377,20 @@ func (r *decisionEngine) updateInAdvancedAlgorithm(in eval.Input) {
 		// For R tests: retrieve from other clusters.
 		tests := r.testClusterIDsMapping[id]
 		base := intersectSets(tests, r.cqTests)
-		testPerCluster := r.testSelectionRestCluster
-		if testPerCluster > len(base) {
-			testPerCluster = len(base)
+		testPerCluster := r.ferTestSelectionRestCluster
+		length := 0
+		base.Range(func(_, _ interface{}) bool {
+			length++
+			return true // Continue iteration
+		})
+		if testPerCluster > length {
+			testPerCluster = length
 		}
-		selected := randomSelectFromSet(base, testPerCluster)
+		selected := randomSelectFromSyncMap(base, testPerCluster)
 		extendSetFromList(r.allowedTests, selected)
 		for t := range tests {
-			if _, ok := r.allowedTests[t]; !ok {
-				r.skippedTests[t] = struct{}{}
+			if _, ok := r.allowedTests.Load(t); !ok {
+				r.skippedTests.Store(t, struct{}{})
 			}
 		}
 	}
@@ -293,29 +401,104 @@ func (r *decisionEngine) updateInRandomAlgorithm() {
 	// Random algorithms to select allowedTests and skippedTests.
 	for _, tests := range r.testClusterIDsMapping {
 		base := intersectSets(tests, r.cqTests)
-		testPerCluster := r.testSelectionPerCluster
-		if testPerCluster > len(base) {
-			testPerCluster = len(base)
+		testPerCluster := r.rndTestSelectionPerCluster
+		length := 0
+		base.Range(func(_, _ interface{}) bool {
+			length++
+			return true // Continue iteration
+		})
+		if testPerCluster > length {
+			testPerCluster = length
 		}
-		selected := randomSelectFromSet(base, testPerCluster)
+		selected := randomSelectFromSyncMap(base, testPerCluster)
 		extendSetFromList(r.allowedTests, selected)
 		for t := range tests {
-			if _, ok := r.allowedTests[t]; !ok {
-				r.skippedTests[t] = struct{}{}
+			if _, ok := r.allowedTests.Load(t); !ok {
+				r.skippedTests.Store(t, struct{}{})
 			}
 		}
+	}
+}
+
+// Uses DL algorithm to pick up tests into allowedTests and skippedTests.
+func (r *decisionEngine) updateInDLAlgorithm(in eval.Input) {
+	allClusters := make(map[string]struct{})
+	missingClusters := make(map[string]struct{})
+	presentClusters := make(map[string]struct{})
+	allowedCountFromClusters := make(map[string]int)
+	r.allowedTestsDelta.Clear()
+	r.allowedTests.Range(func(key, value interface{}) bool {
+		test := key.(string)
+		if _, ok := r.cqTests.Load(test); ok {
+			presentClusters[r.dlTestClusterMapping[test]] = struct{}{}
+		}
+		allowedCountFromClusters[r.dlTestClusterMapping[test]] += 1
+		return true
+	})
+	for key := range r.dlClusterTestsMapping {
+		allClusters[key] = struct{}{} // Add the key to the new map
+	}
+	skippedTests := make(map[string]struct{})
+	r.skippedTests.Range(func(key, value interface{}) bool {
+		test := key.(string)
+		skippedTests[test] = struct{}{}
+		return true
+	})
+	missingClusters = diffSet(allClusters, presentClusters)
+	r.statsSkippedClusters += len(missingClusters)
+	r.statsHittedClusters += len(presentClusters)
+	// Rebalance to make sure each cluster has enough tests to run
+	if r.rebalance {
+		for cluster, count := range allowedCountFromClusters {
+			if count < len(r.dlTestClusterMapping[cluster])*(100-r.dlDisallowTestPercent)/100 {
+				missing := len(r.dlTestClusterMapping[cluster])*(100-r.dlDisallowTestPercent)/100 - count
+				candidates := randomSelectFromSet(skippedTests, missing)
+				for t := range candidates {
+					r.allowedTestsDelta.Store(t, struct{}{})
+				}
+			}
+		}
+	}
+}
+
+// Initial decisionEngine on the DL algorithm
+func (r *decisionEngine) initialDisallowTestList() {
+	// DL algorithm generates a disallow test list based on
+	// cluster information, and percentage.
+	for _, tests := range r.dlClusterTestsMapping {
+		count := len(tests)
+		base := syncMapFromMap(tests)
+		desiredCount := count * r.dlDisallowTestPercent / 100
+		if desiredCount > 0 {
+			selected := randomSelectFromSyncMap(base, desiredCount)
+			extendSetFromList(r.skippedTests, selected)
+			for t := range tests {
+				if _, ok := r.skippedTests.Load(t); !ok {
+					r.allowedTests.Store(t, struct{}{})
+				}
+			}
+		}
+	}
+}
+
+// Initial the decisionEngine based on algorithm
+func (r *decisionEngine) init() {
+	if r.algorithm == DL {
+		r.initialDisallowTestList()
 	}
 }
 
 // Populates the decisionEngine with allowedTests and skippedTests.
 func (r *decisionEngine) update(in eval.Input) {
 	for _, tv := range in.TestVariants {
-		r.cqTests[tv.Id] = struct{}{}
+		r.cqTests.Store(tv.Id, struct{}{})
 	}
-	if r.advancedAlgorithm {
-		r.updateInAdvancedAlgorithm(in)
-	} else {
+	if r.algorithm == FER {
+		r.updateInFERAlgorithm(in)
+	} else if r.algorithm == RND {
 		r.updateInRandomAlgorithm()
+	} else if r.algorithm == DL {
+		r.updateInDLAlgorithm(in)
 	}
 }
 
@@ -348,12 +531,16 @@ func (r *analyzeCommandRun) validateFlags() error {
 		return err
 	}
 	switch {
-	case r.similarityJSONFile == "":
-		return errors.New("-similarity_json is required")
+	case r.algorithm == "":
+		return errors.New("-algorithm is required")
+	// case r.similarityJSONFile == "":
+	// 	return errors.New("-similarity_json is required")
 	case r.testSelectionPerCluster < 1:
 		return errors.New("-test_per_cluster could not be less than 1")
-	case r.refinedMode && r.favoriteTestsJSONFile == "":
-		return errors.New("-favorite_json is required when -refined is specified")
+	case r.algorithm == "FER" && r.favoriteTestsJSONFile == "":
+		return errors.New("-favorite_json is required when -algorithm is FER")
+	case r.algorithm == "DL" && r.dlDisallowTestPercent == 0:
+		return errors.New("-disallow_percent is required when -algorithm is DL")
 	default:
 		return nil
 	}
@@ -387,6 +574,29 @@ func clusterTests(input map[string]map[string]struct{}) map[string]map[string]st
 }
 
 // Randomly selects n entries from input.
+func randomSelectFromSyncMap(input *sync.Map, n int) []string {
+	length := 0
+	input.Range(func(_, _ interface{}) bool {
+		length++
+		return true // Continue iteration
+	})
+	if n <= 0 || n > length {
+		return nil // Handle invalid input
+	}
+
+	keys := make([]string, 0, length)
+	input.Range(func(key, value interface{}) bool {
+		k := key.(string)
+		keys = append(keys, k)
+		return true // Continue iteration
+	})
+
+	rand.Shuffle(len(keys), func(i, j int) { keys[i], keys[j] = keys[j], keys[i] })
+
+	return keys[:n]
+}
+
+// Randomly selects n entries from input.
 func randomSelectFromSet(input map[string]struct{}, n int) []string {
 	if n <= 0 || n > len(input) {
 		return nil // Handle invalid input
@@ -413,13 +623,22 @@ func diffSet(source, target map[string]struct{}) map[string]struct{} {
 	return results
 }
 
+// Generates a sync.Map out from a normal map
+func syncMapFromMap(map1 map[string]struct{}) *sync.Map {
+	intersection := new(sync.Map)
+	for key := range map1 {
+		intersection.Store(key, struct{}{})
+	}
+	return intersection
+}
+
 // Generates a map that is the intersect between map1 and map2.
-func intersectSets(map1, map2 map[string]struct{}) map[string]struct{} {
-	intersection := make(map[string]struct{})
+func intersectSets(map1 map[string]struct{}, map2 *sync.Map) *sync.Map {
+	intersection := new(sync.Map)
 
 	for key := range map1 {
-		if _, ok := map2[key]; ok {
-			intersection[key] = struct{}{}
+		if _, ok := map2.Load(key); ok {
+			intersection.Store(key, struct{}{})
 		}
 	}
 
@@ -434,15 +653,15 @@ func extendSet(dest, src map[string]struct{}) {
 }
 
 // Extends src into dest.
-func extendSetFromList(dest map[string]struct{}, src []string) {
+func extendSetFromList(dest *sync.Map, src []string) {
 	for _, k := range src {
-		dest[k] = struct{}{}
+		dest.Store(k, struct{}{})
 	}
 }
 
 // Returns a dict of tests from changedFiles
-func testsFromChangedFiles(sourceFiles []*evalpb.SourceFile, lookup map[string][]string) map[string]struct{} {
-	candidates := make(map[string]struct{})
+func testsFromChangedFiles(sourceFiles []*evalpb.SourceFile, lookup map[string][]string) *sync.Map {
+	candidates := new(sync.Map)
 	var paths []string
 	for _, f := range sourceFiles {
 		paths = append(paths, f.Path)
@@ -450,7 +669,7 @@ func testsFromChangedFiles(sourceFiles []*evalpb.SourceFile, lookup map[string][
 	for _, p := range paths {
 		if _, ok := lookup[p]; ok {
 			for _, k := range lookup[p] {
-				candidates[k] = struct{}{}
+				candidates.Store(k, struct{}{})
 			}
 		}
 	}
@@ -498,6 +717,38 @@ func loadFromJSONFile(fileName string) (map[string][]string, error) {
 	}
 
 	return lookup, nil
+}
+
+// Loads and returns the json file from given path.
+func loadFromDLJSONFile(fileName string) (map[string][]map[string]string, error) {
+	if fileName == "" {
+		return nil, nil
+	}
+	f, err := os.Open(fileName)
+	if err != nil {
+		log.Fatal(err)
+		return nil, errors.New("failed to load the json file.")
+	}
+	defer func() {
+		if err := f.Close(); err != nil {
+			fmt.Printf("Close file err: %v", err)
+		}
+	}()
+
+	fmt.Println("The File is opened successfully...")
+
+	data, err := ioutil.ReadFile(fileName)
+	if err != nil {
+		return nil, err
+	}
+
+	var clusterTests map[string][]map[string]string
+	err = json.Unmarshal(data, &clusterTests)
+	if err != nil {
+		return nil, err
+	}
+
+	return clusterTests, nil
 }
 
 // Returns a string such as "linux-rel:browser-tests"
