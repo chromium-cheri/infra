@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09a0d17_cb29b6ec",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-01-15T19:11:27Z",
+      "side": 1,
+      "message": "nit: I think this block can be extracted as a helper method and be shared with L579-L586.",
+      "range": {
+        "startLine": 626,
+        "startChar": 1,
+        "endLine": 633,
+        "endChar": 2
+      },
+      "revId": "c624d9f9437c07a8c6ae2b972a324bf7f50ccf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
