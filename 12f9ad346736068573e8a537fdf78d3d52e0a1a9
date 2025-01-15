@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3d75893_521497de",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-15T07:55:24Z",
+      "side": 1,
+      "message": "no need to use filepath.ToSlash(path) ?\n\nIIRC, filepath API will use \\ on windows",
+      "revId": "12f9ad346736068573e8a537fdf78d3d52e0a1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb58583_7a021d0e",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-15T07:55:24Z",
+      "side": 1,
+      "message": "is it good to use / before C:/ ?\n\nit makes the path can\u0027t be used for filepath API or so?",
+      "revId": "12f9ad346736068573e8a537fdf78d3d52e0a1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea51d0d_bb3e8fa9",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-15T07:55:24Z",
+      "side": 1,
+      "message": "q: ok to use `//.gn` when dotfile path is specified by flag, and doesn\u0027t match it with //.gn ?",
+      "revId": "12f9ad346736068573e8a537fdf78d3d52e0a1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
