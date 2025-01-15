@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fb2cdd_c05b4a6e",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-01-15T03:19:57Z",
+      "side": 1,
+      "message": "Is this change intentional?",
+      "range": {
+        "startLine": 3,
+        "startChar": 7,
+        "endLine": 3,
+        "endChar": 9
+      },
+      "revId": "ad1c1d44c01646e7575320b65b252295ab44824e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
