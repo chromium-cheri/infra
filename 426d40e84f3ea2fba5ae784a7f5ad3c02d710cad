@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7247291a_95cc95c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-15T18:47:52Z",
+      "side": 1,
+      "message": "i think first we need set ADB_CONNECTION_PORT for all drones as it will change port for test and repairs to use new ports and avoid isues with connection to the DUT from 2 ports.",
+      "revId": "426d40e84f3ea2fba5ae784a7f5ad3c02d710cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
