@@ -6,11 +6,11 @@ package frontend
 
 import (
 	"context"
-	"errors"
 
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 
+	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/controller"
 	"infra/unifiedfleet/app/util"
@@ -35,5 +35,20 @@ func (*FleetServerImpl) ListDeviceLabels(ctx context.Context, req *ufsAPI.ListDe
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	return nil, errors.New("ListDeviceLabels not implemented")
+
+	ns := util.GetNamespaceFromCtx(ctx)
+	logging.Infof(ctx, "querying namespace %q", ns)
+	labelsList := make([]*ufspb.DeviceLabels, 0)
+	pageToken := ""
+	for {
+		protos, pageToken, err := controller.ListDeviceLabels(ctx, util.MaxPageSize, pageToken, "", false)
+		if err != nil {
+			return nil, err
+		}
+		labelsList = append(labelsList, protos...)
+		if pageToken == "" {
+			break
+		}
+	}
+	return &ufsAPI.ListDeviceLabelsResponse{Labels: labelsList}, nil
 }
