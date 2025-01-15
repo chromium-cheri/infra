@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5c06b5_9ebc0465",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-15T20:27:29Z",
+      "side": 1,
+      "message": "Looks like I can\u0027t use \u0027Submit Chain to CQ\u0027 on the last CL in this stack because it overlaps with the second last. I\u0027ll wait for the parents to be submitted and then come back to this one.",
+      "revId": "250d96386d3c606d538b86c171c786fe81e56596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
