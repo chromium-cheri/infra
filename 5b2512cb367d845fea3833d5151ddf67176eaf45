@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f87bb09_188953cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-01-15T15:45:46Z",
+      "side": 1,
+      "message": "looks great :) I like how you structured build record consumption.",
+      "revId": "5b2512cb367d845fea3833d5151ddf67176eaf45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9cb1fa3_d4f1fa60",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-01-15T15:45:46Z",
+      "side": 1,
+      "message": "this is a little awkward, maybe: \"More build events are not expected to be added soon\"?",
+      "range": {
+        "startLine": 219,
+        "startChar": 3,
+        "endLine": 219,
+        "endChar": 59
+      },
+      "revId": "5b2512cb367d845fea3833d5151ddf67176eaf45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
