@@ -583,18 +583,48 @@ func buildScheduleTargets(testJobMsg *common.TestJobMessage, buildState *build.S
 		hwTarget := &api.HWTarget{Target: &api.HWTarget_LegacyHw{LegacyHw: &api.LegacyHW{Board: primaryBoard, Model: model, SwarmingDimensions: swarmingDims}}}
 		swTarget := &api.SWTarget{SwTarget: &api.SWTarget_LegacySw{LegacySw: &api.LegacySW{Build: buildType, GcsPath: installPath}}}
 		target := &api.Targets{HwTarget: hwTarget, SwTarget: swTarget}
+		// schedulingUnit := TargetsToNewTarget(target)
+		// newSchedUnit := &api.SchedulingUnit{CompanionTargets: []*api.Target{}}
+		// newSchedUnit.PrimaryTarget = schedulingUnit
+		// schedulingUnits = append(schedulingUnits, newSchedUnit)
 		scheduleTargetsList = append(scheduleTargetsList, &api.ScheduleTargets{Targets: []*api.Targets{target}})
 	}
+
+	// schedulingOption := &api.SchedulingUnitOptions{SchedulingUnits: schedulingUnits, State: api.SchedulingUnitOptions_ONEOF}
+	// schedulingOptions = append(schedulingOptions, schedulingOption)
+
+	// schedulingOption := &api.SchedulingUnitOptions{SchedulingUnits: schedulingUnits, State: api.SchedulingUnitOptions_ONEOF}
+	// schedulingOptions = append(schedulingOptions, schedulingOption)
 
 	return scheduleTargetsList, nil
 }
 
 func getKarbonFilters() []*api.CTPFilter {
 	return []*api.CTPFilter{
+		// {
+		// 	ContainerInfo: &api.ContainerInfo{
+		// 		Container: &build_api.ContainerImageInfo{
+		// 			Name:       "cros-test-finder",
+		// 			Digest:     "sha256:99a342589f0871330b922aed050db61e3e4a5fe289e239a70426c954b7e19eed",
+		// 			Repository: &build_api.GcrRepository{Hostname: "us-docker.pkg.dev", Project: "cros-registry/test-services"},
+		// 		},
+		// 	},
+		// },
 		{
 			ContainerInfo: &api.ContainerInfo{
 				Container: &build_api.ContainerImageInfo{
-					Name: "al-provision-filter",
+					Name:       "cros-legacy-hw-filter",
+					Digest:     "sha256:407b9f884127da58d3d16955372fa52f319c5b3d4ffa2b5e969476d1ee0af8aa",
+					Repository: &build_api.GcrRepository{Hostname: "us-docker.pkg.dev", Project: "cros-registry/test-services"},
+				},
+			},
+		},
+		{
+			ContainerInfo: &api.ContainerInfo{
+				Container: &build_api.ContainerImageInfo{
+					Name:       "al-provision-filter",
+					Digest:     "sha256:8732c9df69c44fbac4139b038790f804a0f04a947183874164fda795d35adc5d",
+					Repository: &build_api.GcrRepository{Hostname: "us-docker.pkg.dev", Project: "cros-registry/test-services"},
 				},
 			},
 		},

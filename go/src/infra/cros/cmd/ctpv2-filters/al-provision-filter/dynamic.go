@@ -129,6 +129,16 @@ func updateProvisionInstallPath(req *api.InternalTestplan, updater *ALProvisionR
 		log.Printf("suite Metadata found nil")
 	}
 	schedulingUnits := suiteMetadata.GetSchedulingUnits()
+	updateSchedulingUnits(schedulingUnits, updater, log)
+
+	// handle schedulingOptions as well
+	for _, option := range suiteMetadata.GetSchedulingUnitOptions() {
+		schedUnits := option.GetSchedulingUnits()
+		updateSchedulingUnits(schedUnits, updater, log)
+	}
+}
+
+func updateSchedulingUnits(schedulingUnits []*api.SchedulingUnit, updater *ALProvisionRequestUpdater, log *log.Logger) {
 	if schedulingUnits == nil {
 		log.Printf("scheduling Units found nil")
 	}

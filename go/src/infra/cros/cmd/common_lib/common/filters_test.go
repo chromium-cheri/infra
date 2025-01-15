@@ -55,7 +55,7 @@ func TestGetDefaultFilters(t *testing.T) {
 	}
 	fmt.Println(contMetadataMap)
 
-	filters, err := GetDefaultFilters(ctx, []string{"container1", TestFinderContainerName, LegacyHWContainerName}, contMetadataMap, 20005)
+	filters, err := GetDefaultFilters(ctx, []string{"container1", TestFinderContainerName, LegacyHWContainerName}, contMetadataMap, 20005, false)
 	if err != nil {
 		t.Fatalf("got err: %s", err)
 	}
@@ -95,7 +95,7 @@ func TestGetDefaultFilters(t *testing.T) {
 	}
 
 	// Test prior to the compatibility.
-	filters, err = GetDefaultFilters(ctx, []string{TestFinderContainerName}, contMetadataMap, 15000)
+	filters, err = GetDefaultFilters(ctx, []string{TestFinderContainerName}, contMetadataMap, 15000, false)
 	if err != nil {
 		t.Fatalf("got err: %s", err)
 	}
@@ -115,7 +115,7 @@ func TestGetDefaultFilters(t *testing.T) {
 	}
 
 	// Test missing filter errs.
-	filters, err = GetDefaultFilters(ctx, []string{"somerandomfilter"}, contMetadataMap, 15000)
+	filters, err = GetDefaultFilters(ctx, []string{"somerandomfilter"}, contMetadataMap, 15000, false)
 	if err == nil {
 		t.Fatal("An undiscovered filter should have errored but didnt")
 	}
@@ -142,7 +142,7 @@ func TestConstructCtpFilters(t *testing.T) {
 		Tags:       []string{"tag1", "tag2"},
 	}
 
-	filters, err := ConstructCtpFilters(ctx, defNames, contMetadataMap, filters, 15000)
+	filters, err := ConstructCtpFilters(ctx, defNames, contMetadataMap, filters, 15000, false)
 	if err != nil {
 		t.Fatal("err from ConstructCtpFilters: ", err)
 	}

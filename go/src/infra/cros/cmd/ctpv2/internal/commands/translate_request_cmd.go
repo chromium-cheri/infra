@@ -153,6 +153,7 @@ func (cmd *TranslateRequestCmd) Execute(ctx context.Context) error {
 
 	// new field that supports multi-dut
 	suitemd.SchedulingUnits = getSchedulingUnits(cmd.CtpReq)
+	suitemd.SchedulingUnitOptions = []*api.SchedulingUnitOptions{{SchedulingUnits: suitemd.SchedulingUnits, State: api.SchedulingUnitOptions_ONEOF}}
 
 	// non-multi-dut legacy flow to support backwards compatibility
 	// TODO(azrahman): remove this when not needed any more

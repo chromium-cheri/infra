@@ -98,7 +98,7 @@ func MakeDefaultFilters(ctx context.Context, suiteReq *api.SuiteRequest, experim
 }
 
 // GetDefaultFilters constructs ctp filters for provided default filters.
-func GetDefaultFilters(ctx context.Context, defaultFilterNames []string, contMetadataMap map[string]*buildapi.ContainerImageInfo, build int) ([]*api.CTPFilter, error) {
+func GetDefaultFilters(ctx context.Context, defaultFilterNames []string, contMetadataMap map[string]*buildapi.ContainerImageInfo, build int, isAlRun bool) ([]*api.CTPFilter, error) {
 	defaultFilters := make([]*api.CTPFilter, 0)
 	logging.Infof(ctx, "Inside Default Filters: %s", defaultFilterNames)
 	for _, filterName := range defaultFilterNames {
@@ -136,7 +136,6 @@ func CreateCTPDefaultWithContainerName(name string, digest string, build int) (*
 	binaryName := binaryName(name, build)
 
 	return &api.CTPFilter{ContainerInfo: &api.ContainerInfo{Container: c, BinaryName: binaryName}}, nil
-
 }
 
 func defaultName(ctx context.Context, name string) bool {
@@ -163,13 +162,13 @@ func CreateCTPFilterWithContainerName(ctx context.Context, name string, contMeta
 }
 
 // ConstructCtpFilters constructs default and non-default ctp filters.
-func ConstructCtpFilters(ctx context.Context, defaultFilterNames []string, contMetadataMap map[string]*buildapi.ContainerImageInfo, filtersToAdd []*api.CTPFilter, build int) ([]*api.CTPFilter, error) {
+func ConstructCtpFilters(ctx context.Context, defaultFilterNames []string, contMetadataMap map[string]*buildapi.ContainerImageInfo, filtersToAdd []*api.CTPFilter, build int, isAlRun bool) ([]*api.CTPFilter, error) {
 	filters := make([]*api.CTPFilter, 0)
 
 	// Add default filters
 	logging.Infof(ctx, "Inside ConstructCtpFilters.")
 
-	defFilters, err := GetDefaultFilters(ctx, defaultFilterNames, contMetadataMap, build)
+	defFilters, err := GetDefaultFilters(ctx, defaultFilterNames, contMetadataMap, build, isAlRun)
 	if err != nil {
 		return filters, errors.Annotate(err, "failed to get default filters: ").Err()
 	}
