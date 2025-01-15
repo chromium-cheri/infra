@@ -143,6 +143,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5bcc69_1cde6453",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-15T07:44:56Z",
+      "side": 1,
+      "message": "`strings.ReplaceAll` simpler?",
+      "parentUuid": "720d4dd2_98c00f15",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a229a42c_dc3e63ce",
@@ -404,6 +422,24 @@
       "side": 1,
       "message": "empty name can be considered as virtual input (i.e. not create SourceFile for name?)",
       "parentUuid": "eb359bbd_f3eb3e9d",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce200f7a_be5dca57",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-15T07:44:56Z",
+      "side": 1,
+      "message": "SGTM, I\u0027ll do implementation in a separate CL",
+      "parentUuid": "90e8eb07_1ecf6df5",
       "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
