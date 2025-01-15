@@ -22,6 +22,30 @@
       },
       "revId": "724168c6a71e7df0ca28a702e101d4bfaef2192a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b13126_c294426f",
+        "filename": "go/src/infra/tools/result_adapter/go_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-01-15T15:32:17Z",
+      "side": 1,
+      "message": "nice catch!",
+      "parentUuid": "014ea175_f5b1aead",
+      "range": {
+        "startLine": 642,
+        "startChar": 30,
+        "endLine": 645,
+        "endChar": 43
+      },
+      "revId": "724168c6a71e7df0ca28a702e101d4bfaef2192a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
