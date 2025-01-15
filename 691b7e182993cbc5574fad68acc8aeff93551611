@@ -16,6 +16,58 @@
       "message": "LGTM. one thing that\u0027s always bothered me about these tests is that it generates a lot of stuff that\u0027s hard to review. AFAICT, the translation does look right between text and JSON, and the tests are useful, realistic, and interesting.\n\nI would be *more* confident in them if we could somehow generate the test output on-the-fly, but that would require multiple toolchains to be available, probably. not for this CL, I think this is more than enough for now.",
       "revId": "691b7e182993cbc5574fad68acc8aeff93551611",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09398558_68be87ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-15T17:48:31Z",
+      "side": 1,
+      "message": "I agree and I plan to keep moving in that direction, especially if there we need to adjust result_adapter\u0027s behavior further to improve various edge case handling we might discover down the line.\n\nIt is a bit tricky because of the multiple toolchains, as you said, but it should be easier to leave Go 1.23 events alone and only worry about 1.24+ ones. The other reason I stopped short of generating them on the fly is because the timestamps change on each invocation. It should be possible to deal with that by using something like [cmp.Comparer](https://pkg.go.dev/github.com/google/go-cmp/cmp#Comparer) that accepts differences in times only.\n\nBefore all that, I want to find out from result_adapter owners if it\u0027s okay to migrate these tests away from [ftt](https://go.chromium.org/luci/common/testing/ftt) towards testing package and [go-cmp](https://pkg.go.dev/github.com/google/go-cmp/cmp) for reasons motivated [here](https://go.dev/wiki/TestComments#assert-libraries).\n\nFor now I\u0027ve shared the exact source used to generate the test events in comments, in case it\u0027ll help to be able to reproduce this and perhaps apply minor adjustments (and so I can delete my local – version controlled 😅 – copy).",
+      "parentUuid": "31a88455_402ab0f9",
+      "revId": "691b7e182993cbc5574fad68acc8aeff93551611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5ca574_c1fb91f5",
+        "filename": "go/src/infra/tools/result_adapter/go_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-15T17:48:31Z",
+      "side": 1,
+      "message": "For posterity, the package source used to generate these in [txtar](https://golang.org/x/tools/txtar) format:\n\n```txtar\n-- go.mod --\nmodule test\n\ngo 1.23\n-- a/a.go --\npackage a\n\nconst Status \u003d \"okay\"\n-- a/a_test.go --\npackage a\n\nimport \"testing\"\n\nfunc TestA(t *testing.T) {\n\tt.Logf(\"A is %v\", Status)\n}\n-- b/b.go --\npackage b\n\nconst Status \u003d \"build error in b_test.go due to unused import\"\n-- b/b_test.go --\npackage b\n\nimport \"testing\"\n\nimport \"os\" // cause a build error\n\nfunc TestB(t *testing.T) {\n\tt.Logf(\"B is %v\", Status)\n}\n-- c/c.go --\npackage c\n\nimport \"os\" // cause a build error\n\nconst Status \u003d \"build error in c.go due to unused import\"\n-- c/c_test.go --\npackage c_test\n\nimport (\n\t\"test/a\"\n\t\"test/b\"\n\t\"test/c\"\n\t\"testing\"\n)\n\nfunc TestABC(t *testing.T) {\n\tt.Logf(\"A is %v\", a.Status)\n\tt.Logf(\"B is %v\", b.Status)\n\tt.Logf(\"C is %v\", c.Status)\n}\n-- d/d_test.go --\npackage d\n\nimport \"testing\"\n\nconst Status \u003d \"okay\"\n\nfunc TestD(t *testing.T) {\n\tt.Logf(\"D is %v\", Status)\n}\n```",
+      "revId": "691b7e182993cbc5574fad68acc8aeff93551611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "416045c7_785f95e5",
+        "filename": "go/src/infra/tools/result_adapter/go_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-15T17:48:31Z",
+      "side": 1,
+      "message": "For posterity, the package source used to generate these in [txtar](https://golang.org/x/tools/txtar) format (embedded in a short program that writes it out to disk):\n\n```Go\npackage main\n\nimport (\n\t\"os\"\n\n\t\"golang.org/x/tools/txtar\"\n)\n\nfunc main() {\n\t// Taking advantage of go.dev/issue/67799 to trigger a warning during the build.\n\ta :\u003d txtar.Parse([]byte(`-- go.mod --\nmodule test\n\ngo 1.23\n\nrequire test/internal v0.0.0 // in a separate module to hide from \u0027go list ./...\u0027\n\nreplace test/internal \u003d\u003e ./internal\n-- main_test.go --\npackage main_test\n\nimport (\n\t_ \"test/internal/p1\"\n\t_ \"test/internal/p2\"\n)\n-- internal/go.mod --\nmodule test/internal\n\ngo 1.23\n-- internal/p1/p1.go --\npackage p1\n\nimport \"C\"\n-- internal/p1/p1.m --\n-- internal/p2/p2.go --\npackage p2\n\nimport \"C\"\n-- internal/p2/p2.m --\n`))\n\tfsys, err :\u003d txtar.FS(a)\n\tif err !\u003d nil {\n\t\tpanic(err)\n\t}\n\terr \u003d os.CopyFS(\"/tmp/testbuildwarning\", fsys)\n\tif err !\u003d nil {\n\t\tpanic(err)\n\t}\n}\n```",
+      "revId": "691b7e182993cbc5574fad68acc8aeff93551611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
