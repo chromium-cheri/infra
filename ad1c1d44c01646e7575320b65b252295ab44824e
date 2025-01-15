@@ -22,6 +22,30 @@
       },
       "revId": "ad1c1d44c01646e7575320b65b252295ab44824e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfba73c8_3c25a36e",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-01-15T07:26:28Z",
+      "side": 1,
+      "message": "Yeah, this change is automatically done by `go mod tidy`, I guess because one of the dependencies now specifies `1.23.0` in their `go.mod` file and `go mod tidy` sets this version number to the minimum version in the transisitive closure of dependencies.\n\nSemantically it\u0027s a no-op, as the `go` directive specifies the \"minimum version of Go required to compile packages in this module\" (https://go.dev/doc/modules/gomod-ref#go) and `1.23` is equivalent with `1.23.0`.\n\nIf I would revert it here, it would just be automatically added back the next time anyone runs `go mod tidy`.",
+      "parentUuid": "d8fb2cdd_c05b4a6e",
+      "range": {
+        "startLine": 3,
+        "startChar": 7,
+        "endLine": 3,
+        "endChar": 9
+      },
+      "revId": "ad1c1d44c01646e7575320b65b252295ab44824e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
