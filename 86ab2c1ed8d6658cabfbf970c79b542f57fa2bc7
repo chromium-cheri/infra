@@ -22,6 +22,30 @@
       },
       "revId": "86ab2c1ed8d6658cabfbf970c79b542f57fa2bc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aac7ff2_1c611b99",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-15T07:21:46Z",
+      "side": 1,
+      "message": "step may produce multiple outputs and one could be stamp and other may be restat_content\u0027able ?",
+      "parentUuid": "7d94f4e8_58ce2d2c",
+      "range": {
+        "startLine": 872,
+        "startChar": 0,
+        "endLine": 874,
+        "endChar": 0
+      },
+      "revId": "86ab2c1ed8d6658cabfbf970c79b542f57fa2bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
