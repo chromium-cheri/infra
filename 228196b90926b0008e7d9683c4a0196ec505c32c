@@ -16,6 +16,181 @@
       "message": "LGTM a led test w/ a failure and success would be great to see befroe submitting",
       "revId": "228196b90926b0008e7d9683c4a0196ec505c32c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ab3cdd_787a8160",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-15T00:01:19Z",
+      "side": 1,
+      "message": "pass in proper context",
+      "range": {
+        "startLine": 76,
+        "startChar": 20,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "545c37a4_26b95625",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\tGet(ctx context.Context, resourceID string) (*atp.Invocation, error)\n\tInsert(ctx context.Context, invocation *atp.Invocation) (*atp.Invocation, error)\n\tUpdate(ctx context.Context, resourceID string, invocation *atp.Invocation) (*atp.Invocation, error)\n\tPatch(ctx context.Context, resourceID string, invocation *atp.Invocation) (*atp.Invocation, error)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "func (w *InvocationServiceImpl) Get(ctx context.Context, resourceID string) (*atp.Invocation, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "\terr :\u003d retry.Retry(ctx, transient.Only(retry.Default), func() error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "func (w *InvocationServiceImpl) Insert(ctx context.Context, invocation *atp.Invocation) (*atp.Invocation, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "func (w *InvocationServiceImpl) Update(ctx context.Context, resourceID string, invocation *atp.Invocation) (*atp.Invocation, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "func (w *InvocationServiceImpl) Patch(ctx context.Context, resourceID string, invocation *atp.Invocation) (*atp.Invocation, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "228196b90926b0008e7d9683c4a0196ec505c32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511d01d9_4bb749e1",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-15T00:01:19Z",
+      "side": 1,
+      "message": "print error in this func",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "228196b90926b0008e7d9683c4a0196ec505c32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f476e13f_7cc8ff37",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-15T00:01:19Z",
+      "side": 1,
+      "message": "use logging.Infof",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "29112bcc_11bf713d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+              "range": {
+                "startLine": 8,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/common/logging\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Infof(context.TODO(), \"retrying in %s...\", d)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "228196b90926b0008e7d9683c4a0196ec505c32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
