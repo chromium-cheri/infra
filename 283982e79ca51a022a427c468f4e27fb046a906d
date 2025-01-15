@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "245cfdeb_e2fad97a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-15T17:40:52Z",
+      "side": 1,
+      "message": "LED RUN:\nhttp://ci.chromium.org/b/8725657247726481233/infra",
+      "revId": "283982e79ca51a022a427c468f4e27fb046a906d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89f204b0_25aec856",
@@ -38,6 +55,30 @@
           ]
         }
       ],
+      "revId": "283982e79ca51a022a427c468f4e27fb046a906d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7ccc77_1e2ab98a",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-15T17:40:52Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s cause this is coming from CTP\u0027s cwarming tags so it\u0027s in the form of \"%s:%s\".",
+      "parentUuid": "89f204b0_25aec856",
+      "range": {
+        "startLine": 325,
+        "startChar": 37,
+        "endLine": 325,
+        "endChar": 38
+      },
       "revId": "283982e79ca51a022a427c468f4e27fb046a906d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
