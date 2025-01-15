@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a88455_402ab0f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-01-15T15:36:29Z",
+      "side": 1,
+      "message": "LGTM. one thing that\u0027s always bothered me about these tests is that it generates a lot of stuff that\u0027s hard to review. AFAICT, the translation does look right between text and JSON, and the tests are useful, realistic, and interesting.\n\nI would be *more* confident in them if we could somehow generate the test output on-the-fly, but that would require multiple toolchains to be available, probably. not for this CL, I think this is more than enough for now.",
+      "revId": "691b7e182993cbc5574fad68acc8aeff93551611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
