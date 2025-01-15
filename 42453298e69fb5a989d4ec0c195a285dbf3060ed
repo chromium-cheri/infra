@@ -370,6 +370,24 @@
       "parentUuid": "3e3e23ea_a8ae13ca",
       "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb359bbd_f3eb3e9d",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-15T02:45:45Z",
+      "side": 1,
+      "message": "InputFile does not necessarily have a SourceFile\n\n\"Virtual\" InputFile only has `contents` set and a `friendlyName` but there is no SourceFile: https://source.chromium.org/gn/gn/+/main:src/gn/setup.cc;l\u003d575;drc\u003ded1abc107815210dc66ec439542bee2f6cbabc00\n\nOnly \"Non-Virtual\" InputFile has a SourceFile\n\nSo, only a single `newInputFile` function that always assumes SourceFile is not sufficient",
+      "parentUuid": "06b5e7eb_419fe329",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
