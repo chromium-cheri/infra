@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f204b0_25aec856",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-15T17:37:25Z",
+      "side": 1,
+      "message": "\u0027:\u0027 is part of the tag?",
+      "range": {
+        "startLine": 325,
+        "startChar": 37,
+        "endLine": 325,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3ff539aa_b9132530",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+              "range": {
+                "startLine": 325,
+                "startChar": 0,
+                "endLine": 326,
+                "endChar": 0
+              },
+              "replacement": "\t\tif strings.HasPrefix(tag, \"event-id\") {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "283982e79ca51a022a427c468f4e27fb046a906d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
