@@ -22,6 +22,30 @@
       },
       "revId": "7ebd0f5405c65167dc4ed7d1b2d1a14e8ac7cd1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc7ca93_e4abb046",
+        "filename": "go/src/infra/cros/recovery/config_trees/browser_deploy.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 100081,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-15T22:15:40Z",
+      "side": 0,
+      "message": "all data is collected to inventory. and that is reduntend. reverted to make the change smaller.",
+      "parentUuid": "e4b016d5_eff47fe0",
+      "range": {
+        "startLine": 100081,
+        "startChar": 131,
+        "endLine": 100081,
+        "endChar": 183
+      },
+      "revId": "7ebd0f5405c65167dc4ed7d1b2d1a14e8ac7cd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
