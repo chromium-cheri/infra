@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e95197_9766323e",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-01-15T14:34:45Z",
+      "side": 1,
+      "message": "this CL should be merged only after the auth package is updated. It will temporarily break the page until the frontend CL is also merged, but it should not be a problem as we have no active users anyway",
+      "fixSuggestions": [
+        {
+          "fixId": "4841ba4c_470fc8a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "\tdeviceManagerClient, err :\u003d devicemanagerclient.NewClient(ctx, deviceManagerAddr, deviceManagerPort, *flags.UseLocalDeviceManager)\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "\tufsClient, err :\u003d ufsclient.NewClient(ctx, ufsAddr, ufsPort, *flags.UseLocalUfs)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "399930381f020fcf087b10f17fbf074bcb30b36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
