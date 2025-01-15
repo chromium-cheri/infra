@@ -1,0 +1,143 @@
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package unifiedfleet.api.v1.models;
+
+option go_package = "infra/unifiedfleet/api/v1/models;ufspb";
+
+import "google/protobuf/timestamp.proto";
+import "google/api/resource.proto";
+import "google/api/field_behavior.proto";
+import "infra/unifiedfleet/api/v1/models/chassis_x.proto";
+import "infra/unifiedfleet/api/v1/models/location.proto";
+import "infra/unifiedfleet/api/v1/models/peripherals.proto";
+import "infra/unifiedfleet/api/v1/models/network.proto";
+import "infra/unifiedfleet/api/v1/models/state.proto";
+import "infra/unifiedfleet/api/v1/models/ownership.proto";
+
+// Machine refers to the devices or bare metal servers
+// which serves the tests directly.
+//
+// Next Tag: 15
+message Machine {
+    option (google.api.resource) = {
+        type: "unified-fleet-system.appspot.com/Machine"
+        pattern: "machines/{machine}"
+    };
+    // A unique name for the machine.
+    //   * AssetTag for Android machine (device)
+    //   * Serial number for Android machine for now (server) (Ideally it should be assetTag once it’s ready)
+    // The format will be machines/asset:XXX or machines/sn:XXX
+    string name = 1;
+    // serial_number of the machine.
+    // for Android machine, user is not allowed to update this field.
+    // SSW will update this field.
+    string serial_number = 2;
+
+    // Location details of where the machine is placed
+    Location location = 3;
+    oneof device {
+        // Chrome OS Machine. The registration system will subscribe to the HaRT system,
+        // and automatically get it using Machine name once a machine gets recorded.
+        AndroidMachine android_machine = 4 [
+                (google.api.field_behavior) = OUTPUT_ONLY];
+        // Attached Device. Device data for any USB-attached devices.
+        AttachedDevice attached_device = 10;
+    };
+    // Record the last update timestamp of this machine (In UTC timezone)
+    google.protobuf.Timestamp update_time = 5 [
+        (google.api.field_behavior) = OUTPUT_ONLY];
+    // Lab host or device is deployed to
+    string lab_location = 6;
+
+    // tags user can attach for easy querying/searching
+    repeated string tags = 7;
+
+    // Reserved on DHCP
+    reserved 8;
+    reserved "state";
+
+    // State of the machine
+    State resource_state = 9;
+
+    // Asset tag of the machine
+    string asset_tag = 11;
+
+    // Deployment bug of host or DUT
+    string deployment_bug = 12;
+
+}
+
+// AndroidMachine refers duts and servers in ATC lab
+// NEXT TAG: 19
+message ATCMachine {
+    // This info can be pulled from 
+    string build_target = 2;
+    // Device model
+    string model = 3;
+    // Android, labstation, servo, …
+    AndroidDeviceType device_type = 4;
+    // MAC address
+    string mac_address = 6;
+    // Phase of the device [PVT, EVT, etc,.] if available.
+    string phase = 8;
+    // Cost center associated with the asset.
+    string cost_center = 9;
+    // The manufacturing ID for a given DUT
+    string hwid = 10;
+    // GPN stands for Google Part Number, unique identifier for the device
+    string gpn = 11;
+}
+
+// AndroidDeviceType refers to the different types of
+// device/machine in Android labs
+enum AndroidDeviceType {
+    ANDROID_DEVICE_TYPE_UNSPECIFIED = 0;
+    DEVICE_ANDROID = 1;
+    DEVICE_LABSTATION = 2;
+}
+
+// AttachedDevice refers to attached devices in the labs.
+//
+message AttachedDevice {
+    // Manufacturer of the device. E.g. Apple, Samsung.
+    string manufacturer = 1;
+    // Device type of the device. E.g. iPad, Android phone, Android tablet.
+    AttachedDeviceType device_type = 2;
+    // Model of the device aka product in some cases. E.g. Nexus One, GT-I9000
+    string model = 3;
+    // Used internally, Different boards/models could share the same name.
+    string google_code_name = 4;
+    // Universal flash storage type
+    string flash_storage_type = 5;
+    // Universal flash storage type
+    string flash_storage_size = 6;
+    // WLAN MAC address
+    string wlan_mac = 7;
+    // IMEI 1
+    string imei1 = 8;
+    // IMEI 2
+    string imei2 = 9;
+    // CHIP ID collected by tech
+    string chip_id = 10;
+    // Cluster
+    string cluster = 11;
+    // Host device was deployed to
+    string deployed_location = 12;
+    // Location device is reporting to MH
+    string mh_location = 13;
+}
+
+// AttachedDeviceType refers to the different types of device/machine in the
+// lab environment.
+//
+enum AttachedDeviceType {
+  ATTACHED_DEVICE_TYPE_UNSPECIFIED = 0;
+  ATTACHED_DEVICE_TYPE_APPLE_PHONE = 1;
+  ATTACHED_DEVICE_TYPE_ANDROID_PHONE = 2;
+  ATTACHED_DEVICE_TYPE_APPLE_TABLET = 3;
+  ATTACHED_DEVICE_TYPE_ANDROID_TABLET = 4;
+}
