@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "720d4dd2_98c00f15",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-15T01:17:51Z",
+      "side": 1,
+      "message": "we can use filepath.ToSlash on non-windows (no-op on non-windows, fyi)\nhttps://cs.opensource.google/go/go/+/refs/tags/go1.23.4:src/internal/filepathlite/path.go;l\u003d175",
+      "parentUuid": "817a9ca3_33521abd",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a229a42c_dc3e63ce",
         "filename": "go/src/infra/build/gong/gn/filesystem_utils_test.go",
         "patchSetId": 7
@@ -332,6 +350,24 @@
       "side": 1,
       "message": "Ah, would be nicer but not ideal since InputFile might need to be virtual e.g. https://source.chromium.org/gn/gn/+/main:src/gn/setup.cc;l\u003d575;drc\u003ded1abc107815210dc66ec439542bee2f6cbabc00 ?\n\nAlternatively `newInputFile` + `newVirtualInputFile`?",
       "parentUuid": "c0a0339d_fa932a2b",
+      "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b5e7eb_419fe329",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-15T01:17:51Z",
+      "side": 1,
+      "message": "what difference between InputFile and VirtualInputFile?",
+      "parentUuid": "3e3e23ea_a8ae13ca",
       "revId": "42453298e69fb5a989d4ec0c195a285dbf3060ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
