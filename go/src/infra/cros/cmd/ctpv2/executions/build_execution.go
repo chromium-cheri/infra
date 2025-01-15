@@ -30,6 +30,7 @@ import (
 	"infra/cros/cmd/common_lib/analytics"
 	androidapi "infra/cros/cmd/common_lib/android_api"
 	"infra/cros/cmd/common_lib/common"
+	commontypes "infra/cros/cmd/common_lib/common_types"
 	"infra/cros/cmd/common_lib/tools/crostoolrunner"
 	"infra/cros/cmd/common_lib/tools/outputprops"
 	"infra/cros/cmd/common_lib/tools/suitelimits"
@@ -112,13 +113,14 @@ func executeRequests(
 	cmdCfg := configs.NewCommandConfig(executorCfg)
 
 	sk := &data.PrePostFilterStateKeeper{
-		DockerKeyFileLocation: dockerKeyFile,
-		Ctr:                   ctr,
-		CtpV1Requests:         input.GetRequests(),
-		CtpV2Request:          input.GetCtpv2Request(),
-		BQClient:              BQClient,
-		BuildState:            buildState,
-		IsPartnerRun:          isPartnerRun,
+		DockerKeyFileLocation:   dockerKeyFile,
+		Ctr:                     ctr,
+		CtpV1Requests:           input.GetRequests(),
+		CtpV2Request:            input.GetCtpv2Request(),
+		BQClient:                BQClient,
+		BuildState:              buildState,
+		IsPartnerRun:            isPartnerRun,
+		ContainerRequestChannel: make(chan commontypes.ContainerManagementRequest),
 	}
 
 	ctpv2PreConfig := configs.NewCtpv2ExecutionConfig(0, configs.Ctpv2PreExecutionConfigType, cmdCfg, sk)
@@ -161,7 +163,7 @@ func executeRequests(
 		workUnitsOnly = sk.AlStateInfo.WorkUnitsOnly
 	}
 
-	resultsMap := executeCtpv2Reqs(ctx, keyReqMap, input.Config, buildState, ctr, BQClient, ctpv2CipdVersion, workUnitTrees, isPartnerRun, generateInvocation, workUnitsOnly)
+	resultsMap := executeCtpv2Reqs(ctx, keyReqMap, input.Config, buildState, ctr, BQClient, ctpv2CipdVersion, workUnitTrees, isPartnerRun, generateInvocation, workUnitsOnly, sk.ContainerRequestChannel)
 	sk.AllTestResults = resultsMap
 
 	// Execute post configs
@@ -184,7 +186,7 @@ func executeRequests(
 }
 
 func executeCtpv2Reqs(ctx context.Context,
-	keyRequestMap map[string]*api.CTPRequest, config *config.Config, buildState *build.State, ctr *crostoolrunner.CrosToolRunner, BQClient *bigquery.Client, ctpVersion string, workUnitTrees map[string]*androidapi.WorkUnitTree, isPartnerRun, generateInvocation, workUnitsOnly bool) map[string][]*data.TestResults {
+	keyRequestMap map[string]*api.CTPRequest, config *config.Config, buildState *build.State, ctr *crostoolrunner.CrosToolRunner, BQClient *bigquery.Client, ctpVersion string, workUnitTrees map[string]*androidapi.WorkUnitTree, isPartnerRun, generateInvocation, workUnitsOnly bool, containerRequestChannel chan commontypes.ContainerManagementRequest) map[string][]*data.TestResults {
 	resultsMap := map[string][]*data.TestResults{}
 	var err error
 	step, ctx := build.StartStep(ctx, "Suite Executions (async)")
@@ -192,7 +194,6 @@ func executeCtpv2Reqs(ctx context.Context,
 
 	resultsChan := make(chan map[string][]*data.TestResults)
 	wg := &sync.WaitGroup{}
-	contInfoMap := data.NewContainerInfoMap()
 	suiteCounter := map[string]int{}
 
 	// Begin the metrics logging collection system for SuiteLimits.
@@ -210,7 +211,7 @@ func executeCtpv2Reqs(ctx context.Context,
 			suiteDisplayName = fmt.Sprintf("%s_%d", suiteName, suiteNum)
 		}
 		wg.Add(1)
-		go executeFiltersInLuciBuild(ctx, ctpReq, config, buildState, wg, ctr, contInfoMap, resultsChan, suiteDisplayName, BQClient, key, ctpVersion, workUnitTrees, isPartnerRun, generateInvocation, workUnitsOnly)
+		go executeFiltersInLuciBuild(ctx, ctpReq, config, buildState, wg, ctr, resultsChan, suiteDisplayName, BQClient, key, ctpVersion, workUnitTrees, isPartnerRun, generateInvocation, workUnitsOnly, containerRequestChannel)
 	}
 	go func() {
 		wg.Wait()
@@ -238,7 +239,15 @@ func executeFiltersInLuciBuild(
 	req *api.CTPRequest,
 	config *config.Config,
 	buildState *build.State,
-	wg *sync.WaitGroup, ctr *crostoolrunner.CrosToolRunner, contInfoMap *data.ContainerInfoMap, results chan<- map[string][]*data.TestResults, suiteDisplayName string, BQClient *bigquery.Client, reqKey, ctpVersion string, workUnitTrees map[string]*androidapi.WorkUnitTree, isPartnerRun, generateInvocation, workUnitsOnly bool) error {
+	wg *sync.WaitGroup,
+	ctr *crostoolrunner.CrosToolRunner,
+	results chan<- map[string][]*data.TestResults,
+	suiteDisplayName string,
+	BQClient *bigquery.Client,
+	reqKey, ctpVersion string,
+	workUnitTrees map[string]*androidapi.WorkUnitTree,
+	isPartnerRun, generateInvocation, workUnitsOnly bool,
+	containerRequestChannel chan commontypes.ContainerManagementRequest) error {
 	defer wg.Done()
 	var err error
 	step, ctx := build.StartStep(ctx, suiteDisplayName)
@@ -285,22 +294,23 @@ func executeFiltersInLuciBuild(
 	}
 
 	sk := &data.FilterStateKeeper{
-		CtpReq:             req,
-		Ctr:                ctr,
-		ContainerInfoQueue: list.New(),
-		BuildState:         buildState,
-		Scheduler:          req.GetSchedulerInfo().GetScheduler(),
-		ContainerInfoMap:   contInfoMap,
-		BQClient:           BQClient,
-		Config:             config,
-		RequestKey:         reqKey,
-		DockerKeyFile:      dockerKeyFile,
-		CTPversion:         ctpVersion,
-		Environment:        common.GetCTPEnvironment(buildState.Build().GetBuilder()).String(),
-		AlStateInfo:        alStateInfo,
-		IsAlRun:            req.IsAlRun,
-		IsPartnerRun:       isPartnerRun,
-		SuiteTestResults:   map[string]*data.TestResults{},
+		CtpReq:                  req,
+		Ctr:                     ctr,
+		ContainerInfoQueue:      list.New(),
+		BuildState:              buildState,
+		Scheduler:               req.GetSchedulerInfo().GetScheduler(),
+		BQClient:                BQClient,
+		Config:                  config,
+		RequestKey:              reqKey,
+		DockerKeyFile:           dockerKeyFile,
+		CTPversion:              ctpVersion,
+		Environment:             common.GetCTPEnvironment(buildState.Build().GetBuilder()).String(),
+		AlStateInfo:             alStateInfo,
+		IsAlRun:                 req.IsAlRun,
+		IsPartnerRun:            isPartnerRun,
+		SuiteTestResults:        map[string]*data.TestResults{},
+		ContainerRequestChannel: containerRequestChannel,
+		ContainerLogsChannel:    make(chan *commontypes.ContainerLogInfo),
 	}
 
 	fillInUserDefinedFilters(ctx, req, dockerKeyFile, ctpVersion, isPartnerRun)

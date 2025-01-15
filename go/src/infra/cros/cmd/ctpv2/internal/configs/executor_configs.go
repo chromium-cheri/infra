@@ -55,6 +55,12 @@ func (cfg *ExecutorConfig) GetExecutor(execType interfaces.ExecutorType) (interf
 		}
 		exec = common_executors.NewContainerExecutor(cfg.Ctr)
 
+	case common_executors.ContainerManagerExecutorType:
+		if cfg.Ctr == nil {
+			return nil, fmt.Errorf("CrosToolRunner is nil!")
+		}
+		exec = common_executors.NewContainerManagerExecutor(cfg.Ctr)
+
 	default:
 		return nil, fmt.Errorf("Executor type %s not supported in executor configs!", execType)
 	}

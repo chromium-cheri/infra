@@ -7,6 +7,7 @@ package executors
 import (
 	"context"
 	"fmt"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -20,6 +21,7 @@ import (
 
 	"infra/cros/cmd/common_lib/analytics"
 	"infra/cros/cmd/common_lib/common"
+	commontypes "infra/cros/cmd/common_lib/common_types"
 	"infra/cros/cmd/common_lib/interfaces"
 	ctpv2_data "infra/cros/cmd/ctpv2/data"
 	"infra/cros/cmd/ctpv2/internal/commands"
@@ -85,7 +87,7 @@ func (ex *FilterExecutor) filterExecutionCommandExecution(
 
 	common.WriteProtoToStepLog(ctx, step, cmd.InputTestPlan, "filter request")
 
-	fitlerResp, err := ex.ExecuteFilter(ctx, cmd.InputTestPlan)
+	fitlerResp, err := ex.ExecuteFilter(ctx, cmd, cmd.InputTestPlan)
 	if err != nil {
 		return errors.Annotate(err, "Filter execution cmd err: ").Err()
 	}
@@ -219,6 +221,7 @@ func convertDep(dep string) []string {
 // ExecuteTests invokes the run tests endpoint of cros-test.
 func (ex *FilterExecutor) ExecuteFilter(
 	ctx context.Context,
+	cmd *commands.FilterExecutionCmd,
 	filterReq *testapi.InternalTestplan) (*testapi.InternalTestplan, error) {
 
 	if filterReq == nil {
@@ -227,14 +230,29 @@ func (ex *FilterExecutor) ExecuteFilter(
 	if ex.ContainerInfo == nil {
 		return nil, fmt.Errorf("Cannot execute filter with nil container info.")
 	}
-	if ex.ContainerInfo.ServiceEndpoint == nil {
-		return nil, fmt.Errorf("Cannot execute filter for nil service endpoint.")
+
+	responseChannel := make(chan *commontypes.ContainerManagementResponse)
+	containerRequest := commontypes.ContainerManagementRequest{
+		Container:            cmd.ContainerInfo.Request,
+		ContainerInstruction: commontypes.ProvideContainer,
+		ResponseChannel:      responseChannel,
+	}
+	cmd.ContainerRequestChannel <- containerRequest
+	response := <-responseChannel
+	if response == nil || response.Address == nil {
+		return nil, fmt.Errorf("error while getting filter endpoint, found nil")
+	}
+	cmd.ContainerLogsChannel <- &commontypes.ContainerLogInfo{
+		Name:        cmd.ContainerInfo.Request.DynamicIdentifier,
+		LogLocation: filepath.Join(response.LogLocation, filterReq.GetSuiteInfo().GetSuiteRequest().GetTestSuite().GetName()),
 	}
 
-	filterEndpointStr, err := ex.ContainerInfo.GetEndpointString()
-	if err != nil {
-		return nil, errors.Annotate(err, "error while getting filter endpoint str: ").Err()
-	}
+	filterEndpointStr := fmt.Sprintf("%s:%d", response.Address.GetAddress(), response.Address.GetPort())
+	defer func() {
+		containerRequest.ContainerInstruction = commontypes.FinishedUsingContainer
+		cmd.ContainerRequestChannel <- containerRequest
+		<-responseChannel
+	}()
 
 	// Connect with the filter service.
 	conn, err := common.ConnectWithService(ctx, filterEndpointStr)
