@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "014ea175_f5b1aead",
+        "filename": "go/src/infra/tools/result_adapter/go_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-15T13:29:38Z",
+      "side": 1,
+      "message": "I should be more precise and not include this here. Looking more closely at how result_adapter invokes the command given to it, it only captures stdout and not stderr, and this build output is written to stderr by Go 1.23, so it wouldn\u0027t show up.\n\n(It doesn\u0027t change the behavior of the tests much since parseRow was skipping lines that didn\u0027t parse as JSON.)\n\nDone in PS 3.",
+      "range": {
+        "startLine": 642,
+        "startChar": 30,
+        "endLine": 645,
+        "endChar": 43
+      },
+      "revId": "724168c6a71e7df0ca28a702e101d4bfaef2192a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
