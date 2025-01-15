@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d94f4e8_58ce2d2c",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-01-15T06:34:26Z",
+      "side": 1,
+      "message": "We shouldn\u0027t use restat_content for the actions that generate empty files?",
+      "range": {
+        "startLine": 872,
+        "startChar": 0,
+        "endLine": 874,
+        "endChar": 0
+      },
+      "revId": "86ab2c1ed8d6658cabfbf970c79b542f57fa2bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
