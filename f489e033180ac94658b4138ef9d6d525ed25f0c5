@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b20211_0f456ff9",
+        "filename": "go/src/infra/fleetconsole/internal/commands/ping_ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-15T21:09:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f67735c_31bc5347",
+      "revId": "f489e033180ac94658b4138ef9d6d525ed25f0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8db6dff4_a72d3e22",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-15T21:01:06Z",
       "side": 1,
       "message": "pasta",
+      "revId": "f489e033180ac94658b4138ef9d6d525ed25f0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "166eeab4_3cd9bfb8",
+        "filename": "go/src/infra/fleetconsole/internal/commands/ping_ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-15T21:09:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8db6dff4_a72d3e22",
       "revId": "f489e033180ac94658b4138ef9d6d525ed25f0c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,42 @@
       "writtenOn": "2025-01-15T21:01:06Z",
       "side": 1,
       "message": "pasta?",
+      "revId": "f489e033180ac94658b4138ef9d6d525ed25f0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b6a82f_be34b793",
+        "filename": "go/src/infra/fleetconsole/internal/commands/ping_ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-15T21:09:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc2d74e9_8c35e286",
+      "revId": "f489e033180ac94658b4138ef9d6d525ed25f0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56902fd4_6f592aee",
+        "filename": "go/src/infra/fleetconsole/internal/commands/ping_ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-15T21:09:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f72393e_6b1dff96",
       "revId": "f489e033180ac94658b4138ef9d6d525ed25f0c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
