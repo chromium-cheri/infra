@@ -14,6 +14,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
@@ -30,8 +31,17 @@ func CreateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit) (*ufspb
 		if _, err := inventory.BatchUpdateSchedulingUnits(ctx, []*ufspb.SchedulingUnit{su}); err != nil {
 			return err
 		}
+		// Create corresponding device labels
+		deviceLabels, err := getSchedulingUnitLabels(ctx, su)
+		if err != nil {
+			return errors.Annotate(err, "Error generating device labels").Err()
+		}
+		if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err != nil {
+			return errors.Annotate(err, "unable to batch update device labels").Err()
+		}
 		hc := &HistoryClient{}
 		hc.logSchedulingUnitChanges(nil, su)
+		hc.LogDeviceLabelsChanges(nil, deviceLabels)
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
@@ -71,8 +81,22 @@ func UpdateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit, mask *f
 		if _, err := inventory.BatchUpdateSchedulingUnits(ctx, []*ufspb.SchedulingUnit{su}); err != nil {
 			return err
 		}
+		// Update corresponding device labels
+		oldDeviceLabelsName := util.AddPrefix(util.SchedulingUnitCollection, su.GetName())
+		oldDeviceLabels, err := inventory.GetDeviceLabels(ctx, oldDeviceLabelsName)
+		if err != nil {
+			logging.Infof(ctx, "Could not find existing device labels. Continuing with update")
+		}
+		deviceLabels, err := getSchedulingUnitLabels(ctx, su)
+		if err != nil {
+			return errors.Annotate(err, "Error generating device labels").Err()
+		}
+		if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err != nil {
+			return errors.Annotate(err, "unable to batch update device labels").Err()
+		}
 		hc := &HistoryClient{}
 		hc.logSchedulingUnitChanges(oldsuCopy, su)
+		hc.LogDeviceLabelsChanges(oldDeviceLabels, deviceLabels)
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
@@ -97,8 +121,17 @@ func DeleteSchedulingUnit(ctx context.Context, id string) error {
 		if err := inventory.DeleteSchedulingUnit(ctx, id); err != nil {
 			return err
 		}
+
+		deviceLabelsName := util.AddPrefix(util.SchedulingUnitCollection, id)
+		deviceLabels, err := inventory.GetDeviceLabels(ctx, deviceLabelsName)
+		if err != nil {
+			logging.Warningf(ctx, "Error getting device labels during SchedulingUnit deletion: %s", err)
+		} else if err := inventory.DeleteDeviceLabels(ctx, deviceLabelsName); err != nil {
+			return err
+		}
 		hc := &HistoryClient{}
 		hc.logSchedulingUnitChanges(su, nil)
+		hc.LogDeviceLabelsChanges(deviceLabels, nil)
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
