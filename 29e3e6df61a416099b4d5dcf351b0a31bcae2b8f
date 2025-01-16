@@ -33,6 +33,116 @@
       "message": "thanks Yiwei!",
       "revId": "29e3e6df61a416099b4d5dcf351b0a31bcae2b8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd244d20_89acd856",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1103654
+      },
+      "writtenOn": "2025-01-16T19:17:29Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s make a local variable for the message above.",
+      "fixSuggestions": [
+        {
+          "fixId": "f3b1606e_c97da70d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "\t\tmessage :\u003d fmt.Sprintf(allRemovedHistogramInfo, strings.Join(removedHistograms.ToSlice(), \", \"))\n"
+            },
+            {
+              "path": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tMessage:       message,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "29e3e6df61a416099b4d5dcf351b0a31bcae2b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72753750_e9719144",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1103654
+      },
+      "writtenOn": "2025-01-16T19:17:29Z",
+      "side": 1,
+      "message": "This block should be a helper function to reduce length of main().",
+      "fixSuggestions": [
+        {
+          "fixId": "8f7a3ff0_b3ee4613",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "\twriteFindingsData(allFindings, *outputDir)\n\n\t// Write Tricium RESULTS data.\n\t// TODO(crbug/388321980) : stop writing tricium data after deprecation\n\tresults :\u003d convertFindingsToTriciumResults(allFindings)\n\tpath, err :\u003d tricium.WriteDataType(*outputDir, results)\n\tif err !\u003d nil {\n\t\tlog.Panicf(\"Failed to write RESULTS data: %v. Did you specify an output directory with -output?\", err)\n\t}\n\tlog.Printf(\"Wrote RESULTS data to path %q.\", path)\n}\n\nfunc writeFindingsData(allFindings []*findingspb.Finding, outputDir string) {\n"
+            },
+            {
+              "path": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d os.MkdirAll(outputDir, 0777); err !\u003d nil {\n\t\tlog.Panicf(\"Failed to create output dir %s: %v\", outputDir, err)\n"
+            },
+            {
+              "path": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "\tpath :\u003d filepath.Join(outputDir, \"findings.out\")\n"
+            },
+            {
+              "path": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "29e3e6df61a416099b4d5dcf351b0a31bcae2b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
