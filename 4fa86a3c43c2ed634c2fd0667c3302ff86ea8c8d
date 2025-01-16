@@ -22,6 +22,30 @@
       },
       "revId": "4fa86a3c43c2ed634c2fd0667c3302ff86ea8c8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc661366_93a9ac2e",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/device_labels.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-16T17:49:43Z",
+      "side": 1,
+      "message": "I\u0027ll add them in a separate CL: https://crrev.com/c/6180000",
+      "parentUuid": "1fb22457_0818a4ba",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "4fa86a3c43c2ed634c2fd0667c3302ff86ea8c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
