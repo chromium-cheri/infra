@@ -22,6 +22,30 @@
       },
       "revId": "28a54c98fcaaaec42a1490bfd84a225786862666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0974532f_43b3618a",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-16T02:10:26Z",
+      "side": 1,
+      "message": "Leave to followup CL if this is important to fix",
+      "parentUuid": "2579ddcb_23fea887",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 44
+      },
+      "revId": "28a54c98fcaaaec42a1490bfd84a225786862666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1647d3b9_d9bb2094",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-16T02:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3d75893_521497de",
+      "revId": "12f9ad346736068573e8a537fdf78d3d52e0a1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eb58583_7a021d0e",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba5d4cd7_9840d8f9",
+        "filename": "go/src/infra/build/gong/gn/filesystem_utils_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-16T02:10:26Z",
+      "side": 1,
+      "message": "Yeah, matches GN expectations for Windows paths, so yes will need step to trim / before filepath API\n\nI can\u0027t find detailed reason GN paths are like this, source only mentions \"consistency\" reasons. But there are multiple places that document leading / is expected:\n\n- https://source.chromium.org/gn/gn/+/main:docs/language.md;l\u003d258;drc\u003ded1abc107815210dc66ec439542bee2f6cbabc00\n- https://source.chromium.org/gn/gn/+/main:src/gn/source_dir.h;l\u003d27;drc\u003d2c3beac5f748c8eb581c14de5a2769a08762f0e8\n\nIf this behavior was only internal to GN implementation dropping leading / might be okay, but this is publicly documented behavior including http://crbug.com/41241650 shows it\u0027s expected to be supported on CLI.\n\nSo I think the compat is more important here",
+      "parentUuid": "4eb58583_7a021d0e",
+      "revId": "12f9ad346736068573e8a537fdf78d3d52e0a1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ea51d0d_bb3e8fa9",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-15T07:55:24Z",
       "side": 1,
       "message": "q: ok to use `//.gn` when dotfile path is specified by flag, and doesn\u0027t match it with //.gn ?",
+      "revId": "12f9ad346736068573e8a537fdf78d3d52e0a1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "818efa88_fe6f5ef5",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-16T02:10:26Z",
+      "side": 1,
+      "message": "Yeah. InputFile stores the real path so not problematic\n\nAlso makes it a fixed GN label for `gn analyze` to use https://source.chromium.org/gn/gn/+/main:src/gn/setup.cc;l\u003d891;drc\u003ded1abc107815210dc66ec439542bee2f6cbabc00",
+      "parentUuid": "4ea51d0d_bb3e8fa9",
       "revId": "12f9ad346736068573e8a537fdf78d3d52e0a1a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
