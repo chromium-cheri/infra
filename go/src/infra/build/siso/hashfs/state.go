@@ -394,6 +394,7 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 	}
 	hfs.setStateCh = make(chan error, 1)
 	clean := nnew.Load() == 0 && nnotexist.Load() == 0 && nfail.Load() == 0 && ninvalidate.Load() == 0
+	hfs.clean.Store(clean)
 	// store in background.
 	go func() {
 		defer close(hfs.setStateCh)
@@ -426,7 +427,6 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 				return
 			}
 		}
-		hfs.clean.Store(clean)
 		hfs.loaded.Store(true)
 		clog.Infof(ctx, "set state done: clean:%t loaded:true: %s", hfs.clean.Load(), time.Since(start))
 		hfs.setStateCh <- nil
