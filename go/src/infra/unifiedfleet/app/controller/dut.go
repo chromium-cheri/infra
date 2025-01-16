@@ -137,6 +137,16 @@ func CreateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 		}
 		hc.LogMachineLSEChanges(nil, machinelse)
 
+		// Create corresponding device labels
+		deviceLabels, err := getChromeOSBotLabelsWithLSEAndMachine(ctx, machinelse, machine)
+		if err != nil {
+			return errors.Annotate(err, "Error generating device labels").Err()
+		}
+		if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err != nil {
+			return errors.Annotate(err, "unable to batch update device labels").Err()
+		}
+		hc.LogDeviceLabelsChanges(nil, deviceLabels)
+
 		// Update states
 		if err := hc.stUdt.addLseStateHelper(ctx, machinelse, machine); err != nil {
 			return err
@@ -340,6 +350,21 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 			return err
 		}
 		hc.LogMachineLSEChanges(oldMachinelse, machinelse)
+
+		// Update corresponding device labels
+		oldDeviceLabelsName := util.AddPrefix(util.MachineLSECollection, machinelse.GetName())
+		oldDeviceLabels, err := inventory.GetDeviceLabels(ctx, oldDeviceLabelsName)
+		if err != nil {
+			logging.Infof(ctx, "Could not find existing device labels. Continuing with update")
+		}
+		deviceLabels, err := getChromeOSBotLabelsWithLSEAndMachine(ctx, machinelse, machine)
+		if err != nil {
+			return errors.Annotate(err, "Error generating device labels").Err()
+		}
+		if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err != nil {
+			return errors.Annotate(err, "unable to batch update device labels").Err()
+		}
+		hc.LogDeviceLabelsChanges(oldDeviceLabels, deviceLabels)
 
 		// Update state changes.
 		dutState := machinelse.GetResourceState()
