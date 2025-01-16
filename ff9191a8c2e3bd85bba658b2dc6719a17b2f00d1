@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b9bae6_163e9fe0",
+        "filename": "go/src/infra/build/gong/gn/fs/source_file.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-16T06:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0e08a3b_5576f6d9",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52d4f1cf_8727afd9",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-16T05:23:20Z",
       "side": 1,
       "message": "if we need to use too many tokens, better to have just {file, start_offset, end_offset} (and compute line/col when needed) to reduce memory usage ?",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "972495f6_d8607649",
+        "filename": "go/src/infra/build/gong/gn/syntax/token.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-16T06:06:58Z",
+      "side": 1,
+      "message": "Added TODO",
+      "parentUuid": "52d4f1cf_8727afd9",
       "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed0b70c6_ec38e24e",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-16T06:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5cec456_6d45eb6d",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b689e2b_84d11a07",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-01-16T05:23:20Z",
       "side": 1,
       "message": "need to be exposed values?",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f477dfbd_61016c3a",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-16T06:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b689e2b_84d11a07",
       "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b92c9e9_d0d957ab",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-16T06:06:58Z",
+      "side": 1,
+      "message": "Made hidden",
+      "parentUuid": "30e78465_ab94bc19",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7eb6be40_550a9787",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-01-16T05:23:20Z",
       "side": 1,
       "message": "better to return ([]Token, error) \n?\n(and no need to have err in Tokenizer?)",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b92e74_2be398f3",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-16T06:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eb6be40_550a9787",
       "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a287fd_ce53cb34",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-16T06:06:58Z",
+      "side": 1,
+      "message": "Added TODO, to be implemented in followup",
+      "parentUuid": "a29ef85d_c708126e",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af32d81b_c399212c",
@@ -133,6 +259,24 @@
       "writtenOn": "2025-01-16T05:23:20Z",
       "side": 1,
       "message": "switch s.curCar() {\n?",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74834f9_457d797c",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-16T06:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af32d81b_c399212c",
       "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
