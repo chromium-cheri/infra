@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e08a3b_5576f6d9",
+        "filename": "go/src/infra/build/gong/gn/fs/source_file.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-16T05:23:20Z",
+      "side": 1,
+      "message": "Filename() or String() ?",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d4f1cf_8727afd9",
+        "filename": "go/src/infra/build/gong/gn/syntax/token.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-16T05:23:20Z",
+      "side": 1,
+      "message": "if we need to use too many tokens, better to have just {file, start_offset, end_offset} (and compute line/col when needed) to reduce memory usage ?",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5cec456_6d45eb6d",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-16T05:23:20Z",
+      "side": 1,
+      "message": "need to be exposed type?",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b689e2b_84d11a07",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-16T05:23:20Z",
+      "side": 1,
+      "message": "need to be exposed values?",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e78465_ab94bc19",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-16T05:23:20Z",
+      "side": 1,
+      "message": "doc comment should be sentence.\n\nneed to be exposed?",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb6be40_550a9787",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-16T05:23:20Z",
+      "side": 1,
+      "message": "better to return ([]Token, error) \n?\n(and no need to have err in Tokenizer?)",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a29ef85d_c708126e",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-16T05:23:20Z",
+      "side": 1,
+      "message": "no need to set value?",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af32d81b_c399212c",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-16T05:23:20Z",
+      "side": 1,
+      "message": "switch s.curCar() {\n?",
+      "revId": "ff9191a8c2e3bd85bba658b2dc6719a17b2f00d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
