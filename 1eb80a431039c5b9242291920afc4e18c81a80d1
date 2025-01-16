@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f8d578_2e9431b8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-01-16T21:27:50Z",
+      "side": 1,
+      "message": "this seems to be an internal function, so should be getChromeOSDeviceDataWithLSEAndMachine?",
+      "range": {
+        "startLine": 1019,
+        "startChar": 5,
+        "endLine": 1019,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "20947a70_6d9e8dd7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 1014,
+                "startChar": 0,
+                "endLine": 1015,
+                "endChar": 0
+              },
+              "replacement": "\treturn getChromeOSDeviceDataWithLSEAndMachine(ctx, lse, machine)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 1017,
+                "startChar": 0,
+                "endLine": 1018,
+                "endChar": 0
+              },
+              "replacement": "// getChromeOSDeviceDataWithLSEAndMachine returns ChromeOSDeviceData using the provided lse/machine\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 1019,
+                "startChar": 0,
+                "endLine": 1020,
+                "endChar": 0
+              },
+              "replacement": "func getChromeOSDeviceDataWithLSEAndMachine(ctx context.Context, lse *ufspb.MachineLSE, machine *ufspb.Machine) (*ufspb.ChromeOSDeviceData, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1eb80a431039c5b9242291920afc4e18c81a80d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
