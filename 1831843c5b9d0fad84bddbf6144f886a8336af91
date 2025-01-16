@@ -16,6 +16,29 @@
       "message": "Note for reviewers: PS 1 updates test cases only, and PS 2 does the rest, so you might find it helpful to look at the diff to go_test.go between PS1..PS2.",
       "revId": "1831843c5b9d0fad84bddbf6144f886a8336af91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4158b177_2cc28416",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-01-16T17:15:26Z",
+      "side": 1,
+      "message": "is it more true to the real verbose output to repeat this like we do for ResultDB, or only print it once? I\u0027m inclined to repeat it, but it\u0027s up to you.",
+      "range": {
+        "startLine": 570,
+        "startChar": 4,
+        "endLine": 575,
+        "endChar": 5
+      },
+      "revId": "1831843c5b9d0fad84bddbf6144f886a8336af91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
