@@ -152,7 +152,8 @@ func (cmd *TranslateRequestCmd) Execute(ctx context.Context) error {
 	bmvToDimsMap := updateSchedulingTargetsBasedOnBotAvailability(ctx, cmd.CtpReq)
 
 	// new field that supports multi-dut
-	suitemd.SchedulingUnits = getSchedulingUnits(cmd.CtpReq)
+	suitemd.SchedulingUnits = schedTargetstoSchedUnits(cmd.CtpReq.GetScheduleTargets())
+	suitemd.SchedulingUnitOptions = groupedSchedTargetsToSchedUnitOptions(cmd.CtpReq.GetGroupedScheduleTargets())
 
 	// non-multi-dut legacy flow to support backwards compatibility
 	// TODO(azrahman): remove this when not needed any more
@@ -185,7 +186,7 @@ func (cmd *TranslateRequestCmd) Execute(ctx context.Context) error {
 	}
 
 	// Validations
-	if len(suitemd.GetSchedulingUnits()) == 0 {
+	if len(suitemd.GetSchedulingUnits()) == 0 && len(suitemd.GetSchedulingUnitOptions()) == 0 {
 		logging.Infof(ctx, fmt.Sprintf("no scheduling units found at the end of translation. check logs to see if all of the targets are dropped."))
 		err = fmt.Errorf("No device targets found at the end of translation. Perhaps invalid targets provided in request.")
 		step.SetSummaryMarkdown(err.Error())
@@ -321,23 +322,43 @@ func targetRequirements(req *testapi.CTPRequest) []*testapi.TargetRequirements {
 	return targs
 }
 
-func getSchedulingUnits(req *testapi.CTPRequest) []*testapi.SchedulingUnit {
-	schedUnits := []*testapi.SchedulingUnit{}
-	for _, scheduleTarget := range req.GetScheduleTargets() {
-		newSchedUnit := &api.SchedulingUnit{CompanionTargets: []*api.Target{}}
-		for i, targ := range scheduleTarget.GetTargets() {
-			newTarget := TargetsToNewTarget(targ)
-			if i == 0 {
-				// primary target
-				newSchedUnit.PrimaryTarget = newTarget
-			} else {
-				// secondary target
-				newSchedUnit.CompanionTargets = append(newSchedUnit.CompanionTargets, newTarget)
-			}
+func schedTargetToSchedUnit(scheduleTarget *testapi.ScheduleTargets) *testapi.SchedulingUnit {
+	newSchedUnit := &api.SchedulingUnit{CompanionTargets: []*api.Target{}}
+	for i, targ := range scheduleTarget.GetTargets() {
+		newTarget := TargetsToNewTarget(targ)
+		if i == 0 {
+			// primary target
+			newSchedUnit.PrimaryTarget = newTarget
+		} else {
+			// secondary target
+			newSchedUnit.CompanionTargets = append(newSchedUnit.CompanionTargets, newTarget)
 		}
-		schedUnits = append(schedUnits, newSchedUnit)
+	}
+
+	return newSchedUnit
+}
+
+func schedTargetstoSchedUnits(schedTargets []*testapi.ScheduleTargets) []*testapi.SchedulingUnit {
+	schedUnits := []*testapi.SchedulingUnit{}
+	for _, scheduleTarget := range schedTargets {
+		schedUnits = append(schedUnits, schedTargetToSchedUnit(scheduleTarget))
 	}
 	return schedUnits
+}
+
+func groupedSchedTargetsToSchedUnitOptions(grouped_schedule_targets []*testapi.GroupedScheduleTargets) []*testapi.SchedulingUnitOptions {
+	schedUnitOptions := []*testapi.SchedulingUnitOptions{}
+	// Grouped targets allow setting and/or relationship between targets.
+	// inner i.e. {a, b} is OR relationship: a or b
+	// outer i.e. {a}, {b} is AND relationship: a and b
+	// [{schedTarget1, schedTarget2}, {schedTarget3, schedTarget4}]
+	// --> (schedTarget1 OR schedTarget2) AND (schedTarget3 OR schedTarget4)
+	for _, grouped_schedule_targets := range grouped_schedule_targets {
+		schedUnits := schedTargetstoSchedUnits(grouped_schedule_targets.GetGroupedTargets())
+		schedUnitOptions = append(schedUnitOptions, &testapi.SchedulingUnitOptions{SchedulingUnits: schedUnits, State: api.SchedulingUnitOptions_ONEOF})
+	}
+
+	return schedUnitOptions
 }
 
 func TargetsToNewTarget(targ *testapi.Targets) *api.Target {

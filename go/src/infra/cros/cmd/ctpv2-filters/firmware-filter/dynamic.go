@@ -43,6 +43,7 @@ func generateProvisionRequests(req *api.InternalTestplan, specs *FirmwareSpecs) 
 		}
 	}
 
+	// TODO (oldProto-azrahman): remove when schedulingOptions is fully rolled in.
 	if len(suiteMetadata.GetSchedulingUnits()) > 0 {
 		schedulingUnit := suiteMetadata.GetSchedulingUnits()[0]
 		swarmingDef := schedulingUnit.GetPrimaryTarget().GetSwarmingDef()
@@ -54,6 +55,20 @@ func generateProvisionRequests(req *api.InternalTestplan, specs *FirmwareSpecs) 
 		}
 	}
 
+	if len(suiteMetadata.GetSchedulingUnitOptions()) > 0 {
+		for _, schedOption := range suiteMetadata.GetSchedulingUnitOptions() {
+			schedulingUnit := schedOption.GetSchedulingUnits()[0]
+			swarmingDef := schedulingUnit.GetPrimaryTarget().GetSwarmingDef()
+			dynamicHelper.GenerateProvisionRequest(req, swarmingDef)
+
+			for _, companion := range schedulingUnit.GetCompanionTargets() {
+				swarmingDef := companion.GetSwarmingDef()
+				dynamicHelper.GenerateProvisionRequest(req, swarmingDef)
+			}
+		}
+
+	}
+
 	return nil
 }
 
@@ -62,6 +77,7 @@ func generateProvisionRequests(req *api.InternalTestplan, specs *FirmwareSpecs) 
 func generateDynamicUpdateLookupTables(req *api.InternalTestplan, specs *FirmwareSpecs, log *log.Logger) error {
 	suiteMetadata := req.GetSuiteInfo().GetSuiteMetadata()
 
+	// TODO (oldProto-azrahman): remove when schedulingOptions is fully rolled in.
 	for _, target := range suiteMetadata.GetSchedulingUnits() {
 		dynamicHelper := NewDynamicFirmwareProvisionHelper(specs)
 		if target.DynamicUpdateLookupTable == nil {
@@ -77,6 +93,27 @@ func generateDynamicUpdateLookupTables(req *api.InternalTestplan, specs *Firmwar
 		for _, companion := range target.GetCompanionTargets() {
 			swarmingDef := companion.GetSwarmingDef()
 			addFwProvisionValuesToLookup(lookup, swarmingDef, dynamicHelper, specs, log)
+		}
+
+	}
+
+	for _, schedOptions := range suiteMetadata.GetSchedulingUnitOptions() {
+		for _, target := range schedOptions.GetSchedulingUnits() {
+			dynamicHelper := NewDynamicFirmwareProvisionHelper(specs)
+			if target.DynamicUpdateLookupTable == nil {
+				target.DynamicUpdateLookupTable = map[string]string{}
+			}
+			lookup := target.DynamicUpdateLookupTable
+
+			// Do primary
+			primarySwarming := target.PrimaryTarget.GetSwarmingDef()
+			addFwProvisionValuesToLookup(lookup, primarySwarming, dynamicHelper, specs, log)
+
+			// Do companions
+			for _, companion := range target.GetCompanionTargets() {
+				swarmingDef := companion.GetSwarmingDef()
+				addFwProvisionValuesToLookup(lookup, swarmingDef, dynamicHelper, specs, log)
+			}
 		}
 	}
 

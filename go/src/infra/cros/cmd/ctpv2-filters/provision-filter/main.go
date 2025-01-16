@@ -23,6 +23,21 @@ func executor(req *api.InternalTestplan, log *log.Logger, commonParams *server.C
 
 	var swRequirements *api.LegacySW
 
+	for _, targetOptions := range req.GetSuiteInfo().GetSuiteMetadata().GetSchedulingUnitOptions() {
+		for _, target := range targetOptions.GetSchedulingUnits() {
+			swRequirements = target.GetPrimaryTarget().GetSwReq()
+			primaryHwTarget := target.GetPrimaryTarget().GetSwarmingDef()
+			addToFoundCache(primaryHwTarget, foundHW)
+			generateProvisionInfo(primaryHwTarget, target.GetPrimaryTarget().GetSwReq(), log)
+
+			for _, t := range target.GetCompanionTargets() {
+				generateProvisionInfo(t.GetSwarmingDef(), t.GetSwReq(), log)
+				addToFoundCache(t.GetSwarmingDef(), foundHW)
+			}
+		}
+	}
+
+	// TODO(oldProto-azrahman): remove when schedulingOptions are fully rolled in.
 	for _, target := range req.GetSuiteInfo().GetSuiteMetadata().GetSchedulingUnits() {
 		swRequirements = target.GetPrimaryTarget().GetSwReq()
 		primaryHwTarget := target.GetPrimaryTarget().GetSwarmingDef()
