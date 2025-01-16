@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64092923_85b0adc3",
+        "filename": "go/src/infra/build/gong/gn/syntax/error.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-16T07:39:07Z",
+      "side": 1,
+      "message": "use %q instead of \\\"%s\\\"",
+      "revId": "c0bac07c7a979064d68073dea3b2362ac69b4296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c190813_782b8612",
+        "filename": "go/src/infra/build/gong/gn/syntax/error.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-16T07:39:07Z",
+      "side": 1,
+      "message": "Message returns ?",
+      "revId": "c0bac07c7a979064d68073dea3b2362ac69b4296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d26e48f1_2aa5bf4e",
+        "filename": "go/src/infra/build/gong/gn/syntax/error.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-16T07:39:07Z",
+      "side": 1,
+      "message": "HelpTest returns",
+      "revId": "c0bac07c7a979064d68073dea3b2362ac69b4296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f03303_21389bad",
+        "filename": "go/src/infra/build/gong/gn/syntax/error.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-16T07:39:07Z",
+      "side": 1,
+      "message": "better to implement Unwrap ?\n\nhttps://pkg.go.dev/errors",
+      "revId": "c0bac07c7a979064d68073dea3b2362ac69b4296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6842393b_b2bbf1b6",
+        "filename": "go/src/infra/build/gong/gn/syntax/location.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-16T07:39:07Z",
+      "side": 1,
+      "message": "any case it could be nil?",
+      "revId": "c0bac07c7a979064d68073dea3b2362ac69b4296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98bce227_81a66b91",
+        "filename": "go/src/infra/build/gong/ui/ui.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-16T07:39:07Z",
+      "side": 1,
+      "message": "need package comment?",
+      "revId": "c0bac07c7a979064d68073dea3b2362ac69b4296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
