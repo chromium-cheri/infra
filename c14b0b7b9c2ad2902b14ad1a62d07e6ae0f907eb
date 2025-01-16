@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e0aa272_13f62661",
+        "filename": "go/src/infra/cros/cmd/labtunnel/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-16T18:19:01Z",
+      "side": 1,
+      "message": "add function description.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "33a7b10b_845992bb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/labtunnel/main.go",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "// forwardPort forwards the traffic on the specified port to the lab proxy server.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c14b0b7b9c2ad2902b14ad1a62d07e6ae0f907eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33cd05c6_cdfaa478",
+        "filename": "go/src/infra/cros/cmd/labtunnel/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-16T18:19:01Z",
+      "side": 1,
+      "message": "add function description.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a3b875b3_8a39721e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/labtunnel/main.go",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "// proxy proxies the traffic between local and remote connections.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c14b0b7b9c2ad2902b14ad1a62d07e6ae0f907eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
