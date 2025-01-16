@@ -6,6 +6,7 @@ package templates
 
 import (
 	"fmt"
+	"os"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -35,11 +36,18 @@ func (p *genericProcessor) Process(request *api.StartTemplatedContainerRequest) 
 	volumes := []string{}
 	volumes = append(volumes, artifactVolume)
 	volumes = append(volumes, t.AdditionalVolumes...)
+	envs := []string{}
+	for _, env := range t.Env {
+		envValue := os.Getenv(env)
+		if envValue != "" {
+			envs = append(envs, env)
+		}
+	}
 	additionalOptions := &api.StartContainerRequest_Options{
 		Network: request.Network,
 		Expose:  t.Expose,
 		Volume:  volumes,
-		Env:     t.Env,
+		Env:     envs,
 	}
 	startCommand := []string{
 		t.BinaryName,
