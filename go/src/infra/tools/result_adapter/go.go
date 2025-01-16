@@ -274,7 +274,7 @@ func (pr *PackageRecord) ingest(te *GoTestEvent, buildRecords map[string]*BuildR
 				// This should not happen under normal circumstances.
 				// Report some details about it if it happens anyway.
 				br = new(BuildRecord)
-				fmt.Fprintf(&br.Output, "unexpected case: encountered a TestEvent with FailedBuild field %q, but no corresponding BuildEvent", te.FailedBuild)
+				fmt.Fprintf(&br.Output, "unexpected case: encountered a TestEvent with FailedBuild field %q, but no corresponding BuildEvent\n", te.FailedBuild)
 			}
 			pr.Output.WriteString(br.Output.String())
 
@@ -556,7 +556,7 @@ func (r *GoTestRenderer) Ingest(ev *GoTestEvent) error {
 					// This should not happen under normal circumstances.
 					// Report some details about it if it happens anyway.
 					br = new(BuildRecord)
-					fmt.Fprintf(&br.Output, "unexpected case: encountered a TestEvent with FailedBuild field %q, but no corresponding BuildEvent", ev.FailedBuild)
+					fmt.Fprintf(&br.Output, "unexpected case: encountered a TestEvent with FailedBuild field %q, but no corresponding BuildEvent\n", ev.FailedBuild)
 				}
 				r.testOut[ev.Package].extra.add(br.Output.String())
 
