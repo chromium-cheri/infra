@@ -39,6 +39,30 @@
       },
       "revId": "1831843c5b9d0fad84bddbf6144f886a8336af91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38aa912_5dadc199",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-16T17:33:06Z",
+      "side": 1,
+      "message": "Yes, non-JSON `go test` output, both without and _with_ -v, prints build failures no more than once. For example, with go.dev/cl/642997 checked out:\n\n```\nbuild $ go test -v ./... 2\u003e\u00261 | grep \u0027internal/https\u0027      \n# golang.org/x/build/internal/https\ninternal/https/https.go:8:1: syntax error: non-declaration statement outside function body\ninternal/https/https.go:9:68: newline in rune literal\ninternal/https/https.go:12:1: syntax error: imports must appear before other declarations\nFAIL\tgolang.org/x/build/internal/https [build failed]\nbuild $ \n```\n\nIt really doesn\u0027t help to repeat them because it\u0027s all on one page effectively, unlike in the structured case where one can start out with all details collapsed before expanding them.\n\nThis was also mentioned as one of the deliberate considerations in [proposal 62067](https://go.dev/issue/62067):\n\n\u003e Multiple test packages may fail because of a build failure in one common imported package. Preferably, the details of the build failure would appear only once in the log, regardless of how many tests fail because of it.\n\nSo we\u0027re intentionally deviating from that for structured results, but with a good rationale, and we can revisit that later on. For unstructured it\u0027s more clear this is intended and no good reason to differ here.",
+      "parentUuid": "4158b177_2cc28416",
+      "range": {
+        "startLine": 570,
+        "startChar": 4,
+        "endLine": 575,
+        "endChar": 5
+      },
+      "revId": "1831843c5b9d0fad84bddbf6144f886a8336af91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
