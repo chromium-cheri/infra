@@ -16,6 +16,24 @@
       "message": "always non empty?",
       "revId": "37c822a70d22ec65551b91b38101f118c624d239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c594d669_c1af5f80",
+        "filename": "go/src/infra/build/gong/ui/ui.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-16T08:04:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60a07a16_040cead8",
+      "revId": "37c822a70d22ec65551b91b38101f118c624d239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
