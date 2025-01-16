@@ -34,6 +34,24 @@
       "parentUuid": "20ca5c92_9c8ef3a4",
       "revId": "47b9029c91bfe14c7f7699ea3a528469ad260fbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81275355_a80584b1",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2025-01-16T19:05:04Z",
+      "side": 0,
+      "message": "thanks for the detailed explanations! CL lgtm!",
+      "parentUuid": "ce752e93_5f3c9ca2",
+      "revId": "47b9029c91bfe14c7f7699ea3a528469ad260fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
