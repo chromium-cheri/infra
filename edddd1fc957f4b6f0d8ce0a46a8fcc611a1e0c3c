@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaaed70b_ad7cd5d5",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-16T18:03:39Z",
+      "side": 1,
+      "message": "is this incase someone provides a oneOF model which does not also provide a path for?",
+      "range": {
+        "startLine": 155,
+        "startChar": 5,
+        "endLine": 155,
+        "endChar": 44
+      },
+      "revId": "edddd1fc957f4b6f0d8ce0a46a8fcc611a1e0c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b3f5da_b6708718",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/firmware-filter/dynamic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-16T18:03:39Z",
+      "side": 1,
+      "message": "see comment below",
+      "range": {
+        "startLine": 48,
+        "startChar": 54,
+        "endLine": 48,
+        "endChar": 57
+      },
+      "revId": "edddd1fc957f4b6f0d8ce0a46a8fcc611a1e0c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec5714c_701feeae",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/firmware-filter/dynamic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-16T18:03:39Z",
+      "side": 1,
+      "message": "should this be a loop? We support multiple devices in the schema here, so why not populate them all?\n\nRealistically currently they are always len1, but looping the solving here doesnt hurt that.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 56
+      },
+      "revId": "edddd1fc957f4b6f0d8ce0a46a8fcc611a1e0c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae3d982_76e7af67",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/hardware_solvers/legacy_hw_filter/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-16T18:03:39Z",
+      "side": 1,
+      "message": "DNRY (function this)",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 4
+      },
+      "revId": "edddd1fc957f4b6f0d8ce0a46a8fcc611a1e0c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e9729c_3e22a377",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/provision-filter/dynamic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-16T18:03:39Z",
+      "side": 1,
+      "message": "DNR ... function this",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "edddd1fc957f4b6f0d8ce0a46a8fcc611a1e0c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293d1de5_6fa6b462",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/provision-filter/dynamic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-16T18:03:39Z",
+      "side": 1,
+      "message": "DNRY, this looks like identical code to the block below. make it a function, call it with target, and have the looping be in the caller.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 2
+      },
+      "revId": "edddd1fc957f4b6f0d8ce0a46a8fcc611a1e0c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72746b95_ba72a186",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/provision-filter/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-16T18:03:39Z",
+      "side": 1,
+      "message": "same comment as everywhere else",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "edddd1fc957f4b6f0d8ce0a46a8fcc611a1e0c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
