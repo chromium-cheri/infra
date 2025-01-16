@@ -1,0 +1,52 @@
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package ui
+
+import (
+	"infra/build/gong/gn/syntax"
+	"strings"
+)
+
+// FormatError formats provided GN syntax error for printing.
+// TODO: implement SGR colors.
+func FormatError(err syntax.Error) string {
+	return formatError(err, false)
+}
+
+func formatError(err syntax.Error, isSubErr bool) string {
+	var sb strings.Builder
+
+	if !isSubErr {
+		sb.WriteString("ERROR ")
+	}
+
+	// File name and location.
+	locStr := err.Location().Describe(true)
+	if locStr != "" {
+		if isSubErr {
+			sb.WriteString("See " + locStr)
+		} else {
+			sb.WriteString("at " + locStr)
+		}
+	}
+	if locStr != "" {
+		sb.WriteString(": ")
+	}
+	sb.WriteString(err.Message() + "\n")
+
+	// TODO: print snippet of file.
+
+	// Optional help text.
+	if err.HelpText() != "" {
+		sb.WriteString(err.HelpText() + "\n")
+	}
+
+	// Sub errors.
+	for _, subErr := range err.SubErrors() {
+		sb.WriteString(formatError(subErr, true))
+	}
+
+	return sb.String()
+}
