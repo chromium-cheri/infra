@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f2243d_bf157339",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/android_machine.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-01-16T22:44:41Z",
+      "side": 1,
+      "message": "I think we can just add android machine type to https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/unifiedfleet/api/v1/models/machine.proto;l\u003d42?q\u003dmachine.proto\u0026ct\u003dos\u0026sq\u003drepo:%22chromium%2Finfra%2Finfra_superproject%22%20branch:%22main%22, something like:\n\n```\noneof device {\n        ... browser machine... os machine ...\n        ...\n        ...\n        \n        AndroidMachine android_machine \u003d 16\n    };\n```   \n    \nWhat\u0027s the difference between android_machine \u0026 AttachedDevice here?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 44
+      },
+      "revId": "e8aaba2d5be1946abac1f76011d84fa55e88ccf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
