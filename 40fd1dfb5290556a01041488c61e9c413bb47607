@@ -16,6 +16,24 @@
       "message": "Just double check, it seems the endpoint added here is general and not only covers browser devices?",
       "revId": "40fd1dfb5290556a01041488c61e9c413bb47607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f897991e_c5576824",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-16T22:55:17Z",
+      "side": 1,
+      "message": "Yes... I updated the commit message but forgot to update the CL description. Fixed.",
+      "parentUuid": "e570425a_2669ee16",
+      "revId": "40fd1dfb5290556a01041488c61e9c413bb47607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
