@@ -40,6 +40,30 @@
       ],
       "revId": "aa2c80e7d6cb4b8a7f3343b0d54cdbafba5b57d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f251ff_e1612089",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-17T18:38:16Z",
+      "side": 1,
+      "message": "`set_dev_default_boot` is enable the ability. `disk` is default for DUTs. if we will need set differnt values then we can add new params in the future where disk will be as deafult and other value can be specified",
+      "parentUuid": "7bc9ed75_8c773b80",
+      "range": {
+        "startLine": 129,
+        "startChar": 16,
+        "endLine": 129,
+        "endChar": 72
+      },
+      "revId": "aa2c80e7d6cb4b8a7f3343b0d54cdbafba5b57d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
