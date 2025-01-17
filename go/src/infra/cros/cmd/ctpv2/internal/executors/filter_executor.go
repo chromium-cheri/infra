@@ -21,6 +21,7 @@ import (
 	"infra/cros/cmd/common_lib/analytics"
 	"infra/cros/cmd/common_lib/common"
 	"infra/cros/cmd/common_lib/interfaces"
+	"infra/cros/cmd/common_lib/tools/compression"
 	ctpv2_data "infra/cros/cmd/ctpv2/data"
 	"infra/cros/cmd/ctpv2/internal/commands"
 	"infra/libs/skylab/inventory/autotest/labels"
@@ -85,13 +86,26 @@ func (ex *FilterExecutor) filterExecutionCommandExecution(
 
 	common.WriteProtoToStepLog(ctx, step, cmd.InputTestPlan, "filter request")
 
-	fitlerResp, err := ex.ExecuteFilter(ctx, cmd.InputTestPlan)
+	filterResp, err := ex.ExecuteFilter(ctx, cmd.InputTestPlan)
 	if err != nil {
 		return errors.Annotate(err, "Filter execution cmd err: ").Err()
 	}
 
-	common.WriteProtoToStepLog(ctx, step, fitlerResp, "filter response")
-	cmd.OutputTestPlan = fitlerResp
+	common.WriteProtoToStepLog(ctx, step, filterResp, "filter response")
+
+	// Compress the filter response using the gzip and protobuf serialization
+	// methods. Ignore any errors as to not effect normal operations.
+	cErr := compression.Gzip(ctx, filterResp)
+	if cErr != nil {
+		logging.Debugf(ctx, "Filter execution cmd err: %s", cErr)
+	}
+
+	cErr = compression.Proto(ctx, filterResp)
+	if cErr != nil {
+		logging.Debugf(ctx, "Filter execution cmd err: %s", cErr)
+	}
+
+	cmd.OutputTestPlan = filterResp
 
 	return err
 }
