@@ -87,6 +87,30 @@
       },
       "revId": "a88274092cafeaa4e494f1904f76358a07c26c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98bc1590_ee65e1ba",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star_cmd_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-17T06:22:57Z",
+      "side": 1,
+      "message": "ah, but still need to convert string to starlark.Bytes?",
+      "parentUuid": "79c06a9a_11653441",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 37
+      },
+      "revId": "a88274092cafeaa4e494f1904f76358a07c26c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
