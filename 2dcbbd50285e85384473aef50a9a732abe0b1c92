@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09365230_36231d99",
+        "filename": "go/src/infra/build/gong/gn/fs/input_file.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-17T02:36:10Z",
+      "side": 1,
+      "message": "what is this used for?",
+      "revId": "2dcbbd50285e85384473aef50a9a732abe0b1c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdbc4ec1_b6bf442b",
+        "filename": "go/src/infra/build/gong/gn/fs/input_file.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-17T02:36:10Z",
+      "side": 1,
+      "message": "why this doesn\u0027t do Load now?",
+      "revId": "2dcbbd50285e85384473aef50a9a732abe0b1c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d5750c_7babaee0",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-17T02:36:10Z",
+      "side": 1,
+      "message": "switch tokenType {\n?",
+      "revId": "2dcbbd50285e85384473aef50a9a732abe0b1c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7571d061_a72c3c61",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-17T02:36:10Z",
+      "side": 1,
+      "message": "```\ncase TokenLeftBracket, TokenRightBracket, ... : \n   s.advance()\n```\n   \nno need to use fallthrough",
+      "revId": "2dcbbd50285e85384473aef50a9a732abe0b1c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f0425c_1705a382",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-17T02:36:10Z",
+      "side": 1,
+      "message": "what\u0027s this?",
+      "revId": "2dcbbd50285e85384473aef50a9a732abe0b1c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1456b83_96cf2f50",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-17T02:36:10Z",
+      "side": 1,
+      "message": "got before want",
+      "revId": "2dcbbd50285e85384473aef50a9a732abe0b1c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6220032_1a110af7",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-17T02:36:10Z",
+      "side": 1,
+      "message": "SetContents is added only for this test?\n\nbetter to create tmp file and load to simplify the API?",
+      "revId": "2dcbbd50285e85384473aef50a9a732abe0b1c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3d77bdc_06e91274",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-17T02:36:10Z",
+      "side": 1,
+      "message": "got before want",
+      "revId": "2dcbbd50285e85384473aef50a9a732abe0b1c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe7d465e_9ca888e8",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-17T02:36:10Z",
+      "side": 1,
+      "message": "better to use cmp to compare all tokens once?",
+      "revId": "2dcbbd50285e85384473aef50a9a732abe0b1c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
