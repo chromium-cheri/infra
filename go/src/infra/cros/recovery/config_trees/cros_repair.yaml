@@ -9949,7 +9949,7 @@ plans:
                   exec_name: labstation_create_reboot_request
                   docs:
                     - Try to create reboot flag file request in the connected labstation.
-        - name: Is Android based
+        - name: Mark DUT as Android if Andoid based
           exec_name: cros_set_as_android_based
           docs:
             - Mark DUT as Android, based on ADB responses.

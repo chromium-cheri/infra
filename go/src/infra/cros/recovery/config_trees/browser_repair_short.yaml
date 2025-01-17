@@ -3240,7 +3240,7 @@ plans:
                 - name: Check if servo is not connected by hub ('servo_not_connected_by_hub')
               dependencies:
                 - name: Create request to reboot labstation ('labstation_create_reboot_request') (RUN_ONCE)
-        - name: Is Android based ('cros_set_as_android_based')
+        - name: Mark DUT as Android if Andoid based ('cros_set_as_android_based')
           conditions:
             - name: Is not cloudbot ('env_is_not_cloudbot') (RUN_ONCE)
             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
