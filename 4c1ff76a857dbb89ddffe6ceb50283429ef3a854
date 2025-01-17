@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd710559_47cd77ce",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1103654
+      },
+      "writtenOn": "2025-01-17T15:08:44Z",
+      "side": 1,
+      "message": "Looking at this closely, it seems confusing that some of these are called warnings (per variable name) and some are errors, but the variable name and the text didn\u0027t match.\n\nFor example, oneOwnerError was called a WARNING.\nI suppose we could rename the variables to be consistent.\n\nBut it makes it so it\u0027s easy to diverge in the future without realizing it.\nHow about we make a helper struct that has a field for the message and a field for the warning/error level and have all of these be declared as instances struct?\n\nThen, the code that logs these can have a helper that populates the actual finding based on the struct.",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 30
+      },
+      "revId": "4c1ff76a857dbb89ddffe6ceb50283429ef3a854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
