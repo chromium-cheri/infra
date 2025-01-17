@@ -17,24 +17,17 @@ type InputFile struct {
 	// BuildSettings secondarySourcePath).
 	Name SourceFile
 
-	// ContentsLoaded represents whether Contents is available.
-	ContentsLoaded bool
-	// Contents represents contents of the file.
-	Contents string
+	contentsLoaded bool
+	contents       string
 }
 
 // NewInputFile creates an input file from provided path.
-func NewInputFile(name, path string) (*InputFile, error) {
+func NewInputFile(name string) (*InputFile, error) {
 	source, err := makeSourceFile(name)
 	if err != nil {
 		return nil, err
 	}
-	inputFile := &InputFile{Name: source}
-	err = inputFile.Load(path)
-	if err != nil {
-		return nil, err
-	}
-	return inputFile, nil
+	return &InputFile{Name: source}, nil
 }
 
 // Load loads the given file synchronously.
@@ -43,7 +36,19 @@ func (f *InputFile) Load(systemPath string) error {
 	if err != nil {
 		return fmt.Errorf("failed to load path: %w", err)
 	}
-	f.Contents = string(b)
-	f.ContentsLoaded = true
+	f.contents = string(b)
+	f.contentsLoaded = true
 	return nil
+}
+
+// Contents represents contents of the file.
+func (f InputFile) Contents() string {
+	return f.contents
+}
+
+// SetContents sets contents for testing and in cases where this input doesn't
+// actually refer to "a file".
+func (f *InputFile) SetContents(contents string) {
+	f.contents = contents
+	f.contentsLoaded = true
 }
