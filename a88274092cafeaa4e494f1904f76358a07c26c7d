@@ -39,6 +39,30 @@
       },
       "revId": "a88274092cafeaa4e494f1904f76358a07c26c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bcf36e6_497b0d43",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star_cmd_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-17T06:15:10Z",
+      "side": 1,
+      "message": "v is starlark.String (on string), so need to convert it to starlark.Bytes",
+      "parentUuid": "3402b7f1_c1d7a3cb",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 37
+      },
+      "revId": "a88274092cafeaa4e494f1904f76358a07c26c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
