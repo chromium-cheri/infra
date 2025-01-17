@@ -16,6 +16,29 @@
       "message": "Ah, I should have uploaded mine https://crrev.com/c/6181446... Sorry fot the duplicated work.\nWill abandone mine.",
       "revId": "a88274092cafeaa4e494f1904f76358a07c26c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3402b7f1_c1d7a3cb",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star_cmd_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-01-17T06:13:26Z",
+      "side": 1,
+      "message": "Why is this necessary?",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 37
+      },
+      "revId": "a88274092cafeaa4e494f1904f76358a07c26c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
