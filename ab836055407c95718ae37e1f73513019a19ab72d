@@ -177,6 +177,24 @@
       "parentUuid": "91df3a7d_2d381dff",
       "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c03943_66ad5e4a",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-17T01:30:41Z",
+      "side": 1,
+      "message": "Submitting with it marked as non-blocking. Will follow-up to try and make it blocking soon.",
+      "parentUuid": "7f65aac9_754d0bdd",
+      "revId": "ab836055407c95718ae37e1f73513019a19ab72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
