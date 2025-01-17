@@ -1,0 +1,874 @@
+{
+  "buildbucket": {
+    "bbagent_args": {
+      "build": {
+        "builder": {
+          "project": "chromeos",
+          "bucket": "testplatform.shadow",
+          "builder": "cros_test_platform"
+        },
+        "critical": "YES",
+        "input": {
+          "properties": {
+              "$chromeos/cros_build_api": {
+                    "capture_stdout_stderr": true,
+                    "publish_emerge_stats_to_bq": true
+                  },
+              "$chromeos/cros_test_platform": {
+                    "version": {
+                          "cipd_label": "prod"
+                        }
+                  },
+              "$chromeos/cros_tool_runner": {
+                    "version": {
+                          "cipd_label": "prod"
+                        }
+                  },
+              "$chromeos/ctpv2": {
+                    "version": {
+                          "cipd_label": "dbeckett-test"
+                        }
+                  },
+              "$chromeos/remoteexec": {
+                    "enable_logs_upload": true,
+                    "reproxy_cfg_file": "reproxy.cfg"
+                  },
+              "$recipe_engine/cq": {
+                    "active": true,
+                    "dry_run": true,
+                    "run_mode": "DRY_RUN"
+                  },
+              "$recipe_engine/cv": {
+                    "active": true,
+                    "dry_run": true,
+                    "run_mode": "DRY_RUN"
+                  },
+              "$recipe_engine/led": {
+                    "shadowed_bucket": "testplatform"
+                  },
+              "$recipe_engine/resultdb/test_presentation": {
+                    "column_keys": [
+                          "v.build_target"
+                        ],
+                    "grouping_keys": [
+                          "v.build_target"
+                        ]
+                  },
+              "config": {
+                    "pubsub": {
+                          "project": "chromeos-test-platform-data",
+                          "topic": "result_flow_topic_ctp"
+                        },
+                    "result_flow_channel": {
+                          "project": "chromeos-test-platform-data",
+                          "topic": "result_flow_topic_ctp"
+                        },
+                    "skylab_isolate": {
+                        },
+                    "skylab_swarming": {
+                          "server": "https://chromeos-swarming.appspot.com/"
+                        },
+                    "skylab_worker": {
+                          "log_dog_host": "luci-logdog.appspot.com",
+                          "luci_project": "chromeos"
+                        },
+                    "test_runner": {
+                          "bb_status_update_channel": {
+                                "project": "chromeos-test-platform-data",
+                                "topic": "bb_test_runner_prod"
+                              },
+                          "buildbucket": {
+                                "bucket": "test_runner",
+                                "builder": "test_runner",
+                                "host": "cr-buildbucket.appspot.com",
+                                "project": "chromeos"
+                              }
+                        }
+                  },
+              "recipe": "test_platform/cros_test_platform",
+              "requests": {
+                    "betty-arc-t-cq.hw.bvt-tast-cq": {
+                          "params": {
+                                "decorations": {
+                                      "autotestKeyvals": {
+                                            "build_target": "betty-arc-t"
+                                          },
+                                      "tags": [
+                                            "label-pool:vmlab",
+                                            "build:betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609",
+                                            "label-board:betty",
+                                            "suite:bvt-tast-cq"
+                                          ]
+                                    },
+                                "freeformAttributes": {
+                                    },
+                                "hardwareAttributes": {
+                                      "requireStableDevice": true
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609"
+                                    },
+                                "retry": {
+                                      "allow": true,
+                                      "max": 1
+                                    },
+                                "runViaCft": true,
+                                "userDefinedFilters": [
+                                    {
+                                          "containerInfo": {
+                                                "container": {
+                                                      "repository": {
+                                                            "hostname": "us-docker.pkg.dev",
+                                                            "project": "cros-registry/test-services"
+                                                            },
+                                                                  "name": "pre_process_filter",
+                                                                  "digest": "sha256:151ab018b942f1e7ca8e35ac0b4d93eb14311a0763e261379c68aeca44478928"
+                                                                  }
+                                                            }
+                                                      }
+                                                ],
+                                "scheduling": {
+                                      "qsAccount": "pcq",
+                                      "unmanagedPool": "vmlab"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "betty"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609"
+                                          },
+                                      {
+                                            "chromeosBuildGcsBucket": "chromeos-image-archive"
+                                          }
+                                    ],
+                                "testExecutionBehavior": "CRITICAL",
+                                "time": {
+                                      "maximumDuration": "32400s"
+                                    },
+                                "trv2StepsConfig": {
+                                    }
+                              },
+                          "testPlan": {
+                                "maxInShard": "35",
+                                "suite": [
+                                      {
+                                            "name": "bvt-tast-cq"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tagExcludes": [
+                                            "informational",
+                                            "group:crostini_slow"
+                                          ],
+                                      "tags": [
+                                            "group:mainline"
+                                          ]
+                                    }
+                              }
+                        },
+                    "betty-arc-t-cq.hw.hw-agnostic-vm-stable": {
+                          "params": {
+                                "decorations": {
+                                      "autotestKeyvals": {
+                                            "build_target": "betty-arc-t"
+                                          },
+                                      "tags": [
+                                            "label-pool:vmlab",
+                                            "build:betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609",
+                                            "label-board:betty",
+                                            "suite:hw-agnostic-vm-stable"
+                                          ]
+                                    },
+                                "freeformAttributes": {
+                                    },
+                                "hardwareAttributes": {
+                                      "requireStableDevice": true
+                                    },
+                                "metadata": {
+                                      "containerMetadataUrl": "gs://chromeos-image-archive/betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609/metadata/containers.jsonpb",
+                                      "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609",
+                                      "testMetadataUrl": "gs://chromeos-image-archive/betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609"
+                                    },
+                                "retry": {
+                                      "allow": true,
+                                      "max": 1
+                                    },
+                                "runViaCft": true,
+                                "userDefinedFilters": [
+                                    {
+                                          "containerInfo": {
+                                                "container": {
+                                                      "repository": {
+                                                            "hostname": "us-docker.pkg.dev",
+                                                            "project": "cros-registry/test-services"
+                                                            },
+                                                                  "name": "pre_process_filter",
+                                                                  "digest": "sha256:151ab018b942f1e7ca8e35ac0b4d93eb14311a0763e261379c68aeca44478928"
+                                                                  }
+                                                            }
+                                                      }
+                                                ],
+                                "scheduling": {
+                                      "qsAccount": "pcq",
+                                      "unmanagedPool": "vmlab"
+                                    },
+                                "softwareAttributes": {
+                                      "buildTarget": {
+                                            "name": "betty"
+                                          }
+                                    },
+                                "softwareDependencies": [
+                                      {
+                                            "chromeosBuild": "betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609"
+                                          },
+                                      {
+                                            "chromeosBuildGcsBucket": "chromeos-image-archive"
+                                          }
+                                    ],
+                                "testExecutionBehavior": "CRITICAL",
+                                "time": {
+                                      "maximumDuration": "32400s"
+                                    },
+                                "trv2StepsConfig": {
+                                    }
+                              },
+                          "testPlan": {
+                                "suite": [
+                                      {
+                                            "name": "hw-agnostic-vm-stable"
+                                          }
+                                    ],
+                                "tagCriteria": {
+                                      "tags": [
+                                            "group:mainline",
+                                            "group:hw_agnostic",
+                                            "informational",
+                                            "hw_agnostic_vm_stable"
+                                          ]
+                                    }
+                              }
+                        }
+                  }
+            },
+          "gerrit_changes": [
+            {
+              "host": "chromium-review.googlesource.com",
+              "project": "chromiumos/platform2",
+              "change": "5953926",
+              "patchset": "4"
+            },
+            {
+              "host": "chromium-review.googlesource.com",
+              "project": "chromiumos/platform/touch_updater",
+              "change": "5959244",
+              "patchset": "14"
+            }
+          ],
+          "experimental": true,
+          "experiments": [
+            "chromeos.cros_infra_config.autotest.sharding",
+            "chromeos.cros_infra_config.autovm_test_shifter",
+            "chromeos.cros_infra_config.ctpv2_main_pool",
+            "chromeos.cros_infra_config.dynamic_trv2",
+            "chromeos.cros_infra_config.filtering_enabled",
+            "chromeos.cros_infra_config.invocation_artifacts_upload_to_rdb",
+            "chromeos.cros_infra_config.optimized_shard_allocation",
+            "chromeos.cros_infra_config.suite_execution_limited",
+            "chromeos.cros_infra_config.vmlab.launch",
+            "luci.buildbucket.agent.cipd_installation",
+            "luci.buildbucket.agent.start_build",
+            "luci.buildbucket.backend_alt",
+            "luci.buildbucket.backend_go",
+            "luci.buildbucket.bbagent_getbuild",
+            "luci.buildbucket.bq_exporter_go",
+            "luci.buildbucket.parent_tracking",
+            "luci.buildbucket.use_bbagent",
+            "luci.non_production",
+            "luci.recipes.use_python3"
+          ]
+        },
+        "infra": {
+          "buildbucket": {
+            "requested_properties": {
+                "$chromeos/cros_build_api": {
+                      "capture_stdout_stderr": true,
+                      "publish_emerge_stats_to_bq": true
+                    },
+                "$chromeos/cros_test_platform": {
+                      "version": {
+                            "cipd_label": "prod"
+                          }
+                    },
+                "$chromeos/cros_tool_runner": {
+                      "version": {
+                            "cipd_label": "prod"
+                          }
+                    },
+                "$chromeos/ctpv2": {
+                      "version": {
+                            "cipd_label": "dbeckett-test"
+                          }
+                    },
+                "$chromeos/remoteexec": {
+                      "enable_logs_upload": true,
+                      "reproxy_cfg_file": "reproxy.cfg"
+                    },
+                "$recipe_engine/cq": {
+                      "active": true,
+                      "dry_run": true,
+                      "run_mode": "DRY_RUN"
+                    },
+                "$recipe_engine/cv": {
+                      "active": true,
+                      "dry_run": true,
+                      "run_mode": "DRY_RUN"
+                    },
+                "$recipe_engine/resultdb/test_presentation": {
+                      "column_keys": [
+                            "v.build_target"
+                          ],
+                      "grouping_keys": [
+                            "v.build_target"
+                          ]
+                    },
+                "config": {
+                      "pubsub": {
+                            "project": "chromeos-test-platform-data",
+                            "topic": "result_flow_topic_ctp"
+                          },
+                      "result_flow_channel": {
+                            "project": "chromeos-test-platform-data",
+                            "topic": "result_flow_topic_ctp"
+                          },
+                      "skylab_isolate": {
+                          },
+                      "skylab_swarming": {
+                            "server": "https://chromeos-swarming.appspot.com/"
+                          },
+                      "skylab_worker": {
+                            "log_dog_host": "luci-logdog.appspot.com",
+                            "luci_project": "chromeos"
+                          },
+                      "test_runner": {
+                            "bb_status_update_channel": {
+                                  "project": "chromeos-test-platform-data",
+                                  "topic": "bb_test_runner_prod"
+                                },
+                            "buildbucket": {
+                                  "bucket": "test_runner",
+                                  "builder": "test_runner",
+                                  "host": "cr-buildbucket.appspot.com",
+                                  "project": "chromeos"
+                                }
+                          }
+                    },
+                "recipe": "test_platform/cros_test_platform",
+                "requests": {
+
+                      "betty-arc-t-cq.hw.bvt-tast-cq": {
+                            "params": {
+                                  "decorations": {
+                                        "autotestKeyvals": {
+                                              "build_target": "betty-arc-t"
+                                            },
+                                        "tags": [
+                                              "label-pool:vmlab",
+                                              "build:betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609",
+                                              "label-board:betty",
+                                              "suite:bvt-tast-cq"
+                                            ]
+                                      },
+                                  "freeformAttributes": {
+                                      },
+                                  "hardwareAttributes": {
+                                        "requireStableDevice": true
+                                      },
+                                  "metadata": {
+                                        "containerMetadataUrl": "gs://chromeos-image-archive/betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609/metadata/containers.jsonpb",
+                                        "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609",
+                                        "testMetadataUrl": "gs://chromeos-image-archive/betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609"
+                                      },
+                                  "retry": {
+                                        "allow": true,
+                                        "max": 1
+                                      },
+                                  "runViaCft": true,
+                                   "userDefinedFilters": [
+                                          {
+                                                "containerInfo": {
+                                                      "container": {
+                                                            "repository": {
+                                                                  "hostname": "us-docker.pkg.dev",
+                                                                  "project": "cros-registry/test-services"
+                                                                  },
+                                                                        "name": "pre_process_filter",
+                                                                        "digest": "sha256:151ab018b942f1e7ca8e35ac0b4d93eb14311a0763e261379c68aeca44478928"
+                                                                        }
+                                                                  }
+                                                            }
+                                                      ],
+                                  "scheduling": {
+                                        "qsAccount": "pcq",
+                                        "unmanagedPool": "vmlab"
+                                      },
+                                  "softwareAttributes": {
+                                        "buildTarget": {
+                                              "name": "betty"
+                                            }
+                                      },
+                                  "softwareDependencies": [
+                                        {
+                                              "chromeosBuild": "betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609"
+                                            },
+                                        {
+                                              "chromeosBuildGcsBucket": "chromeos-image-archive"
+                                            }
+                                      ],
+                                  "testExecutionBehavior": "CRITICAL",
+                                  "time": {
+                                        "maximumDuration": "32400s"
+                                      },
+                                  "trv2StepsConfig": {
+                                      }
+                                },
+                            "testPlan": {
+                                  "maxInShard": "35",
+                                  "suite": [
+                                        {
+                                              "name": "bvt-tast-cq"
+                                            }
+                                      ],
+                                  "tagCriteria": {
+                                        "tagExcludes": [
+                                              "informational",
+                                              "group:crostini_slow"
+                                            ],
+                                        "tags": [
+                                              "group:mainline"
+                                            ]
+                                      }
+                                }
+                          },
+                      "betty-arc-t-cq.hw.hw-agnostic-vm-stable": {
+                            "params": {
+                                  "decorations": {
+                                        "autotestKeyvals": {
+                                              "build_target": "betty-arc-t"
+                                            },
+                                        "tags": [
+                                              "label-pool:vmlab",
+                                              "build:betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609",
+                                              "label-board:betty",
+                                              "suite:hw-agnostic-vm-stable"
+                                            ]
+                                      },
+                                  "freeformAttributes": {
+                                      },
+                                  "hardwareAttributes": {
+                                        "requireStableDevice": true
+                                      },
+                                  "metadata": {
+                                        "containerMetadataUrl": "gs://chromeos-image-archive/betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609/metadata/containers.jsonpb",
+                                        "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609",
+                                        "testMetadataUrl": "gs://chromeos-image-archive/betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609"
+                                      },
+                                  "retry": {
+                                        "allow": true,
+                                        "max": 1
+                                      },
+                                  "runViaCft": true,
+                                  "userDefinedFilters": [
+                                    {
+                                          "containerInfo": {
+                                                "container": {
+                                                      "repository": {
+                                                            "hostname": "us-docker.pkg.dev",
+                                                            "project": "cros-registry/test-services"
+                                                            },
+                                                                  "name": "pre_process_filter",
+                                                                  "digest": "sha256:151ab018b942f1e7ca8e35ac0b4d93eb14311a0763e261379c68aeca44478928"
+                                                                  }
+                                                            }
+                                                      }
+                                                ],
+                                  "scheduling": {
+                                        "qsAccount": "pcq",
+                                        "unmanagedPool": "vmlab"
+                                      },
+                                  "softwareAttributes": {
+                                        "buildTarget": {
+                                              "name": "betty"
+                                            }
+                                      },
+                                  "softwareDependencies": [
+                                        {
+                                              "chromeosBuild": "betty-arc-t-cq/R134-16162.0.0-107532-8725629457167986609"
+                                            },
+                                        {
+                                              "chromeosBuildGcsBucket": "chromeos-image-archive"
+                                            }
+                                      ],
+                                  "testExecutionBehavior": "CRITICAL",
+                                  "time": {
+                                        "maximumDuration": "32400s"
+                                      },
+                                  "trv2StepsConfig": {
+                                      }
+                                },
+                            "testPlan": {
+                                  "suite": [
+                                        {
+                                              "name": "hw-agnostic-vm-stable"
+                                            }
+                                      ],
+                                  "tagCriteria": {
+                                        "tags": [
+                                              "group:mainline",
+                                              "group:hw_agnostic",
+                                              "informational",
+                                              "hw_agnostic_vm_stable"
+                                            ]
+                                      }
+                                }
+                          }
+          
+                    }
+              },
+            "hostname": "cr-buildbucket.appspot.com",
+            "experiment_reasons": {
+              "chromeos.cros_infra_config.autotest.sharding": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.autovm_test_shifter": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.ctpv2_main_pool": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.dynamic_trv2": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.enable_cft": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.enable_xts_archiver": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.filtering_enabled": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.invocation_artifacts_upload_to_rdb": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.optimized_shard_allocation": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.scheduke_labsteak_mainpool": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.suite_execution_limited": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.vmlab.launch": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "luci.best_effort_platform": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.agent.cipd_installation": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.agent.start_build": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.backend_alt": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "luci.buildbucket.backend_go": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.bbagent_getbuild": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.bq_exporter_go": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.canary_software": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.parent_tracking": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.use_bbagent": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "luci.buildbucket.use_bbagent_race": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.non_production": "EXPERIMENT_REASON_REQUESTED",
+              "luci.recipes.use_python3": "EXPERIMENT_REASON_BUILDER_CONFIG"
+            },
+            "agent": {
+              "input": {
+                "data": {
+                  "bbagent_utility_packages": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/tools/luci/cas/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "bbagent_utility_packages",
+                      "bbagent_utility_packages/bin"
+                    ]
+                  },
+                  "cipd_bin_packages": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/3pp/tools/git/${platform}",
+                          "version": "version:2@2.42.0.chromium.11"
+                        },
+                        {
+                          "package": "infra/tools/git/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/luci/git-credential-luci/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/luci/docker-credential-luci/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/luci/vpython3/${platform}",
+                          "version": "git_revision:ad0c4b622c7d4cee870f57eed8170c059ca42ed3"
+                        },
+                        {
+                          "package": "infra/tools/luci/lucicfg/${platform}",
+                          "version": "git_revision:edacaa9ffe572276dd37ce20ae76ab388e77a032"
+                        },
+                        {
+                          "package": "infra/tools/luci-auth/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/bb/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/cloudtail/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/prpc/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/rdb/${platform}",
+                          "version": "git_revision:512d796f8d52ad0c7e3c6a1aa58e8f8969a68b58"
+                        },
+                        {
+                          "package": "infra/tools/luci/led/${platform}",
+                          "version": "git_revision:811f963c20b777889aa015f74352126ab3dfe06b"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "cipd_bin_packages",
+                      "cipd_bin_packages/bin"
+                    ]
+                  },
+                  "cipd_bin_packages/cpython3": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/3pp/tools/cpython3/${platform}",
+                          "version": "version:2@3.8.10.chromium.34"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "cipd_bin_packages/cpython3",
+                      "cipd_bin_packages/cpython3/bin"
+                    ]
+                  },
+                  "kitchen-checkout": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/recipe_bundles/chromium.googlesource.com/chromiumos/infra/recipes",
+                          "version": "ctp-prod"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "cipd_source": {
+                  "cipd": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/tools/cipd/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "cipd",
+                      "cipd/bin"
+                    ]
+                  }
+                }
+              },
+              "source": {
+                "cipd": {
+                  "package": "infra/tools/luci/bbagent/${platform}",
+                  "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c",
+                  "server": "chrome-infra-packages.appspot.com"
+                }
+              },
+              "purposes": {
+                "bbagent_utility_packages": "PURPOSE_BBAGENT_UTILITY",
+                "kitchen-checkout": "PURPOSE_EXE_PAYLOAD"
+              },
+              "cipd_client_cache": {
+                "name": "cipd_client_ae1b8ee0e9ffa113d2a2a3b083abdc0f7515307d4bce335cc1e8008d23ed4f89",
+                "path": "cipd_client"
+              },
+              "cipd_packages_cache": {
+                "name": "cipd_cache_78e67f93399b213ea20dcd6203837d54f5d4c11cacfe5aa036a8002aeb9715b0",
+                "path": "cipd_cache"
+              }
+            },
+            "known_public_gerrit_hosts": [
+              "android.googlesource.com",
+              "aomedia.googlesource.com",
+              "boringssl.googlesource.com",
+              "chromium.googlesource.com",
+              "dart.googlesource.com",
+              "dawn.googlesource.com",
+              "fuchsia.googlesource.com",
+              "gn.googlesource.com",
+              "go.googlesource.com",
+              "llvm.googlesource.com",
+              "pdfium.googlesource.com",
+              "quiche.googlesource.com",
+              "skia.googlesource.com",
+              "swiftshader.googlesource.com",
+              "webrtc.googlesource.com"
+            ]
+          },
+          "logdog": {
+            "hostname": "logs.chromium.org",
+            "project": "chromeos"
+          },
+          "resultdb": {
+            "hostname": "results.api.cr.dev",
+            "enable": true
+          },
+          "bbagent": {
+            "payload_path": "kitchen-checkout",
+            "cache_dir": "cache"
+          },
+          "backend": {
+            "config": {
+                "agent_binary_cipd_filename": "bbagent${EXECUTABLE_SUFFIX}",
+                "agent_binary_cipd_pkg": "infra/tools/luci/bbagent/${platform}",
+                "agent_binary_cipd_server": "chrome-infra-packages.appspot.com",
+                "agent_binary_cipd_vers": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c",
+                "priority": 40,
+                "service_account": "chromeos-test-infra-prod@chromeos-bot.iam.gserviceaccount.com"
+              },
+            "task": {
+              "id": {
+                "target": "swarming://chromeos-swarming"
+              }
+            },
+            "caches": [
+              {
+                "name": "builder",
+                "path": "builder"
+              },
+              {
+                "name": "git",
+                "path": "git"
+              },
+              {
+                "name": "vpython",
+                "path": "vpython",
+                "env_var": "VPYTHON_VIRTUALENV_ROOT"
+              }
+            ],
+            "task_dimensions": [
+              {
+                "key": "pool",
+                "value": "ChromeOSTestPlatform"
+              },
+              {
+                "key": "role",
+                "value": "crostfe"
+              }
+            ],
+            "hostname": "chromeos-swarming.appspot.com"
+          },
+          "led": {
+            "shadowed_bucket": "testplatform"
+          }
+        },
+        "tags": [
+          {
+            "key": "builder",
+            "value": "cros_test_platform"
+          },
+          {
+            "key": "buildset",
+            "value": "patch/gerrit/chromium-review.googlesource.com/5953926/4"
+          },
+          {
+            "key": "buildset",
+            "value": "patch/gerrit/chromium-review.googlesource.com/5953926/4"
+          },
+          {
+            "key": "buildset",
+            "value": "patch/gerrit/chromium-review.googlesource.com/5959244/14"
+          },
+          {
+            "key": "buildset",
+            "value": "patch/gerrit/chromium-review.googlesource.com/5959244/14"
+          },
+          {
+            "key": "commit_position",
+            "value": "0"
+          },
+          {
+            "key": "cq_cl_group_key",
+            "value": "98801fa8c203ee06"
+          },
+          {
+            "key": "cq_equivalent_cl_group_key",
+            "value": "f99592fd6c973950"
+          },
+          {
+            "key": "cq_experimental",
+            "value": "false"
+          },
+          {
+            "key": "hide-in-gerrit",
+            "value": "cros-test-platform"
+          },
+          {
+            "key": "hide-test-results-in-gerrit",
+            "value": "true"
+          },
+          {
+            "key": "led-job-name",
+            "value": "get-build 8725619527632953009"
+          },
+          {
+            "key": "parent_buildbucket_id",
+            "value": "8725629861891476081"
+          },
+          {
+            "key": "parent_task_id",
+            "value": "6e855df30bf34c11"
+          },
+          {
+            "key": "snapshot",
+            "value": "d15acce7a1c93a96f3cefd26a133f14a0af18683"
+          },
+          {
+            "key": "user_agent",
+            "value": "recipe"
+          },
+          {
+            "key": "user_agent",
+            "value": "led"
+          }
+        ],
+        "exe": {
+          "cipd_package": "infra/recipe_bundles/chromium.googlesource.com/chromiumos/infra/recipes",
+          "cipd_version": "ctp-prod",
+          "cmd": [
+            "luciexe"
+          ]
+        },
+        "scheduling_timeout": "21600s",
+        "execution_timeout": "144000s",
+        "grace_period": "30s",
+        "retriable": "NO"
+      }
+    },
+    "name": "get-build 8725619527632953009",
+    "final_build_proto_path": "build.proto.json",
+    "real_build": true
+  }
+}
