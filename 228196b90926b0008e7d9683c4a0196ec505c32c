@@ -109,6 +109,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9fbd544_2e1ceb72",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-01-17T23:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22ab3cdd_787a8160",
+      "range": {
+        "startLine": 76,
+        "startChar": 20,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "228196b90926b0008e7d9683c4a0196ec505c32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "511d01d9_4bb749e1",
@@ -122,6 +146,30 @@
       "writtenOn": "2025-01-15T00:01:19Z",
       "side": 1,
       "message": "print error in this func",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "228196b90926b0008e7d9683c4a0196ec505c32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a5358df_d481e66e",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-01-17T23:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "511d01d9_4bb749e1",
       "range": {
         "startLine": 80,
         "startChar": 9,
@@ -189,6 +237,30 @@
           ]
         }
       ],
+      "revId": "228196b90926b0008e7d9683c4a0196ec505c32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bab0a5d1_cc6e5b79",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/invocations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-01-17T23:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f476e13f_7cc8ff37",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 36
+      },
       "revId": "228196b90926b0008e7d9683c4a0196ec505c32c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
