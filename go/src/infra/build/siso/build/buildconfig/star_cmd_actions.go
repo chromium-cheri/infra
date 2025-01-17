@@ -73,13 +73,16 @@ func starActionsFix(thread *starlark.Thread, fn *starlark.Builtin, args starlark
 	var cmdArgsValue starlark.Value
 	var reproxyConfigValue starlark.Value
 	var reconcileOutputdirsValue starlark.Value
+	var rspfileContentValue starlark.Value
 	err := starlark.UnpackArgs("fix", args, kwargs,
 		"inputs?", &inputsValue,
 		"tool_inputs?", &toolInputsValue,
 		"outputs?", &outputsValue,
 		"args?", &cmdArgsValue,
 		"reproxy_config?", &reproxyConfigValue,
-		"reconcile_outputdirs?", &reconcileOutputdirsValue)
+		"reconcile_outputdirs?", &reconcileOutputdirsValue,
+		"rspfile_content?", &rspfileContentValue,
+	)
 	if err != nil {
 		return starlark.None, err
 	}
@@ -123,6 +126,13 @@ func starActionsFix(thread *starlark.Thread, fn *starlark.Builtin, args starlark
 			return starlark.None, err
 		}
 	}
+	var rspfileContent string
+	if rspfileContentValue != nil && rspfileContentValue != starlark.None {
+		rspfileContent, ok = starlark.AsString(rspfileContentValue)
+		if !ok {
+			return starlark.None, fmt.Errorf("rspfile_content is not a string")
+		}
+	}
 	if inputsValue != nil {
 		c.cmd.Inputs = uniqueList(inputs)
 	}
@@ -143,6 +153,9 @@ func starActionsFix(thread *starlark.Thread, fn *starlark.Builtin, args starlark
 	}
 	if reconcileOutputdirs != nil {
 		c.cmd.ReconcileOutputdirs = reconcileOutputdirs
+	}
+	if rspfileContent != "" {
+		c.cmd.RSPFileContent = []byte(rspfileContent)
 	}
 	return starlark.None, nil
 }
