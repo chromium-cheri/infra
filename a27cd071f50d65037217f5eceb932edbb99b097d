@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a9d6a3_f68a8cd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-17T21:26:55Z",
+      "side": 1,
+      "message": "SGTM % a typo fix and a naming suggestion(nit).",
+      "revId": "a27cd071f50d65037217f5eceb932edbb99b097d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82399522_5c1fdb5f",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-17T21:26:55Z",
+      "side": 1,
+      "message": "Typo, r/Andoid/Android, also probably reword a bit to \"Mark DUT as Android if applicable\" or just \"Mark DUT as Android\", right now it sounds like \"Mark as X if X\"?",
+      "range": {
+        "startLine": 107,
+        "startChar": 26,
+        "endLine": 107,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b4a35d8c_3322be04",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Mark DUT as Android if applicable\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Mark DUT as Android if applicable\": {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 338,
+                "startChar": 0,
+                "endLine": 339,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Is Android based\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a27cd071f50d65037217f5eceb932edbb99b097d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
