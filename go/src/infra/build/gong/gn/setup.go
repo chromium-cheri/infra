@@ -114,7 +114,11 @@ func (s *Setup) FillSourceDir(flags *CommonFlags) error {
 
 // RunConfigFile runs the config file.
 func (s *Setup) RunConfigFile() error {
-	dotfileInputFile, err := fs.NewInputFile("//.gn", s.dotfileName)
+	dotfileInputFile, err := fs.NewInputFile("//.gn")
+	if err != nil {
+		return fmt.Errorf("could not init dotfile: %w", err)
+	}
+	err = dotfileInputFile.Load(s.dotfileName)
 	if err != nil {
 		return fmt.Errorf("could not load dotfile: %w", err)
 	}
