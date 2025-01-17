@@ -7,11 +7,16 @@ package androidapi
 import (
 	"context"
 	"fmt"
+	"time"
 
+	"google.golang.org/api/googleapi"
 	"google.golang.org/api/option"
 
 	atp "infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
 	"infra/cros/cmd/common_lib/common"
+	"infra/cros/servo/logging"
+
+	avastRetry "github.com/avast/retry-go/v4"
 )
 
 const (
@@ -19,6 +24,8 @@ const (
 	// by the list endpoints in android build API.
 	defaultMaxResults = int64(1000)
 	quotaProject      = "chromeos-bot"
+	maxAttempts       = 3
+	delayTime         = 1 * time.Second
 )
 
 var (
@@ -46,6 +53,26 @@ type AndroidBuildAPIOptions struct {
 	// The max results to be returned by the API.
 	// If empty, the default max results will be used.
 	MaxResults int64
+}
+
+func retry[K comparable](ctx context.Context, fn func(opts ...googleapi.CallOption) (K, error)) (K, error) {
+	var ret K
+	configs := []avastRetry.Option{
+		avastRetry.Attempts(uint(maxAttempts)),
+		avastRetry.OnRetry(func(n uint, err error) {
+			logging.Infof(ctx, "Retry request %d to and get error: %v", n+1, err)
+		}),
+		avastRetry.Delay(delayTime),
+	}
+	err := avastRetry.Do(
+		func() error {
+			var err error
+			ret, err = fn()
+			return err
+		},
+		configs...,
+	)
+	return ret, err
 }
 
 // NewAndroidBuildService returns a new service which is used to interact with the android build api.
