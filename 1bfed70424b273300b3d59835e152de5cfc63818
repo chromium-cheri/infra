@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6043da89_e16a6ded",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-01-17T22:03:13Z",
+      "side": 1,
+      "message": "I read what I can and seems pretty reasonable considering all our other implementations follow the exact same pattern. Where are the tests?",
+      "revId": "1bfed70424b273300b3d59835e152de5cfc63818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd4a0bd_b6bc1b38",
+        "filename": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-01-17T22:03:13Z",
+      "side": 1,
+      "message": "Consistency: Failed",
+      "range": {
+        "startLine": 56,
+        "startChar": 32,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "20daaa89_48e49753",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn errors.Annotate(err, \"Failed to get existing device labels by %s\", deviceLabels.GetName()).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bfed70424b273300b3d59835e152de5cfc63818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d60a8d_d779f859",
+        "filename": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-01-17T22:03:13Z",
+      "side": 1,
+      "message": "Consistency: Failed",
+      "range": {
+        "startLine": 94,
+        "startChar": 32,
+        "endLine": 94,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "18966352_4ed75e63",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn errors.Annotate(err, \"Failed to delete device labels %s\", id).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bfed70424b273300b3d59835e152de5cfc63818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
