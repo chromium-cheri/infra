@@ -178,9 +178,7 @@ def GoCheckers(input_api, output_api):
               # The easiest way to bypass this problem is to just always run
               # from the directory you're trying to lint.
               cmd=['golangci-lint', 'run', *since, '.'],
-              kwargs={'cwd': absolute},
-              # Revisit at some point after leaving on for a while.
-              blocking=False))
+              kwargs={'cwd': absolute}))
 
   return ret
 
