@@ -22,6 +22,30 @@
       },
       "revId": "a13d3fd12a48cb2e530b0a5c2f3f45a60cf5dceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ce6a18_e83e778b",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-20T07:45:36Z",
+      "side": 1,
+      "message": "hmm, 10KB/s is too pessimistic?\n1MB/s would be realistic one? e.g. 700MiB -\u003e 11.6 mins",
+      "parentUuid": "e431385b_76463da4",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 81
+      },
+      "revId": "a13d3fd12a48cb2e530b0a5c2f3f45a60cf5dceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
