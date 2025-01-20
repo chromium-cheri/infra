@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e431385b_76463da4",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-01-20T07:32:43Z",
+      "side": 1,
+      "message": "If the size byte is 700MiB, the timeout would be 700*1024*1024/(1024*10)\u003d19.9 hours, which is too long?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 81
+      },
+      "revId": "a13d3fd12a48cb2e530b0a5c2f3f45a60cf5dceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
