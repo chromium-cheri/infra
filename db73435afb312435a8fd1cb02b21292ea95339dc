@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660c80c8_003fc53f",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-01-20T06:49:04Z",
+      "side": 1,
+      "message": "I guess you intend to `(10*1024)` here?",
+      "range": {
+        "startLine": 55,
+        "startChar": 42,
+        "endLine": 55,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9869d358_2183148b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/reapi/cas.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "\ttimeout :\u003d max(time.Duration(d.SizeBytes/(10*1024))*time.Second, 10*time.Minute)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "db73435afb312435a8fd1cb02b21292ea95339dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
