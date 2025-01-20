@@ -16,6 +16,24 @@
       "message": "file_list ?\n\nsiso uses _ as google go/go-style/decisions#flags\n\u003e Flag names in Go binaries should prefer to use underscores to separate words,",
       "revId": "87efb64109044ea69253d49f3557a2ea225006e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "896a58f6_04029e22",
+        "filename": "go/src/infra/build/siso/subcmd/fscmd/flush.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-01-20T01:29:31Z",
+      "side": 1,
+      "message": "Good to know. Updated.",
+      "parentUuid": "395dc956_b89f8090",
+      "revId": "87efb64109044ea69253d49f3557a2ea225006e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
