@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d2ca432_422a49fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-21T00:44:53Z",
+      "side": 1,
+      "message": "better to create CL as revert of https://chromium-review.googlesource.com/c/infra/infra/+/6184875\nand explain what is changed from previous reverted CL?",
+      "revId": "3c77186c47c1720817227c061b03f7f23f33a008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
