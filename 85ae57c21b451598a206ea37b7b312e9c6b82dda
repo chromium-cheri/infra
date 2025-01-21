@@ -16,6 +16,24 @@
       "message": "for these files you want to do the following:\n\ngit checkout main\ngit pull\ngclient sync\ngit checkout \u003cworking branch\u003e\ngit rebase main\n\u003cupload\u003e\n\nthis will remove them as diffs",
       "revId": "85ae57c21b451598a206ea37b7b312e9c6b82dda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "827d9d16_d077be1c",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-01-21T18:27:01Z",
+      "side": 0,
+      "message": "I am adding this package for doing retries. So, this should be here?",
+      "parentUuid": "81a30584_0d5c3df3",
+      "revId": "85ae57c21b451598a206ea37b7b312e9c6b82dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
