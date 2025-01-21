@@ -16,6 +16,80 @@
       "message": "LED TEST:\nhttp://ci.chromium.org/b/8725544653654155169/infra",
       "revId": "7022e164dc7289c157b73e5d09b31b02deefe4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fba47e4_b38707f0",
+        "filename": "go/src/infra/cros/cmd/common_lib/tools/compression/compression.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-21T17:29:24Z",
+      "side": 1,
+      "message": "make it a func",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 71
+      },
+      "revId": "7022e164dc7289c157b73e5d09b31b02deefe4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6509b41b_f7e120e0",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/executors/filter_executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-21T17:29:24Z",
+      "side": 1,
+      "message": "this works as a good POC. but do we want to land this yet? landing the lib makes sense so further work can be done.\n\nIMO, next step in the POC would be\n1. compress the input on CTP side\n2. send it to filter (add this support to filter system)\n3. de-compress the input on the filter side and make it usable for filter\n4. compress output on filter side and send it back to CTP\n5. de-compress the output and make it usable on CTP side (this step might be avoided since next filter would be able to receive compressed input; but would be required for printing/debugging)",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "484daadc_a93518d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/executors/filter_executor.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/executors/filter_executor.go",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7022e164dc7289c157b73e5d09b31b02deefe4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
