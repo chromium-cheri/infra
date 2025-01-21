@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8576bf2b_ce08cc07",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-21T07:08:48Z",
+      "side": 1,
+      "message": "unnecessary?",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6822d01d_3cad76e0",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-21T07:08:48Z",
+      "side": 1,
+      "message": "this args is for an empty call only?\ncan be in L234?\n\nEndNode is not TokenRightParen?",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e955baf3_662808e9",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-21T07:08:48Z",
+      "side": 1,
+      "message": "args need to be a pointer, if it never be nil?",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01757c1_7c0978ab",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-21T07:08:48Z",
+      "side": 1,
+      "message": "(startToken, stopBefore syntax.Token, \n?\n\nneed to use pointer to ListNode?",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d73e26e_9650d5f6",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-21T07:08:48Z",
+      "side": 1,
+      "message": "what is the concrete case for this?",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28e528be_12e9450e",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-21T07:08:48Z",
+      "side": 1,
+      "message": "curToken is stopBefore?",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c0efcc_f9bc7dd2",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-21T07:08:48Z",
+      "side": 1,
+      "message": "any case beginBrace is not TokenLeftBrace ?",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55311911_59410f68",
+        "filename": "go/src/infra/build/gong/gn/parse/parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-21T07:08:48Z",
+      "side": 1,
+      "message": "think of subtest name more like identifier.\ngo/go-style/decisions#subtest-names",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b8ad423_3780f1d0",
+        "filename": "go/src/infra/build/gong/gn/parse/parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-21T07:08:48Z",
+      "side": 1,
+      "message": "not \")\" ?\n\nnot consistent with `foo(1,\"a\")` case?",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fac94cd6_7bd74f62",
+        "filename": "go/src/infra/build/gong/gn/parse/parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-21T07:08:48Z",
+      "side": 1,
+      "message": "think of subtest name more like identifier.",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0609a013_1e5f4d86",
+        "filename": "go/src/infra/build/gong/gn/parse/parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-21T07:08:48Z",
+      "side": 1,
+      "message": "do we need BeginToken and End for func arg?\n\nBeginToken is same as Function? and End is always \")\" ?",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfcf04e_bdb07af5",
+        "filename": "go/src/infra/build/gong/gn/parse/parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-21T07:08:48Z",
+      "side": 1,
+      "message": "t.Fatalf and no return?",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
