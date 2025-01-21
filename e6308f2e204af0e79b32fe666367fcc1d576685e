@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9038112a_836baac6",
+        "filename": "go/src/infra/build/gong/gn/parse/parse_node.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-21T04:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55e560c5_5f1c682a",
+      "revId": "e6308f2e204af0e79b32fe666367fcc1d576685e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd79a352_c80b1fd4",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-21T04:07:26Z",
       "side": 1,
       "message": "why do we need to have type for EndNode, but not for BeginNode?",
+      "revId": "e6308f2e204af0e79b32fe666367fcc1d576685e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f5638d_ca48d17b",
+        "filename": "go/src/infra/build/gong/gn/parse/parse_node.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-21T04:28:33Z",
+      "side": 1,
+      "message": "Used for attaching comments after finishing parsing\n\nNode itself represents begin, the begin token by itself doesn\u0027t point to the end of the list",
+      "parentUuid": "bd79a352_c80b1fd4",
       "revId": "e6308f2e204af0e79b32fe666367fcc1d576685e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3374db1_179c6417",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-21T04:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee8cd71c_3983cc75",
+      "revId": "e6308f2e204af0e79b32fe666367fcc1d576685e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa4a5c13_b1bb953f",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-01-21T04:07:26Z",
       "side": 1,
       "message": "better to use error value like io.EOF, rather than nil sentinel of ParseNode?",
+      "revId": "e6308f2e204af0e79b32fe666367fcc1d576685e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af829ad0_120a2838",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-21T04:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa4a5c13_b1bb953f",
       "revId": "e6308f2e204af0e79b32fe666367fcc1d576685e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
