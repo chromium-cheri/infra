@@ -53,8 +53,12 @@ func gomoteSetup(ctx context.Context, builderName string, args []string) error {
 
 	log.Printf("installing tools...")
 
+	if inputs.BootstrapVersion == "" {
+		return infraErrorf("builder does not specify bootstrap version, and not enough info to infer one")
+	}
+
 	// Install some tools we'll need, including a bootstrap toolchain.
-	toolsRoot, err := installTools(ctx, inputs, experiments)
+	toolsRoot, err := installTools(ctx, inputs.BootstrapVersion, inputs, experiments)
 	if err != nil {
 		return infraErrorf("installing tools: %w", err)
 	}
@@ -156,8 +160,14 @@ func gomoteRepro(ctx context.Context, buildID string, args []string) error {
 
 	log.Printf("installing tools...")
 
+	// Create a build spec, since we'll be fetching code.
+	spec, err := deriveBuildSpec(ctx, cwd, experiments, build, inputs)
+	if err != nil {
+		return infraWrap(err)
+	}
+
 	// Install some tools we'll need, including a bootstrap toolchain.
-	toolsRoot, err := installTools(ctx, inputs, experiments)
+	toolsRoot, err := installTools(ctx, spec.goBootstrapVersion, inputs, experiments)
 	if err != nil {
 		return infraErrorf("installing tools: %w", err)
 	}
@@ -169,12 +179,6 @@ func gomoteRepro(ctx context.Context, buildID string, args []string) error {
 	ctx, err = casInstanceFromEnv(ctx)
 	if err != nil {
 		return infraErrorf("casInstanceFromEnv: %w", err)
-	}
-
-	// Create a build spec, since we'll be fetching code.
-	spec, err := deriveBuildSpec(ctx, cwd, experiments, build, inputs)
-	if err != nil {
-		return infraWrap(err)
 	}
 
 	// Set up Go project specific env.

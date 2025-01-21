@@ -46,7 +46,7 @@ const cipdXcodeDep = `
 infra/tools/mac_toolchain/${platform} latest
 `
 
-func installTools(ctx context.Context, inputs *golangbuildpb.Inputs, experiments map[string]struct{}) (toolsRoot string, err error) {
+func installTools(ctx context.Context, bootstrapVer string, inputs *golangbuildpb.Inputs, experiments map[string]struct{}) (toolsRoot string, err error) {
 	step, ctx := build.StartStep(ctx, "install tools")
 	defer endInfraStep(step, &err) // Any failure in this function is an infrastructure failure.
 
@@ -66,7 +66,7 @@ func installTools(ctx context.Context, inputs *golangbuildpb.Inputs, experiments
 		cipdDeps += cipdToolDeps + fmt.Sprintf(`
 @Subdir go_bootstrap
 golang/bootstrap-go/${platform} %v
-`, inputs.BootstrapVersion)
+`, bootstrapVer)
 		if inputs.XcodeVersion != "" {
 			gotXcode = true
 			cipdDeps += cipdXcodeDep

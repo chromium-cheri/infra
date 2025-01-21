@@ -272,8 +272,19 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 		experiments[ex] = struct{}{}
 	}
 
+	// Define working directory.
+	cwd, err := os.Getwd()
+	if err != nil {
+		return nil, infraErrorf("get CWD")
+	}
+
+	spec, err = deriveBuildSpec(ctx, cwd, experiments, st.Build(), inputs)
+	if err != nil {
+		return nil, infraWrap(err)
+	}
+
 	// Install some tools we'll need, including a bootstrap toolchain.
-	toolsRoot, err := installTools(ctx, inputs, experiments)
+	toolsRoot, err := installTools(ctx, spec.goBootstrapVersion, inputs, experiments)
 	if err != nil {
 		return nil, err
 	}
@@ -286,17 +297,6 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 	ctx, err = casInstanceFromEnv(ctx)
 	if err != nil {
 		return nil, infraErrorf("casInstanceFromEnv: %w", err)
-	}
-
-	// Define working directory.
-	cwd, err := os.Getwd()
-	if err != nil {
-		return nil, infraErrorf("get CWD")
-	}
-
-	spec, err = deriveBuildSpec(ctx, cwd, experiments, st.Build(), inputs)
-	if err != nil {
-		return nil, infraWrap(err)
 	}
 
 	// Set up environment.

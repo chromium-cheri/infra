@@ -190,7 +190,7 @@ func runSubrepoBenchmarks(ctx context.Context, spec *buildSpec, perfProps *golan
 
 	// Pick the baseline Go toolchain we're going to use, which is just the latest release
 	// for the Go branch this builder is building against.
-	goBaselineSrc, err := sourceForLatestGoRelease(ctx, spec.auth, spec.inputs.GoBranch)
+	goBaselineSrc, err := sourceForLatestGoRelease(ctx, spec.auth, spec.goBranch)
 	if err != nil {
 		return nil, nil, err
 	}

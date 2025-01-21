@@ -11,6 +11,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -44,6 +45,8 @@ type buildSpec struct {
 	goplscacheDir      string
 	priority           int32
 	golangbuildVersion string
+	goBranch           string
+	goBootstrapVersion string
 
 	inputs *golangbuildpb.Inputs
 
@@ -118,6 +121,31 @@ func deriveBuildSpec(ctx context.Context, cwd string, experiments map[string]str
 		cherryPick: false,
 	}
 
+	// Validate changed branch against GoBranch, and infer go branch if unspecified.
+	goBranch := inputs.GoBranch
+	if isGoProject(inputs.Project) {
+		if inputs.GoBranch == "" {
+			if !slices.Contains(inputs.SupportedGoBranches, changedBranch) {
+				return nil, fmt.Errorf("changes on branch %s are not supported by this builder", changedBranch)
+			}
+			goBranch = changedBranch
+		} else if inputs.GoBranch != changedBranch {
+			return nil, fmt.Errorf("go_branch property %s does not match Go branch of triggered change %s", inputs.GoBranch, changedBranch)
+		}
+	} else if inputs.GoBranch == "" {
+		return nil, fmt.Errorf("go_branch property must be specified for subrepo builds")
+	}
+
+	// Set bootstrap Go version.
+	goBootstrapVersion := inputs.BootstrapVersion
+	if inputs.BootstrapVersion == "" {
+		ver, ok := inputs.BootstrapVersionsByBranch[goBranch]
+		if !ok {
+			return nil, fmt.Errorf("failed to find a bootstrap version for branch %s; builder not supported for this branch?", goBranch)
+		}
+		goBootstrapVersion = ver
+	}
+
 	// For now, the internal repository is only supported for invokedSrc, so hard-code
 	// publicGoHost below for lookups related to invokedSrc.
 	//
@@ -141,14 +169,14 @@ func deriveBuildSpec(ctx context.Context, cwd string, experiments map[string]str
 	} else {
 		subrepoSrc = invokedSrc
 		if inputs.GoCommit == "" {
-			// We're testing the tip of inputs.GoBranch against a commit to inputs.Project.
-			goSrc, err = sourceForBranch(ctx, authenticator, publicGoHost, "go", inputs.GoBranch)
+			// We're testing the tip of goBranch against a commit to inputs.Project.
+			goSrc, err = sourceForBranch(ctx, authenticator, publicGoHost, "go", goBranch)
 			if err != nil {
 				return nil, fmt.Errorf("sourceForBranch: %w", err)
 			}
 		} else {
-			// We're testing a commit on inputs.GoBranch that was already selected for us.
-			goSrc, err = sourceForGoBranchAndCommit(publicGoHost, inputs.GoBranch, inputs.GoCommit)
+			// We're testing a commit on goBranch that was already selected for us.
+			goSrc, err = sourceForGoBranchAndCommit(publicGoHost, goBranch, inputs.GoCommit)
 			if err != nil {
 				return nil, fmt.Errorf("sourceForGoBranchAndCommit: %w", err)
 			}
@@ -196,6 +224,8 @@ func deriveBuildSpec(ctx context.Context, cwd string, experiments map[string]str
 		gopath:             filepath.Join(cwd, "gopath"),
 		gocacheDir:         filepath.Join(cwd, "gocache"),
 		goplscacheDir:      filepath.Join(cwd, "goplscache"),
+		goBranch:           goBranch,
+		goBootstrapVersion: goBootstrapVersion,
 		priority:           priority,
 		golangbuildVersion: build.GetExe().GetCipdVersion(),
 		inputs:             inputs,
@@ -463,7 +493,7 @@ func (b *buildSpec) rdbStreamArgs(ctx context.Context) []string {
 		"-var", fmt.Sprintf("host_goos:%s", b.inputs.Host.Goos),
 		"-var", fmt.Sprintf("host_goarch:%s", b.inputs.Host.Goarch),
 		"-var", fmt.Sprintf("builder:%s", b.builderName),
-		"-var", fmt.Sprintf("go_branch:%s", b.inputs.GoBranch),
+		"-var", fmt.Sprintf("go_branch:%s", b.goBranch),
 		"-tag", fmt.Sprintf("bootstrap_version:%s", b.inputs.BootstrapVersion),
 	}
 	if b.inputs.RaceMode {

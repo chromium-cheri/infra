@@ -309,7 +309,7 @@ func runSubrepoTests(ctx context.Context, spec *buildSpec, repoDir string, ports
 	// GOROOT we downloaded earlier.
 	var goModUpgradeVersion string
 	if spec.inputs.UpgradeGoModLang {
-		if spec.inputs.GoBranch != mainBranch {
+		if spec.goBranch != mainBranch {
 			return infraErrorf("requested to upgrade go.mod language, but not running against Go tip")
 		}
 		ver, err := gorootVersion(ctx, spec.goroot)
@@ -367,7 +367,7 @@ Testing any Go packages inside such modules is not supported.`, m.Path, m.RepoRe
 		// accidentally too high of a value).
 		//
 		// See go.dev/issue/69332.
-		if goBranchVersion, ok := strings.CutPrefix(spec.inputs.GoBranch, "release-branch."); ok &&
+		if goBranchVersion, ok := strings.CutPrefix(spec.goBranch, "release-branch."); ok &&
 			environ.FromCtx(setupModuleEnv(ctx, m)).Get("GOTOOLCHAIN") == "local" &&
 			goversion.Compare(goBranchVersion+".999", m.Minimum) < 0 {
 			logSkippedModule(ctx, m.Path, fmt.Sprintf("skipping because module requires %s but this builder "+
@@ -385,7 +385,7 @@ Testing any Go packages inside such modules is not supported.`, m.Path, m.RepoRe
 		return nil
 	}
 	{ // TODO(go.dev/issue/65917): Come back to this after followup discussion; this special case covers gopls v0.17.0 needs.
-		if spec.inputs.GoBranch == "release-branch.go1.21" && spec.inputs.Project == "tools" {
+		if spec.goBranch == "release-branch.go1.21" && spec.inputs.Project == "tools" {
 			// A special case for x/tools on release-branch.go1.21:
 			// test only the x/tools/gopls nested module and nothing else in x/tools.
 			// This module should work via the default GOTOOLCHAIN=auto setting (see setupModuleEnv)

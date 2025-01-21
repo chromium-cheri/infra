@@ -18,6 +18,10 @@ message Inputs {
   // GoBranch specifies what Go toolchain branch to use.
   // Its value is a branch name like "master" or "release-branch.go1.20"
   // (the "refs/heads/" prefix is omitted).
+  //
+  // May be left empty if project == "go", in which case its value will
+  // be inferred from the Gerrit change or Gitiles commit used to trigger
+  // this build.
   string go_branch = 2;
 
   // Host is the port we're building on. In most cases this is the default
@@ -41,7 +45,19 @@ message Inputs {
 
   // BootstrapVersion specifies the version of Go to use as the bootstrap
   // toolchain when needed.
+  //
+  // If this is unset, then the version is inferred from go_branch and
+  // bootstrap_versions_by_branch.
   string bootstrap_version = 16;
+
+  // BootstrapVersionsByBranch is a map of go_branch values to bootstrap
+  // versions. This is the fallback for bootstrap_version. Must have one
+  // entry per entry in SupportedGoBranches.
+  map<string, string> bootstrap_versions_by_branch = 35;
+
+  // SupportedGoBranches is a list of Go branches supported by this builder.
+  // Consulted only if go_branch != "".
+  repeated string supported_go_branches = 36;
 
   // UpgradeGoModLang controls whether to upgrade the language version in go.mod
   // to the language version in development.
