@@ -16,6 +16,24 @@
       "message": "Assuming this is for local debugging only and you want to remove this?",
       "revId": "b8d3bef159ec8bb4aa05cf338dd699ec1dae11f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2338bf94_4f8ae94b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-21T21:49:17Z",
+      "side": 1,
+      "message": "Never mind, that\u0027s an outdated patch set.",
+      "parentUuid": "c5e7d579_f54ca8ba",
+      "revId": "b8d3bef159ec8bb4aa05cf338dd699ec1dae11f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
