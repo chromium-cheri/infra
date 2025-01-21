@@ -39,6 +39,30 @@
       },
       "revId": "e5e2e4a83c5cf6625d5033e04042c3af4aacb24d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db725d87_989872aa",
+        "filename": "go/src/infra/experimental/golangbuild/fetch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-21T22:40:52Z",
+      "side": 1,
+      "message": "That indeed seems better, thanks. (This ended up here because I was modeling it after the nearby `fetchDependencies` helper, and I missed that the file is very fetch-specific.) Moved.",
+      "parentUuid": "2d1845d1_26bcff53",
+      "range": {
+        "startLine": 315,
+        "startChar": 5,
+        "endLine": 315,
+        "endChar": 21
+      },
+      "revId": "e5e2e4a83c5cf6625d5033e04042c3af4aacb24d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
