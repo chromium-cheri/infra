@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0984ae4_68fabb1e",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-21T06:28:25Z",
+      "side": 1,
+      "message": "we can set timestamp field in LocalCache in test?",
+      "parentUuid": "1b8ce8bf_cc5b2f3e",
+      "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "937ef267_cdfd4433",
         "filename": "go/src/infra/build/siso/build/local_cache.go",
         "patchSetId": 7
