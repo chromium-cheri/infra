@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ae7fb9_16baf0a3",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-21T03:35:43Z",
+      "side": 1,
+      "message": "Is there a AL type? If not should we create one?",
+      "range": {
+        "startLine": 248,
+        "startChar": 11,
+        "endLine": 248,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e2761915_5242e30e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/recovery.go",
+              "range": {
+                "startLine": 248,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "\t\tif ds \u003d\u003d tlw.DUTSetupType_CROS || ds \u003d\u003d tlw.DUTSetupType_ANDROID {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "df89e22c33bacf40101af684d7fbd7a31d210f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
