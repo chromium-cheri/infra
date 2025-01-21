@@ -34,6 +34,24 @@
       "parentUuid": "81a30584_0d5c3df3",
       "revId": "85ae57c21b451598a206ea37b7b312e9c6b82dda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f7b59a_d366b810",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-21T18:36:57Z",
+      "side": 0,
+      "message": "Oh i didn\u0027t realize that. \n\nAny reason to not implement your own? looks like this is a small package with not many imports that hasn\u0027t recieved updates in awhile. I\u0027m not the one who can approve this but I know in general those who approve package additions are (justifiably) catious about packages like these since they can introduce vulnerabilities.",
+      "parentUuid": "827d9d16_d077be1c",
+      "revId": "85ae57c21b451598a206ea37b7b312e9c6b82dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
