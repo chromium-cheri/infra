@@ -280,6 +280,13 @@ func GetConfigs() []*UprevConfig {
 				NewCIPDPackage("chromiumos/infra/ctpv2-filters/autovm_test_shifter_filter/${platform}"),
 			},
 		},
+		{
+			Name: "cros-passport",
+			Repositories: []*Repository{
+				DefaultRepository,
+				PartnerRepository,
+			},
+		},
 		// {
 		// 	Name: "tradefed",
 		// 	CIPDPackages: []*CIPDPackage{
