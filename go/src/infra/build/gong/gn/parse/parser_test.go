@@ -1,0 +1,156 @@
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package parse
+
+import (
+	"os"
+	"path/filepath"
+	"testing"
+
+	"infra/build/gong/gn/fs"
+	"infra/build/gong/gn/syntax"
+
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
+)
+
+// TODO: implement AST serialization. we don't care about the exact particular
+// data structures, we only care about what the AST looks like.
+// so we want something like this:
+// https://source.chromium.org/gn/gn/+/main:src/gn/parser_unittest.cc;l=132;drc=5649cccd7a4845d504b594816b8b4d861cdbeaf3
+func TestParse_Valid(t *testing.T) {
+	cmpOpts := []cmp.Option{
+		cmp.AllowUnexported(syntax.Token{}),
+		cmpopts.IgnoreFields(syntax.Token{}, "location"),
+	}
+
+	for _, tc := range []struct {
+		name     string
+		input    string
+		expected ParseNode
+	}{
+		{
+			name:  "empty",
+			input: "",
+			expected: BlockNode{
+				ResultMode: DiscardsResult,
+			},
+		},
+		{
+			name:  "identifier",
+			input: "foo",
+			expected: BlockNode{
+				ResultMode: DiscardsResult,
+				Statements: []ParseNode{
+					&IdentifierNode{Value: syntax.MakeToken(syntax.TokenIdentifier, "foo")},
+				},
+			},
+		},
+		{
+			name:  "literal",
+			input: "123",
+			expected: BlockNode{
+				ResultMode: DiscardsResult,
+				Statements: []ParseNode{
+					&LiteralNode{Token: syntax.MakeToken(syntax.TokenInteger, "123")},
+				},
+			},
+		},
+		{
+			name:  "function call",
+			input: "foo()",
+			expected: BlockNode{
+				ResultMode: DiscardsResult,
+				Statements: []ParseNode{
+					&FunctionCallNode{
+						Function: syntax.MakeToken(syntax.TokenIdentifier, "foo"),
+						Args: &ListNode{
+							BeginToken: syntax.MakeToken(syntax.TokenIdentifier, "foo"),
+							End:        EndNode{syntax.MakeToken(syntax.TokenIdentifier, "foo")},
+						},
+					},
+				},
+			},
+		},
+		{
+			name:  "function call with list",
+			input: `foo(1, "a")`,
+			expected: BlockNode{
+				ResultMode: DiscardsResult,
+				Statements: []ParseNode{
+					&FunctionCallNode{
+						Function: syntax.MakeToken(syntax.TokenIdentifier, "foo"),
+						Args: &ListNode{
+							BeginToken: syntax.MakeToken(syntax.TokenIdentifier, "foo"),
+							End:        EndNode{syntax.MakeToken(syntax.TokenRightParen, ")")},
+							Contents: []ParseNode{
+								&LiteralNode{syntax.MakeToken(syntax.TokenInteger, "1")},
+								&LiteralNode{syntax.MakeToken(syntax.TokenString, `"a"`)},
+							},
+						},
+					},
+				},
+			},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			inputPath := filepath.Join(t.TempDir(), "test.gni")
+			if err := os.WriteFile(inputPath, []byte(tc.input), 0644); err != nil {
+				t.Fatal(err)
+			}
+			input, err := fs.NewInputFile("/test", inputPath)
+			if err != nil {
+				t.Fatal(err)
+			}
+			tokens, err := syntax.Tokenize(input)
+			if err != nil {
+				t.Errorf("Tokenize(_) = nil, %v; want nil error", err)
+			}
+
+			got, err := Parse(tokens)
+
+			if err != nil {
+				t.Errorf("Parse(_) = _, %v; want nil error", err)
+				return
+			}
+			if diff := cmp.Diff(tc.expected, got, cmpOpts...); diff != "" {
+				t.Errorf("Parse(_); diff (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
+func TestParse_Invalid(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		input string
+	}{
+		{
+			name:  "unexpected token",
+			input: "123+",
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			inputPath := filepath.Join(t.TempDir(), "test.gni")
+			if err := os.WriteFile(inputPath, []byte(tc.input), 0644); err != nil {
+				t.Fatal(err)
+			}
+			input, err := fs.NewInputFile("/test", inputPath)
+			if err != nil {
+				t.Fatal(err)
+			}
+			tokens, err := syntax.Tokenize(input)
+			if err != nil {
+				t.Errorf("Tokenize(_) = nil, %v; want nil error", err)
+			}
+
+			_, err = Parse(tokens)
+
+			if err == nil {
+				t.Errorf("Parse(_) = nil, nil; want error")
+			}
+		})
+	}
+}
