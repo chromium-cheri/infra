@@ -52,6 +52,24 @@
       "parentUuid": "827d9d16_d077be1c",
       "revId": "85ae57c21b451598a206ea37b7b312e9c6b82dda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f1a20f_4c41e7f8",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-21T18:44:28Z",
+      "side": 0,
+      "message": "Looking at this, it has some decently large importers. I personally would err on the side of making my own retrier but I can see the appeal of this. I\u0027d say if you want to keep it add vadimsh to the reviewers once you\u0027ve gotten approvals for the rest of the code so they can take a look and decide whether or not to add it to the approved modules.",
+      "parentUuid": "42f7b59a_d366b810",
+      "revId": "85ae57c21b451598a206ea37b7b312e9c6b82dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
