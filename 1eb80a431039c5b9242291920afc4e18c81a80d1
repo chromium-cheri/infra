@@ -60,6 +60,30 @@
       ],
       "revId": "1eb80a431039c5b9242291920afc4e18c81a80d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8fec9f6_164abbdb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-21T20:12:27Z",
+      "side": 1,
+      "message": "Good call. Fixed.",
+      "parentUuid": "c6f8d578_2e9431b8",
+      "range": {
+        "startLine": 1019,
+        "startChar": 5,
+        "endLine": 1019,
+        "endChar": 43
+      },
+      "revId": "1eb80a431039c5b9242291920afc4e18c81a80d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
