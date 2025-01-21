@@ -108,6 +108,7 @@ func DeleteDeviceLabels(ctx context.Context, id string) error {
 func ListDeviceLabels(ctx context.Context, pageSize int32, pageToken, filter string, keysOnly bool) ([]*ufspb.DeviceLabels, string, error) {
 	var filterMap map[string][]interface{}
 	var err error
+	fmt.Printf("echoyang controller list filters: %v\n", filter)
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, inventory.GetDeviceLabelsIndexedFieldName)
 		if err != nil {
@@ -115,6 +116,7 @@ func ListDeviceLabels(ctx context.Context, pageSize int32, pageToken, filter str
 		}
 	}
 	filterMap = resetResourceTypeFilter(filterMap, inventory.GetDeviceLabelsIndexedFieldName)
+	fmt.Printf("echoyang controller list filterMap: %v\n", filterMap)
 	return inventory.ListDeviceLabels(ctx, pageSize, pageToken, filterMap, keysOnly)
 }
 
