@@ -421,9 +421,15 @@ func populateEnvInfo(
 	if pool := getSingleTagValue(botDims, "pool"); pool != "" {
 		swarmingInfo.Pool = pool
 	}
-	if labelPool := getSingleTagValue(botDims, "label-pool"); labelPool != "" {
+
+	labelPool := getSingleTagValue(botDims, "label-pool")
+	if labelPool == "" {
+		labelPool = getSingleTagValue(build.Tags, "label-pool")
+	}
+	if labelPool != "" {
 		swarmingInfo.LabelPool = labelPool
 	}
+
 	if botID := getSingleTagValue(botDims, "id"); botID != "" {
 		swarmingInfo.BotId = botID
 	}
@@ -661,6 +667,9 @@ func populateTestCaseInfo(
 	testCaseInfo.TestCaseResult = testCaseResult
 
 	suite := common.GetValueFromRequestKeyvals(ctx, sk.CftTestRequest, sk.CrosTestRunnerRequest, "suite")
+	if suite == "" {
+		suite = getSingleTagValue(build.Tags, "suite")
+	}
 	if suite != "" {
 		testCaseInfo.Suite = suite
 	}
