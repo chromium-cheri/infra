@@ -310,6 +310,26 @@ func fetchRepoAtCommit(ctx context.Context, inputs *golangbuildpb.Inputs, commit
 	return cloneFromCache(ctx, inputs, commit.Host, commit.Project, dst, commit.Id)
 }
 
+// upgradeGoModLang uses 'go mod edit' to upgrade language version in the given modules
+// to that of the Go toolchain in spec.goroot.
+func upgradeGoModLang(ctx context.Context, spec *buildSpec, modules []module) (err error) {
+	step, ctx := build.StartStep(ctx, "upgrade language version in testable modules")
+	defer endStep(step, &err)
+
+	langVer, err := gorootVersion(ctx, spec.goroot)
+	if err != nil {
+		return err
+	}
+	var errs []error
+	for _, m := range modules {
+		ctx := setupModuleEnv(ctx, m)
+		editCmd := spec.goCmd(ctx, m.RootDir, "mod", "edit", "-go="+langVer)
+		err := cmdStepRun(ctx, fmt.Sprintf("set go directive to %s in %q", langVer, m.RepoRelativeGoMod), editCmd, true)
+		errs = append(errs, err)
+	}
+	return errors.Join(errs...)
+}
+
 // fetchDependencies uses 'go mod download' to fetch
 // dependencies for the given modules.
 func fetchDependencies(ctx context.Context, spec *buildSpec, modules []module) (err error) {
