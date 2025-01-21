@@ -49,6 +49,7 @@ func generateProvisionRequests(req *api.InternalTestplan) (err error) {
 	}
 
 	// Create companion requests for chromeos devices.
+	// TODO (oldProto-azrahman): remove when SchedulingUnitsOptions are fully rolled in.
 	if len(suiteMetadata.GetSchedulingUnits()) > 0 {
 		// 0 index as we only need to count the length of one companions list.
 		schedulingUnit := suiteMetadata.GetSchedulingUnits()[0]
@@ -64,12 +65,56 @@ func generateProvisionRequests(req *api.InternalTestplan) (err error) {
 		}
 	}
 
+	if len(suiteMetadata.GetSchedulingUnitOptions()) > 0 {
+		for _, schedUnitOption := range suiteMetadata.GetSchedulingUnitOptions() {
+			// 0 index as we only need to count the length of one companions list.
+			schedulingUnit := schedUnitOption.GetSchedulingUnits()[0]
+
+			// Create primary request.
+			swarmingDef := schedulingUnit.GetPrimaryTarget().GetSwarmingDef()
+			provisionHelper.GenerateProvisionRequest(req, swarmingDef, true)
+
+			// Create companion requests.
+			for _, companion := range schedulingUnit.GetCompanionTargets() {
+				swarmingDef := companion.GetSwarmingDef()
+				provisionHelper.GenerateProvisionRequest(req, swarmingDef, false)
+			}
+		}
+	}
+
 	return
 }
 
 // generateDynamicUpdateLookupTables adds provision related info to
 // each HwDefinition's dynamic lookup table.
 func generateDynamicUpdateLookupTables(req *api.InternalTestplan) {
+	for _, schedOption := range req.GetSuiteInfo().GetSuiteMetadata().GetSchedulingUnitOptions() {
+		for _, target := range schedOption.GetSchedulingUnits() {
+			lookupHelper := helpers.NewDynamicProvisionHelper()
+			if target.DynamicUpdateLookupTable == nil {
+				target.DynamicUpdateLookupTable = map[string]string{}
+			}
+			lookup := target.DynamicUpdateLookupTable
+
+			// Do primary
+			primarySwarming := target.PrimaryTarget.GetSwarmingDef()
+			primaryBoard := extractDutModel(primarySwarming).GetBuildTarget()
+			addProvisionValuesToLookup(lookup, primarySwarming, lookupHelper)
+			if common.IsSupportedVMBoard(primaryBoard) {
+				generateVMDynamicProvisionRequest(target)
+				modifyTestRequestForVM(target)
+				continue
+			}
+
+			// Do Companion
+			for _, companion := range target.GetCompanionTargets() {
+				swarmingDef := companion.GetSwarmingDef()
+				addProvisionValuesToLookup(lookup, swarmingDef, lookupHelper)
+			}
+		}
+	}
+
+	// TODO (oldProto-azrahman): remove when schedulingUnitOptions are fully rolled in.
 	for _, target := range req.GetSuiteInfo().GetSuiteMetadata().GetSchedulingUnits() {
 		lookupHelper := helpers.NewDynamicProvisionHelper()
 		if target.DynamicUpdateLookupTable == nil {

@@ -340,7 +340,7 @@ func populateCtpRequest(ctx context.Context, ctpReq *api.CTPRequest, testJobMsg 
 	if err != nil {
 		return errors.Annotate(err, "build suite request err: %s", err.Error()).Err()
 	}
-	ctpReq.ScheduleTargets, err = buildScheduleTargets(testJobMsg, buildState)
+	ctpReq.GroupedScheduleTargets, err = buildScheduleTargets(testJobMsg, buildState)
 	if err != nil {
 		return errors.Annotate(err, "build schedule targets err: %s", err.Error()).Err()
 	}
@@ -510,9 +510,10 @@ func excludeFormatting(exclude string) string {
 	return fmt.Sprintf("--compatibility:exclude-filter,\"%s\"", exclude)
 }
 
-func buildScheduleTargets(testJobMsg *common.TestJobMessage, buildState *build.State) ([]*api.ScheduleTargets, error) {
+func buildScheduleTargets(testJobMsg *common.TestJobMessage, buildState *build.State) ([]*api.GroupedScheduleTargets, error) {
 	primaryBoard := ""
 	models := []string{}
+	anyModelList := []string{}
 	swarmingDims := []string{}
 
 	// build related
@@ -526,16 +527,27 @@ func buildScheduleTargets(testJobMsg *common.TestJobMessage, buildState *build.S
 			if len(kv) == 2 { // needs to be exactly 2
 				key := kv[0]
 				value := kv[1]
-				if key == "models" {
-					models = append(models, value)
-				}
-				if key == "swarming_dimensions" {
-					swarmingDims = append(swarmingDims, value)
+				if value != "" {
+					if key == "models" {
+						//models = append(models, value)
+						// testing
+						anyModelList = append(anyModelList, value)
+					} else if key == "swarming_dimensions" {
+						swarmingDims = append(swarmingDims, value)
+					} else if key == "any_model_list" {
+						anyModelList = append(anyModelList, value)
+					}
 				}
 			}
 		}
 
 		primaryBoard = testJobMsg.TestBench.RunTarget
+	}
+
+	// If models list isn't empty, use it.
+	// so, make any modelList empty.
+	if len(models) > 0 {
+		anyModelList = []string{}
 	}
 
 	if testJobMsg.Build != nil {
@@ -564,8 +576,8 @@ func buildScheduleTargets(testJobMsg *common.TestJobMessage, buildState *build.S
 		swarmingDims = []string{"label-servo_state:WORKING", "label-servo_usb_state:NORMAL"}
 	}
 
-	scheduleTargetsList := []*api.ScheduleTargets{}
-	if len(models) == 0 {
+	// If models and anyModelsList is empty, then just schedule on the board.
+	if len(models) == 0 && len(anyModelList) == 0 {
 		// add empty models so that request with board moves forward
 		models = append(models, "")
 	}
@@ -573,28 +585,79 @@ func buildScheduleTargets(testJobMsg *common.TestJobMessage, buildState *build.S
 	// Do not set AL gcs path for staging
 	// so that the filter grabs the latest build from prod
 	if common.IsStaging(buildState.Build().GetBuilder()) {
-		// These are set to avoid validation errors donw the line
+		// These are set to avoid validation errors down the line
 		// but these won't really be used anywhere
 		crosBuild := "brya-release/R131-16063.0.0"
 		crosBuildGcsBucket := "chromeos-image-archive"
 		installPath = fmt.Sprintf("gs://%s/%s", crosBuildGcsBucket, crosBuild)
 	}
+
+	scheduleTargetsList := []*api.ScheduleTargets{}
+	groupedScheduleTargetsList := []*api.GroupedScheduleTargets{}
+	// swTarget is same for all models
+	swTarget := &api.SWTarget{SwTarget: &api.SWTarget_LegacySw{LegacySw: &api.LegacySW{Build: buildType, GcsPath: installPath}}}
 	for _, model := range models {
-		hwTarget := &api.HWTarget{Target: &api.HWTarget_LegacyHw{LegacyHw: &api.LegacyHW{Board: primaryBoard, Model: model, SwarmingDimensions: swarmingDims}}}
-		swTarget := &api.SWTarget{SwTarget: &api.SWTarget_LegacySw{LegacySw: &api.LegacySW{Build: buildType, GcsPath: installPath}}}
-		target := &api.Targets{HwTarget: hwTarget, SwTarget: swTarget}
-		scheduleTargetsList = append(scheduleTargetsList, &api.ScheduleTargets{Targets: []*api.Targets{target}})
+		schedTarget := getScheduleTarget(primaryBoard, model, swarmingDims, swTarget)
+		// add them as individul schedule target so each of the target get scheduled to (AND relation)
+		groupedScheduleTargetsList = append(groupedScheduleTargetsList, &api.GroupedScheduleTargets{GroupedTargets: []*api.ScheduleTargets{schedTarget}})
 	}
 
-	return scheduleTargetsList, nil
+	if len(groupedScheduleTargetsList) > 0 {
+		return groupedScheduleTargetsList, nil
+	}
+
+	// If models list isn't provided, consider any models list
+	for _, model := range anyModelList {
+		schedTarget := getScheduleTarget(primaryBoard, model, swarmingDims, swTarget)
+		// add these all to one scheduletargetlist so that only one single target gets scheduled to choosing a single model target. (OR relation)
+		scheduleTargetsList = append(scheduleTargetsList, schedTarget)
+	}
+	groupedScheduleTargetsList = append(groupedScheduleTargetsList, &api.GroupedScheduleTargets{GroupedTargets: scheduleTargetsList})
+
+	return groupedScheduleTargetsList, nil
+}
+
+func getScheduleTarget(board string, model string, swarmingDims []string, swTarget *api.SWTarget) *api.ScheduleTargets {
+	hwTarget := &api.HWTarget{Target: &api.HWTarget_LegacyHw{LegacyHw: &api.LegacyHW{Board: board, Model: model, SwarmingDimensions: swarmingDims}}}
+	target := &api.Targets{HwTarget: hwTarget, SwTarget: swTarget}
+	return &api.ScheduleTargets{Targets: []*api.Targets{target}}
 }
 
 func getKarbonFilters() []*api.CTPFilter {
 	return []*api.CTPFilter{
+		// {
+		// 	ContainerInfo: &api.ContainerInfo{
+		// 		Container: &build_api.ContainerImageInfo{
+		// 			Name:       "cros-test-finder",
+		// 			Digest:     "sha256:99a342589f0871330b922aed050db61e3e4a5fe289e239a70426c954b7e19eed",
+		// 			Repository: &build_api.GcrRepository{Hostname: "us-docker.pkg.dev", Project: "cros-registry/test-services"},
+		// 		},
+		// 	},
+		// },
 		{
 			ContainerInfo: &api.ContainerInfo{
 				Container: &build_api.ContainerImageInfo{
-					Name: "al-provision-filter",
+					Name:       "provision-filter",
+					Digest:     "sha256:d1ffa2132503b87b17c468599f03dd50509380f91f3abce1f8eb441ac8f5ed1a",
+					Repository: &build_api.GcrRepository{Hostname: "us-docker.pkg.dev", Project: "cros-registry/test-services"},
+				},
+			},
+		},
+		{
+			ContainerInfo: &api.ContainerInfo{
+				Container: &build_api.ContainerImageInfo{
+					Name:       "cros-legacy-hw-filter",
+					Digest:     "sha256:e95a83caece3bf41469fa7862eecf61108adefd5184fd0842d2e6ffa0c6a1af0",
+					Repository: &build_api.GcrRepository{Hostname: "us-docker.pkg.dev", Project: "cros-registry/test-services"},
+				},
+			},
+		},
+		{
+			ContainerInfo: &api.ContainerInfo{
+				Container: &build_api.ContainerImageInfo{
+					Name:       "al-provision-filter",
+					Digest:     "sha256:d43d1ff243d4fe82708a0bc3b6aa82220fb746c6d8385ece7cc2c8f5001cf1e3",
+					Repository: &build_api.GcrRepository{Hostname: "us-docker.pkg.dev", Project: "cros-registry/test-services"},
 				},
 			},
 		},
