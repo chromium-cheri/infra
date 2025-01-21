@@ -90,6 +90,30 @@
       ],
       "revId": "7022e164dc7289c157b73e5d09b31b02deefe4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12848b90_268d3c54",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/executors/filter_executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-21T17:35:38Z",
+      "side": 1,
+      "message": "My rationale for landing this was to collect information on how much reduction we are actually seeing. Like when we get one of these mega suites which ooms the bot we can look toards these steps to see how inflated our messages actually were. Currently we don\u0027t have any way to do this aside from downloading the log using the bb tool and checking via `ls`.",
+      "parentUuid": "6509b41b_f7e120e0",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 2
+      },
+      "revId": "7022e164dc7289c157b73e5d09b31b02deefe4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
