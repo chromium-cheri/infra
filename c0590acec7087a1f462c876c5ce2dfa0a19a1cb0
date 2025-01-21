@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6378d75_51374fbf",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-21T05:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faf27edd_0ac21a92",
+      "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9759cddd_e41f8a66",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-21T04:26:11Z",
       "side": 1,
       "message": "need to use clock?",
+      "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b8ce8bf_cc5b2f3e",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-21T05:14:46Z",
+      "side": 1,
+      "message": "It\u0027s required to make the garbage collector testable.",
+      "parentUuid": "9759cddd_e41f8a66",
       "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0cd1c7e_4fd160fd",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-21T05:14:46Z",
+      "side": 1,
+      "message": "Sorry, it should be mtime. Does the comment make sense now?",
+      "parentUuid": "937ef267_cdfd4433",
+      "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "280eb694_06d49eac",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-01-21T04:26:11Z",
       "side": 1,
       "message": "better to log how many files are removed and how much space is reclaimed?",
+      "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4b37c1_67db4cc3",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-21T05:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "280eb694_06d49eac",
       "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa64ee3e_218acdde",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-21T05:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c3e8f44_7597c916",
+      "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5abac18_a1f0a9ed",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-01-21T04:26:11Z",
       "side": 1,
       "message": "doc comment on exported API",
+      "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c1e7b56_3fa01885",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-21T05:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5abac18_a1f0a9ed",
       "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89dd2062_374a0b84",
+        "filename": "go/src/infra/build/siso/build/local_cache_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-21T05:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "640748b4_d510ed34",
+      "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5010250a_0d3a32c4",
@@ -133,6 +259,24 @@
       "writtenOn": "2025-01-21T04:26:11Z",
       "side": 1,
       "message": "23 * time.Hour",
+      "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6467ad4_5affe870",
+        "filename": "go/src/infra/build/siso/build/local_cache_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-21T05:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5010250a_0d3a32c4",
       "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c959bb6_7c15fb6b",
+        "filename": "go/src/infra/build/siso/build/local_cache_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-21T05:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cdd3806_6c5f48dc",
+      "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c21245f3_cf86e9ae",
@@ -171,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f34395e_15225359",
+        "filename": "go/src/infra/build/siso/build/local_cache_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-21T05:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c21245f3_cf86e9ae",
+      "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "849587bc_c3e3caea",
@@ -184,6 +364,24 @@
       "writtenOn": "2025-01-21T04:26:11Z",
       "side": 1,
       "message": "23 * time.Hour",
+      "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14bbd82_5cd2c173",
+        "filename": "go/src/infra/build/siso/build/local_cache_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-21T05:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "849587bc_c3e3caea",
       "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
