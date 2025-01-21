@@ -62,6 +62,9 @@ func depsFastStep(ctx context.Context, b *Builder, step *Step) (*Step, error) {
 	if experiments.Enabled("no-fast-deps", "disable fast-deps and force scandeps") {
 		return nil, errors.New("no fast-deps (SISO_EXPERIMENTS=no-fast-deps)")
 	}
+	if step.def.Binding("no_fast_deps") != "" {
+		return nil, errors.New("no fast-deps (siso config no_fast_deps=true)")
+	}
 	ds, found := depsProcessors[step.cmd.Deps]
 	if !found {
 		return nil, fmt.Errorf("no fast-deps (deps=%q depfile=%q)", step.cmd.Deps, step.cmd.Depfile)
