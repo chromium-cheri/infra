@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dad2c28_1d9d2af9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-01-22T00:29:17Z",
+      "side": 1,
+      "message": "no permission check for MachineLSECollection? not sure why specifically the VMCollection is implemented",
+      "range": {
+        "startLine": 220,
+        "startChar": 1,
+        "endLine": 220,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b2265153_b2fc1a76",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+              "range": {
+                "startLine": 221,
+                "startChar": 0,
+                "endLine": 221,
+                "endChar": 0
+              },
+              "replacement": "\t\t// succeeds\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48a5fce46dd2da591ba70c9d67356cc18e90e0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4189e0_45e3509a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/device_labels_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-01-22T00:29:17Z",
+      "side": 1,
+      "message": "the value is updated, no change log for this? \n\nalso the test should validate if the value is changed to \"value2\"?",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b9f03f4a_924d8490",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/device_labels_test.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// Field changes are not recorded.\n\t\t\t// Only creation/deletion are currently recorded.\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/device_labels_test.go",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "\n\t\t\t// Check if the value is changed to \"value2\".\n\t\t\tresp, err \u003d inventory.GetDeviceLabels(ctx, \"machineLSEs/devicelabels-update-2\")\n\t\t\tassert.Loosely(t, err, should.BeNil)\n\t\t\tassert.Loosely(t, resp, should.NotBeNil)\n\t\t\tassert.Loosely(t, resp.GetLabels()[\"field\"].GetLabelValues(), should.HaveLength(1))\n\t\t\tassert.Loosely(t, resp.GetLabels()[\"field\"].GetLabelValues()[0], should.Equal(\"value2\"))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48a5fce46dd2da591ba70c9d67356cc18e90e0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a74c57_52238792",
+        "filename": "go/src/infra/unifiedfleet/app/controller/device_labels_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-01-22T00:29:17Z",
+      "side": 1,
+      "message": "what\u0027s difference between BatchGet \u0026 List? I\u0027m just curious",
+      "range": {
+        "startLine": 177,
+        "startChar": 5,
+        "endLine": 177,
+        "endChar": 29
+      },
+      "revId": "48a5fce46dd2da591ba70c9d67356cc18e90e0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
