@@ -68,6 +68,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1ff5e7d_0dc274cb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-22T19:18:40Z",
+      "side": 1,
+      "message": "I\u0027ve updated it. That said, the current implementation does not perform any realm/permission checks as part of reads. I\u0027ll leave a TODO for when these checks become more relevant.",
+      "parentUuid": "24c3713b_20b38a68",
+      "range": {
+        "startLine": 220,
+        "startChar": 1,
+        "endLine": 220,
+        "endChar": 32
+      },
+      "revId": "48a5fce46dd2da591ba70c9d67356cc18e90e0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e4189e0_45e3509a",
         "filename": "go/src/infra/unifiedfleet/app/controller/device_labels_test.go",
         "patchSetId": 9
