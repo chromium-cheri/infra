@@ -559,7 +559,7 @@ SPECS.update({
                 ],
                 local=[],
             ),
-            default=False, # source for c code unavailable
+            default=False,  # source for c code unavailable
         ),
         SourceOrPrebuilt(
             'gevent',
@@ -610,7 +610,7 @@ SPECS.update({
             ),
             packaged=[],
             pyversions=['py3'],
-            default=False, # incompatible with newer Cython
+            default=False,  # incompatible with newer Cython
         ),
         SourceOrPrebuilt(
             'gevent',
@@ -1129,6 +1129,28 @@ SPECS.update({
             ],
             skip_plat=[
                 'linux-armv6-py3.8',
+            ],
+            pyversions=['py3'],
+            patch_version='chromium.1',
+        ),
+        SourceOrPrebuilt(
+            'pandas',
+            '2.2.3',
+            build_deps=BuildDependencies(
+                remote=[
+                    'setuptools>=51.0.0',
+                    'wheel',
+                    'Cython>=3.0',
+                ],
+                local=[_LATEST_NUMPY],
+            ),
+            only_plat=[
+                # TODO(fancl): We should copy msvcp140.dll and
+                # msvcp140_1.dll for windows build. See also:
+                # https://github.com/MacPython/pandas-wheels/blob/master/azure/windows.yml
+                'windows-x64-py3.11',
+                'manylinux-x64-py3.11',
+                'mac-arm64-py3.11',
             ],
             pyversions=['py3'],
             patch_version='chromium.1',
