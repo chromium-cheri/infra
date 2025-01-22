@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24c3713b_20b38a68",
+        "filename": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-22T19:00:46Z",
+      "side": 1,
+      "message": "It should be for both. I figured we would want to keep the same checks as we do for MachineLSE.",
+      "parentUuid": "9dad2c28_1d9d2af9",
+      "range": {
+        "startLine": 220,
+        "startChar": 1,
+        "endLine": 220,
+        "endChar": 32
+      },
+      "revId": "48a5fce46dd2da591ba70c9d67356cc18e90e0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e4189e0_45e3509a",
         "filename": "go/src/infra/unifiedfleet/app/controller/device_labels_test.go",
         "patchSetId": 9
@@ -93,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b94455_4b358895",
+        "filename": "go/src/infra/unifiedfleet/app/controller/device_labels_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-22T19:00:46Z",
+      "side": 1,
+      "message": "Here, I considered that updating the `Name` and `ResourceType` to be invalid. (It should be delete + create). I didn\u0027t think tracking the `Labels` would be very useful because it\u0027s a very large dictionary of values.\n\nThat said, we can check the number of snapshots for this test, which I will implement.",
+      "parentUuid": "5e4189e0_45e3509a",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 51
+      },
+      "revId": "48a5fce46dd2da591ba70c9d67356cc18e90e0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78a74c57_52238792",
@@ -106,6 +154,30 @@
       "writtenOn": "2025-01-22T00:29:17Z",
       "side": 1,
       "message": "what\u0027s difference between BatchGet \u0026 List? I\u0027m just curious",
+      "range": {
+        "startLine": 177,
+        "startChar": 5,
+        "endLine": 177,
+        "endChar": 29
+      },
+      "revId": "48a5fce46dd2da591ba70c9d67356cc18e90e0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f531a5_544caf84",
+        "filename": "go/src/infra/unifiedfleet/app/controller/device_labels_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-22T19:00:46Z",
+      "side": 1,
+      "message": "BatchGet takes a list of ids while List at most takes a filter on `ResourceType`. This is based on other entity controllers in UFS.",
+      "parentUuid": "78a74c57_52238792",
       "range": {
         "startLine": 177,
         "startChar": 5,
