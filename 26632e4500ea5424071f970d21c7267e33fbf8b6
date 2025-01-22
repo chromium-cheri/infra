@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd60fb3_aaca4d83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-22T22:54:35Z",
+      "side": 1,
+      "message": "update commit message and reflect real fix done here",
+      "revId": "26632e4500ea5424071f970d21c7267e33fbf8b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd743ad8_a3c87f88",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-22T22:54:35Z",
+      "side": 1,
+      "message": "do a check if the element exist in map",
+      "range": {
+        "startLine": 559,
+        "startChar": 2,
+        "endLine": 559,
+        "endChar": 47
+      },
+      "revId": "26632e4500ea5424071f970d21c7267e33fbf8b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2269bcc8_d4ce8d6a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-22T22:54:35Z",
+      "side": 1,
+      "message": "seems to be repeating.. create a common func (writeMapKeysToLog) in common_lib and use that everywhere.",
+      "range": {
+        "startLine": 560,
+        "startChar": 2,
+        "endLine": 565,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0817da7b_2496c4e9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+              "range": {
+                "startLine": 500,
+                "startChar": 0,
+                "endLine": 506,
+                "endChar": 0
+              },
+              "replacement": "\t\tcommon.WriteMapKeysToLog(ctx, tree.ShardsByKey)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+              "range": {
+                "startLine": 560,
+                "startChar": 0,
+                "endLine": 566,
+                "endChar": 0
+              },
+              "replacement": "\t\tcommon.WriteMapKeysToLog(ctx, tree.ShardsByKey)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "26632e4500ea5424071f970d21c7267e33fbf8b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
