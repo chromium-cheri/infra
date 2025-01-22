@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c8395b_b62909fd",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-22T14:22:53Z",
+      "side": 1,
+      "message": "Tried it out in a [shadow build](https://ci.chromium.org/b/8725086229439435793), which didn\u0027t uncover unexpected problems, but did make it apparent that it\u0027d be nicer if this step logged the [value it read](https://logs.chromium.org/logs/golang/buildbucket/cr-buildbucket/8725082348981223489/+/u/step/25/log/1) instead of being entirely silent. Done in PS 3.",
+      "revId": "12a5c7ef9d5be4362e2d62664730e2949e1cc517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
