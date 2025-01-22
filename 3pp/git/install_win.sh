@@ -29,6 +29,7 @@ cd "$PREFIX"
 # https://github.com/git-for-windows/build-extra/commit/f1962c881ab18dd1ade087d2f5a7cac5b976f624
 #
 # BUG(WontFix): https://github.com/git-for-windows/git/issues/1147
+export PATH="$(pwd)/cmd:${PATH}"
 ./git-bash.exe --no-needs-console --hide --no-cd --command=post-install.bat || true
 
 ./cmd/git.exe config -f etc/gitconfig core.autocrlf     false
