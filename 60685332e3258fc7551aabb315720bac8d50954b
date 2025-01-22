@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2fbc8e_2af3640f",
+        "filename": "go/src/infra/unifiedfleet/api/ufsclients/ufsclients.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-22T21:19:04Z",
+      "side": 1,
+      "message": "I would recommend making the docstrings crystal clear w.r.t. assumptions that this function makes (at least that this uses `auth.AsSelf` to authenticate to UFS)",
+      "revId": "60685332e3258fc7551aabb315720bac8d50954b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
