@@ -257,6 +257,29 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 			return errors.Annotate(err, "unable to batch update machine %s", machine.Name).Err()
 		}
 
+		// Update corresponding device labels for DUTs if applicable
+		if machine.GetChromeosMachine() != nil {
+			machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", machine.GetName(), false)
+			if err != nil {
+				logging.Infof(ctx, "fail to get hosts for machine %s", machine.GetName())
+			} else if len(machinelses) != 0 {
+				lse := machinelses[0]
+				oldDeviceLabelsName := util.AddPrefix(util.MachineLSECollection, lse.GetName())
+				oldDeviceLabels, err := inventory.GetDeviceLabels(ctx, oldDeviceLabelsName)
+				if err != nil {
+					logging.Infof(ctx, "Could not find existing device labels. Continuing with update")
+				}
+				deviceLabels, err := getChromeOSBotLabelsWithLSEAndMachine(ctx, lse, machine)
+				if err != nil {
+					return errors.Annotate(err, "Error generating device labels").Err()
+				}
+				if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err != nil {
+					return errors.Annotate(err, "unable to batch update device labels").Err()
+				}
+				hc.LogDeviceLabelsChanges(oldDeviceLabels, deviceLabels)
+			}
+		}
+
 		updatedMachine = machine
 		hc.LogMachineChanges(oldMachineCopy, machine)
 		return hc.SaveChangeEvents(ctx)
