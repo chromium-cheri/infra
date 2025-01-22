@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ffd77459_acd440f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-01-22T18:11:24Z",
+      "side": 1,
+      "message": "kinda. It use differnt emoji to represent that in addition to color. And in the Checks tab it does explicitly say Error/Warning/Info: https://screenshot.googleplex.com/B5LmdMq7jD86xrt",
+      "parentUuid": "4722fc7c_aa1d195d",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "350eadde484f5c224c949ca84b3314b1dd1dd0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "85df8a03_979bcd06",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6da18323_04bf1377",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-01-22T18:11:24Z",
+      "side": 1,
+      "message": "You are right. The category of the Tricium message would also change. The existing recipe haven\u0027t been upated to read from the new findings output. It will continue to read from the old Tricium output and translate it in the new findings. Therefore, changing in Tricium category could seprate the migration from changing the recipe to read from new findings output directly (which I plan to do after the migraton happens as the cleanup). \n\n\u003e I don\u0027t personally expect that people care what category the comments get tagged with, but it would be a user-visible change.\n\nI have the same feeling that users won\u0027t particularly care so I decide to take the user-visible change to faciliate the migration.",
+      "parentUuid": "ddec9b30_563ebd3f",
+      "revId": "350eadde484f5c224c949ca84b3314b1dd1dd0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c309df8c_39f5944b",
         "filename": "go/src/infra/tricium/functions/shellcheck/main_test.go",
         "patchSetId": 2
@@ -71,6 +113,30 @@
       "writtenOn": "2025-01-22T16:33:17Z",
       "side": 1,
       "message": "All the rest of these matched outputs have hardcoded strings.  Should this just also say `\"shellcheck\"`?",
+      "range": {
+        "startLine": 60,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 31
+      },
+      "revId": "350eadde484f5c224c949ca84b3314b1dd1dd0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e0ec10_a7a58926",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-01-22T18:11:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c309df8c_39f5944b",
       "range": {
         "startLine": 60,
         "startChar": 19,
