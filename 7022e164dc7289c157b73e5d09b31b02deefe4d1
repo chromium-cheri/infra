@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93362d6_76e402df",
+        "filename": "go/src/infra/cros/cmd/common_lib/tools/compression/compression.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-22T16:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fba47e4_b38707f0",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 71
+      },
+      "revId": "7022e164dc7289c157b73e5d09b31b02deefe4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6509b41b_f7e120e0",
