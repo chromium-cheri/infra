@@ -22,6 +22,30 @@
       },
       "revId": "77f614230d9358c1aa67495a5b23a550b0c10eef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45aa596b_0e066ecf",
+        "filename": "go/src/infra/cmd/shivas/clilib/clilib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-22T02:07:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e5f9a25c_148e5607",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 59
+      },
+      "revId": "77f614230d9358c1aa67495a5b23a550b0c10eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
