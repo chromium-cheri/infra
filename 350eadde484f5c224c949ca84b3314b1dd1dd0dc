@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4722fc7c_aa1d195d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1192536
+      },
+      "writtenOn": "2025-01-22T16:33:17Z",
+      "side": 1,
+      "message": "nit: Was this supposed to say \"info/warning/error\"?",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "350eadde484f5c224c949ca84b3314b1dd1dd0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "85df8a03_979bcd06",
@@ -14,6 +37,46 @@
       "writtenOn": "2025-01-22T02:13:39Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "350eadde484f5c224c949ca84b3314b1dd1dd0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddec9b30_563ebd3f",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1192536
+      },
+      "writtenOn": "2025-01-22T16:33:17Z",
+      "side": 1,
+      "message": "This will cause the existing tricium comments to all move into the \"shellcheck\" category as well.  Is there any concern about keeping the existing behavior?  I don\u0027t personally expect that people care what category the comments get tagged with, but it would be a user-visible change.",
+      "revId": "350eadde484f5c224c949ca84b3314b1dd1dd0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c309df8c_39f5944b",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1192536
+      },
+      "writtenOn": "2025-01-22T16:33:17Z",
+      "side": 1,
+      "message": "All the rest of these matched outputs have hardcoded strings.  Should this just also say `\"shellcheck\"`?",
+      "range": {
+        "startLine": 60,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 31
+      },
       "revId": "350eadde484f5c224c949ca84b3314b1dd1dd0dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
