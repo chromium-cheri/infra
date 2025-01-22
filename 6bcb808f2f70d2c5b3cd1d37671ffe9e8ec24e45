@@ -16,6 +16,24 @@
       "message": "Do you know why they\u0027re missing? \nAlso would it be better to always fetch from bb tags if they\u0027re more reliable?",
       "revId": "6bcb808f2f70d2c5b3cd1d37671ffe9e8ec24e45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e54efe8_17f9fb0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-01-22T21:32:30Z",
+      "side": 1,
+      "message": "Not so sure why they\u0027re missing. Since they\u0027re not missing all the times, I guess it\u0027s more like a config issue or an expected difference (test_runner vs test_runner_gce).",
+      "parentUuid": "1ea3a909_a2bc94a3",
+      "revId": "6bcb808f2f70d2c5b3cd1d37671ffe9e8ec24e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
