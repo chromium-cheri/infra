@@ -904,7 +904,20 @@ class Support3ppApi(recipe_api.RecipeApi):
     return bin_path / 'edge'
 
 
-  def pkgbuild(self, pools, packages=(), platform='', upload=False, rebuild_pkgbuild=False, cipd_service=None):
+  def pkgbuild(self,
+               pools,
+               packages=(),
+               platform='',
+
+               update=True,
+               build=True,
+               upload=False,
+
+               update_platforms=[],
+               update_source_lock=False,
+               cipd_service=None,
+
+               rebuild_pkgbuild=False):
     """pkgbuild downloads and executes the pkgbuild implementation. It reads
     specs from roots and builds all listed packages. If packages is an empty
     list, all packages will be built.
@@ -940,11 +953,15 @@ class Support3ppApi(recipe_api.RecipeApi):
         store_path,
         '-target-platform',
         platform,
+        f'-update={update}',
+        f'-build={build}',
+        f'-upload={upload}',
+        f'-update-source-lock={update_source_lock}',
     ]
+    for p in update_platforms:
+      args.extend('-update-source-platform', p)
     if cipd_service:
       args.extend(('-cipd-service', cipd_service))
-    if upload:
-      args.append('-upload')
 
     # Sort the spec pools and packages.
     # Set doesn't promise to be iterating in insertion order.
@@ -959,3 +976,46 @@ class Support3ppApi(recipe_api.RecipeApi):
             args,
             self.m.buildbucket.build,
         )
+
+  def roll_source_lock(self, roots, host, tag, tbrs, commit):
+    if cls := self.m.gerrit.get_changes(host,
+        [("hashtag" ,tag), ("hashtag", "roll"), ("status", "open")]):
+      # Ongoing rolling, do nothing.
+      return
+
+    for root in roots:
+      self._send_cl(root, host, tag, tbrs, commit)
+
+  def _send_cl(self, root, host, tag, tbrs, commit):
+    with self.m.context(cwd=root):
+      self.m.git('add', '-A') # files could be untracked.
+      if diffs := self.m.git(
+          'diff', '--name-only', 'HEAD',
+          stdout=self.m.raw_io.output_text()).stdout.strip():
+        self.m.git('branch', '-D', 'roll-locks', ok_ret=(0, 1))
+        self.m.git('switch', '-c', 'roll-locks')
+
+        desc = f'[{tag}][roll] Update package versions.\n\n{diffs}'
+        self.m.git('commit', '-m', desc)
+      else:
+        return # nothing changed
+
+      self.m.git_cl.upload(desc, name='git cl upload', upload_args=[
+          '--bypass-hooks',  # don't have full checkout to run hooks locally
+          '--force',         # skip asking for description, we already set it
+      ] + [
+          f'--reviewers={tbr}' for tbr in tbrs
+      ] + (['--set-bot-commit', '--use-commit-queue'] if commit else []))
+
+      issue_step = self.m.git_cl(
+          'issue', ['--json', self.m.json.output()],
+          name='git cl issue',
+          step_test_data=lambda: self.m.json.test_api.output({
+              'issue': 123456789,
+              'issue_url': 'https://chromium-review.googlesource.com/c/123456789',
+          }),
+      )
+      out = issue_step.json.output
+      issue_step.presentation.links['Issue %s' % out['issue']] = out['issue_url']
+      if host not in out['issue_url']:
+            raise self.m.step.StepFailure(f'{host} mismatched with {out[issue_url]}')
