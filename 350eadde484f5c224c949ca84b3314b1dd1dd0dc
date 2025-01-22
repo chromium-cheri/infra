@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57355cd6_463854aa",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1192536
+      },
+      "writtenOn": "2025-01-22T18:14:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6da18323_04bf1377",
+      "revId": "350eadde484f5c224c949ca84b3314b1dd1dd0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c309df8c_39f5944b",
