@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0e57ac_0bd0a541",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-22T22:04:55Z",
+      "side": 1,
+      "message": "Right, but then the user of LocalCache would need to pass in the current timestamp, which seems like bad API design to me (since they could pass in any arbitrary timestamp, rather than the current one).",
+      "parentUuid": "d0984ae4_68fabb1e",
+      "revId": "c0590acec7087a1f462c876c5ce2dfa0a19a1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "937ef267_cdfd4433",

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b6289ee_d6fa8b79",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-22T22:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abda5dce_c56f8210",
+      "revId": "22ab52cc5f532c8ff0aaec702f082f67dc626e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "949972b7_a5310a5c",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-21T06:28:25Z",
       "side": 1,
       "message": "Please fix this WARNING reported by golangci-lint: Linter: stylecheck\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: stylecheck\n\nST1020: comment on exported method GarbageCollectIfRequired should be of the form \"GarbageCollectIfRequired ...\"",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 0
+      },
+      "revId": "22ab52cc5f532c8ff0aaec702f082f67dc626e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09fed616_feae9d8a",
+        "filename": "go/src/infra/build/siso/build/local_cache.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-22T22:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "949972b7_a5310a5c",
       "range": {
         "startLine": 291,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47e1f75_c0b82ebb",
+        "filename": "go/src/infra/build/siso/build/local_cache_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-22T22:04:55Z",
+      "side": 1,
+      "message": "Yes. The 23 hours above is supposed to be related to line 90, and this test needs to run before line 90.",
+      "parentUuid": "9c63d17f_f4247709",
+      "revId": "22ab52cc5f532c8ff0aaec702f082f67dc626e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea50625c_2b9244b0",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da3481c4_489282d2",
+        "filename": "go/src/infra/build/siso/build/local_cache_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-22T22:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea50625c_2b9244b0",
+      "revId": "22ab52cc5f532c8ff0aaec702f082f67dc626e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75588699_059e03b8",
@@ -88,6 +166,24 @@
       "writtenOn": "2025-01-21T06:28:25Z",
       "side": 1,
       "message": "23 * time.Hour",
+      "revId": "22ab52cc5f532c8ff0aaec702f082f67dc626e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c811e46d_8256bf19",
+        "filename": "go/src/infra/build/siso/build/local_cache_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-22T22:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75588699_059e03b8",
       "revId": "22ab52cc5f532c8ff0aaec702f082f67dc626e1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
