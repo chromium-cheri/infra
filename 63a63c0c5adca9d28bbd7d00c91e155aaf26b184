@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf295adf_ddbb71e9",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-22T22:21:40Z",
+      "side": 1,
+      "message": "Please document this field, it greatly helps with readability since many places will now be referring to it.\n\n```suggestion\n\tgoBranch           string // What Go repo branch to use, like \"master\" or \"release-branch.go1.24\" (the \"refs/heads/\" prefix is omitted).\n```",
+      "revId": "63a63c0c5adca9d28bbd7d00c91e155aaf26b184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd265f7c_6f566cf5",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-22T22:21:40Z",
+      "side": 1,
+      "message": "Might be helpful to do the same here:\n\n```suggestion\n\tgoBootstrapVersion string // Go bootstrap toolchain to use, specified as a golang/bootstrap-go CIPD version like \"1.22.6\" or \"latest\".\n```\n\n(I wish we didn\u0027t leave out the \u0027go\u0027 prefix in those, since it\u0027s a bit surprising now, but probably easier to write it down than to change it now. We can still change it in the future if we want, but it\u0027s better not to do in the same CL as other changes.)",
+      "revId": "63a63c0c5adca9d28bbd7d00c91e155aaf26b184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81e8cc9f_d2e5da2b",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-22T22:21:40Z",
+      "side": 1,
+      "message": "Using the value from `inputs` isn\u0027t intended, is it?\n\nAs an aside, we can make it easier to make and review changes by not including all of original inputs in the buildSpec, but rather only the subset that isn\u0027t otherwise available as processed fields. In other words, use the Go compiler help catch these. Doesn\u0027t have to happen now, just sharing the idea.",
+      "range": {
+        "startLine": 497,
+        "startChar": 46,
+        "endLine": 497,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2ca617bf_975d93b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/experimental/golangbuild/buildspec.go",
+              "range": {
+                "startLine": 497,
+                "startChar": 0,
+                "endLine": 498,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"-tag\", fmt.Sprintf(\"bootstrap_version:%s\", b.goBootstrapVersion),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "63a63c0c5adca9d28bbd7d00c91e155aaf26b184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c22dd67_4ec4a772",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-22T22:21:40Z",
+      "side": 1,
+      "message": "Adding this to make progress sounds good to me, but I suggest we plan ahead towards removing it in favor of determining the bootstrap version from the GOROOT content, so that we don\u0027t need to maintain a parallel and redundant configuration (and have a chance of skew).\n\nRight now the GOROOT knows its own minimum bootstrap. Because that information needs to be accessed by make.{bash,bat,rc} scripts, before cmd/dist part of the bootstrap process is available, it happens to be located in those 3 scripts as a `bootgo` variable (e.g., [here](https://cs.opensource.google/go/go/+/master:src/make.bash;l\u003d74;drc\u003da4cb37d4afd4b6b386ed7b51466c8c57c6045f9c), [here](https://cs.opensource.google/go/go/+/master:src/make.bat;l\u003d88;drc\u003da4cb37d4afd4b6b386ed7b51466c8c57c6045f9c), and [here](https://cs.opensource.google/go/go/+/master:src/make.rc;l\u003d51;drc\u003da763084ed2e19653952764c1ed0da0329bd94a89)). With a bit of effort and discussion, we should be able to commit to creating a stable internal API to use across the main Go repo and the Go build system to be able to communicate it without us needing to maintain the out of band copy in the build config.\n\nI suggest we consider doing this, but it\u0027s fine to make it a separate follow up issue if you\u0027d rather leave it out of scope of go.dev/issue/66009.",
+      "revId": "63a63c0c5adca9d28bbd7d00c91e155aaf26b184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a538f4_e986e6c2",
+        "filename": "go/src/infra/experimental/golangbuild/golangbuildpb/params.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-01-22T22:21:40Z",
+      "side": 1,
+      "message": "First, is that a typo in `go_branch !\u003d \"\"`, did it mean to say `Consulted only if go_branch \u003d\u003d \"\"` and the Go branch is determined from the Gerrit CL metainfo? (I don\u0027t think Gitiles commits will come up for presubmit builders.)\n\nSecond, I\u0027d like to understand a bit more about how SupportedGoBranches would be helpful. Given that it is an _input_ to the build, it seems anyone intentionally trying to run a build against an unsupported branch can just supply SupportedGoBranches with the unsupported branch listed. So I understand it must be meant to help with something else.\n\nIn the main Go repo, for presubmit, we have 3 (ignoring that it\u0027s 4 during freeze/after RC) CQ groups: a \"tip\" one, a \"gocurr\" one, and a \"goprev\" one. If a given builder doesn\u0027t support a given branch, shouldn\u0027t we leave it out of the corresponding CQ group?\n\nIt might help to see what the luci-config/main.star change to populate SupportedGoBranches would be. If you\u0027d rather just give it a try first and drop it if it turns out not to be helpful, I\u0027m okay with that.",
+      "revId": "63a63c0c5adca9d28bbd7d00c91e155aaf26b184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
