@@ -31,6 +31,8 @@ cd "$PREFIX"
 # BUG(WontFix): https://github.com/git-for-windows/git/issues/1147
 ./git-bash.exe --no-needs-console --hide --no-cd --command=post-install.bat || true
 
+ls bin usr/bin
+
 ./cmd/git.exe config -f etc/gitconfig core.autocrlf     false
 ./cmd/git.exe config -f etc/gitconfig core.filemode     false
 ./cmd/git.exe config -f etc/gitconfig core.preloadindex true
