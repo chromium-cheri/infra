@@ -122,3 +122,16 @@ func IsCqRun(testSuite []*api.TestSuite) bool {
 	}
 	return false
 }
+
+// pasitRunPatter matches the suite name for PASIT test runs.
+var pasitRunPattern = regexp.MustCompile(`^pasit_.*`)
+
+// IsPasitRun determines if the run is a PASIT test suite.
+func IsPasitRun(testSuite []*api.TestSuite) bool {
+	for _, suite := range testSuite {
+		if pasitRunPattern.MatchString(suite.Name) {
+			return true
+		}
+	}
+	return false
+}

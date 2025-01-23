@@ -118,6 +118,7 @@ const (
 	CpconPublish     = "cpcon-publish"
 	PostProcess      = "post-process"
 	ServoNexus       = "servo-nexus"
+	CrosPassport     = "cros-passport"
 
 	// Device base identifiers.
 	Primary   = "primary"
