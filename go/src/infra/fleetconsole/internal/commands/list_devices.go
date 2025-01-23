@@ -14,14 +14,15 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 
+	"infra/fleetconsole/api/fleetconsolerpc"
 	"infra/fleetconsole/internal/devicemanagerclient"
 	"infra/fleetconsole/internal/site"
 )
 
 var ListDevicesCommand *subcommands.Command = &subcommands.Command{
 	UsageLine: "list-devices [options...]",
-	ShortDesc: "",
-	LongDesc:  "",
+	ShortDesc: "List the devices from device manager",
+	LongDesc:  "List the devices from device manager.",
 	CommandRun: func() subcommands.CommandRun {
 		c := &listDevicesCommand{}
 		c.Init()
@@ -46,14 +47,43 @@ func (c *listDevicesCommand) Run(a subcommands.Application, args []string, env s
 }
 
 func (c *listDevicesCommand) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
+	host, err := c.CommonFlags.Host()
+	if err != nil {
+		return errors.Annotate(err, "list devices").Err()
+	}
 	switch c.mode {
 	case "default":
-		return errors.New("not implemented")
+		tally := 0
+
+		client, err := consoleClient(ctx, host, c.AuthFlags, c.CommonFlags.HTTP())
+		if err != nil {
+			return errors.Annotate(err, "list devices (default)").Err()
+		}
+
+		pageToken := ""
+		for {
+			resp, err := client.ListDevices(ctx, &fleetconsolerpc.ListDevicesRequest{
+				PageSize:  1000,
+				PageToken: pageToken,
+			})
+			if err != nil {
+				return errors.Annotate(err, "list devices (default)").Err()
+			}
+			pageToken = resp.GetNextPageToken()
+			showProto(a.GetOut(), resp)
+			tally += len(resp.GetDevices())
+			if pageToken == "" {
+				break
+			}
+		}
+
+		fmt.Fprintf(a.GetOut(), "processed %d records\n", tally)
+		return nil
 	case "direct":
 		tally := 0
 		client, err := dmClient(ctx, devicemanagerclient.DMProdURL, c.AuthFlags)
 		if err != nil {
-			return errors.Annotate(err, "ping (direct)").Err()
+			return errors.Annotate(err, "list devies (direct)").Err()
 		}
 
 		iter := devicemanagerclient.ListDevicesIter(ctx, client, &api.ListDevicesRequest{
