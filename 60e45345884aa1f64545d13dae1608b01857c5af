@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b0cbd1_646b017f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-23T02:25:10Z",
+      "side": 1,
+      "message": "Led tests:\n\nInput - bb link - expectation:\n\n(redrix, marasov, omnigul) - https://luci-milo.appspot.com/ui/p/chromeos/builders/testplatform.shadow/cros_test_platform/b8725080215961911345/infra - should choose one based on bot availability in the lab during execution (chose omnigul)\n\n(aziz, chris, marasov) -  http://ci.chromium.org/b/8724992802224816593/infra  - should schedule on marasov\n\n(aziz, chris, derek) -  http://ci.chromium.org/b/8724992534323682561/infra  - should result in bot params rejected; quit on translated step\n\nRegular cros + firmware run - https://ci.chromium.org/b/8724990697267832161 - run without issue\n\nRegular models without anyModels - https://ci.chromium.org/b/8724992405178051233 - should run normally on all requested models",
+      "revId": "60e45345884aa1f64545d13dae1608b01857c5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
