@@ -81,6 +81,9 @@ type HashFS struct {
 	// holds generated files (full path) in previous builds.
 	previouslyGeneratedFiles []string
 
+	// holds tainted files
+	taintedFiles []string
+
 	executables map[string]bool
 
 	journalMu sync.Mutex
@@ -247,6 +250,11 @@ func (hfs *HashFS) PreviouslyGeneratedFiles() []string {
 	p := hfs.previouslyGeneratedFiles
 	hfs.previouslyGeneratedFiles = nil
 	return p
+}
+
+// TaintedFiles returns a list of manually modified generated files.
+func (hfs *HashFS) TaintedFiles() []string {
+	return hfs.taintedFiles
 }
 
 // FileSystem returns FileSystem interface at dir.

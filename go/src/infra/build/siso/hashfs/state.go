@@ -58,7 +58,10 @@ type Option struct {
 	CompressZstd    bool   // compress fs state using zstd instead of gzip
 	CompressLevel   int    // compression level (0 = uncompressed, 1 = fastest, 10 = best)
 	CompressThreads int    // number of threads to use for data compression
-	OSFSOption      osfs.Option
+
+	KeepTainted bool // keep manually modified generated file
+
+	OSFSOption osfs.Option
 
 	FSMonitor FSMonitor
 
@@ -76,6 +79,7 @@ func (o *Option) RegisterFlags(flagSet *flag.FlagSet) {
 	flagSet.BoolVar(&o.CompressZstd, "fs_state_use_zstd", false, "compress fs state using zstd instead of gzip")
 	flagSet.IntVar(&o.CompressLevel, "fs_state_compression_level", 3, "fs state compression level (0 = uncompressed, 1 = fastest, 10 = best)")
 	flagSet.IntVar(&o.CompressThreads, "fs_state_compression_threads", defaultCompressThreads, "number of threads to use for data compression")
+	flagSet.BoolVar(&o.KeepTainted, "fs_keep_tainted", false, "keep manually modified generated file")
 	o.OSFSOption.RegisterFlags(flagSet)
 }
 
@@ -243,6 +247,7 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 	dirs := make([]*entry, len(state.Entries))
 	entries := make([]*entry, len(state.Entries))
 	prevGenerated := make([]bool, len(state.Entries))
+	tainted := make([]bool, len(state.Entries))
 	for i, ent := range state.Entries {
 		i, ent := i, ent
 		eg.Go(func() error {
@@ -353,7 +358,13 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 				ninvalidate.Add(1)
 				dirty.Store(true)
 				clog.Warningf(gctx, "invalidate %s %s: state:%s disk:%s", ftype, ent.Name, e.mtime, fi.ModTime())
-				return nil
+				if h == nil || !hfs.opt.KeepTainted {
+					return nil
+				}
+				tainted[i] = true
+				// keep this entry to preserve cmdhash
+				// but make mtime match with actual file.
+				e.mtime = fi.ModTime()
 			case entryEqLocal:
 				neq.Add(1)
 				if log.V(1) {
@@ -390,6 +401,9 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 	for i, ent := range state.Entries {
 		if prevGenerated[i] {
 			hfs.previouslyGeneratedFiles = append(hfs.previouslyGeneratedFiles, ent.Name)
+		}
+		if tainted[i] {
+			hfs.taintedFiles = append(hfs.taintedFiles, ent.Name)
 		}
 	}
 	hfs.setStateCh = make(chan error, 1)
