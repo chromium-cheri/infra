@@ -32,7 +32,7 @@ func CreateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit) (*ufspb
 			return err
 		}
 		// Create corresponding device labels
-		deviceLabels, err := getSchedulingUnitLabels(ctx, su)
+		deviceLabels, err := GetSchedulingUnitLabels(ctx, su)
 		if err != nil {
 			return errors.Annotate(err, "Error generating device labels").Err()
 		}
@@ -87,7 +87,7 @@ func UpdateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit, mask *f
 		if err != nil {
 			logging.Infof(ctx, "Could not find existing device labels. Continuing with update")
 		}
-		deviceLabels, err := getSchedulingUnitLabels(ctx, su)
+		deviceLabels, err := GetSchedulingUnitLabels(ctx, su)
 		if err != nil {
 			return errors.Annotate(err, "Error generating device labels").Err()
 		}
