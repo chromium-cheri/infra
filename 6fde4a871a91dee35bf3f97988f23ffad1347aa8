@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2a963c_db7dfd4d",
+        "filename": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-23T02:40:45Z",
+      "side": 1,
+      "message": "@dbeckett@chromium.org review this file",
+      "range": {
+        "startLine": 282,
+        "startChar": 5,
+        "endLine": 282,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a4b65b08_fdddd355",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "// InsertCTPTaskMetrics will insert the CTP Analytics Data into the CTPv2TaskMetrics Table.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 201,
+                "endChar": 0
+              },
+              "replacement": "// SoftInsertStepWTrReqBulk insert a step info to BQ built from the Trreq. Do not fail on errors.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6fde4a871a91dee35bf3f97988f23ffad1347aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66bda63_5ff7c71d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-23T02:40:45Z",
+      "side": 1,
+      "message": "@juahurta@google.com, please review changes on this file",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "816b3788_7c607c45",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 210,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6fde4a871a91dee35bf3f97988f23ffad1347aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa16d37_f8c40998",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-23T02:40:45Z",
+      "side": 1,
+      "message": "@cdelagarza@google.com review changes in this file",
+      "range": {
+        "startLine": 280,
+        "startChar": 5,
+        "endLine": 280,
+        "endChar": 22
+      },
+      "revId": "6fde4a871a91dee35bf3f97988f23ffad1347aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
