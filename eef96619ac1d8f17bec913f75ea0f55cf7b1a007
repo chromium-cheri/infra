@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a30eca4f_8639ddc1",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-23T08:31:13Z",
+      "side": 1,
+      "message": "hmm, seems inconsistent?\n\nbetter to have detailed comment what end_node means?",
+      "parentUuid": "9c6c7270_34388647",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e955baf3_662808e9",
         "filename": "go/src/infra/build/gong/gn/parse/parser.go",
         "patchSetId": 3
@@ -382,6 +400,24 @@
       "side": 1,
       "message": "End is not always ) see https://chromium-review.googlesource.com/c/infra/infra/+/6186526/comment/6822d01d_3cad76e0/",
       "parentUuid": "0609a013_1e5f4d86",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c241a4_59ae05ba",
+        "filename": "go/src/infra/build/gong/gn/parse/parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-23T08:31:13Z",
+      "side": 1,
+      "message": "how about BeginToken?",
+      "parentUuid": "58ed318e_a166ab13",
       "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
