@@ -195,6 +195,23 @@ ALL = {
             default=True,
         ),
         Platform(
+            name='manylinux-glibc-x64-py3.11',
+            cross_triple='x86_64-linux-gnu',
+            wheel_abi='cp311',
+            wheel_plat=(
+                'manylinux_2_17_x86_64',
+                'manylinux2014_x86_64',
+            ),
+            dockcross_base='manylinux2014-x64',
+            dockcross_tag='20230222-162287d',
+            dockerbuild_image='manylinux-x64-py3',
+            openssl_target='linux-x86_64',
+            packaged=False,  # Most wheels not available on pypi.org
+            cipd_platform='linux-amd64',
+            env=_MANYLINUX_ENV,
+            default=True,
+        ),
+        Platform(
             name='mac-x64-py3.8',
             cross_triple='',
             wheel_abi='cp38',
