@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d1671b5_f110f10a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-23T20:32:01Z",
+      "side": 1,
+      "message": "Will be looking to follow this CL up with an improvement to the bq upload system so that we can better batch these messages.",
+      "revId": "1f6f06ee25344e27dbe7896b90e11f51640a72f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
