@@ -30,6 +30,11 @@ WINDOWS_ASSET_RE = {
 
 
 def do_latest():
+  if platform.split('-')[-1] == '386':
+    # New prebuilt git on windows-386 is broken (no post-install.bat script).
+    # Pin to last known good version.
+    print("2.47.0.2")
+
   print(
       json.load(
           urllib.request.urlopen(
