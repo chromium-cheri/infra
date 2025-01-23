@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7fee6e_68967765",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-23T07:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8576bf2b_ce08cc07",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6822d01d_3cad76e0",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-21T07:08:48Z",
       "side": 1,
       "message": "this args is for an empty call only?\ncan be in L234?\n\nEndNode is not TokenRightParen?",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6c7270_34388647",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-23T07:39:38Z",
+      "side": 1,
+      "message": "This is intentional to match GN behavior.\n\nIf I add the following unit test to GN parser_unittest.cc:\n\n```\nTEST(Parser, FunctionCallExperiment) {\n  std::vector\u003cToken\u003e tokens;\n  InputFile input_file(SourceFile(\"/test\"));\n  input_file.SetContents(\"foo()\");\n  ASSERT_TRUE(GetTokens(\u0026input_file, \u0026tokens));\n\n  Err err;\n  std::unique_ptr\u003cParseNode\u003e result \u003d Parser::ParseExpression(tokens, \u0026err);\n  ASSERT_TRUE(result);\n\n  const FunctionCallNode* call \u003d result-\u003eAsFunctionCall();\n  EXPECT_TRUE(call);\n  const ListNode* args \u003d call-\u003eargs();\n  EXPECT_TRUE(args);\n  const EndNode* end_node \u003d args-\u003eEnd();\n  EXPECT_TRUE(end_node);\n  const Token value \u003d end_node-\u003evalue();\n  EXPECT_EQ(value.type(), Token::RIGHT_PAREN);\n}\n```\n\nIt will fail:\n\n```\n[473/721] Parser.FunctionCallExperiment\n*** FAILURE ../src/gn/parser_unittest.cc:134: value.type() \u003d\u003d Token::RIGHT_PAREN\n```\n\nBut it will pass if:\n\n```\n  input_file.SetContents(\"foo(1)\");\n  // ...\n  EXPECT_EQ(value.type(), Token::RIGHT_PAREN);\n```\n\nIt will also pass if:\n\n```\n  input_file.SetContents(\"foo()\");\n  // ...\n  EXPECT_EQ(value.type(), Token::IDENTIFIER);\n  EXPECT_EQ(value.value(), \"foo\");\n```",
+      "parentUuid": "6822d01d_3cad76e0",
       "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7af2b6_e8511137",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-23T07:39:38Z",
+      "side": 1,
+      "message": "Keep as pointer, see refactor",
+      "parentUuid": "e955baf3_662808e9",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c01757c1_7c0978ab",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-01-21T07:08:48Z",
       "side": 1,
       "message": "(startToken, stopBefore syntax.Token, \n?\n\nneed to use pointer to ListNode?",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d00d392_01b86bdb",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-23T07:39:38Z",
+      "side": 1,
+      "message": "syntax.Token !\u003d syntax.TokenType",
+      "parentUuid": "c01757c1_7c0978ab",
       "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f30d1a2_a88a482d",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-23T07:39:38Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "8d73e26e_9650d5f6",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28e528be_12e9450e",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-01-21T07:08:48Z",
       "side": 1,
       "message": "curToken is stopBefore?",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23dab84_cca434b4",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-23T07:39:38Z",
+      "side": 1,
+      "message": "syntax.Token !\u003d syntax.TokenType",
+      "parentUuid": "28e528be_12e9450e",
       "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "477e3542_abd7ad4c",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-23T07:39:38Z",
+      "side": 1,
+      "message": "No, but necessary. Want to store token for access to Location and LocationRange.",
+      "parentUuid": "62c0efcc_f9bc7dd2",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55311911_59410f68",
@@ -133,6 +259,24 @@
       "writtenOn": "2025-01-21T07:08:48Z",
       "side": 1,
       "message": "think of subtest name more like identifier.\ngo/go-style/decisions#subtest-names",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf3a463e_203f52c4",
+        "filename": "go/src/infra/build/gong/gn/parse/parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-23T07:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55311911_59410f68",
       "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77dd224f_ad6932a8",
+        "filename": "go/src/infra/build/gong/gn/parse/parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-23T07:39:38Z",
+      "side": 1,
+      "message": "Intentional to match GN see https://chromium-review.googlesource.com/c/infra/infra/+/6186526/comment/6822d01d_3cad76e0/",
+      "parentUuid": "9b8ad423_3780f1d0",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fac94cd6_7bd74f62",
@@ -167,6 +329,24 @@
       "writtenOn": "2025-01-21T07:08:48Z",
       "side": 1,
       "message": "think of subtest name more like identifier.",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c411e04_5e8687e5",
+        "filename": "go/src/infra/build/gong/gn/parse/parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-23T07:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fac94cd6_7bd74f62",
       "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ed318e_a166ab13",
+        "filename": "go/src/infra/build/gong/gn/parse/parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-23T07:39:38Z",
+      "side": 1,
+      "message": "End is not always ) see https://chromium-review.googlesource.com/c/infra/infra/+/6186526/comment/6822d01d_3cad76e0/",
+      "parentUuid": "0609a013_1e5f4d86",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edfcf04e_bdb07af5",
@@ -201,6 +399,24 @@
       "writtenOn": "2025-01-21T07:08:48Z",
       "side": 1,
       "message": "t.Fatalf and no return?",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2365676_77464f9a",
+        "filename": "go/src/infra/build/gong/gn/parse/parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-23T07:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edfcf04e_bdb07af5",
       "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
