@@ -35,6 +35,9 @@ type Client struct {
 // NewClient makes a new client.
 func NewClient(ctx context.Context, rpcAuthorityKind auth.RPCAuthorityKind, hostname string, port int, insecure bool) (*Client, error) {
 	prpcClient, err := site.NewAuthenticatedClient(ctx, rpcAuthorityKind, hostname, port, insecure)
+	// There is a limitation in case we wanna get all the device manager dev devices
+	// This solves the issue. Used basically just to upsert the data to the local db.
+	prpcClient.MaxResponseSize = 40000000
 
 	if err != nil {
 		return nil, err
