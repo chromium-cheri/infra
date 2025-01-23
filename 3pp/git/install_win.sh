@@ -13,6 +13,11 @@ PREFIX="$1"
 
 cd "$PREFIX"
 
+ls mingw32/bin/git.exe usr/bin/rebase.exe usr/bin/msys-2.0.dll usr/bin/dash usr/bin/rebaseall bin/ || true
+
+export PATH="$(pwd)/mingw32/bin:${PATH}"
+./git-bash.exe --no-needs-console --hide --no-cd --command=true
+
 # 7z.exe silent extraction does not support "RunProgram" installation header,
 # which specifies the script to run after extraction. If the downloaded exe
 # worked, it would run the post-install script. Here we hard-code the name of
@@ -30,6 +35,8 @@ cd "$PREFIX"
 #
 # BUG(WontFix): https://github.com/git-for-windows/git/issues/1147
 ./git-bash.exe --no-needs-console --hide --no-cd --command=post-install.bat || true
+
+ls mingw32/bin/git.exe usr/bin/rebase.exe usr/bin/msys-2.0.dll usr/bin/dash usr/bin/rebaseall bin/ || true
 
 ./cmd/git.exe config -f etc/gitconfig core.autocrlf     false
 ./cmd/git.exe config -f etc/gitconfig core.filemode     false
