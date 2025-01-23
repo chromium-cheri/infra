@@ -14,11 +14,22 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/lucictx"
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/servertest"
 
 	"infra/fleetconsole/cmd/consoleadmin/clilib"
 	"infra/fleetconsole/cmd/fleetconsoleserver/serverlib"
 )
+
+var options *server.Options
+var modules []module.Module
+
+func init() {
+	options = serverlib.Options()
+	modules = serverlib.Modules()
+
+}
 
 // TestPing tests the ping RPC.
 func TestPing(t *testing.T) {
@@ -27,8 +38,8 @@ func TestPing(t *testing.T) {
 	ctx := context.Background()
 
 	testServer, err := servertest.RunServer(ctx, &servertest.Settings{
-		Options: serverlib.Options(),
-		Modules: serverlib.Modules(),
+		Options: options,
+		Modules: modules,
 		Init:    serverlib.ServerMain,
 	})
 	assert.That(t, err, should.ErrLike(nil))
