@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9743e9a_cf63c78e",
+        "filename": "go/src/infra/fleetconsole/integrationtest/integration_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-23T02:58:38Z",
+      "side": 1,
+      "message": "As https://pkg.go.dev/go.chromium.org/luci/server/servertest#RunServer says, servertest.RunServer is not safe to run in parallel.\n\nFor the same reason `-count` may also be flaky.\n\nSome refactoring is needed to rip out global dependencies if they aren\u0027t needed in the test (in particular OpenTelemetry crap). But OpenTelemetry is not the only one. Stuff like this will need to be refactored somehow too https://chromium.googlesource.com/infra/luci/luci-go/+/dfc80d72cac9/server/tq/default.go#21 (this pattern with \"Default\" is used in a bunch of different modules).\n\nUntil all that is done, running server test in parallel and with \"-count\" is not really supported and may break \"any time\".",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 13
+      },
+      "revId": "b1d1de37ad3fae7c481a638c3c6a68d4fcb53829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
