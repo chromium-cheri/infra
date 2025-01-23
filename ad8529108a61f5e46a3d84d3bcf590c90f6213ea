@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a69b16_01f60e77",
+        "filename": "go/src/infra/fleetconsole/internal/devicemanagerclient/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-23T00:15:07Z",
+      "side": 1,
+      "message": "nit: I would directly return iter.Seq2[...] - otherwise it just adds more indirection in the godocs",
+      "range": {
+        "startLine": 86,
+        "startChar": 112,
+        "endLine": 86,
+        "endChar": 122
+      },
+      "revId": "ad8529108a61f5e46a3d84d3bcf590c90f6213ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edec415a_d135f8e4",
+        "filename": "go/src/infra/fleetconsole/internal/devicemanagerclient/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-23T00:15:07Z",
+      "side": 1,
+      "message": "imo this is a real one 😋",
+      "revId": "ad8529108a61f5e46a3d84d3bcf590c90f6213ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be22f1b3_522506c0",
+        "filename": "go/src/infra/fleetconsole/internal/devicemanagerclient/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-23T00:15:07Z",
+      "side": 1,
+      "message": "imo you can drop the poison pill - the token is now fully encapsulated",
+      "revId": "ad8529108a61f5e46a3d84d3bcf590c90f6213ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
