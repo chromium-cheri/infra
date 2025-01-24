@@ -137,6 +137,13 @@ func CreateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 		}
 		hc.LogMachineLSEChanges(nil, machinelse)
 
+		// Create corresponding device labels
+		_, deviceLabels, err := updateChromeOSDeviceLabels(ctx, machinelse, machine, false)
+		if err != nil {
+			return errors.Annotate(err, "Error creating device labels").Err()
+		}
+		hc.LogDeviceLabelsChanges(nil, deviceLabels)
+
 		// Update states
 		if err := hc.stUdt.addLseStateHelper(ctx, machinelse, machine); err != nil {
 			return err
@@ -340,6 +347,13 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 			return err
 		}
 		hc.LogMachineLSEChanges(oldMachinelse, machinelse)
+
+		// Update corresponding device labels
+		oldDeviceLabels, deviceLabels, err := updateChromeOSDeviceLabels(ctx, machinelse, machine, true)
+		if err != nil {
+			return errors.Annotate(err, "Error updating device labels").Err()
+		}
+		hc.LogDeviceLabelsChanges(oldDeviceLabels, deviceLabels)
 
 		// Update state changes.
 		dutState := machinelse.GetResourceState()
@@ -1451,4 +1465,31 @@ func validateUpdateTestData(ctx context.Context, hostname string) error {
 	}
 
 	return nil
+}
+
+// updateChromeOSDeviceLabels updates the DeviceLabels for a DUT
+// This function must be called in a transaction
+func updateChromeOSDeviceLabels(ctx context.Context, lse *ufspb.MachineLSE, machine *ufspb.Machine, update bool) (oldDeviceLabels *ufspb.DeviceLabels, newDeviceLabels *ufspb.DeviceLabels, err error) {
+	// Update corresponding device labels for DUTs if applicable
+	if lse != nil && lse.GetChromeosMachineLse() != nil {
+		if update {
+			oldDeviceLabelsName := util.AddPrefix(util.MachineLSECollection, lse.GetName())
+			oldDeviceLabels, err = inventory.GetDeviceLabels(ctx, oldDeviceLabelsName)
+			if err != nil {
+				logging.Infof(ctx, "Could not find existing device labels for DUT %s. Continuing with update", lse.GetName())
+			}
+		}
+		newDeviceLabels, err = getChromeOSDeviceLabelsWithLSEAndMachine(ctx, lse, machine)
+		if err != nil {
+			err = errors.Annotate(err, "Error generating device labels").Err()
+			return
+		}
+		if _, err = inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{newDeviceLabels}); err != nil {
+			err = errors.Annotate(err, "Unable to batch update device labels").Err()
+			return
+		}
+		return
+	}
+	err = fmt.Errorf("updateChromeOSDeviceLabels - MachineLSE %s is not a ChromeOS device", lse.GetName())
+	return
 }
