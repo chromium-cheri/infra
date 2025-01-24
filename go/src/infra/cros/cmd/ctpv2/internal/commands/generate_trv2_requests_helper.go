@@ -700,6 +700,8 @@ func createDynamicTrv2Request(ctx context.Context, trHelper *TrV2ReqHelper) (*ap
 		gsSourcePath = path + "/metadata/sources.jsonpb"
 	}
 
+	isPasitRun := common.IsPasitRun(trHelper.suiteInfo.GetSuiteRequest().GetTestSuite())
+
 	primary, companions := createDutModelFromTargets(trHelper.primaryTarget, trHelper.secondaryTargets)
 	deadline := time.Now().UTC().Add(trHelper.maxDuration)
 	botDims, _ := protoutil.BotDimensions(trHelper.build.Build())
@@ -718,7 +720,7 @@ func createDynamicTrv2Request(ctx context.Context, trHelper *TrV2ReqHelper) (*ap
 		CompanionDuts:        companions,
 		Keyvals:              keyvals,
 		OrderedTaskBuilders: []common_builders.DynamicTaskBuilder{
-			common_builders.DefaultDynamicTestTaskWrapper(common.CrosTest),
+			common_builders.DefaultDynamicTestTaskWrapper(common.CrosTest, isPasitRun),
 			common_builders.DefaultDynamicPostProcessTaskWrapper(),
 			common_builders.DefaultDynamicRdbPublishTaskWrapper(gsSourcePath, false, trHelper.is3DRun),
 			common_builders.DefaultDynamicGcsPublishTask,
