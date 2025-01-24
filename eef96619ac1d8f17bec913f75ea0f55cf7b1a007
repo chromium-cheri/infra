@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "286fddb2_8150132a",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-24T04:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a30eca4f_8639ddc1",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e955baf3_662808e9",
@@ -418,6 +436,24 @@
       "side": 1,
       "message": "how about BeginToken?",
       "parentUuid": "58ed318e_a166ab13",
+      "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c2b07b_38a9e513",
+        "filename": "go/src/infra/build/gong/gn/parse/parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-24T04:06:26Z",
+      "side": 1,
+      "message": "Ah, that\u0027s a bug. Thanks for catching.\n\nTo verify with GN:\n\n```\nTEST(Parser, FunctionCallExperiment) {\n  std::vector\u003cToken\u003e tokens;\n  InputFile input_file(SourceFile(\"/test\"));\n  input_file.SetContents(\"foo(1)\");\n  ASSERT_TRUE(GetTokens(\u0026input_file, \u0026tokens));\n\n  Err err;\n  std::unique_ptr\u003cParseNode\u003e result \u003d Parser::ParseExpression(tokens, \u0026err);\n  ASSERT_TRUE(result);\n\n  const FunctionCallNode* call \u003d result-\u003eAsFunctionCall();\n  const ListNode* args \u003d call-\u003eargs();\n  EXPECT_EQ(args-\u003eBegin().type(), Token::LEFT_PAREN);\n}\n```\n\nThis should pass.",
+      "parentUuid": "09c241a4_59ae05ba",
       "revId": "eef96619ac1d8f17bec913f75ea0f55cf7b1a007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
