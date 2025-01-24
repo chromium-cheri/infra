@@ -69,6 +69,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f5b0d4c_0799a298",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/provision-filter/dynamic.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-24T19:58:51Z",
+      "side": 1,
+      "message": "@cdelagarza@google.com PTAL at this file",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 85
+      },
+      "revId": "6fde4a871a91dee35bf3f97988f23ffad1347aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d66bda63_5ff7c71d",
@@ -128,6 +151,52 @@
         "startChar": 5,
         "endLine": 280,
         "endChar": 22
+      },
+      "revId": "6fde4a871a91dee35bf3f97988f23ffad1347aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0414f0_0367b543",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_request_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-24T19:58:51Z",
+      "side": 1,
+      "message": "nice. this issuper helpful",
+      "range": {
+        "startLine": 214,
+        "startChar": 3,
+        "endLine": 217,
+        "endChar": 29
+      },
+      "revId": "6fde4a871a91dee35bf3f97988f23ffad1347aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "284b9735_8bc4cd0d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-01-24T19:58:51Z",
+      "side": 1,
+      "message": "this is getting unreadble. \n\nCan we make a method for `buildGrouppedTargetList` with a useful comment explainign what we are trying to do here",
+      "range": {
+        "startLine": 593,
+        "startChar": 0,
+        "endLine": 618,
+        "endChar": 0
       },
       "revId": "6fde4a871a91dee35bf3f97988f23ffad1347aa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
