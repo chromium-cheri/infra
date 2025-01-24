@@ -1,0 +1,171 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab81fcc_2283e99b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-24T01:39:33Z",
+      "side": 1,
+      "message": "Consider rename it to `getChromeOSDeviceLabels`? As bot implies the concept of swarming bot, which we\u0027ll eventually decouple DUT to bot 1:1 mapping. Same for other function names.",
+      "fixSuggestions": [
+        {
+          "fixId": "115856d4_05b8476a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+              "range": {
+                "startLine": 251,
+                "startChar": 0,
+                "endLine": 252,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn getChromeOSDeviceLabels(ctx, device), nil\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+              "range": {
+                "startLine": 274,
+                "startChar": 0,
+                "endLine": 275,
+                "endChar": 0
+              },
+              "replacement": "\treturn getChromeOSDeviceLabels(ctx, deviceData), nil\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+              "range": {
+                "startLine": 304,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "func getChromeOSDeviceLabels(ctx context.Context, deviceData *ufspb.ChromeOSDeviceData) *ufspb.DeviceLabels {\n\tdims :\u003d getChromeOSDeviceSwarmingDimensions(ctx, deviceData)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+              "range": {
+                "startLine": 328,
+                "startChar": 0,
+                "endLine": 329,
+                "endChar": 0
+              },
+              "replacement": "func getChromeOSDeviceSwarmingDimensions(ctx context.Context, deviceData *ufspb.ChromeOSDeviceData) *swarming.Dimensions {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b6ebc6a2805fca2c28c4dcf80d444dc679be9c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8310496b_ea00f38a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-24T01:39:33Z",
+      "side": 1,
+      "message": "These are actually not labels, in swarming they don\u0027t treat as dimensions but as state. So I think we can skip them for now and revisit later to avoid duplicate labels.",
+      "range": {
+        "startLine": 316,
+        "startChar": 1,
+        "endLine": 324,
+        "endChar": 136
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "54a09056_64ff3d45",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+              "range": {
+                "startLine": 322,
+                "startChar": 0,
+                "endLine": 324,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b6ebc6a2805fca2c28c4dcf80d444dc679be9c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f9904b_fd690036",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-24T01:39:33Z",
+      "side": 1,
+      "message": "I see this block repeated multiple times in different places, can we wrap it into something like `updateChromeOSDeviceLabels` and call it in every place you need this logic block?",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "485a8b19_8e0e0724",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err :\u003d updateChromeOSDeviceLabels(ctx, hc, machineLSE); err !\u003d nil {\n\t\t\treturn err\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 267,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err :\u003d updateChromeOSDeviceLabels(ctx, hc, machineLSE); err !\u003d nil {\n\t\t\treturn err\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+              "range": {
+                "startLine": 289,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "\nfunc updateChromeOSDeviceLabels(ctx context.Context, hc *HistoryClient, machineLSE *ufspb.MachineLSE) error {\n\tif machineLSE !\u003d nil \u0026\u0026 machineLSE.GetChromeosMachineLse() !\u003d nil {\n\t\toldDeviceLabelsName :\u003d util.AddPrefix(util.MachineLSECollection, machineLSE.GetName())\n\t\toldDeviceLabels, err :\u003d inventory.GetDeviceLabels(ctx, oldDeviceLabelsName)\n\t\tif err !\u003d nil {\n\t\t\tlogging.Infof(ctx, \"Could not find existing device labels. Continuing with update\")\n\t\t}\n\t\tdeviceLabels, err :\u003d getChromeOSBotLabelsWithLSEAndMachine(ctx, machineLSE, nil)\n\t\tif err !\u003d nil {\n\t\t\treturn errors.Annotate(err, \"Error generating device labels\").Err()\n\t\t}\n\t\tif _, err :\u003d inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err !\u003d nil {\n\t\t\treturn errors.Annotate(err, \"unable to batch update device labels\").Err()\n\t\t}\n\t\thc.LogDeviceLabelsChanges(oldDeviceLabels, deviceLabels)\n\t}\n\treturn nil\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b6ebc6a2805fca2c28c4dcf80d444dc679be9c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
