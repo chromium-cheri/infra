@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8029305c_83be4432",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-24T01:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfc62369_a008357a",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 22
+      },
+      "revId": "0798974ee3d523ab417d6084d0a5a8362c880e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff9b3391_f66590a4",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8862af6_cef8b0fa",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-24T01:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff9b3391_f66590a4",
+      "range": {
+        "startLine": 298,
+        "startChar": 4,
+        "endLine": 298,
+        "endChar": 93
+      },
+      "revId": "0798974ee3d523ab417d6084d0a5a8362c880e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "779d2f6a_3cc5330b",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-01-24T01:50:19Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 4
+      },
+      "revId": "0798974ee3d523ab417d6084d0a5a8362c880e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0447c72f_0d7b274a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-24T01:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "779d2f6a_3cc5330b",
       "range": {
         "startLine": 304,
         "startChar": 0,
@@ -144,6 +216,30 @@
           ]
         }
       ],
+      "revId": "0798974ee3d523ab417d6084d0a5a8362c880e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ccd039_ff676274",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-24T01:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f05c9b4_8ef5ba26",
+      "range": {
+        "startLine": 1130,
+        "startChar": 5,
+        "endLine": 1130,
+        "endChar": 28
+      },
       "revId": "0798974ee3d523ab417d6084d0a5a8362c880e0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
