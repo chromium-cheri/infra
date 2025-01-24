@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771df7d5_8efd5c25",
+        "filename": "go/src/infra/build/gong/gn/parse/parser_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-24T06:57:26Z",
+      "side": 1,
+      "message": "wondering why it needs Args for this case?\ntoken \"foo\" is already specified in Function?",
+      "revId": "151c3ab6a680ea4752fe5e82c5da6e6ffb6cb2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
