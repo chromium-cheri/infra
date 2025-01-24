@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e057b619_f3719538",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-01-24T06:25:04Z",
+      "side": 1,
+      "message": "I asked Gemini to polish the description as some statements aren\u0027t so clear what those mean for me.\nAnd the following seems more clear description?\n```\nsiso: Fix incremental build for MSVC in Siso native\n\nSiso native\u0027s incremental build optimization skips the GetActionResult RPC call if the action recorded in .siso_fs_state and its outputs match the current state. This avoids unnecessary updates.\n\nHowever, when using deps\u003dmsvc, Siso parses the stdout of actions to extract dependencies. This optimization causes the stdout to be empty for unchanged C++ source files (*.cc), resulting in a dependency count of 1, even when actual dependencies exist. Consequently, incremental builds fail to rebuild when dependencies are updated.\n\nResolution: For deps\u003dmsvc, the GetActionResult RPC call will no longer be skipped to ensure stdout/stderr are fetched, allowing for accurate dependency parsing and correct incremental builds.\n```",
+      "revId": "e5d7c40bc862c3a3f3726d00fafb78cdac2d6b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
