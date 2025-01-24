@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ea1d84_637311b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-24T06:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b265cc2_b608034d",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "e08be756f373e994720c42daa98d0571b2ad09e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f625c0c_61b765e8",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "e08be756f373e994720c42daa98d0571b2ad09e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aec39a2_270d6ca4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-24T06:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f625c0c_61b765e8",
+      "range": {
+        "startLine": 614,
+        "startChar": 5,
+        "endLine": 614,
+        "endChar": 9
+      },
       "revId": "e08be756f373e994720c42daa98d0571b2ad09e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
