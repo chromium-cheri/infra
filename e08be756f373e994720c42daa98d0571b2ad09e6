@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b265cc2_b608034d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-01-24T06:31:05Z",
+      "side": 1,
+      "message": "siso?",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "e08be756f373e994720c42daa98d0571b2ad09e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f625c0c_61b765e8",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-01-24T06:31:05Z",
+      "side": 1,
+      "message": "This could be inlined?",
+      "range": {
+        "startLine": 614,
+        "startChar": 5,
+        "endLine": 614,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "924aa579_ad12dd09",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+              "range": {
+                "startLine": 613,
+                "startChar": 0,
+                "endLine": 615,
+                "endChar": 0
+              },
+              "replacement": "\t\tif d.rDeps[i] \u003d\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e08be756f373e994720c42daa98d0571b2ad09e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
