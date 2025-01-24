@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50950706_a791b884",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-24T21:06:05Z",
+      "side": 1,
+      "message": "There\u0027s at least http://shortn/_FKsWy2WcTP that uses Go JSON encoder to encode protobuf messages, which results in field masks being represented by dicts, not strings, as required by JSONPB standard.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "2beab7c2277419b87d5c0f4d40671c42e71c745c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
