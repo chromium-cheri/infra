@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ffd097_25ff2327",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-01-24T07:38:35Z",
+      "side": 1,
+      "message": "This is a difficult issue to detect... Can we have a test for this?",
+      "revId": "250e61b595d4f46eeff5901d3218bb2eaecf575b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf7801f_79564ac9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-01-24T07:38:35Z",
+      "side": 1,
+      "message": "This is a difficult issue to detect... Can we have a regression test for this?",
+      "revId": "250e61b595d4f46eeff5901d3218bb2eaecf575b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
