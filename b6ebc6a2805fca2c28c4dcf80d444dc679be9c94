@@ -66,6 +66,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e56ee1_85838c5d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-24T20:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ab81fcc_2283e99b",
+      "revId": "b6ebc6a2805fca2c28c4dcf80d444dc679be9c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8310496b_ea00f38a",
@@ -103,6 +121,30 @@
           ]
         }
       ],
+      "revId": "b6ebc6a2805fca2c28c4dcf80d444dc679be9c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc393e2b_3172926c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-24T20:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8310496b_ea00f38a",
+      "range": {
+        "startLine": 316,
+        "startChar": 1,
+        "endLine": 324,
+        "endChar": 136
+      },
       "revId": "b6ebc6a2805fca2c28c4dcf80d444dc679be9c94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -164,6 +206,30 @@
           ]
         }
       ],
+      "revId": "b6ebc6a2805fca2c28c4dcf80d444dc679be9c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22dd1b0a_11a36108",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-24T20:24:57Z",
+      "side": 1,
+      "message": "Done. I added `updateChromeOSDeviceLabels()` under `app/controller/dut.go`",
+      "parentUuid": "a6f9904b_fd690036",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 3
+      },
       "revId": "b6ebc6a2805fca2c28c4dcf80d444dc679be9c94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
