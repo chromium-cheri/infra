@@ -1,0 +1,134 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfc62369_a008357a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-01-24T01:50:19Z",
+      "side": 1,
+      "message": "Add comment for what RecoveryConfig is used for?",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 22
+      },
+      "revId": "0798974ee3d523ab417d6084d0a5a8362c880e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff9b3391_f66590a4",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-01-24T01:50:19Z",
+      "side": 1,
+      "message": "these comments need to say something about:\npower blabla, used to determine if to repair XXX, sth like this. Same for other comments.",
+      "range": {
+        "startLine": 298,
+        "startChar": 4,
+        "endLine": 298,
+        "endChar": 93
+      },
+      "revId": "0798974ee3d523ab417d6084d0a5a8362c880e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779d2f6a_3cc5330b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-01-24T01:50:19Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 4
+      },
+      "revId": "0798974ee3d523ab417d6084d0a5a8362c880e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f05c9b4_8ef5ba26",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-01-24T01:50:19Z",
+      "side": 1,
+      "message": "RecoveryConfig",
+      "range": {
+        "startLine": 1130,
+        "startChar": 5,
+        "endLine": 1130,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "feb88ec5_a5584f04",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 1108,
+                "startChar": 0,
+                "endLine": 1109,
+                "endChar": 0
+              },
+              "replacement": "\trecoveryConfig :\u003d createRecoveryConfig(devConfig)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 1118,
+                "startChar": 0,
+                "endLine": 1119,
+                "endChar": 0
+              },
+              "replacement": "\t\tRecoveryConfig:                    recoveryConfig,\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 1130,
+                "startChar": 0,
+                "endLine": 1131,
+                "endChar": 0
+              },
+              "replacement": "func createRecoveryConfig(devConfig *deviceconfig.Config) *ufspb.RecoveryConfig {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0798974ee3d523ab417d6084d0a5a8362c880e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
