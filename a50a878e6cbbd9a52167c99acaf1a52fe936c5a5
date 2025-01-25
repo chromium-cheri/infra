@@ -1,0 +1,69 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e33f654e_6ff1f954",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-25T05:10:33Z",
+      "side": 1,
+      "message": "Actually, I just realized that you\u0027ll need to handle Scheduling unit label update here as well if applicable, e.g. changes of a DUT that in a SU may cause a label change on SU. But feel free to do that in a different CL if you prefer.",
+      "fixSuggestions": [
+        {
+          "fixId": "5aa3242a_35aa7922",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "\t\t_, deviceLabels, err :\u003d updateChromeOSDeviceLabels(ctx, machinelse, machine, nil, false)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 352,
+                "startChar": 0,
+                "endLine": 353,
+                "endChar": 0
+              },
+              "replacement": "\t\toldDeviceLabels, deviceLabels, err :\u003d updateChromeOSDeviceLabels(ctx, machinelse, machine, mask, true)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 1472,
+                "startChar": 0,
+                "endLine": 1473,
+                "endChar": 0
+              },
+              "replacement": "func updateChromeOSDeviceLabels(ctx context.Context, lse *ufspb.MachineLSE, machine *ufspb.Machine, mask *field_mask.FieldMask, update bool) (oldDeviceLabels *ufspb.DeviceLabels, newDeviceLabels *ufspb.DeviceLabels, err error) {\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 1482,
+                "startChar": 0,
+                "endLine": 1483,
+                "endChar": 0
+              },
+              "replacement": "\t\tnewDeviceLabels, err \u003d getChromeOSDeviceLabelsWithLSEAndMachine(ctx, lse, machine, mask)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a50a878e6cbbd9a52167c99acaf1a52fe936c5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
