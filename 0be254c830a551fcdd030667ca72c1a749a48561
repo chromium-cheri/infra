@@ -39,6 +39,30 @@
       },
       "revId": "0be254c830a551fcdd030667ca72c1a749a48561",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c446428d_2bfb6690",
+        "filename": "go/src/infra/cros/cmd/common_lib/tools/step/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-27T22:01:10Z",
+      "side": 1,
+      "message": "Ahh ok my bad totally forgot about these. There was a function that already exists so I swapped that in.",
+      "parentUuid": "61d55104_bc77b784",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "0be254c830a551fcdd030667ca72c1a749a48561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
