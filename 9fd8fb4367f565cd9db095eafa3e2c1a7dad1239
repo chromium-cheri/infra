@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba131335_a2937eb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-01-27T23:55:38Z",
+      "side": 1,
+      "message": "This can help during transition for new fields/migration. Though from previous discussions, luci test is leaning to have failures fail loudly instead.\n\nIf this is added, do we have a way to monitor the discarded fields in case something is missed out? Since otherwise it\u0027d likely take longer to be discovered vs the current approach.",
+      "revId": "9fd8fb4367f565cd9db095eafa3e2c1a7dad1239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
