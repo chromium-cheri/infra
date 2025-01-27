@@ -31,6 +31,10 @@ const (
 	// Test result JSON file with a subset of common information.
 	simpleTestResultFile = "test_data/cros_test_result/simple_test_result.json"
 
+	// Test result JSON file with a subset of common information and an unkown
+	// field.
+	simpleTestResultFileWithUnknownField = "test_data/cros_test_result/unknown_field.json"
+
 	// Test result JSON file with full information.
 	fullTestResultFile = "test_data/cros_test_result/full_test_result.json"
 
@@ -162,10 +166,20 @@ func TestCrosTestResultConversions(t *testing.T) {
 	}
 
 	ftt.Run(`From JSON works`, t, func(t *ftt.Test) {
-		results := &CrosTestResult{}
-		err := results.ConvertFromJSON(strings.NewReader(testResultsJSON))
-		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, results.TestResult, should.Match(testResult))
+		t.Run("Basic", func(t *ftt.Test) {
+			results := &CrosTestResult{}
+			err := results.ConvertFromJSON(strings.NewReader(testResultsJSON))
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, results.TestResult, should.Match(testResult))
+		})
+
+		t.Run(`Ignore the unknown field`, func(t *ftt.Test) {
+			testResultsJSON := ReadJSONFileToString(simpleTestResultFileWithUnknownField)
+			results := &CrosTestResult{}
+			err := results.ConvertFromJSON(strings.NewReader(testResultsJSON))
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, results.TestResult, should.Match(testResult))
+		})
 	})
 
 	ftt.Run(`ToProtos works`, t, func(t *ftt.Test) {
@@ -812,3 +826,5 @@ func TestPopulateProperties(t *testing.T) {
 		})
 	}
 }
+
+// Generate unit tests for ConvertFromJSON function.
