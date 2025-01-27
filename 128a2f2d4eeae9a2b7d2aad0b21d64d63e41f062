@@ -34,6 +34,24 @@
       "parentUuid": "da0018c7_9520d3f8",
       "revId": "128a2f2d4eeae9a2b7d2aad0b21d64d63e41f062",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81df7555_7254af51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115907
+      },
+      "writtenOn": "2025-01-27T23:33:31Z",
+      "side": 1,
+      "message": "(resolving only so I can land this CL)\n(also, Review-Enforcement seems broken as it doesn\u0027t recognize my upload as a vote from a googler)",
+      "parentUuid": "8ff0f0dd_967e414e",
+      "revId": "128a2f2d4eeae9a2b7d2aad0b21d64d63e41f062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
