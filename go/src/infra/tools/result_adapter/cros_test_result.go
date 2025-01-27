@@ -45,7 +45,11 @@ func (r *CrosTestResult) ConvertFromJSON(reader io.Reader) error {
 	if err := json.NewDecoder(reader).Decode(&rawMessage); err != nil {
 		return err
 	}
-	if err := protojson.Unmarshal(rawMessage, r.TestResult); err != nil {
+
+	unmarshalOpts := protojson.UnmarshalOptions{
+		DiscardUnknown: true,
+	}
+	if err := unmarshalOpts.Unmarshal(rawMessage, r.TestResult); err != nil {
 		return err
 	}
 	return nil
