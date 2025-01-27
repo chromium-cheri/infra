@@ -16,6 +16,24 @@
       "message": "wondering why it needs Args for this case?\ntoken \"foo\" is already specified in Function?",
       "revId": "151c3ab6a680ea4752fe5e82c5da6e6ffb6cb2dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c82303_55cffcde",
+        "filename": "go/src/infra/build/gong/gn/parse/parser_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-27T05:59:44Z",
+      "side": 1,
+      "message": "Hmm, yeah seems unnecessary upon quick look at usages of FunctionCallNode::args() in GN\n\nFor now added a TODO in https://chromium-review.googlesource.com/c/infra/infra/+/6186526/11/go/src/infra/build/gong/gn/parse/parser.go to consider removing",
+      "parentUuid": "771df7d5_8efd5c25",
+      "revId": "151c3ab6a680ea4752fe5e82c5da6e6ffb6cb2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
