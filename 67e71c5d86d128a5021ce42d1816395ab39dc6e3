@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49172ab0_7aeaee97",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/filter_execution_cmd_testing_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-27T21:29:03Z",
+      "side": 0,
+      "message": "Added back in but comment out to appease the linter.",
+      "parentUuid": "a092cfb0_8e1a7674",
+      "range": {
+        "startLine": 5,
+        "startChar": 9,
+        "endLine": 5,
+        "endChar": 68
+      },
+      "revId": "67e71c5d86d128a5021ce42d1816395ab39dc6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54fe67c7_51a627c1",
@@ -85,6 +109,30 @@
       "side": 0,
       "message": "Similar to the comment above, the return of this function never actually had it\u0027s return checked. This is more or less a noop.",
       "parentUuid": "54fe67c7_51a627c1",
+      "range": {
+        "startLine": 1054,
+        "startChar": 1,
+        "endLine": 1054,
+        "endChar": 11
+      },
+      "revId": "67e71c5d86d128a5021ce42d1816395ab39dc6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ecfe57_15c8223d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-27T21:29:03Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "e2beda65_1131d757",
       "range": {
         "startLine": 1054,
         "startChar": 1,

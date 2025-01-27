@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89061f2_f8cb5f74",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/prepare_filter_containers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-27T21:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b82d9bb_fbcfb3e1",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 2
+      },
+      "revId": "5f832dcc06c5a7b37a62f0f0eaddd8fdc62adede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b221de8c_8b6989c5",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b836875a_baace12a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-27T21:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50abf583_e6060afb",
+      "range": {
+        "startLine": 806,
+        "startChar": 0,
+        "endLine": 807,
+        "endChar": 9
+      },
+      "revId": "5f832dcc06c5a7b37a62f0f0eaddd8fdc62adede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efc5a8dc_5a4ab30e",
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "efc5a8dc_5a4ab30e",
+      "range": {
+        "startLine": 392,
+        "startChar": 4,
+        "endLine": 394,
+        "endChar": 11
+      },
+      "revId": "5f832dcc06c5a7b37a62f0f0eaddd8fdc62adede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d4351f6_5620ec46",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/summarize_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-27T21:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28f6a336_ba8f0878",
       "range": {
         "startLine": 392,
         "startChar": 4,
