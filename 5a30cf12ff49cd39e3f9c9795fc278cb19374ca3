@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb83b1c_6c526ba3",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_deps_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-27T07:02:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bdcc4b0_1256522d",
+      "range": {
+        "startLine": 67,
+        "startChar": 31,
+        "endLine": 67,
+        "endChar": 38
+      },
+      "revId": "5a30cf12ff49cd39e3f9c9795fc278cb19374ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d578e76_8f726966",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "5a30cf12ff49cd39e3f9c9795fc278cb19374ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a159a57_660e800d",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_Deps_Incremental/tools/depfile.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-27T07:02:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d578e76_8f726966",
+      "range": {
+        "startLine": 17,
+        "startChar": 71,
+        "endLine": 17,
+        "endChar": 72
+      },
       "revId": "5a30cf12ff49cd39e3f9c9795fc278cb19374ca3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
