@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bdcc4b0_1256522d",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_deps_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-01-27T06:46:05Z",
+      "side": 1,
+      "message": "nit: Is it better to define a new variable for depslog file case? e.g. depslogDeps",
+      "range": {
+        "startLine": 67,
+        "startChar": 31,
+        "endLine": 67,
+        "endChar": 38
+      },
+      "revId": "5a30cf12ff49cd39e3f9c9795fc278cb19374ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
