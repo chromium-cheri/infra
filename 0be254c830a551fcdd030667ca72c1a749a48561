@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fddc994c_5b193124",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-27T21:48:03Z",
+      "side": 1,
+      "message": "some led tests would be nice to make sure nothing is broken (syncing offline)",
+      "revId": "0be254c830a551fcdd030667ca72c1a749a48561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d55104_bc77b784",
+        "filename": "go/src/infra/cros/cmd/common_lib/tools/step/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-27T21:48:03Z",
+      "side": 1,
+      "message": "sorry, should have mentioned before. We already do have this kind of helper function: http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/common_lib/common/logging.go?l\u003d45\n\nsee if one of them can be reused for this purpose. if not, add new function in the same place following similar func signature",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "0be254c830a551fcdd030667ca72c1a749a48561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
