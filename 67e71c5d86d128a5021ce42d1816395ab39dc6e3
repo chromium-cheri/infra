@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee6b946_08aef405",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/filter_execution_cmd_testing_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-27T20:55:54Z",
+      "side": 0,
+      "message": "is this file causing problem in lints?\n\nthis is place to make 3D testing easier with leds.",
+      "range": {
+        "startLine": 5,
+        "startChar": 9,
+        "endLine": 5,
+        "endChar": 68
+      },
+      "revId": "67e71c5d86d128a5021ce42d1816395ab39dc6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54fe67c7_51a627c1",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-27T20:55:54Z",
+      "side": 0,
+      "message": "this is going to break a lot of flow\n\nthis returns err coz execution should not move forward the step + subsequent parents steps should fail",
+      "range": {
+        "startLine": 1054,
+        "startChar": 1,
+        "endLine": 1054,
+        "endChar": 11
+      },
+      "revId": "67e71c5d86d128a5021ce42d1816395ab39dc6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
