@@ -63,6 +63,30 @@
       },
       "revId": "3517f7f6f3b246cbc42fc74dcb62ebd67c16cf13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39097061_527885f0",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_generic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-27T20:13:58Z",
+      "side": 1,
+      "message": "I meant if the env var is of format X\u003dY, do we even need to check if this is a valid env var?\n\nI was suggesting doing:\nif len(strings.Split(env, \"\u003d\")) \u003d\u003d 2 {\n\t\t\tenvs \u003d append(envs, env)\n\t\t}\nelse {\n// Check if environment variable exists.\n\t\tenvValue :\u003d os.Getenv(env)\n\t\tif envValue !\u003d \"\" {\n\t\t\tenvs \u003d append(envs, env)\n\t\t}\n}",
+      "parentUuid": "773d8b1e_423b19ab",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "revId": "3517f7f6f3b246cbc42fc74dcb62ebd67c16cf13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
