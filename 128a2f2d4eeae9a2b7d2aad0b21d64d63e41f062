@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0018c7_9520d3f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115907
+      },
+      "writtenOn": "2025-01-27T20:31:19Z",
+      "side": 1,
+      "message": "Relatedly, I\u0027m also getting this error message when trying to use new protobuf:\n\n```\nThe conflict is caused by:\n    The user requested protobuf\u003d\u003d5.29.3\n    google-api-core 2.24.0 depends on protobuf!\u003d3.20.0, !\u003d3.20.1, !\u003d4.21.0, !\u003d4.21.1, !\u003d4.21.2, !\u003d4.21.3, !\u003d4.21.4, !\u003d4.21.5, \u003c6.0.0.dev0 and \u003e\u003d3.19.5\n```\n\nIt seems like the requested protobuf does fit in the specified range though? Any thoughts?",
+      "revId": "128a2f2d4eeae9a2b7d2aad0b21d64d63e41f062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
