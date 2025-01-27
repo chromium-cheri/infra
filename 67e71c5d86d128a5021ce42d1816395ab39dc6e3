@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a092cfb0_8e1a7674",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/filter_execution_cmd_testing_helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-27T21:05:52Z",
+      "side": 0,
+      "message": "These commands were unused so I removed them. Is there a way that we can have these used so the linter doesn\u0027t throw errors? If not then I can just leave them unused or commented out.",
+      "parentUuid": "2ee6b946_08aef405",
+      "range": {
+        "startLine": 5,
+        "startChar": 9,
+        "endLine": 5,
+        "endChar": 68
+      },
+      "revId": "67e71c5d86d128a5021ce42d1816395ab39dc6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54fe67c7_51a627c1",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-27T20:55:54Z",
       "side": 0,
       "message": "this is going to break a lot of flow\n\nthis returns err coz execution should not move forward the step + subsequent parents steps should fail",
+      "range": {
+        "startLine": 1054,
+        "startChar": 1,
+        "endLine": 1054,
+        "endChar": 11
+      },
+      "revId": "67e71c5d86d128a5021ce42d1816395ab39dc6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2beda65_1131d757",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-27T21:05:52Z",
+      "side": 0,
+      "message": "Similar to the comment above, the return of this function never actually had it\u0027s return checked. This is more or less a noop.",
+      "parentUuid": "54fe67c7_51a627c1",
       "range": {
         "startLine": 1054,
         "startChar": 1,
