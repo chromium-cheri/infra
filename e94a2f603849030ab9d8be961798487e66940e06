@@ -46,6 +46,30 @@
       },
       "revId": "e94a2f603849030ab9d8be961798487e66940e06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6104ce87_c2c44b97",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-01-28T04:01:59Z",
+      "side": 0,
+      "message": "cc ukai@google.com \nany thoughts?",
+      "parentUuid": "ab5ea1af_d62e2d4f",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "e94a2f603849030ab9d8be961798487e66940e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
