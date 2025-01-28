@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71435bac_faaf50df",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1529142
+      },
+      "writtenOn": "2025-01-28T22:57:35Z",
+      "side": 1,
+      "message": "Can we expand DOCKER_CERT_PATH here, or should it be secret?",
+      "fixSuggestions": [
+        {
+          "fixId": "bfb05e8b_5c821a5a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/docker/docker.go",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Debugf(ctx, \"Create client with DOCKER_CERT_PATH\u003d%q\", path)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a07f47dabd77ceee787d934b288b8e7dfaa13a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
