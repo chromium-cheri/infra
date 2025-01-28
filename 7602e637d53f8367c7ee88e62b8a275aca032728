@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f84161_1334a62b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-01-28T00:24:42Z",
+      "side": 1,
+      "message": "AL bot params rejected:\nhttp://ci.chromium.org/b/8724543656476575473/infra\nhttps://ci.chromium.org/b/8724543667004719793\n\nCros:\nhttps://ci.chromium.org/b/8724543677273475217\n\nAL passing:\nhttps://ci.chromium.org/b/8724543683210121985",
+      "revId": "7602e637d53f8367c7ee88e62b8a275aca032728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
