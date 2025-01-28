@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "311c4724_2f4ee78c",
+        "filename": "go/src/infra/build/gong/gn/parse/dump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-28T06:55:22Z",
+      "side": 1,
+      "message": "export parseNodeDump, \nor need to export RenderDumpAsText?",
+      "revId": "ad4481929925e04bd188656afef51e5c1f07958c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3917c7_c909fd43",
+        "filename": "go/src/infra/build/gong/gn/parse/dump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-28T06:55:22Z",
+      "side": 1,
+      "message": "better to take io.Writer rather than using strings.Builder and return string?",
+      "revId": "ad4481929925e04bd188656afef51e5c1f07958c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc0b00b_a740eb9c",
+        "filename": "go/src/infra/build/gong/gn/parse/dump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-28T06:55:22Z",
+      "side": 1,
+      "message": "fmt.Sprintf(\u0026sb, \"(%s)\"",
+      "revId": "ad4481929925e04bd188656afef51e5c1f07958c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c73809_1effb37a",
+        "filename": "go/src/infra/build/gong/gn/parse/dump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-28T06:55:22Z",
+      "side": 1,
+      "message": "export parseNodeDump if it uses in exported API?",
+      "revId": "ad4481929925e04bd188656afef51e5c1f07958c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb291f1_e4de494d",
+        "filename": "go/src/infra/build/gong/subcmd/format/format.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-28T06:55:22Z",
+      "side": 1,
+      "message": "handle h.format \u003d\u003d \"text\" before json marshal?",
+      "revId": "ad4481929925e04bd188656afef51e5c1f07958c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
