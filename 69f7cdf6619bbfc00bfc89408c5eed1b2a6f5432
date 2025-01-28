@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76bbc8ed_308dcfb2",
+        "filename": "infra/tools/dockerbuild/build_platform.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1538487
+      },
+      "writtenOn": "2025-01-28T13:44:10Z",
+      "side": 1,
+      "message": "Wouldn\u0027t reversing the order be more appropriate? Otherwise, it will result in \"pandas-2.2.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\" instead of \"pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\".",
+      "fixSuggestions": [
+        {
+          "fixId": "be19cd96_28562206",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "infra/tools/dockerbuild/build_platform.py",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "            wheel_plat\u003d(\u0027manylinux_2_17_x86_64\u0027, \u0027manylinux2014_x86_64\u0027),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "69f7cdf6619bbfc00bfc89408c5eed1b2a6f5432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
