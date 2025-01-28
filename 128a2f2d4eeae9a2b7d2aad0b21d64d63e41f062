@@ -52,6 +52,24 @@
       "parentUuid": "8ff0f0dd_967e414e",
       "revId": "128a2f2d4eeae9a2b7d2aad0b21d64d63e41f062",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4232abf3_0838ce2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115907
+      },
+      "writtenOn": "2025-01-28T01:23:47Z",
+      "side": 1,
+      "message": "I think I understand this now. I didn\u0027t share the full error message. I got one step farther and now the error message is this:\n\n```\nThe conflict is caused by:\n    The user requested protobuf\u003d\u003d5.29.3\n    google-api-core 2.24.0 depends on protobuf!\u003d3.20.0, !\u003d3.20.1, !\u003d4.21.0, !\u003d4.21.1, !\u003d4.21.2, !\u003d4.21.3, !\u003d4.21.4, !\u003d4.21.5, \u003c6.0.0.dev0 and \u003e\u003d3.19.5\n    google-cloud-bigquery-storage 2.27.0 depends on protobuf!\u003d3.20.0, !\u003d3.20.1, !\u003d4.21.0, !\u003d4.21.1, !\u003d4.21.2, !\u003d4.21.3, !\u003d4.21.4, !\u003d4.21.5, \u003c6.0.0dev and \u003e\u003d3.20.2\n    googleapis-common-protos 1.61.0 depends on protobuf!\u003d3.20.0, !\u003d3.20.1, !\u003d4.21.1, !\u003d4.21.2, !\u003d4.21.3, !\u003d4.21.4, !\u003d4.21.5, \u003c5.0.0.dev0 and \u003e\u003d3.19.5\n```\n\nHolistically, this makes sense. The first three lines all work with each other, but the 4th line creates an irreconcilable conflict. Unfortunately, the way this seems to be working means I can only very slowly and incrementally discover the wheels that require updating. Not sure if there\u0027s a better way to do it.",
+      "parentUuid": "81df7555_7254af51",
+      "revId": "128a2f2d4eeae9a2b7d2aad0b21d64d63e41f062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
