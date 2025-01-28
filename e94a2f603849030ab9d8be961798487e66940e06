@@ -22,6 +22,30 @@
       },
       "revId": "e94a2f603849030ab9d8be961798487e66940e06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5ea1af_d62e2d4f",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-28T03:55:04Z",
+      "side": 0,
+      "message": "It appears *very* intentional. If you look at Cache.digest it does the same thing.\n\nMy best guess is that calculating the digest is considered heavy work and so it takes a whole core. Seems a little wierd though - I\u0027d assume it\u0027s computationally cheap and just io-intensive, so I\u0027d guess removing the semaphore would give a performance uplift?",
+      "parentUuid": "a1eaf8df_0c5aefca",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "e94a2f603849030ab9d8be961798487e66940e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -69,6 +69,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ea98a2_b5f98006",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-28T03:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa0eaf95_c2284c91",
+      "range": {
+        "startLine": 1178,
+        "startChar": 0,
+        "endLine": 1185,
+        "endChar": 0
+      },
+      "revId": "0e49bf261b436afb54eb0cf92f1432bd9cabb764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73147311_1e425825",
@@ -123,6 +147,24 @@
       "side": 1,
       "message": "follow up: https://crrev.com/c/6096566",
       "parentUuid": "d7a8cc3f_3dbdf38e",
+      "revId": "0e49bf261b436afb54eb0cf92f1432bd9cabb764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e907a862_7331f1bc",
+        "filename": "go/src/infra/build/siso/build/siso",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-01-28T03:55:04Z",
+      "side": 1,
+      "message": "Thanks for that!",
+      "parentUuid": "f0b1d061_1c6cfe80",
       "revId": "0e49bf261b436afb54eb0cf92f1432bd9cabb764",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
