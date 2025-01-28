@@ -44,6 +44,14 @@ func (b *Builder) execLocal(ctx context.Context, step *Step) error {
 	}
 	phase := stepLocalRun
 	enableTrace := experiments.Enabled("file-access-trace", "enable file-access-trace")
+	// check impure explicitly set in config,
+	// rather than step.cmd.Pure.
+	// step.cmd.Pure may be false when config is not set
+	// for the step too, but we want to disable
+	// file-access-trace only for the step with impure=true.
+	// http://b/261655377 errorprone_plugin_tests: too slow under strace?
+	pure := step.def.Binding("impure") != "true" && step.cmd.Pure
+
 	switch {
 	// TODO(b/273407069): native integration instead of spwaning gomacc/rewrapper?
 	case step.def.Binding("use_remote_exec_wrapper") != "":
@@ -52,14 +60,7 @@ func (b *Builder) execLocal(ctx context.Context, step *Step) error {
 		phase = stepREWrapperRun
 		sema = b.rewrapSema
 	case localexec.TraceEnabled(ctx):
-		// check impure explicitly set in config,
-		// rather than step.cmd.Pure.
-		// step.cmd.Pure may be false when config is not set
-		// for the step too, but we want to disable
-		// file-access-trace only for the step with impure=true.
-		// http://b/261655377 errorprone_plugin_tests: too slow under strace?
-		impure := step.def.Binding("impure") == "true"
-		if !impure && enableTrace {
+		if pure && enableTrace {
 			step.cmd.FileTrace = &execute.FileTrace{}
 		}
 	case enableTrace:
@@ -85,14 +86,34 @@ func (b *Builder) execLocal(ctx context.Context, step *Step) error {
 		if step.metrics.ActionStartTime == 0 {
 			step.metrics.ActionStartTime = IntervalMetric(started.Sub(b.start))
 		}
-		err := b.localExec.Run(ctx, step.cmd)
+
+		var result *rpb.ActionResult
+		cached := false
+		if pure {
+			err := b.cache.GetActionResult(ctx, step.cmd)
+			if err == nil {
+				result, cached = step.cmd.ActionResult()
+			} else if !isNotExist(err) {
+				clog.Warningf(ctx, "Unable to read from action cache: %v", err)
+			}
+		}
+
+		if !cached {
+			err = b.localExec.Run(ctx, step.cmd)
+			result, cached = step.cmd.ActionResult()
+			if err != nil && validateRemoteActionResult(result) {
+				if err := b.cache.SetActionResult(ctx, step.cmd, result); err != nil {
+					clog.Warningf(ctx, "Unable to write to action cache: %v", err)
+				}
+			}
+		}
+
 		dur = time.Since(started)
 		step.setPhase(stepOutput)
 		if step.cmd.Console {
 			b.progress.finishConsoleCmd()
 		}
 		step.metrics.IsLocal = true
-		result, cached := step.cmd.ActionResult()
 		if cached {
 			step.metrics.Cached = true
 		}
