@@ -29,6 +29,8 @@ import (
 	"infra/build/siso/sync/semaphore"
 	"infra/build/siso/toolsupport/straceutil"
 	"infra/build/siso/ui"
+	"google.golang.org/grpc/status"
+	"google.golang.org/grpc/codes"
 )
 
 // TODO(b/270886586): Compare local execution with/without local execution server.
@@ -40,17 +42,42 @@ const WorkerName = "local"
 type LocalExec struct{}
 
 // Run runs cmd with DefaultExec.
-func Run(ctx context.Context, cmd *execute.Cmd) error {
-	return LocalExec{}.Run(ctx, cmd)
+func Run(ctx context.Context, cmd *execute.Cmd, cache Cache) error {
+	return LocalExec{}.Run(ctx, cmd, cache)
+}
+
+type Cache interface {
+	GetActionResult(ctx context.Context, cmd *execute.Cmd) error
+	SetActionResult(ctx context.Context, cmd *execute.Cmd) error
 }
 
 // Run runs a cmd.
-func (LocalExec) Run(ctx context.Context, cmd *execute.Cmd) (err error) {
-	res, err := run(ctx, cmd)
-	if err != nil {
-		return err
+func (LocalExec) Run(ctx context.Context, cmd *execute.Cmd, cache Cache) (err error) {
+	var res *rpb.ActionResult
+	cached := false
+	if cmd.Pure {
+		err = cache.GetActionResult(ctx, cmd)
+		if err == nil {
+			res, _ = cmd.ActionResult()
+			cached = true
+		} else if !errors.Is(err, fs.ErrNotExist) && status.Code(err) != codes.NotFound {
+			clog.Warningf(ctx, "Unable to read from action cache: %v", err)
+		}
 	}
-	cmd.SetActionResult(res, false)
+
+	if !cached {
+		res, err = run(ctx, cmd)
+		if err != nil {
+			return err
+		}
+	}
+
+	cmd.SetActionResult(res, cached)
+	if cmd.Pure && !cached {
+		if err := cache.SetActionResult(ctx, cmd); err != nil {
+			clog.Warningf(ctx, "Unable to write to action cache: %v", err)
+		}
+	}
 
 	clog.Infof(ctx, "exit=%d stdout=%d stderr=%d metadata=%s", res.ExitCode, len(res.StdoutRaw), len(res.StderrRaw), res.ExecutionMetadata)
 
@@ -60,7 +87,6 @@ func (LocalExec) Run(ctx context.Context, cmd *execute.Cmd) (err error) {
 	if cmd.HashFS == nil {
 		return nil
 	}
-	// TODO(b/254158307): calculate action digest if cmd is pure?
 	now := time.Now()
 	return cmd.RecordOutputsFromLocal(ctx, now)
 }

@@ -44,6 +44,14 @@ func (b *Builder) execLocal(ctx context.Context, step *Step) error {
 	}
 	phase := stepLocalRun
 	enableTrace := experiments.Enabled("file-access-trace", "enable file-access-trace")
+	// check impure explicitly set in config,
+	// rather than step.cmd.Pure.
+	// step.cmd.Pure may be false when config is not set
+	// for the step too, but we want to disable
+	// file-access-trace only for the step with impure=true.
+	// http://b/261655377 errorprone_plugin_tests: too slow under strace?
+	impure := step.def.Binding("impure") == "true" || !step.cmd.Pure
+
 	switch {
 	// TODO(b/273407069): native integration instead of spwaning gomacc/rewrapper?
 	case step.def.Binding("use_remote_exec_wrapper") != "":
@@ -52,13 +60,6 @@ func (b *Builder) execLocal(ctx context.Context, step *Step) error {
 		phase = stepREWrapperRun
 		sema = b.rewrapSema
 	case localexec.TraceEnabled(ctx):
-		// check impure explicitly set in config,
-		// rather than step.cmd.Pure.
-		// step.cmd.Pure may be false when config is not set
-		// for the step too, but we want to disable
-		// file-access-trace only for the step with impure=true.
-		// http://b/261655377 errorprone_plugin_tests: too slow under strace?
-		impure := step.def.Binding("impure") == "true"
 		if !impure && enableTrace {
 			step.cmd.FileTrace = &execute.FileTrace{}
 		}
@@ -85,7 +86,7 @@ func (b *Builder) execLocal(ctx context.Context, step *Step) error {
 		if step.metrics.ActionStartTime == 0 {
 			step.metrics.ActionStartTime = IntervalMetric(started.Sub(b.start))
 		}
-		err := b.localExec.Run(ctx, step.cmd)
+		err := b.localExec.Run(ctx, step.cmd, b.cache)
 		dur = time.Since(started)
 		step.setPhase(stepOutput)
 		if step.cmd.Console {
