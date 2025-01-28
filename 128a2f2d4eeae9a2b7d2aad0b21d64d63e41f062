@@ -70,6 +70,24 @@
       "parentUuid": "81df7555_7254af51",
       "revId": "128a2f2d4eeae9a2b7d2aad0b21d64d63e41f062",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27181272_7aea263e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-01-28T03:16:06Z",
+      "side": 1,
+      "message": "I don\u0027t know if python has any better way to check the dependencies.\n\nBTW for 2 googler Review-Enforcement, that one will recognize the cred used during git cl upload (set `depot-tools.useNewAuthStack 1` and use gcert) if that\u0027s the problem :(",
+      "parentUuid": "4232abf3_0838ce2c",
+      "revId": "128a2f2d4eeae9a2b7d2aad0b21d64d63e41f062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
