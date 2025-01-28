@@ -31,6 +31,7 @@ var (
 		common.CrosDut,
 		common.CrosProvision,
 		common.ServoNexus,
+		common.CrosPassport,
 	}
 )
 
@@ -84,13 +85,15 @@ func (builder *DynamicTrv2FromCft) tryAppendTestTask(dynamic *DynamicTrv2Builder
 	}
 
 	testKey := common.CrosTest
+	isPasitRun := common.IsPasitRun(builder.Cft.GetTestSuites()...)
 	isCqRun := common.IsCqRun(builder.Cft.GetTestSuites())
 	platform := common.GetBotProvider()
 	if isCqRun && platform == common.BotProviderGce {
 		testKey = common.CrosTestCqLight
 	}
+
 	dynamic.OrderedTaskBuilders = append(dynamic.OrderedTaskBuilders,
-		DefaultDynamicTestTaskWrapper(testKey))
+		DefaultDynamicTestTaskWrapper(testKey, isPasitRun))
 }
 
 // tryAppendPostProcessTask enforces the SkipPostProcess field and attempts
@@ -564,6 +567,11 @@ func PatchContainerMetadata(ctx context.Context, metadata *buildapi.ContainerMet
 			common.AddTestServiceContainerToImages(containers, "cros-fw-provision", common.DefaultCrosFwProvisionSha)
 		}
 
+		if buildNumber < 135 {
+			// Older releases will not include cros-passport.
+			common.AddTestServiceContainerToImages(containers, common.CrosPassport, common.DefaultCrosPassportSha)
+		}
+
 		for _, firestoreDocName := range PullFromFirestore {
 			containerInfo, err := common.FetchContainerInfoFromFirestore(ctx, firestoreDBName, creds, envVersion, firestoreDocName)
 			common.LogWarningIfErr(ctx, err)
@@ -696,52 +704,65 @@ func AppendProvisionTask(
 
 // DefaultDynamicTestTask constructs a TestRequest using
 // default dependencies.
-func DefaultDynamicTestTaskWrapper(containerImageKey string) DynamicTaskBuilder {
+func DefaultDynamicTestTaskWrapper(containerImageKey string, isPasitRun bool) DynamicTaskBuilder {
+	var extraContainers []*api.ContainerRequest
+	var extraDeps []*api.DynamicDep
+	if isPasitRun {
+		passportContainer, passportDeps := PassportContainerRequest(common.NewPrimaryDeviceIdentifier())
+		extraContainers = append(extraContainers, passportContainer)
+		extraDeps = append(extraDeps, passportDeps...)
+	}
+
 	return func(builder *DynamicTrv2Builder) []*api.CrosTestRunnerDynamicRequest_Task {
+		containers := []*api.ContainerRequest{
+			{
+				DynamicIdentifier: common.CrosTest,
+				Container: &api.Template{
+					Container: &api.Template_CrosTest{
+						CrosTest: &api.CrosTestTemplate{},
+					},
+				},
+				ContainerImageKey: containerImageKey,
+			},
+		}
+		task := &api.CrosTestRunnerDynamicRequest_Task_Test{
+			Test: &api.TestTask{
+				DynamicIdentifier: common.CrosTest,
+				ServiceAddress:    &labapi.IpEndpoint{},
+				TestRequest: &api.CrosTestRequest{
+					Metadata: builder.buildCrosTestMetadata(),
+				},
+				DynamicDeps: []*api.DynamicDep{
+					{
+						Key:   common.ServiceAddress,
+						Value: common.CrosTest,
+					},
+					{
+						Key:   common.TestRequestTestSuites,
+						Value: common.RequestTestSuites,
+					},
+					{
+						Key:   common.TestRequestPrimary,
+						Value: common.PrimaryDevice,
+					},
+					{
+						Key:   common.TestRequestCompanions,
+						Value: common.CompanionDevices,
+					},
+					{
+						Key:   common.TestRequestPrimary + ".dutServer",
+						Value: common.NewPrimaryDeviceIdentifier().GetCrosDutServer(),
+					},
+				},
+			},
+		}
+
+		containers = append(containers, extraContainers...)
+		task.Test.DynamicDeps = append(task.Test.DynamicDeps, extraDeps...)
 		return []*api.CrosTestRunnerDynamicRequest_Task{
 			{
-				OrderedContainerRequests: []*api.ContainerRequest{
-					{
-						DynamicIdentifier: common.CrosTest,
-						Container: &api.Template{
-							Container: &api.Template_CrosTest{
-								CrosTest: &api.CrosTestTemplate{},
-							},
-						},
-						ContainerImageKey: containerImageKey,
-					},
-				},
-				Task: &api.CrosTestRunnerDynamicRequest_Task_Test{
-					Test: &api.TestTask{
-						DynamicIdentifier: common.CrosTest,
-						ServiceAddress:    &labapi.IpEndpoint{},
-						TestRequest: &api.CrosTestRequest{
-							Metadata: builder.buildCrosTestMetadata(),
-						},
-						DynamicDeps: []*api.DynamicDep{
-							{
-								Key:   common.ServiceAddress,
-								Value: common.CrosTest,
-							},
-							{
-								Key:   common.TestRequestTestSuites,
-								Value: common.RequestTestSuites,
-							},
-							{
-								Key:   common.TestRequestPrimary,
-								Value: common.PrimaryDevice,
-							},
-							{
-								Key:   common.TestRequestCompanions,
-								Value: common.CompanionDevices,
-							},
-							{
-								Key:   common.TestRequestPrimary + ".dutServer",
-								Value: common.NewPrimaryDeviceIdentifier().GetCrosDutServer(),
-							},
-						},
-					},
-				},
+				OrderedContainerRequests: containers,
+				Task:                     task,
 			},
 		}
 	}
@@ -891,4 +912,34 @@ func BuildServoNexusContainerRequest(deviceId *common.DeviceIdentifier) *api.Con
 		},
 		ContainerImageKey: common.ServoNexus,
 	}
+}
+
+func PassportContainerRequest(deviceId *common.DeviceIdentifier) (*api.ContainerRequest, []*api.DynamicDep) {
+	containerKey := common.NewTaskIdentifier(common.CrosPassport).AddDeviceId(deviceId).Id
+	deps := []*api.DynamicDep{
+		{
+			Key:   "testRequest.testSuites.0.executionMetadata.args",
+			Value: fmt.Sprintf(`JSON={"flag":"topology.apiHost","value":"${%s.address}:${%s.port}"}`, containerKey, containerKey),
+		},
+	}
+	container := &api.ContainerRequest{
+		ContainerImageKey: common.CrosPassport,
+		DynamicIdentifier: containerKey,
+		Container: &api.Template{
+			Container: &api.Template_Generic{
+				Generic: &api.GenericTemplate{
+					BinaryName: "cros-passport",
+					BinaryArgs: []string{
+						"-port", "0",
+					},
+					DockerArtifactDir: "/tmp/cros-passport",
+					AdditionalVolumes: []string{
+						"/dev:/dev",
+					},
+				},
+			},
+		},
+	}
+
+	return container, deps
 }
