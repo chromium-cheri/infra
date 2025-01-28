@@ -7474,6 +7474,66 @@ wheel: <
 
 * *universal*
 
+### 1.0.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/pluggy-py3"
+  version: "version:1.0.0"
+>
+```
+
+
+* *universal*
+
+### 1.2.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/pluggy-py3"
+  version: "version:1.2.0"
+>
+```
+
+
+* *universal*
+
+### 1.3.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/pluggy-py3"
+  version: "version:1.3.0"
+>
+```
+
+
+* *universal*
+
+### 1.4.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/pluggy-py3"
+  version: "version:1.4.0"
+>
+```
+
+
+* *universal*
+
+### 1.5.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/pluggy-py3"
+  version: "version:1.5.0"
+>
+```
+
+
+* *universal*
+
 ## **ply**
 
 ### 3.11
