@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58b93a10_df409083",
+        "filename": "go/src/infra/unifiedfleet/app/controller/device_labels.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-28T20:57:12Z",
+      "side": 1,
+      "message": "Should these be removed?",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 2
+      },
+      "revId": "a50a878e6cbbd9a52167c99acaf1a52fe936c5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e33f654e_6ff1f954",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
         "patchSetId": 9
@@ -62,6 +85,24 @@
           ]
         }
       ],
+      "revId": "a50a878e6cbbd9a52167c99acaf1a52fe936c5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f82e5e_c83cce60",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-28T20:57:12Z",
+      "side": 1,
+      "message": "I\u0027ll add that to the child commit: https://crrev.com/c/6177160",
+      "parentUuid": "e33f654e_6ff1f954",
       "revId": "a50a878e6cbbd9a52167c99acaf1a52fe936c5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
