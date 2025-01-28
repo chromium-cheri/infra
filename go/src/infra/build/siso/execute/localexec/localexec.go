@@ -19,6 +19,8 @@ import (
 
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
 	log "github.com/golang/glog"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/anypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -39,18 +41,44 @@ const WorkerName = "local"
 // LocalExec implements execute.Executor interface that runs commands locally.
 type LocalExec struct{}
 
+// buildCache is used to prevent a circular dependency on build.Cache
+type buildCache interface {
+	GetActionResult(ctx context.Context, cmd *execute.Cmd) error
+	SetActionResult(ctx context.Context, cmd *execute.Cmd) error
+}
+
 // Run runs cmd with DefaultExec.
-func Run(ctx context.Context, cmd *execute.Cmd) error {
-	return LocalExec{}.Run(ctx, cmd)
+func Run(ctx context.Context, cmd *execute.Cmd, cache buildCache) error {
+	return LocalExec{}.Run(ctx, cmd, cache)
 }
 
 // Run runs a cmd.
-func (LocalExec) Run(ctx context.Context, cmd *execute.Cmd) (err error) {
-	res, err := run(ctx, cmd)
-	if err != nil {
-		return err
+func (LocalExec) Run(ctx context.Context, cmd *execute.Cmd, cache buildCache) (err error) {
+	var res *rpb.ActionResult
+	cached := false
+	if cmd.Pure {
+		err = cache.GetActionResult(ctx, cmd)
+		if err == nil {
+			res, _ = cmd.ActionResult()
+			cached = true
+		} else if !errors.Is(err, fs.ErrNotExist) && status.Code(err) != codes.NotFound {
+			clog.Warningf(ctx, "Unable to read from action cache: %v", err)
+		}
 	}
-	cmd.SetActionResult(res, false)
+
+	if !cached {
+		res, err = run(ctx, cmd)
+		if err != nil {
+			return err
+		}
+	}
+
+	cmd.SetActionResult(res, cached)
+	if cmd.Pure && !cached {
+		if err := cache.SetActionResult(ctx, cmd); err != nil {
+			clog.Warningf(ctx, "Unable to write to action cache: %v", err)
+		}
+	}
 
 	clog.Infof(ctx, "exit=%d stdout=%d stderr=%d metadata=%s", res.ExitCode, len(res.StdoutRaw), len(res.StderrRaw), res.ExecutionMetadata)
 
@@ -60,7 +88,6 @@ func (LocalExec) Run(ctx context.Context, cmd *execute.Cmd) (err error) {
 	if cmd.HashFS == nil {
 		return nil
 	}
-	// TODO(b/254158307): calculate action digest if cmd is pure?
 	now := time.Now()
 	return cmd.RecordOutputsFromLocal(ctx, now)
 }
