@@ -15,6 +15,7 @@ import (
 const (
 	DefaultCrosFwProvisionSha = "36c32627ae54429d861d0df0fbc4d883170f01d83976ef5be9a0b4e719111aa0"
 	DefaultPostProcessSha     = "e790463305397ba157cdfd836a23fc385d37cf9a72709f511a7e1973f64291c2"
+	DefaultCrosPassportSha    = "806b19f01dec2fc582f4a131e4b49a8f759c3394ceb08f72efd8a1cd713dbe35"
 )
 
 // Create container with provided name and digest, setting repository
