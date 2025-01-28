@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1180f19_d0fb6dab",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-28T04:47:39Z",
+      "side": 1,
+      "message": "doc comment on exported API",
+      "revId": "2510fa0a48df7462fefb1c926985095835be6f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d724ba06_9fc7195e",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-28T04:47:39Z",
+      "side": 1,
+      "message": "result is never nil here?",
+      "revId": "2510fa0a48df7462fefb1c926985095835be6f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9de438_4e3e346e",
+        "filename": "go/src/infra/build/siso/build/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-28T04:47:39Z",
+      "side": 1,
+      "message": "need to set stdout/result and record output ?\nwhen set action result cache, there were already set/recorded by actual cmd execution?",
+      "revId": "2510fa0a48df7462fefb1c926985095835be6f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83cd565_f4b577ba",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-28T04:47:39Z",
+      "side": 1,
+      "message": "better to handle cache around localExec.Run here?",
+      "revId": "2510fa0a48df7462fefb1c926985095835be6f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c64d99_32b8dae8",
+        "filename": "go/src/infra/build/siso/execute/localexec/localexec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-28T04:47:39Z",
+      "side": 1,
+      "message": "ok to cache failure result?",
+      "revId": "2510fa0a48df7462fefb1c926985095835be6f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
