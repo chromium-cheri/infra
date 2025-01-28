@@ -107,6 +107,19 @@ func (c *Cache) GetActionResult(ctx context.Context, cmd *execute.Cmd) error {
 	return nil
 }
 
+func (c *Cache) SetActionResult(ctx context.Context, cmd *execute.Cmd) error {
+	result, _ := cmd.ActionResult()
+	c.setActionResultStdout(ctx, cmd, result)
+	c.setActionResultStdout(ctx, cmd, result)
+
+	now := time.Now()
+	if err := cmd.RecordOutputs(ctx, c.store, now); err != nil {
+		return err
+	}
+
+	return c.store.SetActionResult(ctx, cmd.ActionDigest(), result)
+}
+
 func (c *Cache) setActionResultStdout(ctx context.Context, cmd *execute.Cmd, result *rpb.ActionResult) {
 	w := cmd.StdoutWriter()
 	if len(result.StdoutRaw) > 0 {
