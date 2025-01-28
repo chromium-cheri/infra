@@ -51,6 +51,24 @@
       "parentUuid": "fff73704_9fe213ac",
       "revId": "ecbc8e7ab2eee4dfc9273912383c9b89f3960143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e77c9f_80421fe4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-01-28T03:43:51Z",
+      "side": 1,
+      "message": "Ahhh...actually I can\u0027t find any builder using glibc version lower than 2.17. Maybe we can simply update the existing manylinux-x64-py3.11? BTW really appreciate your investigation into the issue. (iiuc we still have to wait until Ubuntu 18.04 removed before moving to 2_28)",
+      "parentUuid": "9aa8022e_321991a8",
+      "revId": "ecbc8e7ab2eee4dfc9273912383c9b89f3960143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
