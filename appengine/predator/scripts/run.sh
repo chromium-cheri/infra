@@ -69,7 +69,7 @@ run_unittests() {
   local predator="appengine/predator"
   local coverage_report_parent_dir="${TMP_DIR}/coverage"
   mkdir -p ${coverage_report_parent_dir}
-  python ${INFRA_DIR}/test.py test ${predator} --html-report ${coverage_report_parent_dir}
+  python3 ${INFRA_DIR}/test.py test ${predator} --html-report ${coverage_report_parent_dir}
   echo "Code coverage report file://${coverage_report_parent_dir}/${predator}/index.html"
 }
 
