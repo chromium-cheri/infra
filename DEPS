@@ -29,7 +29,7 @@ deps = {
 
   "go/src/go.chromium.org/chromiumos/config":
      "{chromium_git}/chromiumos/config@" +
-     "8fdb7334c03b261016ad5eb4d87e945c509d02d4",
+     "b7cdfdb0e3378d31f4aa7d7d4bd68e2280dc626e",
 
   "go/src/go.chromium.org/chromiumos/infra/proto":
      "{chromium_git}/chromiumos/infra/proto@" +
