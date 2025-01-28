@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "248d8142_b0413984",
+        "filename": "go/src/infra/build/siso/subcmd/query/ide_analysis_java.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-01-28T01:35:01Z",
+      "side": 1,
+      "message": "Can this be extracted as `lastArg`?",
+      "range": {
+        "startLine": 171,
+        "startChar": 23,
+        "endLine": 171,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d4e9a71_9ae64c60",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/query/ide_analysis_java.go",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "\t\tlastArg :\u003d compilerArgs[len(compilerArgs)-1]\n\t\tif strings.HasPrefix(lastArg, \"@\") \u0026\u0026 filepath.Base(lastArg) \u003d\u003d \"files_list.txt\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "faa6ff89b5d0e7d175bd4f0d0b4de7aa65b8d8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
