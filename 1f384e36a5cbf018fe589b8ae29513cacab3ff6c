@@ -39,6 +39,30 @@
       },
       "revId": "1f384e36a5cbf018fe589b8ae29513cacab3ff6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10186648_0e072a27",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_cycle_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-01-29T23:34:15Z",
+      "side": 1,
+      "message": "I did it, but I didn\u0027t have a change id on here, so it\u0027s a new cl: https://chromium-review.googlesource.com/c/infra/infra/+/6216094/1",
+      "parentUuid": "df8eb878_e4809b1c",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 2
+      },
+      "revId": "1f384e36a5cbf018fe589b8ae29513cacab3ff6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
