@@ -37,19 +37,30 @@ func servoPowerCycleRootServoExec(ctx context.Context, info *execs.ExecInfo) err
 		return errors.Annotate(err, "servo power cycle root servo: find the servo").Err()
 	}
 	log.Infof(ctx, "Servo usb devnum before reset: %s", preResetDevnum)
-	// Resetting servo.
+	// Resetting servo. We need either powercycle-servo-usbhub-port or servodtool to succeed.
+	// If both of them fail, join the errors and return them.
+	didReset := false
+	var retErr error
 	if _, err := run(ctx, 10*time.Second, "which powercycle-servo-usbhub-port"); err == nil {
 		log.Infof(ctx, "Resetting servo through Cambronix usbhub.")
-		if _, err := run(ctx, resetTimeout, "powercycle-servo-usbhub-port --servo_serial ", servoSerial, " --downtime_sec 10"); err != nil {
+		if _, err = run(ctx, resetTimeout, "powercycle-servo-usbhub-port --servo_serial ", servoSerial, " --downtime_sec 10"); err != nil {
 			log.Warningf(ctx, `Failed to reset servo with serial: %s. Please ignore this error if the DUT is not connected to a Cambronix usbhub`, servoSerial)
-			return errors.Annotate(err, "servo power cycle root servo by cambronix").Err()
+			retErr = errors.Annotate(err, "servo power cycle root servo by cambronix").Err()
+		} else {
+			didReset = true
 		}
-	} else {
+	}
+	if !didReset {
 		log.Infof(ctx, "Resetting servo through smart usbhub.")
 		if _, err := run(ctx, resetTimeout, "servodtool", "device", "-s", servoSerial, "power-cycle"); err != nil {
 			log.Warningf(ctx, "Failed to reset servo with serial: %s. Please ignore this error if the DUT is not connected to a smart usbhub", servoSerial)
-			return errors.Annotate(err, "servo power cycle root servo").Err()
+			retErr = errors.Join(retErr, errors.Annotate(err, "servo power cycle root servo").Err())
+		} else {
+			didReset = true
 		}
+	}
+	if !didReset {
+		return retErr
 	}
 	// Since we are able to run the power cycle servodtool command
 	// It implies the smartUsb is present.
