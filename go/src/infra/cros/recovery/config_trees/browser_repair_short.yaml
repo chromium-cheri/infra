@@ -2833,6 +2833,38 @@ plans:
                                 - name: Setup has servo info ('dut_servo_host_present')
                     - name: cros_is_battery_expected
                 - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+            - name: Install Android OS by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
+              conditions:
+                - name: Is MH ('env_is_mh_box') (RUN_ONCE)
+                - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                  dependencies:
+                    - name: Setup has servo info ('dut_servo_host_present')
+                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                      conditions:
+                        - name: Setup has servo info ('dut_servo_host_present')
+                - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
+                - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                  dependencies:
+                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present')
+                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                          conditions:
+                            - name: Setup has servo info ('dut_servo_host_present')
+              dependencies:
+                - name: Detect CacheService address ('cache_service_address_detection')
+                - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
+                - name: Mark as Android based (Allow to fail) ('cros_set_as_android_based') (ALWAYS_RUN)
+                - name: Boot on USB-key and install AndroidOS ('cros_provision_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
+                  conditions:
+                    - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                - name: ADB set Android as always awake ('ctr_make_awake_always')
+                  conditions:
+                    - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: Install OS in recovery mode by booting from servo USB-drive (no storage check) ('sample_pass') (ALWAYS_RUN)
               conditions:
                 - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
@@ -8029,6 +8061,7 @@ plans:
               recoveries:
                 - name: Provision Android OS ('ctr_foil_provision_install') (time:'1h0m0s')
                   conditions:
+                    - name: Is not MH ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
                   dependencies:
                     - name: Detect CacheService address ('cache_service_address_detection')
@@ -8037,8 +8070,41 @@ plans:
                         - name: Is not cloudbot ('env_is_not_cloudbot') (RUN_ONCE)
                         - name: CrosToolRunner is up ('ctr_is_up')
                     - name: Foil-provision Setup service ('ctr_foil_provision_setup_service')
+                - name: Install Android OS by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
+                  conditions:
+                    - name: Is MH ('env_is_mh_box') (RUN_ONCE)
+                    - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present')
+                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                          conditions:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                    - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
+                    - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                      dependencies:
+                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                              conditions:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                  dependencies:
+                    - name: Detect CacheService address ('cache_service_address_detection')
+                    - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
+                    - name: Mark as Android based (Allow to fail) ('cros_set_as_android_based') (ALWAYS_RUN)
+                    - name: Boot on USB-key and install AndroidOS ('cros_provision_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                    - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                    - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
+                      conditions:
+                        - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                    - name: ADB set Android as always awake ('ctr_make_awake_always')
+                      conditions:
+                        - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                    - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Force reimage to ChromeOS in DEV mode ('sample_pass') (ALWAYS_RUN)
                   conditions:
+                    - name: Is not MH ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
                     - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
                     - name: Recovery version has OS image path ('has_stable_version_cros_image')
@@ -25304,6 +25370,7 @@ plans:
                             - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
                     - name: Provision Android OS ('ctr_foil_provision_install') (time:'1h0m0s')
                       conditions:
+                        - name: Is not MH ('env_is_not_mh_box') (RUN_ONCE)
                         - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
                       dependencies:
                         - name: Detect CacheService address ('cache_service_address_detection')
@@ -25312,6 +25379,38 @@ plans:
                             - name: Is not cloudbot ('env_is_not_cloudbot') (RUN_ONCE)
                             - name: CrosToolRunner is up ('ctr_is_up')
                         - name: Foil-provision Setup service ('ctr_foil_provision_setup_service')
+                    - name: Install Android OS by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
+                      conditions:
+                        - name: Is MH ('env_is_mh_box') (RUN_ONCE)
+                        - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                              conditions:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                        - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
+                        - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                          dependencies:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  conditions:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                      dependencies:
+                        - name: Detect CacheService address ('cache_service_address_detection')
+                        - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
+                        - name: Mark as Android based (Allow to fail) ('cros_set_as_android_based') (ALWAYS_RUN)
+                        - name: Boot on USB-key and install AndroidOS ('cros_provision_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                        - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                        - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
+                          conditions:
+                            - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                        - name: ADB set Android as always awake ('ctr_make_awake_always')
+                          conditions:
+                            - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                        - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Quick provision OS ('sample_pass')
                       conditions:
                         - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
@@ -25357,6 +25456,7 @@ plans:
                             - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
                     - name: Provision Android OS ('ctr_foil_provision_install') (time:'1h0m0s')
                       conditions:
+                        - name: Is not MH ('env_is_not_mh_box') (RUN_ONCE)
                         - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
                       dependencies:
                         - name: Detect CacheService address ('cache_service_address_detection')
@@ -25365,6 +25465,38 @@ plans:
                             - name: Is not cloudbot ('env_is_not_cloudbot') (RUN_ONCE)
                             - name: CrosToolRunner is up ('ctr_is_up')
                         - name: Foil-provision Setup service ('ctr_foil_provision_setup_service')
+                    - name: Install Android OS by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
+                      conditions:
+                        - name: Is MH ('env_is_mh_box') (RUN_ONCE)
+                        - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                              conditions:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                        - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
+                        - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                          dependencies:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  conditions:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                      dependencies:
+                        - name: Detect CacheService address ('cache_service_address_detection')
+                        - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
+                        - name: Mark as Android based (Allow to fail) ('cros_set_as_android_based') (ALWAYS_RUN)
+                        - name: Boot on USB-key and install AndroidOS ('cros_provision_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                        - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                        - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
+                          conditions:
+                            - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                        - name: ADB set Android as always awake ('ctr_make_awake_always')
+                          conditions:
+                            - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                        - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Quick provision OS ('sample_pass')
                       conditions:
                         - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
@@ -28618,6 +28750,7 @@ plans:
                     - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
                 - name: Provision Android OS ('ctr_foil_provision_install') (time:'1h0m0s')
                   conditions:
+                    - name: Is not MH ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
                   dependencies:
                     - name: Detect CacheService address ('cache_service_address_detection')
@@ -28626,6 +28759,38 @@ plans:
                         - name: Is not cloudbot ('env_is_not_cloudbot') (RUN_ONCE)
                         - name: CrosToolRunner is up ('ctr_is_up')
                     - name: Foil-provision Setup service ('ctr_foil_provision_setup_service')
+                - name: Install Android OS by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
+                  conditions:
+                    - name: Is MH ('env_is_mh_box') (RUN_ONCE)
+                    - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present')
+                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                          conditions:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                    - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
+                    - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                      dependencies:
+                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                              conditions:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                  dependencies:
+                    - name: Detect CacheService address ('cache_service_address_detection')
+                    - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
+                    - name: Mark as Android based (Allow to fail) ('cros_set_as_android_based') (ALWAYS_RUN)
+                    - name: Boot on USB-key and install AndroidOS ('cros_provision_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                    - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                    - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
+                      conditions:
+                        - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                    - name: ADB set Android as always awake ('ctr_make_awake_always')
+                      conditions:
+                        - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                    - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Reset servo_v4.1 ethernet and wait for ping ('sample_pass') (ALWAYS_RUN)
                   conditions:
                     - name: Is servod running ('sample_pass') (ALWAYS_RUN)
@@ -28662,6 +28827,7 @@ plans:
                     - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
                 - name: Force reimage to ChromeOS in DEV mode ('sample_pass') (ALWAYS_RUN)
                   conditions:
+                    - name: Is not MH ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
                     - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
                     - name: Recovery version has OS image path ('has_stable_version_cros_image')
@@ -28855,6 +29021,7 @@ plans:
                     - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
                 - name: Provision Android OS ('ctr_foil_provision_install') (time:'1h0m0s')
                   conditions:
+                    - name: Is not MH ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
                   dependencies:
                     - name: Detect CacheService address ('cache_service_address_detection')
@@ -28863,6 +29030,38 @@ plans:
                         - name: Is not cloudbot ('env_is_not_cloudbot') (RUN_ONCE)
                         - name: CrosToolRunner is up ('ctr_is_up')
                     - name: Foil-provision Setup service ('ctr_foil_provision_setup_service')
+                - name: Install Android OS by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
+                  conditions:
+                    - name: Is MH ('env_is_mh_box') (RUN_ONCE)
+                    - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present')
+                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                          conditions:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                    - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
+                    - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                      dependencies:
+                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                              conditions:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                  dependencies:
+                    - name: Detect CacheService address ('cache_service_address_detection')
+                    - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
+                    - name: Mark as Android based (Allow to fail) ('cros_set_as_android_based') (ALWAYS_RUN)
+                    - name: Boot on USB-key and install AndroidOS ('cros_provision_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                    - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                    - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
+                      conditions:
+                        - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                    - name: ADB set Android as always awake ('ctr_make_awake_always')
+                      conditions:
+                        - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                    - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Reset servo_v4.1 ethernet and wait for ping ('sample_pass') (ALWAYS_RUN)
                   conditions:
                     - name: Is servod running ('sample_pass') (ALWAYS_RUN)
@@ -28899,6 +29098,7 @@ plans:
                     - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
                 - name: Force reimage to ChromeOS in DEV mode ('sample_pass') (ALWAYS_RUN)
                   conditions:
+                    - name: Is not MH ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
                     - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
                     - name: Recovery version has OS image path ('has_stable_version_cros_image')
@@ -29073,6 +29273,7 @@ plans:
               recoveries:
                 - name: Provision Android OS ('ctr_foil_provision_install') (time:'1h0m0s')
                   conditions:
+                    - name: Is not MH ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
                   dependencies:
                     - name: Detect CacheService address ('cache_service_address_detection')
@@ -29081,8 +29282,41 @@ plans:
                         - name: Is not cloudbot ('env_is_not_cloudbot') (RUN_ONCE)
                         - name: CrosToolRunner is up ('ctr_is_up')
                     - name: Foil-provision Setup service ('ctr_foil_provision_setup_service')
+                - name: Install Android OS by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
+                  conditions:
+                    - name: Is MH ('env_is_mh_box') (RUN_ONCE)
+                    - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present')
+                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                          conditions:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                    - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
+                    - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                      dependencies:
+                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                              conditions:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                  dependencies:
+                    - name: Detect CacheService address ('cache_service_address_detection')
+                    - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
+                    - name: Mark as Android based (Allow to fail) ('cros_set_as_android_based') (ALWAYS_RUN)
+                    - name: Boot on USB-key and install AndroidOS ('cros_provision_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                    - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                    - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
+                      conditions:
+                        - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                    - name: ADB set Android as always awake ('ctr_make_awake_always')
+                      conditions:
+                        - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                    - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Force reimage to ChromeOS in DEV mode ('sample_pass') (ALWAYS_RUN)
                   conditions:
+                    - name: Is not MH ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
                     - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
                     - name: Recovery version has OS image path ('has_stable_version_cros_image')
@@ -29594,6 +29828,7 @@ plans:
                         - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
                 - name: Provision Android OS ('ctr_foil_provision_install') (time:'1h0m0s')
                   conditions:
+                    - name: Is not MH ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
                   dependencies:
                     - name: Detect CacheService address ('cache_service_address_detection')
@@ -29602,6 +29837,38 @@ plans:
                         - name: Is not cloudbot ('env_is_not_cloudbot') (RUN_ONCE)
                         - name: CrosToolRunner is up ('ctr_is_up')
                     - name: Foil-provision Setup service ('ctr_foil_provision_setup_service')
+                - name: Install Android OS by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
+                  conditions:
+                    - name: Is MH ('env_is_mh_box') (RUN_ONCE)
+                    - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present')
+                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                          conditions:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                    - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
+                    - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                      dependencies:
+                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                              conditions:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                  dependencies:
+                    - name: Detect CacheService address ('cache_service_address_detection')
+                    - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
+                    - name: Mark as Android based (Allow to fail) ('cros_set_as_android_based') (ALWAYS_RUN)
+                    - name: Boot on USB-key and install AndroidOS ('cros_provision_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                    - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                    - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
+                      conditions:
+                        - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                    - name: ADB set Android as always awake ('ctr_make_awake_always')
+                      conditions:
+                        - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                    - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Quick provision OS ('sample_pass')
                   conditions:
                     - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
@@ -29647,6 +29914,7 @@ plans:
                         - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
                 - name: Provision Android OS ('ctr_foil_provision_install') (time:'1h0m0s')
                   conditions:
+                    - name: Is not MH ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
                   dependencies:
                     - name: Detect CacheService address ('cache_service_address_detection')
@@ -29655,6 +29923,38 @@ plans:
                         - name: Is not cloudbot ('env_is_not_cloudbot') (RUN_ONCE)
                         - name: CrosToolRunner is up ('ctr_is_up')
                     - name: Foil-provision Setup service ('ctr_foil_provision_setup_service')
+                - name: Install Android OS by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
+                  conditions:
+                    - name: Is MH ('env_is_mh_box') (RUN_ONCE)
+                    - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present')
+                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                          conditions:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                    - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
+                    - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                      dependencies:
+                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                              conditions:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                  dependencies:
+                    - name: Detect CacheService address ('cache_service_address_detection')
+                    - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
+                    - name: Mark as Android based (Allow to fail) ('cros_set_as_android_based') (ALWAYS_RUN)
+                    - name: Boot on USB-key and install AndroidOS ('cros_provision_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                    - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
+                    - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
+                      conditions:
+                        - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                    - name: ADB set Android as always awake ('ctr_make_awake_always')
+                      conditions:
+                        - name: Is Android based ('cros_is_android_based') (ALWAYS_RUN)
+                    - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Quick provision OS ('sample_pass')
                   conditions:
                     - name: Is Chrome based ('cros_is_chrome_based') (ALWAYS_RUN)
