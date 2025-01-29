@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f68e8a4_1c59bea3",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2025-01-29T20:44:04Z",
+      "side": 1,
+      "message": "IT can be MANAGED_POOL_QUOTA as well",
+      "fixSuggestions": [
+        {
+          "fixId": "240a8ebd_34f83f89",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+              "range": {
+                "startLine": 291,
+                "startChar": 0,
+                "endLine": 292,
+                "endChar": 0
+              },
+              "replacement": "\t} else if getSchedulingPool(v1) \u003d\u003d \"DUT_POOL_QUOTA\" || getSchedulingPool(v1) \u003d\u003d \"MANAGED_POOL_QUOTA\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ed30522dd8696d461920c455d488bf7b709d09fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
