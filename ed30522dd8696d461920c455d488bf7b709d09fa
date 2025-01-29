@@ -34,6 +34,24 @@
       ],
       "revId": "ed30522dd8696d461920c455d488bf7b709d09fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eda5f39_87b4b33c",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctp2_builder_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-01-29T20:45:05Z",
+      "side": 1,
+      "message": "that\u0027s translated inside getSchedulingPool",
+      "parentUuid": "4f68e8a4_1c59bea3",
+      "revId": "ed30522dd8696d461920c455d488bf7b709d09fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
