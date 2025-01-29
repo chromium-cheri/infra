@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176b0d54_d6cea46d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-29T00:23:54Z",
+      "side": 1,
+      "message": "Do not land this just yet. This is where I want to go though.\n\nUse the secret manager to grab a database connection string and then use it to connect to a database.\n\nAlso, my plan for doing things locally is to use a flag to smuggle a working connection string via `devsecret://` + some base64 encoded garbage. I was planning to use a local postgres NOT inside a docker container, probably supported by a few shell scripts to maintain stuff, but I really don\u0027t know.",
+      "revId": "a9a1aef99980247419d04d253d01487155b590f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
