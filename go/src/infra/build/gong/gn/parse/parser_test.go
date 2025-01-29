@@ -8,6 +8,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -17,10 +18,6 @@ import (
 	"infra/build/gong/gn/syntax"
 )
 
-// TODO: implement AST serialization. we don't care about the exact particular
-// data structures, we only care about what the AST looks like.
-// so we want something like this:
-// https://source.chromium.org/gn/gn/+/main:src/gn/parser_unittest.cc;l=132;drc=5649cccd7a4845d504b594816b8b4d861cdbeaf3
 func TestParse_Valid(t *testing.T) {
 	cmpOpts := []cmp.Option{
 		cmp.AllowUnexported(syntax.Token{}),
@@ -30,136 +27,74 @@ func TestParse_Valid(t *testing.T) {
 	for _, tc := range []struct {
 		name     string
 		input    string
-		expected ParseNode
+		expected string
 	}{
 		{
 			name:  "empty",
 			input: "",
-			expected: &BlockNode{
-				ResultMode: DiscardsResult,
-			},
+			expected: `BLOCK
+`,
 		},
 		{
 			name:  "identifier",
 			input: "foo",
-			expected: &BlockNode{
-				ResultMode: DiscardsResult,
-				Statements: []ParseNode{
-					&IdentifierNode{Value: syntax.MakeToken(syntax.TokenIdentifier, "foo")},
-				},
-			},
+			expected: `BLOCK
+ IDENTIFIER(foo)
+`,
 		},
 		{
 			name:  "literal",
 			input: "123",
-			expected: &BlockNode{
-				ResultMode: DiscardsResult,
-				Statements: []ParseNode{
-					&LiteralNode{Token: syntax.MakeToken(syntax.TokenInteger, "123")},
-				},
-			},
+			expected: `BLOCK
+ LITERAL(123)
+`,
 		},
 		{
 			name:  "call_empty",
 			input: "foo()",
-			expected: &BlockNode{
-				ResultMode: DiscardsResult,
-				Statements: []ParseNode{
-					&FunctionCallNode{
-						Function: syntax.MakeToken(syntax.TokenIdentifier, "foo"),
-						// Match GN behavior of empty call resulting in ListNode using identifier as begin and end.
-						Args: &ListNode{
-							BeginToken: syntax.MakeToken(syntax.TokenIdentifier, "foo"),
-							End:        EndNode{syntax.MakeToken(syntax.TokenIdentifier, "foo")},
-						},
-					},
-				},
-			},
+			expected: `BLOCK
+ FUNCTION(foo)
+  LIST
+`,
 		},
 		{
 			name:  "call_args",
 			input: `foo(1, "a")`,
-			expected: &BlockNode{
-				ResultMode: DiscardsResult,
-				Statements: []ParseNode{
-					&FunctionCallNode{
-						Function: syntax.MakeToken(syntax.TokenIdentifier, "foo"),
-						Args: &ListNode{
-							BeginToken: syntax.MakeToken(syntax.TokenLeftParen, "("),
-							End:        EndNode{syntax.MakeToken(syntax.TokenRightParen, ")")},
-							Contents: []ParseNode{
-								&LiteralNode{syntax.MakeToken(syntax.TokenInteger, "1")},
-								&LiteralNode{syntax.MakeToken(syntax.TokenString, `"a"`)},
-							},
-						},
-					},
-				},
-			},
+			expected: `BLOCK
+ FUNCTION(foo)
+  LIST
+   LITERAL(1)
+   LITERAL("a")
+`,
 		},
 		{
 			name: "call_block",
 			input: `foo() {
     bar()
 }`,
-			expected: &BlockNode{
-				ResultMode: DiscardsResult,
-				Statements: []ParseNode{
-					&FunctionCallNode{
-						Function: syntax.MakeToken(syntax.TokenIdentifier, "foo"),
-						// Match GN behavior of empty call resulting in ListNode using identifier as begin and end.
-						Args: &ListNode{
-							BeginToken: syntax.MakeToken(syntax.TokenIdentifier, "foo"),
-							End:        EndNode{syntax.MakeToken(syntax.TokenIdentifier, "foo")},
-						},
-						Block: &BlockNode{
-							ResultMode: 1,
-							BeginToken: syntax.MakeToken(syntax.TokenLeftBrace, "{"),
-							End:        EndNode{syntax.MakeToken(syntax.TokenRightBrace, "}")},
-							Statements: []ParseNode{
-								&FunctionCallNode{
-									Function: syntax.MakeToken(syntax.TokenIdentifier, "bar"),
-									// Match GN behavior of empty call resulting in ListNode using identifier as begin and end.
-									Args: &ListNode{
-										BeginToken: syntax.MakeToken(syntax.TokenIdentifier, "bar"),
-										End:        EndNode{syntax.MakeToken(syntax.TokenIdentifier, "bar")},
-									},
-								},
-							},
-						},
-					},
-				},
-			},
+			expected: `BLOCK
+ FUNCTION(foo)
+  LIST
+  BLOCK
+   FUNCTION(bar)
+    LIST
+`,
 		},
 		{
 			name:  "bracket_expr",
 			input: "[foo]",
-			expected: &BlockNode{
-				ResultMode: DiscardsResult,
-				Statements: []ParseNode{
-					&ListNode{
-						BeginToken: syntax.MakeToken(syntax.TokenLeftBracket, "["),
-						End:        EndNode{syntax.MakeToken(syntax.TokenRightBracket, "]")},
-						Contents: []ParseNode{
-							&IdentifierNode{Value: syntax.MakeToken(syntax.TokenIdentifier, "foo")},
-						},
-					},
-				},
-			},
+			expected: `BLOCK
+ LIST
+  IDENTIFIER(foo)
+`,
 		},
 		{
 			name:  "unary_expr",
 			input: "!false",
-			expected: &BlockNode{
-				ResultMode: DiscardsResult,
-				Statements: []ParseNode{
-					&UnaryOpNode{
-						Op: syntax.MakeToken(syntax.TokenBang, "!"),
-						Operand: &LiteralNode{
-							Token: syntax.MakeToken(syntax.TokenFalse, "false"),
-						},
-					},
-				},
-			},
+			expected: `BLOCK
+ UNARY_OP(!)
+  LITERAL(false)
+`,
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -176,12 +111,17 @@ func TestParse_Valid(t *testing.T) {
 				t.Errorf("Tokenize(_) = nil, %v; want nil error", err)
 			}
 
-			got, err := Parse(tokens)
-
+			parsed, err := Parse(tokens)
 			if err != nil {
 				t.Fatal(err)
 			}
-			if diff := cmp.Diff(tc.expected, got, cmpOpts...); diff != "" {
+
+			var buf strings.Builder
+			err = RenderDump(&buf, parsed.Dump())
+			if err != nil {
+				t.Fatal(err)
+			}
+			if diff := cmp.Diff(tc.expected, buf.String(), cmpOpts...); diff != "" {
 				t.Errorf("Parse(_); diff (-want +got):\n%s", diff)
 			}
 		})
