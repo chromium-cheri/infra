@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022346b7_68ee6626",
+        "filename": "go/src/infra/cmd/mac_toolchain/os_utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1551929
+      },
+      "writtenOn": "2025-01-29T21:34:52Z",
+      "side": 1,
+      "message": "we should have a single function which accepts major version as a string",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 1
+      },
+      "revId": "dc3f625e92b807e9c59ae4bfa9d64cee96e17c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
