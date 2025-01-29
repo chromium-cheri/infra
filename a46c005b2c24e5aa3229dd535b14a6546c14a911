@@ -1,0 +1,83 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ea792f9_9a20f7ff",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2025-01-29T16:54:14Z",
+      "side": 1,
+      "message": "this will not match our current mobly tests.\n\n[example run](https://cros-test-analytics.appspot.com/p/chromeos/search?filters\u003dbuild%3A12949843+queued_date%3A2025-01-22+test%3AWriteToExternalStorageTest.test_write+suite_scheduler_config%3ATSEStagingAL.Mobly_PASIT_G3+suite%3Aal.mobly_pasit_poc+status%3APASS\u0026exclude_cts\u003dfalse\u0026exclude_desktop\u003dfalse\u0026exclude_retried\u003dfalse\u0026exclude_non_configured_devices\u003dfalse\u0026exclude_non_critical\u003dfalse\u0026exclude_non_production\u003dfalse\u0026exclude_non_prod_builders\u003dfalse\u0026exclude_non_release\u003dfalse\u0026exclude_not_run\u003dfalse\u0026exclude_tauto_sub_test\u003dfalse\u0026exclude_non_account_results\u003dfalse\u0026startDate\u003d2025-01-16\u0026endDate\u003d2025-01-29\u0026statusAggregation\u003dRAW\u0026union\u003dAND\u0026viewMode\u003dList\u0026accountId\u003d1), suite_name \u003d `al.mobly_pasit_poc`.\n\nPerhaps we can s/^/.*/ in the regex?",
+      "revId": "a46c005b2c24e5aa3229dd535b14a6546c14a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c118a369_9f98832d",
+        "filename": "go/src/infra/cros/cmd/common_lib/common_builders/ctrr_builder_helper.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2025-01-29T16:54:14Z",
+      "side": 1,
+      "message": "Will this work for AL and Classic or just classic?",
+      "revId": "a46c005b2c24e5aa3229dd535b14a6546c14a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0319b908_195a5bc8",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2025-01-29T16:54:14Z",
+      "side": 1,
+      "message": "nit: is passport planned to be used for non pasit tests?  I thought other teams were going to extend the service perhaps a more generic name like `UsePassportService`?",
+      "fixSuggestions": [
+        {
+          "fixId": "52f7d389_cac33733",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+              "range": {
+                "startLine": 703,
+                "startChar": 0,
+                "endLine": 704,
+                "endChar": 0
+              },
+              "replacement": "\tusePassportService :\u003d common.UsePassportService(trHelper.suiteInfo.GetSuiteRequest().GetTestSuite())\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+              "range": {
+                "startLine": 723,
+                "startChar": 0,
+                "endLine": 724,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcommon_builders.DefaultDynamicTestTaskWrapper(common.CrosTest, usePassportService),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a46c005b2c24e5aa3229dd535b14a6546c14a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
