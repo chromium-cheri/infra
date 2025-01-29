@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cbf78a7_992a5235",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/flags/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-29T21:54:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8493aedf_02ca8ef2",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "a9a1aef99980247419d04d253d01487155b590f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "159e4435_e5ac88d1",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/flags/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-29T21:54:21Z",
+      "side": 1,
+      "message": "Done. `user\u003dpostgres` is enough (the driver accepts it even though it isn\u0027t a URI). Tested locally.",
+      "parentUuid": "1a7b8bd2_175efedf",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 53
+      },
+      "revId": "a9a1aef99980247419d04d253d01487155b590f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32bf7366_1d938feb",
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3be287a_1640805b",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/consoleserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-29T21:54:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32bf7366_1d938feb",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "a9a1aef99980247419d04d253d01487155b590f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95fc4f8b_d6dfe8e9",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-01-29T18:43:59Z",
       "side": 1,
       "message": "There\u0027s a shortcut for this https://pkg.go.dev/go.chromium.org/luci/server/secrets#StoredSecret",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "a9a1aef99980247419d04d253d01487155b590f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7733ca4_08626c71",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/consoleserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-29T21:54:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95fc4f8b_d6dfe8e9",
       "range": {
         "startLine": 58,
         "startChar": 0,
