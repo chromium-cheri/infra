@@ -34,6 +34,118 @@
       ],
       "revId": "a07f47dabd77ceee787d934b288b8e7dfaa13a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbabfae7_e32f0f13",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_servod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-29T23:24:45Z",
+      "side": 1,
+      "message": "Is there significant different in InfoF and DebugF?  What\u0027s the guideline to use one over the other?",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2f69d021_bc8d8ad0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/client_servod.go",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlog.Debugf(ctx, \"(Not critical) Fail to stop servod as requested to prepare servo-host without servod daemon: %s\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a07f47dabd77ceee787d934b288b8e7dfaa13a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f18d7e_3bef25ce",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-29T23:24:45Z",
+      "side": 1,
+      "message": "Move the debug message inside the else part of the if err !\u003d nil {} else{}?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3cc2b3c4_a61b6771",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/retry/retry.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/retry/retry.go",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tlog.Debugf(ctx, getSuccessMessage(opName, atomic.LoadInt32(\u0026attempts), startTime))\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/retry/retry.go",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif err !\u003d nil {\n\t\t\t\tlog.Debugf(ctx, \"Retry %q: attempts %d of %d, error: %s\", opName, attempts, count, err)\n\t\t\t} else {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/retry/retry.go",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a07f47dabd77ceee787d934b288b8e7dfaa13a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
