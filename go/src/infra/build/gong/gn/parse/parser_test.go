@@ -145,6 +145,24 @@ func TestParse_Large(t *testing.T) {
 `,
 		},
 		{
+			name:  "paren_expr",
+			input: "(foo)",
+			expected: `BLOCK
+ BINARY(+)
+  IDENTIFIER(foo)
+`,
+		},
+		{
+			name:  "brace_expr",
+			input: "{\nassert(false)\n}",
+			expected: `BLOCK
+ BLOCK
+  FUNCTION(assert)
+   LIST
+    LITERAL(false)
+`,
+		},
+		{
 			name:  "unary_expr",
 			input: "!false",
 			expected: `BLOCK
