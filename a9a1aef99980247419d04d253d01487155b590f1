@@ -16,6 +16,29 @@
       "message": "Do not land this just yet. This is where I want to go though.\n\nUse the secret manager to grab a database connection string and then use it to connect to a database.\n\nAlso, my plan for doing things locally is to use a flag to smuggle a working connection string via `devsecret://` + some base64 encoded garbage. I was planning to use a local postgres NOT inside a docker container, probably supported by a few shell scripts to maintain stuff, but I really don\u0027t know.",
       "revId": "a9a1aef99980247419d04d253d01487155b590f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32bf7366_1d938feb",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/consoleserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-01-29T00:25:08Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\n\nImport order is not sorted.\nRun `golangci-lint run --fix fleetconsole/internal/consoleserver` to fix this.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "a9a1aef99980247419d04d253d01487155b590f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
