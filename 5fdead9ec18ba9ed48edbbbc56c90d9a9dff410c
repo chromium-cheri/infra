@@ -16,6 +16,208 @@
       "message": "sorry I don\u0027t have time today/tomorrow... let me randonly pick Bryan for review..",
       "revId": "5fdead9ec18ba9ed48edbbbc56c90d9a9dff410c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa37ade_07692c95",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-29T23:46:49Z",
+      "side": 1,
+      "message": "Nit: `forceReconnect`. \"Force reconnect even when dut is already adb connected\"",
+      "range": {
+        "startLine": 26,
+        "startChar": 82,
+        "endLine": 26,
+        "endChar": 91
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3fdd813c_6cf6ed62",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "// If device already connected then it will be skipped, if forceReconnect set as false.\nfunc ADBConnect(ctx context.Context, retryCount int, retryinterval time.Duration, forceReconnect bool, timeout time.Duration, dut *tlw.Dut) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "\t\tif forceReconnect {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5fdead9ec18ba9ed48edbbbc56c90d9a9dff410c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0335b388_ba20d129",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-29T23:46:49Z",
+      "side": 1,
+      "message": "disconnect it",
+      "fixSuggestions": [
+        {
+          "fixId": "2d021aaf_0bc26730",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlog.Infof(ctx, \"Devices is already listed so we disconnect it first\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5fdead9ec18ba9ed48edbbbc56c90d9a9dff410c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a9f5529_12903399",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-29T23:46:49Z",
+      "side": 1,
+      "message": "device",
+      "revId": "5fdead9ec18ba9ed48edbbbc56c90d9a9dff410c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7568c332_cbb68397",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-29T23:46:49Z",
+      "side": 1,
+      "message": "device",
+      "revId": "5fdead9ec18ba9ed48edbbbc56c90d9a9dff410c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac528fe9_9d45700f",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-29T23:46:49Z",
+      "side": 1,
+      "message": "Why cant the server be reused even with single dut?",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8e679f8c_312403df",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\t// Only restart ADB server when run in a container for a single DUT,\n\t// as it is not safe to restart it when other devices are connected.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5fdead9ec18ba9ed48edbbbc56c90d9a9dff410c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e3706f9_4843e60e",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-29T23:46:49Z",
+      "side": 1,
+      "message": "`isConnect: device is listed`",
+      "range": {
+        "startLine": 104,
+        "startChar": 19,
+        "endLine": 104,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "008cee42_b72003c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Debugf(ctx, \"isConnect: device is listed\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5fdead9ec18ba9ed48edbbbc56c90d9a9dff410c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
