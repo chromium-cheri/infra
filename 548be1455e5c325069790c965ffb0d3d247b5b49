@@ -16,6 +16,23 @@
       "message": "LGTM from a code style PoV but I\u0027m not opinionated on the secret accessing patterns. \n\nCCing @justinsuen@google.com in case he has experiences from past similar code to share.",
       "revId": "548be1455e5c325069790c965ffb0d3d247b5b49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afed9404_887740fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-29T22:14:18Z",
+      "side": 1,
+      "message": "The thing that\u0027ll consume a lot of time here is configuring the dev project to allow communication between cloud run and the database.\n\nI\u0027m just going to land this.\n\nI\u0027m more than open to making changes to it after the fact.",
+      "revId": "548be1455e5c325069790c965ffb0d3d247b5b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
