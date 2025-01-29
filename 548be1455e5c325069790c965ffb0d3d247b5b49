@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c2f0c3d_b6dda575",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-01-29T22:02:29Z",
+      "side": 1,
+      "message": "LGTM from a code style PoV but I\u0027m not opinionated on the secret accessing patterns. \n\nCCing @justinsuen@google.com in case he has experiences from past similar code to share.",
+      "revId": "548be1455e5c325069790c965ffb0d3d247b5b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
