@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de2fba9f_60c7e7a9",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/ping.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-01-29T23:26:07Z",
+      "side": 1,
+      "message": "nice",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2cb218d9_ca48df0b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/ping.go",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "\tdefer func() { err \u003d grpcutil.GRPCifyAndLogErr(ctx, err, \"Ping\") }()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7fa5fe729b955566107c65177bed584526c54272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
