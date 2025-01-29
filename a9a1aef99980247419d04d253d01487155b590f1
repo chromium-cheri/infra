@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a7b8bd2_175efedf",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/flags/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-29T18:43:59Z",
+      "side": 1,
+      "message": "Should it have some actual value for local development? Like `devsecret-text://postgres://dbuser@localhost:5432/fleet-console` or something",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 53
+      },
+      "revId": "a9a1aef99980247419d04d253d01487155b590f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8493aedf_02ca8ef2",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/flags/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-29T18:43:59Z",
+      "side": 1,
+      "message": "\"db-uri-secret\" since it contains URI specifically\n\n\"db secret\" can mean different things",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "a9a1aef99980247419d04d253d01487155b590f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32bf7366_1d938feb",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/consoleserver.go",
         "patchSetId": 1
@@ -36,6 +82,29 @@
         "startChar": 0,
         "endLine": 11,
         "endChar": 0
+      },
+      "revId": "a9a1aef99980247419d04d253d01487155b590f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95fc4f8b_d6dfe8e9",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/consoleserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-01-29T18:43:59Z",
+      "side": 1,
+      "message": "There\u0027s a shortcut for this https://pkg.go.dev/go.chromium.org/luci/server/secrets#StoredSecret",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
       },
       "revId": "a9a1aef99980247419d04d253d01487155b590f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
