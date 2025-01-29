@@ -46,6 +46,30 @@
       },
       "revId": "b496f0f7f4b974c4d6c2d028e424c58ad7d68c2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "187747b2_1e8ac868",
+        "filename": "infra/tools/dockerbuild/wheels.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7486,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-01-29T21:56:32Z",
+      "side": 1,
+      "message": "i tried using `refs/tags/xxx` in wheels.py but got build errors which is why i specified `9f4bd7f3a37600687438c13e728071975a3f6756` (which is the upstream 2.3.75 tag).  i can add a comment in wheels.py to make this clear.",
+      "parentUuid": "d101164b_46487d6e",
+      "range": {
+        "startLine": 7485,
+        "startChar": 0,
+        "endLine": 7486,
+        "endChar": 27
+      },
+      "revId": "b496f0f7f4b974c4d6c2d028e424c58ad7d68c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
