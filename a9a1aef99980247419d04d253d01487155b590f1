@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b615ae5_d2143cf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-29T22:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cdefb08_7f55f7f0",
+      "revId": "a9a1aef99980247419d04d253d01487155b590f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a7b8bd2_175efedf",
@@ -120,6 +138,30 @@
       "side": 1,
       "message": "Done. `user\u003dpostgres` is enough (the driver accepts it even though it isn\u0027t a URI). Tested locally.",
       "parentUuid": "1a7b8bd2_175efedf",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 53
+      },
+      "revId": "a9a1aef99980247419d04d253d01487155b590f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c5326b_77bb69fe",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/flags/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-29T22:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "159e4435_e5ac88d1",
       "range": {
         "startLine": 17,
         "startChar": 41,
