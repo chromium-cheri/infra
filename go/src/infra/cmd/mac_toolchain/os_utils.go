@@ -33,6 +33,25 @@ func isMacOS13OrLater(ctx context.Context) (bool, error) {
 	return false, nil
 }
 
+func isMacOS14OrLater(ctx context.Context) (bool, error) {
+	curVersion, err := getCurVersion(ctx)
+	if err != nil {
+		return false, errors.Annotate(err, "failed to get current os version").Err()
+	}
+
+	result := MajorVersionRegex.FindStringSubmatch(curVersion)
+	if len(result) == 0 {
+		error := errors.Reason("unable to parse MacOS Version from %s", result).Err()
+		return false, error
+	} else {
+		curMajorVersion := result[1]
+		if curMajorVersion >= "14" {
+			return true, nil
+		}
+	}
+	return false, nil
+}
+
 func getCurVersion(ctx context.Context) (string, error) {
 	out, err := RunOutput(ctx, "sw_vers", "-productVersion")
 	if err != nil {
