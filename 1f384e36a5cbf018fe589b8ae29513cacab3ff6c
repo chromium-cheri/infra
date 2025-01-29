@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb19da7_f220f905",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-29T23:18:14Z",
+      "side": 1,
+      "message": "i have an idea for change, please take a look and apply if you think that is not good way then proceed with your version.",
+      "revId": "1f384e36a5cbf018fe589b8ae29513cacab3ff6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8eb878_e4809b1c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_cycle_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-29T23:18:14Z",
+      "side": 1,
+      "message": "maybe \n```\nlog.Infof(ctx, \"Try to reset servo through Cambronix usbhub.\")\nif _, err \u003d run(ctx, resetTimeout, \"powercycle-servo-usbhub-port --servo_serial \", servoSerial, \" --downtime_sec 10\"); err !\u003d nil {\n\tlog.Warningf(ctx, `Failed to reset servo by Cambronix. Please ignore this error if the DUT is not connected to a Cambronix usbhub.`)\n\tretErr \u003d errors.Annotate(err, \"servo power cycle root servo by cambronix\").Err()\n} \nif retErr !\u003d nil {\n\tlog.Infof(ctx, \"Resetting servo through smart usbhub.\")\n\tif _, err :\u003d run(ctx, resetTimeout, \"servodtool\", \"device\", \"-s\", servoSerial, \"power-cycle\"); err !\u003d nil {\n\t\tlog.Warningf(ctx, \"Failed to reset servo by smart usbhub. Please ignore this error if the DUT is not connected to a smart usbhub\")\n\t\treturn errors.Join(retErr, errors.Annotate(err, \"servo power cycle root servo\").Err())\n        }\n}\n\n-- proceed with logic, no need to check if reset was done.\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 2
+      },
+      "revId": "1f384e36a5cbf018fe589b8ae29513cacab3ff6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
