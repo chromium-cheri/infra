@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49300a73_eb624775",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-29T06:19:38Z",
+      "side": 1,
+      "message": "is it valid to use trailingToken when !ok ?",
+      "revId": "c3389590d49f149af1386eb3a22ac28a227ed425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5c5442a_75e9c727",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-29T06:19:38Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "c3389590d49f149af1386eb3a22ac28a227ed425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a5dc00_a948a85b",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-29T06:19:38Z",
+      "side": 1,
+      "message": "why is this changed?",
+      "revId": "c3389590d49f149af1386eb3a22ac28a227ed425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
