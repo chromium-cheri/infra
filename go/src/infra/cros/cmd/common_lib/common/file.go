@@ -76,9 +76,10 @@ func CreateImagePath(i *buildapi.ContainerImageInfo) (string, error) {
 	}
 
 	var path string
-	if len(i.GetDigest()) == 0 {
-		return "", errors.Reason("create image path: no digest found").Err()
-	} else if i.GetDigest() == "sha256:" {
+	if i.GetDigest() == "sha256:" || i.GetDigest() == "" {
+		if len(i.GetTags()) == 0 {
+			return "", errors.Reason("create image path: no digest or tags found").Err()
+		}
 		tag := i.GetTags()[0]
 		path = fmt.Sprintf("%s/%s/%s:%s", r.GetHostname(), r.GetProject(), i.GetName(), tag)
 		log.Println("Using tag as sha was not found.")
