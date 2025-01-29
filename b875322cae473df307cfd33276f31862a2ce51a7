@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fecffa7_f2c8b83f",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-29T05:43:21Z",
+      "side": 1,
+      "message": "let\u0027s update this before we forget...",
+      "revId": "b875322cae473df307cfd33276f31862a2ce51a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7bb3d78_564d145c",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-29T05:43:21Z",
+      "side": 1,
+      "message": "IIUC this will turn into -update\u003dTrue... is that what we want?",
+      "revId": "b875322cae473df307cfd33276f31862a2ce51a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2115a1_16b10d72",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-29T05:43:21Z",
+      "side": 1,
+      "message": "needs docstring - IIUC this requires calling pkgbuild first.. anything else?",
+      "revId": "b875322cae473df307cfd33276f31862a2ce51a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26bb5d6c_442f4664",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-29T05:43:21Z",
+      "side": 1,
+      "message": "can we scope to our own service account\u0027s changes? `uploader:self` or such?",
+      "range": {
+        "startLine": 981,
+        "startChar": 28,
+        "endLine": 981,
+        "endChar": 39
+      },
+      "revId": "b875322cae473df307cfd33276f31862a2ce51a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be60b6ce_9a1163d2",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-01-29T05:43:21Z",
+      "side": 1,
+      "message": "CL or something (Issue is bad `git cl` UX)",
+      "range": {
+        "startLine": 1019,
+        "startChar": 37,
+        "endLine": 1019,
+        "endChar": 42
+      },
+      "revId": "b875322cae473df307cfd33276f31862a2ce51a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
