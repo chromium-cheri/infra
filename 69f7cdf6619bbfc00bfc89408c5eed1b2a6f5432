@@ -51,6 +51,24 @@
       ],
       "revId": "69f7cdf6619bbfc00bfc89408c5eed1b2a6f5432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c2e216b_29760355",
+        "filename": "infra/tools/dockerbuild/build_platform.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-01-29T13:28:43Z",
+      "side": 1,
+      "message": "It\u0027s actually not related to wheel_plat. The reason adding new platform passed tryjob is because we don\u0027t have the tryjob for that platform so it\u0027s simply skipped.",
+      "parentUuid": "76bbc8ed_308dcfb2",
+      "revId": "69f7cdf6619bbfc00bfc89408c5eed1b2a6f5432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
