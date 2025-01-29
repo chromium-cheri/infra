@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee36b36_ac5e60e1",
+        "filename": "go/src/infra/build/gong/gn/parse/dump.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-29T04:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dabe6f8_9e77a459",
+      "revId": "c0d8cae25be18d206df767debc47634177fe5eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ac07a87_eeb1821f",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-29T04:17:27Z",
       "side": 1,
       "message": "prefer io.Writer first ?\n(as fmt.Fprint etc)",
+      "revId": "c0d8cae25be18d206df767debc47634177fe5eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b1d3c8_90729bc3",
+        "filename": "go/src/infra/build/gong/gn/parse/dump.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-29T04:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ac07a87_eeb1821f",
       "revId": "c0d8cae25be18d206df767debc47634177fe5eeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74832bb_72614268",
+        "filename": "go/src/infra/build/gong/gn/parse/dump.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-29T04:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac42c9d8_9b4f99fb",
+      "revId": "c0d8cae25be18d206df767debc47634177fe5eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a75e79b_9d21ac57",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-01-29T04:17:27Z",
       "side": 1,
       "message": "identify the input, test case",
+      "revId": "c0d8cae25be18d206df767debc47634177fe5eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c7f102_8cf89dea",
+        "filename": "go/src/infra/build/gong/gn/parse/dump_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-29T04:25:32Z",
+      "side": 1,
+      "message": "input too long, adopted `t.Run(tc.name, ...` like in parser_test.go",
+      "parentUuid": "6a75e79b_9d21ac57",
       "revId": "c0d8cae25be18d206df767debc47634177fe5eeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d72cc6_c16d6398",
+        "filename": "go/src/infra/build/gong/gn/parse/dump_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-29T04:25:32Z",
+      "side": 1,
+      "message": "input too long, adopted `t.Run(tc.name, ...` like in parser_test.go",
+      "parentUuid": "a93b3b55_3a52a493",
+      "revId": "c0d8cae25be18d206df767debc47634177fe5eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6759c648_1a85c077",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-01-29T04:17:27Z",
       "side": 1,
       "message": "identify the input, test case",
+      "revId": "c0d8cae25be18d206df767debc47634177fe5eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d33a166_0a74f109",
+        "filename": "go/src/infra/build/gong/gn/parse/dump_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-29T04:25:32Z",
+      "side": 1,
+      "message": "input too long, adopted `t.Run(tc.name, ...` like in parser_test.go",
+      "parentUuid": "6759c648_1a85c077",
       "revId": "c0d8cae25be18d206df767debc47634177fe5eeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
