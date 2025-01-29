@@ -40,6 +40,30 @@
       ],
       "revId": "7fa5fe729b955566107c65177bed584526c54272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df9f9caf_8c1b9257",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/ping.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-01-29T23:28:12Z",
+      "side": 1,
+      "message": "Lol. Copy-paste strikes again!",
+      "parentUuid": "de2fba9f_60c7e7a9",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 61
+      },
+      "revId": "7fa5fe729b955566107c65177bed584526c54272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
