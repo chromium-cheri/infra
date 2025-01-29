@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"os/exec"
 	"strings"
+	"time"
 
 	"golang.org/x/oauth2"
 )
@@ -36,6 +37,8 @@ func (h credHelperTokenSource) Token() (*oauth2.Token, error) {
 	}
 	type response struct {
 		Headers map[string][]string `json:"headers"`
+		Expires string              `json:"expires"`
+		Email   string              `json:"email"`
 	}
 	var resp response
 	err = json.Unmarshal(stdout.Bytes(), &resp)
@@ -47,5 +50,19 @@ func (h credHelperTokenSource) Token() (*oauth2.Token, error) {
 		return nil, fmt.Errorf("no Authorization in resp from helper %s: %w\nstdout: %s", h.credHelper, err, stdout.String())
 	}
 	token := strings.TrimSpace(strings.TrimPrefix(auth[0], "Bearer "))
+	if resp.Expires != "" {
+		exp, err := time.Parse("2006-01-02T15:04:05Z", resp.Expires)
+		if err == nil {
+			t := &oauth2.Token{
+				AccessToken: token,
+				Expiry:      exp,
+			}
+			t = t.WithExtra(map[string]any{
+				"x-token-source": h.credHelper,
+				"x-token-email":  resp.Email,
+			})
+			return t, nil
+		}
+	}
 	return fromTokenString(h.credHelper, token)
 }
