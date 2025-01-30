@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce52ba49_048901cb",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-01-30T00:49:31Z",
+      "side": 1,
+      "message": "Nit: restartSingleDutServer",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4ba4403b_9ffcb0b2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\trestartSingleDutServer(ctx, client, timeout)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "func restartSingleDutServer(ctx context.Context, client api.ADBServiceClient, timeout time.Duration) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1eadc2c04e97d0ada366c99028ced92f955db2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
