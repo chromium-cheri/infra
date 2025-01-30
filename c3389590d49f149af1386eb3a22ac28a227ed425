@@ -104,6 +104,24 @@
       "parentUuid": "74a5dc00_a948a85b",
       "revId": "c3389590d49f149af1386eb3a22ac28a227ed425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c0b624_6ebe47a1",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-30T07:03:56Z",
+      "side": 1,
+      "message": "better to define const for -1?",
+      "parentUuid": "4ad05e78_0458b1c2",
+      "revId": "c3389590d49f149af1386eb3a22ac28a227ed425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
