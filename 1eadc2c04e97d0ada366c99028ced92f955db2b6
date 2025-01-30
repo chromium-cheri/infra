@@ -50,6 +50,30 @@
       ],
       "revId": "1eadc2c04e97d0ada366c99028ced92f955db2b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a62cd33e_cfb0f8d5",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-30T00:52:15Z",
+      "side": 1,
+      "message": "that is not a single server. that is container for a single DUT. let keep the name as it is for now.",
+      "parentUuid": "ce52ba49_048901cb",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "1eadc2c04e97d0ada366c99028ced92f955db2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
