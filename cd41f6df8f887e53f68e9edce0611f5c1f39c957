@@ -1,0 +1,331 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d0a24e_e134a43c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-30T01:55:32Z",
+      "side": 1,
+      "message": "Fix the typo",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "cd41f6df8f887e53f68e9edce0611f5c1f39c957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "792cf793_75f0dc43",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-30T01:55:32Z",
+      "side": 1,
+      "message": "I know it\u0027s from previous implmentation pattern, but can we make this to const? e.g. `metrics.StringObservationNotRun`, `metrics.StringObservationSuccessRun`, `metrics.StringObservationFailedRun`",
+      "range": {
+        "startLine": 274,
+        "startChar": 1,
+        "endLine": 277,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "34d53da3_9cd1baa2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "const (\n\tmetrics.StringObservationNotRun\n\tmetrics.StringObservationSuccessRun\n\tmetrics.StringObservationFailedRun\n)\n\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "\tbootedInrecoveryMode :\u003d metrics.StringObservationNotRun\n\tfinishedTPMReset :\u003d metrics.StringObservationNotRun\n\tfinishedOSInstall :\u003d metrics.StringObservationNotRun\n\tfinishedFWUpdate :\u003d metrics.StringObservationNotRun\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "\t\tbootedInrecoveryMode \u003d metrics.StringObservationSuccessRun\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tfinishedTPMReset \u003d metrics.StringObservationFailedRun\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tfinishedTPMReset \u003d metrics.StringObservationSuccessRun\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tfinishedOSInstall \u003d metrics.StringObservationFailedRun\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 214,
+                "startChar": 0,
+                "endLine": 215,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tfinishedOSInstall \u003d metrics.StringObservationSuccessRun\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 226,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tfinishedFWUpdate \u003d metrics.StringObservationFailedRun\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tfinishedFWUpdate \u003d metrics.StringObservationSuccessRun\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 274,
+                "startChar": 0,
+                "endLine": 278,
+                "endChar": 0
+              },
+              "replacement": "\tbootedInrecoveryMode :\u003d metrics.StringObservationNotRun\n\tfinishedTPMReset :\u003d metrics.StringObservationNotRun\n\tfinishedOSInstall :\u003d metrics.StringObservationNotRun\n\tfinishedFWUpdate :\u003d metrics.StringObservationNotRun\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 321,
+                "startChar": 0,
+                "endLine": 322,
+                "endChar": 0
+              },
+              "replacement": "\t\tbootedInrecoveryMode \u003d metrics.StringObservationSuccessRun\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 325,
+                "startChar": 0,
+                "endLine": 326,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tfinishedOSInstall \u003d metrics.StringObservationFailedRun\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 330,
+                "startChar": 0,
+                "endLine": 331,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tfinishedOSInstall \u003d metrics.StringObservationSuccessRun\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cd41f6df8f887e53f68e9edce0611f5c1f39c957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8bdc6fa_532ef77b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-30T01:55:32Z",
+      "side": 1,
+      "message": "Is this a copy/paste error?",
+      "range": {
+        "startLine": 292,
+        "startChar": 32,
+        "endLine": 292,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "26608d32_e72ff40a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 292,
+                "startChar": 0,
+                "endLine": 293,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn errors.Annotate(err, \"get os version from dut\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cd41f6df8f887e53f68e9edce0611f5c1f39c957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56cfc487_cc73f483",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-30T01:55:32Z",
+      "side": 1,
+      "message": "In this case I think it will return nil since the `err \u003d\u003d nil` here?",
+      "range": {
+        "startLine": 301,
+        "startChar": 10,
+        "endLine": 301,
+        "endChar": 89
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ccb8a363_f9f4e9d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 301,
+                "startChar": 0,
+                "endLine": 302,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn errors.Reason(\"provision install from usb drive in recovery mode: no caching service address\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cd41f6df8f887e53f68e9edce0611f5c1f39c957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd94ad59_a2334c81",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-01-30T01:55:32Z",
+      "side": 1,
+      "message": "Seems all kind of this check isn\u0027t necessary if you do a request validation at begining at very top, e.g.:\n```\nandroidInstall :\u003d am.AsBool(ctx, \"run_android_install\", false)\ncrosInstall :\u003d am.AsBool(ctx, \"run_cros_install\", false)\nif !androidInstall \u0026\u0026 !crosInstall {\n    error of invalid request pattern 1...\n}\nif androidInstall \u0026\u0026 crosInstall {\n    error of invalid request pattern 2...\n}\n```\nCan be even simpler if you no need to call out each pattern:\n```\nif androidInstall \u003d\u003d crosInstall {\n   error and log value...\n}\n```\nSo that you don\u0027t have to do this check in different place in this function anymore.",
+      "range": {
+        "startLine": 322,
+        "startChar": 2,
+        "endLine": 322,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1829f36_7ff8c26a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 288,
+                "endChar": 0
+              },
+              "replacement": "\tif !androidInstall \u0026\u0026 !crosInstall {\n\t\treturn errors.Reason(\"provision install from usb drive in recovery mode: no install command specified\").Err()\n\t}\n\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 289,
+                "startChar": 0,
+                "endLine": 311,
+                "endChar": 0
+              },
+              "replacement": "\trecoveryVerion, err :\u003d version.ByDut(ctx, dut)\n\tif err !\u003d nil {\n\t\treturn errors.Annotate(err, \"camerabox tablet match os version\").Err()\n\t}\n\tlog.Debugf(ctx, \"Received vresoin: %v\", recoveryVerion)\n\tvar cachingIPAddr string\n\tif addr, err :\u003d cft.CacheServiceAddressFromScope(ctx); err !\u003d nil {\n\t\treturn errors.Annotate(err, \"setup foil-provision service\").Err()\n\t} else if addr.GetAddress() !\u003d \"\" {\n\t\tcachingIPAddr \u003d addr.GetAddress()\n\t} else {\n\t\treturn errors.Annotate(err, \"provision install from usb drive in recovery mode\").Err()\n\t}\n\tif androidInstall {\n\t\tosVersion :\u003d recoveryVerion.GetOsVersion()\n\t\tboard :\u003d dut.GetBoard()\n\t\tinstallCMD \u003d fmt.Sprintf(\"al-install android-build/builds/%s/%s-trunk_staging-eng/attempts/latest/artifacts/android-desktop_image.bin.gz %s\", osVersion, board, cachingIPAddr)\n\t} else if crosInstall {\n\t\tosImagePath :\u003d recoveryVerion.GetOsImagePath()\n\t\tinstallCMD \u003d fmt.Sprintf(\"cros-install chromeos-image-archive/%s %s\", osImagePath, cachingIPAddr)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+              "range": {
+                "startLine": 322,
+                "startChar": 0,
+                "endLine": 332,
+                "endChar": 0
+              },
+              "replacement": "\t\tinstallTimeout :\u003d am.AsDuration(ctx, \"install_timeout\", 600, time.Second)\n\t\tif _, err :\u003d dutRun(ctx, installTimeout, installCMD); err !\u003d nil {\n\t\t\tfinishedOSInstall \u003d \"failed\"\n\t\t\tlog.Debugf(ctx, \"Install from provision image failed: %s\", err)\n\t\t\treturn errors.Annotate(err, \"install from provision image\").Err()\n\t\t} else {\n\t\t\tlogger.Debugf(\"Install from USB drive: finished install process\")\n\t\t\tfinishedOSInstall \u003d \"yes\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cd41f6df8f887e53f68e9edce0611f5c1f39c957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
