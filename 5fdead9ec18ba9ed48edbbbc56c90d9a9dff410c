@@ -69,6 +69,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "210c9790_1415ebea",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-30T00:44:30Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "bfa37ade_07692c95",
+      "range": {
+        "startLine": 26,
+        "startChar": 82,
+        "endLine": 26,
+        "endChar": 91
+      },
+      "revId": "5fdead9ec18ba9ed48edbbbc56c90d9a9dff410c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0335b388_ba20d129",
@@ -121,6 +145,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f37f3c_1c5bce31",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-30T00:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a9f5529_12903399",
+      "revId": "5fdead9ec18ba9ed48edbbbc56c90d9a9dff410c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64fbe16_7d8f957f",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-30T00:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0335b388_ba20d129",
+      "revId": "5fdead9ec18ba9ed48edbbbc56c90d9a9dff410c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7568c332_cbb68397",
@@ -134,6 +194,24 @@
       "writtenOn": "2025-01-29T23:46:49Z",
       "side": 1,
       "message": "device",
+      "revId": "5fdead9ec18ba9ed48edbbbc56c90d9a9dff410c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "765c4b69_eff4c466",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-30T00:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7568c332_cbb68397",
       "revId": "5fdead9ec18ba9ed48edbbbc56c90d9a9dff410c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -179,6 +257,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f491f3_d79b266a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-30T00:44:30Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ac528fe9_9d45700f",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "revId": "5fdead9ec18ba9ed48edbbbc56c90d9a9dff410c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e3706f9_4843e60e",
@@ -216,6 +318,30 @@
           ]
         }
       ],
+      "revId": "5fdead9ec18ba9ed48edbbbc56c90d9a9dff410c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e232dee_48060d8a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-01-30T00:44:30Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "6e3706f9_4843e60e",
+      "range": {
+        "startLine": 104,
+        "startChar": 19,
+        "endLine": 104,
+        "endChar": 59
+      },
       "revId": "5fdead9ec18ba9ed48edbbbc56c90d9a9dff410c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
