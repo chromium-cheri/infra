@@ -122,6 +122,24 @@
       "parentUuid": "4ad05e78_0458b1c2",
       "revId": "c3389590d49f149af1386eb3a22ac28a227ed425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b567c35_99b24553",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-01-30T07:59:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6c0b624_6ebe47a1",
+      "revId": "c3389590d49f149af1386eb3a22ac28a227ed425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
