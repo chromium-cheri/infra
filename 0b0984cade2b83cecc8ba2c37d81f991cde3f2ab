@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6482c238_2d3796ef",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-01-30T22:27:22Z",
+      "side": 1,
+      "message": "been",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 6
+      },
+      "revId": "0b0984cade2b83cecc8ba2c37d81f991cde3f2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5252d025_06d5da20",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-01-30T22:27:22Z",
+      "side": 1,
+      "message": "WDYT of the following?\n\n```\nconst (\n    errorExitCode \u003d ...\n    warningExitCode \u003d ...\n    refactorExitCode\n    conventionExitCode\n    \n    allValidExitCodes \u003d errorExitCode | warningExitCode | ...\n)\n\n\nfunc isFatalPylintError(...) bool {\n    ...\n    if errors.As(err, \u0026exitErr) {\n        return exitErr.ExitCode() \u0026 ^allValidExitCodes\n    }\n    ...\n}\n````",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 206,
+        "endChar": 95
+      },
+      "revId": "0b0984cade2b83cecc8ba2c37d81f991cde3f2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
