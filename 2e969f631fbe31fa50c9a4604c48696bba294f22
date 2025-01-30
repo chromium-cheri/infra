@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a2271a_fbf4b3fa",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-01-30T17:10:20Z",
+      "side": 1,
+      "message": "This diff is a bit messy. Essentially, I moved the attached device updates to a separarte `ftt.Run()` and introduced a new test.",
+      "revId": "2e969f631fbe31fa50c9a4604c48696bba294f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
