@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c15ae31_9e0a43b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-01-30T22:42:12Z",
+      "side": 1,
+      "message": "would you break this into multiple sentences? it\u0027d be easier to follow.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "f9257493b4f5c6d08602e2fac0722e538e317695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e3a6691_60dbbb35",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-01-30T22:42:12Z",
+      "side": 1,
+      "message": "WDYT of using `log.Writer()`?\n\ni.e.,\n```\ncmd.Stdout \u003d io.MultiWriter(stdout, log.Writer())\n```",
+      "range": {
+        "startLine": 127,
+        "startChar": 37,
+        "endLine": 127,
+        "endChar": 46
+      },
+      "revId": "f9257493b4f5c6d08602e2fac0722e538e317695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
