@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd551c46_6216ab7b",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/partner-staging/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-01-30T18:06:17Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: Linter: stylecheck\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: stylecheck\n\nST1000: at least one file in a package should have a package comment",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "d4f1050b252f342ff123e3f27683bd32e25e74f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
