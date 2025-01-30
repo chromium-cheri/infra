@@ -16,6 +16,75 @@
       "message": "Note that I changed the conditions here. Please pay specific attention here to whether this is correct, both for the tracing and for the caching.",
       "revId": "6b1734df14d2cce587c050a96640c2ecbd17f50d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e107711f_6a4a6285",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-30T07:28:48Z",
+      "side": 1,
+      "message": "step.cmd.Pure will be false if impure\u003dtrue?\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/build/siso/build/ninjabuild/step_config.go#485",
+      "parentUuid": "84e9948c_a84f8211",
+      "revId": "6b1734df14d2cce587c050a96640c2ecbd17f50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccfa9259_b10a866f",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-30T07:28:48Z",
+      "side": 1,
+      "message": "I think we want to run trace even when step config is not set?\n(but not run if it explicitly set impure in config)",
+      "revId": "6b1734df14d2cce587c050a96640c2ecbd17f50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65ee120e_b1a119b2",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-30T07:28:48Z",
+      "side": 1,
+      "message": "better to renme validateRemoteACtionResult if it is used to local run too?",
+      "revId": "6b1734df14d2cce587c050a96640c2ecbd17f50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa99620e_9ef23dc2",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-30T07:28:48Z",
+      "side": 1,
+      "message": "ah, maybe\n\nif cached {\n  step.metrics.Cached \u003d true\n} else {\n  step.metrics.IsLocal \u003d true\n}\n\nas IsRemote\u003dfalse when it gets result by GetActionResult RE API call?\n\n(IsRmote\u003dtrue Cached\u003dtrue when it gets cached result by Execute RE API call)",
+      "revId": "6b1734df14d2cce587c050a96640c2ecbd17f50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
