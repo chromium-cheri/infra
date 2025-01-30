@@ -122,3 +122,16 @@ func IsCqRun(testSuite []*api.TestSuite) bool {
 	}
 	return false
 }
+
+// passportServicePattern matches suites that should use passport API.
+var passportServicePattern = regexp.MustCompile(`pasit`)
+
+// UsePassportService determines if the run is a PASIT test suite.
+func UsePassportService(testSuite ...*api.TestSuite) bool {
+	for _, suite := range testSuite {
+		if passportServicePattern.MatchString(suite.Name) {
+			return true
+		}
+	}
+	return false
+}
