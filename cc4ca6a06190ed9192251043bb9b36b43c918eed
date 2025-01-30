@@ -39,6 +39,30 @@
       },
       "revId": "cc4ca6a06190ed9192251043bb9b36b43c918eed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c335529_f4807036",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/provision-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-01-30T18:07:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "416eff1f_069dc1c0",
+      "range": {
+        "startLine": 60,
+        "startChar": 83,
+        "endLine": 60,
+        "endChar": 106
+      },
+      "revId": "cc4ca6a06190ed9192251043bb9b36b43c918eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
