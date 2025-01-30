@@ -536,6 +536,9 @@ func GetBuildType(softwareDeps []*test_platform.Request_Params_SoftwareDependenc
 		case *test_platform.Request_Params_SoftwareDependency_ChromeosBuild:
 			chromeosBuildLeft := strings.Split(dep.ChromeosBuild, "/")[0]
 			chromeosBuildParts := strings.Split(chromeosBuildLeft, "-")
+			if len(chromeosBuildParts) == 0 {
+				return ""
+			}
 			// Filter out excluded regex matches.
 			chromeosBuildParts = excludeRegexesFromChromeosBuildString(chromeosBuildParts)
 			// Strip post-fixes.
@@ -556,6 +559,9 @@ func GetVariant(softwareDeps []*test_platform.Request_Params_SoftwareDependency)
 		case *test_platform.Request_Params_SoftwareDependency_ChromeosBuild:
 			chromeosBuildLeft := strings.Split(dep.ChromeosBuild, "/")[0]
 			chromeosBuildParts := strings.Split(chromeosBuildLeft, "-")
+			if len(chromeosBuildParts) == 0 {
+				return ""
+			}
 			// Filter out excluded regex matches.
 			chromeosBuildParts = excludeRegexesFromChromeosBuildString(chromeosBuildParts)
 			// Strip post-fixes.
