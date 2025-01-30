@@ -31,6 +31,7 @@ var (
 		common.CrosDut,
 		common.CrosProvision,
 		common.ServoNexus,
+		common.CrosPassport,
 	}
 )
 
@@ -86,11 +87,13 @@ func (builder *DynamicTrv2FromCft) tryAppendTestTask(dynamic *DynamicTrv2Builder
 	testKey := common.CrosTest
 	isCqRun := common.IsCqRun(builder.Cft.GetTestSuites())
 	platform := common.GetBotProvider()
+	usesPassport := common.UsePassportService(builder.Cft.GetTestSuites()...)
 	if isCqRun && platform == common.BotProviderGce {
 		testKey = common.CrosTestCqLight
 	}
+
 	dynamic.OrderedTaskBuilders = append(dynamic.OrderedTaskBuilders,
-		DefaultDynamicTestTaskWrapper(testKey))
+		DefaultDynamicTestTaskWrapper(testKey, usesPassport))
 }
 
 // tryAppendPostProcessTask enforces the SkipPostProcess field and attempts
@@ -696,54 +699,61 @@ func AppendProvisionTask(
 
 // DefaultDynamicTestTask constructs a TestRequest using
 // default dependencies.
-func DefaultDynamicTestTaskWrapper(containerImageKey string) DynamicTaskBuilder {
+func DefaultDynamicTestTaskWrapper(containerImageKey string, usesPassport bool) DynamicTaskBuilder {
 	return func(builder *DynamicTrv2Builder) []*api.CrosTestRunnerDynamicRequest_Task {
-		return []*api.CrosTestRunnerDynamicRequest_Task{
-			{
-				OrderedContainerRequests: []*api.ContainerRequest{
-					{
-						DynamicIdentifier: common.CrosTest,
-						Container: &api.Template{
-							Container: &api.Template_CrosTest{
-								CrosTest: &api.CrosTestTemplate{},
-							},
+		var res []*api.CrosTestRunnerDynamicRequest_Task
+		if usesPassport {
+			res = append(res, PassportTaskRequest())
+		}
+
+		return append(res, &api.CrosTestRunnerDynamicRequest_Task{
+			OrderedContainerRequests: []*api.ContainerRequest{
+				{
+					DynamicIdentifier: common.CrosTest,
+					Container: &api.Template{
+						Container: &api.Template_CrosTest{
+							CrosTest: &api.CrosTestTemplate{},
 						},
-						ContainerImageKey: containerImageKey,
 					},
+					ContainerImageKey: containerImageKey,
 				},
-				Task: &api.CrosTestRunnerDynamicRequest_Task_Test{
-					Test: &api.TestTask{
-						DynamicIdentifier: common.CrosTest,
-						ServiceAddress:    &labapi.IpEndpoint{},
-						TestRequest: &api.CrosTestRequest{
-							Metadata: builder.buildCrosTestMetadata(),
+			},
+			Task: &api.CrosTestRunnerDynamicRequest_Task_Test{
+				Test: &api.TestTask{
+					DynamicIdentifier: common.CrosTest,
+					ServiceAddress:    &labapi.IpEndpoint{},
+					TestRequest: &api.CrosTestRequest{
+						Metadata: builder.buildCrosTestMetadata(),
+					},
+					DynamicDeps: []*api.DynamicDep{
+						{
+							Key:   common.ServiceAddress,
+							Value: common.CrosTest,
 						},
-						DynamicDeps: []*api.DynamicDep{
-							{
-								Key:   common.ServiceAddress,
-								Value: common.CrosTest,
-							},
-							{
-								Key:   common.TestRequestTestSuites,
-								Value: common.RequestTestSuites,
-							},
-							{
-								Key:   common.TestRequestPrimary,
-								Value: common.PrimaryDevice,
-							},
-							{
-								Key:   common.TestRequestCompanions,
-								Value: common.CompanionDevices,
-							},
-							{
-								Key:   common.TestRequestPrimary + ".dutServer",
-								Value: common.NewPrimaryDeviceIdentifier().GetCrosDutServer(),
-							},
+						{
+							Key:   common.TestRequestTestSuites,
+							Value: common.RequestTestSuites,
+						},
+						{
+							Key:   common.TestRequestPrimary,
+							Value: common.PrimaryDevice,
+						},
+						{
+							Key:   common.TestRequestCompanions,
+							Value: common.CompanionDevices,
+						},
+						{
+							Key:   common.TestRequestPrimary + ".dutServer",
+							Value: common.NewPrimaryDeviceIdentifier().GetCrosDutServer(),
+						},
+						{
+							Key:   "testRequest.testSuites.0.executionMetadata.args",
+							Value: fmt.Sprintf(`JSON={"flag":"topology.apiHost","value":"${%s.address}:${%s.port}"}`, common.CrosPassport, common.CrosPassport),
 						},
 					},
 				},
 			},
-		}
+		})
 	}
 }
 
@@ -890,5 +900,43 @@ func BuildServoNexusContainerRequest(deviceId *common.DeviceIdentifier) *api.Con
 			},
 		},
 		ContainerImageKey: common.ServoNexus,
+	}
+}
+
+func PassportTaskRequest() *api.CrosTestRunnerDynamicRequest_Task {
+	return &api.CrosTestRunnerDynamicRequest_Task{
+		OrderedContainerRequests: []*api.ContainerRequest{
+			{
+				ContainerImageKey: common.CrosPassport,
+				DynamicIdentifier: common.CrosPassport,
+				Container: &api.Template{
+					Container: &api.Template_Generic{
+						Generic: &api.GenericTemplate{
+							BinaryName: "cros-passport",
+							BinaryArgs: []string{
+								"-port", "0",
+							},
+							DockerArtifactDir: "/tmp/cros-passport",
+							AdditionalVolumes: []string{
+								"/dev:/dev",
+							},
+						},
+					},
+				},
+			},
+		},
+		Task: &api.CrosTestRunnerDynamicRequest_Task_PreTest{
+			PreTest: &api.PreTestTask{
+				DynamicIdentifier: common.CrosPassport,
+				ServiceAddress:    &labapi.IpEndpoint{},
+				DynamicDeps: []*api.DynamicDep{
+					{
+						Key:   common.ServiceAddress,
+						Value: common.CrosPassport,
+					},
+				},
+			},
+		},
+		Required: true,
 	}
 }

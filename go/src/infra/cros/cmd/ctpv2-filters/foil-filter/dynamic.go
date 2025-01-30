@@ -20,6 +20,7 @@ import (
 
 func GenerateDynamicUpdates(req *api.InternalTestplan, updater *FoilRequestUpdater, log *log.Logger) error {
 	modifyTestRequest(req, updater, log)
+	modifyPassportRequest(req, updater, log)
 	modifyPublishPath(common.RdbPublish, req, updater, log)
 	modifyPublishPath(common.GcsPublish, req, updater, log)
 	filterOutFaultyTests(req, updater, log)
@@ -36,6 +37,31 @@ func removePostProcess(req *api.InternalTestplan, log *log.Logger) {
 	err := dynamic_updates.AppendUserDefinedDynamicUpdates(&req.SuiteInfo.SuiteMetadata.DynamicUpdates, generator.Generate)
 	if err != nil {
 		log.Printf("Error while creating remove update, %s", err)
+	}
+}
+
+func modifyPassportRequest(req *api.InternalTestplan, updater *FoilRequestUpdater, log *log.Logger) {
+	if updater.PassportPath == "" {
+		return
+	}
+
+	generator := generators.NewModifyGenerator(dynamic_common.FindByDynamicIdentifier(common.CrosPassport))
+	generator.AddModification(
+		structpb.NewStringValue(updater.PassportPath),
+		map[string]string{
+			"orderedContainerRequests.0.containerImagePath": "value",
+		},
+	)
+	generator.AddModification(
+		structpb.NewStringValue("adb-network"),
+		map[string]string{
+			"orderedContainerRequests.0.network": "value",
+		},
+	)
+
+	err := dynamic_updates.AppendUserDefinedDynamicUpdates(&req.SuiteInfo.SuiteMetadata.DynamicUpdates, generator.Generate)
+	if err != nil {
+		log.Printf("Error while modifying passport request, %s", err)
 	}
 }
 
