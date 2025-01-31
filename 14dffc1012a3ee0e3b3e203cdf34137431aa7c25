@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "586efe88_8a116c40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-01-31T04:34:40Z",
+      "side": 1,
+      "message": "Let\u0027s remove the warmup step from the build perf builders after submitting this CL.\nhttps://crrev.com/c/6217606",
+      "revId": "14dffc1012a3ee0e3b3e203cdf34137431aa7c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
