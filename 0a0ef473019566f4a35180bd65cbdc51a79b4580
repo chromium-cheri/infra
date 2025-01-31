@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f79eae_ded17a71",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-01-31T02:46:48Z",
+      "side": 1,
+      "message": "Just for my knowledge, Does `ui.IsTerminal()\u003dtrue` indicate `c.batch\u003dfalse`? Or are they independent?",
+      "range": {
+        "startLine": 573,
+        "startChar": 44,
+        "endLine": 573,
+        "endChar": 68
+      },
+      "revId": "0a0ef473019566f4a35180bd65cbdc51a79b4580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
