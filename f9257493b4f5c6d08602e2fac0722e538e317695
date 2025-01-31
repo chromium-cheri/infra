@@ -45,6 +45,30 @@
       },
       "revId": "f9257493b4f5c6d08602e2fac0722e538e317695",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f3c3a1f_399ec92a",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-01-31T00:50:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e3a6691_60dbbb35",
+      "range": {
+        "startLine": 127,
+        "startChar": 37,
+        "endLine": 127,
+        "endChar": 46
+      },
+      "revId": "f9257493b4f5c6d08602e2fac0722e538e317695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
