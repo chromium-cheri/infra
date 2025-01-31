@@ -16,6 +16,24 @@
       "message": "PTAL\n\nchange order of recording .siso_failed_targets and .siso_fs_state,\nso next build can see .siso_failed_targets when .siso_fs_state is saved.",
       "revId": "8c7b80d48c5f50804b0d036a647f75ee23f3d11e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65f65f0_f38a1ac3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-31T06:08:18Z",
+      "side": 1,
+      "message": "hmm. reverting the last patchset",
+      "parentUuid": "c437385e_d0747437",
+      "revId": "8c7b80d48c5f50804b0d036a647f75ee23f3d11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
