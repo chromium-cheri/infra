@@ -708,6 +708,7 @@ loop:
 			err = b.runStep(ctx, step)
 			select {
 			case <-ctx.Done():
+				clog.Infof(ctx, "context done")
 				return
 			default:
 			}
@@ -743,6 +744,14 @@ loop:
 	wg.Wait()
 	close(errch)
 	err = <-errdone
+	select {
+	case <-ctx.Done():
+		clog.Infof(ctx, "context canceled")
+		if err == nil {
+			err = context.Cause(ctx)
+		}
+	default:
+	}
 	if !b.verbose {
 		// replace 2 progress lines.
 		if err == nil {
