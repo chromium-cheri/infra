@@ -785,6 +785,12 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 		return stats, err
 	}
 	defer func() {
+		err := hashFS.Close(ctx)
+		if err != nil {
+			clog.Errorf(ctx, "close hashfs: %v", err)
+		}
+	}()
+	defer func() {
 		if c.dryRun {
 			return
 		}
@@ -833,12 +839,6 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 		serr := saveTargets(ctx, lastTargetsFilename, targets)
 		if serr != nil {
 			clog.Warningf(ctx, "failed to save last targets: %v", serr)
-		}
-	}()
-	defer func() {
-		err := hashFS.Close(ctx)
-		if err != nil {
-			clog.Errorf(ctx, "close hashfs: %v", err)
 		}
 	}()
 	if err := hashFS.LoadErr(); err != nil {
