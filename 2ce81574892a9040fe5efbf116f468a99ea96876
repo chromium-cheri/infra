@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37918b3e_324f22b7",
+        "filename": "go/src/infra/fleetconsole/alembic.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-01-31T15:33:53Z",
+      "side": 1,
+      "message": "The only changes to this file I\u0027ve mande compared with the one automatically generated are changing the timezone and sqlalchemy.url",
+      "revId": "2ce81574892a9040fe5efbf116f468a99ea96876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf0636b2_09a35f07",
+        "filename": "go/src/infra/fleetconsole/alembic/env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-01-31T15:33:53Z",
+      "side": 1,
+      "message": "I\u0027ve not changed this file compared with the auto generated version",
+      "revId": "2ce81574892a9040fe5efbf116f468a99ea96876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
