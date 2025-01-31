@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec0cf55_727a91a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-31T07:56:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08e2f65d_ed9bb665",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "966e685779cf7f77a2aed5e27d7a76d5c88edd39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b63bcc26_542c2a79",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-31T07:55:10Z",
       "side": 1,
       "message": "The line 1466 is about number of jobs, maybe better to link to line 1481 (same code, but for max failures)?\n\n```suggestion\nhttps://github.com/ninja-build/ninja/blob/v1.12.1/src/ninja.cc#L1481\n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 68
+      },
+      "revId": "966e685779cf7f77a2aed5e27d7a76d5c88edd39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ee749a_db771d56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-01-31T07:56:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b63bcc26_542c2a79",
       "range": {
         "startLine": 14,
         "startChar": 0,
