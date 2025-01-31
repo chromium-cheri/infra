@@ -224,7 +224,10 @@
       "[CACHE]/pkgbuild",
       "-target-platform",
       "linux-amd64",
-      "-upload",
+      "-update=True",
+      "-build=True",
+      "-upload=True",
+      "-update-source-lock=False",
       "-spec-pool",
       "[CACHE]/builder/package_repo"
     ],
