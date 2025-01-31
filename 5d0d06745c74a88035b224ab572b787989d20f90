@@ -46,6 +46,30 @@
       },
       "revId": "5d0d06745c74a88035b224ab572b787989d20f90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca501ed_c2676c92",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-01-31T17:30:36Z",
+      "side": 1,
+      "message": "ohhhh it looks like that\u0027s how the pylint devs warn pylint users for deprecated options.",
+      "parentUuid": "5f248873_c305dc89",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 138,
+        "endChar": 67
+      },
+      "revId": "5d0d06745c74a88035b224ab572b787989d20f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
