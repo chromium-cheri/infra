@@ -1125,6 +1125,7 @@ func flattenList(ctx context.Context, allHw []*api.SchedulingUnitOptions) map[ui
 
 			flattened := &api.SchedulingUnitOptions{
 				SchedulingUnits: []*api.SchedulingUnit{innerHW},
+				PublishKeys:     hw.GetPublishKeys(),
 			}
 
 			flattenedHash, err := hashstructure.Hash(flattened, hashstructure.FormatV2, nil)
