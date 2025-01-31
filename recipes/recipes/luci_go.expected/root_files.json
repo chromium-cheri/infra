@@ -570,13 +570,6 @@
   },
   {
     "cmd": [],
-    "name": "write results",
-    "~followup_annotations": [
-      "@@@SET_BUILD_PROPERTY@tricium@\"{\\n\\\"comments\\\": [\\n{\\n\\\"category\\\": \\\"golangci-lint\\\",\\n\\\"endLine\\\": 250,\\n\\\"message\\\": \\\"Linter: deadcode\\\\n\\\\n`foo` is unused\\\",\\n\\\"path\\\": \\\"client/cmd/isolate/lib/batch_archive.go\\\",\\n\\\"startLine\\\": 250\\n},\\n{\\n\\\"category\\\": \\\"golangci-lint\\\",\\n\\\"endLine\\\": 20,\\n\\\"message\\\": \\\"\\\\nImport order is not sorted.\\\\nRun `golangci-lint run --fix auth_service/impl/model` to fix this.\\\",\\n\\\"path\\\": \\\"auth_service/impl/model/init.go\\\",\\n\\\"startLine\\\": 20\\n}\\n]\\n}\"@@@"
-    ]
-  },
-  {
-    "cmd": [],
     "name": "upload 2 findings to ResultDB",
     "~followup_annotations": [
       "@@@STEP_TEXT@artifact_id: findings-00000000-0000-0000-0000-000000001337@@@",
@@ -593,7 +586,9 @@
       "@@@STEP_LOG_LINE@findings.json@          \"project\": \"infra\"@@@",
       "@@@STEP_LOG_LINE@findings.json@        },@@@",
       "@@@STEP_LOG_LINE@findings.json@        \"range\": {@@@",
+      "@@@STEP_LOG_LINE@findings.json@          \"end_column\": 5,@@@",
       "@@@STEP_LOG_LINE@findings.json@          \"end_line\": 250,@@@",
+      "@@@STEP_LOG_LINE@findings.json@          \"start_column\": 5,@@@",
       "@@@STEP_LOG_LINE@findings.json@          \"start_line\": 250@@@",
       "@@@STEP_LOG_LINE@findings.json@        }@@@",
       "@@@STEP_LOG_LINE@findings.json@      },@@@",
@@ -669,7 +664,7 @@
       }
     },
     "name": "upload 2 findings to ResultDB.upload_invocation_artifacts",
-    "stdin": "{\"requests\": [{\"artifact\": {\"artifactId\": \"findings-00000000-0000-0000-0000-000000001337\", \"contentType\": \"application/vnd.google.protobuf+gzip\", \"contents\": \"H4sIAAAAAAACA5WOPUrFQBRGSVB5DNiEV4Q0XguxSqZ3B4KVlV0ymblJLszMfcxPdAvuwEW5GOtXmZQiFrbng+8c8VGI65mt8rOm1pJP1SikAL0EdpRdG3AlfO1m5tli5Bw0dppddUl+Cqr+er+DsrrXltAnqZ2RFLe3hNLSKEeV9NKroBdacftorg7noj4Xze3TZsLwAAaV0WxQiGFiHoAiZJ8jGijF56+0l/+n3aiclj5iWEmjJHey0m0+K8lT2pMuDsf62PTi0Z04JOBgMOwZnhPEjaDpxHP2MPxIgbChtp3oDf4QDJAY9j0tFDsovwGFAPrMagEAAA==\"}, \"parent\": \"invocations/build:8945511751514863184\"}]}",
+    "stdin": "{\"requests\": [{\"artifact\": {\"artifactId\": \"findings-00000000-0000-0000-0000-000000001337\", \"contentType\": \"application/vnd.google.protobuf+gzip\", \"contents\": \"H4sIAAAAAAACA5WOvUrEQBRG2WBgGRAkbBHSeC0Wq2R630CwsrJLsjM3yYWZucv8RF/Bd/CRfBjrrZyUIha254PvHPGxE9czm9HNilpDLlaTkALU4tlSsq3HlfC1m5lng4GTV9gptlVJbvJj/fV+hKK6V4bQRamslhTyW0Rp6CRPY1RLP3q10Ir5oxH7y+6mrC87KJu7p2xD/wAaR61YoxDDxDwABUguBdRQiM9feS//z7sdU1z6gH4lhZLs2UibfUaSo7hlXe0P9aHpxaM9s4/AXqPfMhxHCJmg7sRzcjD8SAGfUdtO9AZ/CAaIDNseFwodFN+JhcP3bgEAAA==\"}, \"parent\": \"invocations/build:8945511751514863184\"}]}",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@json.output@{}@@@",
@@ -680,7 +675,7 @@
       "@@@STEP_LOG_LINE@json.input@      \"artifact\": {@@@",
       "@@@STEP_LOG_LINE@json.input@        \"artifactId\": \"findings-00000000-0000-0000-0000-000000001337\",@@@",
       "@@@STEP_LOG_LINE@json.input@        \"contentType\": \"application/vnd.google.protobuf+gzip\",@@@",
-      "@@@STEP_LOG_LINE@json.input@        \"contents\": \"H4sIAAAAAAACA5WOPUrFQBRGSVB5DNiEV4Q0XguxSqZ3B4KVlV0ymblJLszMfcxPdAvuwEW5GOtXmZQiFrbng+8c8VGI65mt8rOm1pJP1SikAL0EdpRdG3AlfO1m5tli5Bw0dppddUl+Cqr+er+DsrrXltAnqZ2RFLe3hNLSKEeV9NKroBdacftorg7noj4Xze3TZsLwAAaV0WxQiGFiHoAiZJ8jGijF56+0l/+n3aiclj5iWEmjJHey0m0+K8lT2pMuDsf62PTi0Z04JOBgMOwZnhPEjaDpxHP2MPxIgbChtp3oDf4QDJAY9j0tFDsovwGFAPrMagEAAA==\"@@@",
+      "@@@STEP_LOG_LINE@json.input@        \"contents\": \"H4sIAAAAAAACA5WOvUrEQBRG2WBgGRAkbBHSeC0Wq2R630CwsrJLsjM3yYWZucv8RF/Bd/CRfBjrrZyUIha254PvHPGxE9czm9HNilpDLlaTkALU4tlSsq3HlfC1m5lng4GTV9gptlVJbvJj/fV+hKK6V4bQRamslhTyW0Rp6CRPY1RLP3q10Ir5oxH7y+6mrC87KJu7p2xD/wAaR61YoxDDxDwABUguBdRQiM9feS//z7sdU1z6gH4lhZLs2UibfUaSo7hlXe0P9aHpxaM9s4/AXqPfMhxHCJmg7sRzcjD8SAGfUdtO9AZ/CAaIDNseFwodFN+JhcP3bgEAAA==\"@@@",
       "@@@STEP_LOG_LINE@json.input@      },@@@",
       "@@@STEP_LOG_LINE@json.input@      \"parent\": \"invocations/build:8945511751514863184\"@@@",
       "@@@STEP_LOG_LINE@json.input@    }@@@",
