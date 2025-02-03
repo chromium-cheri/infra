@@ -101,16 +101,33 @@ func AddContainerArg(req *api.InternalTestplan, gcu *GenericContainerUpdater, lo
 	}
 
 	generator := generators.NewModifyGenerator(dynamic_common.FindByDynamicIdentifier(common.CrosTest))
-	generator.AddModification(
-		&api.DynamicDep{
-			Key: "testRequest.testSuites.0.executionMetadata.args",
-			Value: fmt.Sprintf(`JSON={"flag":"%s","value":"${%s.address}:${%s.port}"}`,
-				cliArgName, gcu.ContainerName, gcu.ContainerName),
-		},
-		map[string]string{
-			"test.dynamicDeps": "",
-		},
-	)
 
+	if isAlRun(req) {
+		// If using AL, then we need to pass the argument as -extra-test-params.
+		// We also need to pass host/port separately as args are expected to be
+		// delimited by :.
+		log.Printf("AL run detected")
+		generator.AddModification(
+			&api.DynamicDep{
+				Key: "testRequest.testSuites.0.executionMetadata.args",
+				Value: fmt.Sprintf(`JSON={"flag":"extra-test-params_%s","value":"%s_host:${%s.address},%s_port:${%s.port}"}`,
+					gcu.ContainerName, cliArgName, gcu.ContainerName, cliArgName, gcu.ContainerName),
+			},
+			map[string]string{
+				"test.dynamicDeps": "",
+			},
+		)
+	} else {
+		generator.AddModification(
+			&api.DynamicDep{
+				Key: "testRequest.testSuites.0.executionMetadata.args",
+				Value: fmt.Sprintf(`JSON={"flag":"%s","value":"${%s.address}:${%s.port}"}`,
+					cliArgName, gcu.ContainerName, gcu.ContainerName),
+			},
+			map[string]string{
+				"test.dynamicDeps": "",
+			},
+		)
+	}
 	return dynamic_updates.AppendUserDefinedDynamicUpdates(&req.SuiteInfo.SuiteMetadata.DynamicUpdates, generator.Generate)
 }
