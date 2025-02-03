@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0f7c7b_c0cdb27e",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-03T04:27:19Z",
+      "side": 0,
+      "message": "ah, need to call b.outputs when cache hit case to make sure outputs are written to disk?",
+      "revId": "7e994df89895e9aae3b81419dba67b5ae0d6856b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
