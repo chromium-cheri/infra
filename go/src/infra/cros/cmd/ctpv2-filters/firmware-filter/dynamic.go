@@ -18,7 +18,7 @@ import (
 // scheduling unit's dynamic lookup table.
 func GenerateDynamicInfo(req *api.InternalTestplan, specs *FirmwareSpecs, log *log.Logger) error {
 	// Create Dynamic Updates.
-	if err := generateProvisionRequests(req, specs); err != nil {
+	if err := generateProvisionRequests(req, specs, log); err != nil {
 		return err
 	}
 
@@ -30,45 +30,11 @@ func GenerateDynamicInfo(req *api.InternalTestplan, specs *FirmwareSpecs, log *l
 
 // generateProvisionRequests loops through each swarming definition and
 // builds out the firmware provision request.
-func generateProvisionRequests(req *api.InternalTestplan, specs *FirmwareSpecs) error {
+func generateProvisionRequests(req *api.InternalTestplan, specs *FirmwareSpecs, log *log.Logger) error {
 	dynamicHelper := NewDynamicFirmwareProvisionHelper(specs)
 
-	// Legacy primary
-	suiteMetadata := req.GetSuiteInfo().GetSuiteMetadata()
-	if len(suiteMetadata.GetTargetRequirements()) > 0 {
-		hwDef := suiteMetadata.GetTargetRequirements()[0].GetHwRequirements().GetHwDefinition()
-		if len(hwDef) > 0 {
-			swarmingDef := hwDef[0]
-			dynamicHelper.GenerateProvisionRequest(req, swarmingDef)
-		}
-	}
-
-	// TODO (oldProto-azrahman): remove when schedulingOptions is fully rolled.
-	if len(suiteMetadata.GetSchedulingUnits()) > 0 {
-		for _, schedulingUnit := range suiteMetadata.GetSchedulingUnits() {
-			generateProvisionRequestForSchedUnit(schedulingUnit, req, dynamicHelper)
-		}
-	}
-
-	if len(suiteMetadata.GetSchedulingUnitOptions()) > 0 {
-		for _, schedOption := range suiteMetadata.GetSchedulingUnitOptions() {
-			for _, schedulingUnit := range schedOption.GetSchedulingUnits() {
-				generateProvisionRequestForSchedUnit(schedulingUnit, req, dynamicHelper)
-			}
-		}
-	}
-
-	return nil
-}
-
-func generateProvisionRequestForSchedUnit(schedUnit *api.SchedulingUnit, req *api.InternalTestplan, dynamicHelper *DynamicFirmwareProvisionHelper) {
-	swarmingDef := schedUnit.GetPrimaryTarget().GetSwarmingDef()
-	dynamicHelper.GenerateProvisionRequest(req, swarmingDef)
-
-	for _, companion := range schedUnit.GetCompanionTargets() {
-		swarmingDef := companion.GetSwarmingDef()
-		dynamicHelper.GenerateProvisionRequest(req, swarmingDef)
-	}
+	// Add container request
+	return dynamicHelper.GenerateProvisionRequest(req, log)
 }
 
 // generateDynamicUpdateLookupTables populates the lookup table for the primary

@@ -6,13 +6,12 @@ package main
 
 import (
 	"fmt"
-
 	"google.golang.org/protobuf/types/known/anypb"
+	"log"
 
 	goconfig "go.chromium.org/chromiumos/config/go"
 	gobuildapi "go.chromium.org/chromiumos/config/go/build/api"
 	"go.chromium.org/chromiumos/config/go/test/api"
-	dut_api "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/chromiumos/test/ctpv2/common/dynamic_updates/builders"
 	"go.chromium.org/chromiumos/test/ctpv2/common/dynamic_updates/common"
 	"go.chromium.org/chromiumos/test/ctpv2/common/dynamic_updates/helpers"
@@ -70,25 +69,21 @@ func (DH *DynamicFirmwareProvisionHelper) ApplyFirmwareProvisionToLookup(lookupT
 }
 
 // GenerateProvisionRequest creates a dynamic firmware request for chromeos devices.
-func (DH *DynamicFirmwareProvisionHelper) GenerateProvisionRequest(req *api.InternalTestplan, swarmingDef *api.SwarmingDefinition) error {
-	switch swarmingDef.GetDutInfo().GetDutType().(type) {
-	case *dut_api.Dut_Chromeos:
-		deviceId := common.NewPrimaryDeviceIdentifier()
-		if DH.count > 0 {
-			deviceId = common.NewCompanionDeviceIdentifier(helpers.Board.WithIndex(DH.count).AsPlaceholder())
-		}
-		taskId := common.NewTaskIdentifier(CrosFwProvision).AddDeviceId(deviceId)
-		containerBuilders := []*builders.ContainerBuilder{
-			helpers.NewCrosDutContainer(deviceId),
-			newFirmwareProvisionContainer(taskId),
-		}
-
-		return helpers.GenerateProvisionRequest(
-			req, taskId, deviceId,
-			containerBuilders,
-			DH.newFirmwareInstallRequest(),
-		)
+func (DH *DynamicFirmwareProvisionHelper) GenerateProvisionRequest(req *api.InternalTestplan, log *log.Logger) error {
+	deviceId := common.NewPrimaryDeviceIdentifier()
+	if DH.count > 0 {
+		deviceId = common.NewCompanionDeviceIdentifier(helpers.Board.WithIndex(DH.count).AsPlaceholder())
 	}
+	taskId := common.NewTaskIdentifier(CrosFwProvision).AddDeviceId(deviceId)
+	containerBuilders := []*builders.ContainerBuilder{
+		newFirmwareProvisionContainer(taskId),
+	}
+
+	return helpers.GenerateProvisionRequest(
+		req, taskId, deviceId,
+		containerBuilders,
+		DH.newFirmwareInstallRequest(),
+	)
 
 	return nil
 }
