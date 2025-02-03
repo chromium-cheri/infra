@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42570478_3faaa957",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-03T22:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23d0a24e_e134a43c",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "cd41f6df8f887e53f68e9edce0611f5c1f39c957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "792cf793_75f0dc43",
@@ -185,6 +209,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea65a837_3a2fb620",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-03T22:37:30Z",
+      "side": 1,
+      "message": "resolved in offline discussion. for now keep as it is as they can be changed and use contants is very small optiomization.",
+      "parentUuid": "792cf793_75f0dc43",
+      "range": {
+        "startLine": 274,
+        "startChar": 1,
+        "endLine": 277,
+        "endChar": 25
+      },
+      "revId": "cd41f6df8f887e53f68e9edce0611f5c1f39c957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8bdc6fa_532ef77b",
@@ -226,6 +274,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf895a5_90195b9e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-03T22:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8bdc6fa_532ef77b",
+      "range": {
+        "startLine": 292,
+        "startChar": 32,
+        "endLine": 292,
+        "endChar": 65
+      },
+      "revId": "cd41f6df8f887e53f68e9edce0611f5c1f39c957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56cfc487_cc73f483",
@@ -263,6 +335,30 @@
           ]
         }
       ],
+      "revId": "cd41f6df8f887e53f68e9edce0611f5c1f39c957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02962825_2ee88a96",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-03T22:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56cfc487_cc73f483",
+      "range": {
+        "startLine": 301,
+        "startChar": 10,
+        "endLine": 301,
+        "endChar": 89
+      },
       "revId": "cd41f6df8f887e53f68e9edce0611f5c1f39c957",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -324,6 +420,30 @@
           ]
         }
       ],
+      "revId": "cd41f6df8f887e53f68e9edce0611f5c1f39c957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d726b871_23b1f2b1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-03T22:37:30Z",
+      "side": 1,
+      "message": "resolved offline as the method is planneed to be extended for more option to execute.",
+      "parentUuid": "bd94ad59_a2334c81",
+      "range": {
+        "startLine": 322,
+        "startChar": 2,
+        "endLine": 322,
+        "endChar": 34
+      },
       "revId": "cd41f6df8f887e53f68e9edce0611f5c1f39c957",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
