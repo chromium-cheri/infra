@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a67c9f00_e93e1216",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/firmware-filter/dynamic_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427718
+      },
+      "writtenOn": "2025-02-03T23:33:41Z",
+      "side": 1,
+      "message": "nit: 2025?",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9f211c78_848ab81a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/firmware-filter/dynamic_test.go",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright 2025 The Chromium Authors\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f607f9a100bc4c87626b9010d27341072b87216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
