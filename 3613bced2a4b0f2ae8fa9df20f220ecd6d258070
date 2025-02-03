@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ead10f3_a91044c0",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-02-03T12:10:19Z",
+      "side": 1,
+      "message": "@jakubowskit@google.com isn\u0027t that where you remove it for ADB support?",
+      "range": {
+        "startLine": 1024,
+        "startChar": 0,
+        "endLine": 1024,
+        "endChar": 10
+      },
+      "revId": "3613bced2a4b0f2ae8fa9df20f220ecd6d258070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
