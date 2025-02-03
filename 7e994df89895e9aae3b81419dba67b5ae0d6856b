@@ -16,6 +16,24 @@
       "message": "ah, need to call b.outputs when cache hit case to make sure outputs are written to disk?",
       "revId": "7e994df89895e9aae3b81419dba67b5ae0d6856b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7cae4ea_a19ac734",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-03T04:37:51Z",
+      "side": 0,
+      "message": "or fast local needs to run scandeps before prepareLocalInputs?",
+      "parentUuid": "af0f7c7b_c0cdb27e",
+      "revId": "7e994df89895e9aae3b81419dba67b5ae0d6856b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
