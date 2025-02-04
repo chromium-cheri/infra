@@ -81,7 +81,7 @@ func ConfigureCORS(ctx context.Context, srv *server.Server) {
 			addresses := []string{"localhost:", "luci-milo-dev.appspot.com", "luci-milo.appspot.com", "ci.chromium.org"}
 
 			matches := slices.ContainsFunc(addresses, func(address string) bool {
-				return strings.HasPrefix(origin, "https://"+address) || strings.HasPrefix(origin, "http://"+address)
+				return strings.HasPrefix(origin, "https://"+address) || strings.HasPrefix(origin, "http://"+address) || strings.HasSuffix(origin, address)
 			})
 
 			if matches {
