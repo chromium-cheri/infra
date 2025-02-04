@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75580bdc_b746ca95",
+        "filename": "go/src/infra/experimental/cipd_manifest_experiments/cas.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-02-04T03:22:18Z",
+      "side": 1,
+      "message": "hmmm I understand this is an experimental code though I\u0027m not sure we really need locks for 3 different scopes...",
+      "revId": "465e1eff041dc2006db867d8042fa73007a27a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b4d2ee9_5ea7b611",
@@ -14,6 +31,40 @@
       "writtenOn": "2025-02-04T01:04:50Z",
       "side": 1,
       "message": "iiuc we have both \"chunked directory\" (list of chunk files) and \"chunked\" (list of chunks) in proto. Do they serve the same purpose?",
+      "revId": "465e1eff041dc2006db867d8042fa73007a27a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb3045a_177f8ec9",
+        "filename": "go/src/infra/experimental/cipd_manifest_experiments/manifest.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-02-04T03:22:18Z",
+      "side": 1,
+      "message": "is there any context about where HashGroups will be used?",
+      "revId": "465e1eff041dc2006db867d8042fa73007a27a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbfd3867_44f421a0",
+        "filename": "go/src/infra/experimental/cipd_manifest_experiments/oci.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-02-04T03:22:18Z",
+      "side": 1,
+      "message": "Or maybe use https://github.com/opencontainers/image-spec/blob/main/specs-go/v1/manifest.go?",
       "revId": "465e1eff041dc2006db867d8042fa73007a27a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
