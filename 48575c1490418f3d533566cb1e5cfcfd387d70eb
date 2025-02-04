@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca16165_3df517d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-02-04T04:43:54Z",
+      "side": 1,
+      "message": "SGTM % nit",
+      "revId": "48575c1490418f3d533566cb1e5cfcfd387d70eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab43960_876d440c",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-02-04T04:43:54Z",
+      "side": 1,
+      "message": "nit: add more context in `Is MH` action documentation, assuming it\u0027s refering to mobile harness? Currently seems there is documentation give context what MH is stands for across PARIS.",
+      "range": {
+        "startLine": 168,
+        "startChar": 5,
+        "endLine": 168,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fcb769ac_c7bdb948",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+              "range": {
+                "startLine": 146,
+                "startChar": 0,
+                "endLine": 147,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Is not Mobile Harness\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Is Mobile Harness\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48575c1490418f3d533566cb1e5cfcfd387d70eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
