@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e15ac371_5e2d155b",
+        "filename": "go/src/infra/experimental/cipd_manifest_experiments/cas.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-04T05:41:12Z",
+      "side": 1,
+      "message": "Each manifest flavor has a different way of encoding a large file - this is the method I\u0027ve tenatively picked for the CAS protos (defined in github.com/bazelbuild/remote-apis/). The proto manifest is a different form entirely and is a proto I just made up 😊",
+      "parentUuid": "5b4d2ee9_5ea7b611",
+      "revId": "465e1eff041dc2006db867d8042fa73007a27a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbb3045a_177f8ec9",
         "filename": "go/src/infra/experimental/cipd_manifest_experiments/manifest.proto",
         "patchSetId": 12
@@ -48,6 +66,24 @@
       "writtenOn": "2025-02-04T03:22:18Z",
       "side": 1,
       "message": "is there any context about where HashGroups will be used?",
+      "revId": "465e1eff041dc2006db867d8042fa73007a27a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e4093d_e583ae12",
+        "filename": "go/src/infra/experimental/cipd_manifest_experiments/manifest.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-04T05:41:12Z",
+      "side": 1,
+      "message": "yep, will sync in chat",
+      "parentUuid": "fbb3045a_177f8ec9",
       "revId": "465e1eff041dc2006db867d8042fa73007a27a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2025-02-04T03:22:18Z",
       "side": 1,
       "message": "Or maybe use https://github.com/opencontainers/image-spec/blob/main/specs-go/v1/manifest.go?",
+      "revId": "465e1eff041dc2006db867d8042fa73007a27a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c47129_a7611e2a",
+        "filename": "go/src/infra/experimental/cipd_manifest_experiments/oci.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-04T05:41:12Z",
+      "side": 1,
+      "message": "Huh... I found a different copy of those that were out of date. I can probably switch to these.",
+      "parentUuid": "fbfd3867_44f421a0",
       "revId": "465e1eff041dc2006db867d8042fa73007a27a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
