@@ -68,6 +68,23 @@
       "parentUuid": "36374240_551c35d8",
       "revId": "d0cbc21ca3ceef2b16c71eefadc492370fc360c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33b3c0f_6328613e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-04T20:33:02Z",
+      "side": 1,
+      "message": "Bizarrely, staticcheck is ignoring its own config which has a permanent opt-out for deprecated stuff.\n\n```\n  # Use of deprecated API. Very common, including in generated code. This check can likely never be enabled.\n  \"-SA1019\",\n```",
+      "revId": "d0cbc21ca3ceef2b16c71eefadc492370fc360c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
