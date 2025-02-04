@@ -85,6 +85,42 @@
       "message": "Bizarrely, staticcheck is ignoring its own config which has a permanent opt-out for deprecated stuff.\n\n```\n  # Use of deprecated API. Very common, including in generated code. This check can likely never be enabled.\n  \"-SA1019\",\n```",
       "revId": "d0cbc21ca3ceef2b16c71eefadc492370fc360c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02791a6f_286c418d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-02-04T20:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "066b2ac2_2edef212",
+      "revId": "d0cbc21ca3ceef2b16c71eefadc492370fc360c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "196e2979_7852abba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-02-04T20:37:17Z",
+      "side": 1,
+      "message": "Oh weird yeah. yeah this check was pretty hard to fix haha I was leaving it as a TODO but glad to hear it isn\u0027t actually an issue. Thanks for taking a look at the CL!",
+      "parentUuid": "d33b3c0f_6328613e",
+      "revId": "d0cbc21ca3ceef2b16c71eefadc492370fc360c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
