@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc85961_08bdf0b3",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/generic-container-filter/main.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-02-04T15:53:04Z",
+      "side": 1,
+      "message": "nit: Not a huge fan of calling this filter a `generic-container-filter` while providing only a path to inserting it into cros-test\u0027s args.\n\nThat being said, most of this is generic container spin ups, so I\u0027ll +1 to unblock.",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 153
+      },
+      "revId": "f87573a5fcd650ea7d7f30b33eaa6c04f6621bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
