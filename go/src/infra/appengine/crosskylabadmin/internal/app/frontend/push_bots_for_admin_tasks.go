@@ -129,9 +129,7 @@ func (p *adminTaskBotPusher) pushRepairDUTsForGivenPool(ctx context.Context, swa
 	var bots []*swarmingv2.BotInfo
 	rawBots, err := p.swarmingClient.ListAliveIdleBotsInPool(ctx, swarmingPool, dims)
 
-	cfg := config.Get(ctx)
-	botsNotSkipped := FilterBotBySkipHosts(cfg.GetParis().GetDutRepair().GetSkipHosts(), rawBots)
-	for _, bot := range botsNotSkipped {
+	for _, bot := range rawBots {
 		if !holdouts[bot.BotId] {
 			bots = append(bots, bot)
 		}
