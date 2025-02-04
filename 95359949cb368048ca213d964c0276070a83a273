@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5809dd41_e75a7d8c",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-04T02:21:36Z",
+      "side": 1,
+      "message": "this will presumably have lots of people eventually\n\nI think this should be limited to a dev team",
+      "range": {
+        "startLine": 48,
+        "startChar": 52,
+        "endLine": 48,
+        "endChar": 72
+      },
+      "revId": "95359949cb368048ca213d964c0276070a83a273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eaf4027_37e911eb",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/clean_exit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-04T02:21:36Z",
+      "side": 1,
+      "message": "This will drop in-flight connection.\n\nYou can try sending SIGTERM to the current process, it will initiate a more graceful shutdown. \n\nThough I\u0027m not sure how much graceful it would be without cooperation from Cloud Run frontend.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "95359949cb368048ca213d964c0276070a83a273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
