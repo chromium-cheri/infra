@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2edb196_5183bbcd",
+        "filename": "go/src/infra/experimental/cipd_manifest_experiments/cas.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-04T07:41:42Z",
+      "side": 1,
+      "message": "I probably could reuse dirsMu, but it\u0027s fine 😊... this mutex protects the hash fields and only the hash fields.",
+      "parentUuid": "75580bdc_b746ca95",
+      "revId": "465e1eff041dc2006db867d8042fa73007a27a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b4d2ee9_5ea7b611",
@@ -66,6 +84,24 @@
       "writtenOn": "2025-02-04T06:09:17Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "e15ac371_5e2d155b",
+      "revId": "465e1eff041dc2006db867d8042fa73007a27a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8605a493_e5bd03f6",
+        "filename": "go/src/infra/experimental/cipd_manifest_experiments/cas.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-04T07:41:42Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "e15ac371_5e2d155b",
       "revId": "465e1eff041dc2006db867d8042fa73007a27a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -137,6 +173,24 @@
       "side": 1,
       "message": "Huh... I found a different copy of those that were out of date. I can probably switch to these.",
       "parentUuid": "fbfd3867_44f421a0",
+      "revId": "465e1eff041dc2006db867d8042fa73007a27a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ecfb2e1_7cdd2589",
+        "filename": "go/src/infra/experimental/cipd_manifest_experiments/oci.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-04T07:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8c47129_a7611e2a",
       "revId": "465e1eff041dc2006db867d8042fa73007a27a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
