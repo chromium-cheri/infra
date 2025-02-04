@@ -46,6 +46,29 @@
       },
       "revId": "aac2deabe3b186e1e28fff1820c7f45f39cd7bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92aa3eaf_63937e7c",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-04T05:48:47Z",
+      "side": 1,
+      "message": "Discussed offline: \nWe probably should use `AUTONINJA_BUILD_ID` env var to distinguish between developer builds and CI/CQ builds. This way, we also can make `*-build-perf-developer` builders to be similar to real devloper builds.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 168
+      },
+      "revId": "aac2deabe3b186e1e28fff1820c7f45f39cd7bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
