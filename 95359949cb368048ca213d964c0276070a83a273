@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f000ff9a_ecb869dd",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-04T02:24:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5809dd41_e75a7d8c",
+      "range": {
+        "startLine": 48,
+        "startChar": 52,
+        "endLine": 48,
+        "endChar": 72
+      },
+      "revId": "95359949cb368048ca213d964c0276070a83a273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eaf4027_37e911eb",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-04T02:21:36Z",
       "side": 1,
       "message": "This will drop in-flight connection.\n\nYou can try sending SIGTERM to the current process, it will initiate a more graceful shutdown. \n\nThough I\u0027m not sure how much graceful it would be without cooperation from Cloud Run frontend.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "95359949cb368048ca213d964c0276070a83a273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8c0b3f_1985ea6a",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/clean_exit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-04T02:24:55Z",
+      "side": 1,
+      "message": "I removed the time.Sleep(...) because it\u0027s unnecessary.\n\nThat won\u0027t be a more graceful shutdown, but it will be more immediate which will hopefully be less spooky.",
+      "parentUuid": "6eaf4027_37e911eb",
       "range": {
         "startLine": 17,
         "startChar": 1,
