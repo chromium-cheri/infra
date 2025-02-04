@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a571997_4af27eab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-02-04T06:07:13Z",
+      "side": 1,
+      "message": "http://b/377426017 might be more relevant bug?",
+      "revId": "826678a871f9217773a9388a0e1632c0d6570b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2e9ef4_ac94ed76",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-02-04T06:07:13Z",
+      "side": 1,
+      "message": "Better to use https://pkg.go.dev/os#LookupEnv instead?",
+      "range": {
+        "startLine": 112,
+        "startChar": 11,
+        "endLine": 112,
+        "endChar": 17
+      },
+      "revId": "826678a871f9217773a9388a0e1632c0d6570b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e78a637_0a61349f",
+        "filename": "go/src/infra/build/siso/build/run_remote.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-02-04T06:07:13Z",
+      "side": 1,
+      "message": "Could you add a link to bug for this?",
+      "range": {
+        "startLine": 112,
+        "startChar": 50,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "revId": "826678a871f9217773a9388a0e1632c0d6570b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6ddb4d2_bb695e78",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_fail_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-02-04T06:07:13Z",
+      "side": 1,
+      "message": "Better to use https://pkg.go.dev/os#LookupEnv instead?",
+      "range": {
+        "startLine": 223,
+        "startChar": 7,
+        "endLine": 223,
+        "endChar": 13
+      },
+      "revId": "826678a871f9217773a9388a0e1632c0d6570b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23abc64_3ea55a80",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_fail_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-02-04T06:07:13Z",
+      "side": 1,
+      "message": "Could you add a link to bug for this?",
+      "range": {
+        "startLine": 224,
+        "startChar": 5,
+        "endLine": 224,
+        "endChar": 9
+      },
+      "revId": "826678a871f9217773a9388a0e1632c0d6570b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
