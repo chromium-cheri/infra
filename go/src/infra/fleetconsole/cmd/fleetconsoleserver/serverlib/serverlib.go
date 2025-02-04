@@ -8,7 +8,6 @@ package serverlib
 import (
 	"context"
 	"net/http"
-	"slices"
 	"strconv"
 	"strings"
 
@@ -75,21 +74,10 @@ func ServerMain(srv *server.Server) error {
 
 func ConfigureCORS(ctx context.Context, srv *server.Server) {
 	srv.ConfigurePRPC(func(prpcSrv *prpc.Server) {
-		prpcSrv.AccessControl = func(ctx context.Context, origin string) prpc.AccessControlDecision {
-			// currently we are safe to allow localhost, especially as we are not storing auth state in a cookie
-			// in future it would be preferable to only allow localhost for dev environment and not on prod environment
-			addresses := []string{"localhost:", "luci-milo-dev.appspot.com", "luci-milo.appspot.com", "ci.chromium.org"}
-
-			matches := slices.ContainsFunc(addresses, func(address string) bool {
-				return strings.HasPrefix(origin, "https://"+address) || strings.HasPrefix(origin, "http://"+address)
-			})
-
-			if matches {
-				return prpc.AllowOriginAll(ctx, origin)
-			}
+		prpcSrv.AccessControl = func(context.Context, string) prpc.AccessControlDecision {
 			return prpc.AccessControlDecision{
-				AllowCrossOriginRequests: false,
-				AllowCredentials:         false,
+				AllowCrossOriginRequests: true,
+				AllowCredentials:         true,
 			}
 		}
 	})
