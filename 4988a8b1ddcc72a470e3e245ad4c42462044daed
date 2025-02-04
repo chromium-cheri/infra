@@ -34,6 +34,24 @@
       "parentUuid": "3cddac2c_f3dd4470",
       "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5705912_7c5eae56",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-04T13:43:42Z",
+      "side": 1,
+      "message": "Uh ok, thanks, didn\u0027t see that part.",
+      "parentUuid": "12c60c5a_103356f2",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
