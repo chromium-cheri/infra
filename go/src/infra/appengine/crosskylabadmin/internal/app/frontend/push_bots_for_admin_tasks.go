@@ -129,9 +129,7 @@ func (p *adminTaskBotPusher) pushRepairDUTsForGivenPool(ctx context.Context, swa
 	var bots []*swarmingv2.BotInfo
 	rawBots, err := p.swarmingClient.ListAliveIdleBotsInPool(ctx, swarmingPool, dims)
 
-	cfg := config.Get(ctx)
-	botsNotSkipped := FilterBotBySkipHosts(cfg.GetParis().GetDutRepair().GetSkipHosts(), rawBots)
-	for _, bot := range botsNotSkipped {
+	for _, bot := range rawBots {
 		if !holdouts[bot.BotId] {
 			bots = append(bots, bot)
 		}
@@ -180,6 +178,21 @@ func (p *adminTaskBotPusher) pushBotsForAdminTasksImpl(ctx context.Context, req 
 		if err != nil {
 			return nil, err
 		}
+	}
+
+	// Add skipped bots from the config in the holdouts
+	var skipHostList []string
+	switch req.TargetDutState {
+	case fleet.DutState_NeedsRepair:
+		skipHostList = cfg.GetParis().GetDutRepair().GetSkipHosts()
+	case fleet.DutState_NeedsManualRepair:
+		skipHostList = cfg.GetParis().GetDutRepairOnNeedsManualRepair().GetSkipHosts()
+	case fleet.DutState_RepairFailed:
+		skipHostList = cfg.GetParis().GetDutRepairOnRepairFailed().GetSkipHosts()
+	}
+
+	for _, value := range skipHostList {
+		holdouts[value] = true
 	}
 
 	// Loop through all the Swarming Pool configs and push duts for repair.
