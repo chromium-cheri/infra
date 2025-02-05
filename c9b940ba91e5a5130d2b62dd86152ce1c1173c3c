@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80651e9_7759169a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-05T08:28:32Z",
+      "side": 1,
+      "message": "Please also update https://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/go/src/infra_internal/go.mod#5 and https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/build/GO_VERSION",
+      "revId": "c9b940ba91e5a5130d2b62dd86152ce1c1173c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
