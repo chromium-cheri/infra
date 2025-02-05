@@ -129,9 +129,7 @@ func (p *adminTaskBotPusher) pushRepairDUTsForGivenPool(ctx context.Context, swa
 	var bots []*swarmingv2.BotInfo
 	rawBots, err := p.swarmingClient.ListAliveIdleBotsInPool(ctx, swarmingPool, dims)
 
-	cfg := config.Get(ctx)
-	botsNotSkipped := FilterBotBySkipHosts(cfg.GetParis().GetDutRepair().GetSkipHosts(), rawBots)
-	for _, bot := range botsNotSkipped {
+	for _, bot := range rawBots {
 		if !holdouts[bot.BotId] {
 			bots = append(bots, bot)
 		}
@@ -141,7 +139,7 @@ func (p *adminTaskBotPusher) pushRepairDUTsForGivenPool(ctx context.Context, swa
 	} else {
 		logging.Infof(ctx, "successfully get %d alive idle cros bots with dut_state %q in pool %q.", len(bots), dutState, swarmingPool)
 		//Parse BOT id to schedule tasks for readability.
-		repairBOTs := identifyBotsForRepair(ctx, bots)
+		repairBOTs := identifyBotsForRepair(ctx, bots, dutState)
 		err = clients.PushRepairDUTs(ctx, repairBOTs, dutState, swarmingPool)
 		if err != nil {
 			logging.Infof(ctx, "Push repair bots in pool %q: %v", swarmingPool, err)

@@ -279,9 +279,21 @@ var dutStatesForRepairTask = map[fleet.DutState]bool{
 }
 
 // identifyBotsForRepair identifies duts that need run admin repair.
-func identifyBotsForRepair(ctx context.Context, bots []*swarmingv2.BotInfo) (repairBOTs []string) {
+func identifyBotsForRepair(ctx context.Context, bots []*swarmingv2.BotInfo, dutState string) (repairBOTs []string) {
 	repairBOTs = make([]string, 0, len(bots))
-	for _, b := range bots {
+	cfg := config.Get(ctx)
+	var skipHostList []string
+	switch dutState {
+	case fleet.DutState_NeedsRepair.String():
+		skipHostList = cfg.GetParis().GetDutRepair().GetSkipHosts()
+	case fleet.DutState_NeedsManualRepair.String():
+		skipHostList = cfg.GetParis().GetDutRepairOnNeedsManualRepair().GetSkipHosts()
+	case fleet.DutState_RepairFailed.String():
+		skipHostList = cfg.GetParis().GetDutRepairOnRepairFailed().GetSkipHosts()
+	}
+
+	botsNotSkipped := FilterBotBySkipHosts(skipHostList, bots)
+	for _, b := range botsNotSkipped {
 		dims := util.DimensionsMapV2(b.Dimensions)
 		os, err := util.ExtractSingleValuedDimension(dims, clients.DutOSDimensionKey)
 		// Some bot may not have os dimension(e.g. scheduling unit), so we ignore the error here.
