@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27829135_ca4e74e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-05T19:35:48Z",
+      "side": 1,
+      "message": "LGTM % nits which are not critical for change but if you want  you can apply them.",
+      "revId": "48d6d1307680766cc7096337ade4c07dc1472839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f1a94c_85df6b50",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-05T19:35:48Z",
+      "side": 1,
+      "message": "nits: can be simplified for reading\n```\nfor _, dut :\u003d range duts {\n   if skipHostMap[dut] {\n       continue\n   }\n   filteredDuts \u003d append(filteredDuts, dut)\n} \n```\n\nalso in other place.",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 3
+      },
+      "revId": "48d6d1307680766cc7096337ade4c07dc1472839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad72239_7f54d157",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-05T19:35:48Z",
+      "side": 1,
+      "message": "nits: declire close to use as you can set the sise of it based on skipHostList",
+      "range": {
+        "startLine": 173,
+        "startChar": 1,
+        "endLine": 173,
+        "endChar": 37
+      },
+      "revId": "48d6d1307680766cc7096337ade4c07dc1472839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
