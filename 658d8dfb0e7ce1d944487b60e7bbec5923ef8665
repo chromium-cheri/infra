@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08eee8b_5ea885a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-05T05:51:23Z",
+      "side": 1,
+      "message": "PTAL - reverted the expectation changes. It looks like an upstream module has a non-deterministic output across platforms.",
+      "revId": "658d8dfb0e7ce1d944487b60e7bbec5923ef8665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
