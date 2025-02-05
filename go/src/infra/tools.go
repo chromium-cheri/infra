@@ -31,4 +31,6 @@ import (
 
 	// Delve is a go debugger. It is useful. Install it here as an end-user convenience.
 	_ "github.com/go-delve/delve/cmd/dlv"
+
+	_ "infra/cros/cmd/btpeer_manager"
 )
