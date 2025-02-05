@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ccaffe1_e6b9920f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-05T17:31:19Z",
+      "side": 1,
+      "message": "(I\u0027m just passing by).\n\nBefore you write a lot of SQL code, please consider changing the style to use SQL-injection \"safe\" APIs everywhere, even if hand-crafted SQL strings seem fine. Once only safe API is used, there\u0027s no need to think hard about whether a query parameter is already properly escaped or validated or not.\n\nBasically instead of \n\n```\nExecContext(fmt.Sprintf(\"SELECT * FROM Table where ID \u003d \u0027%s\u0027\", id)) \n```\n\nDo\n\n```\nExecContext(\"SELECT * FROM Table where ID \u003d ?\", id) \n```\n\nSee \nhttps://go.dev/doc/database/sql-injection\ngo/sql-injection",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cddac2c_f3dd4470",
