@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c36606_8edda6d9",
+        "filename": "go/src/infra/experimental/cipd_manifest_experiments/oci.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-02-05T00:39:57Z",
+      "side": 1,
+      "message": "Does it matter? from the spec: `Implementations storing or copying image manifests MUST NOT error on encountering a mediaType that is unknown to the implementation.` iiuc arbitrary mediaType is expected and allowed",
+      "revId": "08594be1fbf0f11efc3e52994964bd714a81fb95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
