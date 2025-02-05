@@ -4,14 +4,13 @@
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
 //
-//      http://www.apache.org/licenses/LICENSE-2.0
+//	http://www.apache.org/licenses/LICENSE-2.0
 //
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
 // Package convert contains code to convert from the Legacy JSON API to the new
 // Proto API, and vice-versa.
 package convert
@@ -26,9 +25,8 @@ import (
 	"strings"
 	"time"
 
-	"google.golang.org/protobuf/types/known/timestamppb"
-
 	"go.chromium.org/luci/common/errors"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"infra/chromeperf/pinpoint/proto"
 	"infra/chromeperf/pinpoint/server/identify"
@@ -60,40 +58,32 @@ func JobToValues(job *proto.JobSpec, userEmail string) (url.Values, error) {
 		return nil, errors.Reason("user email is required").Err()
 	}
 	v.Set("user", userEmail)
-
 	// Lift the configuration into a key.
 	if len(job.Config) == 0 {
 		return nil, errors.Reason("configuration is required").Err()
 	}
 	v.Set("configuration", job.Config)
-
 	// Always set the target into a key.
 	if len(job.Target) == 0 {
 		return nil, errors.Reason("target is required").Err()
 	}
 	v.Set("target", job.Target)
-
 	// Always convert the batch ID if it's defined.
 	if job.BatchId != "" {
 		v.Set("batch_id", job.BatchId)
 	}
-
 	v.Set("priority", fmt.Sprintf("%d", job.Priority))
-
 	v.Set("initial_attempt_count", fmt.Sprintf("%d", job.InitialAttemptCount))
-
 	// We're turning a floating point comparison magnitude to a string.
 	if job.ComparisonMagnitude != 0.0 {
 		v.Set("comparison_magnitude", fmt.Sprintf("%f", job.ComparisonMagnitude))
 	}
-
 	// Set the user agent, the default would be the gRPC service with a (git) version.
 	if job.UserAgent == "" {
 		v.Set("user_agent", identify.UserAgent)
 	} else {
 		v.Set("user_agent", job.UserAgent)
 	}
-
 	// Handle the spec for git hashes.
 	switch jk := job.JobKind.(type) {
 	case *proto.JobSpec_Bisection:
@@ -109,11 +99,9 @@ func JobToValues(job *proto.JobSpec, userEmail string) (url.Values, error) {
 		default:
 			return nil, errors.Reason("Unknown comparison mode provided: %v", job.GetComparisonMode()).Err()
 		}
-
 		// We ignore the repository here, because legacy Pinpoint's API didn't support those.
 		v.Set("start_git_hash", jk.Bisection.CommitRange.StartGitHash)
 		v.Set("end_git_hash", jk.Bisection.CommitRange.EndGitHash)
-
 		if jk.Bisection.Patch != nil {
 			p := jk.Bisection.Patch
 			patchURL, err := gerritChangeToURL(p)
@@ -137,14 +125,12 @@ func JobToValues(job *proto.JobSpec, userEmail string) (url.Values, error) {
 		default:
 			return nil, errors.Reason("Unknown comparison mode provided: %v", job.GetComparisonMode()).Err()
 		}
-
 		// The legacy Pinpoint API doesn't support specifying the Gitiles host/project as it assumes the only
 		// the Chromium codebase is being worked on.
 		if jk.Experiment.BaseCommit == nil {
 			return nil, errors.Reason("a base commit is required").Err()
 		}
 		v.Set("base_git_hash", jk.Experiment.BaseCommit.GitHash)
-
 		if jk.Experiment.ExperimentPatch != nil {
 			experimentPatchURL, err := gerritChangeToURL(jk.Experiment.ExperimentPatch)
 			if err != nil {
@@ -152,7 +138,6 @@ func JobToValues(job *proto.JobSpec, userEmail string) (url.Values, error) {
 			}
 			v.Set("experiment_patch", experimentPatchURL)
 		}
-
 		if jk.Experiment.ExperimentCommit != nil {
 			// Note the naming difference -- the legacy service supports "end_git_hash".
 			v.Set("end_git_hash", jk.Experiment.ExperimentCommit.GitHash)
@@ -171,7 +156,6 @@ func JobToValues(job *proto.JobSpec, userEmail string) (url.Values, error) {
 			v.Set("measurement_regex", jk.Experiment.MeasurementRegex)
 		}
 	}
-
 	// Process the benchmark arguments.
 	switch args := job.Arguments.(type) {
 	case *proto.JobSpec_TelemetryBenchmark:
@@ -185,14 +169,12 @@ func JobToValues(job *proto.JobSpec, userEmail string) (url.Values, error) {
 		case *proto.TelemetryBenchmark_StoryTags:
 			v.Set("story_tags", strings.Join(s.StoryTags.StoryTags, ","))
 		default:
-			return nil, errors.Reason("Unsupported story_selection in TelemetryBenchmark").
-				InternalReason("story_selection is %v", s).Err()
+			return nil, errors.Reason("Unsupported story_selection in TelemetryBenchmark").Err()
 		}
 		if tb.ExtraArgs != nil {
 			e, err := json.Marshal(tb.ExtraArgs)
 			if err != nil {
-				return nil, errors.Reason("failed to marshal extra args").
-					InternalReason("extra args is %v", tb.ExtraArgs).Err()
+				return nil, errors.Reason("failed to marshal extra args").Err()
 			}
 			v.Set("extra_test_args", string(e))
 		}
@@ -202,10 +184,8 @@ func JobToValues(job *proto.JobSpec, userEmail string) (url.Values, error) {
 		v.Set("trace", gb.Test)
 		v.Set("chart", gb.Measurement)
 	default:
-		return nil, errors.Reason("unsupported arguments in JobSpec").
-			InternalReason("args type is %v", args).Err()
+		return nil, errors.Reason("unsupported arguments in JobSpec").Err()
 	}
-
 	return v, nil
 }
 
@@ -296,7 +276,6 @@ func JobToProto(jsonSrc io.Reader) (*proto.Job, error) {
 	if err := json.NewDecoder(jsonSrc).Decode(l); err != nil {
 		return nil, errors.Annotate(err, "received ill-formed response from legacy service").Err()
 	}
-
 	return jsonJobToProto(l)
 }
 
@@ -304,15 +283,12 @@ func JobToProto(jsonSrc io.Reader) (*proto.Job, error) {
 // It may return a partially-translated proto along with an error.
 func jsonJobToProto(l *jsonJob) (*proto.Job, error) {
 	var errs errors.MultiError
-
 	// FIXME(dberris): Interpret the results better, differentiating experiments from bisections, etc.
 	cMode := jsonModeToProto(l.ComparisonMode)
-
 	ua, found := l.Arguments["user_agent"]
 	if !found {
 		ua = "(unknown)"
 	}
-
 	j := &proto.Job{
 		Name:           fmt.Sprintf("jobs/legacy-%s", l.JobID),
 		State:          jsonStatusToProto(l.Status),
@@ -337,7 +313,6 @@ func jsonJobToProto(l *jsonJob) (*proto.Job, error) {
 			}(),
 		},
 	}
-
 	// Only set ResultFiles if the job is finished, as documented in the API.
 	if j.State == proto.Job_SUCCEEDED {
 		if resultFile, err := urlToResultFile(l.ResultsURL); err != nil {
@@ -346,7 +321,6 @@ func jsonJobToProto(l *jsonJob) (*proto.Job, error) {
 			j.ResultFiles = []*proto.ResultFile{resultFile}
 		}
 	}
-
 	// We set the oneof field after initialising the proto because the
 	// comparison_mode field in the JSON response is overloaded. The
 	// proto doesn't have that problem because we're differentiating
@@ -380,25 +354,21 @@ func jsonJobToProto(l *jsonJob) (*proto.Job, error) {
 			}
 		}
 	}
-
 	if len(errs) > 0 {
 		return j, errors.Annotate(errs, "%d error(s) parsing %q", len(errs), j.Name).Err()
 	}
 	return j, nil
 }
-
 func addExperimentDetails(l *jsonJob, j *proto.Job) errors.MultiError {
 	var errs errors.MultiError
 	if expectedStates, foundStates := 2, len(l.State); expectedStates != foundStates {
 		errs = append(errs, errors.Reason("invalid state count in legacy response: want %d got %d", expectedStates, foundStates).Err())
 		return errs
 	}
-
 	// By convention we use the first state's change to be the
 	// "base" while the second state is the "experiment".
 	baseChange := &l.State[0].Change
 	expChange := &l.State[1].Change
-
 	experiment := &proto.Experiment{
 		BaseCommit: &proto.GitilesCommit{
 			Host:    baseChange.Commits[0].URL,
@@ -411,11 +381,9 @@ func addExperimentDetails(l *jsonJob, j *proto.Job) errors.MultiError {
 			GitHash: expChange.Commits[0].GitHash,
 		},
 	}
-
 	j.JobSpec.JobKind = &proto.JobSpec_Experiment{
 		Experiment: experiment,
 	}
-
 	// FIXME: Find a better way to expose this data from the legacy
 	// service's JSON response instead of parsing URLs.
 	// Parse the base patch, if there's any.
@@ -431,7 +399,6 @@ func addExperimentDetails(l *jsonJob, j *proto.Job) errors.MultiError {
 			}
 		}
 	}
-
 	if p, err := parseGerritURL(expChange.Patch.URL); err != nil {
 		errs = append(errs, err)
 	} else {
@@ -452,7 +419,6 @@ func addExperimentDetails(l *jsonJob, j *proto.Job) errors.MultiError {
 	if filter, found := l.Arguments["measurement_regex"]; found {
 		experiment.MeasurementRegex = filter
 	}
-
 	// Now we go through the state objects, and convert those one by one to the
 	// proto results.
 	j.Results = &proto.Job_AbExperimentResults{
@@ -503,7 +469,6 @@ func addExperimentDetails(l *jsonJob, j *proto.Job) errors.MultiError {
 	}
 	return errs
 }
-
 func jsonStatusToProto(status string) proto.Job_State {
 	switch status {
 	case "Running":
@@ -519,7 +484,6 @@ func jsonStatusToProto(status string) proto.Job_State {
 	}
 	return proto.Job_STATE_UNSPECIFIED
 }
-
 func jsonModeToProto(comparisonMode string) proto.JobSpec_ComparisonMode {
 	switch comparisonMode {
 	case "functional":
@@ -557,7 +521,6 @@ func parseGerritURL(s string) (*gerritParts, error) {
 	clStr := m[gerritClIdx]
 	patchSetStr := m[gerritPatchSetIdx]
 	repo := m[gerritRepoIdx]
-
 	cl, err := strconv.ParseInt(clStr, 10, 64)
 	if err != nil {
 		return nil, errors.Reason("invalid CL number in URL gotten from legacy service").Err()
@@ -594,7 +557,6 @@ func JobListToProto(jsonSrc io.Reader) ([]*proto.Job, error) {
 	if err := json.NewDecoder(jsonSrc).Decode(&l); err != nil {
 		return nil, errors.Annotate(err, "received ill-formed response from legacy service").Err()
 	}
-
 	ret := make([]*proto.Job, 0, len(l.Jobs))
 	var errs errors.MultiError
 	for _, jj := range l.Jobs {
