@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69de9b5_295ce01d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-05T17:11:15Z",
+      "side": 1,
+      "message": "left some comments, but overall good work!",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cddac2c_f3dd4470",
@@ -50,6 +67,131 @@
       "side": 1,
       "message": "Uh ok, thanks, didn\u0027t see that part.",
       "parentUuid": "12c60c5a_103356f2",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3575cbb4_e4c4f67b",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-05T17:11:15Z",
+      "side": 1,
+      "message": "why do we need this ping?",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6e2a3d_cb8cc225",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-05T17:11:15Z",
+      "side": 1,
+      "message": "I see this is *api.Device. We probably don\u0027t want api contract leaking into db schema, it would be better to introduce ACL (anticorruption layer)",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e2c5218_28d2b6eb",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-05T17:11:15Z",
+      "side": 1,
+      "message": "I see this `7` in multiple places - what is that? Can we make it a const?",
+      "range": {
+        "startLine": 92,
+        "startChar": 40,
+        "endLine": 92,
+        "endChar": 42
+      },
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948f61f8_26032375",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-05T17:11:15Z",
+      "side": 1,
+      "message": "it\u0027s kind of a duplication of logic between here and line 117. What do you think about just cutting the devices into chunks and then doing execContext in a loop?",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9fbfe6b_4dd189c2",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-05T17:11:15Z",
+      "side": 1,
+      "message": "this looks like a mapping part, it would be better as part of ACL layer",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b38b132_0f54abd8",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-05T17:11:15Z",
+      "side": 1,
+      "message": "I\u0027m not exactly sure what it does, does it just convert a number `lenValues` into this?\n\n`(1, 2, 3, 4, 5, 6, 7), (1, 2, 3, 4, 5, 6, 7), (1, 2, 3, 4, 5, 6, 7), ...`\n\nDoes lenValues make sense with a value that\u0027s not dividable by 7? If not maybe we could return an error or panic.\n\nIt would also be clearer with a const, and then a nested loop like\n\n```\nvar values []string\nfor i :\u003d 0; i \u003c lenValues/NUMBER_OF_ARGS; i++ {\n    inner :\u003d make(int, NUMBER_OF_ARGS)\n    for j :\u003d 0; j \u003c NUMBER_OF_ARGS; j++ {\n        inner[j] \u003d j + 1\n    }\n    values \u003d append(values, strings.Join(inner, \", \"))\n}\n```",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b4b932e_74b8d8cd",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-05T17:11:15Z",
+      "side": 1,
+      "message": "what\u0027s the limit of arguments that can be passed to NOT IN? I remember it wasn\u0027t too big in SQL Server",
       "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
