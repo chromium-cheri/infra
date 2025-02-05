@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bbc86c3_a9434a4e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-05T19:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52209b23_c0d78d51",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 10
+      },
+      "revId": "74efee52c9a9ff32320eedad91ade58d342b8f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b86c5732_7a68ad8e",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc86067e_4d183a35",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-05T19:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b86c5732_7a68ad8e",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 2
+      },
+      "revId": "74efee52c9a9ff32320eedad91ade58d342b8f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4242a1c_f57cbd8d",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-02-05T17:49:34Z",
       "side": 1,
       "message": "do not use it and just pass down skipHost collection.",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 10
+      },
+      "revId": "74efee52c9a9ff32320eedad91ade58d342b8f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3abfe2ad_f997fd8b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-05T19:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4242a1c_f57cbd8d",
       "range": {
         "startLine": 195,
         "startChar": 2,
