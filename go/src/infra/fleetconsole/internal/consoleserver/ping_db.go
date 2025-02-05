@@ -6,6 +6,7 @@ package consoleserver
 
 import (
 	"context"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -19,7 +20,13 @@ func (frontend *FleetConsoleFrontend) PingDB(ctx context.Context, req *fleetcons
 	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
 	logging.Infof(ctx, "beginning of ping db call")
 	logging.Infof(ctx, "db secret source: %q", frontend.dbConnectionSource)
-	if err := frontend.dbConnection.Ping(); err != nil {
+
+	// This is slightly bad style. What I really want to do is ping the db using a context
+	// that is some amount of time *shorter* than the context that I entered the RPC handler with,
+	// but I don't really have a way of doing that, so I am doing this instead.
+	ctx, cancel := context.WithDeadline(ctx, time.Now().Add(5*time.Second))
+	defer cancel()
+	if err := frontend.dbConnection.PingContext(ctx); err != nil {
 		logging.Errorf(ctx, "ping db call failed: %s", err)
 		return nil, errors.Annotate(err, "pinging db").Err()
 	}
