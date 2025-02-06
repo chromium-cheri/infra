@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "310ace35_eded193c",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-02-06T00:12:07Z",
+      "side": 1,
+      "message": "I think in yaml you\u0027ve just written `[\"all\", \"ST1008\", ...]`, distinct from your previous config of `[\"all\", \"-ST1008\"]`\n\nI think what you want to do is enable the staticcheck linter, but exclude issues with regexes matching the specific error codes, like so:\nhttps://golangci-lint.run/usage/configuration/#linters-configuration:~:text\u003dCopy-,issues%3A,source%3A%20%22%5E//go%3Agenerate%20%22,-%23%20Independently%20of%20option",
+      "revId": "f4e7b29c8ed0fff0fb896a92fb3b68ba7fc7cf40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
