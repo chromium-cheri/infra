@@ -456,6 +456,30 @@
       },
       "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c876ff11_b097c44c",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-06T23:41:55Z",
+      "side": 1,
+      "message": "I think you are also doing string manipulation within the upsert and this one contains labels and who knows what else in future.\nI guess you can do this:\nhttps://stackoverflow.com/a/73638936\n\nand combine it with placeholders like\n`IN (?, ?, ?, ?,...)` for the length of deviceIds",
+      "parentUuid": "eb051c40_9165f9a3",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 91
+      },
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
