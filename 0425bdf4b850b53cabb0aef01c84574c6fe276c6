@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a779c43_c804e633",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-02-06T17:29:57Z",
+      "side": 1,
+      "message": "should be a const and used across everywhere",
+      "range": {
+        "startLine": 169,
+        "startChar": 90,
+        "endLine": 169,
+        "endChar": 129
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "33c6dcdd_3da7a518",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\nconst dynamicExperiment \u003d \"chromeos.cros_infra_config.dynamic_trv2\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "\tdynamicExperiment :\u003d slices.Contains(sk.BuildState.Build().GetInput().GetExperiments(), dynamicExperiment)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0425bdf4b850b53cabb0aef01c84574c6fe276c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
