@@ -1,0 +1,348 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78689ec8_912af5cc",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-02-06T18:57:15Z",
+      "side": 1,
+      "message": "should it be enum? then getFinderHarness() will get the string value of it?",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7aa0335_351947e2",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-02-06T18:57:15Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c0542d9_10cce691",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65945dae_3502080b",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-02-06T18:57:15Z",
+      "side": 1,
+      "message": "why do we need to provide while creating an instance? this should be an input to the interface imo",
+      "range": {
+        "startLine": 39,
+        "startChar": 44,
+        "endLine": 39,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "edc6c69d_10f364b7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": "// FinderHarness is the type of the finder harness.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\t// FindTestsAB finds the tests that are affected by the provided change.\n\tFindTestsAB(ctx context.Context, req *api.InternalTestplan) (*api.InternalTestplan, error)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\t// AntoherCommand executes the provided command via current executor.\n\tAntoherCommand(ctx context.Context, req *api.InternalTestplan) error\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "\tlogger *log.Logger\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "func NewAbstractFinder(exType FinderHarness, log *log.Logger) *AbstractFinder {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a9f503_02304b33",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-02-06T18:57:15Z",
+      "side": 1,
+      "message": "remove/update",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 76
+      },
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba80867_edef2147",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/service/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-02-06T18:57:15Z",
+      "side": 1,
+      "message": "should check error",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eddb5b99_e5347c37",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/service/service.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "\t\trspn, err :\u003d finder.FindTestsAB()\n\t\tif err !\u003d nil {\n\t\t\tlog.Printf(\"Error finding tests: %v\", err)\n\t\t\tcontinue\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc0acb39_0d1c6695",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/service/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-02-06T18:57:15Z",
+      "side": 1,
+      "message": "if rspn is nil, that means something went wrong. propagate it or at least log it",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "047bc943_17e3657c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/service/service.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "\t\trspn, err :\u003d finder.FindTestsAB()\n\t\tif err !\u003d nil {\n\t\t\treturn nil, err\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/service/service.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\t\tallResults \u003d append(allResults, rspn)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c1ac3d0_28bccb19",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/service/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-02-06T18:57:15Z",
+      "side": 1,
+      "message": "I know this is a prototype now.. but how would we figure out which finders to call based on request? TBD now and we just call all?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 57
+      },
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b36e9e_9c48c3e8",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/service/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-02-06T18:57:15Z",
+      "side": 1,
+      "message": "to be implemented later?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "01a47617_3ce22a47",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/service/service.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/service/service.go",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "\n\t\"infra/cros/cmd/ctpv2-filters/test-finder/common/common\"\n\t\"infra/cros/cmd/ctpv2-filters/test-finder/finders/finders\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
