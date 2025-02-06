@@ -15,8 +15,8 @@ import (
 	"infra/cros/cmd/cros_test_runner/data"
 )
 
-// DutVmCacheServerStartCmd defines the I/O to start a cache server on GCE.
-type DutVmCacheServerStartCmd struct {
+// DutVMCacheServerStartCmd defines the I/O to start a cache server on GCE.
+type DutVMCacheServerStartCmd struct {
 	*interfaces.SingleCmdByExecutor
 	// Deps
 	DutTopology *labapi.DutTopology
@@ -26,7 +26,7 @@ type DutVmCacheServerStartCmd struct {
 }
 
 // ExtractDependencies extracts all the command dependencies from state keeper.
-func (cmd *DutVmCacheServerStartCmd) ExtractDependencies(
+func (cmd *DutVMCacheServerStartCmd) ExtractDependencies(
 	ctx context.Context,
 	ski interfaces.StateKeeperInterface) error {
 
@@ -47,12 +47,12 @@ func (cmd *DutVmCacheServerStartCmd) ExtractDependencies(
 }
 
 // extractDepsFromHwTestStateKeeper validates DutTopology and keeps a local reference.
-func (cmd *DutVmCacheServerStartCmd) extractDepsFromHwTestStateKeeper(
+func (cmd *DutVMCacheServerStartCmd) extractDepsFromHwTestStateKeeper(
 	ctx context.Context,
 	sk *data.HwTestStateKeeper) error {
 
 	if sk.PrimaryDevice == nil || sk.PrimaryDevice.Dut == nil {
-		return fmt.Errorf("Cmd %q missing dependency: PrimaryDevice", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: PrimaryDevice", cmd.GetCommandType())
 	}
 	primaryDut := sk.PrimaryDevice.GetDut()
 
@@ -70,14 +70,14 @@ func (cmd *DutVmCacheServerStartCmd) extractDepsFromHwTestStateKeeper(
 }
 
 // UpdateStateKeeper updates the state keeper with info from the cmd.
-func (cmd *DutVmCacheServerStartCmd) UpdateStateKeeper(
+func (cmd *DutVMCacheServerStartCmd) UpdateStateKeeper(
 	ctx context.Context,
 	ski interfaces.StateKeeperInterface) error {
 
 	var err error
 	switch sk := ski.(type) {
 	case *data.HwTestStateKeeper:
-		err = cmd.updateVmTestStateKeeper(ctx, sk)
+		err = cmd.updateVMTestStateKeeper(ctx, sk)
 	}
 
 	if err != nil {
@@ -87,8 +87,8 @@ func (cmd *DutVmCacheServerStartCmd) UpdateStateKeeper(
 	return nil
 }
 
-// updateVmTestStateKeeper decorates DutTopology with CacheServer populated.
-func (cmd *DutVmCacheServerStartCmd) updateVmTestStateKeeper(
+// updateVMTestStateKeeper decorates DutTopology with CacheServer populated.
+func (cmd *DutVMCacheServerStartCmd) updateVMTestStateKeeper(
 	ctx context.Context,
 	sk *data.HwTestStateKeeper) error {
 
@@ -104,9 +104,9 @@ func (cmd *DutVmCacheServerStartCmd) updateVmTestStateKeeper(
 	return nil
 }
 
-func NewDutVmCacheServerStartCmd(executor interfaces.ExecutorInterface) *DutVmCacheServerStartCmd {
-	singleCmdByExec := interfaces.NewSingleCmdByExecutor(DutVmCacheServerStartCmdType, executor)
-	cmd := &DutVmCacheServerStartCmd{SingleCmdByExecutor: singleCmdByExec}
+func NewDutVMCacheServerStartCmd(executor interfaces.ExecutorInterface) *DutVMCacheServerStartCmd {
+	singleCmdByExec := interfaces.NewSingleCmdByExecutor(DutVMCacheServerStartCmdType, executor)
+	cmd := &DutVMCacheServerStartCmd{SingleCmdByExecutor: singleCmdByExec}
 	cmd.ConcreteCmd = cmd
 	return cmd
 }

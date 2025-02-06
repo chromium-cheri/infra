@@ -176,13 +176,13 @@ func getAndroidCompanionDuts() []*skylab_test_runner.CFTTestRequest_Device {
 
 func getMockedHwTestConfig() *commonconfigs.Configs {
 	mainConfigs := []*commonconfigs.CommandExecutorPairedConfig{
-		InputValidation_NoExecutor,
-		ParseEnvInfo_NoExecutor,
+		InputValidationNoExecutor,
+		ParseEnvInfoNoExecutor,
 	}
 
 	// This should be skipped
 	cleanupConfigs := []*commonconfigs.CommandExecutorPairedConfig{
-		ParseEnvInfo_NoExecutor,
+		ParseEnvInfoNoExecutor,
 	}
 
 	return &commonconfigs.Configs{MainConfigs: mainConfigs, CleanupConfigs: cleanupConfigs}

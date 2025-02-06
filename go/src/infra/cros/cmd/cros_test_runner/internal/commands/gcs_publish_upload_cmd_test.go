@@ -11,7 +11,6 @@ import (
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -99,11 +98,11 @@ func TestGcsPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 		wantEnableXTSArchiver := true
 
 		buildPb := &bbpb.Build{
-			Tags: []*buildbucketpb.StringPair{
+			Tags: []*bbpb.StringPair{
 				{Key: "build", Value: wantBuild},
 				{Key: "parent_task_id", Value: wantParentTaskID},
 			},
-			Input: &buildbucketpb.Build_Input{
+			Input: &bbpb.Build_Input{
 				Experiments: []string{common.EnableXTSArchiverExperiment},
 			},
 		}

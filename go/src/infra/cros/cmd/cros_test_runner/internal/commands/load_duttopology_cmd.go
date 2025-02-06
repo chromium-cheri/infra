@@ -37,7 +37,7 @@ func (cmd *LoadDutTopologyCmd) ExtractDependencies(
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -70,7 +70,7 @@ func (cmd *LoadDutTopologyCmd) extractDepsFromHwTestStateKeeper(
 	sk *data.HwTestStateKeeper) error {
 
 	if sk.HostName == "" {
-		return fmt.Errorf("Cmd %q missing dependency: HostName", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: HostName", cmd.GetCommandType())
 	}
 	cmd.HostName = sk.HostName
 
@@ -84,7 +84,7 @@ func (cmd *LoadDutTopologyCmd) updateHwTestStateKeeper(
 	if cmd.DutTopology != nil {
 		sk.DutTopology = cmd.DutTopology
 		if err := sk.Injectables.Set("dutTopology", sk.DutTopology); err != nil {
-			return fmt.Errorf("Cmd %s failed to set dutTopology in the injectables storage, %s", cmd.GetCommandType(), err)
+			return fmt.Errorf("cmd %s failed to set dutTopology in the injectables storage, %w", cmd.GetCommandType(), err)
 		}
 	}
 

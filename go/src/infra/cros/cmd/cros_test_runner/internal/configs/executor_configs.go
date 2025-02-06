@@ -52,13 +52,13 @@ func (cfg *ExecutorConfig) GetExecutor(execType interfaces.ExecutorType) (interf
 
 	case commonexecutors.CtrExecutorType:
 		if cfg.Ctr == nil {
-			return nil, fmt.Errorf("CrosToolRunner is nil!")
+			return nil, fmt.Errorf("crosToolRunner is nil")
 		}
 		exec = commonexecutors.NewCtrExecutor(cfg.Ctr)
 
 	case commonexecutors.ContainerExecutorType:
 		if cfg.Ctr == nil {
-			return nil, fmt.Errorf("CrosToolRunner is nil!")
+			return nil, fmt.Errorf("crosToolRunner is nil")
 		}
 		exec = commonexecutors.NewContainerExecutor(cfg.Ctr)
 
@@ -84,12 +84,12 @@ func (cfg *ExecutorConfig) GetExecutor(execType interfaces.ExecutorType) (interf
 		}
 		exec = executors.NewCrosDutExecutor(container)
 
-	case executors.CrosDutVmExecutorType:
+	case executors.CrosDutVMExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CrosDutTemplatedContainerType)
 		if err != nil {
 			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
 		}
-		exec = executors.NewCrosDutVmExecutor(container)
+		exec = executors.NewCrosDutVMExecutor(container)
 
 	case executors.CrosProvisionExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CrosProvisionTemplatedContainerType)
@@ -153,8 +153,8 @@ func (cfg *ExecutorConfig) GetExecutor(execType interfaces.ExecutorType) (interf
 		}
 		exec = executors.NewCrosPublishExecutor(container, execType)
 
-	case executors.SshTunnelExecutorType:
-		exec = executors.NewSshTunnelExecutor()
+	case executors.SSHTunnelExecutorType:
+		exec = executors.NewSSHTunnelExecutor()
 
 	case executors.CacheServerExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CacheServerTemplatedContainerType)
@@ -171,7 +171,7 @@ func (cfg *ExecutorConfig) GetExecutor(execType interfaces.ExecutorType) (interf
 		exec = executors.NewCrosTestFinderExecutor(container)
 
 	default:
-		return nil, fmt.Errorf("Executor type %s not supported in executor configs!", execType)
+		return nil, fmt.Errorf("executor type %s not supported in executor configs", execType)
 	}
 
 	cfg.execsMap[execType] = exec

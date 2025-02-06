@@ -76,7 +76,7 @@ func (ex *GenericProvisionExecutor) genericProvisionHandler(
 
 	client, lroClient, err := ex.ConnectToService(ctx, cmd.ProvisionRequest.GetServiceAddress())
 	if err != nil {
-		err = fmt.Errorf("error connecting to provision service, %s", err)
+		err = fmt.Errorf("error connecting to provision service, %w", err)
 		return
 	}
 
@@ -84,7 +84,7 @@ func (ex *GenericProvisionExecutor) genericProvisionHandler(
 	if err != nil {
 		// Error from Startup should be non-breaking to ensure older
 		// builds that don't have this rpc don't require this step.
-		logging.Infof(ctx, "error starting up provision service, %s", err)
+		logging.Infof(ctx, "error starting up provision service, %w", err)
 	}
 	cmd.StartUpResp = startUpResp
 
@@ -105,7 +105,7 @@ func (ex *GenericProvisionExecutor) genericProvisionHandler(
 	common.WriteProtoToStepLog(ctx, step, installResp, "provision response")
 
 	if installResp.GetStatus() != api.InstallResponse_STATUS_SUCCESS {
-		err = fmt.Errorf("Provision failure: %s", installResp.GetStatus().String())
+		err = fmt.Errorf("provision failure: %s", installResp.GetStatus().String())
 		common.GlobalNonInfraError = err
 	}
 
@@ -136,13 +136,13 @@ func (ex *GenericProvisionExecutor) ConnectToService(
 	// Create new client.
 	provisionClient := api.NewGenericProvisionServiceClient(conn)
 	if provisionClient == nil {
-		err = fmt.Errorf("ProvisionServiceClient is nil")
+		err = fmt.Errorf("provisionServiceClient is nil")
 		return nil, nil, err
 	}
 
 	lroClient := longrunning.NewOperationsClient(conn)
 	if lroClient == nil {
-		err = fmt.Errorf("OperationsClient is nil")
+		err = fmt.Errorf("operationsClient is nil")
 		return nil, nil, err
 	}
 
@@ -159,12 +159,12 @@ func (ex *GenericProvisionExecutor) Startup(
 	defer func() { step.End(err) }()
 
 	if req == nil {
-		err = fmt.Errorf("ProvisionStartupRequest is nil")
+		err = fmt.Errorf("provisionStartupRequest is nil")
 		return
 	}
 
 	if client == nil {
-		err = fmt.Errorf("ProvisionStartupRequest is nil")
+		err = fmt.Errorf("provisionStartupRequest is nil")
 		return
 	}
 
@@ -178,14 +178,13 @@ func (ex *GenericProvisionExecutor) Startup(
 	step.AddTagValue("startup_status", resp.GetStatus().String())
 
 	if resp.GetStatus() != api.ProvisionStartupResponse_STATUS_SUCCESS {
-		err = fmt.Errorf("Provision Startup failure: %s", resp.GetStatus().String())
+		err = fmt.Errorf("provision Startup failure: %s", resp.GetStatus().String())
 		return
 	}
 
 	return
 }
 
-// Startup invokces the StartUp endpoint of the GenericProvisionServiceClient
 func (ex *GenericProvisionExecutor) Install(
 	ctx context.Context,
 	client api.GenericProvisionServiceClient,
@@ -196,12 +195,12 @@ func (ex *GenericProvisionExecutor) Install(
 	defer func() { step.End(err) }()
 
 	if req == nil {
-		err = fmt.Errorf("ProvisionStartupRequest is nil")
+		err = fmt.Errorf("provisionStartupRequest is nil")
 		return
 	}
 
 	if client == nil {
-		err = fmt.Errorf("ProvisionStartupRequest is nil")
+		err = fmt.Errorf("provisionStartupRequest is nil")
 		return
 	}
 

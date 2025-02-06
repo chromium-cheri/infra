@@ -43,7 +43,7 @@ func (cmd *ParseArgsCmd) ExtractDependencies(ctx context.Context, ski interfaces
 		err = cmd.extractDepsFromPreLocalTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -64,7 +64,7 @@ func (cmd *ParseArgsCmd) UpdateStateKeeper(
 		err = cmd.updatePreLocalTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -77,7 +77,7 @@ func (cmd *ParseArgsCmd) UpdateStateKeeper(
 // Execute executes the command.
 func (cmd *ParseArgsCmd) Execute(ctx context.Context) error {
 	var err error
-	step, ctx := build.StartStep(ctx, "Parse Arguments")
+	step, _ := build.StartStep(ctx, "Parse Arguments")
 	defer func() { step.End(err) }()
 
 	if cmd.Args.Tests != "" {
@@ -117,7 +117,7 @@ func (cmd *ParseArgsCmd) Execute(ctx context.Context) error {
 
 func (cmd *ParseArgsCmd) extractDepsFromPreLocalTestStateKeeper(ctx context.Context, sk *data.PreLocalTestStateKeeper) error {
 	if sk.Args == nil {
-		return fmt.Errorf("Cmd %q missing dependency: Args", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: Args", cmd.GetCommandType())
 	}
 	cmd.Args = sk.Args
 

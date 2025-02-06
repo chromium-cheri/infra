@@ -59,9 +59,9 @@ func TestPublishServiceStart(t *testing.T) {
 		ctx := context.Background()
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
-		mocked_client := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
-		ctr.CtrClient = mocked_client
-		getMockedStartTemplatedContainer(mocked_client).Return(nil, fmt.Errorf("some error"))
+		mockedClient := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
+		ctr.CtrClient = mockedClient
+		getMockedStartTemplatedContainer(mockedClient).Return(nil, fmt.Errorf("some error"))
 		cont := containers.NewCrosPublishTemplatedContainer(
 			containers.CrosGcsPublishTemplatedContainerType,
 			"container/image/path",
@@ -109,8 +109,8 @@ func TestPublishServicePublishResults(t *testing.T) {
 			"container/image/path",
 			ctr)
 		exec := NewCrosPublishExecutor(cont, CrosGcsPublishExecutorType)
-		mocked_client := mocked_services.NewMockGenericPublishServiceClient(ctrl)
-		resp, err := exec.Publish(ctx, nil, mocked_client)
+		mockedClient := mocked_services.NewMockGenericPublishServiceClient(ctrl)
+		resp, err := exec.Publish(ctx, nil, mockedClient)
 		assert.Loosely(t, err, should.NotBeNil)
 		assert.Loosely(t, resp, should.BeNil)
 	})
@@ -124,9 +124,9 @@ func TestPublishServicePublishResults(t *testing.T) {
 			"container/image/path",
 			ctr)
 		exec := NewCrosPublishExecutor(cont, CrosGcsPublishExecutorType)
-		mocked_client := mocked_services.NewMockGenericPublishServiceClient(ctrl)
-		getMockedPublishResults(mocked_client).Return(nil, fmt.Errorf("some_error"))
-		resp, err := exec.Publish(ctx, &testapi.PublishRequest{}, mocked_client)
+		mockedClient := mocked_services.NewMockGenericPublishServiceClient(ctrl)
+		getMockedPublishResults(mockedClient).Return(nil, fmt.Errorf("some_error"))
+		resp, err := exec.Publish(ctx, &testapi.PublishRequest{}, mockedClient)
 		assert.Loosely(t, err, should.NotBeNil)
 		assert.Loosely(t, resp, should.BeNil)
 	})
@@ -140,9 +140,9 @@ func TestPublishServicePublishResults(t *testing.T) {
 			"container/image/path",
 			ctr)
 		exec := NewCrosPublishExecutor(cont, CrosGcsPublishExecutorType)
-		mocked_client := mocked_services.NewMockGenericPublishServiceClient(ctrl)
-		getMockedPublishResults(mocked_client).Return(nil, nil)
-		resp, err := exec.Publish(ctx, &testapi.PublishRequest{}, mocked_client)
+		mockedClient := mocked_services.NewMockGenericPublishServiceClient(ctrl)
+		getMockedPublishResults(mockedClient).Return(nil, nil)
+		resp, err := exec.Publish(ctx, &testapi.PublishRequest{}, mockedClient)
 		assert.Loosely(t, err, should.NotBeNil)
 		assert.Loosely(t, resp, should.BeNil)
 	})
@@ -156,14 +156,14 @@ func TestPublishServicePublishResults(t *testing.T) {
 			"container/image/path",
 			ctr)
 		exec := NewCrosPublishExecutor(cont, CrosGcsPublishExecutorType)
-		mocked_client := mocked_services.NewMockGenericPublishServiceClient(ctrl)
+		mockedClient := mocked_services.NewMockGenericPublishServiceClient(ctrl)
 		wantResp := &testapi.PublishResponse{}
 		wantRespAnypb, _ := anypb.New(wantResp)
-		getMockedPublishResults(mocked_client).Return(&longrunning.Operation{
+		getMockedPublishResults(mockedClient).Return(&longrunning.Operation{
 			Done:   true,
 			Result: &longrunning.Operation_Response{Response: wantRespAnypb}},
 			nil)
-		resp, err := exec.Publish(ctx, &testapi.PublishRequest{}, mocked_client)
+		resp, err := exec.Publish(ctx, &testapi.PublishRequest{}, mockedClient)
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, resp, should.NotBeNil)
 		assert.Loosely(t, proto.Equal(resp, wantResp), should.BeTrue)

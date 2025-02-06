@@ -31,9 +31,9 @@ const (
 	ParseDutTopologyCmdType interfaces.CommandType = "ParseDutTopology"
 
 	// SSH service related commands
-	SshStartTunnelCmdType        interfaces.CommandType = "SshTunnelStart"
-	SshStartReverseTunnelCmdType interfaces.CommandType = "SshReverseTunnelStart"
-	SshStopTunnelsCmdType        interfaces.CommandType = "SshTunnelsStop"
+	SSHStartTunnelCmdType        interfaces.CommandType = "SshTunnelStart"
+	SSHStartReverseTunnelCmdType interfaces.CommandType = "SshReverseTunnelStart"
+	SSHStopTunnelsCmdType        interfaces.CommandType = "SshTunnelsStop"
 
 	// Cache server related commands
 	CacheServerStartCmdType interfaces.CommandType = "CacheServerStart"
@@ -43,8 +43,8 @@ const (
 	AndroidCompanionDutServiceStartCmdType interfaces.CommandType = "AndroidCompanionDutServiceStart"
 
 	// Dut VM test related commands
-	DutVmGetImageCmdType         interfaces.CommandType = "DutVmGetImage"
-	DutVmCacheServerStartCmdType interfaces.CommandType = "DutVmCacheServerStart"
+	DutVMGetImageCmdType         interfaces.CommandType = "DutVMGetImage"
+	DutVMCacheServerStartCmdType interfaces.CommandType = "DutVMCacheServerStart"
 
 	// Provision service related commands
 

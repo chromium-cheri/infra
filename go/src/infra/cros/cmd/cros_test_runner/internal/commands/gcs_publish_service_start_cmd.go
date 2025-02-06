@@ -33,7 +33,7 @@ func (cmd *GcsPublishServiceStartCmd) ExtractDependencies(
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -47,7 +47,7 @@ func (cmd *GcsPublishServiceStartCmd) extractDepsFromHwTestStateKeeper(
 	ctx context.Context,
 	sk *data.HwTestStateKeeper) error {
 	if sk.GcsPublishSrcDir == "" {
-		return fmt.Errorf("Cmd %q missing dependency: GcsPublishSrcDir", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: GcsPublishSrcDir", cmd.GetCommandType())
 	}
 
 	cmd.GcsPublishSrcDir = sk.GcsPublishSrcDir

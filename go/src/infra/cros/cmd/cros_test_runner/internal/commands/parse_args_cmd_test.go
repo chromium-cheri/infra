@@ -47,7 +47,7 @@ func TestParseArgsCmd_UpdateSK(t *testing.T) {
 		cmd.Tests = []string{"test"}
 		err := cmd.UpdateStateKeeper(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, sk.Tests, should.Resemble(cmd.Tests))
+		assert.Loosely(t, sk.Tests, should.Match(cmd.Tests))
 	})
 }
 
@@ -70,6 +70,6 @@ func TestParseArgsCmd_Execute(t *testing.T) {
 		assert.Loosely(t, err, should.BeNil)
 
 		// Check if SK data is expected
-		assert.Loosely(t, sk.Tests, should.Resemble([]string{"test1", "test2"}))
+		assert.Loosely(t, sk.Tests, should.Match([]string{"test1", "test2"}))
 	})
 }

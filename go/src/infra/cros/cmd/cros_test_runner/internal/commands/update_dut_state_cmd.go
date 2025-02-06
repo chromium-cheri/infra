@@ -60,7 +60,7 @@ func (cmd *UpdateDutStateCmd) ExtractDependencies(ctx context.Context, ski inter
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -100,8 +100,8 @@ func (cmd *UpdateDutStateCmd) Execute(ctx context.Context) error {
 	// 	return nil
 	// }
 
-	for deviceId := range cmd.ProvisionDevices {
-		err := cmd.updateDevice(ctx, deviceId)
+	for deviceID := range cmd.ProvisionDevices {
+		err := cmd.updateDevice(ctx, deviceID)
 		if err != nil {
 			return err
 		}
@@ -110,16 +110,16 @@ func (cmd *UpdateDutStateCmd) Execute(ctx context.Context) error {
 	return nil
 }
 
-func (cmd *UpdateDutStateCmd) updateDevice(ctx context.Context, deviceId string) error {
-	device := cmd.ProvisionDevices[deviceId]
-	responses := cmd.ProvisionResponses[deviceId]
+func (cmd *UpdateDutStateCmd) updateDevice(ctx context.Context, deviceID string) error {
+	device := cmd.ProvisionDevices[deviceID]
+	responses := cmd.ProvisionResponses[deviceID]
 	hostName := device.GetDut().GetId().GetValue()
 
 	var err error
 	step, ctx := build.StartStep(ctx, fmt.Sprintf("Update Dut: %s", hostName))
 	defer func() { step.End(err) }()
 
-	logging.Infof(ctx, "deviceId: %s", deviceId)
+	logging.Infof(ctx, "deviceId: %s", deviceID)
 
 	// setup new context if ufs namespace was provided
 	if cmd.UfsNameSpace != "" {
@@ -219,9 +219,9 @@ func (cmd *UpdateDutStateCmd) extractDepsFromHwTestStateKeeper(ctx context.Conte
 	cmd.ProvisionResponses = make(map[string][]*api.InstallResponse)
 	cmd.ProvisionDevices = make(map[string]*api.CrosTestRequest_Device)
 
-	for _, deviceId := range sk.DeviceIdentifiers {
-		cmd.ProvisionResponses[deviceId] = sk.ProvisionResponses[deviceId]
-		cmd.ProvisionDevices[deviceId] = sk.Devices[deviceId]
+	for _, deviceID := range sk.DeviceIdentifiers {
+		cmd.ProvisionResponses[deviceID] = sk.ProvisionResponses[deviceID]
+		cmd.ProvisionDevices[deviceID] = sk.Devices[deviceID]
 	}
 
 	if sk.TestResponses == nil {

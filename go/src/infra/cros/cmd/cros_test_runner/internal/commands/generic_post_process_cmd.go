@@ -42,7 +42,7 @@ func (cmd *GenericPostProcessCmd) Instantiate(
 	case *data.LocalTestStateKeeper:
 		err = cmd.instantiateWithHwTestStateKeeper(ctx, &sk.HwTestStateKeeper)
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type: %s", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type: %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -74,7 +74,7 @@ func (cmd *GenericPostProcessCmd) ExtractDependencies(ctx context.Context,
 	case *data.LocalTestStateKeeper:
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, &sk.HwTestStateKeeper)
 	default:
-		return fmt.Errorf("StateKeeper: '%T' is not supported by cmd type: %s", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper: '%T' is not supported by cmd type: %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {

@@ -67,10 +67,10 @@ type HwTestStateKeeper struct {
 	CompanionDutModels       []*labapi.DutModel
 	CacheServer              *labapi.IpEndpoint
 	// Only when DUT is a VM
-	DutVmGceImage   *vmlabapi.GceImage
-	DutVm           *vmlabapi.VmInstance
+	DutVMGceImage   *vmlabapi.GceImage
+	DutVM           *vmlabapi.VmInstance
 	LeaseVMResponse *testapi.LeaseVMResponse
-	HostIp          string
+	HostIP          string
 
 	// Provision related
 	InstallMetadata    *anypb.Any
@@ -92,7 +92,7 @@ type HwTestStateKeeper struct {
 	TesthausURL         string
 	GcsPublishSrcDir    string
 	RdbPublishSrcDir    string
-	CurrentInvocationId string
+	CurrentInvocationID string
 	TkoPublishSrcDir    string
 	CpconPublishSrcDir  string
 	TestResultForRdb    *artifactpb.TestResult

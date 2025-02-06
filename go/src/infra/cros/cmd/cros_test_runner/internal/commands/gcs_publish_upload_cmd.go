@@ -43,7 +43,7 @@ func (cmd *GcsPublishUploadCmd) ExtractDependencies(
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -58,7 +58,7 @@ func (cmd *GcsPublishUploadCmd) extractDepsFromHwTestStateKeeper(
 	sk *data.HwTestStateKeeper) error {
 
 	if sk.GcsURL == "" {
-		return fmt.Errorf("Cmd %q missing dependency: GcsURL", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: GcsURL", cmd.GetCommandType())
 	}
 
 	cmd.GcsURL = sk.GcsURL

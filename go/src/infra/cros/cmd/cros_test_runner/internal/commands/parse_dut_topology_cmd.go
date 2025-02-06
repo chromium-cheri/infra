@@ -12,7 +12,6 @@ import (
 
 	"golang.org/x/exp/slices"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
@@ -57,7 +56,7 @@ func (cmd *ParseDutTopologyCmd) ExtractDependencies(ctx context.Context, ski int
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, &sk.HwTestStateKeeper)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -80,7 +79,7 @@ func (cmd *ParseDutTopologyCmd) UpdateStateKeeper(
 		err = cmd.updateHwTestStateKeeper(ctx, &sk.HwTestStateKeeper)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -117,7 +116,7 @@ func (cmd *ParseDutTopologyCmd) Execute(ctx context.Context) error {
 	if cmd.PrimaryDutModel != nil {
 		info, err := cmd.matchDut(devicePool, cmd.PrimaryDutModel)
 		if err != nil {
-			return fmt.Errorf("Failed to match primaryDevice, %s", err)
+			return fmt.Errorf("failed to match primaryDevice, %w", err)
 		}
 		cmd.appendDevice(common.NewPrimaryDeviceIdentifier().ID, info)
 	}
@@ -125,33 +124,33 @@ func (cmd *ParseDutTopologyCmd) Execute(ctx context.Context) error {
 	for _, companionDutModel := range cmd.CompanionDutModels {
 		info, err := cmd.matchDut(devicePool, companionDutModel)
 		if err != nil {
-			return fmt.Errorf("Failed to match companionDevice, %s", err)
+			return fmt.Errorf("failed to match companionDevice, %w", err)
 		}
-		deviceId := common.NewCompanionDeviceIdentifier(companionDutModel.GetBuildTarget())
-		if _, ok := cmd.Devices[deviceId.ID]; ok {
+		deviceID := common.NewCompanionDeviceIdentifier(companionDutModel.GetBuildTarget())
+		if _, ok := cmd.Devices[deviceID.ID]; ok {
 			// deviceId already exists, try postfixing
 			// Standard within swarming when there are duplicate boards
 			// is to postfix with `_2`. (e.g. `brya | brya_2`)
 			postfix := 2
 			for {
-				if _, ok := cmd.Devices[deviceId.AddPostfix(strconv.Itoa(postfix)).ID]; !ok {
-					deviceId = deviceId.AddPostfix(strconv.Itoa(postfix))
+				if _, ok := cmd.Devices[deviceID.AddPostfix(strconv.Itoa(postfix)).ID]; !ok {
+					deviceID = deviceID.AddPostfix(strconv.Itoa(postfix))
 					break
 				}
 				postfix += 1
 			}
 		}
-		cmd.appendDevice(deviceId.ID, info)
+		cmd.appendDevice(deviceID.ID, info)
 	}
 
 	return nil
 }
 
 // appendDevice handles storing deviceInfo within top-level stores.
-func (cmd *ParseDutTopologyCmd) appendDevice(deviceId string, deviceInfo *DeviceInfo) {
-	cmd.DeviceIdentifiers = append(cmd.DeviceIdentifiers, deviceId)
-	cmd.Devices[deviceId] = deviceInfo.Device
-	cmd.DevicesMetadata[deviceId] = deviceInfo.Metadata
+func (cmd *ParseDutTopologyCmd) appendDevice(deviceID string, deviceInfo *DeviceInfo) {
+	cmd.DeviceIdentifiers = append(cmd.DeviceIdentifiers, deviceID)
+	cmd.Devices[deviceID] = deviceInfo.Device
+	cmd.DevicesMetadata[deviceID] = deviceInfo.Metadata
 }
 
 // matchDut finds a dut within the dutPool that contains a board that matches the requested board.
@@ -167,16 +166,16 @@ func (cmd *ParseDutTopologyCmd) matchDut(dutPool []*DeviceInfo, dutModel *labapi
 		}
 	}
 	if foundIndex == -1 {
-		return nil, fmt.Errorf("Failed to find board/model %s/%s within dut_topology", dutModel.GetBuildTarget(), dutModel.GetModelName())
+		return nil, fmt.Errorf("failed to find board/model %s/%s within dut_topology", dutModel.GetBuildTarget(), dutModel.GetModelName())
 	}
 	match := dutPool[foundIndex]
-	dutPool = slices.Delete(dutPool, foundIndex, foundIndex+1)
+	_ = slices.Delete(dutPool, foundIndex, foundIndex+1)
 	return match, nil
 }
 
 func (cmd *ParseDutTopologyCmd) extractDepsFromHwTestStateKeeper(ctx context.Context, sk *data.HwTestStateKeeper) error {
 	if sk.DutTopology == nil {
-		return fmt.Errorf("Cmd %q missing dependency: DutTopology", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: DutTopology", cmd.GetCommandType())
 	}
 	cmd.DutTopology = sk.DutTopology
 
@@ -185,7 +184,7 @@ func (cmd *ParseDutTopologyCmd) extractDepsFromHwTestStateKeeper(ctx context.Con
 	}
 	cmd.PrimaryDutModel = sk.PrimaryDutModel
 
-	if sk.CompanionDutModels == nil || len(sk.CompanionDutModels) == 0 {
+	if len(sk.CompanionDutModels) == 0 {
 		logging.Infof(ctx, "Cmd %s missing non-required dependency: companionDutModels", cmd.GetCommandType())
 	}
 	cmd.CompanionDutModels = sk.CompanionDutModels
@@ -201,10 +200,10 @@ func (cmd *ParseDutTopologyCmd) updateHwTestStateKeeper(
 	sk.CompanionDevicesMetadata = []*skylab_test_runner.CFTTestRequest_Device{}
 	sk.Devices = map[string]*testapi.CrosTestRequest_Device{}
 
-	for deviceId, device := range cmd.Devices {
-		deviceMetadata := cmd.DevicesMetadata[deviceId]
-		deviceIdentifier := common.DeviceIdentifierFromString(deviceId)
-		if strings.HasPrefix(deviceId, common.Primary) {
+	for deviceID, device := range cmd.Devices {
+		deviceMetadata := cmd.DevicesMetadata[deviceID]
+		deviceIdentifier := common.DeviceIdentifierFromString(deviceID)
+		if strings.HasPrefix(deviceID, common.Primary) {
 			sk.PrimaryDevice = device
 			sk.PrimaryDeviceMetadata = deviceMetadata
 		} else {
@@ -279,7 +278,7 @@ func parseDut(dut *labapi.Dut) (*testapi.CrosTestRequest_Device, *skylab_test_ru
 	if dut.CacheServer == nil {
 		dut.CacheServer = &labapi.CacheServer{}
 	}
-	device = &api.CrosTestRequest_Device{
+	device = &testapi.CrosTestRequest_Device{
 		Dut:       dut,
 		DutServer: ssh,
 	}

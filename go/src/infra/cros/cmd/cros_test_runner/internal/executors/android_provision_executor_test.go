@@ -39,9 +39,9 @@ func TestAndroidProvisionServiceStart(t *testing.T) {
 		ctx := context.Background()
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
-		mocked_client := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
-		ctr.CtrClient = mocked_client
-		getMockedStartTemplatedContainer(mocked_client).Return(nil, fmt.Errorf("some error"))
+		mockedClient := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
+		ctr.CtrClient = mockedClient
+		getMockedStartTemplatedContainer(mockedClient).Return(nil, fmt.Errorf("some error"))
 		cont := containers.NewGenericProvisionTemplatedContainer("android-provision", "container/image/path", ctr)
 		exec := NewAndroidProvisionExecutor(cont)
 		err := exec.Start(ctx)

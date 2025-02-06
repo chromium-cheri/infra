@@ -14,18 +14,18 @@ import (
 	vmlabapi "infra/libs/vmlab/api"
 )
 
-// DutVmGetImageCmd defines the step I/O of get the GCE image of Dut VM.
-type DutVmGetImageCmd struct {
+// DutVMGetImageCmd defines the step I/O of get the GCE image of Dut VM.
+type DutVMGetImageCmd struct {
 	*interfaces.SingleCmdByExecutor
 	// Deps
 	Build string
 
 	// Updates
-	DutVmGceImage *vmlabapi.GceImage
+	DutVMGceImage *vmlabapi.GceImage
 }
 
 // ExtractDependencies extracts all the command dependencies from state keeper.
-func (cmd *DutVmGetImageCmd) ExtractDependencies(
+func (cmd *DutVMGetImageCmd) ExtractDependencies(
 	ctx context.Context,
 	ski interfaces.StateKeeperInterface) error {
 
@@ -43,21 +43,21 @@ func (cmd *DutVmGetImageCmd) ExtractDependencies(
 }
 
 // UpdateStateKeeper updates the state keeper with info from the cmd.
-func (cmd *DutVmGetImageCmd) UpdateStateKeeper(
+func (cmd *DutVMGetImageCmd) UpdateStateKeeper(
 	ctx context.Context,
 	ski interfaces.StateKeeperInterface) error {
 	switch sk := ski.(type) {
 	case *data.HwTestStateKeeper:
-		sk.DutVmGceImage = cmd.DutVmGceImage
+		sk.DutVMGceImage = cmd.DutVMGceImage
 	default:
 		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 	return nil
 }
 
-func NewDutVmGetImageCmd(executor interfaces.ExecutorInterface) *DutVmGetImageCmd {
-	singleCmdByExec := interfaces.NewSingleCmdByExecutor(DutVmGetImageCmdType, executor)
-	cmd := &DutVmGetImageCmd{SingleCmdByExecutor: singleCmdByExec}
+func NewDutVMGetImageCmd(executor interfaces.ExecutorInterface) *DutVMGetImageCmd {
+	singleCmdByExec := interfaces.NewSingleCmdByExecutor(DutVMGetImageCmdType, executor)
+	cmd := &DutVMGetImageCmd{SingleCmdByExecutor: singleCmdByExec}
 	cmd.ConcreteCmd = cmd
 	return cmd
 }

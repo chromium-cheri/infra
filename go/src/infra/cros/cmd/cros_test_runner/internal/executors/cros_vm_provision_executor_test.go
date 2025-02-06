@@ -44,9 +44,9 @@ func TestVMProvisionServiceStart(t *testing.T) {
 		ctx := context.Background()
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
-		mocked_client := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
-		ctr.CtrClient = mocked_client
-		getMockedStartTemplatedContainer(mocked_client).Return(nil, fmt.Errorf("some error"))
+		mockedClient := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
+		ctr.CtrClient = mockedClient
+		getMockedStartTemplatedContainer(mockedClient).Return(nil, fmt.Errorf("some error"))
 		cont := containers.NewCrosVMProvisionTemplatedContainer("container/image/path", ctr)
 		exec := NewCrosVMProvisionExecutor(cont)
 		err := exec.Start(ctx)
@@ -87,9 +87,9 @@ func TestVMProvisionServiceLeaseDutVM(t *testing.T) {
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosVMProvisionTemplatedContainer("container/image/path", ctr)
 		exec := NewCrosVMProvisionExecutor(cont)
-		mocked_client := mocked_services.NewMockGenericProvisionServiceClient(ctrl)
-		exec.CrosVMProvisionServiceClient = mocked_client
-		getMockedVMProvisionInstall(mocked_client).Return(nil, fmt.Errorf("some_error"))
+		mockedClient := mocked_services.NewMockGenericProvisionServiceClient(ctrl)
+		exec.CrosVMProvisionServiceClient = mockedClient
+		getMockedVMProvisionInstall(mockedClient).Return(nil, fmt.Errorf("some_error"))
 		resp, err := exec.LeaseDutVM(ctx, &testapi.InstallRequest{})
 		assert.Loosely(t, err, should.NotBeNil)
 		assert.Loosely(t, resp, should.BeNil)
@@ -101,9 +101,9 @@ func TestVMProvisionServiceLeaseDutVM(t *testing.T) {
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosVMProvisionTemplatedContainer("container/image/path", ctr)
 		exec := NewCrosVMProvisionExecutor(cont)
-		mocked_client := mocked_services.NewMockGenericProvisionServiceClient(ctrl)
-		exec.CrosVMProvisionServiceClient = mocked_client
-		getMockedVMProvisionInstall(mocked_client).Return(nil, nil)
+		mockedClient := mocked_services.NewMockGenericProvisionServiceClient(ctrl)
+		exec.CrosVMProvisionServiceClient = mockedClient
+		getMockedVMProvisionInstall(mockedClient).Return(nil, nil)
 		resp, err := exec.LeaseDutVM(ctx, &testapi.InstallRequest{})
 		assert.Loosely(t, err, should.NotBeNil)
 		assert.Loosely(t, resp, should.BeNil)
@@ -115,11 +115,11 @@ func TestVMProvisionServiceLeaseDutVM(t *testing.T) {
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosVMProvisionTemplatedContainer("container/image/path", ctr)
 		exec := NewCrosVMProvisionExecutor(cont)
-		mocked_client := mocked_services.NewMockGenericProvisionServiceClient(ctrl)
-		exec.CrosVMProvisionServiceClient = mocked_client
+		mockedClient := mocked_services.NewMockGenericProvisionServiceClient(ctrl)
+		exec.CrosVMProvisionServiceClient = mockedClient
 		wantResp := &testapi.InstallResponse{}
 		wantRespAnypb, _ := anypb.New(wantResp)
-		getMockedVMProvisionInstall(mocked_client).Return(&longrunning.Operation{
+		getMockedVMProvisionInstall(mockedClient).Return(&longrunning.Operation{
 			Done: true,
 			Result: &longrunning.Operation_Response{
 				Response: wantRespAnypb,

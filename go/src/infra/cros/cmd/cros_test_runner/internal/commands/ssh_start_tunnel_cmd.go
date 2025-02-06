@@ -15,19 +15,18 @@ import (
 	"infra/cros/cmd/cros_test_runner/data"
 )
 
-// DutServiceStartCmd represents dut service start cmd.
-type SshStartTunnelCmd struct {
+type SSHStartTunnelCmd struct {
 	*interfaces.SingleCmdByExecutor
 
 	// Deps
 	HostName string
 
 	// Updates
-	SshTunnelPort uint16
+	SSHTunnelPort uint16
 }
 
 // ExtractDependencies extracts all the command dependencies from state keeper.
-func (cmd *SshStartTunnelCmd) ExtractDependencies(
+func (cmd *SSHStartTunnelCmd) ExtractDependencies(
 	ctx context.Context,
 	ski interfaces.StateKeeperInterface) error {
 
@@ -37,7 +36,7 @@ func (cmd *SshStartTunnelCmd) ExtractDependencies(
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -48,7 +47,7 @@ func (cmd *SshStartTunnelCmd) ExtractDependencies(
 }
 
 // UpdateStateKeeper updates the state keeper with info from the cmd.
-func (cmd *SshStartTunnelCmd) UpdateStateKeeper(
+func (cmd *SSHStartTunnelCmd) UpdateStateKeeper(
 	ctx context.Context,
 	ski interfaces.StateKeeperInterface) error {
 
@@ -65,7 +64,7 @@ func (cmd *SshStartTunnelCmd) UpdateStateKeeper(
 	return nil
 }
 
-func (cmd *SshStartTunnelCmd) extractDepsFromHwTestStateKeeper(
+func (cmd *SSHStartTunnelCmd) extractDepsFromHwTestStateKeeper(
 	ctx context.Context,
 	sk *data.LocalTestStateKeeper) error {
 
@@ -74,23 +73,23 @@ func (cmd *SshStartTunnelCmd) extractDepsFromHwTestStateKeeper(
 	return nil
 }
 
-func (cmd *SshStartTunnelCmd) updateLocalTestStateKeeper(
+func (cmd *SSHStartTunnelCmd) updateLocalTestStateKeeper(
 	ctx context.Context,
 	sk *data.LocalTestStateKeeper) error {
 
-	if cmd.SshTunnelPort != 0 {
-		sk.DutSshAddress = &labapi.IpEndpoint{
+	if cmd.SSHTunnelPort != 0 {
+		sk.DutSSHAddress = &labapi.IpEndpoint{
 			Address: "localhost",
-			Port:    int32(cmd.SshTunnelPort),
+			Port:    int32(cmd.SSHTunnelPort),
 		}
 	}
 
 	return nil
 }
 
-func NewSshStartTunnelCmd(executor interfaces.ExecutorInterface) *SshStartTunnelCmd {
-	singleCmdByExec := interfaces.NewSingleCmdByExecutor(SshStartTunnelCmdType, executor)
-	cmd := &SshStartTunnelCmd{SingleCmdByExecutor: singleCmdByExec}
+func NewSSHStartTunnelCmd(executor interfaces.ExecutorInterface) *SSHStartTunnelCmd {
+	singleCmdByExec := interfaces.NewSingleCmdByExecutor(SSHStartTunnelCmdType, executor)
+	cmd := &SSHStartTunnelCmd{SingleCmdByExecutor: singleCmdByExec}
 	cmd.ConcreteCmd = cmd
 	return cmd
 }

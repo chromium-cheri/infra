@@ -23,8 +23,8 @@ func TestSshStartReverseTunnelCmd_UnsupportedSK(t *testing.T) {
 	ftt.Run("Unsupported state keeper", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		sk := &UnsupportedStateKeeper{}
-		exec := executors.NewSshTunnelExecutor()
-		cmd := commands.NewSshStartReverseTunnelCmd(exec)
+		exec := executors.NewSSHTunnelExecutor()
+		cmd := commands.NewSSHStartReverseTunnelCmd(exec)
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.NotBeNil)
 	})
@@ -35,8 +35,8 @@ func TestSshStartReverseTunnelCmd_UpdateSK(t *testing.T) {
 	ftt.Run("Cmd with no updates", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		sk := &data.LocalTestStateKeeper{}
-		exec := executors.NewSshTunnelExecutor()
-		cmd := commands.NewSshStartReverseTunnelCmd(exec)
+		exec := executors.NewSSHTunnelExecutor()
+		cmd := commands.NewSSHStartReverseTunnelCmd(exec)
 		err := cmd.UpdateStateKeeper(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, sk.DutCacheServerAddress, should.BeNil)
@@ -52,8 +52,8 @@ func TestSshStartReverseTunnelCmd_ExtractDepsSuccess(t *testing.T) {
 	ftt.Run("SshStartReverseTunnelCmd extract deps", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		sk := &data.LocalTestStateKeeper{HwTestStateKeeper: data.HwTestStateKeeper{HostName: hostname}, CacheServerAddress: cacheServerAddress}
-		exec := executors.NewSshTunnelExecutor()
-		cmd := commands.NewSshStartReverseTunnelCmd(exec)
+		exec := executors.NewSSHTunnelExecutor()
+		cmd := commands.NewSSHStartReverseTunnelCmd(exec)
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
@@ -72,9 +72,9 @@ func TestSshStartReverseTunnelCmd_UpdateSKSuccess(t *testing.T) {
 	ftt.Run("SshStartReverseTunnelCmd update SK", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		sk := &data.LocalTestStateKeeper{HwTestStateKeeper: data.HwTestStateKeeper{HostName: hostname}, CacheServerAddress: cacheServerAddress}
-		exec := executors.NewSshTunnelExecutor()
-		cmd := commands.NewSshStartReverseTunnelCmd(exec)
-		cmd.SshReverseTunnelPort = 1234
+		exec := executors.NewSSHTunnelExecutor()
+		cmd := commands.NewSSHStartReverseTunnelCmd(exec)
+		cmd.SSHReverseTunnelPort = 1234
 
 		// Update SK
 		err := cmd.UpdateStateKeeper(ctx, sk)

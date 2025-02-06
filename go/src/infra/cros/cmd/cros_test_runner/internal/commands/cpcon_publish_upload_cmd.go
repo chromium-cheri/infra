@@ -40,7 +40,7 @@ func (cmd *CpconPublishUploadCmd) ExtractDependencies(
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, &sk.HwTestStateKeeper)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -54,22 +54,22 @@ func (cmd *CpconPublishUploadCmd) extractDepsFromHwTestStateKeeper(
 	ctx context.Context,
 	sk *data.HwTestStateKeeper) error {
 
-	swarmingTaskId := os.Getenv("SWARMING_TASK_ID")
-	if swarmingTaskId == "" {
+	swarmingTaskID := os.Getenv("SWARMING_TASK_ID")
+	if swarmingTaskID == "" {
 		logging.Warningf(ctx, "SWARMING_TASK_ID not set, setting to default %s", "local_run")
-		swarmingTaskId = "local_run"
+		swarmingTaskID = "local_run"
 	}
-	formattedSwarmingTaskId := common.FormatSwarmingTaskID(swarmingTaskId)
-	jobName := fmt.Sprintf("swarming-%s0", formattedSwarmingTaskId)
+	formattedSwarmingTaskID := common.FormatSwarmingTaskID(swarmingTaskID)
+	jobName := fmt.Sprintf("swarming-%s0", formattedSwarmingTaskID)
 	cmd.CpconJobName = jobName
 
 	if sk.CpconPublishSrcDir == "" {
-		return fmt.Errorf("Cmd %q missing dependency: CpconPublishSrcDir", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: CpconPublishSrcDir", cmd.GetCommandType())
 	}
 	cmd.CpconPublishSrcDir = sk.CpconPublishSrcDir
 
 	if sk.GcsURL == "" {
-		return fmt.Errorf("Cmd %q missing dependency: GcsURL", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: GcsURL", cmd.GetCommandType())
 	}
 	cmd.GcsURL = sk.GcsURL
 

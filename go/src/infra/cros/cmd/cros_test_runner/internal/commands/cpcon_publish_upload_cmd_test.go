@@ -85,8 +85,8 @@ func TestCpconPublishPublishCmd_UpdateSK(t *testing.T) {
 }
 
 func TestCpconPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
-	wantSwarmingTaskId := "123456789abcdef0"
-	t.Setenv("SWARMING_TASK_ID", wantSwarmingTaskId)
+	wantSwarmingTaskID := "123456789abcdef0"
+	t.Setenv("SWARMING_TASK_ID", wantSwarmingTaskID)
 
 	ftt.Run("ProvisionStartCmd extract deps", t, func(t *ftt.Test) {
 
@@ -111,7 +111,7 @@ func TestCpconPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, cmd.CpconJobName, should.Equal(fmt.Sprintf("swarming-%s", wantSwarmingTaskId)))
+		assert.Loosely(t, cmd.CpconJobName, should.Equal(fmt.Sprintf("swarming-%s", wantSwarmingTaskID)))
 		assert.Loosely(t, cmd.GcsURL, should.Equal(wantGcsURL))
 	})
 

@@ -41,7 +41,7 @@ func (cmd *ProvisionServiceStartCmd) ExtractDependencies(
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, &sk.HwTestStateKeeper)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -56,19 +56,19 @@ func (cmd *ProvisionServiceStartCmd) extractDepsFromHwTestStateKeeper(
 	sk *data.HwTestStateKeeper) error {
 
 	if sk.CftTestRequest.GetPrimaryDut().GetProvisionState() == nil {
-		return fmt.Errorf("Cmd %q missing dependency: ProvisionState", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: ProvisionState", cmd.GetCommandType())
 	}
 
 	cmd.ProvisionState = sk.CftTestRequest.GetPrimaryDut().GetProvisionState()
 
 	if sk.PrimaryDevice == nil || sk.PrimaryDevice.Dut == nil {
-		return fmt.Errorf("Cmd %q missing dependency: PrimaryDevice", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: PrimaryDevice", cmd.GetCommandType())
 	}
 
 	cmd.PrimaryDut = sk.PrimaryDevice.GetDut()
 
 	if sk.DutServerAddress == nil {
-		return fmt.Errorf("Cmd %q missing dependency: DutServerAddress", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: DutServerAddress", cmd.GetCommandType())
 	}
 
 	cmd.DutServerAddress = sk.DutServerAddress

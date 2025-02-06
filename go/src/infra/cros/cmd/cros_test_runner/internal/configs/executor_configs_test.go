@@ -54,8 +54,8 @@ func TestGetExecutor_SupportedExecutorType(t *testing.T) {
 		assert.Loosely(t, executor, should.NotBeNil)
 		assert.Loosely(t, err, should.BeNil)
 
-		executor, err = execConfig.GetExecutor(executors.CrosDutVmExecutorType)
-		assert.Loosely(t, executor.GetExecutorType(), should.Equal(executors.CrosDutVmExecutorType))
+		executor, err = execConfig.GetExecutor(executors.CrosDutVMExecutorType)
+		assert.Loosely(t, executor.GetExecutorType(), should.Equal(executors.CrosDutVMExecutorType))
 		assert.Loosely(t, err, should.BeNil)
 
 		executor, err = execConfig.GetExecutor(executors.CrosProvisionExecutorType)
@@ -70,7 +70,7 @@ func TestGetExecutor_SupportedExecutorType(t *testing.T) {
 		assert.Loosely(t, executor, should.NotBeNil)
 		assert.Loosely(t, err, should.BeNil)
 
-		executor, err = execConfig.GetExecutor(executors.SshTunnelExecutorType)
+		executor, err = execConfig.GetExecutor(executors.SSHTunnelExecutorType)
 		assert.Loosely(t, executor, should.NotBeNil)
 		assert.Loosely(t, err, should.BeNil)
 	})

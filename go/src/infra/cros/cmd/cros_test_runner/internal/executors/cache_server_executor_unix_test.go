@@ -25,8 +25,8 @@ import (
 func TestCacheServerExecutor_StartCacheServerLocalhost(t *testing.T) {
 	t.Parallel()
 
-	getCmd := func(exec interfaces.ExecutorInterface) *commands.DutVmCacheServerStartCmd {
-		cmd := commands.NewDutVmCacheServerStartCmd(exec)
+	getCmd := func(exec interfaces.ExecutorInterface) *commands.DutVMCacheServerStartCmd {
+		cmd := commands.NewDutVMCacheServerStartCmd(exec)
 		duts := []*labapi.Dut{{
 			Id: &labapi.Dut_Id{Value: "VM"},
 			DutType: &labapi.Dut_Chromeos{
@@ -42,7 +42,7 @@ func TestCacheServerExecutor_StartCacheServerLocalhost(t *testing.T) {
 		ctx := context.Background()
 		exec := buildCacheServerExecutor()
 		cmd := getCmd(exec)
-		exec.Container = &mockContainerApi{
+		exec.Container = &mockContainerAPI{
 			process: func(ctx context.Context, template *api.Template) (string, error) {
 				return "localhost:8080", nil
 			},

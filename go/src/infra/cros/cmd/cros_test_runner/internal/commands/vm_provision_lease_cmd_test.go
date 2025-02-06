@@ -42,7 +42,7 @@ func TestVMProvisionLeaseCmd_NoDeps(t *testing.T) {
 		cont := containers.NewCrosVMProvisionTemplatedContainer("container/image/path", ctr)
 		exec := executors.NewCrosVMProvisionExecutor(cont)
 		cmd := commands.NewVMProvisionLeaseCmd(exec)
-		sk := &data.HwTestStateKeeper{DutVmGceImage: &vmlabapi.GceImage{Project: "project"}}
+		sk := &data.HwTestStateKeeper{DutVMGceImage: &vmlabapi.GceImage{Project: "project"}}
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.NotBeNil)
 	})
@@ -53,7 +53,7 @@ func TestVMProvisionLeaseCmd_NoDeps(t *testing.T) {
 		cont := containers.NewCrosVMProvisionTemplatedContainer("container/image/path", ctr)
 		exec := executors.NewCrosVMProvisionExecutor(cont)
 		cmd := commands.NewVMProvisionLeaseCmd(exec)
-		sk := &data.HwTestStateKeeper{DutVmGceImage: &vmlabapi.GceImage{Name: "name"}}
+		sk := &data.HwTestStateKeeper{DutVMGceImage: &vmlabapi.GceImage{Name: "name"}}
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.NotBeNil)
 	})
@@ -70,7 +70,7 @@ func TestVMProvisionLeaseCmd_Updates(t *testing.T) {
 		cmd := commands.NewVMProvisionLeaseCmd(exec)
 		cmd.LeaseVMResponse = &api.LeaseVMResponse{}
 		sk := &data.HwTestStateKeeper{
-			DutVmGceImage: &vmlabapi.GceImage{Name: "name", Project: "project"},
+			DutVMGceImage: &vmlabapi.GceImage{Name: "name", Project: "project"},
 			CrosTestRunnerRequest: &api.CrosTestRunnerDynamicRequest{
 				Params: &api.CrosTestRunnerParams{
 					PrimaryDut: &labapi.DutModel{

@@ -22,8 +22,8 @@ func TestSshStartTunnelCmd_UnsupportedSK(t *testing.T) {
 	ftt.Run("Unsupported state keeper", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		sk := &UnsupportedStateKeeper{}
-		exec := executors.NewSshTunnelExecutor()
-		cmd := commands.NewSshStartTunnelCmd(exec)
+		exec := executors.NewSSHTunnelExecutor()
+		cmd := commands.NewSSHStartTunnelCmd(exec)
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.NotBeNil)
 	})
@@ -34,11 +34,11 @@ func TestSshStartTunnelCmd_UpdateSK(t *testing.T) {
 	ftt.Run("Cmd with no updates", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		sk := &data.LocalTestStateKeeper{}
-		exec := executors.NewSshTunnelExecutor()
-		cmd := commands.NewSshStartTunnelCmd(exec)
+		exec := executors.NewSSHTunnelExecutor()
+		cmd := commands.NewSSHStartTunnelCmd(exec)
 		err := cmd.UpdateStateKeeper(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, sk.DutSshAddress, should.BeNil)
+		assert.Loosely(t, sk.DutSSHAddress, should.BeNil)
 	})
 }
 
@@ -50,8 +50,8 @@ func TestSshStartTunnelCmd_ExtractDepsSuccess(t *testing.T) {
 	ftt.Run("SshStartTunnelCmd extract deps", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		sk := &data.LocalTestStateKeeper{HwTestStateKeeper: data.HwTestStateKeeper{HostName: hostname}}
-		exec := executors.NewSshTunnelExecutor()
-		cmd := commands.NewSshStartTunnelCmd(exec)
+		exec := executors.NewSSHTunnelExecutor()
+		cmd := commands.NewSSHStartTunnelCmd(exec)
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
@@ -68,13 +68,13 @@ func TestSshStartTunnelCmd_UpdateSKSuccess(t *testing.T) {
 	ftt.Run("SshStartTunnelCmd update SK", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		sk := &data.LocalTestStateKeeper{HwTestStateKeeper: data.HwTestStateKeeper{HostName: hostname}}
-		exec := executors.NewSshTunnelExecutor()
-		cmd := commands.NewSshStartTunnelCmd(exec)
-		cmd.SshTunnelPort = 1234
+		exec := executors.NewSSHTunnelExecutor()
+		cmd := commands.NewSSHStartTunnelCmd(exec)
+		cmd.SSHTunnelPort = 1234
 
 		// Update SK
 		err := cmd.UpdateStateKeeper(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, sk.DutSshAddress, should.NotBeNil)
+		assert.Loosely(t, sk.DutSSHAddress, should.NotBeNil)
 	})
 }

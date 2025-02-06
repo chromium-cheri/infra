@@ -10,7 +10,6 @@ import (
 
 	"google.golang.org/grpc"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -49,7 +48,7 @@ func (ex *CrosProvisionExecutor) ExecuteCommand(
 		return ex.provisionInstallCommandExecution(ctx, cmd)
 	default:
 		return fmt.Errorf(
-			"Command type %s is not supported by %s executor type!",
+			"command type %s is not supported by %s executor type",
 			cmd.GetCommandType(),
 			ex.GetExecutorType())
 	}
@@ -142,8 +141,8 @@ func (ex *CrosProvisionExecutor) provisionInstallCommandExecution(
 	cmd.ProvisionResp = resp
 	common.WriteProtoToStepLog(ctx, step, resp, "provision response")
 
-	if resp.GetStatus() != api.InstallResponse_STATUS_SUCCESS {
-		err = fmt.Errorf("Provision failure: %s", resp.GetStatus().String())
+	if resp.GetStatus() != testapi.InstallResponse_STATUS_SUCCESS {
+		err = fmt.Errorf("provision failure: %s", resp.GetStatus().String())
 		common.GlobalNonInfraError = err
 	}
 
@@ -156,11 +155,11 @@ func (ex *CrosProvisionExecutor) Start(
 	provisionInputReq *testapi.CrosProvisionRequest) error {
 
 	if provisionInputReq == nil {
-		return fmt.Errorf("Cannot start provision service with nil provision request.")
+		return fmt.Errorf("cannot start provision service with nil provision request")
 	}
 
 	provisionTemplate := &testapi.CrosProvisionTemplate{InputRequest: provisionInputReq}
-	template := &api.Template{Container: &api.Template_CrosProvision{CrosProvision: provisionTemplate}}
+	template := &testapi.Template{Container: &testapi.Template_CrosProvision{CrosProvision: provisionTemplate}}
 
 	// Process container.
 	serverAddress, err := ex.Container.ProcessContainer(ctx, template)
@@ -182,9 +181,9 @@ func (ex *CrosProvisionExecutor) Start(
 	logging.Infof(ctx, "Connected with provision service.")
 
 	// Create new client.
-	provisionClient := api.NewGenericProvisionServiceClient(conn)
+	provisionClient := testapi.NewGenericProvisionServiceClient(conn)
 	if provisionClient == nil {
-		return fmt.Errorf("ProvisionServiceClient is nil")
+		return fmt.Errorf("provisionServiceClient is nil")
 	}
 
 	ex.CrosProvisionServiceClient = provisionClient
@@ -197,10 +196,10 @@ func (ex *CrosProvisionExecutor) StartUp(
 	startupReq *testapi.ProvisionStartupRequest) (*testapi.ProvisionStartupResponse, error) {
 
 	if startupReq == nil {
-		return nil, fmt.Errorf("Cannot execution provision startup for nil startup request")
+		return nil, fmt.Errorf("cannot execution provision startup for nil startup request")
 	}
 	if ex.CrosProvisionServiceClient == nil {
-		return nil, fmt.Errorf("CrosProvisionServiceClient is nil in CrosProvisionExecutor")
+		return nil, fmt.Errorf("crosProvisionServiceClient is nil in CrosProvisionExecutor")
 	}
 
 	startupResp, err := ex.CrosProvisionServiceClient.StartUp(ctx, startupReq, grpc.EmptyCallOption{})
@@ -217,10 +216,10 @@ func (ex *CrosProvisionExecutor) Install(
 	installReq *testapi.InstallRequest) (*testapi.InstallResponse, error) {
 
 	if installReq == nil {
-		return nil, fmt.Errorf("Cannot execute provision install for nil install request.")
+		return nil, fmt.Errorf("cannot execute provision install for nil install request")
 	}
 	if ex.CrosProvisionServiceClient == nil {
-		return nil, fmt.Errorf("CrosProvisionServiceClient is nil in CrosProvisionExecutor")
+		return nil, fmt.Errorf("crosProvisionServiceClient is nil in CrosProvisionExecutor")
 	}
 
 	provisionOp, err := ex.CrosProvisionServiceClient.Install(ctx, installReq, grpc.EmptyCallOption{})

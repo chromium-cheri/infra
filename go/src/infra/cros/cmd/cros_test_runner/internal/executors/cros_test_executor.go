@@ -12,7 +12,6 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/anypb"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -48,7 +47,7 @@ func (ex *CrosTestExecutor) ExecuteCommand(
 		return ex.testExecutionCommandExecution(ctx, cmd)
 	default:
 		return fmt.Errorf(
-			"Command type %s is not supported by %s executor type!",
+			"command type %s is not supported by %s executor type",
 			cmd.GetCommandType(),
 			ex.GetExecutorType())
 	}
@@ -130,7 +129,7 @@ func (ex *CrosTestExecutor) testExecutionCommandExecution(
 
 // Start starts the cros-test server.
 func (ex *CrosTestExecutor) Start(ctx context.Context) error {
-	template := &api.Template{Container: &api.Template_CrosTest{
+	template := &testapi.Template{Container: &testapi.Template_CrosTest{
 		CrosTest: &testapi.CrosTestTemplate{},
 	},
 	}
@@ -156,7 +155,7 @@ func (ex *CrosTestExecutor) Start(ctx context.Context) error {
 	logging.Infof(ctx, "Connected with cros-test service.")
 
 	// Create new client.
-	testClient := api.NewExecutionServiceClient(conn)
+	testClient := testapi.NewExecutionServiceClient(conn)
 	if testClient == nil {
 		return fmt.Errorf("testServiceClient is nil")
 	}
@@ -171,10 +170,10 @@ func (ex *CrosTestExecutor) ExecuteTests(
 	ctx context.Context,
 	testReq *testapi.CrosTestRequest) (*testapi.CrosTestResponse, error) {
 	if testReq == nil {
-		return nil, fmt.Errorf("Cannot execute tests for nil test request.")
+		return nil, fmt.Errorf("cannot execute tests for nil test request")
 	}
 	if ex.CrosTestServiceClient == nil {
-		return nil, fmt.Errorf("CrosTestServiceClient is nil in CrosTestExecutor")
+		return nil, fmt.Errorf("crosTestServiceClient is nil in CrosTestExecutor")
 	}
 	testExecOp, err := ex.CrosTestServiceClient.RunTests(ctx, testReq, grpc.EmptyCallOption{})
 	if err != nil {

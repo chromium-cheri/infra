@@ -27,16 +27,11 @@ const (
 	UnSupportedTestExecutionConfigType interfaces.ConfigType = "UnsupportedTest"
 )
 
-// TestExecutionConfig represents the configuration for any test execution.
+// Trv2ExecutionConfig represents the configuration for any test execution.
 type Trv2ExecutionConfig struct {
 	*commonconfigs.CmdExecutionConfig
 
-	// commandConfig  interfaces.CommandConfigInterface
-	// stateKeeper    interfaces.StateKeeperInterface
 	cftStepsConfig *tpcommon.CftStepsConfig
-	// configs        *Configs
-
-	executedCommands map[interfaces.CommandType]bool
 }
 
 func NewTrv2ExecutionConfig(
@@ -66,7 +61,7 @@ func (trv2cfg *Trv2ExecutionConfig) GenerateConfig(ctx context.Context) error {
 	case PreLocalTestExecutionConfigType:
 		trv2cfg.Configs = GeneratePreLocalConfigs(ctx)
 	default:
-		err = fmt.Errorf("Config type %s is not supported!", configType)
+		err = fmt.Errorf("config type %s is not supported", configType)
 	}
 
 	if trv2cfg.Configs != nil {

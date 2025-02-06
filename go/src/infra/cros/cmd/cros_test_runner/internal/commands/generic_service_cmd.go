@@ -8,7 +8,6 @@ import (
 	"context"
 	"fmt"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -24,7 +23,7 @@ type GenericServiceCmd struct {
 	*interfaces.SingleCmdByExecutor
 
 	// Deps
-	GenericRequest *api.GenericTask
+	GenericRequest *testapi.GenericTask
 	Identifier     string
 
 	// Updates
@@ -44,7 +43,7 @@ func (cmd *GenericServiceCmd) Instantiate(
 	case *data.LocalTestStateKeeper:
 		err = cmd.instantiateWithHwTestStateKeeper(ctx, &sk.HwTestStateKeeper)
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -59,9 +58,9 @@ func (cmd *GenericServiceCmd) instantiateWithHwTestStateKeeper(
 	sk *data.HwTestStateKeeper) (err error) {
 
 	if err := commoncommands.InstantiatePopFromQueue(sk.GenericQueue, func(element any) {
-		cmd.GenericRequest = element.(*api.GenericTask)
+		cmd.GenericRequest = element.(*testapi.GenericTask)
 	}); err != nil {
-		return fmt.Errorf("cmd %s missing dependency: GenericRequest, %s", cmd.GetCommandType(), err)
+		return fmt.Errorf("cmd %s missing dependency: GenericRequest, %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -77,7 +76,7 @@ func (cmd *GenericServiceCmd) ExtractDependencies(ctx context.Context,
 	case *data.LocalTestStateKeeper:
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, &sk.HwTestStateKeeper)
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {

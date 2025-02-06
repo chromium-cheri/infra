@@ -44,9 +44,9 @@ func TestTestServiceStart(t *testing.T) {
 		ctx := context.Background()
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
-		mocked_client := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
-		ctr.CtrClient = mocked_client
-		getMockedStartTemplatedContainer(mocked_client).Return(nil, fmt.Errorf("some error"))
+		mockedClient := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
+		ctr.CtrClient = mockedClient
+		getMockedStartTemplatedContainer(mockedClient).Return(nil, fmt.Errorf("some error"))
 		cont := containers.NewCrosTestTemplatedContainer("container/image/path", ctr)
 		exec := NewCrosTestExecutor(cont)
 		err := exec.Start(ctx)
@@ -87,9 +87,9 @@ func TestTestServiceExecuteTests(t *testing.T) {
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosTestTemplatedContainer("container/image/path", ctr)
 		exec := NewCrosTestExecutor(cont)
-		mocked_client := mocked_services.NewMockExecutionServiceClient(ctrl)
-		exec.CrosTestServiceClient = mocked_client
-		getMockedExecuteTests(mocked_client).Return(nil, fmt.Errorf("some_error"))
+		mockedClient := mocked_services.NewMockExecutionServiceClient(ctrl)
+		exec.CrosTestServiceClient = mockedClient
+		getMockedExecuteTests(mockedClient).Return(nil, fmt.Errorf("some_error"))
 		resp, err := exec.ExecuteTests(ctx, &testapi.CrosTestRequest{})
 		assert.Loosely(t, err, should.NotBeNil)
 		assert.Loosely(t, resp, should.BeNil)
@@ -101,9 +101,9 @@ func TestTestServiceExecuteTests(t *testing.T) {
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosTestTemplatedContainer("container/image/path", ctr)
 		exec := NewCrosTestExecutor(cont)
-		mocked_client := mocked_services.NewMockExecutionServiceClient(ctrl)
-		exec.CrosTestServiceClient = mocked_client
-		getMockedExecuteTests(mocked_client).Return(nil, nil)
+		mockedClient := mocked_services.NewMockExecutionServiceClient(ctrl)
+		exec.CrosTestServiceClient = mockedClient
+		getMockedExecuteTests(mockedClient).Return(nil, nil)
 		resp, err := exec.ExecuteTests(ctx, &testapi.CrosTestRequest{})
 		assert.Loosely(t, err, should.NotBeNil)
 		assert.Loosely(t, resp, should.BeNil)
@@ -115,11 +115,11 @@ func TestTestServiceExecuteTests(t *testing.T) {
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosTestTemplatedContainer("container/image/path", ctr)
 		exec := NewCrosTestExecutor(cont)
-		mocked_client := mocked_services.NewMockExecutionServiceClient(ctrl)
-		exec.CrosTestServiceClient = mocked_client
+		mockedClient := mocked_services.NewMockExecutionServiceClient(ctrl)
+		exec.CrosTestServiceClient = mockedClient
 		wantResp := &testapi.CrosTestResponse{}
 		wantRespAnypb, _ := anypb.New(wantResp)
-		getMockedExecuteTests(mocked_client).Return(&longrunning.Operation{
+		getMockedExecuteTests(mockedClient).Return(&longrunning.Operation{
 			Done: true,
 			Result: &longrunning.Operation_Response{
 				Response: wantRespAnypb,

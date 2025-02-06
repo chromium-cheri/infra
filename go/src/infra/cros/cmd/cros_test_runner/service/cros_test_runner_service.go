@@ -38,8 +38,8 @@ func NewCrosTestRunnerService(execReq *skylab_test_runner.ExecuteRequest, server
 	duts := serverSK.DutTopology.GetDuts()
 	if serverSK.DutTopology != nil && len(duts) > 0 {
 		executeSK.Args.SkipCacheServer = duts[0].GetCacheServer() != nil
-		executeSK.Args.SkipSshReverseTunnel = duts[0].GetCacheServer() != nil
-		executeSK.Args.SkipSshTunnel = duts[0].GetChromeos().Ssh != nil
+		executeSK.Args.SkipSSHReverseTunnel = duts[0].GetCacheServer() != nil
+		executeSK.Args.SkipSSHTunnel = duts[0].GetChromeos().Ssh != nil
 	}
 	cftTestRequest := execReq.GetCftTestRequest()
 	if cftTestRequest != nil {

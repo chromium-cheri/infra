@@ -24,7 +24,7 @@ type VMProvisionLeaseCmd struct {
 	*interfaces.SingleCmdByExecutor
 
 	// Deps
-	DutVmGceImage *vmlabapi.GceImage
+	DutVMGceImage *vmlabapi.GceImage
 	BuildState    *build.State
 	// Updates
 	LeaseVMResponse *testapi.LeaseVMResponse
@@ -39,16 +39,16 @@ func (cmd *VMProvisionLeaseCmd) ExtractDependencies(
 	case *data.HwTestStateKeeper:
 		// BuildState is used for accessing experiment flags. If missing, will use defaults.
 		cmd.BuildState = sk.BuildState
-		if sk.DutVmGceImage == nil {
-			return fmt.Errorf("cmd %q missing dependency: DutVmGceImage", cmd.GetCommandType())
+		if sk.DutVMGceImage == nil {
+			return fmt.Errorf("cmd %q missing dependency: DutVMGceImage", cmd.GetCommandType())
 		}
-		if sk.DutVmGceImage.GetName() == "" {
-			return fmt.Errorf("cmd %q missing dependency: DutVmGceImage.Name", cmd.GetCommandType())
+		if sk.DutVMGceImage.GetName() == "" {
+			return fmt.Errorf("cmd %q missing dependency: DutVMGceImage.Name", cmd.GetCommandType())
 		}
-		if sk.DutVmGceImage.GetProject() == "" {
-			return fmt.Errorf("cmd %q missing dependency: DutVmGceImage.Project", cmd.GetCommandType())
+		if sk.DutVMGceImage.GetProject() == "" {
+			return fmt.Errorf("cmd %q missing dependency: DutVMGceImage.Project", cmd.GetCommandType())
 		}
-		cmd.DutVmGceImage = sk.DutVmGceImage
+		cmd.DutVMGceImage = sk.DutVMGceImage
 	default:
 		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
@@ -77,7 +77,7 @@ func (cmd *VMProvisionLeaseCmd) UpdateStateKeeper(
 }
 
 // updateVMTestStateKeeper updates
-// - DutVm in the state to allow release in a later step.
+// - DutVM in the state to allow release in a later step.
 // - DutTopology in the state to fully mimics the state of hardware tests.
 func (cmd *VMProvisionLeaseCmd) updateVMTestStateKeeper(
 	ctx context.Context,

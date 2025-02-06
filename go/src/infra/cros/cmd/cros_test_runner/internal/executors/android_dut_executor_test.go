@@ -62,9 +62,9 @@ func TestAndroidDutServiceStart(t *testing.T) {
 		ctx := context.Background()
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
-		mocked_client := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
-		ctr.CtrClient = mocked_client
-		getMockedStartTemplatedContainer(mocked_client).Return(nil, fmt.Errorf("some error"))
+		mockedClient := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
+		ctr.CtrClient = mockedClient
+		getMockedStartTemplatedContainer(mockedClient).Return(nil, fmt.Errorf("some error"))
 		cont := containers.NewAndroidDutTemplatedContainer("container/image/path", ctr)
 		exec := NewAndroidDutExecutor(cont)
 		err := exec.Start(ctx, &labapi.IpEndpoint{}, &labapi.IpEndpoint{})
@@ -75,10 +75,10 @@ func TestAndroidDutServiceStart(t *testing.T) {
 		ctx := context.Background()
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
-		mocked_client := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
-		ctr.CtrClient = mocked_client
-		getMockedStartTemplatedContainer(mocked_client).Return(&testapi.StartContainerResponse{}, nil)
-		getMockedGetContainer(mocked_client).Return(&testapi.GetContainerResponse{
+		mockedClient := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
+		ctr.CtrClient = mockedClient
+		getMockedStartTemplatedContainer(mockedClient).Return(&testapi.StartContainerResponse{}, nil)
+		getMockedGetContainer(mockedClient).Return(&testapi.GetContainerResponse{
 			Container: &testapi.Container{
 				PortBindings: []*testapi.Container_PortBinding{
 					{},

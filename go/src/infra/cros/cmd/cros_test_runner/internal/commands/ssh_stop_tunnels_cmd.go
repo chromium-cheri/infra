@@ -8,14 +8,13 @@ import (
 	"infra/cros/cmd/common_lib/interfaces"
 )
 
-// DutServiceStartCmd represents dut service start cmd.
-type SshStopTunnelsCmd struct {
+type SSHStopTunnelsCmd struct {
 	*interfaces.SingleCmdByExecutor
 }
 
-func NewSshStopTunnelsCmd(executor interfaces.ExecutorInterface) *SshStopTunnelsCmd {
-	singleCmdByExec := interfaces.NewSingleCmdByExecutor(SshStopTunnelsCmdType, executor)
-	cmd := &SshStopTunnelsCmd{SingleCmdByExecutor: singleCmdByExec}
+func NewSSHStopTunnelsCmd(executor interfaces.ExecutorInterface) *SSHStopTunnelsCmd {
+	singleCmdByExec := interfaces.NewSingleCmdByExecutor(SSHStopTunnelsCmdType, executor)
+	cmd := &SSHStopTunnelsCmd{SingleCmdByExecutor: singleCmdByExec}
 	cmd.ConcreteCmd = cmd
 	return cmd
 }

@@ -11,9 +11,7 @@ import (
 	"strings"
 
 	_go "go.chromium.org/chromiumos/config/go"
-	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
-	testapipb "go.chromium.org/chromiumos/config/go/test/api"
 	testapi_metadata "go.chromium.org/chromiumos/config/go/test/api/metadata"
 	artifactpb "go.chromium.org/chromiumos/config/go/test/artifact"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
@@ -33,7 +31,7 @@ type RdbPublishUploadCmd struct {
 	*interfaces.SingleCmdByExecutor
 
 	// Deps
-	CurrentInvocationId  string
+	CurrentInvocationID  string
 	TesthausURL          string
 	Sources              *testapi_metadata.PublishRdbMetadata_Sources
 	BaseVariant          map[string]string
@@ -43,7 +41,7 @@ type RdbPublishUploadCmd struct {
 	TestResultForRdb *artifactpb.TestResult
 	// Or all these are required.
 	GcsURL        string
-	TestResponses *testapipb.CrosTestResponse
+	TestResponses *testapi.CrosTestResponse
 }
 
 // ExtractDependencies extracts all the command dependencies from state keeper.
@@ -57,7 +55,7 @@ func (cmd *RdbPublishUploadCmd) ExtractDependencies(
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -72,14 +70,14 @@ func (cmd *RdbPublishUploadCmd) extractDepsFromHwTestStateKeeper(
 	sk *data.HwTestStateKeeper) error {
 	var err error
 
-	if sk.CurrentInvocationId == "" {
-		return fmt.Errorf("Cmd %q missing dependency: CurrentInvocationId", cmd.GetCommandType())
+	if sk.CurrentInvocationID == "" {
+		return fmt.Errorf("cmd %q missing dependency: CurrentInvocationId", cmd.GetCommandType())
 	}
 	if sk.TesthausURL == "" {
-		return fmt.Errorf("Cmd %q missing dependency: TesthausURL", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: TesthausURL", cmd.GetCommandType())
 	}
 	if sk.CftTestRequest == nil {
-		return fmt.Errorf("Cmd %q missing dependency: CftTestRequest", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: CftTestRequest", cmd.GetCommandType())
 	}
 
 	// If TestResultForRdb is not provided, try to construct it.
@@ -87,13 +85,13 @@ func (cmd *RdbPublishUploadCmd) extractDepsFromHwTestStateKeeper(
 		logging.Infof(ctx, "Since TestResultForRdb is not provided, cmd will try to construct it.")
 
 		if sk.BuildState == nil {
-			return fmt.Errorf("Cmd %q missing dependency: BuildState", cmd.GetCommandType())
+			return fmt.Errorf("cmd %q missing dependency: BuildState", cmd.GetCommandType())
 		}
 		if sk.GcsURL == "" {
-			return fmt.Errorf("Cmd %q missing dependency: GcsURL", cmd.GetCommandType())
+			return fmt.Errorf("cmd %q missing dependency: GcsURL", cmd.GetCommandType())
 		}
 		if sk.TestResponses == nil {
-			return fmt.Errorf("Cmd %q missing dependency: TestResponses", cmd.GetCommandType())
+			return fmt.Errorf("cmd %q missing dependency: TestResponses", cmd.GetCommandType())
 		}
 
 		// Construct testResultProto
@@ -109,13 +107,13 @@ func (cmd *RdbPublishUploadCmd) extractDepsFromHwTestStateKeeper(
 		sk.BaseVariant = constructBaseVariantFromStateKeeper(ctx, sk)
 	}
 
-	cmd.PostProcessResponses = &testapipb.RunActivitiesResponse{}
-	sk.Injectables.LoadInjectables()
+	cmd.PostProcessResponses = &testapi.RunActivitiesResponse{}
+	_ = sk.Injectables.LoadInjectables()
 	if err = common.Inject(cmd.PostProcessResponses, "", sk.Injectables, common.NewTaskIdentifier(common.PostProcess).GetRPCResponse("runActivities")); err != nil {
 		logging.Infof(ctx, "Failed to inject into PostProcessResponses, %s", err)
 	}
 
-	cmd.CurrentInvocationId = sk.CurrentInvocationId
+	cmd.CurrentInvocationID = sk.CurrentInvocationID
 	cmd.TestResultForRdb = sk.TestResultForRdb
 	cmd.TesthausURL = sk.TesthausURL
 	cmd.BaseVariant = sk.BaseVariant
@@ -375,7 +373,7 @@ func populateDutInfo(
 	executionInfo *artifactpb.ExecutionInfo,
 	sk *data.HwTestStateKeeper,
 	dut *labapi.Dut,
-	provisionState *testapipb.ProvisionState) {
+	provisionState *testapi.ProvisionState) {
 	dutInfo := &artifactpb.DutInfo{}
 	executionInfo.DutInfo = dutInfo
 
@@ -409,14 +407,14 @@ func populateEnvInfo(
 	// - Swarming info
 	swarmingInfo := &artifactpb.SwarmingInfo{}
 
-	if testTaskId := getTaskRequestId(build.GetInfra().GetSwarming().GetTaskId()); testTaskId != "" {
-		swarmingInfo.TaskId = testTaskId
-	} else if testTaskId := getTaskRequestId(build.GetInfra().GetBackend().GetTask().GetId().GetId()); testTaskId != "" {
-		swarmingInfo.TaskId = testTaskId
+	if testTaskID := getTaskRequestID(build.GetInfra().GetSwarming().GetTaskId()); testTaskID != "" {
+		swarmingInfo.TaskId = testTaskID
+	} else if testTaskID := getTaskRequestID(build.GetInfra().GetBackend().GetTask().GetId().GetId()); testTaskID != "" {
+		swarmingInfo.TaskId = testTaskID
 	}
 
-	if suiteTaskId := getTaskRequestId(getSingleTagValue(build.Tags, "parent_task_id")); suiteTaskId != "" {
-		swarmingInfo.SuiteTaskId = suiteTaskId
+	if suiteTaskID := getTaskRequestID(getSingleTagValue(build.Tags, "parent_task_id")); suiteTaskID != "" {
+		swarmingInfo.SuiteTaskId = suiteTaskID
 	}
 
 	buildID := build.GetId()
@@ -492,7 +490,7 @@ func populateExecutionInfo(
 	botDims []*buildbucketpb.StringPair,
 	build *buildbucketpb.Build,
 	dut *labapi.Dut,
-	provisionState *testapipb.ProvisionState) {
+	provisionState *testapi.ProvisionState) {
 	// Build info
 	populateBuildInfo(ctx, executionInfo, sk, botDims, build, dut)
 
@@ -615,8 +613,8 @@ func populatePartnerInfo(
 	testInv.PartnerInfo = &artifactpb.PartnerInfo{}
 	if sk.CommonConfig != nil {
 		if partnerInfo := sk.CommonConfig.GetPartnerConfig(); partnerInfo != nil {
-			if accountId := partnerInfo.GetAccountId(); accountId > 0 {
-				testInv.PartnerInfo.AccountId = accountId
+			if accountID := partnerInfo.GetAccountId(); accountID > 0 {
+				testInv.PartnerInfo.AccountId = accountID
 			}
 		}
 	}
@@ -648,7 +646,7 @@ func populateTestRunsInfo(
 func populateTestRun(
 	ctx context.Context,
 	testRun *artifactpb.TestRun,
-	testCaseResult *testapipb.TestCaseResult,
+	testCaseResult *testapi.TestCaseResult,
 	sk *data.HwTestStateKeeper,
 	build *buildbucketpb.Build,
 ) {
@@ -665,7 +663,7 @@ func populateTestRun(
 func populateTestCaseInfo(
 	ctx context.Context,
 	testRun *artifactpb.TestRun,
-	testCaseResult *testapipb.TestCaseResult,
+	testCaseResult *testapi.TestCaseResult,
 	sk *data.HwTestStateKeeper,
 	build *buildbucketpb.Build,
 ) {
@@ -718,7 +716,7 @@ func populateTestCaseInfo(
 // populateTestCaseInfo populates time info per test run.
 func populateTimeInfo(
 	testRun *artifactpb.TestRun,
-	testCaseResult *testapipb.TestCaseResult,
+	testCaseResult *testapi.TestCaseResult,
 	build *buildbucketpb.Build,
 ) {
 	testRun.TimeInfo = &artifactpb.TimingInfo{
@@ -729,7 +727,7 @@ func populateTimeInfo(
 }
 
 // populateExecutionMetadata populates execution metadata per test run.
-func populateExecutionMetadata(testRun *artifactpb.TestRun, cftTestRequest *skylab_test_runner.CFTTestRequest, dynamicRequest *api.CrosTestRunnerDynamicRequest) {
+func populateExecutionMetadata(testRun *artifactpb.TestRun, cftTestRequest *skylab_test_runner.CFTTestRequest, dynamicRequest *testapi.CrosTestRunnerDynamicRequest) {
 	if dynamicRequest != nil {
 		populateExecutionMetadataForTestSuites(testRun, dynamicRequest.GetParams().GetTestSuites())
 	}
@@ -738,7 +736,7 @@ func populateExecutionMetadata(testRun *artifactpb.TestRun, cftTestRequest *skyl
 	}
 }
 
-func populateExecutionMetadataForTestSuites(testRun *artifactpb.TestRun, testSuites []*testapipb.TestSuite) {
+func populateExecutionMetadataForTestSuites(testRun *artifactpb.TestRun, testSuites []*testapi.TestSuite) {
 	// Returns early if no test suite is provided.
 	if len(testSuites) == 0 {
 		return
@@ -823,16 +821,16 @@ func getChameleonConnectionTypes(ctx context.Context, chameleonConnectionStrings
 	return chameleonConnectionTypes
 }
 
-// getTaskRequestId converts the swarming task run id with non "0" suffix to the swarming task
+// getTaskRequestID converts the swarming task run id with non "0" suffix to the swarming task
 // request id with "0" suffix. Both can be used to point to the same swarming
 // task. Swarming supported implicit retry and first task has "1" in suffix and
 // retried task has "2" in suffix.
-func getTaskRequestId(taskId string) string {
-	if taskId == "" {
+func getTaskRequestID(taskID string) string {
+	if taskID == "" {
 		return ""
 	}
 
-	return fmt.Sprintf("%s0", taskId[:len(taskId)-1])
+	return fmt.Sprintf("%s0", taskID[:len(taskID)-1])
 }
 
 // SourcesFromPrimaryDevice returns the code sources tested in the given

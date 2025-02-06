@@ -20,37 +20,37 @@ import (
 	vmlabapi "infra/libs/vmlab/api"
 )
 
-func buildDutVmGetImageCmdForTest() *commands.DutVmGetImageCmd {
+func buildDutVMGetImageCmdForTest() *commands.DutVMGetImageCmd {
 	ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 	ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 	exec := commonexecutors.NewCtrExecutor(ctr)
-	cmd := commands.NewDutVmGetImageCmd(exec)
+	cmd := commands.NewDutVMGetImageCmd(exec)
 	return cmd
 }
 
-func TestDutVmGetImageCmd_MissingDeps(t *testing.T) {
+func TestDutVMGetImageCmd_MissingDeps(t *testing.T) {
 	t.Parallel()
 	ftt.Run("Cmd missing deps", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		sk := &data.HwTestStateKeeper{}
-		cmd := buildDutVmGetImageCmdForTest()
+		cmd := buildDutVMGetImageCmdForTest()
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 }
 
-func TestDutVmGetImageCmd_MissingDepsBuild(t *testing.T) {
+func TestDutVMGetImageCmd_MissingDepsBuild(t *testing.T) {
 	t.Parallel()
 	ftt.Run("Cmd missing deps name", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		sk := &data.HwTestStateKeeper{CftTestRequest: &skylab_test_runner.CFTTestRequest{}}
-		cmd := buildDutVmGetImageCmdForTest()
+		cmd := buildDutVMGetImageCmdForTest()
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 }
 
-func TestDutVmGetImageCmd_ExtractDepsSuccess(t *testing.T) {
+func TestDutVMGetImageCmd_ExtractDepsSuccess(t *testing.T) {
 	t.Parallel()
 	ftt.Run("Cmd extract deps success", t, func(t *ftt.Test) {
 		ctx := context.Background()
@@ -59,28 +59,28 @@ func TestDutVmGetImageCmd_ExtractDepsSuccess(t *testing.T) {
 		sk := &data.HwTestStateKeeper{CftTestRequest: &skylab_test_runner.CFTTestRequest{
 			AutotestKeyvals: keyVals,
 		}}
-		cmd := buildDutVmGetImageCmdForTest()
+		cmd := buildDutVMGetImageCmdForTest()
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, cmd.DutVmGceImage, should.Equal(sk.DutVmGceImage))
+		assert.Loosely(t, cmd.DutVMGceImage, should.Equal(sk.DutVMGceImage))
 	})
 }
 
-func TestDutVmGetImageCmd_UpdateSK(t *testing.T) {
+func TestDutVMGetImageCmd_UpdateSK(t *testing.T) {
 	t.Parallel()
 	ftt.Run("Cmd update SK", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		sk := &data.HwTestStateKeeper{
-			DutVm: nil,
+			DutVM: nil,
 		}
-		cmd := buildDutVmGetImageCmdForTest()
-		cmd.DutVmGceImage = &vmlabapi.GceImage{
+		cmd := buildDutVMGetImageCmdForTest()
+		cmd.DutVMGceImage = &vmlabapi.GceImage{
 			Name:    "some-name",
 			Project: "some-project",
 		}
 
 		err := cmd.UpdateStateKeeper(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, sk.DutVmGceImage, should.Equal(cmd.DutVmGceImage))
+		assert.Loosely(t, sk.DutVMGceImage, should.Equal(cmd.DutVMGceImage))
 	})
 }

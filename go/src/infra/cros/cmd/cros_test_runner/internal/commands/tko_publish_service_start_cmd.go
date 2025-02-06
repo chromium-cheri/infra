@@ -33,7 +33,7 @@ func (cmd *TkoPublishServiceStartCmd) ExtractDependencies(
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -48,7 +48,7 @@ func (cmd *TkoPublishServiceStartCmd) extractDepsFromHwTestStateKeeper(
 	sk *data.HwTestStateKeeper) error {
 
 	if sk.TkoPublishSrcDir == "" {
-		return fmt.Errorf("Cmd %q missing dependency: TkoPublishSrcDir", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: TkoPublishSrcDir", cmd.GetCommandType())
 	}
 
 	cmd.TkoPublishSrcDir = sk.TkoPublishSrcDir

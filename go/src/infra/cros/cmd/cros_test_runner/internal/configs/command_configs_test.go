@@ -79,14 +79,14 @@ func TestGetCommand_SupportedCmdType(t *testing.T) {
 		assert.Loosely(t, cmd, should.NotBeNil)
 		assert.Loosely(t, err, should.BeNil)
 
-		cmd, err = cmdConfig.GetCommand(commands.DutVmGetImageCmdType, executors.CrosDutVmExecutorType)
-		assert.Loosely(t, cmd.GetCommandType(), should.Equal(commands.DutVmGetImageCmdType))
+		cmd, err = cmdConfig.GetCommand(commands.DutVMGetImageCmdType, executors.CrosDutVMExecutorType)
+		assert.Loosely(t, cmd.GetCommandType(), should.Equal(commands.DutVMGetImageCmdType))
 		assert.Loosely(t, err, should.BeNil)
 
 		assert.Loosely(t, err, should.BeNil)
 
-		cmd, err = cmdConfig.GetCommand(commands.DutVmCacheServerStartCmdType, executors.CrosDutVmExecutorType)
-		assert.Loosely(t, cmd.GetCommandType(), should.Equal(commands.DutVmCacheServerStartCmdType))
+		cmd, err = cmdConfig.GetCommand(commands.DutVMCacheServerStartCmdType, executors.CrosDutVMExecutorType)
+		assert.Loosely(t, cmd.GetCommandType(), should.Equal(commands.DutVMCacheServerStartCmdType))
 		assert.Loosely(t, err, should.BeNil)
 
 		cmd, err = cmdConfig.GetCommand(commands.ProvisionServiceStartCmdType, executors.CrosProvisionExecutorType)
@@ -125,15 +125,15 @@ func TestGetCommand_SupportedCmdType(t *testing.T) {
 		assert.Loosely(t, cmd, should.NotBeNil)
 		assert.Loosely(t, err, should.BeNil)
 
-		cmd, err = cmdConfig.GetCommand(commands.SshStartReverseTunnelCmdType, executors.SshTunnelExecutorType)
+		cmd, err = cmdConfig.GetCommand(commands.SSHStartReverseTunnelCmdType, executors.SSHTunnelExecutorType)
 		assert.Loosely(t, cmd, should.NotBeNil)
 		assert.Loosely(t, err, should.BeNil)
 
-		cmd, err = cmdConfig.GetCommand(commands.SshStartTunnelCmdType, executors.SshTunnelExecutorType)
+		cmd, err = cmdConfig.GetCommand(commands.SSHStartTunnelCmdType, executors.SSHTunnelExecutorType)
 		assert.Loosely(t, cmd, should.NotBeNil)
 		assert.Loosely(t, err, should.BeNil)
 
-		cmd, err = cmdConfig.GetCommand(commands.SshStopTunnelsCmdType, executors.SshTunnelExecutorType)
+		cmd, err = cmdConfig.GetCommand(commands.SSHStopTunnelsCmdType, executors.SSHTunnelExecutorType)
 		assert.Loosely(t, cmd, should.NotBeNil)
 		assert.Loosely(t, err, should.BeNil)
 

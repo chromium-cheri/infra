@@ -41,7 +41,7 @@ func (ex *GenericPostProcessExecutor) ExecuteCommand(
 		return ex.GenericPostProcessHandler(ctx, cmd)
 	default:
 		return fmt.Errorf(
-			"Command type: %s is not supported by: %s executor type!",
+			"command type: %s is not supported by: %s executor type",
 			cmd.GetCommandType(),
 			ex.GetExecutorType())
 	}
@@ -108,7 +108,7 @@ func (ex *GenericPostProcessExecutor) ConnectToService(
 	// Create new client.
 	genericPostProcessClient := testapi.NewPostTestServiceClient(conn)
 	if genericPostProcessClient == nil {
-		err = fmt.Errorf("PostProcessServiceClient is nil")
+		err = fmt.Errorf("postProcessServiceClient is nil")
 		return nil, err
 	}
 
@@ -125,12 +125,12 @@ func (ex *GenericPostProcessExecutor) StartUp(
 	defer func() { step.End(err) }()
 
 	if req == nil {
-		err = fmt.Errorf("PostTestStartUpRequest is nil")
+		err = fmt.Errorf("postTestStartUpRequest is nil")
 		return
 	}
 
 	if client == nil {
-		err = fmt.Errorf("PostTestServiceClient is nil")
+		err = fmt.Errorf("postTestServiceClient is nil")
 		return
 	}
 
@@ -146,7 +146,7 @@ func (ex *GenericPostProcessExecutor) StartUp(
 	step.AddTagValue("startup_status", resp.GetStatus().String())
 
 	if resp.GetStatus() != testapi.PostTestStartUpResponse_STATUS_SUCCESS {
-		err = fmt.Errorf("Post process Startup failure: %s", resp.GetStatus().String())
+		err = fmt.Errorf("post process Startup failure: %s", resp.GetStatus().String())
 		return
 	}
 	return
@@ -163,12 +163,12 @@ func (ex *GenericPostProcessExecutor) RunActivities(
 	defer func() { step.End(err) }()
 
 	if req == nil {
-		err = fmt.Errorf("RunActivitiesRequest is nil")
+		err = fmt.Errorf("runActivitiesRequest is nil")
 		return
 	}
 
 	if client == nil {
-		err = fmt.Errorf("PostTestServiceClient is nil")
+		err = fmt.Errorf("postTestServiceClient is nil")
 		return
 	}
 

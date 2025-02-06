@@ -13,7 +13,6 @@ import (
 	"google.golang.org/protobuf/types/known/anypb"
 
 	_go "go.chromium.org/chromiumos/config/go"
-	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	testapi_metadata "go.chromium.org/chromiumos/config/go/test/api/metadata"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
@@ -110,8 +109,8 @@ func (ex *CrosPublishExecutor) gcsPublishStartCommandExecution(
 		PublishSrcDir: cmd.GcsPublishSrcDir}
 	publishClient, err := ex.Start(
 		ctx,
-		&api.Template{
-			Container: &api.Template_CrosPublish{
+		&testapi.Template{
+			Container: &testapi.Template_CrosPublish{
 				CrosPublish: gcsPublishTemplate,
 			},
 		},
@@ -193,8 +192,8 @@ func (ex *CrosPublishExecutor) rdbPublishStartCommandExecution(
 		PublishSrcDir: cmd.RdbPublishSrcDir}
 	publishClient, err := ex.Start(
 		ctx,
-		&api.Template{
-			Container: &api.Template_CrosPublish{
+		&testapi.Template{
+			Container: &testapi.Template_CrosPublish{
 				CrosPublish: rdbPublishTemplate,
 			},
 		},
@@ -225,7 +224,7 @@ func (ex *CrosPublishExecutor) rdbPublishUploadCommandExecution(
 
 	// Create request.
 	rdbMetadata, err := anypb.New(&testapi_metadata.PublishRdbMetadata{
-		CurrentInvocationId:  cmd.CurrentInvocationId,
+		CurrentInvocationId:  cmd.CurrentInvocationID,
 		TesthausUrl:          cmd.TesthausURL,
 		TestResult:           cmd.TestResultForRdb,
 		Sources:              cmd.Sources,
@@ -272,8 +271,8 @@ func (ex *CrosPublishExecutor) tkoPublishStartCommandExecution(
 		PublishSrcDir: cmd.TkoPublishSrcDir}
 	publishClient, err := ex.Start(
 		ctx,
-		&api.Template{
-			Container: &api.Template_CrosPublish{
+		&testapi.Template{
+			Container: &testapi.Template_CrosPublish{
 				CrosPublish: tkoPublishTemplate,
 			},
 		},
@@ -343,9 +342,9 @@ func (ex *CrosPublishExecutor) cpconPublishStartCommandExecution(
 	}
 	publishClient, err := ex.Start(
 		ctx,
-		&api.Template{
-			Container: &api.Template_Generic{
-				Generic: &api.GenericTemplate{
+		&testapi.Template{
+			Container: &testapi.Template_Generic{
+				Generic: &testapi.GenericTemplate{
 					BinaryName:        "cpcon-publish",
 					DockerArtifactDir: "/tmp/cpcon-publish",
 					BinaryArgs:        []string{"server", "--port", "0"},
@@ -416,9 +415,9 @@ func (ex *CrosPublishExecutor) cpconPublishUploadCommandExecution(
 // Start starts the cros-publish server.
 func (ex *CrosPublishExecutor) Start(
 	ctx context.Context,
-	template *api.Template) (testapi.GenericPublishServiceClient, error) {
+	template *testapi.Template) (testapi.GenericPublishServiceClient, error) {
 	if template == nil {
-		return nil, fmt.Errorf("Cannot start publish service with empty template.")
+		return nil, fmt.Errorf("cannot start publish service with empty template")
 	}
 
 	// Process container.
@@ -442,9 +441,9 @@ func (ex *CrosPublishExecutor) Start(
 	logging.Infof(ctx, "Connected with service.")
 
 	// Create new client.
-	publishClient := api.NewGenericPublishServiceClient(conn)
+	publishClient := testapi.NewGenericPublishServiceClient(conn)
 	if publishClient == nil {
-		return nil, fmt.Errorf("GenericPublishServiceClient is nil")
+		return nil, fmt.Errorf("genericPublishServiceClient is nil")
 	}
 
 	return publishClient, nil
@@ -456,10 +455,10 @@ func (ex *CrosPublishExecutor) Publish(
 	publishReq *testapi.PublishRequest,
 	publishClient testapi.GenericPublishServiceClient) (*testapi.PublishResponse, error) {
 	if publishClient == nil {
-		return nil, fmt.Errorf("CrosPublishServiceClient is nil in CrosPublishExecutor")
+		return nil, fmt.Errorf("crosPublishServiceClient is nil in CrosPublishExecutor")
 	}
 	if publishReq == nil {
-		return nil, fmt.Errorf("Cannot publish results with empty publish request.")
+		return nil, fmt.Errorf("cannot publish results with empty publish request")
 	}
 
 	publishOp, err := publishClient.Publish(ctx, publishReq, grpc.MaxCallRecvMsgSize(MaxPublishMsgSize), grpc.MaxCallSendMsgSize(MaxPublishMsgSize))
@@ -486,17 +485,17 @@ func (ex *CrosPublishExecutor) Publish(
 func (ex *CrosPublishExecutor) InvokePublishWithAsyncLogging(
 	ctx context.Context,
 	publishType string,
-	request *api.PublishRequest,
-	client api.GenericPublishServiceClient,
+	request *testapi.PublishRequest,
+	client testapi.GenericPublishServiceClient,
 	step *build.Step) error {
 	if request == nil {
-		return fmt.Errorf("Cannot publish result for %s with empty publish request.", publishType)
+		return fmt.Errorf("cannot publish result for %s with empty publish request", publishType)
 	}
 	if client == nil {
-		return fmt.Errorf("Cannot publish result for %s with no established publish client.", publishType)
+		return fmt.Errorf("cannot publish result for %s with no established publish client", publishType)
 	}
 	if ex.Container == nil {
-		return fmt.Errorf("Cannot publish result for %s with empty publish container.", publishType)
+		return fmt.Errorf("cannot publish result for %s with empty publish container", publishType)
 	}
 
 	// Write request.
@@ -524,7 +523,7 @@ func (ex *CrosPublishExecutor) InvokePublishWithAsyncLogging(
 	wg.Wait() // wait for the logging to complete
 
 	if err != nil {
-		err = errors.Annotate(err, fmt.Sprintf("%s publish cmd err: ", publishType)).Err()
+		err = errors.Annotate(err, "%s publish cmd err: ", publishType).Err()
 	}
 
 	common.WriteProtoToStepLog(ctx, step, resp, fmt.Sprintf("%s response", publishType))

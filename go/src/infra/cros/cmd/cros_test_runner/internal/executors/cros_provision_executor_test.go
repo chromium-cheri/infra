@@ -14,7 +14,6 @@ import (
 	"google.golang.org/protobuf/types/known/anypb"
 
 	"go.chromium.org/chromiumos/config/go/longrunning"
-	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -47,7 +46,7 @@ func TestProvisionServiceStart(t *testing.T) {
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosProvisionTemplatedContainer("container/image/path", ctr)
 		exec := NewCrosProvisionExecutor(cont)
-		err := exec.Start(ctx, &api.CrosProvisionRequest{})
+		err := exec.Start(ctx, &testapi.CrosProvisionRequest{})
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 
@@ -55,12 +54,12 @@ func TestProvisionServiceStart(t *testing.T) {
 		ctx := context.Background()
 		ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
-		mocked_client := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
-		ctr.CtrClient = mocked_client
-		getMockedStartTemplatedContainer(mocked_client).Return(nil, fmt.Errorf("some error"))
+		mockedClient := mocked_services.NewMockCrosToolRunnerContainerServiceClient(ctrl)
+		ctr.CtrClient = mockedClient
+		getMockedStartTemplatedContainer(mockedClient).Return(nil, fmt.Errorf("some error"))
 		cont := containers.NewCrosProvisionTemplatedContainer("container/image/path", ctr)
 		exec := NewCrosProvisionExecutor(cont)
-		err := exec.Start(ctx, &api.CrosProvisionRequest{})
+		err := exec.Start(ctx, &testapi.CrosProvisionRequest{})
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 }
@@ -98,9 +97,9 @@ func TestProvisionServiceInstall(t *testing.T) {
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosProvisionTemplatedContainer("container/image/path", ctr)
 		exec := NewCrosProvisionExecutor(cont)
-		mocked_client := mocked_services.NewMockGenericProvisionServiceClient(ctrl)
-		exec.CrosProvisionServiceClient = mocked_client
-		getMockedProvisionInstall(mocked_client).Return(nil, fmt.Errorf("some_error"))
+		mockedClient := mocked_services.NewMockGenericProvisionServiceClient(ctrl)
+		exec.CrosProvisionServiceClient = mockedClient
+		getMockedProvisionInstall(mockedClient).Return(nil, fmt.Errorf("some_error"))
 		resp, err := exec.Install(ctx, &testapi.InstallRequest{})
 		assert.Loosely(t, err, should.NotBeNil)
 		assert.Loosely(t, resp, should.BeNil)
@@ -112,9 +111,9 @@ func TestProvisionServiceInstall(t *testing.T) {
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosProvisionTemplatedContainer("container/image/path", ctr)
 		exec := NewCrosProvisionExecutor(cont)
-		mocked_client := mocked_services.NewMockGenericProvisionServiceClient(ctrl)
-		exec.CrosProvisionServiceClient = mocked_client
-		getMockedProvisionInstall(mocked_client).Return(nil, nil)
+		mockedClient := mocked_services.NewMockGenericProvisionServiceClient(ctrl)
+		exec.CrosProvisionServiceClient = mockedClient
+		getMockedProvisionInstall(mockedClient).Return(nil, nil)
 		resp, err := exec.Install(ctx, &testapi.InstallRequest{})
 		assert.Loosely(t, err, should.NotBeNil)
 		assert.Loosely(t, resp, should.BeNil)
@@ -126,11 +125,11 @@ func TestProvisionServiceInstall(t *testing.T) {
 		ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 		cont := containers.NewCrosProvisionTemplatedContainer("container/image/path", ctr)
 		exec := NewCrosProvisionExecutor(cont)
-		mocked_client := mocked_services.NewMockGenericProvisionServiceClient(ctrl)
-		exec.CrosProvisionServiceClient = mocked_client
+		mockedClient := mocked_services.NewMockGenericProvisionServiceClient(ctrl)
+		exec.CrosProvisionServiceClient = mockedClient
 		wantResp := &testapi.InstallResponse{}
 		wantRespAnypb, _ := anypb.New(wantResp)
-		getMockedProvisionInstall(mocked_client).Return(&longrunning.Operation{
+		getMockedProvisionInstall(mockedClient).Return(&longrunning.Operation{
 			Done: true,
 			Result: &longrunning.Operation_Response{
 				Response: wantRespAnypb,

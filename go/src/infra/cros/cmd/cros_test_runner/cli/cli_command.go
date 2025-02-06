@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Represents the CLI command grouping
+// Package cli represents the CLI command grouping.
 package cli
 
 import (
@@ -13,7 +13,7 @@ import (
 	"strings"
 )
 
-// CLI command executed the provisioning as a CLI
+// CLICommand executed the provisioning as a CLI
 type CLICommand struct {
 	mode    string
 	flagSet *flag.FlagSet
@@ -50,13 +50,13 @@ func (cc *CLICommand) Init(args []string) error {
 }
 
 // validate checks if inputs are ok
-func (sc *CLICommand) validate() error {
-	if sc.mode == "" {
+func (cc *CLICommand) validate() error {
+	if cc.mode == "" {
 		return errors.New("mode not specified")
 	}
 
-	if sc.mode != "hw" && sc.mode != "vm" && sc.mode != "local" {
-		return errors.New("invalid mode! Only 'hw', 'vm' and 'local' is supported!")
+	if cc.mode != "hw" && cc.mode != "vm" && cc.mode != "local" {
+		return errors.New("invalid mode! Only 'hw', 'vm' and 'local' is supported")
 	}
 
 	return nil

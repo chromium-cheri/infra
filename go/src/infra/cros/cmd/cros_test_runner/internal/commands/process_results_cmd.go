@@ -55,7 +55,7 @@ func (cmd *ProcessResultsCmd) ExtractDependencies(ctx context.Context, ski inter
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, &sk.HwTestStateKeeper)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -78,7 +78,7 @@ func (cmd *ProcessResultsCmd) UpdateStateKeeper(
 		err = cmd.updateHwTestStateKeeper(ctx, &sk.HwTestStateKeeper)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -108,7 +108,7 @@ func (cmd *ProcessResultsCmd) Execute(ctx context.Context) error {
 
 	// Parse provision info
 	var prejob *skylab_test_runner.Result_Prejob = nil
-	if cmd.ProvisionResps != nil && len(cmd.ProvisionResps) > 0 {
+	if len(cmd.ProvisionResps) > 0 {
 		for dutName, provisionResps := range cmd.ProvisionResps {
 			for _, provisionResp := range provisionResps {
 				if provisionResp.GetStatus() == api.InstallResponse_STATUS_SUCCESS && prejobVerdict != skylab_test_runner.Result_Prejob_Step_VERDICT_FAIL {
@@ -237,14 +237,14 @@ func getTestVerdict(ctx context.Context, testResult *api.TestCaseResult) (skylab
 func getDefaultAutotestTestCasesResult(ctx context.Context, req *skylab_test_runner.CFTTestRequest) []*skylab_test_runner.Result_Autotest_TestCase {
 	autotestTestCases := []*skylab_test_runner.Result_Autotest_TestCase{}
 	for _, testSuite := range req.GetTestSuites() {
-		for _, testCaseId := range testSuite.GetTestCaseIds().GetTestCaseIds() {
+		for _, testCaseID := range testSuite.GetTestCaseIds().GetTestCaseIds() {
 			autotestTestCase := &skylab_test_runner.Result_Autotest_TestCase{
-				Name:    testCaseId.GetValue(),
+				Name:    testCaseID.GetValue(),
 				Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT,
 			}
 			autotestTestCases = append(autotestTestCases, autotestTestCase)
 
-			_ = common.CreateStepWithStatus(ctx, testCaseId.GetValue(), common.TestDidNotRunErr, true, false)
+			_ = common.CreateStepWithStatus(ctx, testCaseID.GetValue(), common.TestDidNotRunErr, true, false)
 		}
 	}
 
@@ -325,10 +325,10 @@ func (cmd *ProcessResultsCmd) generateSkylabResultForClassic(ctx context.Context
 		}
 		if isPastCaseLimit {
 			if passCount > 0 {
-				common.CreateStepWithStatus(ctx, fmt.Sprintf("%d tests passed", passCount), "", false, false)
+				_ = common.CreateStepWithStatus(ctx, fmt.Sprintf("%d tests passed", passCount), "", false, false)
 			}
 			if failCount > 0 {
-				common.CreateStepWithStatus(ctx, fmt.Sprintf("%d tests failed", failCount), "", true, false)
+				_ = common.CreateStepWithStatus(ctx, fmt.Sprintf("%d tests failed", failCount), "", true, false)
 			}
 		}
 	}
@@ -367,7 +367,7 @@ func (cmd *ProcessResultsCmd) generateSkylabResultForAluminium(ctx context.Conte
 	// Parse test results
 	givenTestCases := []*skylab_test_runner.Result_AndroidGeneric_GivenTestCase{}
 	var testErr error
-	isIncomplete := true
+	var isIncomplete bool
 	testCaseCount := len(cmd.TestResponses.GetTestCaseResults())
 	if cmd.TestResponses != nil && testCaseCount > 0 {
 		isIncomplete = false
@@ -408,10 +408,10 @@ func (cmd *ProcessResultsCmd) generateSkylabResultForAluminium(ctx context.Conte
 		}
 		if isPastCaseLimit {
 			if passCount > 0 {
-				common.CreateStepWithStatus(ctx, fmt.Sprintf("%d tests passed", passCount), "", false, false)
+				_ = common.CreateStepWithStatus(ctx, fmt.Sprintf("%d tests passed", passCount), "", false, false)
 			}
 			if failCount > 0 {
-				common.CreateStepWithStatus(ctx, fmt.Sprintf("%d tests failed", failCount), "", true, false)
+				_ = common.CreateStepWithStatus(ctx, fmt.Sprintf("%d tests failed", failCount), "", true, false)
 			}
 		}
 	}

@@ -47,12 +47,12 @@ func TestBuildDutTopologyCmd_ExtractDepsSuccess(t *testing.T) {
 	t.Parallel()
 
 	board := "kevin"
-	dutSshAddress := &labapi.IpEndpoint{Address: "dutssh", Port: 1234}
+	dutSSHAddress := &labapi.IpEndpoint{Address: "dutssh", Port: 1234}
 	cacheServerAddress := &labapi.IpEndpoint{Address: "cacheserver", Port: 4321}
 
 	ftt.Run("BuildInputValidationCmd extract deps", t, func(t *ftt.Test) {
 		ctx := context.Background()
-		sk := &data.LocalTestStateKeeper{Args: &data.LocalArgs{BuildBoard: board}, DutSshAddress: dutSshAddress, DutCacheServerAddress: cacheServerAddress}
+		sk := &data.LocalTestStateKeeper{Args: &data.LocalArgs{BuildBoard: board}, DutSSHAddress: dutSSHAddress, DutCacheServerAddress: cacheServerAddress}
 		exec := executors.NewInvServiceExecutor("")
 		cmd := commands.NewBuildDutTopologyCmd(exec)
 
@@ -60,7 +60,7 @@ func TestBuildDutTopologyCmd_ExtractDepsSuccess(t *testing.T) {
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, cmd.Board, should.Equal(board))
-		assert.Loosely(t, cmd.DutSshAddress, should.Equal(dutSshAddress))
+		assert.Loosely(t, cmd.DutSSHAddress, should.Equal(dutSSHAddress))
 		assert.Loosely(t, cmd.CacheServerAddress, should.Equal(cacheServerAddress))
 	})
 }
@@ -69,12 +69,12 @@ func TestBuildDutTopologyCmd_UpdateSKSuccess(t *testing.T) {
 	t.Parallel()
 
 	board := "kevin"
-	dutSshAddress := &labapi.IpEndpoint{Address: "dutssh", Port: 1234}
+	dutSSHAddress := &labapi.IpEndpoint{Address: "dutssh", Port: 1234}
 	cacheServerAddress := &labapi.IpEndpoint{Address: "cacheserver", Port: 4321}
 
 	ftt.Run("BuildInputValidationCmd update SK", t, func(t *ftt.Test) {
 		ctx := context.Background()
-		sk := &data.LocalTestStateKeeper{Args: &data.LocalArgs{BuildBoard: board}, DutSshAddress: dutSshAddress, DutCacheServerAddress: cacheServerAddress}
+		sk := &data.LocalTestStateKeeper{Args: &data.LocalArgs{BuildBoard: board}, DutSSHAddress: dutSSHAddress, DutCacheServerAddress: cacheServerAddress}
 		exec := executors.NewInvServiceExecutor("")
 		cmd := commands.NewBuildDutTopologyCmd(exec)
 		cmd.DutTopology = &labapi.DutTopology{}

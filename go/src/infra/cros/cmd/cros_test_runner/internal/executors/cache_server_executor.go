@@ -8,7 +8,6 @@ import (
 	"context"
 	"fmt"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -39,10 +38,10 @@ func (ex *CacheServerExecutor) ExecuteCommand(
 	switch cmd := cmdInterface.(type) {
 	case *commands.CacheServerStartCmd:
 		return ex.cacheServerStartCommandExecution(ctx, cmd)
-	case *commands.DutVmCacheServerStartCmd:
+	case *commands.DutVMCacheServerStartCmd:
 		return ex.vmCacheServerStartCommandExecution(ctx, cmd)
 	default:
-		return fmt.Errorf("Command type %s is not supported by %s executor type!", cmd.GetCommandType(), ex.GetExecutorType())
+		return fmt.Errorf("command type %s is not supported by %s executor type", cmd.GetCommandType(), ex.GetExecutorType())
 	}
 }
 
@@ -70,8 +69,8 @@ func (ex *CacheServerExecutor) Start(
 	ctx context.Context) error {
 
 	cacheServerTemplate := &testapi.CacheServerTemplate{}
-	template := &api.Template{
-		Container: &api.Template_CacheServer{
+	template := &testapi.Template{
+		Container: &testapi.Template_CacheServer{
 			CacheServer: cacheServerTemplate,
 		},
 	}
@@ -87,7 +86,7 @@ func (ex *CacheServerExecutor) Start(
 // vmCacheServerStartCommandExecution executes the "VM cache server start" step.
 func (ex *CacheServerExecutor) vmCacheServerStartCommandExecution(
 	ctx context.Context,
-	cmd *commands.DutVmCacheServerStartCmd) error {
+	cmd *commands.DutVMCacheServerStartCmd) error {
 
 	var err error
 	step, ctx := build.StartStep(ctx, "VM cache server start")
@@ -99,8 +98,8 @@ func (ex *CacheServerExecutor) vmCacheServerStartCommandExecution(
 		ApplicationDefaultCredentials: &testapi.CacheServerTemplate_ServiceAccountKeyfile{
 			ServiceAccountKeyfile: common.VMLabDockerKeyFileLocation,
 		}}
-	template := &api.Template{
-		Container: &api.Template_CacheServer{
+	template := &testapi.Template{
+		Container: &testapi.Template_CacheServer{
 			CacheServer: csTemplate,
 		},
 	}
@@ -119,11 +118,11 @@ func (ex *CacheServerExecutor) vmCacheServerStartCommandExecution(
 
 	// Cacheserver need to be called from the DUT, therefore we need the host IP
 	if cacheServerAddress.Address == "localhost" {
-		hostIp, err := common.GetHostIP()
+		hostIP, err := common.GetHostIP()
 		if err != nil {
 			return errors.Annotate(err, "error while getting host ip address: ").Err()
 		}
-		cacheServerAddress.Address = hostIp
+		cacheServerAddress.Address = hostIP
 	}
 
 	logging.Infof(ctx, "Cacheserver started at address: %v", cacheServerAddress)

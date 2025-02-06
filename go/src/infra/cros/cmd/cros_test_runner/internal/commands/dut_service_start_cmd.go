@@ -17,13 +17,12 @@ import (
 	"infra/cros/cmd/cros_test_runner/data"
 )
 
-// DutServiceStartCmd represents dut service start cmd.
 type DutServiceStartCmd struct {
 	*interfaces.SingleCmdByExecutor
 
 	// Deps
 	CacheServerAddress *labapi.IpEndpoint
-	DutSshAddress      *labapi.IpEndpoint
+	DutSSHAddress      *labapi.IpEndpoint
 
 	// Updates
 	DutServerAddress *labapi.IpEndpoint
@@ -42,7 +41,7 @@ func (cmd *DutServiceStartCmd) ExtractDependencies(
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, &sk.HwTestStateKeeper)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -77,19 +76,19 @@ func (cmd *DutServiceStartCmd) extractDepsFromHwTestStateKeeper(
 	sk *data.HwTestStateKeeper) error {
 
 	if sk.PrimaryDevice == nil || sk.PrimaryDevice.Dut == nil {
-		return fmt.Errorf("Cmd %q missing dependency: PrimaryDevice", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: PrimaryDevice", cmd.GetCommandType())
 	}
 	primaryDut := sk.PrimaryDevice.GetDut()
 
 	if primaryDut.GetCacheServer().GetAddress() == nil {
-		return fmt.Errorf("Cmd %q missing dependency: CacheServerAddress", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: CacheServerAddress", cmd.GetCommandType())
 	}
 	cmd.CacheServerAddress = primaryDut.GetCacheServer().GetAddress()
 
 	if primaryDut.GetChromeos().GetSsh() == nil {
-		return fmt.Errorf("Cmd %q missing dependency: DutSshAddress", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: DutSshAddress", cmd.GetCommandType())
 	}
-	cmd.DutSshAddress = primaryDut.GetChromeos().GetSsh()
+	cmd.DutSSHAddress = primaryDut.GetChromeos().GetSsh()
 
 	return nil
 }
@@ -100,9 +99,9 @@ func (cmd *DutServiceStartCmd) updateHwTestStateKeeper(
 
 	if cmd.DutServerAddress != nil {
 		sk.DutServerAddress = cmd.DutServerAddress
-		crosDutTaskId := common.NewPrimaryDeviceIdentifier().GetCrosDutServer()
-		if err := sk.Injectables.Set(crosDutTaskId, sk.DutServerAddress); err != nil {
-			logging.Infof(ctx, "Cmd %q failed to upload %s", string(cmd.GetCommandType()), crosDutTaskId)
+		crosDutTaskID := common.NewPrimaryDeviceIdentifier().GetCrosDutServer()
+		if err := sk.Injectables.Set(crosDutTaskID, sk.DutServerAddress); err != nil {
+			logging.Infof(ctx, "Cmd %q failed to upload %s", string(cmd.GetCommandType()), crosDutTaskID)
 		}
 	}
 

@@ -56,22 +56,22 @@ func TestGenerateHwConfigs(t *testing.T) {
 		assert.Loosely(t, hwConfigs, should.NotBeNil)
 		assert.Loosely(t, hwConfigs.MainConfigs, should.NotBeNil)
 		assert.Loosely(t, len(hwConfigs.MainConfigs), should.BeGreaterThan(0))
-		assert.Loosely(t, hwConfigs.MainConfigs, should.ContainMatch(GenericProvision_GenericProvisionExecutor))
+		assert.Loosely(t, hwConfigs.MainConfigs, should.ContainMatch(GenericProvisionGenericProvisionExecutor))
 	})
 
 	ftt.Run("hwConfigsForPlatform for VM", t, func(t *ftt.Test) {
 		hwConfigs := hwConfigsForPlatform(nil, nil, common.BotProviderGce, false)
 
-		assert.Loosely(t, hwConfigs.MainConfigs, should.ContainMatch(VMProvisionRelease_CrosVMProvisionExecutor.WithRequired(true)))
-		assert.Loosely(t, hwConfigs.MainConfigs, should.NotContain(DutServerStart_CrosDutExecutor))
-		assert.Loosely(t, hwConfigs.MainConfigs, should.NotContain(UpdateDutState_NoExecutor.WithRequired(true)))
+		assert.Loosely(t, hwConfigs.MainConfigs, should.ContainMatch(VMProvisionReleaseCrosVMProvisionExecutor.WithRequired(true)))
+		assert.Loosely(t, hwConfigs.MainConfigs, should.NotContain(DutServerStartCrosDutExecutor))
+		assert.Loosely(t, hwConfigs.MainConfigs, should.NotContain(UpdateDutStateNoExecutor.WithRequired(true)))
 	})
 
 	ftt.Run("hwConfigsForPlatform for HW", t, func(t *ftt.Test) {
 		hwConfigs := hwConfigsForPlatform(nil, nil, common.BotProviderDrone, false)
 
-		assert.Loosely(t, hwConfigs.MainConfigs, should.ContainMatch(DutServerStart_CrosDutExecutor))
-		assert.Loosely(t, hwConfigs.MainConfigs, should.ContainMatch(UpdateDutState_NoExecutor.WithRequired(true)))
+		assert.Loosely(t, hwConfigs.MainConfigs, should.ContainMatch(DutServerStartCrosDutExecutor))
+		assert.Loosely(t, hwConfigs.MainConfigs, should.ContainMatch(UpdateDutStateNoExecutor.WithRequired(true)))
 	})
 }
 

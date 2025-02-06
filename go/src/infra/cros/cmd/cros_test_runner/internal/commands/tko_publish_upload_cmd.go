@@ -34,7 +34,7 @@ func (cmd *TkoPublishUploadCmd) ExtractDependencies(
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -48,16 +48,16 @@ func (cmd *TkoPublishUploadCmd) extractDepsFromHwTestStateKeeper(
 	ctx context.Context,
 	sk *data.HwTestStateKeeper) error {
 
-	swarmingTaksId := os.Getenv("SWARMING_TASK_ID")
-	if swarmingTaksId == "" {
-		return fmt.Errorf("Cmd %q missing dependency: SWARMING_TASK_ID in env to construct TkoJobName", cmd.GetCommandType())
+	swarmingTaksID := os.Getenv("SWARMING_TASK_ID")
+	if swarmingTaksID == "" {
+		return fmt.Errorf("cmd %q missing dependency: SWARMING_TASK_ID in env to construct TkoJobName", cmd.GetCommandType())
 	}
 	// # A swarming task may have multiple attempts ("runs").
 	// # The swarming task ID always ends in "0", e.g. "123456789abcdef0".
 	// # The corresponding runs will have IDs ending in "1", "2", etc., e.g. "123456789abcdef1".
 	// # All attempts should be recorded under same job ending with 0.
-	formattedSwarmignTaskId := swarmingTaksId[:len(swarmingTaksId)-1]
-	jobName := fmt.Sprintf("swarming-%s0", formattedSwarmignTaskId)
+	formattedSwarmignTaskID := swarmingTaksID[:len(swarmingTaksID)-1]
+	jobName := fmt.Sprintf("swarming-%s0", formattedSwarmignTaskID)
 	cmd.TkoJobName = jobName
 
 	return nil

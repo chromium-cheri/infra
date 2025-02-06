@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// Package executors contains executors.
 package executors
 
 import (
@@ -21,52 +22,52 @@ import (
 	"infra/cros/cmd/cros_test_runner/internal/commands"
 )
 
-// SshTunnelExecutor represents executor for all ssh related commands.
-type SshTunnelExecutor struct {
+// SSHTunnelExecutor represents executor for all ssh related commands.
+type SSHTunnelExecutor struct {
 	*interfaces.AbstractExecutor
 
-	SshTunnelCmd        *exec.Cmd
-	SshReverseTunnelCmd *exec.Cmd
+	SSHTunnelCmd        *exec.Cmd
+	SSHReverseTunnelCmd *exec.Cmd
 }
 
-func NewSshTunnelExecutor() *SshTunnelExecutor {
-	absExec := interfaces.NewAbstractExecutor(SshTunnelExecutorType)
-	return &SshTunnelExecutor{AbstractExecutor: absExec}
+func NewSSHTunnelExecutor() *SSHTunnelExecutor {
+	absExec := interfaces.NewAbstractExecutor(SSHTunnelExecutorType)
+	return &SSHTunnelExecutor{AbstractExecutor: absExec}
 }
 
-func (ex *SshTunnelExecutor) ExecuteCommand(
+func (ex *SSHTunnelExecutor) ExecuteCommand(
 	ctx context.Context,
 	cmdInterface interfaces.CommandInterface) error {
 
 	switch cmd := cmdInterface.(type) {
-	case *commands.SshStartTunnelCmd:
+	case *commands.SSHStartTunnelCmd:
 		return ex.sshStartTunnelExecution(ctx, cmd)
-	case *commands.SshStartReverseTunnelCmd:
+	case *commands.SSHStartReverseTunnelCmd:
 		return ex.sshStartReverseTunnelExecution(ctx, cmd)
-	case *commands.SshStopTunnelsCmd:
+	case *commands.SSHStopTunnelsCmd:
 		return ex.sshStopTunnelsExecution(ctx, cmd)
 	default:
-		return fmt.Errorf("Command type %s is not supported by %s executor type!", cmd.GetCommandType(), ex.GetExecutorType())
+		return fmt.Errorf("command type %s is not supported by %s executor type", cmd.GetCommandType(), ex.GetExecutorType())
 	}
 }
 
 // sshStopTunnelsExecution executes the ssh stop tunnels command.
-func (ex *SshTunnelExecutor) sshStopTunnelsExecution(
+func (ex *SSHTunnelExecutor) sshStopTunnelsExecution(
 	ctx context.Context,
-	cmd *commands.SshStopTunnelsCmd) error {
+	cmd *commands.SSHStopTunnelsCmd) error {
 
 	var err error
 	step, ctx := build.StartStep(ctx, "Stop SSH Tunnels")
 	defer func() { step.End(err) }()
 
-	if ex.SshTunnelCmd != nil {
-		if err = ex.SshTunnelCmd.Process.Signal(os.Interrupt); err != nil {
+	if ex.SSHTunnelCmd != nil {
+		if err = ex.SSHTunnelCmd.Process.Signal(os.Interrupt); err != nil {
 			logging.Infof(ctx, "Failed to stop SSH Tunnel: %s", err)
 		}
 	}
 
-	if ex.SshReverseTunnelCmd != nil {
-		if err = ex.SshReverseTunnelCmd.Process.Signal(os.Interrupt); err != nil {
+	if ex.SSHReverseTunnelCmd != nil {
+		if err = ex.SSHReverseTunnelCmd.Process.Signal(os.Interrupt); err != nil {
 			logging.Infof(ctx, "Failed to stop SSH Reverse Tunnel: %s", err)
 		}
 	}
@@ -75,17 +76,17 @@ func (ex *SshTunnelExecutor) sshStopTunnelsExecution(
 }
 
 // sshStartTunnelExecution executes the ssh start tunnel command.
-func (ex *SshTunnelExecutor) sshStartTunnelExecution(
+func (ex *SSHTunnelExecutor) sshStartTunnelExecution(
 	ctx context.Context,
-	cmd *commands.SshStartTunnelCmd) error {
+	cmd *commands.SSHStartTunnelCmd) error {
 
 	var err error
 	step, ctx := build.StartStep(ctx, "Start SSH Tunnel")
 	defer func() { step.End(err) }()
 
 	writer := step.Log("SSH Tunnel")
-	cmd.SshTunnelPort = common.GetFreePort()
-	ex.SshTunnelCmd = exec.Command(
+	cmd.SSHTunnelPort = common.GetFreePort()
+	ex.SSHTunnelCmd = exec.Command(
 		"autossh",
 		"-M",
 		"0",
@@ -99,18 +100,18 @@ func (ex *SshTunnelExecutor) sshStartTunnelExecution(
 		"StrictHostKeyChecking=no",
 		"-tt",
 		"-L",
-		fmt.Sprintf("%d:localhost:%d", cmd.SshTunnelPort, common.DutConnectionPort),
+		fmt.Sprintf("%d:localhost:%d", cmd.SSHTunnelPort, common.DutConnectionPort),
 		fmt.Sprintf("root@%s", cmd.HostName),
 		"-N",
 	)
 
 	go func() {
-		if err := common.RunCommandWithCustomWriter(ctx, ex.SshTunnelCmd, "Start SSH Tunnel", writer); err != nil {
+		if err := common.RunCommandWithCustomWriter(ctx, ex.SSHTunnelCmd, "Start SSH Tunnel", writer); err != nil {
 			logging.Infof(ctx, "error during starting ssh tunnel: %s", err.Error())
 		}
 	}()
 
-	if err = waitForConnection(cmd.SshTunnelPort); err != nil {
+	if err = waitForConnection(cmd.SSHTunnelPort); err != nil {
 		err = errors.Annotate(err, "Failed to connect to SSH Tunnel: ").Err()
 		logging.Infof(ctx, "%s", err.Error())
 	}
@@ -119,17 +120,17 @@ func (ex *SshTunnelExecutor) sshStartTunnelExecution(
 }
 
 // sshStartTunnelExecution executes the ssh start tunnel command.
-func (ex *SshTunnelExecutor) sshStartReverseTunnelExecution(
+func (ex *SSHTunnelExecutor) sshStartReverseTunnelExecution(
 	ctx context.Context,
-	cmd *commands.SshStartReverseTunnelCmd) error {
+	cmd *commands.SSHStartReverseTunnelCmd) error {
 
 	var err error
 	step, ctx := build.StartStep(ctx, "Start SSH Reverse Tunnel")
 	defer func() { step.End(err) }()
 
 	writer := step.Log("SSH Reverse Tunnel")
-	cmd.SshReverseTunnelPort = common.GetFreePort()
-	ex.SshReverseTunnelCmd = exec.Command(
+	cmd.SSHReverseTunnelPort = common.GetFreePort()
+	ex.SSHReverseTunnelCmd = exec.Command(
 		"autossh",
 		"-M",
 		"0",
@@ -145,7 +146,7 @@ func (ex *SshTunnelExecutor) sshStartReverseTunnelExecution(
 		"-R",
 		fmt.Sprintf(
 			"%d:localhost:%d",
-			cmd.SshReverseTunnelPort,
+			cmd.SSHReverseTunnelPort,
 			cmd.CacheServerPort),
 		fmt.Sprintf("root@%s", cmd.HostName),
 		"-p",
@@ -154,7 +155,7 @@ func (ex *SshTunnelExecutor) sshStartReverseTunnelExecution(
 	)
 
 	go func() {
-		if err := common.RunCommandWithCustomWriter(ctx, ex.SshReverseTunnelCmd, "Start SSH Reverse Tunnel", writer); err != nil {
+		if err := common.RunCommandWithCustomWriter(ctx, ex.SSHReverseTunnelCmd, "Start SSH Reverse Tunnel", writer); err != nil {
 			logging.Infof(ctx, "error during starting ssh reverse tunnel: %s", err.Error())
 		}
 	}()
@@ -164,7 +165,7 @@ func (ex *SshTunnelExecutor) sshStartReverseTunnelExecution(
 
 func waitForConnection(port uint16) error {
 	var err error
-	for st := time.Now(); time.Now().Sub(st) < time.Second*10; time.Sleep(time.Millisecond * 250) {
+	for st := time.Now(); time.Since(st) < time.Second*10; time.Sleep(time.Millisecond * 250) {
 		conn, innerErr := net.Dial("tcp", fmt.Sprintf("localhost:%d", port))
 		err = innerErr
 		if err == nil {

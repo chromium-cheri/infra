@@ -54,7 +54,7 @@ func (cmd *TestsExecutionCmd) ExtractDependencies(
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, &sk.HwTestStateKeeper)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -90,18 +90,18 @@ func (cmd *TestsExecutionCmd) extractDepsFromHwTestStateKeeper(
 
 	sk.TestExecutionStartTime = timestamppb.New(time.Now())
 	if sk.CftTestRequest == nil || sk.CftTestRequest.GetTestSuites() == nil || len(sk.CftTestRequest.GetTestSuites()) == 0 {
-		return fmt.Errorf("Cmd %q missing dependency: TestSuites", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: TestSuites", cmd.GetCommandType())
 	}
 	cmd.TestSuites = sk.CftTestRequest.GetTestSuites()
 	cmd.TestArgs = sk.TestArgs
 	cmd.TastArgs, _ = getTastExecutionMetadata(sk.CftTestRequest)
 
 	if sk.PrimaryDevice == nil || sk.PrimaryDevice.Dut == nil {
-		return fmt.Errorf("Cmd %q missing dependency: PrimaryDevice", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: PrimaryDevice", cmd.GetCommandType())
 	}
 
 	if sk.DutServerAddress == nil {
-		return fmt.Errorf("Cmd %q missing dependency: DutServerAddress", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: DutServerAddress", cmd.GetCommandType())
 	}
 
 	cmd.PrimaryDevice = &testapi.CrosTestRequest_Device{Dut: sk.PrimaryDevice.GetDut(), DutServer: sk.DutServerAddress}

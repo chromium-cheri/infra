@@ -84,9 +84,9 @@ func TestTestFinderExecutionCmd_ExtractDepsSuccess(t *testing.T) {
 
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, cmd.Tests, should.Resemble(sk.Tests))
-		assert.Loosely(t, cmd.Tags, should.Resemble(sk.Tags))
-		assert.Loosely(t, cmd.TagsExclude, should.Resemble(sk.TagsExclude))
+		assert.Loosely(t, cmd.Tests, should.Match(sk.Tests))
+		assert.Loosely(t, cmd.Tags, should.Match(sk.Tags))
+		assert.Loosely(t, cmd.TagsExclude, should.Match(sk.TagsExclude))
 	})
 }
 
@@ -142,6 +142,6 @@ func TestTestFinderExecutionCmd_UpdateSKSuccess(t *testing.T) {
 		// Update SK
 		err := cmd.UpdateStateKeeper(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, sk.CftTestRequest.TestSuites, should.Resemble(expectedResponse))
+		assert.Loosely(t, sk.CftTestRequest.TestSuites, should.Match(expectedResponse))
 	})
 }

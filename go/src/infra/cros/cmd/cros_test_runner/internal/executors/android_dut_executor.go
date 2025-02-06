@@ -8,7 +8,6 @@ import (
 	"context"
 	"fmt"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
@@ -44,7 +43,7 @@ func (ex *AndroidDutExecutor) ExecuteCommand(
 	case *commands.AndroidCompanionDutServiceStartCmd:
 		return ex.androidDutStartCommandExecution(ctx, cmd)
 	default:
-		return fmt.Errorf("Command type %s is not supported by %s executor type!", cmd.GetCommandType(), ex.GetExecutorType())
+		return fmt.Errorf("command type %s is not supported by %s executor type", cmd.GetCommandType(), ex.GetExecutorType())
 	}
 }
 
@@ -57,7 +56,7 @@ func (ex *AndroidDutExecutor) androidDutStartCommandExecution(
 	step, ctx := build.StartStep(ctx, "Android dut service start")
 	defer func() { step.End(err) }()
 
-	err = ex.Start(ctx, cmd.CacheServerAddress, cmd.AndroidDutSshAddress)
+	err = ex.Start(ctx, cmd.CacheServerAddress, cmd.AndroidDutSSHAddress)
 	logErr := common.WriteContainerLogToStepLog(ctx, ex.Container, step, "android-dut log")
 	if err != nil {
 		return errors.Annotate(err, "Start android dut cmd err: ").Err()
@@ -75,21 +74,21 @@ func (ex *AndroidDutExecutor) androidDutStartCommandExecution(
 func (ex *AndroidDutExecutor) Start(
 	ctx context.Context,
 	cacheServerAddress *labapi.IpEndpoint,
-	androidDutSshAddress *labapi.IpEndpoint) error {
+	androidDutSSHAddress *labapi.IpEndpoint) error {
 
 	if cacheServerAddress == nil {
-		return fmt.Errorf("Cannot start android-dut service with nil cache server address.")
+		return fmt.Errorf("cannot start android-dut service with nil cache server address")
 	}
 
-	if androidDutSshAddress == nil {
-		return fmt.Errorf("Cannot start android-dut service with nil android dut ssh address.")
+	if androidDutSSHAddress == nil {
+		return fmt.Errorf("cannot start android-dut service with nil android dut ssh address")
 	}
 
 	dutTemplate := &testapi.CrosDutTemplate{
 		CacheServer: cacheServerAddress,
-		DutAddress:  androidDutSshAddress}
-	template := &api.Template{
-		Container: &api.Template_CrosDut{
+		DutAddress:  androidDutSSHAddress}
+	template := &testapi.Template{
+		Container: &testapi.Template_CrosDut{
 			CrosDut: dutTemplate,
 		},
 	}
@@ -116,9 +115,9 @@ func (ex *AndroidDutExecutor) Start(
 	}
 
 	// Create new client.
-	dutClient := api.NewDutServiceClient(conn)
+	dutClient := testapi.NewDutServiceClient(conn)
 	if dutClient == nil {
-		return fmt.Errorf("AndroidDutServiceClient is nil")
+		return fmt.Errorf("androidDutServiceClient is nil")
 	}
 
 	ex.AndroidDutServiceClient = dutClient

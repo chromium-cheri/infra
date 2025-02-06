@@ -45,7 +45,7 @@ func (cmd *ProvisionInstallCmd) ExtractDependencies(
 		err = cmd.extractDepsFromLocalTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -81,7 +81,7 @@ func (cmd *ProvisionInstallCmd) extractDepsFromHwTestStateKeeper(
 
 	var err error
 	if sk.CftTestRequest == nil || sk.CftTestRequest.GetPrimaryDut().GetProvisionState().GetSystemImage().GetSystemImagePath() == nil {
-		return fmt.Errorf("Cmd %q missing dependency: OsImagePath", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: OsImagePath", cmd.GetCommandType())
 	}
 	cmd.OsImagePath = sk.CftTestRequest.GetPrimaryDut().GetProvisionState().GetSystemImage().GetSystemImagePath()
 
@@ -115,7 +115,7 @@ func (cmd *ProvisionInstallCmd) extractDepsFromLocalTestStateKeeper(
 	var err error
 	if sk.ImagePath == "" {
 		if sk.CftTestRequest == nil || sk.CftTestRequest.GetPrimaryDut().GetProvisionState().GetSystemImage().GetSystemImagePath() == nil {
-			return fmt.Errorf("Cmd %q missing dependency: OsImagePath", cmd.GetCommandType())
+			return fmt.Errorf("cmd %q missing dependency: OsImagePath", cmd.GetCommandType())
 		}
 		cmd.OsImagePath = sk.CftTestRequest.GetPrimaryDut().GetProvisionState().GetSystemImage().GetSystemImagePath()
 	} else {
@@ -142,13 +142,13 @@ func (cmd *ProvisionInstallCmd) updateHwTestStateKeeper(
 	sk *data.HwTestStateKeeper) error {
 
 	if cmd.ProvisionResp != nil {
-		primaryDeviceId := common.NewPrimaryDeviceIdentifier().ID
-		responses := sk.ProvisionResponses[primaryDeviceId]
+		primaryDeviceID := common.NewPrimaryDeviceIdentifier().ID
+		responses := sk.ProvisionResponses[primaryDeviceID]
 		if responses == nil {
 			responses = []*testapi.InstallResponse{}
 		}
 		responses = append(responses, cmd.ProvisionResp)
-		sk.ProvisionResponses[primaryDeviceId] = responses
+		sk.ProvisionResponses[primaryDeviceID] = responses
 	}
 
 	return nil

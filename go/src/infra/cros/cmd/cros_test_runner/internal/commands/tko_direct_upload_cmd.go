@@ -24,7 +24,6 @@ import (
 	"infra/cros/cmd/cros_test_runner/data"
 )
 
-// UpdateDutStateCmd represents update dut state command.
 type TkoDirectUploadCmd struct {
 	*interfaces.AbstractSingleCmdByNoExecutor
 
@@ -45,7 +44,7 @@ func (cmd *TkoDirectUploadCmd) ExtractDependencies(ctx context.Context, ski inte
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -71,7 +70,7 @@ func (cmd *TkoDirectUploadCmd) Execute(ctx context.Context) error {
 	}
 
 	if !allValid {
-		err = fmt.Errorf("Failure while uploading some test results")
+		err = fmt.Errorf("failure while uploading some test results")
 	}
 
 	return err
@@ -171,10 +170,10 @@ func (cmd *TkoDirectUploadCmd) uploadTestResultToTKO(ctx context.Context, testRe
 // tkoParseCmd constructs tko-parse command with all necessary args
 func tkoParseCmd(ctx context.Context, resultsDirPath string, jobName string) (*exec.Cmd, error) {
 	if strings.TrimSpace(resultsDirPath) == "" {
-		return nil, fmt.Errorf("ResultsDirPath is empty")
+		return nil, fmt.Errorf("resultsDirPath is empty")
 	}
 	if strings.TrimSpace(jobName) == "" {
-		return nil, fmt.Errorf("JobName is empty")
+		return nil, fmt.Errorf("jobName is empty")
 	}
 	args := []string{
 		"--write-pidfile",
@@ -195,25 +194,25 @@ func (cmd *TkoDirectUploadCmd) extractDepsFromHwTestStateKeeper(ctx context.Cont
 		logging.Infof(ctx, "Warning: cmd %q missing non-critical dependency: TesthausURL", cmd.GetCommandType())
 	}
 	if sk.TestResponses == nil {
-		return fmt.Errorf("Cmd %q missing dependency: HostName", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: HostName", cmd.GetCommandType())
 	}
 	if sk.CftTestRequest == nil {
-		return fmt.Errorf("Cmd %q missing dependency: CftTestRequest", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: CftTestRequest", cmd.GetCommandType())
 	}
 	if sk.TkoPublishSrcDir == "" {
-		return fmt.Errorf("Cmd %q missing dependency: TkoPublishSrcDir", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: TkoPublishSrcDir", cmd.GetCommandType())
 	}
 
-	swarmingTaksId := os.Getenv("SWARMING_TASK_ID")
-	if swarmingTaksId == "" {
-		return fmt.Errorf("Cmd %q missing dependency: SWARMING_TASK_ID in env to construct TkoJobName", cmd.GetCommandType())
+	swarmingTaksID := os.Getenv("SWARMING_TASK_ID")
+	if swarmingTaksID == "" {
+		return fmt.Errorf("cmd %q missing dependency: SWARMING_TASK_ID in env to construct TkoJobName", cmd.GetCommandType())
 	}
 	// # A swarming task may have multiple attempts ("runs").
 	// # The swarming task ID always ends in "0", e.g. "123456789abcdef0".
 	// # The corresponding runs will have IDs ending in "1", "2", etc., e.g. "123456789abcdef1".
 	// # All attempts should be recorded under same job ending with 0.
-	formattedSwarmingTaskId := swarmingTaksId[:len(swarmingTaksId)-1]
-	cmd.TkoJobName = fmt.Sprintf("swarming-%s0", formattedSwarmingTaskId)
+	formattedSwarmingTaskID := swarmingTaksID[:len(swarmingTaksID)-1]
+	cmd.TkoJobName = fmt.Sprintf("swarming-%s0", formattedSwarmingTaskID)
 
 	cmd.TestResponses = sk.TestResponses
 	cmd.CftTestRequest = sk.CftTestRequest

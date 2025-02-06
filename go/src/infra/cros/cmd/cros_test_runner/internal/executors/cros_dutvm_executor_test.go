@@ -22,20 +22,20 @@ import (
 	vmlabapi "infra/libs/vmlab/api"
 )
 
-type mockImageApi struct {
+type mockImageapi struct {
 	vmlabapi.ImageApi
 	getImage func(builderPath string, wait bool) (*vmlabapi.GceImage, error)
 }
 
-func (m *mockImageApi) GetImage(builderPath string, wait bool) (*vmlabapi.GceImage, error) {
+func (m *mockImageapi) GetImage(builderPath string, wait bool) (*vmlabapi.GceImage, error) {
 	return m.getImage(builderPath, wait)
 }
 
 func TestCrosDutVmExecutor_GetImage(t *testing.T) {
 	t.Parallel()
 
-	getCmd := func(exec interfaces.ExecutorInterface) *commands.DutVmGetImageCmd {
-		cmd := commands.NewDutVmGetImageCmd(exec)
+	getCmd := func(exec interfaces.ExecutorInterface) *commands.DutVMGetImageCmd {
+		cmd := commands.NewDutVMGetImageCmd(exec)
 		cmd.Build = "betty/R101"
 		return cmd
 	}
@@ -43,8 +43,8 @@ func TestCrosDutVmExecutor_GetImage(t *testing.T) {
 	ftt.Run("GetImage success", t, func(t *ftt.Test) {
 		expected := &vmlabapi.GceImage{Name: "image-1", Project: "project-1"}
 		ctx := context.Background()
-		exec := buildCrosDutVmExecutor()
-		exec.ImageApi = &mockImageApi{
+		exec := buildCrosDutVMExecutor()
+		exec.ImageAPI = &mockImageapi{
 			getImage: func(builderPath string, wait bool) (*vmlabapi.GceImage, error) {
 				assert.Loosely(t, builderPath, should.Equal("betty/R101"))
 				assert.Loosely(t, wait, should.BeTrue)
@@ -55,14 +55,14 @@ func TestCrosDutVmExecutor_GetImage(t *testing.T) {
 
 		err := exec.ExecuteCommand(ctx, cmd)
 
-		assert.Loosely(t, cmd.DutVmGceImage, should.Resemble(expected))
+		assert.Loosely(t, cmd.DutVMGceImage, should.Match(expected))
 		assert.Loosely(t, err, should.BeNil)
 	})
 
 	ftt.Run("GetImage error", t, func(t *ftt.Test) {
 		ctx := context.Background()
-		exec := buildCrosDutVmExecutor()
-		exec.ImageApi = &mockImageApi{
+		exec := buildCrosDutVMExecutor()
+		exec.ImageAPI = &mockImageapi{
 			getImage: func(builderPath string, wait bool) (*vmlabapi.GceImage, error) {
 				return nil, fmt.Errorf("vmlab lib error")
 			},
@@ -71,23 +71,9 @@ func TestCrosDutVmExecutor_GetImage(t *testing.T) {
 
 		err := exec.ExecuteCommand(ctx, cmd)
 
-		assert.Loosely(t, cmd.DutVmGceImage, should.BeNil)
+		assert.Loosely(t, cmd.DutVMGceImage, should.BeNil)
 		assert.Loosely(t, err, should.NotBeNil)
 	})
-}
-
-type mockInstanceApi struct {
-	vmlabapi.InstanceApi
-	create func(*vmlabapi.CreateVmInstanceRequest) (*vmlabapi.VmInstance, error)
-	delete func(*vmlabapi.VmInstance) error
-}
-
-func (m *mockInstanceApi) Create(ctx context.Context, req *vmlabapi.CreateVmInstanceRequest) (*vmlabapi.VmInstance, error) {
-	return m.create(req)
-}
-
-func (m *mockInstanceApi) Delete(ctx context.Context, ins *vmlabapi.VmInstance) error {
-	return m.delete(ins)
 }
 
 func TestCrosDutVmExecutor_StartCrosDut(t *testing.T) {
@@ -96,16 +82,16 @@ func TestCrosDutVmExecutor_StartCrosDut(t *testing.T) {
 	getCmd := func(exec interfaces.ExecutorInterface) *commands.DutServiceStartCmd {
 		cmd := commands.NewDutServiceStartCmd(exec)
 		cmd.CacheServerAddress = &labapi.IpEndpoint{Address: "4.3.2.1", Port: 8080}
-		cmd.DutSshAddress = &labapi.IpEndpoint{Address: "1.2.3.4", Port: 22}
+		cmd.DutSSHAddress = &labapi.IpEndpoint{Address: "1.2.3.4", Port: 22}
 		return cmd
 	}
 
 	ftt.Run("StartCrosDut success", t, func(t *ftt.Test) {
 		expected := &labapi.IpEndpoint{Address: "localhost", Port: 44355}
 		ctx := context.Background()
-		exec := buildCrosDutVmExecutor()
+		exec := buildCrosDutVMExecutor()
 		cmd := getCmd(exec)
-		exec.Container = &mockContainerApi{
+		exec.Container = &mockContainerAPI{
 			process: func(ctx context.Context, template *api.Template) (string, error) {
 				assert.Loosely(t, template, should.NotBeNil)
 				return "localhost:44355", nil
@@ -115,13 +101,13 @@ func TestCrosDutVmExecutor_StartCrosDut(t *testing.T) {
 		err := exec.ExecuteCommand(ctx, cmd)
 
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, cmd.DutServerAddress, should.Resemble(expected))
+		assert.Loosely(t, cmd.DutServerAddress, should.Match(expected))
 	})
 
 	ftt.Run("StartCrosDut error", t, func(t *ftt.Test) {
 		ctx := context.Background()
-		exec := buildCrosDutVmExecutor()
-		exec.Container = &mockContainerApi{
+		exec := buildCrosDutVMExecutor()
+		exec.Container = &mockContainerAPI{
 			process: func(ctx context.Context, template *api.Template) (string, error) {
 				return "", fmt.Errorf("ctr error")
 			},
@@ -134,19 +120,19 @@ func TestCrosDutVmExecutor_StartCrosDut(t *testing.T) {
 	})
 }
 
-type mockContainerApi struct {
+type mockContainerAPI struct {
 	interfaces.ContainerInterface
 	process func(context.Context, *api.Template) (string, error)
 }
 
-func (m *mockContainerApi) ProcessContainer(ctx context.Context, t *api.Template) (string, error) {
+func (m *mockContainerAPI) ProcessContainer(ctx context.Context, t *api.Template) (string, error) {
 	return m.process(ctx, t)
 }
 
-func buildCrosDutVmExecutor() *CrosDutVmExecutor {
+func buildCrosDutVMExecutor() *CrosDutVMExecutor {
 	ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 	ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 	cont := containers.NewCrosDutTemplatedContainer("container/image/path", ctr)
-	exec := NewCrosDutVmExecutor(cont)
+	exec := NewCrosDutVMExecutor(cont)
 	return exec
 }

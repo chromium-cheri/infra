@@ -24,7 +24,7 @@ type LocalTestStateKeeper struct {
 	TagsExclude []string
 
 	// IpEndpoints
-	DutSshAddress         *labapi.IpEndpoint
+	DutSSHAddress         *labapi.IpEndpoint
 	DutCacheServerAddress *labapi.IpEndpoint
 	CacheServerAddress    *labapi.IpEndpoint
 
@@ -59,7 +59,7 @@ type LocalArgs struct {
 	SkipTestFinder       bool
 	SkipTest             bool
 	SkipCacheServer      bool
-	SkipSshTunnel        bool
-	SkipSshReverseTunnel bool
+	SkipSSHTunnel        bool
+	SkipSSHReverseTunnel bool
 	RunCpconPublish      bool
 }

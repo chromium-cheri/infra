@@ -20,58 +20,59 @@ import (
 )
 
 // All currently supported command-executor pairs.
-var InputValidation_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.BuildInputValidationCmdType, ExecutorType: executors.NoExecutorType}
-var ParseEnvInfo_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.ParseEnvInfoCmdType, ExecutorType: executors.NoExecutorType}
-var InvServiceStart_InvExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.InvServiceStartCmdType, ExecutorType: executors.InvServiceExecutorType}
-var InvServiceStop_InvExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.InvServiceStopCmdType, ExecutorType: executors.InvServiceExecutorType}
-var LoadDutTopology_InvExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.LoadDutTopologyCmdType, ExecutorType: executors.InvServiceExecutorType}
-var BuildDutTopology_InvExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.BuildDutTopologyCmdType, ExecutorType: executors.InvServiceExecutorType}
-var CtrStartAsync_CtrExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commoncommands.CtrServiceStartAsyncCmdType, ExecutorType: commonexecutors.CtrExecutorType}
-var CtrStop_CtrExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commoncommands.CtrServiceStopCmdType, ExecutorType: commonexecutors.CtrExecutorType}
-var GcloudAuth_CtrExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commoncommands.GcloudAuthCmdType, ExecutorType: commonexecutors.CtrExecutorType}
-var DutServerStart_CrosDutExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.DutServiceStartCmdType, ExecutorType: executors.CrosDutExecutorType}
-var AndroidCompanionDutServerStart_AndroidDutExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.AndroidCompanionDutServiceStartCmdType, ExecutorType: executors.AndroidDutExecutorType}
-var AndroidProvisionServerStart_AndroidProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.AndroidProvisionServiceStartCmdType, ExecutorType: executors.AndroidProvisionExecutorType}
-var AndroidProvisionInstall_AndroidProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.AndroidProvisionInstallCmdType, ExecutorType: executors.AndroidProvisionExecutorType}
-var ProvisionServerStart_CrosProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.ProvisionServiceStartCmdType, ExecutorType: executors.CrosProvisionExecutorType}
-var ProvisionInstall_CrosProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.ProvisonInstallCmdType, ExecutorType: executors.CrosProvisionExecutorType}
-var TestServerStart_CrosTestExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TestServiceStartCmdType, ExecutorType: executors.CrosTestExecutorType}
-var TestsExecution_CrosTestExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TestsExecutionCmdType, ExecutorType: executors.CrosTestExecutorType}
-var TestFinderServerStart_CrosTestFinderExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TestFinderServiceStartCmdType, ExecutorType: executors.CrosTestFinderExecutorType}
-var TestFinderExecution_CrosTestFinderExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TestFinderExecutionCmdType, ExecutorType: executors.CrosTestFinderExecutorType}
-var GcsPublishStart_CrosGcsPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.GcsPublishStartCmdType, ExecutorType: executors.CrosGcsPublishExecutorType}
-var GcsPublishUpload_CrosGcsPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.GcsPublishUploadCmdType, ExecutorType: executors.CrosGcsPublishExecutorType}
-var RdbPublishStart_CrosRdbPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.RdbPublishStartCmdType, ExecutorType: executors.CrosRdbPublishExecutorType}
-var RdbPublishUpload_CrosRdbPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.RdbPublishUploadCmdType, ExecutorType: executors.CrosRdbPublishExecutorType}
-var TkoPublishStart_CrosTkoPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TkoPublishStartCmdType, ExecutorType: executors.CrosTkoPublishExecutorType}
-var TkoPublishUpload_CrosTkoPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TkoPublishUploadCmdType, ExecutorType: executors.CrosTkoPublishExecutorType}
-var CpconPublishStart_CrosCpconPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.CpconPublishStartCmdType, ExecutorType: executors.CrosPublishExecutorType}
-var CpconPublishUpload_CrosCpconPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.CpconPublishUploadCmdType, ExecutorType: executors.CrosPublishExecutorType}
-var ProcessResults_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.ProcessResultsCmdType, ExecutorType: executors.NoExecutorType}
-var UpdateDutState_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.UpdateDutStateCmdType, ExecutorType: executors.NoExecutorType}
-var TkoDirectUpload_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TkoDirectUploadCmdType, ExecutorType: executors.NoExecutorType}
-var SshStartTunnel_SshTunnelExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.SshStartTunnelCmdType, ExecutorType: executors.SshTunnelExecutorType}
-var SshStartReverseTunnel_SshTunnelExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.SshStartReverseTunnelCmdType, ExecutorType: executors.SshTunnelExecutorType}
-var SshStopTunnels_SshTunnelExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.SshStopTunnelsCmdType, ExecutorType: executors.SshTunnelExecutorType}
-var CacheServerStart_CacheServerExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.CacheServerStartCmdType, ExecutorType: executors.CacheServerExecutorType}
-var UpdateContainerImagesLocally_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.UpdateContainerImagesLocallyCmdType, ExecutorType: executors.NoExecutorType}
-var FetchContainerMetadata_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.FetchContainerMetadataCmdType, ExecutorType: executors.NoExecutorType}
-var ParseArgs_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.ParseArgsCmdType, ExecutorType: executors.NoExecutorType}
-var DutVmCacheServerStart_CacheServerExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.DutVmCacheServerStartCmdType, ExecutorType: executors.CacheServerExecutorType}
-var DutVmGetImage_CrosDutVmExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.DutVmGetImageCmdType, ExecutorType: executors.CrosDutVmExecutorType}
-var DutServiceStart_CrosDutVmExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.DutServiceStartCmdType, ExecutorType: executors.CrosDutVmExecutorType}
-var VMProvisionServerStart_CrosVMProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.VMProvisionServiceStartCmdType, ExecutorType: executors.CrosVMProvisionExecutorType}
-var VMProvisionLease_CrosVMProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.VMProvisionLeaseCmdType, ExecutorType: executors.CrosVMProvisionExecutorType}
-var VMProvisionRelease_CrosVMProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.VMProvisionReleaseCmdType, ExecutorType: executors.CrosVMProvisionExecutorType}
-var ContainerStart_ContainerExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commoncommands.ContainerStartCmdType, ExecutorType: commonexecutors.ContainerExecutorType}
-var ContainerCloseLogs_ContainerExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commoncommands.ContainerCloseLogsCmdType, ExecutorType: commonexecutors.ContainerExecutorType}
-var ContainerReadLogs_ContainerExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commoncommands.ContainerReadLogsCmdType, ExecutorType: commonexecutors.ContainerExecutorType}
-var GenericProvision_GenericProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.GenericProvisionCmdType, ExecutorType: executors.GenericProvisionExecutorType}
-var GenericTests_GenericTestsExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.GenericTestsCmdType, ExecutorType: executors.GenericTestsExecutorType}
-var GenericPostProcess_GenericPostProcessExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.GenericPostProcessCmdType, ExecutorType: executors.GenericPostProcessExecutorType}
-var GenericPublish_GenericPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.GenericPublishCmdType, ExecutorType: executors.GenericPublishExecutorType}
-var GenericService_GenericServiceExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.GenericServiceCmdType, ExecutorType: executors.GenericServiceExecutorType}
-var ParseDutTopology_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.ParseDutTopologyCmdType, ExecutorType: commonexecutors.NoExecutorType}
+
+var InputValidationNoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.BuildInputValidationCmdType, ExecutorType: executors.NoExecutorType}
+var ParseEnvInfoNoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.ParseEnvInfoCmdType, ExecutorType: executors.NoExecutorType}
+var InvServiceStartInvExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.InvServiceStartCmdType, ExecutorType: executors.InvServiceExecutorType}
+var InvServiceStopInvExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.InvServiceStopCmdType, ExecutorType: executors.InvServiceExecutorType}
+var LoadDutTopologyInvExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.LoadDutTopologyCmdType, ExecutorType: executors.InvServiceExecutorType}
+var BuildDutTopologyInvExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.BuildDutTopologyCmdType, ExecutorType: executors.InvServiceExecutorType}
+var CtrStartAsyncCtrExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commoncommands.CtrServiceStartAsyncCmdType, ExecutorType: commonexecutors.CtrExecutorType}
+var CtrStopCtrExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commoncommands.CtrServiceStopCmdType, ExecutorType: commonexecutors.CtrExecutorType}
+var GcloudAuthCtrExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commoncommands.GcloudAuthCmdType, ExecutorType: commonexecutors.CtrExecutorType}
+var DutServerStartCrosDutExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.DutServiceStartCmdType, ExecutorType: executors.CrosDutExecutorType}
+var AndroidCompanionDutServerStartAndroidDutExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.AndroidCompanionDutServiceStartCmdType, ExecutorType: executors.AndroidDutExecutorType}
+var AndroidProvisionServerStartAndroidProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.AndroidProvisionServiceStartCmdType, ExecutorType: executors.AndroidProvisionExecutorType}
+var AndroidProvisionInstallAndroidProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.AndroidProvisionInstallCmdType, ExecutorType: executors.AndroidProvisionExecutorType}
+var ProvisionServerStartCrosProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.ProvisionServiceStartCmdType, ExecutorType: executors.CrosProvisionExecutorType}
+var ProvisionInstallCrosProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.ProvisonInstallCmdType, ExecutorType: executors.CrosProvisionExecutorType}
+var TestServerStartCrosTestExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TestServiceStartCmdType, ExecutorType: executors.CrosTestExecutorType}
+var TestsExecutionCrosTestExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TestsExecutionCmdType, ExecutorType: executors.CrosTestExecutorType}
+var TestFinderServerStartCrosTestFinderExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TestFinderServiceStartCmdType, ExecutorType: executors.CrosTestFinderExecutorType}
+var TestFinderExecutionCrosTestFinderExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TestFinderExecutionCmdType, ExecutorType: executors.CrosTestFinderExecutorType}
+var GcsPublishStartCrosGcsPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.GcsPublishStartCmdType, ExecutorType: executors.CrosGcsPublishExecutorType}
+var GcsPublishUploadCrosGcsPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.GcsPublishUploadCmdType, ExecutorType: executors.CrosGcsPublishExecutorType}
+var RdbPublishStartCrosRdbPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.RdbPublishStartCmdType, ExecutorType: executors.CrosRdbPublishExecutorType}
+var RdbPublishUploadCrosRdbPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.RdbPublishUploadCmdType, ExecutorType: executors.CrosRdbPublishExecutorType}
+var TkoPublishStartCrosTkoPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TkoPublishStartCmdType, ExecutorType: executors.CrosTkoPublishExecutorType}
+var TkoPublishUploadCrosTkoPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TkoPublishUploadCmdType, ExecutorType: executors.CrosTkoPublishExecutorType}
+var CpconPublishStartCrosCpconPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.CpconPublishStartCmdType, ExecutorType: executors.CrosPublishExecutorType}
+var CpconPublishUploadCrosCpconPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.CpconPublishUploadCmdType, ExecutorType: executors.CrosPublishExecutorType}
+var ProcessResultsNoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.ProcessResultsCmdType, ExecutorType: executors.NoExecutorType}
+var UpdateDutStateNoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.UpdateDutStateCmdType, ExecutorType: executors.NoExecutorType}
+var TkoDirectUploadNoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TkoDirectUploadCmdType, ExecutorType: executors.NoExecutorType}
+var SSHStartTunnelSSHTunnelExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.SSHStartTunnelCmdType, ExecutorType: executors.SSHTunnelExecutorType}
+var SSHStartReverseTunnelSSHTunnelExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.SSHStartReverseTunnelCmdType, ExecutorType: executors.SSHTunnelExecutorType}
+var SSHStopTunnelsSSHTunnelExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.SSHStopTunnelsCmdType, ExecutorType: executors.SSHTunnelExecutorType}
+var CacheServerStartCacheServerExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.CacheServerStartCmdType, ExecutorType: executors.CacheServerExecutorType}
+var UpdateContainerImagesLocallyNoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.UpdateContainerImagesLocallyCmdType, ExecutorType: executors.NoExecutorType}
+var FetchContainerMetadataNoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.FetchContainerMetadataCmdType, ExecutorType: executors.NoExecutorType}
+var ParseArgsNoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.ParseArgsCmdType, ExecutorType: executors.NoExecutorType}
+var DutVMCacheServerStartCacheServerExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.DutVMCacheServerStartCmdType, ExecutorType: executors.CacheServerExecutorType}
+var DutVMGetImageCrosDutVMExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.DutVMGetImageCmdType, ExecutorType: executors.CrosDutVMExecutorType}
+var DutServiceStartCrosDutVMExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.DutServiceStartCmdType, ExecutorType: executors.CrosDutVMExecutorType}
+var VMProvisionServerStartCrosVMProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.VMProvisionServiceStartCmdType, ExecutorType: executors.CrosVMProvisionExecutorType}
+var VMProvisionLeaseCrosVMProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.VMProvisionLeaseCmdType, ExecutorType: executors.CrosVMProvisionExecutorType}
+var VMProvisionReleaseCrosVMProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.VMProvisionReleaseCmdType, ExecutorType: executors.CrosVMProvisionExecutorType}
+var ContainerStartContainerExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commoncommands.ContainerStartCmdType, ExecutorType: commonexecutors.ContainerExecutorType}
+var ContainerCloseLogsContainerExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commoncommands.ContainerCloseLogsCmdType, ExecutorType: commonexecutors.ContainerExecutorType}
+var ContainerReadLogsContainerExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commoncommands.ContainerReadLogsCmdType, ExecutorType: commonexecutors.ContainerExecutorType}
+var GenericProvisionGenericProvisionExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.GenericProvisionCmdType, ExecutorType: executors.GenericProvisionExecutorType}
+var GenericTestsGenericTestsExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.GenericTestsCmdType, ExecutorType: executors.GenericTestsExecutorType}
+var GenericPostProcessGenericPostProcessExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.GenericPostProcessCmdType, ExecutorType: executors.GenericPostProcessExecutorType}
+var GenericPublishGenericPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.GenericPublishCmdType, ExecutorType: executors.GenericPublishExecutorType}
+var GenericServiceGenericServiceExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.GenericServiceCmdType, ExecutorType: executors.GenericServiceExecutorType}
+var ParseDutTopologyNoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.ParseDutTopologyCmdType, ExecutorType: commonexecutors.NoExecutorType}
 
 // GenerateHwConfigs generates hw tests execution for lab environment.
 func GenerateHwConfigs(ctx context.Context, cftHwStepsConfig *tpcommon.HwTestConfig, sk *data.HwTestStateKeeper, inputV2 *api.CrosTestRunnerDynamicRequest, isAndroidProvisionRequired bool) *commonconfigs.Configs {
@@ -101,40 +102,40 @@ func hwConfigsForPlatform(cftHwStepsConfig *tpcommon.HwTestConfig, sk *data.HwTe
 
 	// Input validation and parse env commands
 	mainConfigs = append(mainConfigs,
-		InputValidation_NoExecutor,
-		ParseEnvInfo_NoExecutor)
+		InputValidationNoExecutor,
+		ParseEnvInfoNoExecutor)
 
 	// Dut topology commands
 	if !cftHwStepsConfig.GetSkipLoadingDutTopology() {
 		mainConfigs = append(mainConfigs,
-			InvServiceStart_InvExecutor,
-			LoadDutTopology_InvExecutor,
-			InvServiceStop_InvExecutor,
-			ParseDutTopology_NoExecutor)
+			InvServiceStartInvExecutor,
+			LoadDutTopologyInvExecutor,
+			InvServiceStopInvExecutor,
+			ParseDutTopologyNoExecutor)
 	}
 
 	// Start CTR and gcloud auth commands
 	mainConfigs = append(mainConfigs,
-		CtrStartAsync_CtrExecutor,
-		GcloudAuth_CtrExecutor)
+		CtrStartAsyncCtrExecutor,
+		GcloudAuthCtrExecutor)
 
 	// Start dut server command
 	if !cftHwStepsConfig.GetSkipStartingDutService() {
 		if platform == common.BotProviderGce {
 			// Prepare image, lease VM, start cache server before finally start Dut service
 			mainConfigs = append(mainConfigs,
-				DutVmGetImage_CrosDutVmExecutor,
-				VMProvisionServerStart_CrosVMProvisionExecutor,
-				VMProvisionLease_CrosVMProvisionExecutor,
-				ParseDutTopology_NoExecutor,
-				DutVmCacheServerStart_CacheServerExecutor,
-				DutServiceStart_CrosDutVmExecutor)
+				DutVMGetImageCrosDutVMExecutor,
+				VMProvisionServerStartCrosVMProvisionExecutor,
+				VMProvisionLeaseCrosVMProvisionExecutor,
+				ParseDutTopologyNoExecutor,
+				DutVMCacheServerStartCacheServerExecutor,
+				DutServiceStartCrosDutVMExecutor)
 		} else {
 			mainConfigs = append(mainConfigs,
-				DutServerStart_CrosDutExecutor)
+				DutServerStartCrosDutExecutor)
 			if isAndroidProvisionRequired {
 				mainConfigs = append(mainConfigs,
-					AndroidCompanionDutServerStart_AndroidDutExecutor)
+					AndroidCompanionDutServerStartAndroidDutExecutor)
 			}
 		}
 	}
@@ -143,77 +144,77 @@ func hwConfigsForPlatform(cftHwStepsConfig *tpcommon.HwTestConfig, sk *data.HwTe
 	if !cftHwStepsConfig.GetSkipProvision() {
 		if sk != nil {
 			if _, ok := sk.ContainerImages[common.ServoNexus]; ok {
-				mainConfigs = append(mainConfigs, ContainerStart_ContainerExecutor.WithRequired(true))
+				mainConfigs = append(mainConfigs, ContainerStartContainerExecutor.WithRequired(true))
 			}
 		}
 		mainConfigs = append(mainConfigs,
-			ProvisionServerStart_CrosProvisionExecutor,
-			ProvisionInstall_CrosProvisionExecutor)
+			ProvisionServerStartCrosProvisionExecutor,
+			ProvisionInstallCrosProvisionExecutor)
 		if isAndroidProvisionRequired {
 			mainConfigs = append(mainConfigs,
-				AndroidProvisionServerStart_AndroidProvisionExecutor,
-				AndroidProvisionInstall_AndroidProvisionExecutor)
+				AndroidProvisionServerStartAndroidProvisionExecutor,
+				AndroidProvisionInstallAndroidProvisionExecutor)
 		}
 	}
 
 	// Test execution commands
 	if !cftHwStepsConfig.GetSkipTestExecution() {
 		mainConfigs = append(mainConfigs,
-			TestServerStart_CrosTestExecutor,
-			TestsExecution_CrosTestExecutor,
-			GcloudAuth_CtrExecutor.WithRequired(true))
+			TestServerStartCrosTestExecutor,
+			TestsExecutionCrosTestExecutor,
+			GcloudAuthCtrExecutor.WithRequired(true))
 	}
 
 	// Add support for dynamic command/executor for post-process.
 	if !cftHwStepsConfig.GetSkipPostProcess() {
 		mainConfigs = append(mainConfigs,
-			ContainerStart_ContainerExecutor.WithRequired(true),
-			GenericPostProcess_GenericPostProcessExecutor.WithRequired(true))
+			ContainerStartContainerExecutor.WithRequired(true),
+			GenericPostProcessGenericPostProcessExecutor.WithRequired(true))
 	}
 
 	// If VM run, release VM before publish
 	if platform == common.BotProviderGce {
 		mainConfigs = append(mainConfigs,
-			VMProvisionRelease_CrosVMProvisionExecutor.WithRequired(true))
+			VMProvisionReleaseCrosVMProvisionExecutor.WithRequired(true))
 	}
 
 	// Publish commands
 	if !cftHwStepsConfig.GetSkipAllResultPublish() {
 		// Re-auth as long test execution can expire previous auth
-		mainConfigs = append(mainConfigs, GcloudAuth_CtrExecutor)
+		mainConfigs = append(mainConfigs, GcloudAuthCtrExecutor)
 
 		// Rdb publish commands
 		if !cftHwStepsConfig.GetSkipRdbPublish() {
 			mainConfigs = append(mainConfigs,
-				RdbPublishStart_CrosRdbPublishExecutor,
-				RdbPublishUpload_CrosRdbPublishExecutor)
+				RdbPublishStartCrosRdbPublishExecutor,
+				RdbPublishUploadCrosRdbPublishExecutor)
 		}
 
 		// Gcs publish commands
 		if !cftHwStepsConfig.GetSkipGcsPublish() {
 			mainConfigs = append(mainConfigs,
-				GcsPublishStart_CrosGcsPublishExecutor.WithRequired(true),
-				GcsPublishUpload_CrosGcsPublishExecutor.WithRequired(true))
+				GcsPublishStartCrosGcsPublishExecutor.WithRequired(true),
+				GcsPublishUploadCrosGcsPublishExecutor.WithRequired(true))
 		}
 
 		// Cpcon publish commands
 		if cftHwStepsConfig.GetRunCpconPublish() {
 			mainConfigs = append(mainConfigs,
-				CpconPublishStart_CrosCpconPublishExecutor.WithRequired(true),
-				CpconPublishUpload_CrosCpconPublishExecutor.WithRequired(true))
+				CpconPublishStartCrosCpconPublishExecutor.WithRequired(true),
+				CpconPublishUploadCrosCpconPublishExecutor.WithRequired(true))
 		}
 	}
 
 	// Stop CTR and result processing commands
 	if platform == common.BotProviderGce {
 		mainConfigs = append(mainConfigs,
-			CtrStop_CtrExecutor.WithRequired(true),
-			ProcessResults_NoExecutor.WithRequired(true))
+			CtrStopCtrExecutor.WithRequired(true),
+			ProcessResultsNoExecutor.WithRequired(true))
 	} else {
 		mainConfigs = append(mainConfigs,
-			CtrStop_CtrExecutor.WithRequired(true),
-			UpdateDutState_NoExecutor.WithRequired(true),
-			ProcessResults_NoExecutor.WithRequired(true))
+			CtrStopCtrExecutor.WithRequired(true),
+			UpdateDutStateNoExecutor.WithRequired(true),
+			ProcessResultsNoExecutor.WithRequired(true))
 	}
 
 	return &commonconfigs.Configs{MainConfigs: mainConfigs, CleanupConfigs: []*commonconfigs.CommandExecutorPairedConfig{}}
@@ -221,9 +222,9 @@ func hwConfigsForPlatform(cftHwStepsConfig *tpcommon.HwTestConfig, sk *data.HwTe
 
 func GeneratePreLocalConfigs(ctx context.Context) *commonconfigs.Configs {
 	mainConfigs := []*commonconfigs.CommandExecutorPairedConfig{
-		ParseArgs_NoExecutor,
-		FetchContainerMetadata_NoExecutor,
-		UpdateContainerImagesLocally_NoExecutor,
+		ParseArgsNoExecutor,
+		FetchContainerMetadataNoExecutor,
+		UpdateContainerImagesLocallyNoExecutor,
 	}
 
 	// Clean up configs. They will be executed if any failures occurs
@@ -252,29 +253,29 @@ func hwConfigsForPlatformV2(cftHwStepsConfig *tpcommon.HwTestConfig, inputV2 *ap
 	}
 
 	mainConfigs = append(mainConfigs,
-		InputValidation_NoExecutor,
-		ParseEnvInfo_NoExecutor)
+		InputValidationNoExecutor,
+		ParseEnvInfoNoExecutor)
 
 	if !cftHwStepsConfig.GetSkipLoadingDutTopology() {
 		mainConfigs = append(mainConfigs,
-			InvServiceStart_InvExecutor,
-			LoadDutTopology_InvExecutor,
-			InvServiceStop_InvExecutor,
-			ParseDutTopology_NoExecutor)
+			InvServiceStartInvExecutor,
+			LoadDutTopologyInvExecutor,
+			InvServiceStopInvExecutor,
+			ParseDutTopologyNoExecutor)
 	}
 
 	// Start CTR and gcloud auth commands
 	mainConfigs = append(mainConfigs,
-		CtrStartAsync_CtrExecutor,
-		GcloudAuth_CtrExecutor,
-		ContainerReadLogs_ContainerExecutor)
+		CtrStartAsyncCtrExecutor,
+		GcloudAuthCtrExecutor,
+		ContainerReadLogsContainerExecutor)
 
 	if !cftHwStepsConfig.GetSkipStartingDutService() && platform == common.BotProviderGce {
 		mainConfigs = append(mainConfigs,
-			DutVmGetImage_CrosDutVmExecutor,
-			VMProvisionServerStart_CrosVMProvisionExecutor,
-			VMProvisionLease_CrosVMProvisionExecutor,
-			ParseDutTopology_NoExecutor)
+			DutVMGetImageCrosDutVMExecutor,
+			VMProvisionServerStartCrosVMProvisionExecutor,
+			VMProvisionLeaseCrosVMProvisionExecutor,
+			ParseDutTopologyNoExecutor)
 	}
 
 	// Add task configs
@@ -282,86 +283,86 @@ func hwConfigsForPlatformV2(cftHwStepsConfig *tpcommon.HwTestConfig, inputV2 *ap
 
 	// Stop CTR and result processing commands
 	mainConfigs = append(mainConfigs,
-		ContainerCloseLogs_ContainerExecutor.WithRequired(true),
-		CtrStop_CtrExecutor.WithRequired(true),
+		ContainerCloseLogsContainerExecutor.WithRequired(true),
+		CtrStopCtrExecutor.WithRequired(true),
 	)
 
 	if platform != common.BotProviderGce {
-		mainConfigs = append(mainConfigs, UpdateDutState_NoExecutor.WithRequired(true))
+		mainConfigs = append(mainConfigs, UpdateDutStateNoExecutor.WithRequired(true))
 	}
 
-	mainConfigs = append(mainConfigs, ProcessResults_NoExecutor.WithRequired(true))
+	mainConfigs = append(mainConfigs, ProcessResultsNoExecutor.WithRequired(true))
 	return &commonconfigs.Configs{MainConfigs: mainConfigs, CleanupConfigs: cleanupConfigs}
 }
 
 func GenerateLocalConfigs(ctx context.Context, sk *data.LocalTestStateKeeper) *commonconfigs.Configs {
 	mainConfigs := []*commonconfigs.CommandExecutorPairedConfig{
-		CtrStartAsync_CtrExecutor,
-		GcloudAuth_CtrExecutor,
+		CtrStartAsyncCtrExecutor,
+		GcloudAuthCtrExecutor,
 	}
 
 	if !sk.Args.SkipCacheServer {
 		mainConfigs = append(mainConfigs,
-			CacheServerStart_CacheServerExecutor)
+			CacheServerStartCacheServerExecutor)
 	}
 
-	if !sk.Args.SkipSshTunnel {
+	if !sk.Args.SkipSSHTunnel {
 		mainConfigs = append(mainConfigs,
-			SshStartTunnel_SshTunnelExecutor)
+			SSHStartTunnelSSHTunnelExecutor)
 	}
 
-	if !sk.Args.SkipSshReverseTunnel {
+	if !sk.Args.SkipSSHReverseTunnel {
 		mainConfigs = append(mainConfigs,
-			SshStartReverseTunnel_SshTunnelExecutor)
+			SSHStartReverseTunnelSSHTunnelExecutor)
 	}
 
 	if !sk.Args.SkipBuildDutTopology {
 		mainConfigs = append(mainConfigs,
-			BuildDutTopology_InvExecutor)
+			BuildDutTopologyInvExecutor)
 	}
 
 	mainConfigs = append(mainConfigs,
-		ParseDutTopology_NoExecutor)
+		ParseDutTopologyNoExecutor)
 
 	if !sk.Args.SkipDutServer {
 		mainConfigs = append(mainConfigs,
-			DutServerStart_CrosDutExecutor)
+			DutServerStartCrosDutExecutor)
 	}
 	if !sk.Args.SkipProvision {
 		mainConfigs = append(mainConfigs,
-			ProvisionServerStart_CrosProvisionExecutor,
-			ProvisionInstall_CrosProvisionExecutor)
+			ProvisionServerStartCrosProvisionExecutor,
+			ProvisionInstallCrosProvisionExecutor)
 	}
 	if !sk.Args.SkipTestFinder {
 		mainConfigs = append(mainConfigs,
-			TestFinderServerStart_CrosTestFinderExecutor,
-			TestFinderExecution_CrosTestFinderExecutor)
+			TestFinderServerStartCrosTestFinderExecutor,
+			TestFinderExecutionCrosTestFinderExecutor)
 	}
 	if !sk.Args.SkipTest {
 		mainConfigs = append(mainConfigs,
-			TestServerStart_CrosTestExecutor,
-			TestsExecution_CrosTestExecutor)
+			TestServerStartCrosTestExecutor,
+			TestsExecutionCrosTestExecutor)
 	}
 
 	// Cpcon publish commands
 	if sk.Args.RunCpconPublish {
 		mainConfigs = append(mainConfigs,
-			CpconPublishStart_CrosCpconPublishExecutor,
-			CpconPublishUpload_CrosCpconPublishExecutor)
+			CpconPublishStartCrosCpconPublishExecutor,
+			CpconPublishUploadCrosCpconPublishExecutor)
 	}
 
 	mainConfigs = append(mainConfigs,
-		CtrStop_CtrExecutor,
-		SshStopTunnels_SshTunnelExecutor,
-		ProcessResults_NoExecutor)
+		CtrStopCtrExecutor,
+		SSHStopTunnelsSSHTunnelExecutor,
+		ProcessResultsNoExecutor)
 
 	// Clean up configs. They will be executed if any failures occurs
 	// in main configs. If any of the cleanup cmd is already executed,
 	// they will be skipped.
 	cleanupConfigs := []*commonconfigs.CommandExecutorPairedConfig{
-		CtrStop_CtrExecutor,
-		SshStopTunnels_SshTunnelExecutor,
-		ProcessResults_NoExecutor,
+		CtrStopCtrExecutor,
+		SSHStopTunnelsSSHTunnelExecutor,
+		ProcessResultsNoExecutor,
 	}
 
 	return &commonconfigs.Configs{MainConfigs: mainConfigs, CleanupConfigs: cleanupConfigs}
@@ -374,31 +375,31 @@ func generateTaskConfigs(inputV2 *api.CrosTestRunnerDynamicRequest, platform com
 	for _, task := range inputV2.GetOrderedTasks() {
 		for range task.GetOrderedContainerRequests() {
 			mainConfigs = append(mainConfigs,
-				ContainerStart_ContainerExecutor.WithRequired(task.Required))
+				ContainerStartContainerExecutor.WithRequired(task.Required))
 		}
 		switch task.Task.(type) {
 		case *api.CrosTestRunnerDynamicRequest_Task_Provision:
 			mainConfigs = append(mainConfigs,
-				GenericProvision_GenericProvisionExecutor.WithRequired(task.Required))
+				GenericProvisionGenericProvisionExecutor.WithRequired(task.Required))
 		case *api.CrosTestRunnerDynamicRequest_Task_PreTest:
 		case *api.CrosTestRunnerDynamicRequest_Task_Test:
 			mainConfigs = append(mainConfigs,
-				GenericTests_GenericTestsExecutor.WithRequired(task.Required),
-				GcloudAuth_CtrExecutor.WithRequired(task.Required))
+				GenericTestsGenericTestsExecutor.WithRequired(task.Required),
+				GcloudAuthCtrExecutor.WithRequired(task.Required))
 		case *api.CrosTestRunnerDynamicRequest_Task_PostTest:
 			mainConfigs = append(mainConfigs,
-				GenericPostProcess_GenericPostProcessExecutor.WithRequired(task.Required))
+				GenericPostProcessGenericPostProcessExecutor.WithRequired(task.Required))
 		case *api.CrosTestRunnerDynamicRequest_Task_Publish:
 			if platform == common.BotProviderGce && !vmReleased {
 				vmReleased = true
 				mainConfigs = append(mainConfigs,
-					VMProvisionRelease_CrosVMProvisionExecutor.WithRequired(true))
+					VMProvisionReleaseCrosVMProvisionExecutor.WithRequired(true))
 			}
 			mainConfigs = append(mainConfigs,
-				GenericPublish_GenericPublishExecutor.WithRequired(task.Required))
+				GenericPublishGenericPublishExecutor.WithRequired(task.Required))
 		case *api.CrosTestRunnerDynamicRequest_Task_Generic:
 			mainConfigs = append(mainConfigs,
-				GenericService_GenericServiceExecutor.WithRequired(task.Required))
+				GenericServiceGenericServiceExecutor.WithRequired(task.Required))
 		default:
 		}
 	}

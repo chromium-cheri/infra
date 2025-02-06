@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Plain Old Go Object for persisting Server information
+// Package service Plain Old Go Object for persisting Server information
 package service
 
 import "go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"

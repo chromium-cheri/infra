@@ -45,7 +45,7 @@ func (cmd *FetchContainerMetadataCmd) ExtractDependencies(ctx context.Context, s
 		err = cmd.extractDepsFromPreLocalTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -125,9 +125,9 @@ func NewFetchContainerMetadataCmd() *FetchContainerMetadataCmd {
 }
 
 func (cmd *FetchContainerMetadataCmd) fetchImageData(ctx context.Context) error {
-	image_data_template := "gs://chromeos-image-archive/%s-%s/%s*/metadata/containers.jsonpb"
+	imageDataTemplate := "gs://chromeos-image-archive/%s-%s/%s*/metadata/containers.jsonpb"
 	template := fmt.Sprintf(
-		image_data_template,
+		imageDataTemplate,
 		cmd.Board,
 		cmd.Bucket,
 		cmd.Number,
@@ -155,7 +155,7 @@ func (cmd *FetchContainerMetadataCmd) fetchImageData(ctx context.Context) error 
 	containerImages := regContainerEx.FindAllStringSubmatch(string(imageDataRaw), -1)
 
 	if len(containerImages) == 0 {
-		return fmt.Errorf("Could not find any container images with given build %s-%s/%s", cmd.Board, cmd.Bucket, cmd.Number)
+		return fmt.Errorf("could not find any container images with given build %s-%s/%s", cmd.Board, cmd.Bucket, cmd.Number)
 	}
 	archivePath := containerImages[len(containerImages)-1][0]
 	cmd.ImagePath = strings.Split(archivePath, "metadata")[0]
@@ -171,7 +171,7 @@ func (cmd *FetchContainerMetadataCmd) fetchImageData(ctx context.Context) error 
 
 	metadata := &api.ContainerMetadata{}
 	unmarshaler := jsonpb.Unmarshaler{}
-	unmarshaler.Unmarshal(reader, metadata)
+	_ = unmarshaler.Unmarshal(reader, metadata)
 	images := metadata.Containers[cmd.Board].Images
 
 	cmd.Containers = make(map[string]*api.ContainerImageInfo)

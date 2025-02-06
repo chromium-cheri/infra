@@ -13,17 +13,13 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	_go "go.chromium.org/chromiumos/config/go"
 	configpb "go.chromium.org/chromiumos/config/go"
 	buildapi "go.chromium.org/chromiumos/config/go/build/api"
-	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/config/go/test/api/metadata"
-	"go.chromium.org/chromiumos/config/go/test/artifact"
 	artifactpb "go.chromium.org/chromiumos/config/go/test/artifact"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
-	bbpb "go.chromium.org/luci/buildbucket/proto"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -108,10 +104,10 @@ func TestRdbPublishPublishCmd_ExtractSources(t *testing.T) {
 	ftt.Run("With CFT Test Request", t, func(t *ftt.Test) {
 		request := &skylab_test_runner.CFTTestRequest{
 			PrimaryDut: &skylab_test_runner.CFTTestRequest_Device{
-				ProvisionState: &api.ProvisionState{
-					SystemImage: &api.ProvisionState_SystemImage{
-						SystemImagePath: &_go.StoragePath{
-							HostType: _go.StoragePath_GS,
+				ProvisionState: &testapi.ProvisionState{
+					SystemImage: &testapi.ProvisionState_SystemImage{
+						SystemImagePath: &configpb.StoragePath{
+							HostType: configpb.StoragePath_GS,
 							Path:     "gs://some-bucket/builder/build-12345",
 						},
 					},
@@ -125,7 +121,7 @@ func TestRdbPublishPublishCmd_ExtractSources(t *testing.T) {
 		t.Run("Base case", func(t *ftt.Test) {
 			sources, err := commands.SourcesFromCFTTestRequest(request)
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, sources, should.Resemble(expectedSources))
+			assert.Loosely(t, sources, should.Match(expectedSources))
 		})
 		t.Run("Invalid input", func(t *ftt.Test) {
 			t.Run("No gs:// prefix", func(t *ftt.Test) {
@@ -140,8 +136,8 @@ func TestRdbPublishPublishCmd_ExtractSources(t *testing.T) {
 			})
 		})
 		t.Run("Local testing", func(t *ftt.Test) {
-			request.PrimaryDut.ProvisionState.SystemImage.SystemImagePath = &_go.StoragePath{
-				HostType: _go.StoragePath_LOCAL,
+			request.PrimaryDut.ProvisionState.SystemImage.SystemImagePath = &configpb.StoragePath{
+				HostType: configpb.StoragePath_LOCAL,
 				Path:     "/builds/build-12345",
 			}
 			sources, err := commands.SourcesFromCFTTestRequest(request)
@@ -149,7 +145,7 @@ func TestRdbPublishPublishCmd_ExtractSources(t *testing.T) {
 			assert.Loosely(t, sources, should.BeNil)
 		})
 		t.Run("Lacros testing", func(t *ftt.Test) {
-			request.PrimaryDut.ProvisionState.Packages = []*api.ProvisionState_Package{
+			request.PrimaryDut.ProvisionState.Packages = []*testapi.ProvisionState_Package{
 				{
 					PortagePackage: &buildapi.Portage_Package{},
 				},
@@ -158,7 +154,7 @@ func TestRdbPublishPublishCmd_ExtractSources(t *testing.T) {
 
 			sources, err := commands.SourcesFromCFTTestRequest(request)
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, sources, should.Resemble(expectedSources))
+			assert.Loosely(t, sources, should.Match(expectedSources))
 		})
 		t.Run("Firmware testing", func(t *ftt.Test) {
 			request.PrimaryDut.ProvisionState.Firmware = &buildapi.FirmwareConfig{
@@ -168,7 +164,7 @@ func TestRdbPublishPublishCmd_ExtractSources(t *testing.T) {
 
 			sources, err := commands.SourcesFromCFTTestRequest(request)
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, sources, should.Resemble(expectedSources))
+			assert.Loosely(t, sources, should.Match(expectedSources))
 		})
 	})
 }
@@ -252,8 +248,8 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 						Dut: primaryDUT,
 						ProvisionState: &testapi.ProvisionState{
 							SystemImage: &testapi.ProvisionState_SystemImage{
-								SystemImagePath: &_go.StoragePath{
-									HostType: _go.StoragePath_GS,
+								SystemImagePath: &configpb.StoragePath{
+									HostType: configpb.StoragePath_GS,
 									Path:     "gs://some-bucket/builder/build-12345",
 								},
 							},
@@ -360,10 +356,10 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 		}
 
 		// Sets up the build info.
-		buildPb := &bbpb.Build{
+		buildPb := &buildbucketpb.Build{
 			Id:     100,
-			Status: bbpb.Status_SUCCESS,
-			Builder: &bbpb.BuilderID{
+			Status: buildbucketpb.Status_SUCCESS,
+			Builder: &buildbucketpb.BuilderID{
 				Project: "chromeos",
 				Bucket:  "test_runner",
 				Builder: "test_runner-dev",
@@ -381,8 +377,8 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 				{Key: "parent_created_by", Value: parentCreatedBy},
 			},
 			CreateTime: createTime,
-			Infra: &bbpb.BuildInfra{
-				Swarming: &bbpb.BuildInfra_Swarming{
+			Infra: &buildbucketpb.BuildInfra{
+				Swarming: &buildbucketpb.BuildInfra_Swarming{
 					TaskId:      "taskId1",
 					ParentRunId: "parentId1",
 					BotDimensions: []*buildbucketpb.StringPair{
@@ -401,7 +397,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 						{Key: "id", Value: "cloudbots-prod-1715342009263-7kz6"},
 					},
 				},
-				Buildbucket: &bbpb.BuildInfra_Buildbucket{
+				Buildbucket: &buildbucketpb.BuildInfra_Buildbucket{
 					RequestedProperties: &structpb.Struct{
 						Fields: map[string]*structpb.Value{
 							"is_al_run": {
@@ -419,7 +415,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 
 		sk := &data.HwTestStateKeeper{
 			Injectables:         common.NewInjectableStorage(),
-			CurrentInvocationId: "Inv-1234",
+			CurrentInvocationID: "Inv-1234",
 			TesthausURL:         "www.testhaus.com",
 			BaseVariant: map[string]string{
 				"board":        "asurada",
@@ -432,10 +428,10 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 					DutModel: &labapi.DutModel{
 						BuildTarget: primaryDUT.GetChromeos().GetDutModel().GetBuildTarget(),
 					},
-					ProvisionState: &api.ProvisionState{
-						SystemImage: &api.ProvisionState_SystemImage{
-							SystemImagePath: &_go.StoragePath{
-								HostType: _go.StoragePath_GS,
+					ProvisionState: &testapi.ProvisionState{
+						SystemImage: &testapi.ProvisionState_SystemImage{
+							SystemImagePath: &configpb.StoragePath{
+								HostType: configpb.StoragePath_GS,
 								Path:     "gs://some-bucket/builder/build-12345",
 							},
 						},
@@ -516,7 +512,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 		// Extract deps first
 		err = cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, sk.TestResultForRdb, should.Resemble(wantTestResult))
+		assert.Loosely(t, sk.TestResultForRdb, should.Match(wantTestResult))
 	})
 
 	ftt.Run("Populate TestResultForRdb with board type based on builder name", t, func(t *ftt.Test) {
@@ -556,8 +552,8 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 						Dut: primaryDUT,
 						ProvisionState: &testapi.ProvisionState{
 							SystemImage: &testapi.ProvisionState_SystemImage{
-								SystemImagePath: &_go.StoragePath{
-									HostType: _go.StoragePath_GS,
+								SystemImagePath: &configpb.StoragePath{
+									HostType: configpb.StoragePath_GS,
 									Path:     "gs://some-bucket/builder/build-12345",
 								},
 							},
@@ -631,10 +627,10 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 		}
 
 		// Sets up the build info.
-		buildPb := &bbpb.Build{
+		buildPb := &buildbucketpb.Build{
 			Id:     100,
-			Status: bbpb.Status_SUCCESS,
-			Builder: &bbpb.BuilderID{
+			Status: buildbucketpb.Status_SUCCESS,
+			Builder: &buildbucketpb.BuilderID{
 				Project: "chromeos",
 				Bucket:  "test_runner",
 				Builder: "test_runner_gce",
@@ -649,7 +645,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 
 		sk := &data.HwTestStateKeeper{
 			Injectables:         common.NewInjectableStorage(),
-			CurrentInvocationId: "Inv-1234",
+			CurrentInvocationID: "Inv-1234",
 			TesthausURL:         "www.testhaus.com",
 			CftTestRequest: &skylab_test_runner.CFTTestRequest{
 				RunViaTrv2: true,
@@ -657,10 +653,10 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 					DutModel: &labapi.DutModel{
 						BuildTarget: primaryDUT.GetChromeos().GetDutModel().GetBuildTarget(),
 					},
-					ProvisionState: &api.ProvisionState{
-						SystemImage: &api.ProvisionState_SystemImage{
-							SystemImagePath: &_go.StoragePath{
-								HostType: _go.StoragePath_GS,
+					ProvisionState: &testapi.ProvisionState{
+						SystemImage: &testapi.ProvisionState_SystemImage{
+							SystemImagePath: &configpb.StoragePath{
+								HostType: configpb.StoragePath_GS,
 								Path:     "gs://some-bucket/builder/build-12345",
 							},
 						},
@@ -726,7 +722,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 		// Extract deps first
 		err = cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, sk.TestResultForRdb, should.Resemble(wantTestResult))
+		assert.Loosely(t, sk.TestResultForRdb, should.Match(wantTestResult))
 	})
 
 	ftt.Run("Populate TestResultForRdb for multi-dut testing", t, func(t *ftt.Test) {
@@ -799,8 +795,8 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 						Dut: primaryDUT,
 						ProvisionState: &testapi.ProvisionState{
 							SystemImage: &testapi.ProvisionState_SystemImage{
-								SystemImagePath: &_go.StoragePath{
-									HostType: _go.StoragePath_GS,
+								SystemImagePath: &configpb.StoragePath{
+									HostType: configpb.StoragePath_GS,
 									Path:     "gs://some-bucket/builder/build-12345",
 								},
 							},
@@ -867,8 +863,8 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 							Dut: secondaryDUT,
 							ProvisionState: &testapi.ProvisionState{
 								SystemImage: &testapi.ProvisionState_SystemImage{
-									SystemImagePath: &_go.StoragePath{
-										HostType: _go.StoragePath_GS,
+									SystemImagePath: &configpb.StoragePath{
+										HostType: configpb.StoragePath_GS,
 										Path:     "gs://some-bucket/builder/build-6789",
 									},
 								},
@@ -961,10 +957,10 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 		}
 
 		// Sets up the build info.
-		buildPb := &bbpb.Build{
+		buildPb := &buildbucketpb.Build{
 			Id:     100,
-			Status: bbpb.Status_SUCCESS,
-			Builder: &bbpb.BuilderID{
+			Status: buildbucketpb.Status_SUCCESS,
+			Builder: &buildbucketpb.BuilderID{
 				Project: "chromeos",
 				Bucket:  "test_runner",
 				Builder: "test_runner-dev",
@@ -979,7 +975,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 				{Key: "branch-trigger", Value: "DEV"},
 			},
 			CreateTime: createTime,
-			Infra: &bbpb.BuildInfra{Swarming: &bbpb.BuildInfra_Swarming{
+			Infra: &buildbucketpb.BuildInfra{Swarming: &buildbucketpb.BuildInfra_Swarming{
 				TaskId:      "taskId1",
 				ParentRunId: "parentId1",
 				BotDimensions: []*buildbucketpb.StringPair{
@@ -999,17 +995,17 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 		buildState, ctx, err := build.Start(ctx, buildPb)
 		defer func() { buildState.End(err) }()
 
-		secondaryDutPrivisionState := &api.ProvisionState{
-			SystemImage: &api.ProvisionState_SystemImage{
-				SystemImagePath: &_go.StoragePath{
-					HostType: _go.StoragePath_GS,
+		secondaryDutPrivisionState := &testapi.ProvisionState{
+			SystemImage: &testapi.ProvisionState_SystemImage{
+				SystemImagePath: &configpb.StoragePath{
+					HostType: configpb.StoragePath_GS,
 					Path:     "gs://some-bucket/builder/build-6789",
 				},
 			},
 		}
 		sk := &data.HwTestStateKeeper{
 			Injectables:         common.NewInjectableStorage(),
-			CurrentInvocationId: "Inv-1234",
+			CurrentInvocationID: "Inv-1234",
 			TesthausURL:         "www.testhaus.com",
 			BaseVariant: map[string]string{
 				"board":        "asurada",
@@ -1021,10 +1017,10 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 					DutModel: &labapi.DutModel{
 						BuildTarget: primaryDUT.GetChromeos().GetDutModel().GetBuildTarget(),
 					},
-					ProvisionState: &api.ProvisionState{
-						SystemImage: &api.ProvisionState_SystemImage{
-							SystemImagePath: &_go.StoragePath{
-								HostType: _go.StoragePath_GS,
+					ProvisionState: &testapi.ProvisionState{
+						SystemImage: &testapi.ProvisionState_SystemImage{
+							SystemImagePath: &configpb.StoragePath{
+								HostType: configpb.StoragePath_GS,
 								Path:     "gs://some-bucket/builder/build-12345",
 							},
 						},
@@ -1095,7 +1091,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 		// Extract deps first
 		err = cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, sk.TestResultForRdb, should.Resemble(wantTestResult))
+		assert.Loosely(t, sk.TestResultForRdb, should.Match(wantTestResult))
 	})
 
 	ftt.Run("Populate additional info from buildbucket tags", t, func(t *ftt.Test) {
@@ -1121,8 +1117,8 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 					DutInfo: &artifactpb.DutInfo{
 						ProvisionState: &testapi.ProvisionState{
 							SystemImage: &testapi.ProvisionState_SystemImage{
-								SystemImagePath: &_go.StoragePath{
-									HostType: _go.StoragePath_GS,
+								SystemImagePath: &configpb.StoragePath{
+									HostType: configpb.StoragePath_GS,
 									Path:     "gs://some-bucket/builder/build-12345",
 								},
 							},
@@ -1183,9 +1179,9 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 		}
 
 		// Sets up the build info.
-		buildPb := &bbpb.Build{
+		buildPb := &buildbucketpb.Build{
 			Id:     100,
-			Status: bbpb.Status_SUCCESS,
+			Status: buildbucketpb.Status_SUCCESS,
 			Tags: []*buildbucketpb.StringPair{
 				{Key: "label-pool", Value: "vmlab"},
 				{Key: "parent_buildbucket_id", Value: "99"},
@@ -1197,15 +1193,15 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 
 		sk := &data.HwTestStateKeeper{
 			Injectables:         common.NewInjectableStorage(),
-			CurrentInvocationId: "Inv-1234",
+			CurrentInvocationID: "Inv-1234",
 			TesthausURL:         "www.testhaus.com",
 			CftTestRequest: &skylab_test_runner.CFTTestRequest{
 				PrimaryDut: &skylab_test_runner.CFTTestRequest_Device{
 					DutModel: &labapi.DutModel{},
-					ProvisionState: &api.ProvisionState{
-						SystemImage: &api.ProvisionState_SystemImage{
-							SystemImagePath: &_go.StoragePath{
-								HostType: _go.StoragePath_GS,
+					ProvisionState: &testapi.ProvisionState{
+						SystemImage: &testapi.ProvisionState_SystemImage{
+							SystemImagePath: &configpb.StoragePath{
+								HostType: configpb.StoragePath_GS,
 								Path:     "gs://some-bucket/builder/build-12345",
 							},
 						},
@@ -1234,12 +1230,12 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 		// Extract deps first
 		err = cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, sk.TestResultForRdb, should.Resemble(wantTestResult))
+		assert.Loosely(t, sk.TestResultForRdb, should.Match(wantTestResult))
 	})
 
 	ftt.Run("ProvisionStartCmd extract deps with TestResultForRdb", t, func(t *ftt.Test) {
 		ctx := context.Background()
-		wantInvId := "Inv-1234"
+		wantInvID := "Inv-1234"
 		wantTesthausURL := "www.testhaus.com"
 		wantBaseVariant := map[string]string{
 			"board":        "asurada",
@@ -1248,14 +1244,14 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 		}
 		sk := &data.HwTestStateKeeper{
 			Injectables:         common.NewInjectableStorage(),
-			CurrentInvocationId: wantInvId,
+			CurrentInvocationID: wantInvID,
 			TesthausURL:         wantTesthausURL,
 			CftTestRequest: &skylab_test_runner.CFTTestRequest{
 				PrimaryDut: &skylab_test_runner.CFTTestRequest_Device{
-					ProvisionState: &api.ProvisionState{
-						SystemImage: &api.ProvisionState_SystemImage{
-							SystemImagePath: &_go.StoragePath{
-								HostType: _go.StoragePath_GS,
+					ProvisionState: &testapi.ProvisionState{
+						SystemImage: &testapi.ProvisionState_SystemImage{
+							SystemImagePath: &configpb.StoragePath{
+								HostType: configpb.StoragePath_GS,
 								Path:     "gs://some-bucket/builder/build-12345",
 							},
 						},
@@ -1263,15 +1259,15 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 				},
 			},
 			BaseVariant:      wantBaseVariant,
-			TestResultForRdb: &artifact.TestResult{Version: 1234},
+			TestResultForRdb: &artifactpb.TestResult{Version: 1234},
 		}
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, cmd.CurrentInvocationId, should.Equal(wantInvId))
+		assert.Loosely(t, cmd.CurrentInvocationID, should.Equal(wantInvID))
 		assert.Loosely(t, cmd.TesthausURL, should.Equal(wantTesthausURL))
-		assert.Loosely(t, cmd.Sources, should.Resemble(&metadata.PublishRdbMetadata_Sources{
+		assert.Loosely(t, cmd.Sources, should.Match(&metadata.PublishRdbMetadata_Sources{
 			GsPath:            "gs://some-bucket/builder/build-12345/metadata/sources.jsonpb",
 			IsDeploymentDirty: false,
 		}))
@@ -1280,7 +1276,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 
 	ftt.Run("ProvisionStartCmd extract deps without TestResultForRdb", t, func(t *ftt.Test) {
 		ctx := context.Background()
-		wantInvId := "Inv-1234"
+		wantInvID := "Inv-1234"
 		wantTesthausURL := "www.testhaus.com"
 		wantBaseVariant := map[string]string{
 			"board":        "asurada",
@@ -1289,19 +1285,19 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 		}
 		sk := &data.HwTestStateKeeper{
 			Injectables:         common.NewInjectableStorage(),
-			CurrentInvocationId: wantInvId,
+			CurrentInvocationID: wantInvID,
 			TesthausURL:         wantTesthausURL,
 			BaseVariant:         wantBaseVariant,
 			CftTestRequest: &skylab_test_runner.CFTTestRequest{
 				PrimaryDut: &skylab_test_runner.CFTTestRequest_Device{
-					ProvisionState: &api.ProvisionState{},
+					ProvisionState: &testapi.ProvisionState{},
 				},
 			},
 		}
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, cmd.CurrentInvocationId, should.Equal(wantInvId))
+		assert.Loosely(t, cmd.CurrentInvocationID, should.Equal(wantInvID))
 		assert.Loosely(t, cmd.TesthausURL, should.Equal(wantTesthausURL))
 		assert.Loosely(t, cmd.BaseVariant, should.Match(wantBaseVariant))
 		assert.Loosely(t, err, should.ErrLike("missing dependency: BuildState"))

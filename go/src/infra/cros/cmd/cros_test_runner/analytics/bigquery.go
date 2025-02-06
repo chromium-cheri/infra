@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// Package analytics has analytics.
 package analytics
 
 import (
@@ -47,12 +48,14 @@ func TrAnalyticsBQClient(ctx context.Context) *bigquery.Client {
 	if err != nil {
 		return nil
 	}
-	c, err := bigquery.NewClient(ctx, saProject,
-		option.WithCredentialsFile(dockerKeyFile))
+	c, err := bigquery.NewClient(ctx, saProject, option.WithCredentialsFile(dockerKeyFile))
+	if err != nil {
+		return nil
+	}
 	return c
 }
 
-// InsertTrMetrics will insert the CTP Analytics Data into the CTPv2Metrics Table.
+// InsertTrInstanceMetrics will insert the CTP Analytics Data into the CTPv2Metrics Table.
 func InsertTrInstanceMetrics(BQClient *bigquery.Client, data []*TrInstanceBqData) error {
 	ctx := context.Background()
 	inserter := BQClient.Dataset(dataset).Table(trInstanceTable).Inserter()

@@ -8,7 +8,6 @@ import (
 	"context"
 	"fmt"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
@@ -44,7 +43,7 @@ func (ex *CrosDutExecutor) ExecuteCommand(
 	case *commands.DutServiceStartCmd:
 		return ex.dutStartCommandExecution(ctx, cmd)
 	default:
-		return fmt.Errorf("Command type %s is not supported by %s executor type!", cmd.GetCommandType(), ex.GetExecutorType())
+		return fmt.Errorf("command type %s is not supported by %s executor type", cmd.GetCommandType(), ex.GetExecutorType())
 	}
 }
 
@@ -57,7 +56,7 @@ func (ex *CrosDutExecutor) dutStartCommandExecution(
 	step, ctx := build.StartStep(ctx, "Dut service start")
 	defer func() { step.End(err) }()
 
-	err = ex.Start(ctx, cmd.CacheServerAddress, cmd.DutSshAddress)
+	err = ex.Start(ctx, cmd.CacheServerAddress, cmd.DutSSHAddress)
 	logErr := common.WriteContainerLogToStepLog(ctx, ex.Container, step, "cros-dut log")
 	if err != nil {
 		return errors.Annotate(err, "Start dut cmd err: ").Err()
@@ -75,21 +74,21 @@ func (ex *CrosDutExecutor) dutStartCommandExecution(
 func (ex *CrosDutExecutor) Start(
 	ctx context.Context,
 	cacheServerAddress *labapi.IpEndpoint,
-	dutSshAddress *labapi.IpEndpoint) error {
+	dutSSHAddress *labapi.IpEndpoint) error {
 
 	if cacheServerAddress == nil {
-		return fmt.Errorf("Cannot start dut service with nil cache server address.")
+		return fmt.Errorf("cannot start dut service with nil cache server address")
 	}
 
-	if dutSshAddress == nil {
-		return fmt.Errorf("Cannot start dut service with nil dut ssh address.")
+	if dutSSHAddress == nil {
+		return fmt.Errorf("cannot start dut service with nil dut ssh address")
 	}
 
 	dutTemplate := &testapi.CrosDutTemplate{
 		CacheServer: cacheServerAddress,
-		DutAddress:  dutSshAddress}
-	template := &api.Template{
-		Container: &api.Template_CrosDut{
+		DutAddress:  dutSSHAddress}
+	template := &testapi.Template{
+		Container: &testapi.Template_CrosDut{
 			CrosDut: dutTemplate,
 		},
 	}
@@ -116,9 +115,9 @@ func (ex *CrosDutExecutor) Start(
 	}
 
 	// Create new client.
-	dutClient := api.NewDutServiceClient(conn)
+	dutClient := testapi.NewDutServiceClient(conn)
 	if dutClient == nil {
-		return fmt.Errorf("DutServiceClient is nil")
+		return fmt.Errorf("dutServiceClient is nil")
 	}
 
 	ex.CrosDutServiceClient = dutClient

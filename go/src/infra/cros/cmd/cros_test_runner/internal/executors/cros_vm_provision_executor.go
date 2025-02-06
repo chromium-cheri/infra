@@ -16,7 +16,6 @@ import (
 	"google.golang.org/protobuf/types/known/anypb"
 	"google.golang.org/protobuf/types/known/durationpb"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -56,7 +55,7 @@ func (ex *CrosVMProvisionExecutor) ExecuteCommand(
 		return ex.vmProvisionReleaseCommandExecution(ctx, cmd)
 	default:
 		return fmt.Errorf(
-			"Command type %s is not supported by %s executor type!",
+			"command type %s is not supported by %s executor type",
 			cmd.GetCommandType(),
 			ex.GetExecutorType())
 	}
@@ -86,9 +85,9 @@ func (ex *CrosVMProvisionExecutor) vmProvisionStartCommandExecution(
 // Start starts the vm-provision server.
 func (ex *CrosVMProvisionExecutor) Start(ctx context.Context) error {
 
-	crosvmTemplate := &api.CrosVMProvisionTemplate{}
-	template := &api.Template{
-		Container: &api.Template_CrosVmProvision{
+	crosvmTemplate := &testapi.CrosVMProvisionTemplate{}
+	template := &testapi.Template{
+		Container: &testapi.Template_CrosVmProvision{
 			CrosVmProvision: crosvmTemplate,
 		},
 	}
@@ -113,7 +112,7 @@ func (ex *CrosVMProvisionExecutor) Start(ctx context.Context) error {
 	logging.Infof(ctx, "Connected with vm-provision service.")
 
 	// Create new client.
-	vmProvisionClient := api.NewGenericProvisionServiceClient(conn)
+	vmProvisionClient := testapi.NewGenericProvisionServiceClient(conn)
 	if vmProvisionClient == nil {
 		return fmt.Errorf("crosVMProvisionServiceClient is nil")
 	}
@@ -132,10 +131,10 @@ func (ex *CrosVMProvisionExecutor) vmProvisionLeaseCommandExecution(
 	defer func() { step.End(err) }()
 
 	//create request
-	img := fmt.Sprintf("projects/%v/global/images/%v", cmd.DutVmGceImage.GetProject(), cmd.DutVmGceImage.GetName())
+	img := fmt.Sprintf("projects/%v/global/images/%v", cmd.DutVMGceImage.GetProject(), cmd.DutVMGceImage.GetName())
 	d, _ := time.ParseDuration("24h")
-	leaseVMRequest := &api.LeaseVMRequest{
-		HostReqs: &api.VMRequirements{
+	leaseVMRequest := &testapi.LeaseVMRequest{
+		HostReqs: &testapi.VMRequirements{
 			GceImage:                 img,
 			GceProject:               common.GceProject,
 			GceNetwork:               common.GceNetwork,
@@ -179,7 +178,7 @@ func (ex *CrosVMProvisionExecutor) vmProvisionLeaseCommandExecution(
 		return errors.Annotate(err, "VM Provision lease cmd err: ").Err()
 	}
 	common.WriteProtoToStepLog(ctx, step, resp, "vm provision lease response")
-	leaseVMResponse := &api.LeaseVMResponse{}
+	leaseVMResponse := &testapi.LeaseVMResponse{}
 	if err := resp.Metadata.UnmarshalTo(leaseVMResponse); err != nil {
 		logging.Infof(ctx, "Failed to unmarshal response:, %s", err)
 		return err
@@ -204,10 +203,10 @@ func (ex *CrosVMProvisionExecutor) LeaseDutVM(
 	installReq *testapi.InstallRequest) (*testapi.InstallResponse, error) {
 
 	if installReq == nil {
-		return nil, fmt.Errorf("Cannot execute vm-provision lease for nil lease request.")
+		return nil, fmt.Errorf("cannot execute vm-provision lease for nil lease request")
 	}
 	if ex.CrosVMProvisionServiceClient == nil {
-		return nil, fmt.Errorf("CrosVMProvisionServiceClient is nil in CrosVMProvisionExecutor")
+		return nil, fmt.Errorf("crosVMProvisionServiceClient is nil in CrosVMProvisionExecutor")
 	}
 	vmProvisionOp, err := ex.CrosVMProvisionServiceClient.Install(ctx, installReq, grpc.EmptyCallOption{})
 	if err != nil {
@@ -248,7 +247,7 @@ func (ex *CrosVMProvisionExecutor) vmProvisionReleaseCommandExecution(
 	}
 
 	//create request
-	releaseVMRequest := &api.ReleaseVMRequest{
+	releaseVMRequest := &testapi.ReleaseVMRequest{
 		LeaseId:    cmd.LeaseVMResponse.GetLeaseId(),
 		GceProject: common.GceProject,
 		GceRegion:  cmd.LeaseVMResponse.GetVm().GetGceRegion(),
@@ -282,7 +281,7 @@ func (ex *CrosVMProvisionExecutor) vmProvisionReleaseCommandExecution(
 	}
 	wg.Wait() // Wait for the logging to complete
 	if err != nil {
-		return errors.Annotate(err, "VM Provision release cmd err: ").Err()
+		return errors.Annotate(err, "vm Provision release cmd err: ").Err()
 	}
 	common.WriteProtoToStepLog(ctx, step, resp, "vm provision release response")
 
@@ -295,10 +294,10 @@ func (ex *CrosVMProvisionExecutor) ReleaseDutVM(
 	installReq *testapi.InstallRequest) (*testapi.InstallResponse, error) {
 
 	if installReq == nil {
-		return nil, fmt.Errorf("Cannot execute vm-provision release for nil lease request.")
+		return nil, fmt.Errorf("cannot execute vm-provision release for nil lease request")
 	}
 	if ex.CrosVMProvisionServiceClient == nil {
-		return nil, fmt.Errorf("CrosVMProvisionServiceClient is nil in CrosVMProvisionExecutor")
+		return nil, fmt.Errorf("crosVMProvisionServiceClient is nil in CrosVMProvisionExecutor")
 	}
 
 	vmProvisionOp, err := ex.CrosVMProvisionServiceClient.Install(ctx, installReq, grpc.EmptyCallOption{})
@@ -331,19 +330,19 @@ func (ex *CrosVMProvisionExecutor) ReleaseDutVM(
 	return vmProvisionResp, nil
 }
 
-func (ex *CrosVMProvisionExecutor) validateLeaseVMResponse(leaseVMResponse *api.LeaseVMResponse) error {
+func (ex *CrosVMProvisionExecutor) validateLeaseVMResponse(leaseVMResponse *testapi.LeaseVMResponse) error {
 
 	if leaseVMResponse.GetVm() == nil {
-		return fmt.Errorf("Nil VM object in vm leaser response")
+		return fmt.Errorf("nil VM object in vm leaser response")
 	}
 	if leaseVMResponse.GetVm().GetAddress() == nil {
-		return fmt.Errorf("Nil vm address in vm leaser response")
+		return fmt.Errorf("nil vm address in vm leaser response")
 	}
 	if leaseVMResponse.GetVm().GetAddress().GetHost() == "" {
-		return fmt.Errorf("Nil vm host address in vm leaser response")
+		return fmt.Errorf("nil vm host address in vm leaser response")
 	}
 	if leaseVMResponse.GetVm().GetAddress().GetPort() == 0 {
-		return fmt.Errorf("Nil vm port address in vm leaser response")
+		return fmt.Errorf("nil vm port address in vm leaser response")
 	}
 	return nil
 }

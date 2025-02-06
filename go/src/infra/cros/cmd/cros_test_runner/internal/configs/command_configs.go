@@ -107,19 +107,19 @@ func (cfg *CommandConfig) GetCommand(
 		}
 		cmd = commands.NewAndroidProvisionInstallCmd(exec)
 
-	case commands.DutVmGetImageCmdType:
+	case commands.DutVMGetImageCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
 			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
 		}
-		cmd = commands.NewDutVmGetImageCmd(exec)
+		cmd = commands.NewDutVMGetImageCmd(exec)
 
-	case commands.DutVmCacheServerStartCmdType:
+	case commands.DutVMCacheServerStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
 			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
 		}
-		cmd = commands.NewDutVmCacheServerStartCmd(exec)
+		cmd = commands.NewDutVMCacheServerStartCmd(exec)
 
 	case commands.ProvisionServiceStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
@@ -235,26 +235,26 @@ func (cfg *CommandConfig) GetCommand(
 	case commands.TkoDirectUploadCmdType:
 		cmd = commands.NewTkoDirectUploadCmd()
 
-	case commands.SshStartTunnelCmdType:
+	case commands.SSHStartTunnelCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
 			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
 		}
-		cmd = commands.NewSshStartTunnelCmd(exec)
+		cmd = commands.NewSSHStartTunnelCmd(exec)
 
-	case commands.SshStartReverseTunnelCmdType:
+	case commands.SSHStartReverseTunnelCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
 			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
 		}
-		cmd = commands.NewSshStartReverseTunnelCmd(exec)
+		cmd = commands.NewSSHStartReverseTunnelCmd(exec)
 
-	case commands.SshStopTunnelsCmdType:
+	case commands.SSHStopTunnelsCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
 			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
 		}
-		cmd = commands.NewSshStopTunnelsCmd(exec)
+		cmd = commands.NewSSHStopTunnelsCmd(exec)
 
 	case commands.CacheServerStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
@@ -353,7 +353,7 @@ func (cfg *CommandConfig) GetCommand(
 		cmd = commands.NewParseDutTopologyCmd()
 
 	default:
-		return nil, fmt.Errorf("Command type %s not supported in command configs!", cmdType)
+		return nil, fmt.Errorf("command type %s not supported in command configs", cmdType)
 	}
 
 	return cmd, nil

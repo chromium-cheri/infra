@@ -44,7 +44,7 @@ func (cmd *UpdateContainerImagesLocallyCmd) ExtractDependencies(ctx context.Cont
 		err = cmd.extractDepsFromPreLocalTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -56,11 +56,11 @@ func (cmd *UpdateContainerImagesLocallyCmd) ExtractDependencies(ctx context.Cont
 
 func (cmd *UpdateContainerImagesLocallyCmd) extractDepsFromPreLocalTestStateKeeper(ctx context.Context, sk *data.PreLocalTestStateKeeper) error {
 	if sk.Args.Chroot == "" {
-		return fmt.Errorf("Cmd %q missing dependency: Chroot", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: Chroot", cmd.GetCommandType())
 	}
 	cmd.Chroot = sk.Args.Chroot
 	if sk.ContainerImages == nil {
-		return fmt.Errorf("Cmd %q missing dependency: ContainerImages", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: ContainerImages", cmd.GetCommandType())
 	}
 	cmd.ContainersAvailable = sk.ContainerImages
 	cmd.ContainerKeysRequestedForUpdate = sk.ContainerKeysRequestedForUpdate
@@ -85,18 +85,18 @@ func (cmd *UpdateContainerImagesLocallyCmd) Execute(ctx context.Context) error {
 	for _, containerKey := range cmd.ContainerKeysRequestedForUpdate {
 		_, ok := cmd.UpdateableContainers[containerKey]
 		if !ok {
-			err = fmt.Errorf("Container '%s' is not a supported container for local updates.", containerKey)
+			err = fmt.Errorf("container '%s' is not a supported container for local updates", containerKey)
 			return err
 		}
 		container, ok := cmd.Containers[containerKey]
 		if !ok {
-			err = fmt.Errorf("Container '%s' could not be found, aborting local update.", containerKey)
+			err = fmt.Errorf("container '%s' could not be found, aborting local update", containerKey)
 			return err
 		}
 
 		imageBase := fmt.Sprintf("%s/%s/%s:%s", container.Repository.Hostname, container.Repository.Project, container.Name, container.Tags[0])
 		if err := UpdateContainer(ctx, cmd.Chroot, imageBase, containerKey); err != nil {
-			err = fmt.Errorf("Container '%s' failed to update locally, %s", containerKey, err)
+			err = fmt.Errorf("container '%s' failed to update locally, %w", containerKey, err)
 			return err
 		}
 		container.Tags[0] = container.Tags[0] + "_localchange"
@@ -117,7 +117,7 @@ func (cmd *UpdateContainerImagesLocallyCmd) UpdateStateKeeper(
 		err = cmd.updatePreLocalTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -174,13 +174,13 @@ func updateBinary(ctx context.Context, chroot, service string) error {
 	workon := exec.Command("cros_sdk", "cros-workon", "--host", "start", service)
 	workon.Dir = chroot
 	if err := workon.Run(); err != nil {
-		return fmt.Errorf("Workon failed, %s", err)
+		return fmt.Errorf("workon failed, %w", err)
 	}
 
 	emerge := exec.Command("cros_sdk", "sudo", "emerge", service)
 	emerge.Dir = chroot
 	if err := emerge.Run(); err != nil {
-		return fmt.Errorf("Emerge failed. %s", err)
+		return fmt.Errorf("emerge failed. %w", err)
 	}
 	return nil
 }
@@ -199,7 +199,7 @@ func createCleanedImage(ctx context.Context, image, tempName string, targets []*
 	logging.Infof(ctx, "Running: docker %s", args)
 	create := exec.Command("docker", args...)
 	if err := create.Run(); err != nil {
-		return fmt.Errorf("docker run failed for %s, %s", image, err)
+		return fmt.Errorf("docker run failed for %s, %w", image, err)
 	}
 
 	return nil
@@ -208,17 +208,20 @@ func createCleanedImage(ctx context.Context, image, tempName string, targets []*
 // updateImage ensures there is a clean image, places a binary inside the image, then commits the image with the suffix "_localchange"
 func updateImage(ctx context.Context, image string, targets []*containerTarget, sudo bool) error {
 	timeName := fmt.Sprint(time.Now().UnixNano())
-	createCleanedImage(ctx, image, timeName, targets, sudo)
+	err := createCleanedImage(ctx, image, timeName, targets, sudo)
+	if err != nil {
+		return err
+	}
 
 	for _, target := range targets {
 		if err := copyIntoDocker(ctx, target, timeName); err != nil {
-			logging.Infof(ctx, "copy failed, will respin, %s", err)
+			logging.Infof(ctx, "copy failed, will respin, %w", err)
 			timeName, err = respinImage(ctx, target, timeName)
 			if err != nil {
 				return err
 			}
 			if err := copyIntoDocker(ctx, target, timeName); err != nil {
-				return fmt.Errorf("Failed to copy twice, %s", err)
+				return fmt.Errorf("failed to copy twice, %w", err)
 			}
 		}
 	}
@@ -227,7 +230,7 @@ func updateImage(ctx context.Context, image string, targets []*containerTarget, 
 	args := []string{"commit", timeName, image + "_localchange"}
 	commit := exec.Command("docker", args...)
 	if err := commit.Run(); err != nil {
-		return fmt.Errorf("Failed to commit, %s", err)
+		return fmt.Errorf("failed to commit, %w", err)
 	}
 
 	return nil
@@ -238,10 +241,10 @@ func copyIntoDocker(ctx context.Context, target *containerTarget, tempName strin
 	args := []string{"cp", target.Src, fmt.Sprintf("%s:%s", tempName, target.Dst)}
 	cp := exec.Command("docker", args...)
 	if out, err := cp.Output(); err != nil {
-		logging.Infof(ctx, "docker cp failed, retrying, %s, %s", err, string(out))
+		logging.Infof(ctx, "docker cp failed, retrying, %w, %s", err, string(out))
 		cp = exec.Command("docker", args...)
 		if out2, err := cp.Output(); err != nil {
-			return fmt.Errorf("docker cp 2nd try failed, %s, %s", err, string(out2))
+			return fmt.Errorf("docker cp 2nd try failed, %w, %s", err, string(out2))
 		}
 	}
 
@@ -254,13 +257,13 @@ func respinImage(ctx context.Context, target *containerTarget, tempName string) 
 	commit := exec.Command("docker", args...)
 	sha, err := commit.Output()
 	if err != nil {
-		return "", fmt.Errorf("Respin failed, docker commit failed, %s", err)
+		return "", fmt.Errorf("respin failed, docker commit failed, %w", err)
 	}
 	timeName := fmt.Sprint(time.Now().UnixNano())
 	newArgs := []string{"run", "-d", "--name", timeName, string(sha), "sudo", "rm", "-r", target.DelDst}
 	respin := exec.Command("docker", newArgs...)
 	if err := respin.Run(); err != nil {
-		return "", fmt.Errorf("Failed to respin, %s", err)
+		return "", fmt.Errorf("failed to respin, %w", err)
 	}
 
 	return timeName, nil

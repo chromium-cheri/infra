@@ -44,7 +44,7 @@ func (cmd *GenericTestsCmd) Instantiate(
 	case *data.LocalTestStateKeeper:
 		err = cmd.instantiateWithHwTestStateKeeper(ctx, &sk.HwTestStateKeeper)
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -61,7 +61,7 @@ func (cmd *GenericTestsCmd) instantiateWithHwTestStateKeeper(
 	if err := commoncommands.InstantiatePopFromQueue(sk.TestQueue, func(element any) {
 		cmd.TestRequest = element.(*api.TestTask)
 	}); err != nil {
-		return fmt.Errorf("cmd %s missing dependency: TestRequest, %s", cmd.GetCommandType(), err)
+		return fmt.Errorf("cmd %s missing dependency: TestRequest, %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -77,7 +77,7 @@ func (cmd *GenericTestsCmd) ExtractDependencies(ctx context.Context,
 	case *data.LocalTestStateKeeper:
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, &sk.HwTestStateKeeper)
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {

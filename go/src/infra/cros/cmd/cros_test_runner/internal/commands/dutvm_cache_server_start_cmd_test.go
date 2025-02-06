@@ -20,39 +20,39 @@ import (
 	"infra/cros/cmd/cros_test_runner/internal/commands"
 )
 
-func buildDutVmCacheServerStartCmdForTest() *commands.DutVmCacheServerStartCmd {
+func buildDutVMCacheServerStartCmdForTest() *commands.DutVMCacheServerStartCmd {
 	ctrCipd := crostoolrunner.CtrCipdInfo{Version: "prod"}
 	ctr := &crostoolrunner.CrosToolRunner{CtrCipdInfo: ctrCipd}
 	exec := commonexecutors.NewCtrExecutor(ctr)
-	cmd := commands.NewDutVmCacheServerStartCmd(exec)
+	cmd := commands.NewDutVMCacheServerStartCmd(exec)
 	return cmd
 }
 
-func TestDutVmCacheServerStartCmd_MissingDeps(t *testing.T) {
+func TestDutVMCacheServerStartCmd_MissingDeps(t *testing.T) {
 	t.Parallel()
 	ftt.Run("Cmd missing deps", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		sk := &data.HwTestStateKeeper{}
-		cmd := buildDutVmCacheServerStartCmdForTest()
+		cmd := buildDutVMCacheServerStartCmdForTest()
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 }
 
-func TestDutVmCacheServerStartCmd_MissingDepsPrimaryDut(t *testing.T) {
+func TestDutVMCacheServerStartCmd_MissingDepsPrimaryDut(t *testing.T) {
 	t.Parallel()
 	ftt.Run("Cmd missing deps primary dut", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		sk := &data.HwTestStateKeeper{
 			DutTopology: &labapi.DutTopology{},
 		}
-		cmd := buildDutVmCacheServerStartCmdForTest()
+		cmd := buildDutVMCacheServerStartCmdForTest()
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 }
 
-func TestDutVmCacheServerStartCmd_MissingDepsSsh(t *testing.T) {
+func TestDutVMCacheServerStartCmd_MissingDepsSsh(t *testing.T) {
 	t.Parallel()
 	ftt.Run("Cmd missing deps primary dut", t, func(t *ftt.Test) {
 		ctx := context.Background()
@@ -69,13 +69,13 @@ func TestDutVmCacheServerStartCmd_MissingDepsSsh(t *testing.T) {
 				Duts: duts,
 			},
 		}
-		cmd := buildDutVmCacheServerStartCmdForTest()
+		cmd := buildDutVMCacheServerStartCmdForTest()
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.NotBeNil)
 	})
 }
 
-func TestDutVmCacheServerStartCmd_ExtractDepsSuccess(t *testing.T) {
+func TestDutVMCacheServerStartCmd_ExtractDepsSuccess(t *testing.T) {
 	t.Parallel()
 	ftt.Run("Cmd extract deps success", t, func(t *ftt.Test) {
 		ctx := context.Background()
@@ -97,14 +97,14 @@ func TestDutVmCacheServerStartCmd_ExtractDepsSuccess(t *testing.T) {
 				Duts: duts,
 			},
 		}
-		cmd := buildDutVmCacheServerStartCmdForTest()
+		cmd := buildDutVMCacheServerStartCmdForTest()
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, cmd.DutTopology, should.Equal(sk.DutTopology))
 	})
 }
 
-func TestDutVmCacheServerStartCmd_UpdateSK(t *testing.T) {
+func TestDutVMCacheServerStartCmd_UpdateSK(t *testing.T) {
 	t.Parallel()
 	ftt.Run("Cmd update SK", t, func(t *ftt.Test) {
 		ctx := context.Background()
@@ -126,7 +126,7 @@ func TestDutVmCacheServerStartCmd_UpdateSK(t *testing.T) {
 				Duts: duts,
 			},
 		}
-		cmd := buildDutVmCacheServerStartCmdForTest()
+		cmd := buildDutVMCacheServerStartCmdForTest()
 		cmd.CacheServerAddress = &labapi.IpEndpoint{
 			Address: "4.3.2.1",
 			Port:    8080,
@@ -138,14 +138,14 @@ func TestDutVmCacheServerStartCmd_UpdateSK(t *testing.T) {
 	})
 }
 
-func TestDutVmCacheServerStartCmd_UpdateSKMissingDutTopology(t *testing.T) {
+func TestDutVMCacheServerStartCmd_UpdateSKMissingDutTopology(t *testing.T) {
 	t.Parallel()
 	ftt.Run("Cmd update SK Missing Deps", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		sk := &data.HwTestStateKeeper{
 			DutTopology: nil,
 		}
-		cmd := buildDutVmCacheServerStartCmdForTest()
+		cmd := buildDutVMCacheServerStartCmdForTest()
 		cmd.CacheServerAddress = &labapi.IpEndpoint{
 			Address: "4.3.2.1",
 			Port:    8080,

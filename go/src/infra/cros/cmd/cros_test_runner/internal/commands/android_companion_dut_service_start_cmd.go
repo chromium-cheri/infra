@@ -23,7 +23,7 @@ type AndroidCompanionDutServiceStartCmd struct {
 
 	// Deps
 	CacheServerAddress   *labapi.IpEndpoint
-	AndroidDutSshAddress *labapi.IpEndpoint
+	AndroidDutSSHAddress *labapi.IpEndpoint
 
 	// Updates
 	AndroidDutServerAddress *labapi.IpEndpoint
@@ -42,7 +42,7 @@ func (cmd *AndroidCompanionDutServiceStartCmd) ExtractDependencies(
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, &sk.HwTestStateKeeper)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -77,21 +77,21 @@ func (cmd *AndroidCompanionDutServiceStartCmd) extractDepsFromHwTestStateKeeper(
 	sk *data.HwTestStateKeeper) error {
 
 	if sk.PrimaryDevice == nil || sk.PrimaryDevice.Dut == nil {
-		return fmt.Errorf("Cmd %q missing dependency: PrimaryDevice", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: PrimaryDevice", cmd.GetCommandType())
 	}
 	primaryDut := sk.PrimaryDevice.GetDut()
 
 	if primaryDut.GetCacheServer().GetAddress() == nil {
-		return fmt.Errorf("Cmd %q missing dependency: CacheServerAddress", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: CacheServerAddress", cmd.GetCommandType())
 	}
 	cmd.CacheServerAddress = primaryDut.GetCacheServer().GetAddress()
 
 	androidBuildTarget := getAndroidBuildTarget(sk.CftTestRequest.GetCompanionDuts())
 	androidDut := getAndroidDutFromDutTopology(sk.CompanionDevices, androidBuildTarget)
 	if androidDut == nil {
-		return fmt.Errorf("Cmd %q missing dependency: Android Dut in Dut topology", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: Android Dut in Dut topology", cmd.GetCommandType())
 	}
-	cmd.AndroidDutSshAddress = &labapi.IpEndpoint{
+	cmd.AndroidDutSSHAddress = &labapi.IpEndpoint{
 		Address: androidDut.GetAndroid().GetAssociatedHostname().GetAddress(),
 		Port:    22,
 	}

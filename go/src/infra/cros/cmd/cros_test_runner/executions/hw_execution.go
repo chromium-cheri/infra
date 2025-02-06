@@ -45,8 +45,8 @@ var ioProps = build.RegisterSplitProperty[*steps.RunTestsRequest, *steps.RunTest
 var ctrInputProp = build.RegisterInputProperty[*protos.CipdVersionInfo](common.HwTestCtrInputPropertyName)
 var trInputProp = build.RegisterInputProperty[*protos.CipdVersionInfo](common.HwTestTrInputPropertyName)
 
-// TODO : Re-structure different execution flow properly later.
 // HwExecution represents hw executions.
+// TODO : Re-structure different execution flow properly later.
 func HwExecution() {
 	build.Main(func(ctx context.Context, args []string, st *build.State) error {
 		// Get current invocation name
@@ -378,17 +378,17 @@ func executeHwTestsV2(
 	sk.ContainerImages = containerImagesMap
 	sk.PrimaryDutModel = req.GetParams().GetPrimaryDut()
 	sk.CompanionDutModels = req.GetParams().GetCompanionDuts()
-	sk.HostIp, _ = common.GetHostIP()
+	sk.HostIP, _ = common.GetHostIP()
 	sk.IsAlRun = isAlRun
 
 	common.LogWarningIfErr(ctx, sk.Injectables.Set("req", req))
 	common.LogWarningIfErr(ctx, sk.Injectables.Set("botDims", buildState.Build().GetInfra().GetSwarming().GetBotDimensions()))
 	common.LogWarningIfErr(ctx, sk.Injectables.Set("gcs-url", gcsurl))
 	common.LogWarningIfErr(ctx, sk.Injectables.Set("testhaus-url", common.GetTesthausURL(invocationName, gcsurl)))
-	common.LogWarningIfErr(ctx, sk.Injectables.Set("host-ip", sk.HostIp))
+	common.LogWarningIfErr(ctx, sk.Injectables.Set("host-ip", sk.HostIP))
 	if partnerInfo := commonConfig.GetPartnerConfig(); partnerInfo != nil {
-		if accountId := partnerInfo.GetAccountId(); accountId > 0 {
-			common.LogWarningIfErr(ctx, sk.Injectables.Set("account-id", fmt.Sprint(accountId)))
+		if accountID := partnerInfo.GetAccountId(); accountID > 0 {
+			common.LogWarningIfErr(ctx, sk.Injectables.Set("account-id", fmt.Sprint(accountID)))
 		}
 		if partnerGcsBucket := partnerInfo.GetGcsBucket(); partnerGcsBucket != "" {
 			common.LogWarningIfErr(ctx, sk.Injectables.Set("partner-gcs-bucket", partnerGcsBucket))
@@ -473,10 +473,10 @@ func populateRequestQueues(sk *data.HwTestStateKeeper, req *api.CrosTestRunnerDy
 // validateHwExecution ensures values are set for HW.
 func validateHwExecution(ctrCipdVersion, gsRoot string) error {
 	if ctrCipdVersion == "" {
-		return fmt.Errorf("Cros-tool-runner cipd version cannot be empty for hw test execution.")
+		return fmt.Errorf("cros-tool-runner cipd version cannot be empty for hw test execution")
 	}
 	if gsRoot == "" {
-		return fmt.Errorf("GS root cannot be empty for hw test execution.")
+		return fmt.Errorf("gs root cannot be empty for hw test execution")
 	}
 
 	return nil

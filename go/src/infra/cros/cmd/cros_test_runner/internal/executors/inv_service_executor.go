@@ -27,7 +27,7 @@ const (
 	defaultLabInventoryServiceAddress = ":1485" // lab inventory service address
 )
 
-// CrosProvisionExecutor represents executor for
+// InvServiceExecutor represents executor for
 // all inventory service related commands.
 type InvServiceExecutor struct {
 	*interfaces.AbstractExecutor
@@ -67,7 +67,7 @@ func (ex *InvServiceExecutor) ExecuteCommand(
 		return ex.invServiceBuildDutTopology(ctx, cmd)
 	default:
 		return fmt.Errorf(
-			"Command type %s is not supported by %s executor type!",
+			"command type %s is not supported by %s executor type",
 			cmd.GetCommandType(),
 			ex.GetExecutorType())
 	}
@@ -79,7 +79,7 @@ func (ex *InvServiceExecutor) invServiceBuildDutTopology(
 	cmd *commands.BuildDutTopologyCmd) error {
 
 	var err error
-	step, ctx := build.StartStep(ctx, "Build Dut Topology")
+	step, _ := build.StartStep(ctx, "Build Dut Topology")
 	defer func() { step.End(err) }()
 
 	cmd.DutTopology = &labapi.DutTopology{
@@ -90,7 +90,7 @@ func (ex *InvServiceExecutor) invServiceBuildDutTopology(
 				},
 				DutType: &labapi.Dut_Chromeos{
 					Chromeos: &labapi.Dut_ChromeOS{
-						Ssh: cmd.DutSshAddress,
+						Ssh: cmd.DutSSHAddress,
 						DutModel: &labapi.DutModel{
 							BuildTarget: cmd.Board,
 						},
@@ -119,7 +119,7 @@ func (ex *InvServiceExecutor) invServiceStartCommandExecution(
 
 	err = ex.Start(ctx, ex.InventoryServiceAddress)
 	if err != nil {
-		return errors.Annotate(err, "Start inventory service cmd err: ").Err()
+		return errors.Annotate(err, "start inventory service cmd err: ").Err()
 	}
 
 	return nil
@@ -150,12 +150,12 @@ func (ex *InvServiceExecutor) loadDutTopologyCommandExecution(
 
 	ctx, hostname, err := getDUTHostnameAndContextForInventory(ctx, cmd.HostName)
 	if err != nil {
-		err = errors.Annotate(err, "Get dut hostname for lookup err: ").Err()
+		err = errors.Annotate(err, "get dut hostname for lookup err: ").Err()
 	}
 
 	dutTopology, err := ex.GetDUTTopology(ctx, hostname)
 	if err != nil {
-		err = errors.Annotate(err, "Load dut topology cmd err: ").Err()
+		err = errors.Annotate(err, "load dut topology cmd err: ").Err()
 	}
 	common.WriteProtoToStepLog(ctx, step, dutTopology, "Dut Topology")
 	cmd.DutTopology = dutTopology
@@ -172,7 +172,7 @@ func (ex *InvServiceExecutor) invServiceStopCommandExecution(
 
 	err = ex.Stop(ctx)
 	if err != nil {
-		return errors.Annotate(err, "Stop inventory service cmd err: ").Err()
+		return errors.Annotate(err, "stop inventory service cmd err: ").Err()
 	}
 
 	return nil
@@ -187,7 +187,7 @@ func (ex *InvServiceExecutor) Start(ctx context.Context, invServerAddress string
 
 	// Validate address
 	if invServerAddress == "" {
-		return fmt.Errorf("Inventory service address is empty!")
+		return fmt.Errorf("inventory service address is empty")
 	}
 
 	// Connect with service
@@ -206,7 +206,7 @@ func (ex *InvServiceExecutor) Start(ctx context.Context, invServerAddress string
 	// Get client
 	invClient := labapi.NewInventoryServiceClient(conn)
 	if invClient == nil {
-		return fmt.Errorf("InventoryServiceClient is nil")
+		return fmt.Errorf("inventoryServiceClient is nil")
 	}
 
 	ex.InventoryServiceClient = invClient
@@ -221,12 +221,12 @@ func (ex *InvServiceExecutor) Stop(ctx context.Context) error {
 		return nil
 	}
 	if ex.GrpcConn == nil {
-		return fmt.Errorf("Cannot close inventory service. Connection is nil.")
+		return fmt.Errorf("cannot close inventory service. Connection is nil")
 	}
 
 	err := ex.GrpcConn.Close()
 	if err != nil {
-		return fmt.Errorf("error during closing inventory service connection!")
+		return fmt.Errorf("error during closing inventory service connection")
 	}
 	ex.InventoryServiceClient = nil
 	return err
@@ -238,10 +238,10 @@ func (ex *InvServiceExecutor) GetDUTTopology(
 	hostName string) (*labapi.DutTopology, error) {
 
 	if hostName == "" {
-		return nil, fmt.Errorf("Provided hostname is empty!")
+		return nil, fmt.Errorf("provided hostname is empty")
 	}
 	if ex.InventoryServiceClient == nil {
-		return nil, fmt.Errorf("InventoryServiceClient is nil!")
+		return nil, fmt.Errorf("inventoryServiceClient is nil")
 	}
 
 	dutid := &labapi.DutTopology_Id{Value: hostName}

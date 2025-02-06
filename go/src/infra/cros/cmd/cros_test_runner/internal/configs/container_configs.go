@@ -46,10 +46,10 @@ func (cfg *CftContainerConfig) GetContainer(contType interfaces.ContainerType) (
 	}
 
 	if len(cfg.ContainerImagesMap) == 0 {
-		return nil, fmt.Errorf("ContainerImagesMap is empty!")
+		return nil, fmt.Errorf("containerImagesMap is empty")
 	}
 	if cfg.Ctr == nil {
-		return nil, fmt.Errorf("CrosToolRunner is nil!")
+		return nil, fmt.Errorf("crosToolRunner is nil")
 	}
 
 	var cont interfaces.ContainerInterface
@@ -126,7 +126,7 @@ func (cfg *CftContainerConfig) GetContainer(contType interfaces.ContainerType) (
 		cont = containers.NewCrosVMProvisionTemplatedContainer(containerImage, cfg.Ctr)
 
 	default:
-		return nil, fmt.Errorf("Container type %s not supported in container configs!", contType)
+		return nil, fmt.Errorf("container type %s not supported in container configs", contType)
 	}
 
 	cfg.containersMap[contType] = cont

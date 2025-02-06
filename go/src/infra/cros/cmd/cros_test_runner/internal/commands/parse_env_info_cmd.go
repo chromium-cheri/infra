@@ -26,7 +26,7 @@ type ParseEnvInfoCmd struct {
 
 	// Updates
 	HostName            string
-	CurrentInvocationId string
+	CurrentInvocationID string
 }
 
 // UpdateStateKeeper updates the state keeper with info from the cmd.
@@ -40,7 +40,7 @@ func (cmd *ParseEnvInfoCmd) UpdateStateKeeper(
 		err = cmd.updateHwTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -69,13 +69,13 @@ func (cmd *ParseEnvInfoCmd) Execute(ctx context.Context) error {
 	// Write all env vars to log for debugging
 	envVarsLog := step.Log("environment vars")
 	for _, e := range os.Environ() {
-		envVarsLog.Write([]byte(fmt.Sprintf("%s\n", e)))
+		_, _ = envVarsLog.Write([]byte(fmt.Sprintf("%s\n", e)))
 	}
 
 	// Get current invocation name
 	rdb := lucictx.GetResultDB(ctx)
-	cmd.CurrentInvocationId = rdb.GetCurrentInvocation().GetName()
-	summary = append(summary, fmt.Sprintf("currentInvocationId: %s", cmd.CurrentInvocationId))
+	cmd.CurrentInvocationID = rdb.GetCurrentInvocation().GetName()
+	summary = append(summary, fmt.Sprintf("currentInvocationId: %s", cmd.CurrentInvocationID))
 
 	step.SetSummaryMarkdown(strings.Join(summary, "\n"))
 
@@ -90,9 +90,9 @@ func (cmd *ParseEnvInfoCmd) updateHwTestStateKeeper(
 		sk.HostName = cmd.HostName
 	}
 
-	if cmd.CurrentInvocationId != "" {
-		sk.CurrentInvocationId = cmd.CurrentInvocationId
-		sk.Injectables.Set("invocation-id", sk.CurrentInvocationId)
+	if cmd.CurrentInvocationID != "" {
+		sk.CurrentInvocationID = cmd.CurrentInvocationID
+		_ = sk.Injectables.Set("invocation-id", sk.CurrentInvocationID)
 	}
 
 	return nil

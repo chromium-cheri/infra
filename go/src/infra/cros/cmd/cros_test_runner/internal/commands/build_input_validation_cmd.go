@@ -38,7 +38,7 @@ func (cmd *BuildInputValidationCmd) ExtractDependencies(ctx context.Context, ski
 		err = cmd.extractDepsFromHwTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -64,7 +64,7 @@ func (cmd *BuildInputValidationCmd) Execute(ctx context.Context) error {
 // unwrappedExecute executes the command and returns a regular error.
 func (cmd *BuildInputValidationCmd) unwrappedExecute(ctx context.Context) error {
 	var err error
-	step, ctx := build.StartStep(ctx, "Inputs validation")
+	step, _ := build.StartStep(ctx, "Inputs validation")
 	defer func() { step.End(err) }()
 
 	if cmd.CrosTestRunnerRequest != nil {
@@ -110,7 +110,7 @@ func (cmd *BuildInputValidationCmd) extractDepsFromHwTestStateKeeper(ctx context
 	if sk.CrosTestRunnerRequest == nil {
 		logging.Infof(ctx, "Warning: cmd %q missing dependency: CrosTestRunnerRequest")
 		if sk.CftTestRequest == nil {
-			return fmt.Errorf("Cmd %q missing dependency: CftTestRequest", cmd.GetCommandType())
+			return fmt.Errorf("cmd %q missing dependency: CftTestRequest", cmd.GetCommandType())
 		}
 		cmd.CftTestRequest = sk.CftTestRequest
 	} else {

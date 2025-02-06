@@ -20,7 +20,7 @@ type BuildDutTopologyCmd struct {
 	*interfaces.SingleCmdByExecutor
 
 	// Deps
-	DutSshAddress      *labapi.IpEndpoint
+	DutSSHAddress      *labapi.IpEndpoint
 	CacheServerAddress *labapi.IpEndpoint
 	Board              string
 
@@ -39,7 +39,7 @@ func (cmd *BuildDutTopologyCmd) ExtractDependencies(
 		err = cmd.extractDepsFromLocalTestStateKeeper(ctx, sk)
 
 	default:
-		return fmt.Errorf("StateKeeper '%T' is not supported by cmd type %s.", sk, cmd.GetCommandType())
+		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 
 	if err != nil {
@@ -72,17 +72,17 @@ func (cmd *BuildDutTopologyCmd) extractDepsFromLocalTestStateKeeper(
 	sk *data.LocalTestStateKeeper) error {
 
 	if sk.Args.BuildBoard == "" {
-		return fmt.Errorf("Cmd %q missing dependency: Board", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: Board", cmd.GetCommandType())
 	}
 	cmd.Board = sk.Args.BuildBoard
 
-	if sk.DutSshAddress == nil {
-		return fmt.Errorf("Cmd %q missing dependency: DutSshAddress", cmd.GetCommandType())
+	if sk.DutSSHAddress == nil {
+		return fmt.Errorf("cmd %q missing dependency: DutSshAddress", cmd.GetCommandType())
 	}
-	cmd.DutSshAddress = sk.DutSshAddress
+	cmd.DutSSHAddress = sk.DutSSHAddress
 
 	if sk.DutCacheServerAddress == nil {
-		return fmt.Errorf("Cmd %q missing dependency: CacheServerAddress", cmd.GetCommandType())
+		return fmt.Errorf("cmd %q missing dependency: CacheServerAddress", cmd.GetCommandType())
 	}
 	cmd.CacheServerAddress = sk.DutCacheServerAddress
 

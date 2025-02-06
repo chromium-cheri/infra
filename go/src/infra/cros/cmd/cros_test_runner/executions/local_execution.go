@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// Package executions execution logic.
 package executions
 
 import (
@@ -25,12 +26,12 @@ import (
 func LocalExecution(sk *data.LocalTestStateKeeper, ctrCipdVersion, pathToCipdBin, logPath string, noSudo bool) (*skylab_test_runner.ExecuteResponse, error) {
 	common.GlobalTempDir = path.Join(logPath, common.CreateUniquePrefixedName("execution-logs"))
 	emptyBuild := &buildbucketpb.Build{}
-	build_state, ctx, err := build.Start(context.Background(), emptyBuild)
+	buildState, ctx, err := build.Start(context.Background(), emptyBuild)
 
 	logCfg := common.LoggerConfig{Out: log.Default().Writer()}
 	ctx = logCfg.Use(ctx)
 	defer func() {
-		build_state.End(err)
+		buildState.End(err)
 		logCfg.DumpStepsToFolder(common.GlobalTempDir)
 	}()
 
@@ -63,11 +64,11 @@ func executeLocalTests(
 
 	// Validation
 	if ctrCipdVersion == "" && pathToCipdBin == "" {
-		err = fmt.Errorf("Must provide ctrCipdVersion or pathToCipdBin, both cannot be empty for local test execution.")
+		err = fmt.Errorf("must provide ctrCipdVersion or pathToCipdBin, both cannot be empty for local test execution")
 		return nil, err
 	}
 	if sk.CftTestRequest == nil {
-		err = fmt.Errorf("CftTestRequest is missing from local execution call.")
+		err = fmt.Errorf("cftTestRequest is missing from local execution call")
 	}
 
 	var ctrCipdInfo crostoolrunner.CtrCipdInfo
@@ -95,7 +96,7 @@ func executeLocalTests(
 	metadataKey := sk.CftTestRequest.GetPrimaryDut().GetContainerMetadataKey()
 	metadataMap, ok := metadataContainers[metadataKey]
 	if !ok {
-		err = fmt.Errorf("Provided key %q does not exist in provided container metadata.", metadataKey)
+		err = fmt.Errorf("provided key %q does not exist in provided container metadata", metadataKey)
 		return nil, err
 	}
 	// TODO: Add cacheserver to container image map. Ignored for server implementation.

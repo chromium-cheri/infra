@@ -24,8 +24,8 @@ import (
 func TestCacheServerExecutor_StartCacheServer(t *testing.T) {
 	t.Parallel()
 
-	getCmd := func(exec interfaces.ExecutorInterface) *commands.DutVmCacheServerStartCmd {
-		cmd := commands.NewDutVmCacheServerStartCmd(exec)
+	getCmd := func(exec interfaces.ExecutorInterface) *commands.DutVMCacheServerStartCmd {
+		cmd := commands.NewDutVMCacheServerStartCmd(exec)
 		duts := []*labapi.Dut{{
 			Id: &labapi.Dut_Id{Value: "VM"},
 			DutType: &labapi.Dut_Chromeos{
@@ -42,7 +42,7 @@ func TestCacheServerExecutor_StartCacheServer(t *testing.T) {
 		ctx := context.Background()
 		exec := buildCacheServerExecutor()
 		cmd := getCmd(exec)
-		exec.Container = &mockContainerApi{
+		exec.Container = &mockContainerAPI{
 			process: func(ctx context.Context, template *api.Template) (string, error) {
 				assert.Loosely(t, template, should.NotBeNil)
 				return "4.3.2.1:8080", nil
@@ -52,13 +52,13 @@ func TestCacheServerExecutor_StartCacheServer(t *testing.T) {
 		err := exec.ExecuteCommand(ctx, cmd)
 
 		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, cmd.CacheServerAddress, should.Resemble(expected))
+		assert.Loosely(t, cmd.CacheServerAddress, should.Match(expected))
 	})
 
 	ftt.Run("StartCacheServer error", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		exec := buildCacheServerExecutor()
-		exec.Container = &mockContainerApi{
+		exec.Container = &mockContainerAPI{
 			process: func(ctx context.Context, template *api.Template) (string, error) {
 				return "", fmt.Errorf("ctr error")
 			},

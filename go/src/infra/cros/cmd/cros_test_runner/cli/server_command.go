@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Represents the server command grouping
+// Package cli represents the server command grouping
 package cli
 
 import (
@@ -56,7 +56,7 @@ func (sc *ServerCommand) Init(args []string) error {
 
 	sc.metadata.InputProto, err = service.ParseServerStartReq(sc.inputFile)
 	if err != nil {
-		return fmt.Errorf("unable to parse CrosTestRunnerServerStartRequest proto: %s", err)
+		return fmt.Errorf("unable to parse CrosTestRunnerServerStartRequest proto: %w", err)
 	}
 
 	return nil

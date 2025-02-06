@@ -14,7 +14,6 @@ import (
 	"infra/cros/cmd/cros_test_runner/data"
 )
 
-// DutServiceStartCmd represents dut service start cmd.
 type CacheServerStartCmd struct {
 	*interfaces.SingleCmdByExecutor
 
