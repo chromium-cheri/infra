@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c4a718_22c86dfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-02-06T19:08:47Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "16efe4b02159cc64cd6f8dfb4172c3b969bdc9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "484ca1e4_8a583d12",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-02-06T18:24:21Z",
       "side": 1,
       "message": "maybe we should be slightly more conservative here and chop off an extra byte for safety, since it\u0027s not totally clear to me whether the upstream limit is inclusive or exclusive.",
+      "range": {
+        "startLine": 404,
+        "startChar": 15,
+        "endLine": 404,
+        "endChar": 19
+      },
+      "revId": "16efe4b02159cc64cd6f8dfb4172c3b969bdc9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3f10dd3_3b170a5d",
+        "filename": "go/src/infra/experimental/golangbuild/coordmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-02-06T19:08:47Z",
+      "side": 1,
+      "message": "From the error string (\"too big to accept (5464 \u003e 4000 bytes)\") I was able to find [`validateSummaryMarkdown`](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/appengine/rpc/common.go;l\u003d218-223;drc\u003dfe75397383cf776c079429db427e0e9f36be04aa), which indeed uses `\u003e` (not `\u003e\u003d`). Given that and the doc saying \"Up to 4 KB.\", let\u0027s try keeping our max at exactly 4000 bytes for now, and I\u0027ll follow up if it becomes needed.",
+      "parentUuid": "484ca1e4_8a583d12",
       "range": {
         "startLine": 404,
         "startChar": 15,
