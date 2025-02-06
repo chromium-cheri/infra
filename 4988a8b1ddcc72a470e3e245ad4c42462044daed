@@ -361,6 +361,47 @@
       "parentUuid": "4b4b932e_74b8d8cd",
       "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89b3edf_88c156f5",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-06T11:27:55Z",
+      "side": 1,
+      "message": "I dont see any limits specified in the postgres documentation https://www.postgresql.org/docs/9.0/functions-subquery.html#AEN16806",
+      "parentUuid": "707afc0b_d989b898",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb051c40_9165f9a3",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-06T11:27:55Z",
+      "side": 1,
+      "message": "@vadimsh@chromium.org I\u0027m currently handling device IDs via string manipulation instead of placeholders. The database driver doesn\u0027t support slices as input and has a 65k argument limit. I can\u0027t batch requests or skip any devices and, wile we probably won\u0027t exceed that limit, I dont want to risk it.\nThe inputs are device IDs, not free-form user input. Does this approach seem safe?  Do you know of a better way to handle this?",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 91
+      },
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
