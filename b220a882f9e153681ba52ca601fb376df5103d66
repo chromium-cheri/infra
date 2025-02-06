@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42941f2c_9d96f58c",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2316,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-02-06T22:39:21Z",
+      "side": 1,
+      "message": "The other print functions in this file also ignore the return values, but the linter throws an error. I\u0027ll have to update it to check the return value.",
+      "revId": "b220a882f9e153681ba52ca601fb376df5103d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
