@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e3580d2_01a52c52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-02-06T04:51:57Z",
+      "side": 1,
+      "message": "Why does this improves CoG builds performance with remote linking?",
+      "revId": "ef9f47a812b30310327fb2bde69dd9355ced8209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6b82a603_09ebddb9",
