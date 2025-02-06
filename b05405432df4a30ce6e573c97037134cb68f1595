@@ -16,6 +16,24 @@
       "message": "Maybe you also want to update the patch version? Otherwise this will only affect next puppet released.",
       "revId": "b05405432df4a30ce6e573c97037134cb68f1595",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33257a87_7f7ed82e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2025-02-06T15:33:42Z",
+      "side": 1,
+      "message": "Updated, also renamed the script to install_win.sh. PTAL.",
+      "parentUuid": "693c4043_1045ed79",
+      "revId": "b05405432df4a30ce6e573c97037134cb68f1595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
