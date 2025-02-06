@@ -21,7 +21,7 @@ vars = {
 deps = {
   "luci":
      "{chromium_git}/infra/luci/luci-py@" +
-     "f3fcfa13982588fe91f2fb8ba320bc4a759aff7e",
+     "7ab8b36dae78bd9a7769240c7adaebe7bfe68a85",
 
   "go/src/go.chromium.org/luci":
      "{chromium_git}/infra/luci/luci-go@" +
