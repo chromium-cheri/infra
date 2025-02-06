@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a59a38_89236b5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-02-06T18:24:21Z",
+      "side": 1,
+      "message": "LGTM. one comment, but I\u0027m willing to try 4000 bytes exactly too just to see how the policy is enforced in practice.",
+      "revId": "16efe4b02159cc64cd6f8dfb4172c3b969bdc9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484ca1e4_8a583d12",
+        "filename": "go/src/infra/experimental/golangbuild/coordmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-02-06T18:24:21Z",
+      "side": 1,
+      "message": "maybe we should be slightly more conservative here and chop off an extra byte for safety, since it\u0027s not totally clear to me whether the upstream limit is inclusive or exclusive.",
+      "range": {
+        "startLine": 404,
+        "startChar": 15,
+        "endLine": 404,
+        "endChar": 19
+      },
+      "revId": "16efe4b02159cc64cd6f8dfb4172c3b969bdc9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
