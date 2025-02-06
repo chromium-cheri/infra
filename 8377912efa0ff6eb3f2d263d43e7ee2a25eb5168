@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66089598_fe4f5084",
+        "filename": "appengine/predator/analysis/changelist_classifier.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1172779
+      },
+      "writtenOn": "2025-02-06T16:16:40Z",
+      "side": 1,
+      "message": "You may see TODO()\u0027s with usernames because that was once the style. Now it is preferred to refer to a bug which is easier to find information about and track the status of, especially as people move around. There are a lot of TODO()s in our codebase with people who no longer work here or on those projects.",
+      "range": {
+        "startLine": 204,
+        "startChar": 11,
+        "endLine": 204,
+        "endChar": 19
+      },
+      "revId": "8377912efa0ff6eb3f2d263d43e7ee2a25eb5168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc736bd7_dca414f9",
+        "filename": "appengine/predator/analysis/changelist_classifier.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1172779
+      },
+      "writtenOn": "2025-02-06T16:16:40Z",
+      "side": 1,
+      "message": "Why not enable this now? I suspect we\u0027ll still get some high confidence culprits coming through to see this working. What specifically are you concerned won\u0027t work?",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 19
+      },
+      "revId": "8377912efa0ff6eb3f2d263d43e7ee2a25eb5168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87125a63_f31c04da",
+        "filename": "appengine/predator/analysis/net.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1172779
+      },
+      "writtenOn": "2025-02-06T16:16:40Z",
+      "side": 1,
+      "message": "Why not just import the file through components already linked in predator/first_party? https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/appengine/predator/first_party/componentshttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/appengine/predator/first_party/components",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 78
+      },
+      "revId": "8377912efa0ff6eb3f2d263d43e7ee2a25eb5168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610ae1db_76fa240b",
+        "filename": "appengine/predator/analysis/suspect.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1172779
+      },
+      "writtenOn": "2025-02-06T16:16:40Z",
+      "side": 1,
+      "message": "revert_url?",
+      "range": {
+        "startLine": 73,
+        "startChar": 10,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "8377912efa0ff6eb3f2d263d43e7ee2a25eb5168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
