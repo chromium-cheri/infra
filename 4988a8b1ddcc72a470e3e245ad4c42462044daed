@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51b76f9e_b49d45b0",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-06T11:36:48Z",
+      "side": 1,
+      "message": "yes, I\u0027m talking about mapping it to something like DbDevice (or whatever the name may be). This type can be later used as a domain model instead of having a separate one (this works great with ORM\u0027s change trackers and is common within DDD world). It\u0027s just so that if the api contract changes we don\u0027t need to change our internal logic. Overall the idea is:\nRead Data from external api (immediately in the fetching layer)-\u003e map it to our db type, use it for all business logic -\u003e map it to the api type (immediately in the api layer)\nthis allows for api changes without the need of modifying the business logic, database schema and breaking tests",
+      "parentUuid": "ec1ef3e2_060ff6df",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e2c5218_28d2b6eb",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
         "patchSetId": 1
