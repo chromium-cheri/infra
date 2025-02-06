@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f87322a0_2cdda7a4",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-02-06T20:43:21Z",
+      "side": 1,
+      "message": "fwiw this is the same style as the command struct in CTP:\n\n\n\nhttps://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/common_lib/interfaces/executor_interfaces.go;l\u003d9\n\nDoing a const iota + decode is just... annoying for little gain. I am god with each behind defined as a const string and working off that though.",
+      "parentUuid": "78689ec8_912af5cc",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7aa0335_351947e2",
         "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
         "patchSetId": 1
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ded04f_402486cc",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-02-06T20:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7aa0335_351947e2",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 23
+      },
       "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -158,6 +206,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "712cb7a1_da114af0",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-02-06T20:43:21Z",
+      "side": 1,
+      "message": "as discussed, I expect it likely more methods will be built up in the interface; and its pretty likely all of them will need to use the `req` to pull info from.\n\n\nWe could be more explicit here and only provide each method with what it needs (which is probably a good idea); but that does restrict the flexibility of each implementation of the methods within the interface.\n\n\n\nFor example, if we added a method for `isFinderEligable`, maybe the G3 mobly solver only needs to look @ the suiteTags to determine. But maybe the xTS solver wants to look at the suite arguements. And the Tast solver wants to look @ the string of the GS path provided in the request.... etc",
+      "parentUuid": "65945dae_3502080b",
+      "range": {
+        "startLine": 39,
+        "startChar": 44,
+        "endLine": 39,
+        "endChar": 69
+      },
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27a9f503_02304b33",
         "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/main.go",
         "patchSetId": 1
@@ -169,6 +241,30 @@
       "writtenOn": "2025-02-06T18:57:15Z",
       "side": 1,
       "message": "remove/update",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 76
+      },
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4ef77c_cb05f11b",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-02-06T20:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27a9f503_02304b33",
       "range": {
         "startLine": 23,
         "startChar": 1,
@@ -216,6 +312,30 @@
           ]
         }
       ],
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ab0a3a_f56a6ce7",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/service/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-02-06T20:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ba80867_edef2147",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 9
+      },
       "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -271,6 +391,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "868dd972_fa3f19b3",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/service/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-02-06T20:43:21Z",
+      "side": 1,
+      "message": "or it means no tests were found from that finder; which is OK\n\nadded a todo here, this is far from the final state of this, so will deal with it before we go to prod.",
+      "parentUuid": "cc0acb39_0d1c6695",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c1ac3d0_28bccb19",
@@ -284,6 +428,30 @@
       "writtenOn": "2025-02-06T18:57:15Z",
       "side": 1,
       "message": "I know this is a prototype now.. but how would we figure out which finders to call based on request? TBD now and we just call all?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 57
+      },
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cfb236a_b0b9bdce",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/service/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-02-06T20:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c1ac3d0_28bccb19",
       "range": {
         "startLine": 30,
         "startChar": 1,
@@ -341,6 +509,30 @@
           ]
         }
       ],
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "423d084e_9b07c559",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/service/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-02-06T20:43:21Z",
+      "side": 1,
+      "message": "yea, most of these are not implemented for sakes of smaller CLs. Added some notes",
+      "parentUuid": "89b36e9e_9c48c3e8",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
       "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
