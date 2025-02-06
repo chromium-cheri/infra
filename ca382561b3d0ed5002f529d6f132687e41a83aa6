@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "219fced0_1889b312",
+        "filename": "go/src/infra/fleetconsole/internal/database/deviceDTO.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-06T23:14:43Z",
+      "side": 1,
+      "message": "looks good! NIT: DTO is actually the suffix used within the APIs (so eg. api.DeviceDto). The one in db to me could be either DAO or just Device",
+      "fixSuggestions": [
+        {
+          "fixId": "0970fc4f_98f80bcb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/deviceDTO.go",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "// Device rappresents a device as saved in AlloyDB\ntype Device struct {\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/deviceDTO.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "\tAddress      *DeviceAddress\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/deviceDTO.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "\tHardwareReqs *HardwareRequirements\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/deviceDTO.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "type DeviceAddress struct {\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/deviceDTO.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "type HardwareRequirements struct {\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/deviceDTO.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "func FromDeviceMangerDevice(device *api.Device) *Device {\n\thardwareReqs :\u003d \u0026HardwareRequirements{\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/deviceDTO.go",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "\treturn \u0026Device{\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/deviceDTO.go",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "\t\tAddress: \u0026DeviceAddress{\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/deviceDTO.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "func (device *Device) DeviceAsDBArguments() []any {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ca382561b3d0ed5002f529d6f132687e41a83aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
