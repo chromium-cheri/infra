@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ee19d35_441ae1dc",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-06T10:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3575cbb4_e4c4f67b",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d6e2a3d_cb8cc225",
@@ -136,6 +154,24 @@
       "writtenOn": "2025-02-05T17:11:15Z",
       "side": 1,
       "message": "I see this is *api.Device. We probably don\u0027t want api contract leaking into db schema, it would be better to introduce ACL (anticorruption layer)",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec1ef3e2_060ff6df",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-06T10:52:53Z",
+      "side": 1,
+      "message": "I am not 100% sure what you mean, I split the logic to convert the device to db arguments in it\u0027s own function do you think that is enough separation?\nThe alternative would be to create a new struct (DbDevice or something) and convert api.Device -\u003e DbDevice -\u003e arg list on writes and arg list -\u003e DbDevice -\u003e fleetconsole.Device on reads which feels a bit unecessary to me",
+      "parentUuid": "5d6e2a3d_cb8cc225",
       "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -163,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d251b5c_96eb9e4c",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-06T10:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2c5218_28d2b6eb",
+      "range": {
+        "startLine": 92,
+        "startChar": 40,
+        "endLine": 92,
+        "endChar": 42
+      },
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "948f61f8_26032375",
@@ -176,6 +236,24 @@
       "writtenOn": "2025-02-05T17:11:15Z",
       "side": 1,
       "message": "it\u0027s kind of a duplication of logic between here and line 117. What do you think about just cutting the devices into chunks and then doing execContext in a loop?",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0bd53e2_db27e0ab",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-06T10:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "948f61f8_26032375",
       "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -197,6 +275,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba4f21d1_b604e05d",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-06T10:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9fbfe6b_4dd189c2",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b38b132_0f54abd8",
@@ -210,6 +306,24 @@
       "writtenOn": "2025-02-05T17:11:15Z",
       "side": 1,
       "message": "I\u0027m not exactly sure what it does, does it just convert a number `lenValues` into this?\n\n`(1, 2, 3, 4, 5, 6, 7), (1, 2, 3, 4, 5, 6, 7), (1, 2, 3, 4, 5, 6, 7), ...`\n\nDoes lenValues make sense with a value that\u0027s not dividable by 7? If not maybe we could return an error or panic.\n\nIt would also be clearer with a const, and then a nested loop like\n\n```\nvar values []string\nfor i :\u003d 0; i \u003c lenValues/NUMBER_OF_ARGS; i++ {\n    inner :\u003d make(int, NUMBER_OF_ARGS)\n    for j :\u003d 0; j \u003c NUMBER_OF_ARGS; j++ {\n        inner[j] \u003d j + 1\n    }\n    values \u003d append(values, strings.Join(inner, \", \"))\n}\n```",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18bc3541_deaabbbb",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-06T10:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b38b132_0f54abd8",
       "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
