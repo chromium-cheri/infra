@@ -16,6 +16,24 @@
       "message": "hmmm...\nI\u0027m afraid artfs still slow for local action?",
       "revId": "ef9f47a812b30310327fb2bde69dd9355ced8209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e494e7b_2f692e27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-06T02:31:27Z",
+      "side": 1,
+      "message": "Is that becuase artfs is still experimental? We can still use `SISO_LIMITS\u003dfastlocal\u003d0` until the performance issue on artfs is resolved.",
+      "parentUuid": "6b82a603_09ebddb9",
+      "revId": "ef9f47a812b30310327fb2bde69dd9355ced8209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
