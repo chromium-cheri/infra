@@ -34,6 +34,24 @@
       "parentUuid": "310ace35_eded193c",
       "revId": "f4e7b29c8ed0fff0fb896a92fb3b68ba7fc7cf40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1bd12ce_fc7f7d8a",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-06T00:24:57Z",
+      "side": 1,
+      "message": "I got more than that wrong! The approach that I was taking before doesn\u0027t work here.\n\n`checks` is less featureful than the StaticcheckTheBinary™ equivalent.\n\nhttps://github.com/golangci/golangci-lint/blob/2b24c4ea48bfd613d22fdb611e5557ac40ca4ab0/pkg/golinters/internal/staticcheck_common.go#L14",
+      "parentUuid": "3fdfbe4a_13ea25d6",
+      "revId": "f4e7b29c8ed0fff0fb896a92fb3b68ba7fc7cf40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
