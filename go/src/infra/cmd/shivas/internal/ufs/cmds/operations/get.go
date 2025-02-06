@@ -16,6 +16,7 @@ import (
 	"infra/cmd/shivas/internal/ufs/subcmds/chromeplatform"
 	"infra/cmd/shivas/internal/ufs/subcmds/defaultwifi"
 	"infra/cmd/shivas/internal/ufs/subcmds/devboard"
+	"infra/cmd/shivas/internal/ufs/subcmds/devicelabels"
 	"infra/cmd/shivas/internal/ufs/subcmds/drac"
 	"infra/cmd/shivas/internal/ufs/subcmds/dut"
 	"infra/cmd/shivas/internal/ufs/subcmds/host"
@@ -106,6 +107,7 @@ func (c getApp) GetCommands() []*subcommands.Command {
 		static.GetZonesCmd,
 		lsedeployment.GetMachineLSEDeploymentCmd,
 		ownership.GetOwnershipDataCmd,
+		devicelabels.GetDeviceLabelsCmd,
 	}
 }
 
