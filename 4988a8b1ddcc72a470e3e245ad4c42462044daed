@@ -229,6 +229,24 @@
       "message": "what\u0027s the limit of arguments that can be passed to NOT IN? I remember it wasn\u0027t too big in SQL Server",
       "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "707afc0b_d989b898",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-06T09:44:10Z",
+      "side": 1,
+      "message": "I guess it\u0027s equal to the const you created, which we probably won\u0027t exceed, so no worries. It could be added as a guard clause here for the sake of expliciteness",
+      "parentUuid": "4b4b932e_74b8d8cd",
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
