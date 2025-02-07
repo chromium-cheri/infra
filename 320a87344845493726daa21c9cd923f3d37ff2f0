@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "361a3658_b311ecd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-07T19:30:53Z",
+      "side": 1,
+      "message": "Yeah the plan was to move as it is and then fix all problems, but probably would need to fix some of them before because of presubmit",
+      "parentUuid": "5b198f65_cf216f7c",
+      "revId": "320a87344845493726daa21c9cd923f3d37ff2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3989d15c_39ee3a45",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-02-07T16:46:43Z",
       "side": 1,
       "message": "Not sure if we need these two.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "320a87344845493726daa21c9cd923f3d37ff2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a989d626_97f6ae40",
+        "filename": "build/packages/btpeer_manager.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-07T19:30:53Z",
+      "side": 1,
+      "message": "I add same as for crosfleet, If it\u0027s not needed at all I can remove.",
+      "parentUuid": "3989d15c_39ee3a45",
       "range": {
         "startLine": 5,
         "startChar": 0,
