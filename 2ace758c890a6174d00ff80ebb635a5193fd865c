@@ -51,6 +51,24 @@
       "parentUuid": "bed05bd8_67d33624",
       "revId": "2ace758c890a6174d00ff80ebb635a5193fd865c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08676f3a_3c9618c2",
+        "filename": "go/src/infra/experimental/golangbuild/testweights/weights.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-07T23:22:36Z",
+      "side": 1,
+      "message": "SGTM. Fix\u0027d. I also fixed a typo in a variable name in the compute weights script as part of this CL, so I left that in. PTAL.",
+      "parentUuid": "5bddc5ec_fe17daba",
+      "revId": "2ace758c890a6174d00ff80ebb635a5193fd865c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

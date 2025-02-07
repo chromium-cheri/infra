@@ -33,6 +33,24 @@
       "message": "This is completely ridiculous, but it works.",
       "revId": "3546e8911f5b3d38940eae7c483fcef4fc0c2011",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7e9986_b6dc30b3",
+        "filename": "go/src/infra/experimental/golangbuild/testweights/computeweights.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-07T23:22:36Z",
+      "side": 1,
+      "message": "No longer relevant.",
+      "parentUuid": "0012651e_746bb36f",
+      "revId": "3546e8911f5b3d38940eae7c483fcef4fc0c2011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
