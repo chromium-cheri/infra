@@ -17,6 +17,7 @@ import (
 	"github.com/maruel/subcommands"
 	"google.golang.org/genproto/protobuf/field_mask"
 
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
@@ -33,7 +34,6 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 const (

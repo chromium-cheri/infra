@@ -25,13 +25,13 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/cmd/fleet-tlw/internal/cache"
 	"infra/libs/lro"
 	"infra/libs/sshpool"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 var (

@@ -17,6 +17,7 @@ import (
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_local_state"
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -29,7 +30,6 @@ import (
 	androidlbls "infra/libs/skylab/inventory/autotest/attached_device"
 	chromeoslbls "infra/libs/skylab/inventory/autotest/labels"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
-	ufsutil "infra/unifiedfleet/app/util"
 )
 
 // Load subcommand: Gather DUT labels and attributes into a host info file.

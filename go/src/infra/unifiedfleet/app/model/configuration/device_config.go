@@ -15,12 +15,12 @@ import (
 	"google.golang.org/grpc/status"
 
 	deviceconfig "go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	ufsds "infra/unifiedfleet/app/model/datastore"
-	"infra/unifiedfleet/app/util"
 )
 
 // DeviceConfigKind is the name of the device config entity kind in datastore.

@@ -18,6 +18,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	lucierr "go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
@@ -25,7 +26,6 @@ import (
 	"infra/device_manager/internal/model"
 	"infra/libs/fleet/device"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // ExpirerOpts struct holds configuration options for the Expirer service

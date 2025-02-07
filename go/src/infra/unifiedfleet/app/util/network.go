@@ -12,8 +12,8 @@ import (
 	"net"
 	"strings"
 
-	"go.chromium.org/infra2/unifiedfleet/app/util/iputil"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/infra2/unifiedfleet/app/util/iputil"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 )

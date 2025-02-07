@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	deviceconfig "go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -19,7 +20,6 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 
 	. "infra/unifiedfleet/app/model/datastore"
-	"infra/unifiedfleet/app/util"
 )
 
 // makeDevCfgForTesting creates a basic DeviceConfig. These configs have no

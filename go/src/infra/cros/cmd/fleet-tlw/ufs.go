@@ -8,13 +8,13 @@ import (
 	"context"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 
 	lab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
-	ufsutil "infra/unifiedfleet/app/util"
 )
 
 // getUFSDeviceLicenses looks up the licenses of a DUT based on the name

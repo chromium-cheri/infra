@@ -11,6 +11,7 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 
@@ -20,7 +21,6 @@ import (
 	"infra/cros/satlab/common/services/ufs"
 	"infra/cros/satlab/common/utils/executor"
 	ufsModels "infra/unifiedfleet/api/v1/models"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // DeleteDUTCmd is the implementation of the "satlab delete DUT" command.

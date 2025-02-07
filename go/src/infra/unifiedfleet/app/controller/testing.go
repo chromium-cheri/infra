@@ -11,6 +11,7 @@ import (
 
 	"github.com/golang/protobuf/jsonpb"
 
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/logging"
@@ -21,7 +22,6 @@ import (
 	"go.chromium.org/luci/server/auth/realms"
 
 	"infra/unifiedfleet/app/config"
-	"infra/unifiedfleet/app/util"
 )
 
 // error msgs used for testing

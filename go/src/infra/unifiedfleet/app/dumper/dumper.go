@@ -10,12 +10,12 @@ import (
 
 	"cloud.google.com/go/bigquery"
 
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
 	bqlib "infra/cros/lab_inventory/bq"
 	"infra/unifiedfleet/app/model/configuration"
-	"infra/unifiedfleet/app/util"
 )
 
 // dumpDaily dumps a snapshot to BQ daily
