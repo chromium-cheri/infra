@@ -43,6 +43,7 @@ type buildSpec struct {
 	gocacheDir         string
 	goplscacheDir      string
 	priority           int32
+	golangbuildPackage string
 	golangbuildVersion string
 
 	inputs *golangbuildpb.Inputs
@@ -197,6 +198,7 @@ func deriveBuildSpec(ctx context.Context, cwd string, experiments map[string]str
 		gocacheDir:         filepath.Join(cwd, "gocache"),
 		goplscacheDir:      filepath.Join(cwd, "goplscache"),
 		priority:           priority,
+		golangbuildPackage: build.GetExe().GetCipdPackage(),
 		golangbuildVersion: build.GetExe().GetCipdVersion(),
 		inputs:             inputs,
 		invocation:         build.GetInfra().GetResultdb().GetInvocation(),

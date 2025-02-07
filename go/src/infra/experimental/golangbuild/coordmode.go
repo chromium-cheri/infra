@@ -193,6 +193,11 @@ func triggerBuild(ctx context.Context, spec *buildSpec, shard testShard, builder
 	step, ctx := build.StartStep(ctx, fmt.Sprintf("trigger %s (%d of %d)", builder, shard.shardID+1, shard.nShards))
 	defer endStep(step, &err)
 
+	if ok := strings.HasPrefix(spec.golangbuildPackage, "infra/experimental/golangbuild/") ||
+		strings.HasPrefix(spec.golangbuildPackage, "golang/experimental/") && strings.Contains(spec.golangbuildPackage, "/golangbuild/"); !ok {
+		return nil, infraWrap(fmt.Errorf("unsupported luciexe CIPD path %q; not triggering further builds", spec.golangbuildPackage))
+	}
+
 	props := &golangbuildpb.Inputs{
 		VersionFile: spec.inputs.VersionFile,
 		TestShard: &golangbuildpb.TestShard{
@@ -216,6 +221,7 @@ func triggerBuild(ctx context.Context, spec *buildSpec, shard testShard, builder
 		Experiments:   map[string]bool{},
 		Priority:      spec.priority,
 		Exe: &bbpb.Executable{
+			CipdPackage: spec.golangbuildPackage,
 			CipdVersion: spec.golangbuildVersion,
 		},
 		Mask: &bbpb.BuildMask{
