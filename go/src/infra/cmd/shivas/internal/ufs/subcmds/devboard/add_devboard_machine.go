@@ -10,6 +10,7 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/flag"
@@ -21,7 +22,6 @@ import (
 	"infra/cmdsupport/cmdlib"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // AddDevboardMachineCmd adds a devboard machine to the database.

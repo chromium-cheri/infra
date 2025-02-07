@@ -13,6 +13,7 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/encoding/protojson"
 
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/grpc/prpc"
@@ -23,7 +24,6 @@ import (
 	"infra/libs/fleet/buildbucket"
 	"infra/libs/skylab/common/heuristics"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 var Labqual = &subcommands.Command{

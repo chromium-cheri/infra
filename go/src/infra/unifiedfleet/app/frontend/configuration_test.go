@@ -17,6 +17,7 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/api"
 	"go.chromium.org/chromiumos/config/go/payload"
+	"go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -27,7 +28,6 @@ import (
 	"infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
-	"infra/unifiedfleet/app/util"
 )
 
 func mockChromePlatform(id, desc string) *ufspb.ChromePlatform {

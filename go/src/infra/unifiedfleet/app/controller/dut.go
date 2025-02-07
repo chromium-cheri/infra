@@ -16,6 +16,8 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/dut"
 	deviceconfig "go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/osutil"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -34,8 +36,6 @@ import (
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 	"infra/unifiedfleet/app/model/state"
-	"infra/unifiedfleet/app/util"
-	"infra/unifiedfleet/app/util/osutil"
 )
 
 const (

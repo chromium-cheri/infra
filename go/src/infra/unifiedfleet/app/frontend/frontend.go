@@ -13,6 +13,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server"
@@ -23,7 +24,6 @@ import (
 	"infra/unifiedfleet/app/acl"
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/untrusted"
-	"infra/unifiedfleet/app/util"
 )
 
 // AllowOriginAllAndCustomHeaders is similar to LUCI's prpc.AllowOriginAll

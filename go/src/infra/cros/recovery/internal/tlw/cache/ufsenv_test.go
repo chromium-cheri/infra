@@ -14,9 +14,10 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"google.golang.org/grpc"
 
+	ufsutil "go.chromium.org/infra/unifiedfleet/app/util"
+
 	ufsModels "infra/unifiedfleet/api/v1/models"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
-	ufsutil "infra/unifiedfleet/app/util"
 )
 
 type fakeUFSClient struct {

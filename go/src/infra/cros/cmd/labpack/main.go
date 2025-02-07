@@ -22,6 +22,7 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 
 	lab "go.chromium.org/chromiumos/infra/proto/go/lab"
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 	luciauth "go.chromium.org/luci/auth"
 	"go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/errors"
@@ -39,7 +40,6 @@ import (
 	"infra/cros/recovery/upload"
 	dm "infra/device_manager/client"
 	"infra/libs/skylab/buildbucket"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // DescribeMyDirectoryAndEnvironment controls whether labpack should write information

@@ -10,6 +10,7 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/common/testing/ftt"
@@ -24,7 +25,6 @@ import (
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/controller"
 	"infra/unifiedfleet/app/model/registration"
-	"infra/unifiedfleet/app/util"
 )
 
 func TestNlyteUpcertAsset(t *testing.T) {

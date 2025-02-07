@@ -11,6 +11,7 @@ import (
 	"github.com/golang/protobuf/proto"
 	"google.golang.org/genproto/protobuf/field_mask"
 
+	"go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -26,7 +27,6 @@ import (
 	"infra/unifiedfleet/app/model/history"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/state"
-	"infra/unifiedfleet/app/util"
 )
 
 func mockVlan(id, cidr string) *ufspb.Vlan {

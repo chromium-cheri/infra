@@ -9,11 +9,12 @@ import (
 
 	"github.com/golang/protobuf/proto"
 
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+
 	"infra/cmd/shivas/site"
 	"infra/cmd/shivas/utils"
 	"infra/cmd/shivas/utils/rename"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // RenameAssetCmd rename asset by given name.

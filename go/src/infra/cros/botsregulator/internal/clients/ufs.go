@@ -12,12 +12,13 @@ import (
 	"google.golang.org/protobuf/protoadapt"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+
 	shivasUtil "infra/cmd/shivas/utils"
 	"infra/libs/skylab/common/heuristics"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 type contextKey string

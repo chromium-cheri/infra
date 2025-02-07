@@ -10,6 +10,7 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth/client/authcli"
 	swarmingAPI "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/cli"
@@ -26,7 +27,6 @@ import (
 	sw "infra/libs/skylab/swarming"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // AuditDutsCmd contains audit-duts command specification

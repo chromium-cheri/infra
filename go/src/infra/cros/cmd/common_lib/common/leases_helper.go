@@ -12,12 +12,12 @@ import (
 	"google.golang.org/grpc/metadata"
 
 	schedukepb "go.chromium.org/chromiumos/config/go/test/scheduling"
+	ufsutil "go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/gcloud/googleoauth"
 	"go.chromium.org/luci/grpc/prpc"
 
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
-	ufsutil "infra/unifiedfleet/app/util"
 )
 
 const ufsHost = "ufs.api.cr.dev"

@@ -17,6 +17,7 @@ import (
 	"github.com/maruel/subcommands"
 	"google.golang.org/api/sheets/v4"
 
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/grpc/prpc"
@@ -27,7 +28,6 @@ import (
 	"infra/libs/sheet"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // ImportOSNicsCmd contains audit-duts command specification

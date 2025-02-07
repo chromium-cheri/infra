@@ -15,6 +15,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	"go.chromium.org/chromiumos/infra/proto/go/lab_platform"
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 	authclient "go.chromium.org/luci/auth"
 	gitilesApi "go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/errors"
@@ -32,7 +33,6 @@ import (
 	"infra/libs/git"
 	"infra/libs/skylab/common/heuristics"
 	"infra/libs/skylab/inventory"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // StableVersionGitClientFactory is a constructor for a git client pointed at the source of truth

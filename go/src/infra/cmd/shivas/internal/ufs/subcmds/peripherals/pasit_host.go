@@ -12,6 +12,7 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+	"go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
@@ -22,7 +23,6 @@ import (
 	"infra/cmd/shivas/utils"
 	"infra/cmdsupport/cmdlib"
 	rpc "infra/unifiedfleet/api/v1/rpc"
-	"infra/unifiedfleet/app/util"
 )
 
 const (

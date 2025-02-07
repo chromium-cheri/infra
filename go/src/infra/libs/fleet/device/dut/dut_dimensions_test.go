@@ -1,4 +1,4 @@
-// Copyright 2024 The Chromium Authors
+// Copyright 2024 The Chromium Authors;
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -13,13 +13,13 @@ import (
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/chromiumos/infra/proto/go/device"
 	deviceconfig "go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/infra/unifiedfleet/app/util/osutil"
 
 	"infra/cros/dutstate"
 	"infra/libs/skylab/inventory/swarming"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	lab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	manufacturing "infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
-	"infra/unifiedfleet/app/util/osutil"
 )
 
 var servo = lab.Servo{

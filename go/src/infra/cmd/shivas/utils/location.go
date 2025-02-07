@@ -8,11 +8,10 @@ import (
 	"regexp"
 	"strings"
 
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
-	"infra/unifiedfleet/app/util"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 var numRegex = regexp.MustCompile(`[0-9]+`)
@@ -85,7 +84,7 @@ func GetLocation(input string) (*ufspb.Location, error) {
 	// Extract lab if it exists
 	for _, exp := range labs {
 		labStr := exp.FindString(input)
-		if labStr != "" && util.IsUFSZone(labStr) {
+		if labStr != "" && ufsUtil.IsUFSZone(labStr) {
 			labStr = strings.ToLower(labStr)
 			loc.Zone = ufsUtil.ToUFSZone(labStr)
 			break

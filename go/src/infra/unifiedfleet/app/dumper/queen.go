@@ -10,6 +10,7 @@ import (
 
 	"golang.org/x/oauth2"
 
+	"go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
@@ -19,7 +20,6 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/model/inventory"
-	"infra/unifiedfleet/app/util"
 )
 
 type DroneQueenClientGenerator func(context.Context) (dronequeenapi.InventoryProviderClient, error)

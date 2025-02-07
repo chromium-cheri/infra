@@ -9,6 +9,7 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/grpc/prpc"
@@ -19,7 +20,6 @@ import (
 	"infra/cmd/shivas/utils"
 	"infra/cmdsupport/cmdlib"
 	"infra/libs/skylab/autotest/hostinfo"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // GetStableVersionCmd get stable version for given host and board/model.

@@ -15,11 +15,12 @@ import (
 	"google.golang.org/grpc"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+
 	"infra/cros/satlab/common/utils/executor"
 	ufsModels "infra/unifiedfleet/api/v1/models"
 	ufsApi "infra/unifiedfleet/api/v1/rpc"
 	ufspb "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 type mockDeleteClient struct {

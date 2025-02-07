@@ -9,6 +9,7 @@ import (
 
 	"cloud.google.com/go/bigquery"
 
+	"go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/limiter"
@@ -17,7 +18,6 @@ import (
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/dumper"
 	"infra/unifiedfleet/app/external"
-	"infra/unifiedfleet/app/util"
 )
 
 func main() {

@@ -99,10 +99,10 @@ require (
 	github.com/waigani/diffparser v0.0.0-20190828052634-7391f219313d
 	go.chromium.org/chromiumos/config/go v0.0.0-20240309015314-b8a183866804
 	go.chromium.org/chromiumos/ctp v0.0.0-00010101000000-000000000000
-	go.chromium.org/chromiumos/infra/proto/go v0.0.0-20250102200227-b13b715cea73
+	go.chromium.org/chromiumos/infra/proto/go v0.0.0-20250206022329-0ffef4cb2a24
 	go.chromium.org/chromiumos/lro v0.0.0-00010101000000-000000000000
 	go.chromium.org/chromiumos/test v0.0.0-00010101000000-000000000000
-	go.chromium.org/infra/unifiedfleet/app/util/iputil v0.0.0-00010101000000-000000000000
+	go.chromium.org/infra/unifiedfleet/app/util v0.0.0-00010101000000-000000000000
 	go.chromium.org/luci v0.0.0-20250207004611-25acd002d9bb
 	go.opencensus.io v0.24.0
 	go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.58.0
@@ -339,4 +339,4 @@ replace (
 )
 
 // Additional go.mod roots that are in the process of being migrated to the root of the repo.
-replace go.chromium.org/infra/unifiedfleet/app/util/iputil => ./unifiedfleet/app/util/iputil
+replace go.chromium.org/infra/unifiedfleet/app/util => ./unifiedfleet/app/util

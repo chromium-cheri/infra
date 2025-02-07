@@ -10,6 +10,7 @@ import (
 	empty "github.com/golang/protobuf/ptypes/empty"
 	status "google.golang.org/genproto/googleapis/rpc/status"
 
+	"go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 
@@ -18,7 +19,6 @@ import (
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/controller"
 	"infra/unifiedfleet/app/external"
-	"infra/unifiedfleet/app/util"
 )
 
 // CreateChromePlatform creates chromeplatform entry in database.

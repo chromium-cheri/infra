@@ -10,6 +10,7 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -19,7 +20,6 @@ import (
 	"infra/appengine/crosskylabadmin/site"
 	shivasUtils "infra/cmd/shivas/utils"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // GetMachineLSE calls the GetMachineLSE RPC of UFS the way that CrOSSkylabAdmin would.
