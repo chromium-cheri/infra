@@ -504,6 +504,30 @@
       },
       "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d76f58f_efa18fd1",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-07T09:00:15Z",
+      "side": 1,
+      "message": "An idea would be to `SELECT id FROM `Devices``, filter the ones to be deleted in `go`, and then do the `DELETE` based on them (in this case you can split). Don\u0027t now how much it will affect the performance though.",
+      "parentUuid": "73be02a9_447065d3",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 91
+      },
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
