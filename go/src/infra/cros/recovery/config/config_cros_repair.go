@@ -23,6 +23,7 @@ func mhRepairPlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
 			"Mark as Android based",
+			"Set state: needs_repair",
 			"Has repair-request for re-image USB-key",
 			"Has repair-request for reflash-firmware",
 			"Android: Has repair-request for re-image by USB-key",
