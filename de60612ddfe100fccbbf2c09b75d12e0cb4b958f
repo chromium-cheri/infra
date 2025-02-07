@@ -33,6 +33,24 @@
       "message": "Have you considered moving this into a repo you own? Keeping this in Chromium\u0027s infra repo, in \"experimental\" section of it nonetheless, and setting \"no parent\" is weird.",
       "revId": "de60612ddfe100fccbbf2c09b75d12e0cb4b958f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e42fa27_349d9b33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-02-07T23:51:57Z",
+      "side": 1,
+      "message": "We have considered it earlier and at the time we were leaning towards eventually doing it, but haven\u0027t committed to making a change. golangbuild uses various dependencies like result_adapter that are here, so there are some advantages of making it easier for you to make changes to it atomically. There may be some more context that I\u0027d need to look up by now (or @mknyszek@google.com might recall).\n\nI think it\u0027s been working okay in the last few months, but if it starts causing friction, we should prioritize this.",
+      "parentUuid": "edb96dde_076ace1d",
+      "revId": "de60612ddfe100fccbbf2c09b75d12e0cb4b958f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
