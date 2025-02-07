@@ -17,7 +17,7 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	"infra/unifiedfleet/app/model/history"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // HistoryClient is a client for managing change histories

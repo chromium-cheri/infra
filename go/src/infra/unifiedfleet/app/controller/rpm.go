@@ -22,7 +22,7 @@ import (
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // CreateRPM creates a new rpm in datastore.

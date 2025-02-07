@@ -8,11 +8,11 @@ import (
 	"context"
 	"fmt"
 
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // PrintExistingAsset prints the old asset in update/delete operations.

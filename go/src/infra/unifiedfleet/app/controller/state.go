@@ -18,7 +18,7 @@ import (
 	ufsds "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/state"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 func deleteNonExistingStates(ctx context.Context, states []*ufspb.StateRecord, pageSize int) (*ufsds.OpResults, error) {

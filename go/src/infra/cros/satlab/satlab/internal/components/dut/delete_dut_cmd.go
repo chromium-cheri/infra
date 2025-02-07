@@ -20,7 +20,7 @@ import (
 	"infra/cros/satlab/common/services/ufs"
 	"infra/cros/satlab/common/utils/executor"
 	ufsModels "infra/unifiedfleet/api/v1/models"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // DeleteDUTCmd is the implementation of the "satlab delete DUT" command.

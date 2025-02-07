@@ -15,7 +15,7 @@ import (
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/inventory"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 func TestGetDeviceLabels(t *testing.T) {

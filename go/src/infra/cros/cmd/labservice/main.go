@@ -22,7 +22,7 @@ import (
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 
 	lsapi "infra/cros/cmd/labservice/api"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 func main() {

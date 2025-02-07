@@ -32,7 +32,7 @@ import (
 	"infra/unifiedfleet/app/external"
 	"infra/unifiedfleet/app/frontend"
 	"infra/unifiedfleet/app/untrusted"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // flag to control erroring out if namespace is not provided

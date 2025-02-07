@@ -14,6 +14,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
+
 	"infra/cros/dutstate"
 	"infra/libs/fleet/device/attacheddevice"
 	"infra/libs/fleet/device/dut"
@@ -21,7 +23,6 @@ import (
 	"infra/libs/skylab/inventory/swarming"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsutil "infra/unifiedfleet/app/util"
 )
 
 // GetOSResourceDims gets the dimensions of a fleet resource to present to the

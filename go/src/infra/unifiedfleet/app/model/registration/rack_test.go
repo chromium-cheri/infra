@@ -17,7 +17,7 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 	"infra/unifiedfleet/app/config"
 	. "infra/unifiedfleet/app/model/datastore"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 func mockRack(id string, rackCapactiy int32, zone ufspb.Zone) *ufspb.Rack {

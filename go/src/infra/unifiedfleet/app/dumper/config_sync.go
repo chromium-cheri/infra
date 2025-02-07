@@ -16,7 +16,7 @@ import (
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/external"
 	"infra/unifiedfleet/app/model/configuration"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // namespaceToRealmAssignerMap controls what namespaces are synced, and how realms are assigned

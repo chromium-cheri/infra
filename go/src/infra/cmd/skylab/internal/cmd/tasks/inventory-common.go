@@ -16,7 +16,7 @@ import (
 	"infra/cmd/skylab/internal/site"
 	"infra/cmdsupport/cmdlib"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // getUFSClient produces an UFS client.

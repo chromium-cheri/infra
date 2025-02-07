@@ -14,10 +14,10 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
 
 	"infra/cmd/crosfleet/internal/site"
 	"infra/cmdsupport/cmdlib"
-	ufsutil "infra/unifiedfleet/app/util"
 )
 
 // newSwarmingBotClient returns a new bot client service to interact with.

@@ -23,7 +23,7 @@ import (
 	"infra/cros/satlab/common/utils/executor"
 	ufspb "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsApi "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // StartServodCmd is the command that will start a servod container

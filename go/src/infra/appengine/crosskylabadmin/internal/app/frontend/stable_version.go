@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/auth"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/internal/app/config"
@@ -32,7 +33,6 @@ import (
 	"infra/libs/git"
 	"infra/libs/skylab/common/heuristics"
 	"infra/libs/skylab/inventory"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // StableVersionGitClientFactory is a constructor for a git client pointed at the source of truth

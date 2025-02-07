@@ -25,7 +25,7 @@ import (
 	"infra/device_manager/internal/model"
 	"infra/libs/fleet/device"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // ExpirerOpts struct holds configuration options for the Expirer service

@@ -15,7 +15,7 @@ import (
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
-	ufsutil "infra/unifiedfleet/app/util"
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // zonesFinder finds a cache server in the same UFS zone of the given SU.

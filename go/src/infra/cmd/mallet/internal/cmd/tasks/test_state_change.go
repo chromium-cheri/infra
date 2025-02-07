@@ -24,7 +24,7 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufslab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // Run FW update to enable serial for the DUT.

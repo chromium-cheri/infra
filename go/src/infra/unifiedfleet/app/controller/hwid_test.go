@@ -29,7 +29,7 @@ import (
 	"infra/unifiedfleet/app/external"
 	"infra/unifiedfleet/app/model/configuration"
 	ufsds "infra/unifiedfleet/app/model/datastore"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 func mockHwidData() *ufspb.HwidData {
