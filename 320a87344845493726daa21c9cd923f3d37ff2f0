@@ -16,6 +16,46 @@
       "message": "If this is a pure code move, lgtm.\nI guess you are going to fix lint warnings etc later, right?",
       "revId": "320a87344845493726daa21c9cd923f3d37ff2f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a683fb2c_2c60c322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-02-07T16:46:43Z",
+      "side": 1,
+      "message": "LGTM. Might need to resolve lints before landing though, I think presubmit might reject it otherwise (can CQ +1 to test).",
+      "revId": "320a87344845493726daa21c9cd923f3d37ff2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3989d15c_39ee3a45",
+        "filename": "build/packages/btpeer_manager.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-02-07T16:46:43Z",
+      "side": 1,
+      "message": "Not sure if we need these two.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "320a87344845493726daa21c9cd923f3d37ff2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
