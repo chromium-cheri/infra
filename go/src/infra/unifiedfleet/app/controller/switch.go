@@ -21,7 +21,7 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // CreateSwitch creates switch in datastore.

@@ -5,10 +5,10 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/common/errors"
+	UfleetUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 	UfleetAPI "infra/unifiedfleet/api/v1/rpc"
-	UfleetUtil "infra/unifiedfleet/app/util"
 )
 
 const (

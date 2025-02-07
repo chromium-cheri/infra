@@ -23,7 +23,7 @@ import (
 	"infra/cmdsupport/cmdlib"
 	lab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	rpc "infra/unifiedfleet/api/v1/rpc"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 var (

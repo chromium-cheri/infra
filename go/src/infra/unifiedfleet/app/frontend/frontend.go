@@ -23,7 +23,7 @@ import (
 	"infra/unifiedfleet/app/acl"
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/untrusted"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // AllowOriginAllAndCustomHeaders is similar to LUCI's prpc.AllowOriginAll

@@ -16,7 +16,7 @@ import (
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/controller"
 	"infra/unifiedfleet/app/external"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // VerifierEndpoint is the POST endpoint for use by pubsub service.

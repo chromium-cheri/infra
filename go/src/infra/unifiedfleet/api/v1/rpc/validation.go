@@ -19,7 +19,8 @@ import (
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
-	"infra/unifiedfleet/app/util"
+
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // Error messages for input validation

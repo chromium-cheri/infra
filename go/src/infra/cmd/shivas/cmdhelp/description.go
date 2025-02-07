@@ -11,7 +11,7 @@ import (
 	"infra/cmd/shivas/utils"
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsDumper "infra/unifiedfleet/app/dumper"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 var (

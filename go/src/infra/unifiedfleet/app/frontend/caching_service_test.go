@@ -16,7 +16,7 @@ import (
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/model/caching"
 	. "infra/unifiedfleet/app/model/datastore"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 func mockCachingService(name string) *ufspb.CachingService {

@@ -21,7 +21,7 @@ import (
 	"go.chromium.org/luci/server/auth/realms"
 
 	"infra/unifiedfleet/app/config"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // error msgs used for testing

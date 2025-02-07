@@ -23,7 +23,7 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufschromeoslab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
-	ufsutil "infra/unifiedfleet/app/util"
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // GetUFSDevicesByHostnames Gets MachineLSEs from UFS by MachineLSE name/hostname.

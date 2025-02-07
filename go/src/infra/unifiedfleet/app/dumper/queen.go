@@ -19,7 +19,7 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/model/inventory"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 type DroneQueenClientGenerator func(context.Context) (dronequeenapi.InventoryProviderClient, error)

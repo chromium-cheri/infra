@@ -18,7 +18,7 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 
 	"infra/unifiedfleet/app/model/configuration"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // makeDevCfgForTesting creates a basic DeviceConfig. These configs have no

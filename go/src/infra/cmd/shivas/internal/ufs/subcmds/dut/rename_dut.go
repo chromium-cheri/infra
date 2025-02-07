@@ -13,7 +13,7 @@ import (
 	"infra/cmd/shivas/utils"
 	"infra/cmd/shivas/utils/rename"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // RenameDUTCmd rename dut by given name.

@@ -14,10 +14,11 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
+
 	"infra/cmd/shivas/site"
 	schedulingapi "infra/libs/fleet/scheduling/api"
 	"infra/libs/skylab/buildbucket"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // stubClient returns "safe" values and stores the params of the last labpack

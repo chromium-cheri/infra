@@ -19,7 +19,7 @@ import (
 	"infra/cros/fleetcost/internal/costserver/inventory/ufs"
 	"infra/cros/fleetcost/internal/utils"
 	ufspb "infra/unifiedfleet/api/v1/models"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // PersistToBigquery persists the current cost indicators to BigQuery.

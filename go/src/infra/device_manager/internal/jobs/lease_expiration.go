@@ -21,7 +21,8 @@ import (
 	"infra/device_manager/internal/frontend"
 	"infra/device_manager/internal/model"
 	"infra/libs/fleet/device"
-	ufsUtil "infra/unifiedfleet/app/util"
+
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // ExpireLeases ends all expired Leases and release the corresponding Devices.

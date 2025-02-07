@@ -16,7 +16,7 @@ import (
 
 	ufsModels "infra/unifiedfleet/api/v1/models"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
-	ufsutil "infra/unifiedfleet/app/util"
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 type fakeUFSClient struct {

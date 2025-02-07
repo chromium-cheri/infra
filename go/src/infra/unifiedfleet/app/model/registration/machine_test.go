@@ -17,7 +17,7 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 	"infra/unifiedfleet/app/config"
 	. "infra/unifiedfleet/app/model/datastore"
-	ufsutil "infra/unifiedfleet/app/util"
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 func mockChromeOSMachine(id, lab, board string, zone ufspb.Zone) *ufspb.Machine {

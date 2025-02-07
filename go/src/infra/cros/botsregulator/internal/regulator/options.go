@@ -8,7 +8,7 @@ import (
 	"flag"
 
 	"infra/cros/botsregulator/internal/clients"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // RegulatorOptions refers to the flag options needed

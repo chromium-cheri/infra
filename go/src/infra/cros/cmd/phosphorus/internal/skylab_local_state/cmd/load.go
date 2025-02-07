@@ -29,7 +29,7 @@ import (
 	androidlbls "infra/libs/skylab/inventory/autotest/attached_device"
 	chromeoslbls "infra/libs/skylab/inventory/autotest/labels"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
-	ufsutil "infra/unifiedfleet/app/util"
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // Load subcommand: Gather DUT labels and attributes into a host info file.
