@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"infra/libs/skylab/inventory"
+	"go.chromium.org/infra2/libs/skylab/inventory"
 )
 
 func init() {

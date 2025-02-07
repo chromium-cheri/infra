@@ -15,9 +15,9 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/luciexe/build"
 
-	"infra/cros/cmd/common_lib/common"
-	"infra/cros/cmd/common_lib/interfaces"
-	"infra/cros/cmd/ctpv2/data"
+	"go.chromium.org/infra2/cros/cmd/common_lib/common"
+	"go.chromium.org/infra2/cros/cmd/common_lib/interfaces"
+	"go.chromium.org/infra2/cros/cmd/ctpv2/data"
 )
 
 // FilterExecutionCmd represents test execution cmd.

@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"infra/cros/cmd/cft/cros-test-finder/centralizedsuite"
+	"go.chromium.org/infra2/cros/cmd/cft/cros-test-finder/centralizedsuite"
 
 	"github.com/golang/protobuf/jsonpb"
 	"go.chromium.org/chromiumos/config/go/test/api"

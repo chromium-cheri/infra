@@ -16,10 +16,10 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 
-	ufspb "infra/unifiedfleet/api/v1/models"
-	"infra/unifiedfleet/app/config"
-	. "infra/unifiedfleet/app/model/datastore"
-	"infra/unifiedfleet/app/util"
+	ufspb "go.chromium.org/infra2/unifiedfleet/api/v1/models"
+	"go.chromium.org/infra2/unifiedfleet/app/config"
+	. "go.chromium.org/infra2/unifiedfleet/app/model/datastore"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 func mockMachineLSE(id string) *ufspb.MachineLSE {

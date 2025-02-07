@@ -22,9 +22,9 @@ import (
 	"go.chromium.org/luci/cipkg/base/generators"
 	"go.chromium.org/luci/cipkg/core"
 
-	"infra/tools/pkgbuild/pkg/spec"
-	"infra/tools/pkgbuild/pkg/spec/source"
-	"infra/tools/pkgbuild/pkg/stdenv"
+	"go.chromium.org/infra2/tools/pkgbuild/pkg/spec"
+	"go.chromium.org/infra2/tools/pkgbuild/pkg/spec/source"
+	"go.chromium.org/infra2/tools/pkgbuild/pkg/stdenv"
 )
 
 const cipdVersionEpoch = "3@"
@@ -235,8 +235,8 @@ func (l *SpecLoader) FromSpec(fullName, buildCipdPlatform, hostCipdPlatform stri
 				Ensure: ensure.File{
 					PackagesBySubdir: map[string]ensure.PackageSlice{
 						"bin": {
-							{PackageTemplate: path.Join("infra/tools/cipd", buildCipdPlatform), UnresolvedVersion: "latest"},
-							{PackageTemplate: path.Join("infra/tools/luci/vpython3", buildCipdPlatform), UnresolvedVersion: "latest"},
+							{PackageTemplate: path.Join("go.chromium.org/infra2/tools/cipd", buildCipdPlatform), UnresolvedVersion: "latest"},
+							{PackageTemplate: path.Join("go.chromium.org/infra2/tools/luci/vpython3", buildCipdPlatform), UnresolvedVersion: "latest"},
 						},
 					},
 				},

@@ -14,7 +14,7 @@ import (
 	"go.chromium.org/luci/common/api/gitiles"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 
-	"infra/cros/support/internal/shared"
+	"go.chromium.org/infra2/cros/support/internal/shared"
 )
 
 const (

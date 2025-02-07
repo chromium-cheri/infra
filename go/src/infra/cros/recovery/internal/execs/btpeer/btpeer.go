@@ -9,9 +9,9 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cros/recovery/internal/execs"
-	"infra/cros/recovery/scopes"
-	"infra/cros/recovery/tlw"
+	"go.chromium.org/infra2/cros/recovery/internal/execs"
+	"go.chromium.org/infra2/cros/recovery/scopes"
+	"go.chromium.org/infra2/cros/recovery/tlw"
 )
 
 // activeHost finds active host related to the executed plan.

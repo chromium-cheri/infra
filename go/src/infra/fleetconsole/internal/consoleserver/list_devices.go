@@ -16,11 +16,11 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 
-	"infra/fleetconsole/api/fleetconsolerpc"
-	"infra/fleetconsole/internal/consoleserver/filtering"
-	"infra/fleetconsole/internal/consoleserver/sorting"
-	"infra/fleetconsole/internal/devicemanagerclient"
-	"infra/fleetconsole/internal/internalproto"
+	"go.chromium.org/infra2/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra2/fleetconsole/internal/consoleserver/filtering"
+	"go.chromium.org/infra2/fleetconsole/internal/consoleserver/sorting"
+	"go.chromium.org/infra2/fleetconsole/internal/devicemanagerclient"
+	"go.chromium.org/infra2/fleetconsole/internal/internalproto"
 )
 
 const maxPageSize int = 50

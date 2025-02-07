@@ -9,9 +9,9 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cros/recovery/internal/localtlw/ssh"
-	tlw_server "infra/cros/recovery/internal/tlw"
-	"infra/cros/recovery/tlw"
+	"go.chromium.org/infra2/cros/recovery/internal/localtlw/ssh"
+	tlw_server "go.chromium.org/infra2/cros/recovery/internal/tlw"
+	"go.chromium.org/infra2/cros/recovery/tlw"
 )
 
 type Server interface {

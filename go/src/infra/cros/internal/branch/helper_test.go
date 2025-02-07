@@ -9,9 +9,9 @@ import (
 	"regexp"
 	"testing"
 
-	"infra/cros/internal/assert"
-	mv "infra/cros/internal/chromeosversion"
-	"infra/cros/internal/repo"
+	"go.chromium.org/infra2/cros/internal/assert"
+	mv "go.chromium.org/infra2/cros/internal/chromeosversion"
+	"go.chromium.org/infra2/cros/internal/repo"
 )
 
 var branchNameTestManifest = repo.Manifest{

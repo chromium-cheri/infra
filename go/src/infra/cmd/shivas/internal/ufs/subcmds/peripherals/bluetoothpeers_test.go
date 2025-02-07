@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	lab "infra/unifiedfleet/api/v1/models/chromeos/lab"
+	lab "go.chromium.org/infra2/unifiedfleet/api/v1/models/chromeos/lab"
 )
 
 func TestCleanAndValidateFlags(t *testing.T) {

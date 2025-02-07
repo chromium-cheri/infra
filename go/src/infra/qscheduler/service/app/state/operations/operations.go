@@ -25,10 +25,10 @@ import (
 	"go.chromium.org/luci/common/logging"
 	swarming "go.chromium.org/luci/swarming/proto/plugin"
 
-	"infra/qscheduler/qslib/reconciler"
-	"infra/qscheduler/qslib/scheduler"
-	"infra/qscheduler/qslib/tutils"
-	"infra/qscheduler/service/app/state/types"
+	"go.chromium.org/infra2/qscheduler/qslib/reconciler"
+	"go.chromium.org/infra2/qscheduler/qslib/scheduler"
+	"go.chromium.org/infra2/qscheduler/qslib/tutils"
+	"go.chromium.org/infra2/qscheduler/service/app/state/types"
 )
 
 // AccountIDTagKey is the key used in Task tags to specify which quotascheduler

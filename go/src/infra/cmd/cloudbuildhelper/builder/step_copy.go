@@ -7,7 +7,7 @@ package builder
 import (
 	"context"
 
-	"infra/cmd/cloudbuildhelper/gitignore"
+	"go.chromium.org/infra2/cmd/cloudbuildhelper/gitignore"
 )
 
 // runCopyBuildStep executes manifest.CopyBuildStep.

@@ -13,7 +13,7 @@ import (
 	"go.starlark.net/starlark"
 	"go.starlark.net/starlarkstruct"
 
-	"infra/build/siso/execute"
+	"go.chromium.org/infra2/build/siso/execute"
 )
 
 const (

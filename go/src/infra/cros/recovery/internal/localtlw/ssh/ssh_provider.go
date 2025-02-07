@@ -10,8 +10,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cros/internal/env"
-	"infra/cros/recovery/internal/log"
+	"go.chromium.org/infra2/cros/internal/env"
+	"go.chromium.org/infra2/cros/recovery/internal/log"
 )
 
 // SSHProvider provide access to SSH client manager.

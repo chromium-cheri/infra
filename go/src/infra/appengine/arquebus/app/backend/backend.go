@@ -30,11 +30,11 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 
-	"infra/appengine/arquebus/app/backend/model"
-	"infra/appengine/arquebus/app/config"
-	"infra/appengine/arquebus/app/util"
-	rotationproxy "infra/appengine/rotation-proxy/proto"
-	monorail "infra/monorailv2/api/api_proto"
+	"go.chromium.org/infra2/appengine/arquebus/app/backend/model"
+	"go.chromium.org/infra2/appengine/arquebus/app/config"
+	"go.chromium.org/infra2/appengine/arquebus/app/util"
+	rotationproxy "go.chromium.org/infra2/appengine/rotation-proxy/proto"
+	monorail "go.chromium.org/infra2/monorailv2/api/api_proto"
 )
 
 var (

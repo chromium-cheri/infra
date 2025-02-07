@@ -10,9 +10,9 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
-	ufspb "infra/unifiedfleet/api/v1/models"
-	"infra/unifiedfleet/app/model/configuration"
-	ufsds "infra/unifiedfleet/app/model/datastore"
+	ufspb "go.chromium.org/infra2/unifiedfleet/api/v1/models"
+	"go.chromium.org/infra2/unifiedfleet/app/model/configuration"
+	ufsds "go.chromium.org/infra2/unifiedfleet/app/model/datastore"
 )
 
 // ListOSes lists the chrome os_version

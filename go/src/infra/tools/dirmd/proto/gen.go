@@ -4,4 +4,4 @@
 
 package dirmdpb
 
-//go:generate cproto -proto-path ../../../..
+//go:generate cproto -proto-path=../../../.. --proto-path=../../../../go.chromium.org/chromiumos/config/proto -proto-path=../../../..

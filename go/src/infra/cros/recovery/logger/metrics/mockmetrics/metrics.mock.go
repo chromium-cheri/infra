@@ -11,7 +11,7 @@ package mockmetrics
 
 import (
 	context "context"
-	metrics "infra/cros/recovery/logger/metrics"
+	metrics "go.chromium.org/infra2/cros/recovery/logger/metrics"
 	reflect "reflect"
 
 	gomock "github.com/golang/mock/gomock"

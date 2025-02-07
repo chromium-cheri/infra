@@ -11,9 +11,9 @@ package mockufs
 
 import (
 	context "context"
-	ufspb "infra/unifiedfleet/api/v1/models"
-	ufspb0 "infra/unifiedfleet/api/v1/models/chromeos/lab"
-	ufspb1 "infra/unifiedfleet/api/v1/rpc"
+	ufspb "go.chromium.org/infra2/unifiedfleet/api/v1/models"
+	ufspb0 "go.chromium.org/infra2/unifiedfleet/api/v1/models/chromeos/lab"
+	ufspb1 "go.chromium.org/infra2/unifiedfleet/api/v1/rpc"
 	reflect "reflect"
 
 	gomock "github.com/golang/mock/gomock"

@@ -11,9 +11,9 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cros/recovery/internal/execs"
-	"infra/cros/recovery/internal/log"
-	"infra/cros/recovery/logger/metrics"
+	"go.chromium.org/infra2/cros/recovery/internal/execs"
+	"go.chromium.org/infra2/cros/recovery/internal/log"
+	"go.chromium.org/infra2/cros/recovery/logger/metrics"
 )
 
 // servoCheckServodControlExec verifies that servod supports the

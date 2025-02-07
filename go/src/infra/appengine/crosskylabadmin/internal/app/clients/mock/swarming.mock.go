@@ -11,7 +11,7 @@ package mock
 
 import (
 	context "context"
-	clients "infra/appengine/crosskylabadmin/internal/app/clients"
+	clients "go.chromium.org/infra2/appengine/crosskylabadmin/internal/app/clients"
 	reflect "reflect"
 
 	gomock "github.com/golang/mock/gomock"

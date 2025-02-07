@@ -13,9 +13,9 @@ import (
 	lflag "go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/common/logging"
 
-	"infra/cmd/skylab/internal/site"
-	rem "infra/libs/skylab/inventory/removalreason"
-	ufsUtil "infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/cmd/skylab/internal/site"
+	rem "go.chromium.org/infra2/libs/skylab/inventory/removalreason"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // DefaultTaskPriority is the default priority for a swarming task.

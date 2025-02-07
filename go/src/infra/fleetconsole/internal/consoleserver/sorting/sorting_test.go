@@ -10,8 +10,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/fleetconsole/api/fleetconsolerpc"
-	"infra/fleetconsole/internal/testutils"
+	"go.chromium.org/infra2/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra2/fleetconsole/internal/testutils"
 )
 
 func TestSortDescriptor(t *testing.T) {

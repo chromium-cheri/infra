@@ -5,7 +5,7 @@
 package testutils
 
 import (
-	"infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra2/fleetconsole/api/fleetconsolerpc"
 )
 
 type DeviceBuilder struct {

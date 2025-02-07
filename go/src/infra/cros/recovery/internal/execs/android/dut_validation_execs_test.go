@@ -12,8 +12,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/recovery/internal/execs"
-	"infra/cros/recovery/tlw"
+	"go.chromium.org/infra2/cros/recovery/internal/execs"
+	"go.chromium.org/infra2/cros/recovery/tlw"
 )
 
 func TestHasDutBoardExec(t *testing.T) {

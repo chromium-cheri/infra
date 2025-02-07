@@ -17,8 +17,8 @@ import (
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
 
-	"infra/tools/dirmd"
-	dirmdpb "infra/tools/dirmd/proto"
+	"go.chromium.org/infra2/tools/dirmd"
+	dirmdpb "go.chromium.org/infra2/tools/dirmd/proto"
 )
 
 func cmdParse() *subcommands.Command {

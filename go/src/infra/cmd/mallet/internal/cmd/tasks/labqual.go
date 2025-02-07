@@ -17,13 +17,13 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/grpc/prpc"
 
-	"infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cmd/mallet/internal/site"
-	"infra/cmdsupport/cmdlib"
-	"infra/libs/fleet/buildbucket"
-	"infra/libs/skylab/common/heuristics"
-	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/appengine/crosskylabadmin/api/fleet/v1"
+	"go.chromium.org/infra2/cmd/mallet/internal/site"
+	"go.chromium.org/infra2/cmdsupport/cmdlib"
+	"go.chromium.org/infra2/libs/fleet/buildbucket"
+	"go.chromium.org/infra2/libs/skylab/common/heuristics"
+	ufsAPI "go.chromium.org/infra2/unifiedfleet/api/v1/rpc"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 var Labqual = &subcommands.Command{

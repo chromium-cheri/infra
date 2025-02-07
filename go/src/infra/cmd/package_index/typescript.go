@@ -11,7 +11,7 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 
-	kpb "infra/cmd/package_index/kythe/proto"
+	kpb "go.chromium.org/infra2/cmd/package_index/kythe/proto"
 )
 
 type tsTarget struct {

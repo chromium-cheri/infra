@@ -7,7 +7,7 @@ package sorting
 import (
 	"sort"
 
-	"infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra2/fleetconsole/api/fleetconsolerpc"
 )
 
 var _ sort.Interface = &sortImpl{}

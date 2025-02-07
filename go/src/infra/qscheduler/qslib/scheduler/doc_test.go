@@ -21,7 +21,7 @@ import (
 
 	"go.chromium.org/luci/common/data/stringset"
 
-	"infra/qscheduler/qslib/scheduler"
+	"go.chromium.org/infra2/qscheduler/qslib/scheduler"
 )
 
 func HandleAssignments([]*scheduler.Assignment) {}

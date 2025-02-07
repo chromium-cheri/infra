@@ -10,7 +10,7 @@ import (
 	"regexp"
 	"testing"
 
-	"infra/cros/servo/errors"
+	"go.chromium.org/infra2/cros/servo/errors"
 )
 
 func check(t *testing.T, err error, msg string, traceRegexp *regexp.Regexp) {

@@ -9,7 +9,7 @@ import (
 
 	"github.com/maruel/subcommands"
 
-	"infra/cros/internal/chromeosversion"
+	"go.chromium.org/infra2/cros/internal/chromeosversion"
 )
 
 func TestBumpVersionBadArgs(t *testing.T) {

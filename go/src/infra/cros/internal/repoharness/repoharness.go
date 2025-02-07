@@ -21,10 +21,10 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cros/internal/cmd"
-	"infra/cros/internal/git"
-	"infra/cros/internal/repo"
-	test_util "infra/cros/internal/testutil"
+	"go.chromium.org/infra2/cros/internal/cmd"
+	"go.chromium.org/infra2/cros/internal/git"
+	"go.chromium.org/infra2/cros/internal/repo"
+	test_util "go.chromium.org/infra2/cros/internal/testutil"
 )
 
 var (

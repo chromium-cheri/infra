@@ -11,8 +11,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	ufspb "infra/unifiedfleet/api/v1/models"
-	"infra/unifiedfleet/app/frontend/fake"
+	ufspb "go.chromium.org/infra2/unifiedfleet/api/v1/models"
+	"go.chromium.org/infra2/unifiedfleet/app/frontend/fake"
 )
 
 func TestParseATLTopology(t *testing.T) {

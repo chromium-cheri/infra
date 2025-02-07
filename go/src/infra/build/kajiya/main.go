@@ -28,10 +28,10 @@ import (
 
 	"go.chromium.org/luci/common/system/signals"
 
-	"infra/build/kajiya/actioncache"
-	"infra/build/kajiya/blobstore"
-	"infra/build/kajiya/capabilities"
-	"infra/build/kajiya/execution"
+	"go.chromium.org/infra2/build/kajiya/actioncache"
+	"go.chromium.org/infra2/build/kajiya/blobstore"
+	"go.chromium.org/infra2/build/kajiya/capabilities"
+	"go.chromium.org/infra2/build/kajiya/execution"
 )
 
 var (

@@ -14,7 +14,7 @@ import (
 	"go.chromium.org/luci/common/data/text/sequence"
 	"go.chromium.org/luci/common/errors"
 
-	"infra/experimental/crderiveinputs/inputpb"
+	"go.chromium.org/infra2/experimental/crderiveinputs/inputpb"
 )
 
 type ClangUpdate struct{}

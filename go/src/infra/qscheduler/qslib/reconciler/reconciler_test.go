@@ -26,7 +26,7 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	. "go.chromium.org/luci/common/testing/truth/convey/facade"
 
-	"infra/qscheduler/qslib/scheduler"
+	"go.chromium.org/infra2/qscheduler/qslib/scheduler"
 )
 
 func assertAssignments(t *testing.T, description string,

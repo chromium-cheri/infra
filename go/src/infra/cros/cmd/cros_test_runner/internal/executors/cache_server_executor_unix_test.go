@@ -17,8 +17,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/cmd/common_lib/interfaces"
-	"infra/cros/cmd/cros_test_runner/internal/commands"
+	"go.chromium.org/infra2/cros/cmd/common_lib/interfaces"
+	"go.chromium.org/infra2/cros/cmd/cros_test_runner/internal/commands"
 )
 
 // This test triggers `hostname -I` that is only available on Linux, not macOS.

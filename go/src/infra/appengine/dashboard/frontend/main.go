@@ -24,7 +24,7 @@ import (
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/templates"
 
-	dashpb "infra/appengine/dashboard/api/dashboard"
+	dashpb "go.chromium.org/infra2/appengine/dashboard/api/dashboard"
 )
 
 const authGroup = "chopsdash-access"

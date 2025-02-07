@@ -21,11 +21,11 @@ import (
 	lucierr "go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
-	"infra/device_manager/internal/external"
-	"infra/device_manager/internal/model"
-	"infra/libs/fleet/device"
-	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/device_manager/internal/external"
+	"go.chromium.org/infra2/device_manager/internal/model"
+	"go.chromium.org/infra2/libs/fleet/device"
+	ufsAPI "go.chromium.org/infra2/unifiedfleet/api/v1/rpc"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // ExpirerOpts struct holds configuration options for the Expirer service

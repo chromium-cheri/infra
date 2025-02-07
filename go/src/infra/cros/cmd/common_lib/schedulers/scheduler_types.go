@@ -4,7 +4,7 @@
 
 package schedulers
 
-import "infra/cros/cmd/common_lib/interfaces"
+import "go.chromium.org/infra2/cros/cmd/common_lib/interfaces"
 
 // All supported scheduler types.
 const (

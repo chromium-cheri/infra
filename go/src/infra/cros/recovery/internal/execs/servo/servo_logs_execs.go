@@ -19,9 +19,9 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cros/recovery/internal/components"
-	"infra/cros/recovery/internal/execs"
-	"infra/cros/recovery/logger"
+	"go.chromium.org/infra2/cros/recovery/internal/components"
+	"go.chromium.org/infra2/cros/recovery/internal/execs"
+	"go.chromium.org/infra2/cros/recovery/logger"
 )
 
 // Permissions is the default file permissions for log files.

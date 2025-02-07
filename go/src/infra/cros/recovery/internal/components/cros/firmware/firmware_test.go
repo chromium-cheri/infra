@@ -18,8 +18,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cros/recovery/internal/components/mocks"
-	"infra/cros/recovery/logger"
+	"go.chromium.org/infra2/cros/recovery/internal/components/mocks"
+	"go.chromium.org/infra2/cros/recovery/logger"
 )
 
 func getBaseTestRequest(installThroughServo bool) *InstallFirmwareImageRequest {

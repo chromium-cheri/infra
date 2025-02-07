@@ -24,8 +24,8 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/lucictx"
 
-	"infra/cros/cmd/phosphorus/internal/profile"
-	"infra/libs/skylab/gs"
+	"go.chromium.org/infra2/cros/cmd/phosphorus/internal/profile"
+	"go.chromium.org/infra2/libs/skylab/gs"
 )
 
 // UploadToGS subcommand: Upload selected directory to Google Storage.

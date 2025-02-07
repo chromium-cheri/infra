@@ -14,8 +14,8 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 
-	"infra/fleetconsole/internal/devicemanagerclient"
-	"infra/fleetconsole/internal/site"
+	"go.chromium.org/infra2/fleetconsole/internal/devicemanagerclient"
+	"go.chromium.org/infra2/fleetconsole/internal/site"
 )
 
 var ListDevicesCommand *subcommands.Command = &subcommands.Command{

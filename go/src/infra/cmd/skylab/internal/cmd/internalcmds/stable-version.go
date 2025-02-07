@@ -16,9 +16,9 @@ import (
 
 	"go.chromium.org/luci/auth/client/authcli"
 
-	skycmdlib "infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
-	"infra/cmdsupport/cmdlib"
+	skycmdlib "go.chromium.org/infra2/cmd/skylab/internal/cmd/cmdlib"
+	"go.chromium.org/infra2/cmd/skylab/internal/site"
+	"go.chromium.org/infra2/cmdsupport/cmdlib"
 )
 
 // DutStableVersion subcommand: Stable versions for DUT.

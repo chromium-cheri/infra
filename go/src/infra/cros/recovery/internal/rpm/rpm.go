@@ -19,9 +19,9 @@ import (
 	xmlrpc_value "go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cros/internal/env"
-	"infra/cros/recovery/internal/localtlw/xmlrpc"
-	"infra/cros/recovery/internal/log"
+	"go.chromium.org/infra2/cros/internal/env"
+	"go.chromium.org/infra2/cros/recovery/internal/localtlw/xmlrpc"
+	"go.chromium.org/infra2/cros/recovery/internal/log"
 )
 
 const (

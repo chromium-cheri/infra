@@ -13,7 +13,7 @@ import (
 
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
 
-	"infra/libs/skylab/inventory"
+	"go.chromium.org/infra2/libs/skylab/inventory"
 )
 
 func init() {

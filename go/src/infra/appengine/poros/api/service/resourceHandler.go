@@ -16,8 +16,8 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 
-	. "infra/appengine/poros/api/entities"
-	proto "infra/appengine/poros/api/proto"
+	. "go.chromium.org/infra2/appengine/poros/api/entities"
+	proto "go.chromium.org/infra2/appengine/poros/api/proto"
 )
 
 type ResourceHandler struct {

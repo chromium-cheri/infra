@@ -21,13 +21,13 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/grpc/prpc"
 
-	"infra/cmd/shivas/site"
-	"infra/cmd/shivas/utils"
-	"infra/cmdsupport/cmdlib"
-	"infra/libs/sheet"
-	ufspb "infra/unifiedfleet/api/v1/models"
-	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/cmd/shivas/site"
+	"go.chromium.org/infra2/cmd/shivas/utils"
+	"go.chromium.org/infra2/cmdsupport/cmdlib"
+	"go.chromium.org/infra2/libs/sheet"
+	ufspb "go.chromium.org/infra2/unifiedfleet/api/v1/models"
+	ufsAPI "go.chromium.org/infra2/unifiedfleet/api/v1/rpc"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // ImportOSNicsCmd contains audit-duts command specification

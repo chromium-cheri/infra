@@ -9,8 +9,8 @@ import (
 
 	"go.chromium.org/luci/common/cli"
 
-	"infra/cmdsupport/cmdlib"
-	commonSetup "infra/cros/satlab/common/setup"
+	"go.chromium.org/infra2/cmdsupport/cmdlib"
+	commonSetup "go.chromium.org/infra2/cros/satlab/common/setup"
 )
 
 var SetupCmd = &subcommands.Command{

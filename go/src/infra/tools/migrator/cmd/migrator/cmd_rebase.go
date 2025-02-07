@@ -9,7 +9,7 @@ import (
 
 	"github.com/maruel/subcommands"
 
-	"infra/tools/migrator/internal/plugsupport"
+	"go.chromium.org/infra2/tools/migrator/internal/plugsupport"
 )
 
 func cmdRebase(opts cmdBaseOptions) *subcommands.Command {

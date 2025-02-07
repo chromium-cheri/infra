@@ -17,13 +17,13 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	fakegerrit "infra/chromium/bootstrapper/clients/fakes/gerrit"
-	fakegitiles "infra/chromium/bootstrapper/clients/fakes/gitiles"
-	"infra/chromium/bootstrapper/clients/gclient"
-	"infra/chromium/bootstrapper/clients/gerrit"
-	"infra/chromium/bootstrapper/clients/gitiles"
-	"infra/chromium/bootstrapper/clients/gob"
-	"infra/chromium/util"
+	fakegerrit "go.chromium.org/infra2/chromium/bootstrapper/clients/fakes/gerrit"
+	fakegitiles "go.chromium.org/infra2/chromium/bootstrapper/clients/fakes/gitiles"
+	"go.chromium.org/infra2/chromium/bootstrapper/clients/gclient"
+	"go.chromium.org/infra2/chromium/bootstrapper/clients/gerrit"
+	"go.chromium.org/infra2/chromium/bootstrapper/clients/gitiles"
+	"go.chromium.org/infra2/chromium/bootstrapper/clients/gob"
+	"go.chromium.org/infra2/chromium/util"
 )
 
 func TestGetBootstrapConfig(t *testing.T) {
@@ -80,7 +80,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 				},
 				"ref": "refs/heads/top-level"
 			},
-			"properties_file": "infra/config/fake-bucket/fake-builder/properties.json"
+			"properties_file": "go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json"
 		}`)
 		setBootstrapExeProperties(build, `{
 			"exe": {
@@ -139,7 +139,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 				topLevelGitiles.Refs["refs/heads/top-level"] = "top-level-top-level-head"
 				topLevelGitiles.Revisions["top-level-top-level-head"] = &fakegitiles.Revision{
 					Files: map[string]*fakegitiles.PathObject{
-						"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(""),
+						"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(""),
 					},
 				}
 
@@ -167,7 +167,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 				topLevelGitiles.Refs["top-level-some-branch-head"] = "top-level-some-branch-head-revision"
 				topLevelGitiles.Revisions["top-level-some-branch-head-revision"] = &fakegitiles.Revision{
 					Files: map[string]*fakegitiles.PathObject{
-						"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File("{}"),
+						"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File("{}"),
 					},
 				}
 				topLevelGitiles.Revisions["cl-revision"] = &fakegitiles.Revision{
@@ -200,7 +200,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 				topLevelGitiles.Refs["top-level-some-branch-head"] = "top-level-some-branch-head-revision"
 				topLevelGitiles.Revisions["top-level-some-branch-head-revision"] = &fakegitiles.Revision{
 					Files: map[string]*fakegitiles.PathObject{
-						"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+						"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 							"test_property": "foo"
 						}`),
 					},
@@ -208,14 +208,14 @@ func TestGetBootstrapConfig(t *testing.T) {
 				topLevelGitiles.Revisions["cl-revision"] = &fakegitiles.Revision{
 					Parent: "cl-base",
 					Files: map[string]*fakegitiles.PathObject{
-						"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+						"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 							"test_property": "bar"
 						}`),
 					},
 				}
 				topLevelGitiles.Revisions["cl-base"] = &fakegitiles.Revision{
 					Files: map[string]*fakegitiles.PathObject{
-						"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File("{}"),
+						"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File("{}"),
 					},
 				}
 				input := getInput(build)
@@ -235,7 +235,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 				topLevelGitiles.Refs["refs/heads/top-level"] = "top-level-top-level-head"
 				topLevelGitiles.Revisions["top-level-top-level-head"] = &fakegitiles.Revision{
 					Files: map[string]*fakegitiles.PathObject{
-						"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{}`),
+						"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{}`),
 					},
 				}
 				setBootstrapPropertiesProperties(build, `{
@@ -246,7 +246,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 						},
 						"ref": "refs/heads/top-level"
 					},
-					"properties_file": "infra/config/fake-bucket/fake-builder/properties.json"
+					"properties_file": "go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json"
 				}`)
 				build.Input.Properties.Fields["test_property"] = structpb.NewStringValue("foo")
 				build.Infra = &buildbucketpb.BuildInfra{
@@ -278,7 +278,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 				topLevelGitiles.Refs["refs/heads/top-level"] = "top-level-top-level-head"
 				topLevelGitiles.Revisions["top-level-top-level-head"] = &fakegitiles.Revision{
 					Files: map[string]*fakegitiles.PathObject{
-						"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{}`),
+						"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{}`),
 					},
 				}
 				setBootstrapPropertiesProperties(build, `{
@@ -289,7 +289,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 						},
 						"ref": "refs/heads/top-level"
 					},
-					"properties_file": "infra/config/fake-bucket/fake-builder/properties.json"
+					"properties_file": "go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json"
 				}`)
 				inputOpts := InputOptions{Polymorphic: true}
 				input, err := inputOpts.NewInput(build)
@@ -325,7 +325,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 						},
 						"ref": "refs/heads/top-level"
 					},
-					"properties_file": "infra/config/fake-bucket/fake-builder/properties.json"
+					"properties_file": "go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json"
 				}`)
 
 				t.Run("returns config with properties from top level ref when no commit or change for project", func(t *ftt.Test) {
@@ -335,7 +335,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 					}
 					topLevelGitiles.Revisions["config-changed-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "config-changed-value"
 							}`),
 						},
@@ -364,7 +364,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 							Ref:     "refs/heads/top-level",
 							Id:      "config-changed-revision",
 						},
-						Path: "infra/config/fake-bucket/fake-builder/properties.json",
+						Path: "go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json",
 					}))
 				})
 
@@ -377,7 +377,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 					topLevelGitiles.Refs["refs/heads/some-branch"] = "top-level-some-branch-head"
 					topLevelGitiles.Revisions["top-level-some-branch-head"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "some-branch-head-value"
 							}`),
 						},
@@ -410,7 +410,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 					}
 					topLevelGitiles.Revisions["some-branch-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "some-branch-revision-value"
 							}`),
 						},
@@ -452,7 +452,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 					topLevelGitiles.Refs["refs/heads/some-branch"] = "top-level-some-branch-head"
 					topLevelGitiles.Revisions["top-level-some-branch-head"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "some-branch-head-value",
 								"test_property2": "some-branch-head-value2",
 								"test_property3": "some-branch-head-value3",
@@ -463,7 +463,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 					}
 					topLevelGitiles.Revisions["cl-base"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "some-branch-head-value",
 								"test_property2": "some-branch-head-value2",
 								"test_property3": "some-branch-head-value3",
@@ -475,7 +475,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 					topLevelGitiles.Revisions["cl-revision"] = &fakegitiles.Revision{
 						Parent: "cl-base",
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "some-branch-head-new-value",
 								"test_property2": "some-branch-head-value2",
 								"test_property3": "some-branch-head-value3",
@@ -532,7 +532,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 						},
 						"config_repo_path": "config/repo/path"
 					},
-					"properties_file": "infra/config/fake-bucket/fake-builder/properties.json"
+					"properties_file": "go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json"
 				}`)
 
 				t.Run("returns config with properties from ref pinned by top level ref when no commit or change for either project", func(t *ftt.Test) {
@@ -547,7 +547,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 					dependencyGitiles.Refs["refs/heads/dependency"] = "dependency-dependency-head"
 					dependencyGitiles.Revisions["dependency-dependency-head"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "dependency-head-value"
 							}`),
 						},
@@ -588,7 +588,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 					}
 					dependencyGitiles.Revisions["dependency-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "dependency-revision-value"
 							}`),
 						},
@@ -626,7 +626,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 					dependencyGitiles.Refs["refs/heads/some-branch"] = "dependency-some-branch-head"
 					dependencyGitiles.Revisions["dependency-some-branch-head"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "some-branch-head-value"
 							}`),
 						},
@@ -659,7 +659,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 					}
 					dependencyGitiles.Revisions["dependency-some-branch-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "some-branch-revision-value"
 							}`),
 						},
@@ -699,7 +699,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 					}
 					dependencyGitiles.Revisions["dependency-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "dependency-revision-value"
 							}`),
 						},
@@ -744,7 +744,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 					}
 					dependencyGitiles.Revisions["dependency-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "dependency-revision-value"
 							}`),
 						},
@@ -791,7 +791,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 					dependencyGitiles.Refs["refs/heads/some-branch"] = "dependency-some-branch-head"
 					dependencyGitiles.Revisions["dependency-some-branch-head"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "some-branch-head-value",
 								"test_property2": "some-branch-head-value2",
 								"test_property3": "some-branch-head-value3",
@@ -802,7 +802,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 					}
 					dependencyGitiles.Revisions["cl-base"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "some-branch-head-value",
 								"test_property2": "some-branch-head-value2",
 								"test_property3": "some-branch-head-value3",
@@ -814,7 +814,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 					dependencyGitiles.Revisions["cl-revision"] = &fakegitiles.Revision{
 						Parent: "cl-base",
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "some-branch-head-new-value",
 								"test_property2": "some-branch-head-value2",
 								"test_property3": "some-branch-head-value3",
@@ -897,14 +897,14 @@ func TestGetBootstrapConfig(t *testing.T) {
 					}
 					dependencyGitiles.Revisions["old-dependency-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "old-dependency-revision-value"
 							}`),
 						},
 					}
 					dependencyGitiles.Revisions["new-dependency-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "new-dependency-revision-value"
 							}`),
 						},
@@ -988,14 +988,14 @@ func TestGetBootstrapConfig(t *testing.T) {
 					}
 					dependencyGitiles.Revisions["old-dependency-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "dependency-value"
 							}`),
 						},
 					}
 					dependencyGitiles.Revisions["new-dependency-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "dependency-value"
 							}`),
 						},
@@ -1069,7 +1069,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 						},
 						"config_repo_submodule_path": "submodule/path"
 					},
-					"properties_file": "infra/config/fake-bucket/fake-builder/properties.json"
+					"properties_file": "go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json"
 				}`)
 
 				t.Run("returns config with properties from revision pinned by top level ref when no commit or change for either project", func(t *ftt.Test) {
@@ -1081,7 +1081,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 					}
 					dependencyGitiles.Revisions["dependency-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "dependency-revision-value"
 							}`),
 						},
@@ -1119,7 +1119,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 					dependencyGitiles.Refs["refs/heads/some-branch"] = "dependency-some-branch-head"
 					dependencyGitiles.Revisions["dependency-some-branch-head"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "some-branch-head-value"
 							}`),
 						},
@@ -1152,7 +1152,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 					}
 					dependencyGitiles.Revisions["dependency-some-branch-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "some-branch-revision-value"
 							}`),
 						},
@@ -1190,7 +1190,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 					}
 					dependencyGitiles.Revisions["dependency-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "dependency-revision-value"
 							}`),
 						},
@@ -1233,7 +1233,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 					}
 					dependencyGitiles.Revisions["dependency-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "dependency-revision-value"
 							}`),
 						},
@@ -1280,7 +1280,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 					dependencyGitiles.Refs["refs/heads/some-branch"] = "dependency-some-branch-head"
 					dependencyGitiles.Revisions["dependency-some-branch-head"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "some-branch-head-value",
 								"test_property2": "some-branch-head-value2",
 								"test_property3": "some-branch-head-value3",
@@ -1291,7 +1291,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 					}
 					dependencyGitiles.Revisions["cl-base"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "some-branch-head-value",
 								"test_property2": "some-branch-head-value2",
 								"test_property3": "some-branch-head-value3",
@@ -1303,7 +1303,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 					dependencyGitiles.Revisions["cl-revision"] = &fakegitiles.Revision{
 						Parent: "cl-base",
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "some-branch-head-new-value",
 								"test_property2": "some-branch-head-value2",
 								"test_property3": "some-branch-head-value3",
@@ -1377,14 +1377,14 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 					}
 					dependencyGitiles.Revisions["old-dependency-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "old-dependency-revision-value"
 							}`),
 						},
 					}
 					dependencyGitiles.Revisions["new-dependency-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "new-dependency-revision-value"
 							}`),
 						},
@@ -1450,14 +1450,14 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 					}
 					dependencyGitiles.Revisions["old-dependency-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "dependency-value"
 							}`),
 						},
 					}
 					dependencyGitiles.Revisions["new-dependency-revision"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "dependency-value"
 							}`),
 						},
@@ -1522,18 +1522,18 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 						},
 						"ref": "refs/heads/top-level"
 					},
-					"properties_file": "infra/config/fake-bucket/fake-builder/properties.json",
-					"shadow_properties_file": "infra/config/fake-bucket/fake-builder/shadow-properties.json"
+					"properties_file": "go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json",
+					"shadow_properties_file": "go.chromium.org/infra2/config/fake-bucket/fake-builder/shadow-properties.json"
 				}`)
 
 				t.Run("returns properties without shadow properties if not a shadow build", func(t *ftt.Test) {
 					topLevelGitiles.Refs["refs/heads/top-level"] = "top-level-top-level-head"
 					topLevelGitiles.Revisions["top-level-top-level-head"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "non-shadow-value"
 							}`),
-							"infra/config/fake-bucket/fake-builder/shadow-properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/shadow-properties.json": fakegitiles.File(`{
 								"test_property": "shadow-value"
 							}`),
 						},
@@ -1554,10 +1554,10 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 					topLevelGitiles.Refs["refs/heads/top-level"] = "top-level-top-level-head"
 					topLevelGitiles.Revisions["top-level-top-level-head"] = &fakegitiles.Revision{
 						Files: map[string]*fakegitiles.PathObject{
-							"infra/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/properties.json": fakegitiles.File(`{
 								"test_property": "non-shadow-value"
 							}`),
-							"infra/config/fake-bucket/fake-builder/shadow-properties.json": fakegitiles.File(`{
+							"go.chromium.org/infra2/config/fake-bucket/fake-builder/shadow-properties.json": fakegitiles.File(`{
 								"test_property": "shadow-value"
 							}`),
 						},

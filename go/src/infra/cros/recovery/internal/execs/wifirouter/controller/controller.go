@@ -12,11 +12,11 @@ import (
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cros/recovery/internal/components"
-	"infra/cros/recovery/internal/execs/wifirouter/ssh"
-	"infra/cros/recovery/internal/log"
-	"infra/cros/recovery/scopes"
-	"infra/cros/recovery/tlw"
+	"go.chromium.org/infra2/cros/recovery/internal/components"
+	"go.chromium.org/infra2/cros/recovery/internal/execs/wifirouter/ssh"
+	"go.chromium.org/infra2/cros/recovery/internal/log"
+	"go.chromium.org/infra2/cros/recovery/scopes"
+	"go.chromium.org/infra2/cros/recovery/tlw"
 )
 
 // IdentifyRouterDeviceType probes the router host over ssh to determine its

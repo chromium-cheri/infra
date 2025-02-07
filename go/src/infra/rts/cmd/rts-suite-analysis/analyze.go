@@ -18,8 +18,8 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/logging"
 
-	"infra/rts"
-	"infra/rts/presubmit/eval"
+	"go.chromium.org/infra2/rts"
+	"go.chromium.org/infra2/rts/presubmit/eval"
 )
 
 type analyzeCommandRun struct {

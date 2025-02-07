@@ -18,12 +18,12 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 
-	"infra/cmd/shivas/site"
-	"infra/cmd/shivas/utils"
-	"infra/libs/fleet/device"
-	"infra/libs/skylab/buildbucket"
-	"infra/libs/skylab/common/heuristics"
-	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+	"go.chromium.org/infra2/cmd/shivas/site"
+	"go.chromium.org/infra2/cmd/shivas/utils"
+	"go.chromium.org/infra2/libs/fleet/device"
+	"go.chromium.org/infra2/libs/skylab/buildbucket"
+	"go.chromium.org/infra2/libs/skylab/common/heuristics"
+	ufsAPI "go.chromium.org/infra2/unifiedfleet/api/v1/rpc"
 )
 
 type auditRun struct {

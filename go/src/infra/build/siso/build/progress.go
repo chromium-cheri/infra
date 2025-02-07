@@ -14,9 +14,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"infra/build/siso/execute"
-	"infra/build/siso/o11y/resultstore"
-	"infra/build/siso/ui"
+	"go.chromium.org/infra2/build/siso/execute"
+	"go.chromium.org/infra2/build/siso/o11y/resultstore"
+	"go.chromium.org/infra2/build/siso/ui"
 )
 
 type progress struct {

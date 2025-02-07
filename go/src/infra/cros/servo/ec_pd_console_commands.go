@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"infra/cros/servo/errors"
-	"infra/cros/servo/testing"
+	"go.chromium.org/infra2/cros/servo/errors"
+	"go.chromium.org/infra2/cros/servo/testing"
 )
 
 const (

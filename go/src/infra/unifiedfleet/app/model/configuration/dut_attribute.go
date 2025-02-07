@@ -18,7 +18,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 
-	ufsds "infra/unifiedfleet/app/model/datastore"
+	ufsds "go.chromium.org/infra2/unifiedfleet/app/model/datastore"
 )
 
 // DutAttributeKind is the datastore entity kind DutAttribute.

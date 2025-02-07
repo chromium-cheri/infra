@@ -21,10 +21,10 @@ import (
 
 	cryptossh "golang.org/x/crypto/ssh"
 
-	"infra/cros/servo/logging"
-	"infra/cros/servo/ssh"
-	"infra/cros/servo/sshtest"
-	"infra/cros/servo/testutil"
+	"go.chromium.org/infra2/cros/servo/logging"
+	"go.chromium.org/infra2/cros/servo/ssh"
+	"go.chromium.org/infra2/cros/servo/sshtest"
+	"go.chromium.org/infra2/cros/servo/testutil"
 )
 
 func TestRunCtx(t *testing.T) {

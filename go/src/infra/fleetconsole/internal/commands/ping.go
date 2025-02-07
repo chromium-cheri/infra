@@ -13,8 +13,8 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 
-	"infra/fleetconsole/api/fleetconsolerpc"
-	"infra/fleetconsole/internal/site"
+	"go.chromium.org/infra2/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra2/fleetconsole/internal/site"
 )
 
 // PingCommand pings the service.

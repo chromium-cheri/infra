@@ -23,9 +23,9 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
 
-	"infra/appengine/arquebus/app/backend"
-	"infra/appengine/arquebus/app/config"
-	"infra/appengine/arquebus/app/util"
+	"go.chromium.org/infra2/appengine/arquebus/app/backend"
+	"go.chromium.org/infra2/appengine/arquebus/app/config"
+	"go.chromium.org/infra2/appengine/arquebus/app/util"
 )
 
 // http500res sets status to 500 and puts a given error message in response.

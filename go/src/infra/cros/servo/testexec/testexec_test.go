@@ -16,9 +16,9 @@ import (
 
 	"github.com/shirou/gopsutil/v3/process"
 
-	"infra/cros/servo/errors"
-	tastexec "infra/cros/servo/exec"
-	"infra/cros/servo/testing"
+	"go.chromium.org/infra2/cros/servo/errors"
+	tastexec "go.chromium.org/infra2/cros/servo/exec"
+	"go.chromium.org/infra2/cros/servo/testing"
 )
 
 func TestKillAll(t *gotesting.T) {

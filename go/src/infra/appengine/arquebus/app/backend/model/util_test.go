@@ -25,8 +25,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
 
-	"infra/appengine/arquebus/app/config"
-	"infra/appengine/arquebus/app/util"
+	"go.chromium.org/infra2/appengine/arquebus/app/config"
+	"go.chromium.org/infra2/appengine/arquebus/app/util"
 )
 
 // updateAndGetAllAssigners stores Assigners entities based on given configs,

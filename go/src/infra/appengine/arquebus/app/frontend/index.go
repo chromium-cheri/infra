@@ -21,8 +21,8 @@ import (
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
 
-	"infra/appengine/arquebus/app/backend"
-	"infra/appengine/arquebus/app/util"
+	"go.chromium.org/infra2/appengine/arquebus/app/backend"
+	"go.chromium.org/infra2/appengine/arquebus/app/util"
 )
 
 func indexPage(c *router.Context) {

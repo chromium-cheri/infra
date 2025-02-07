@@ -13,10 +13,10 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
-	"infra/build/siso/build"
-	"infra/build/siso/build/buildconfig"
-	"infra/build/siso/hashfs"
-	"infra/build/siso/toolsupport/ninjautil"
+	"go.chromium.org/infra2/build/siso/build"
+	"go.chromium.org/infra2/build/siso/build/buildconfig"
+	"go.chromium.org/infra2/build/siso/hashfs"
+	"go.chromium.org/infra2/build/siso/toolsupport/ninjautil"
 )
 
 func TestTargets(t *testing.T) {

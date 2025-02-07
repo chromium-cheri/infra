@@ -5,9 +5,9 @@
 package dut
 
 import (
-	"infra/cmd/shivas/cmdhelp"
-	"infra/cmd/shivas/utils"
-	"infra/cros/satlab/common/site"
+	"go.chromium.org/infra2/cmd/shivas/cmdhelp"
+	"go.chromium.org/infra2/cmd/shivas/utils"
+	"go.chromium.org/infra2/cros/satlab/common/site"
 )
 
 // Register flags inherited from shivas in place in the add DUT command.

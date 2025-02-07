@@ -14,8 +14,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
 
-	ufspb "infra/unifiedfleet/api/v1/models"
-	. "infra/unifiedfleet/app/model/datastore"
+	ufspb "go.chromium.org/infra2/unifiedfleet/api/v1/models"
+	. "go.chromium.org/infra2/unifiedfleet/app/model/datastore"
 )
 
 func TestCreateSwitch(t *testing.T) {

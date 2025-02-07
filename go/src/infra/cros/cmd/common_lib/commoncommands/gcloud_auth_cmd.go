@@ -11,9 +11,9 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
-	"infra/cros/cmd/common_lib/interfaces"
-	"infra/cros/cmd/cros_test_runner/data"
-	ctpv2_data "infra/cros/cmd/ctpv2/data"
+	"go.chromium.org/infra2/cros/cmd/common_lib/interfaces"
+	"go.chromium.org/infra2/cros/cmd/cros_test_runner/data"
+	ctpv2_data "go.chromium.org/infra2/cros/cmd/ctpv2/data"
 )
 
 // GcloudAuthCmd represents gcloud auth cmd.

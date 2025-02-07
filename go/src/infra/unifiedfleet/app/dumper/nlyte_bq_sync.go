@@ -18,9 +18,9 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 
-	ufspb "infra/unifiedfleet/api/v1/models"
-	"infra/unifiedfleet/app/controller"
-	"infra/unifiedfleet/app/util"
+	ufspb "go.chromium.org/infra2/unifiedfleet/api/v1/models"
+	"go.chromium.org/infra2/unifiedfleet/app/controller"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 const (

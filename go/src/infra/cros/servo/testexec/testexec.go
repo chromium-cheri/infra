@@ -45,10 +45,10 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"infra/cros/servo/errors"
-	tastexec "infra/cros/servo/exec"
-	"infra/cros/servo/shutil"
-	"infra/cros/servo/testing"
+	"go.chromium.org/infra2/cros/servo/errors"
+	tastexec "go.chromium.org/infra2/cros/servo/exec"
+	"go.chromium.org/infra2/cros/servo/shutil"
+	"go.chromium.org/infra2/cros/servo/testing"
 )
 
 // Cmd represents an external command being prepared or run.

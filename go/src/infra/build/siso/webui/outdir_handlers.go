@@ -20,8 +20,8 @@ import (
 	"sync"
 	"time"
 
-	"infra/build/siso/build"
-	"infra/build/siso/toolsupport/ninjautil"
+	"go.chromium.org/infra2/build/siso/build"
+	"go.chromium.org/infra2/build/siso/toolsupport/ninjautil"
 )
 
 const (

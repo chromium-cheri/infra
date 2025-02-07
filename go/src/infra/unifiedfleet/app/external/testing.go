@@ -7,10 +7,10 @@ package external
 import (
 	"context"
 
-	"infra/cros/hwid"
-	"infra/libs/git"
-	"infra/libs/sheet"
-	"infra/unifiedfleet/app/frontend/fake"
+	"go.chromium.org/infra2/cros/hwid"
+	"go.chromium.org/infra2/libs/git"
+	"go.chromium.org/infra2/libs/sheet"
+	"go.chromium.org/infra2/unifiedfleet/app/frontend/fake"
 )
 
 // WithTestingContext allows for mocked external interface.

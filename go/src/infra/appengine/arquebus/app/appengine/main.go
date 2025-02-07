@@ -24,10 +24,10 @@ import (
 	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/server/router"
 
-	"infra/appengine/arquebus/app/backend"
-	"infra/appengine/arquebus/app/config"
-	"infra/appengine/arquebus/app/cron"
-	"infra/appengine/arquebus/app/frontend"
+	"go.chromium.org/infra2/appengine/arquebus/app/backend"
+	"go.chromium.org/infra2/appengine/arquebus/app/config"
+	"go.chromium.org/infra2/appengine/arquebus/app/cron"
+	"go.chromium.org/infra2/appengine/arquebus/app/frontend"
 )
 
 func main() {

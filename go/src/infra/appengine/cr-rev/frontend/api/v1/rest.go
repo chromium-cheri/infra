@@ -24,7 +24,7 @@ var crCPOldReferences = map[string]map[string]int{
 	"chromium": {
 		"chromium/src": 913133,
 		"v8/v8":        76350,
-		"infra/infra":  42976,
+		"go.chromium.org/infra2/infra":  42976,
 	},
 	"webrtc": {
 		"src": 34825,

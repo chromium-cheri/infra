@@ -5,7 +5,7 @@
 package commands
 
 import (
-	"infra/cros/cmd/common_lib/interfaces"
+	"go.chromium.org/infra2/cros/cmd/common_lib/interfaces"
 )
 
 // InvServiceStartCmd represents inventory service start cmd.

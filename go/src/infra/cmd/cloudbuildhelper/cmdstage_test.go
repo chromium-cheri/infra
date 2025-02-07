@@ -16,8 +16,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/cmd/cloudbuildhelper/fileset"
-	"infra/cmd/cloudbuildhelper/manifest"
+	"go.chromium.org/infra2/cmd/cloudbuildhelper/fileset"
+	"go.chromium.org/infra2/cmd/cloudbuildhelper/manifest"
 )
 
 const testPinsYAML = `

@@ -18,7 +18,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cros/internal/shared"
+	"go.chromium.org/infra2/cros/internal/shared"
 )
 
 const (

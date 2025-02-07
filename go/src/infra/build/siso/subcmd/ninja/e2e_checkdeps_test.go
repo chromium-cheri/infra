@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"infra/build/siso/build"
-	"infra/build/siso/hashfs"
+	"go.chromium.org/infra2/build/siso/build"
+	"go.chromium.org/infra2/build/siso/hashfs"
 )
 
 func TestBuild_CheckDeps(t *testing.T) {

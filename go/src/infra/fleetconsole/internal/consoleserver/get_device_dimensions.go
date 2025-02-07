@@ -13,9 +13,9 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/grpcutil"
 
-	"infra/fleetconsole/api/fleetconsolerpc"
-	"infra/fleetconsole/internal/consoleserver/dimensions"
-	"infra/fleetconsole/internal/devicemanagerclient"
+	"go.chromium.org/infra2/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra2/fleetconsole/internal/consoleserver/dimensions"
+	"go.chromium.org/infra2/fleetconsole/internal/devicemanagerclient"
 )
 
 // GetDeviceDimensions returns dimensions of all devices

@@ -7,7 +7,7 @@ package consoleserver
 import (
 	"context"
 
-	"infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra2/fleetconsole/api/fleetconsolerpc"
 )
 
 func (frontend *FleetConsoleFrontend) CountDevices(ctx context.Context, req *fleetconsolerpc.CountDevicesRequest) (*fleetconsolerpc.CountDevicesResponse, error) {

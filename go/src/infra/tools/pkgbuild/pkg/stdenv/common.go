@@ -47,7 +47,7 @@ var (
 		Ensure: ensure.File{
 			PackagesBySubdir: map[string]ensure.PackageSlice{
 				"": {
-					{PackageTemplate: "infra/3pp/tools/git/${platform}", UnresolvedVersion: cipdVersionGit},
+					{PackageTemplate: "go.chromium.org/infra2/3pp/tools/git/${platform}", UnresolvedVersion: cipdVersionGit},
 				},
 			},
 		},
@@ -58,7 +58,7 @@ var (
 		Ensure: ensure.File{
 			PackagesBySubdir: map[string]ensure.PackageSlice{
 				"": {
-					{PackageTemplate: "infra/3pp/tools/cpython3/${platform}", UnresolvedVersion: cipdVersionCPython},
+					{PackageTemplate: "go.chromium.org/infra2/3pp/tools/cpython3/${platform}", UnresolvedVersion: cipdVersionCPython},
 				},
 			},
 		},
@@ -72,8 +72,8 @@ var (
 		Ensure: ensure.File{
 			PackagesBySubdir: map[string]ensure.PackageSlice{
 				"": {
-					{PackageTemplate: "infra/tools/luci/vpython3/${platform}", UnresolvedVersion: "latest"},
-					{PackageTemplate: "infra/tools/cipd/${platform}", UnresolvedVersion: "latest"},
+					{PackageTemplate: "go.chromium.org/infra2/tools/luci/vpython3/${platform}", UnresolvedVersion: "latest"},
+					{PackageTemplate: "go.chromium.org/infra2/tools/cipd/${platform}", UnresolvedVersion: "latest"},
 				},
 			},
 		},

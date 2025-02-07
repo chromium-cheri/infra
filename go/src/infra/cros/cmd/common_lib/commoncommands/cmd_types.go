@@ -6,7 +6,7 @@
 package commoncommands
 
 import (
-	"infra/cros/cmd/common_lib/interfaces"
+	"go.chromium.org/infra2/cros/cmd/common_lib/interfaces"
 )
 
 // All supported common command types.

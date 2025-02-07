@@ -44,8 +44,8 @@ import (
 	"go.chromium.org/luci/server/auth/signing"
 	"go.chromium.org/luci/server/router"
 
-	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/appengine/crosskylabadmin/internal/app/config"
+	fleet "go.chromium.org/infra2/appengine/crosskylabadmin/api/fleet/v1"
+	"go.chromium.org/infra2/appengine/crosskylabadmin/internal/app/config"
 )
 
 // SupportedClientMajorVersionNumber indicates the minimum major client version

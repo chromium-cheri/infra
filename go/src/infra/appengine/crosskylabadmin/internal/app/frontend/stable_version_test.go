@@ -14,10 +14,10 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
 
-	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	dssv "infra/appengine/crosskylabadmin/internal/app/frontend/datastore/stableversion"
-	"infra/appengine/crosskylabadmin/internal/app/frontend/datastore/stableversion/satlab"
-	"infra/libs/skylab/inventory"
+	fleet "go.chromium.org/infra2/appengine/crosskylabadmin/api/fleet/v1"
+	dssv "go.chromium.org/infra2/appengine/crosskylabadmin/internal/app/frontend/datastore/stableversion"
+	"go.chromium.org/infra2/appengine/crosskylabadmin/internal/app/frontend/datastore/stableversion/satlab"
+	"go.chromium.org/infra2/libs/skylab/inventory"
 )
 
 const (

@@ -30,8 +30,8 @@ import (
 	"go.chromium.org/luci/server/auth/xsrf"
 	"go.chromium.org/luci/server/router"
 
-	"infra/appengine/sheriff-o-matic/som/model"
-	monorailv3 "infra/monorailv2/api/v3/api_proto"
+	"go.chromium.org/infra2/appengine/sheriff-o-matic/som/model"
+	monorailv3 "go.chromium.org/infra2/monorailv2/api/v3/api_proto"
 )
 
 func TestFilterAnnotations(t *testing.T) {

@@ -13,9 +13,9 @@ import (
 	"io/ioutil"
 	"strings"
 
-	"infra/cmd/cloudbuildhelper/cloudbuild"
-	"infra/cmd/cloudbuildhelper/registry"
-	"infra/cmd/cloudbuildhelper/storage"
+	"go.chromium.org/infra2/cmd/cloudbuildhelper/cloudbuild"
+	"go.chromium.org/infra2/cmd/cloudbuildhelper/registry"
+	"go.chromium.org/infra2/cmd/cloudbuildhelper/storage"
 )
 
 type storageImplMock struct {

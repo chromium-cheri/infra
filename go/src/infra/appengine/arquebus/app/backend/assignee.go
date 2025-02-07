@@ -25,10 +25,10 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/memcache"
 
-	"infra/appengine/arquebus/app/backend/model"
-	"infra/appengine/arquebus/app/config"
-	rotationproxy "infra/appengine/rotation-proxy/proto"
-	monorail "infra/monorailv2/api/api_proto"
+	"go.chromium.org/infra2/appengine/arquebus/app/backend/model"
+	"go.chromium.org/infra2/appengine/arquebus/app/config"
+	rotationproxy "go.chromium.org/infra2/appengine/rotation-proxy/proto"
+	monorail "go.chromium.org/infra2/monorailv2/api/api_proto"
 )
 
 var (

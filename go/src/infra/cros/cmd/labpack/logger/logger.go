@@ -18,7 +18,7 @@ import (
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/common/logging/teelogger"
 
-	"infra/cros/recovery/logger"
+	"go.chromium.org/infra2/cros/recovery/logger"
 )
 
 const (

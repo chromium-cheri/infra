@@ -6,7 +6,7 @@ package repoimport
 
 import (
 	context "context"
-	common "infra/appengine/cr-rev/common"
+	common "go.chromium.org/infra2/appengine/cr-rev/common"
 	reflect "reflect"
 
 	gomock "github.com/golang/mock/gomock"

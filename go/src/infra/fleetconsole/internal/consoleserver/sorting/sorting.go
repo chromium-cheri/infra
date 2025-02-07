@@ -12,8 +12,8 @@ import (
 	"sort"
 	"strings"
 
-	"infra/fleetconsole/api/fleetconsolerpc"
-	"infra/fleetconsole/internal/consoleserver/dimensions"
+	"go.chromium.org/infra2/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra2/fleetconsole/internal/consoleserver/dimensions"
 )
 
 // SortDevices sorts devices based on order, following google.aip.dev/132#ordering

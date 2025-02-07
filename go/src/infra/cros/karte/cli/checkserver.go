@@ -13,7 +13,7 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cros/karte/internal/site"
+	"go.chromium.org/infra2/cros/karte/internal/site"
 )
 
 // CheckServer checks the status of the Karte server.

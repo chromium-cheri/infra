@@ -11,8 +11,8 @@ import (
 
 	suschpb "go.chromium.org/chromiumos/infra/proto/go/testplans"
 
-	"infra/cros/cmd/kron/common"
-	"infra/cros/internal/chromeosversion"
+	"go.chromium.org/infra2/cros/cmd/kron/common"
+	"go.chromium.org/infra2/cros/internal/chromeosversion"
 )
 
 var (

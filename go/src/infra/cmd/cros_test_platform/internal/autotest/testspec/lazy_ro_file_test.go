@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"infra/cmd/cros_test_platform/internal/testutils"
+	"go.chromium.org/infra2/cmd/cros_test_platform/internal/testutils"
 )
 
 func TestLazyROFileSimpleRead(t *testing.T) {

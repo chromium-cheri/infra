@@ -22,11 +22,11 @@ import (
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/secrets"
 
-	"infra/fleetconsole/cmd/fleetconsoleserver/flags"
-	"infra/fleetconsole/internal/consoleserver"
-	"infra/fleetconsole/internal/devicemanagerclient"
-	"infra/fleetconsole/internal/ufsclient"
-	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+	"go.chromium.org/infra2/fleetconsole/cmd/fleetconsoleserver/flags"
+	"go.chromium.org/infra2/fleetconsole/internal/consoleserver"
+	"go.chromium.org/infra2/fleetconsole/internal/devicemanagerclient"
+	"go.chromium.org/infra2/fleetconsole/internal/ufsclient"
+	ufsAPI "go.chromium.org/infra2/unifiedfleet/api/v1/rpc"
 )
 
 func Options() *server.Options {

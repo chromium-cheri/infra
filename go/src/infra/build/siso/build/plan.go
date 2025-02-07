@@ -16,9 +16,9 @@ import (
 
 	log "github.com/golang/glog"
 
-	"infra/build/siso/hashfs"
-	"infra/build/siso/o11y/clog"
-	"infra/build/siso/ui"
+	"go.chromium.org/infra2/build/siso/hashfs"
+	"go.chromium.org/infra2/build/siso/o11y/clog"
+	"go.chromium.org/infra2/build/siso/ui"
 )
 
 var (

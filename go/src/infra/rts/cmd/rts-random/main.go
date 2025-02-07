@@ -9,7 +9,7 @@ import (
 	"math/rand"
 	"time"
 
-	"infra/rts/presubmit/eval"
+	"go.chromium.org/infra2/rts/presubmit/eval"
 )
 
 func main() {

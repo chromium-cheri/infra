@@ -21,7 +21,7 @@ import (
 	"golang.org/x/exp/maps"
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"infra/cros/cmd/cft/cros-test-finder/centralizedsuite"
+	"go.chromium.org/infra2/cros/cmd/cft/cros-test-finder/centralizedsuite"
 
 	"go.chromium.org/chromiumos/test/execution/errors"
 	"go.chromium.org/chromiumos/test/util/finder"

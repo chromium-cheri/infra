@@ -9,10 +9,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"infra/build/gong/gn/fs"
-	"infra/build/gong/gn/parse"
-	"infra/build/gong/gn/resolve"
-	"infra/build/gong/gn/syntax"
+	"go.chromium.org/infra2/build/gong/gn/fs"
+	"go.chromium.org/infra2/build/gong/gn/parse"
+	"go.chromium.org/infra2/build/gong/gn/resolve"
+	"go.chromium.org/infra2/build/gong/gn/syntax"
 )
 
 const gnFile = ".gn"

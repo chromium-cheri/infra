@@ -21,9 +21,9 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/gae/service/info"
 
-	"infra/appengine/sheriff-o-matic/som/analyzer"
-	"infra/appengine/sheriff-o-matic/som/analyzer/step"
-	"infra/monitoring/messages"
+	"go.chromium.org/infra2/appengine/sheriff-o-matic/som/analyzer"
+	"go.chromium.org/infra2/appengine/sheriff-o-matic/som/analyzer/step"
+	"go.chromium.org/infra2/monitoring/messages"
 )
 
 func newTestContext() context.Context {

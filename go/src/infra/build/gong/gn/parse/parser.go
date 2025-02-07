@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"io"
 
-	"infra/build/gong/gn/syntax"
+	"go.chromium.org/infra2/build/gong/gn/syntax"
 )
 
 type parser struct {

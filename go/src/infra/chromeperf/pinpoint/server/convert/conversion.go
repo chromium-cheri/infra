@@ -30,8 +30,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"infra/chromeperf/pinpoint/proto"
-	"infra/chromeperf/pinpoint/server/identify"
+	"go.chromium.org/infra2/chromeperf/pinpoint/proto"
+	"go.chromium.org/infra2/chromeperf/pinpoint/server/identify"
 )
 
 func gerritChangeToURL(c *proto.GerritChange) (string, error) {

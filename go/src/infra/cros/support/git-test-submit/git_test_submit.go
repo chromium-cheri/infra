@@ -12,9 +12,9 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/api/gerrit"
 
-	"infra/cros/support/internal/cli"
-	sgerrit "infra/cros/support/internal/gerrit"
-	"infra/cros/support/internal/git"
+	"go.chromium.org/infra2/cros/support/internal/cli"
+	sgerrit "go.chromium.org/infra2/cros/support/internal/gerrit"
+	"go.chromium.org/infra2/cros/support/internal/git"
 )
 
 type Input struct {

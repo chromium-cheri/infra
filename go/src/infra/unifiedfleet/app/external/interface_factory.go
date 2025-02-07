@@ -16,11 +16,11 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/auth"
 
-	"infra/cros/hwid"
-	"infra/libs/git"
-	"infra/libs/sheet"
-	"infra/unifiedfleet/app/config"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/cros/hwid"
+	"go.chromium.org/infra2/libs/git"
+	"go.chromium.org/infra2/libs/sheet"
+	"go.chromium.org/infra2/unifiedfleet/app/config"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 const (

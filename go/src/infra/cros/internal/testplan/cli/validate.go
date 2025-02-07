@@ -19,13 +19,13 @@ import (
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/grpc/prpc"
 
-	"infra/cros/internal/cmd"
-	"infra/cros/internal/gerrit"
-	"infra/cros/internal/gs"
-	"infra/cros/internal/testplan"
-	"infra/cros/lib/buildbucket"
-	"infra/tools/dirmd"
-	dirmdpb "infra/tools/dirmd/proto"
+	"go.chromium.org/infra2/cros/internal/cmd"
+	"go.chromium.org/infra2/cros/internal/gerrit"
+	"go.chromium.org/infra2/cros/internal/gs"
+	"go.chromium.org/infra2/cros/internal/testplan"
+	"go.chromium.org/infra2/cros/lib/buildbucket"
+	"go.chromium.org/infra2/tools/dirmd"
+	dirmdpb "go.chromium.org/infra2/tools/dirmd/proto"
 )
 
 // findRepoRoot finds the absolute path to the root of the repo dir is in.

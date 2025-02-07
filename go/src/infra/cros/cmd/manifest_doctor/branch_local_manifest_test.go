@@ -14,10 +14,10 @@ import (
 
 	lgerrit "go.chromium.org/luci/common/api/gerrit"
 
-	"infra/cros/internal/assert"
-	"infra/cros/internal/gerrit"
-	"infra/cros/internal/repo"
-	rh "infra/cros/internal/repoharness"
+	"go.chromium.org/infra2/cros/internal/assert"
+	"go.chromium.org/infra2/cros/internal/gerrit"
+	"go.chromium.org/infra2/cros/internal/repo"
+	rh "go.chromium.org/infra2/cros/internal/repoharness"
 )
 
 const (

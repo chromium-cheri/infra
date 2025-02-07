@@ -23,8 +23,8 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	. "go.chromium.org/luci/common/testing/truth/convey/facade"
 
-	"infra/qscheduler/qslib/protos"
-	"infra/qscheduler/qslib/tutils"
+	"go.chromium.org/infra2/qscheduler/qslib/protos"
+	"go.chromium.org/infra2/qscheduler/qslib/tutils"
 )
 
 // TestReprioritize tests that the scheduler correctly changes the priority

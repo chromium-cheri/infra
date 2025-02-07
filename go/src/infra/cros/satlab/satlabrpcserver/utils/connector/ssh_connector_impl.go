@@ -11,7 +11,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"infra/cros/satlab/satlabrpcserver/utils"
+	"go.chromium.org/infra2/cros/satlab/satlabrpcserver/utils"
 )
 
 type SSHConnector struct {

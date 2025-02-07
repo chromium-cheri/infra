@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"infra/cros/servo/shutil"
-	"infra/cros/servo/ssh"
+	"go.chromium.org/infra2/cros/servo/shutil"
+	"go.chromium.org/infra2/cros/servo/ssh"
 )
 
 // ConnectToServer establishes a connection to srv using key.

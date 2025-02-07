@@ -5,7 +5,7 @@ package buildevent
 import (
 	time "time"
 
-	pb "infra/libs/bqschema/tabledef"
+	pb "go.chromium.org/infra2/libs/bqschema/tabledef"
 )
 
 // BuildsTable is the TableDef for the

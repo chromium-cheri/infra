@@ -6,7 +6,7 @@ package main
 
 import (
 	"context"
-	"infra/cros/cmd/cft/cros-test-finder/test_finder"
+	"go.chromium.org/infra2/cros/cmd/cft/cros-test-finder/test_finder"
 	"os"
 )
 

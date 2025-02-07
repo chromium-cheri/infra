@@ -13,11 +13,11 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
-	"infra/cros/hwid"
-	ufspb "infra/unifiedfleet/api/v1/models"
-	"infra/unifiedfleet/app/config"
-	"infra/unifiedfleet/app/model/configuration"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/cros/hwid"
+	ufspb "go.chromium.org/infra2/unifiedfleet/api/v1/models"
+	"go.chromium.org/infra2/unifiedfleet/app/config"
+	"go.chromium.org/infra2/unifiedfleet/app/model/configuration"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 const cacheAge = time.Hour

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"infra/build/siso/ui"
+	"go.chromium.org/infra2/build/siso/ui"
 )
 
 func TestFormatDuration(t *testing.T) {

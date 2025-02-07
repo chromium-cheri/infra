@@ -13,7 +13,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cros/recovery/internal/components"
+	"go.chromium.org/infra2/cros/recovery/internal/components"
 )
 
 // AddLineToFile appends a single line option to a file if it does not already exist.

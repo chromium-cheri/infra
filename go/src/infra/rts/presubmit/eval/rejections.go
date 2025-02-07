@@ -8,8 +8,8 @@ import (
 	"sort"
 	"strings"
 
-	"infra/rts"
-	evalpb "infra/rts/presubmit/eval/proto"
+	"go.chromium.org/infra2/rts"
+	evalpb "go.chromium.org/infra2/rts/presubmit/eval/proto"
 )
 
 type rejectionPrinter struct {

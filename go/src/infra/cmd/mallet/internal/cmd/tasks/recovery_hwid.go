@@ -17,14 +17,14 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 
-	"infra/cmd/mallet/internal/site"
-	"infra/cmdsupport/cmdlib"
-	"infra/cros/recovery/config"
-	"infra/libs/fleet/device"
-	"infra/libs/fleet/scheduling/schedulers"
-	"infra/libs/skylab/buildbucket"
-	"infra/libs/skylab/common/heuristics"
-	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+	"go.chromium.org/infra2/cmd/mallet/internal/site"
+	"go.chromium.org/infra2/cmdsupport/cmdlib"
+	"go.chromium.org/infra2/cros/recovery/config"
+	"go.chromium.org/infra2/libs/fleet/device"
+	"go.chromium.org/infra2/libs/fleet/scheduling/schedulers"
+	"go.chromium.org/infra2/libs/skylab/buildbucket"
+	"go.chromium.org/infra2/libs/skylab/common/heuristics"
+	ufsAPI "go.chromium.org/infra2/unifiedfleet/api/v1/rpc"
 )
 
 // Recovery HWID: Recovering HWID from inventory to host.

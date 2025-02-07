@@ -12,10 +12,10 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/luciexe/build"
 
-	"infra/cros/cmd/common_lib/common"
-	"infra/cros/recovery/ctr"
-	"infra/cros/recovery/logger"
-	"infra/cros/recovery/logger/metrics"
+	"go.chromium.org/infra2/cros/cmd/common_lib/common"
+	"go.chromium.org/infra2/cros/recovery/ctr"
+	"go.chromium.org/infra2/cros/recovery/logger"
+	"go.chromium.org/infra2/cros/recovery/logger/metrics"
 )
 
 type Info struct {

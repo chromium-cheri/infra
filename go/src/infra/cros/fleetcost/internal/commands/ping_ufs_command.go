@@ -17,9 +17,9 @@ import (
 	"go.chromium.org/luci/common/errors"
 	prpc "go.chromium.org/luci/grpc/prpc"
 
-	"infra/cmdsupport/cmdlib"
-	fleetcostAPI "infra/cros/fleetcost/api/rpc"
-	"infra/cros/fleetcost/internal/site"
+	"go.chromium.org/infra2/cmdsupport/cmdlib"
+	fleetcostAPI "go.chromium.org/infra2/cros/fleetcost/api/rpc"
+	"go.chromium.org/infra2/cros/fleetcost/internal/site"
 )
 
 // PingUFSCommand pings UFS via the fleet cost service.

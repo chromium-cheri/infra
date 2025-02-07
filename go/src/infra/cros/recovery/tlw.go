@@ -5,8 +5,8 @@
 package recovery
 
 import (
-	"infra/cros/recovery/internal/localtlw"
-	"infra/cros/recovery/tlw"
+	"go.chromium.org/infra2/cros/recovery/internal/localtlw"
+	"go.chromium.org/infra2/cros/recovery/tlw"
 )
 
 // NewLocalTLWAccess provides instance of local implementation of TLW Access.

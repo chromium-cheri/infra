@@ -16,7 +16,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	ds "go.chromium.org/luci/gae/service/datastore"
 
-	"infra/appengine/arquebus/app/util"
+	"go.chromium.org/infra2/appengine/arquebus/app/util"
 )
 
 func TestUpdateAssigners(t *testing.T) {

@@ -9,7 +9,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
-	"infra/cros/satlab/common/utils/executor"
+	"go.chromium.org/infra2/cros/satlab/common/utils/executor"
 )
 
 // noopUpdateRecord is UpdateRecord with no side effects for testing other functionality

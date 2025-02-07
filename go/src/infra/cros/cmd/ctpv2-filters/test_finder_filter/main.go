@@ -15,7 +15,7 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 
-	"infra/cros/cmd/cft/cros-test-finder/test_finder"
+	"go.chromium.org/infra2/cros/cmd/cft/cros-test-finder/test_finder"
 )
 
 const (

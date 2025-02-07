@@ -17,7 +17,7 @@ package main
 import (
 	"os"
 
-	"infra/chromeperf/weekly"
+	"go.chromium.org/infra2/chromeperf/weekly"
 )
 
 func main() {
