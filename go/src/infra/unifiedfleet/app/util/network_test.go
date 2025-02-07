@@ -15,9 +15,9 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/common/testing/typed"
+	"go.chromium.org/infra2/unifiedfleet/app/util/iputil"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
-	"infra/unifiedfleet/app/util/iputil"
 )
 
 func TestParseVlan(t *testing.T) {
