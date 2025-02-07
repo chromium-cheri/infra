@@ -87,6 +87,24 @@
       "parentUuid": "08676f3a_3c9618c2",
       "revId": "2ace758c890a6174d00ff80ebb635a5193fd865c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e899ff4_0671ea1f",
+        "filename": "go/src/infra/experimental/golangbuild/testweights/weights.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-02-07T23:32:33Z",
+      "side": 1,
+      "message": "Testweights changes look good, thanks.\n\ngolangbuild is used for Go\u0027s CI (https://ci.chromium.org/ui/p/golang). Regenerating testweights with less-than-optimal values would make sharding less efficient and builds slower, but harmless otherwise. (We\u0027re subscribed to CLs to golangbuild and would see it pretty soon anyway.)\n\nGood point about the OWNERS file, thanks. This luciexe started out in experimental at the start of our migration to LUCI, and we haven\u0027t gotten around to moving it yet.",
+      "parentUuid": "08676f3a_3c9618c2",
+      "revId": "2ace758c890a6174d00ff80ebb635a5193fd865c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

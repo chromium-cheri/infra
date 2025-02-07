@@ -16,6 +16,23 @@
       "message": "Good call Vadim on looping in the owners of the experimental tools, but I need your stamp for the protos.",
       "revId": "97d3d68d884763c224555c7e7dcdebd4b0695d01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f99d720_52e6668f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-02-07T23:32:33Z",
+      "side": 1,
+      "message": "LGTM for golangbuild changes.",
+      "revId": "97d3d68d884763c224555c7e7dcdebd4b0695d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
