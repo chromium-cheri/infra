@@ -17,10 +17,10 @@ import (
 	"cloud.google.com/go/secretmanager/apiv1/secretmanagerpb"
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
-	ufsutil "infra/unifiedfleet/app/util"
 )
 
 // finder is a struct that finds secret (ssid, password etc) by given machine

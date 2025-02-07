@@ -10,6 +10,7 @@ import (
 
 	"google.golang.org/protobuf/protoadapt"
 
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
@@ -19,7 +20,6 @@ import (
 	"infra/cros/fleetcost/internal/costserver/inventory/ufs"
 	"infra/cros/fleetcost/internal/utils"
 	ufspb "infra/unifiedfleet/api/v1/models"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // PersistToBigquery persists the current cost indicators to BigQuery.

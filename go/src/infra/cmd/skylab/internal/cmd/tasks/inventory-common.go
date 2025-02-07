@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
@@ -16,7 +17,6 @@ import (
 	"infra/cmd/skylab/internal/site"
 	"infra/cmdsupport/cmdlib"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // getUFSClient produces an UFS client.

@@ -10,12 +10,12 @@ import (
 
 	"google.golang.org/grpc/metadata"
 
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	lflag "go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/common/logging"
 
 	"infra/cmd/mallet/internal/site"
 	rem "infra/libs/skylab/inventory/removalreason"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // DefaultTaskPriority is the default priority for a swarming task.

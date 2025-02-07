@@ -13,6 +13,7 @@ import (
 
 	longrunning "go.chromium.org/chromiumos/config/go/longrunning"
 	api "go.chromium.org/chromiumos/config/go/test/api"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/logging"
 
 	"infra/cmd/shivas/utils"
@@ -21,7 +22,6 @@ import (
 	"infra/cros/satlab/common/site"
 	"infra/cros/satlab/common/utils/misc"
 	ufsApi "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // StartServod start Docker servod container.

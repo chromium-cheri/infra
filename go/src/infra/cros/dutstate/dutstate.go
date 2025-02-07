@@ -16,12 +16,11 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 
 	ufsProto "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	"infra/unifiedfleet/app/util"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // State is an enum for host state.
@@ -159,7 +158,7 @@ func ConvertFromUFSState(state ufsProto.State) State {
 func addNamespaceCtxIfNotPresent(ctx context.Context, namespace string) context.Context {
 	if existingMetadata, ok := metadata.FromOutgoingContext(ctx); ok {
 		// we found a namespace already set in the context, so should just use that
-		if _, ok := existingMetadata[util.Namespace]; ok {
+		if _, ok := existingMetadata[ufsUtil.Namespace]; ok {
 			return ctx
 		}
 	}

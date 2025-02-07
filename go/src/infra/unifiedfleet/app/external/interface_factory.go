@@ -11,6 +11,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 	authclient "go.chromium.org/luci/auth"
 	gitilesapi "go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/errors"
@@ -20,7 +21,6 @@ import (
 	"infra/libs/git"
 	"infra/libs/sheet"
 	"infra/unifiedfleet/app/config"
-	"infra/unifiedfleet/app/util"
 )
 
 const (

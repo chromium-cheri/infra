@@ -10,13 +10,13 @@ import (
 
 	"cloud.google.com/go/pubsub"
 
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
 
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/controller"
 	"infra/unifiedfleet/app/external"
-	"infra/unifiedfleet/app/util"
 )
 
 // VerifierEndpoint is the POST endpoint for use by pubsub service.

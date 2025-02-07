@@ -9,6 +9,7 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/grpc/prpc"
@@ -18,7 +19,6 @@ import (
 	"infra/cmdsupport/cmdlib"
 	"infra/libs/skylab/common/heuristics"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // GetDutsForLabstationCmd gets the DUTs associated with a labstation.

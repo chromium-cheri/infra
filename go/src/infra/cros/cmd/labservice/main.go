@@ -20,9 +20,9 @@ import (
 	"google.golang.org/grpc/status"
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 
 	lsapi "infra/cros/cmd/labservice/api"
-	"infra/unifiedfleet/app/util"
 )
 
 func main() {

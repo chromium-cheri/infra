@@ -12,6 +12,7 @@ import (
 	"sort"
 	"strings"
 
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config"
@@ -21,7 +22,6 @@ import (
 	"infra/cros/botsregulator/internal/regulator"
 	"infra/cros/botsregulator/protos"
 	ufspb "infra/unifiedfleet/api/v1/models"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 const (

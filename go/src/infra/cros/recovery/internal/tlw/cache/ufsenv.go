@@ -17,9 +17,10 @@ import (
 
 	"google.golang.org/grpc/metadata"
 
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
+
 	ufsModels "infra/unifiedfleet/api/v1/models"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
-	ufsutil "infra/unifiedfleet/app/util"
 )
 
 const refreshInterval = time.Hour

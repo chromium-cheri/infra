@@ -10,6 +10,7 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
@@ -22,7 +23,6 @@ import (
 	"infra/cmdsupport/cmdlib"
 	lab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	rpc "infra/unifiedfleet/api/v1/rpc"
-	"infra/unifiedfleet/app/util"
 )
 
 var (
