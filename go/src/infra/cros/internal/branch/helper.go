@@ -375,7 +375,7 @@ func (c *Client) RepairManifestRepositories(branches []ProjectBranch, dryRun, fo
 		}
 
 		if err := git.PushRef(manifestCheckout, "HEAD", remoteRef, git.DryRunIf(dryRun), git.ForceIf(force), git.PushOption("push-justification=b/329668450")); err != nil {
-			return errors.Annotate(err, "could not push branches to remote").Err()
+			return errors.Annotate(err, "could not push branches using force=%t: %s/%s", force, remoteRef.Remote, remoteRef.Ref).Err()
 		}
 	}
 	return nil
