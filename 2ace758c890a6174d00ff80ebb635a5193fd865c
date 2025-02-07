@@ -69,6 +69,24 @@
       "parentUuid": "5bddc5ec_fe17daba",
       "revId": "2ace758c890a6174d00ff80ebb635a5193fd865c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "820460f2_0ea494fa",
+        "filename": "go/src/infra/experimental/golangbuild/testweights/weights.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-07T23:25:45Z",
+      "side": 1,
+      "message": "Also, if I *had* gone ahead and updated these weights, how long would it have taken to discover that the weights were wrong?\n\nYou may want to consider noparenting your OWNERS file.\n\nI assumed that since this code was in a folder called `experimental` that it was basically throwaway code and I could patch it relatively freely.",
+      "parentUuid": "08676f3a_3c9618c2",
+      "revId": "2ace758c890a6174d00ff80ebb635a5193fd865c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
