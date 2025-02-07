@@ -528,6 +528,30 @@
       },
       "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7cac2f_7a1038d5",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-07T12:08:21Z",
+      "side": 1,
+      "message": "I added the comment around upsert.\n\nI would go with a hard rule of just having it parametrized. In this case 65k devices is not that bad, so we can just assume this limit and come back to it (but have a guard clause here so that it\u0027s explicit).\n\nAlso I see that the 65k limit is per query, which should mean that running\n`delete from Devices where id in (select id from Devices where id NOT IN (chunk1) INTERSECT select id from Devices where id NOT IN (chunk2))` should technically work? Maybe not in this exact form, but should be possible one way or another",
+      "parentUuid": "7d76f58f_efa18fd1",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 91
+      },
+      "revId": "4988a8b1ddcc72a470e3e245ad4c42462044daed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4f83c5_5bc22e9e",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-07T12:08:21Z",
+      "side": 1,
+      "message": "this is the part I mentioned in the other comment. Seems like we are doing Sprintf to create a query with the device parameters",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 66
+      },
+      "revId": "a1ad3e7015e2cdc4356d4ce01f697e8893622acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
