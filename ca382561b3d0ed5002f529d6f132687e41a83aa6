@@ -114,6 +114,24 @@
       ],
       "revId": "ca382561b3d0ed5002f529d6f132687e41a83aa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9fc19b_27c6743f",
+        "filename": "go/src/infra/fleetconsole/internal/database/deviceDTO.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-07T15:42:11Z",
+      "side": 1,
+      "message": "I like some way to specify that is the device for the db so i renamed everything to DAO instead of DTO",
+      "parentUuid": "219fced0_1889b312",
+      "revId": "ca382561b3d0ed5002f529d6f132687e41a83aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
