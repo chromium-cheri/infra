@@ -158,7 +158,7 @@ func TestManifest(t *testing.T) {
 					}
 				]
 			},
-			"infra2": {
+			"infra": {
 				"storage": "gs://bucket/path"
 			}
 		}}`, "root/1/2/3/4")
@@ -174,7 +174,7 @@ func TestManifest(t *testing.T) {
 					},
 				},
 			},
-			"infra2": {Storage: "gs://bucket/path"},
+			"infra": {Storage: "gs://bucket/path"},
 		}))
 	})
 

@@ -102,7 +102,8 @@ require (
 	go.chromium.org/chromiumos/infra/proto/go v0.0.0-20250102200227-b13b715cea73
 	go.chromium.org/chromiumos/lro v0.0.0-00010101000000-000000000000
 	go.chromium.org/chromiumos/test v0.0.0-00010101000000-000000000000
-	go.chromium.org/luci v0.0.0-20240531181147-0c7c729b2fcf
+	go.chromium.org/infra/unifiedfleet/app/util/iputil v0.0.0-00010101000000-000000000000
+	go.chromium.org/luci v0.0.0-20250207004611-25acd002d9bb
 	go.opencensus.io v0.24.0
 	go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.58.0
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.59.0
@@ -336,3 +337,6 @@ replace (
 	go.chromium.org/chromiumos/test => go.chromium.org/chromiumos/platform/dev-util/src/go.chromium.org/chromiumos/test v0.0.0-20250130013647-23e23a5f630a
 	go.chromium.org/tast => go.chromium.org/tast/src/go.chromium.org/tast v0.0.0-20241114170151-b736fca5c46d
 )
+
+// Additional go.mod roots that are in the process of being migrated to the root of the repo.
+replace go.chromium.org/infra/unifiedfleet/app/util/iputil => ./unifiedfleet/app/util/iputil
