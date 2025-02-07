@@ -9,13 +9,13 @@ import (
 	"fmt"
 	"io"
 
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cmd/shivas/site"
 	schedulingapi "infra/libs/fleet/scheduling/api"
 	"infra/libs/skylab/buildbucket"
 	"infra/libs/skylab/swarming"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // DeployTaskParams contain fields used when scheduling deploy task

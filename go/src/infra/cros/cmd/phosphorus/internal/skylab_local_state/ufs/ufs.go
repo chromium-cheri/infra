@@ -10,13 +10,13 @@ import (
 
 	"google.golang.org/grpc/metadata"
 
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsutil "infra/unifiedfleet/app/util"
 )
 
 // prpcOptions is used for UFS PRPC clients.

@@ -12,13 +12,13 @@ import (
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/chromiumos/infra/proto/go/uprev/build_parallels_image"
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/cmd/phosphorus/internal/cmd"
 	"infra/cros/cmd/phosphorus/internal/skylab_local_state/ufs"
-	ufsutil "infra/unifiedfleet/app/util"
 )
 
 // Save subcommand: Saves DUT state.

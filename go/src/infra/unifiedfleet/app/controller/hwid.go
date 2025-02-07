@@ -10,6 +10,7 @@ import (
 	"runtime/debug"
 	"time"
 
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
@@ -17,7 +18,6 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/model/configuration"
-	"infra/unifiedfleet/app/util"
 )
 
 const cacheAge = time.Hour

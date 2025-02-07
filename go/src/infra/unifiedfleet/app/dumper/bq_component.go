@@ -11,6 +11,7 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	deviceconfig "go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry"
@@ -25,7 +26,6 @@ import (
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 	"infra/unifiedfleet/app/model/state"
-	"infra/unifiedfleet/app/util"
 )
 
 type getAllFunc func(ctx context.Context) ([]proto.Message, error)

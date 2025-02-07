@@ -10,8 +10,9 @@ import (
 	"net/http"
 	"net/url"
 
+	"go.chromium.org/infra2/unifiedfleet/app/util"
+
 	ufspb "infra/unifiedfleet/api/v1/models"
-	"infra/unifiedfleet/app/util"
 )
 
 const hwidEndpoint = "chromeoshwid-pa.googleapis.com"

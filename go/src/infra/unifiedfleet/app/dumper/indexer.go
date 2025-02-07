@@ -6,6 +6,7 @@ package dumper
 import (
 	"context"
 
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -16,7 +17,6 @@ import (
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 	"infra/unifiedfleet/app/model/state"
-	"infra/unifiedfleet/app/util"
 )
 
 type indexTableFn func(context.Context, string, *string) error

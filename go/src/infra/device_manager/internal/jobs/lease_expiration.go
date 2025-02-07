@@ -14,6 +14,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
@@ -21,7 +22,6 @@ import (
 	"infra/device_manager/internal/frontend"
 	"infra/device_manager/internal/model"
 	"infra/libs/fleet/device"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // ExpireLeases ends all expired Leases and release the corresponding Devices.

@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"testing"
 
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -17,7 +18,6 @@ import (
 	"infra/unifiedfleet/app/model/configuration"
 	. "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/registration"
-	"infra/unifiedfleet/app/util"
 )
 
 func mockChromeOSMachine(id, lab, board string) *ufspb.Machine {

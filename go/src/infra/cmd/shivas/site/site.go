@@ -12,12 +12,11 @@ import (
 	"path/filepath"
 	"strings"
 
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
-
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // Environment contains environment specific values.

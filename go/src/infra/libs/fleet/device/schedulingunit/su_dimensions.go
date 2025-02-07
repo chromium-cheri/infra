@@ -10,11 +10,12 @@ import (
 	"sort"
 	"strconv"
 
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
+
 	"infra/libs/skylab/inventory"
 	"infra/libs/skylab/inventory/swarming"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 var dutToSULabelMap = map[string]string{

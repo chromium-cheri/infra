@@ -7,9 +7,8 @@ package utils
 import (
 	"context"
 
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"google.golang.org/grpc/metadata"
-
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // SetupContext sets up context with namespace

@@ -14,6 +14,7 @@ import (
 	"os/signal"
 	"strings"
 
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
@@ -22,7 +23,6 @@ import (
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 
 	lsapi "infra/cros/cmd/labservice/api"
-	"infra/unifiedfleet/app/util"
 )
 
 func main() {

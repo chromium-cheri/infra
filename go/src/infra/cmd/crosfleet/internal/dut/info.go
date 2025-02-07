@@ -11,6 +11,7 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 
@@ -21,7 +22,6 @@ import (
 	"infra/cros/cmd/common_lib/common"
 	"infra/libs/skylab/common/heuristics"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
-	ufsutil "infra/unifiedfleet/app/util"
 )
 
 const (
