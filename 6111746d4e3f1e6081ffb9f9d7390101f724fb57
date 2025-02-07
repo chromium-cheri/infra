@@ -16,6 +16,24 @@
       "message": "use %q instead of \u0027%s\u0027 ?",
       "revId": "6111746d4e3f1e6081ffb9f9d7390101f724fb57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea4522f_bafb9264",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-02-07T06:21:38Z",
+      "side": 1,
+      "message": "Retain for consistency with GN, same as line 210",
+      "parentUuid": "79ce13fa_2b39f976",
+      "revId": "6111746d4e3f1e6081ffb9f9d7390101f724fb57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
