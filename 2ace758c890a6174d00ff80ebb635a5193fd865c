@@ -16,6 +16,23 @@
       "message": "Hello Dmitri, for more context see https://docs.google.com/document/d/1gpWRtQehsjbBKUsVNd9-SKjQktNOOJxNtWbyqaKBuQs",
       "revId": "2ace758c890a6174d00ff80ebb635a5193fd865c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed05bd8_67d33624",
+        "filename": "go/src/infra/experimental/golangbuild/testweights/weights.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-02-07T23:08:20Z",
+      "side": 1,
+      "message": "The testweights package needs to be generated manually and intentionally. It\u0027s expected to be run on a certain type of machine with certain properties, so that timings are representative.\n\nI suggest we simply it hide from `go generate ./...`. For example, create a new file in this package with the content:\n\n```Go\n// Copyright [...]\n\n//go:build computeweights\n\npackage testweights\n\n//go:generate go run computeweights.go\n```\n\nAnd delete the go:generate directive in this file.\n\nThat way we can still invoke it with `go generate -tags\u003dcomputeweights`, but someone just running `go generate ./...` won\u0027t run into it.",
+      "revId": "2ace758c890a6174d00ff80ebb635a5193fd865c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
