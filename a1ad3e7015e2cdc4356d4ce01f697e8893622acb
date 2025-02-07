@@ -46,6 +46,30 @@
       },
       "revId": "a1ad3e7015e2cdc4356d4ce01f697e8893622acb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83f68f8_c6158e0e",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-07T15:55:11Z",
+      "side": 1,
+      "message": "ugh, I\u0027m sorry, I read it wrong. You are parametrizing it, nevermind",
+      "parentUuid": "ab9c7f60_ca6992da",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 66
+      },
+      "revId": "a1ad3e7015e2cdc4356d4ce01f697e8893622acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
