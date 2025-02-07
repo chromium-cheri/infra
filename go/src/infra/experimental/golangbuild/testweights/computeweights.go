@@ -96,10 +96,7 @@ func main() {
 	}
 
 	// Generate a Go file.
-	contents, err := generateWeightsFile(testTimes)
-	if err != nil {
-		log.Fatal(err)
-	}
+	contents := generateWeightsFile(testTimes)
 	// Format it.
 	formattedContents, err := format.Source(contents)
 	if err != nil {
@@ -145,11 +142,10 @@ const header = `// Copyright 2024 The Chromium Authors
 package testweights
 `
 
+// Major hack as part of b/395127903, always list all tests.
 func goDistTestList(race bool) ([]string, error) {
-	testListCmd := exec.Command("go", "tool", "dist", "test", "-list")
-	if race {
-		testListCmd.Args = append(testListCmd.Args, "-race")
-	}
+	const testLister = `grep -r -h -o 'func \(Test[0-9a-zA-Z_]*\)' | awk '{print $2}'`
+	testListCmd := exec.Command("sh", "-c", testLister)
 	// Always run in longtest mode to make sure all tests are visible.
 	testListCmd.Env = append(os.Environ(), "GO_TEST_SHORT=0")
 
@@ -197,5 +193,5 @@ func goDistTestTime(testName string, race bool) (time.Duration, error) {
 		dt = time.Since(start)
 		break
 	}
-	return dt, testRunError
+	return dt, testRunErr
 }
