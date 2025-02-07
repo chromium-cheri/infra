@@ -23,7 +23,7 @@ import (
 	"infra/libs/fleet/buildbucket"
 	"infra/libs/skylab/common/heuristics"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 var Labqual = &subcommands.Command{

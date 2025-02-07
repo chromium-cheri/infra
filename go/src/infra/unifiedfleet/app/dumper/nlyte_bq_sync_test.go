@@ -24,7 +24,7 @@ import (
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/controller"
 	"infra/unifiedfleet/app/model/registration"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 func TestNlyteUpcertAsset(t *testing.T) {

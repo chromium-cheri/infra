@@ -21,7 +21,7 @@ import (
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/external"
 	"infra/unifiedfleet/app/model/configuration"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 type testFixture struct {

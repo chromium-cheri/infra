@@ -25,7 +25,7 @@ import (
 	"infra/cros/cmd/phosphorus/internal/botcache"
 	"infra/cros/cmd/phosphorus/internal/skylab_local_state/location"
 	"infra/cros/cmd/phosphorus/internal/skylab_local_state/ufs"
-	ufsutil "infra/unifiedfleet/app/util"
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // Save subcommand: Update the bot state json file.

@@ -39,7 +39,7 @@ import (
 	"infra/cros/recovery/upload"
 	dm "infra/device_manager/client"
 	"infra/libs/skylab/buildbucket"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // DescribeMyDirectoryAndEnvironment controls whether labpack should write information

@@ -31,7 +31,7 @@ import (
 	"infra/libs/lro"
 	"infra/libs/sshpool"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 var (

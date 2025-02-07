@@ -21,7 +21,7 @@ import (
 	"infra/cros/botsregulator/internal/regulator"
 	"infra/cros/botsregulator/protos"
 	ufspb "infra/unifiedfleet/api/v1/models"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 const (

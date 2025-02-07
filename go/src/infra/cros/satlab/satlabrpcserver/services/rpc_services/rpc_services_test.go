@@ -50,7 +50,7 @@ import (
 	ufsLabpb "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsApi "infra/unifiedfleet/api/v1/rpc"
 	ufspb "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 type mockDeleteClient struct {

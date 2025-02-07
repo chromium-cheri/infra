@@ -15,7 +15,7 @@ import (
 
 	"infra/cmd/skylab/internal/site"
 	rem "infra/libs/skylab/inventory/removalreason"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // DefaultTaskPriority is the default priority for a swarming task.

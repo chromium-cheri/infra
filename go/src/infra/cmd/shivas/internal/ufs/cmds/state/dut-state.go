@@ -20,7 +20,7 @@ import (
 	"infra/cmdsupport/cmdlib"
 	"infra/cros/dutstate"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // DutStateCmd subcommand: get State of the DUT from UFS.

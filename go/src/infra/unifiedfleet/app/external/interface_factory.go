@@ -20,7 +20,7 @@ import (
 	"infra/libs/git"
 	"infra/libs/sheet"
 	"infra/unifiedfleet/app/config"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 const (

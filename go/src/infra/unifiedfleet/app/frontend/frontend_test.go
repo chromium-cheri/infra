@@ -17,7 +17,7 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 
 	"infra/unifiedfleet/app/config"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 var nilHandler = func(ctx context.Context, req interface{}) (interface{}, error) {

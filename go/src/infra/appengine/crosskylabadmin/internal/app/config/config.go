@@ -14,7 +14,7 @@ import (
 	"go.chromium.org/luci/server/router"
 
 	"infra/libs/skylab/common/heuristics"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // unique type to prevent assignment.

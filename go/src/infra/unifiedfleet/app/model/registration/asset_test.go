@@ -21,7 +21,7 @@ import (
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 	"infra/unifiedfleet/app/config"
-	ufsutil "infra/unifiedfleet/app/util"
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 func mockAsset(name, model, host string, assettype ufspb.AssetType, zone ufspb.Zone) *ufspb.Asset {

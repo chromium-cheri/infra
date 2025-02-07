@@ -15,7 +15,7 @@ import (
 
 	bqlib "infra/cros/lab_inventory/bq"
 	"infra/unifiedfleet/app/model/configuration"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // dumpDaily dumps a snapshot to BQ daily

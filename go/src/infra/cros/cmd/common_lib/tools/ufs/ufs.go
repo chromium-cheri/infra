@@ -20,7 +20,7 @@ import (
 	"infra/cros/cmd/common_lib/common"
 	"infra/cros/dutstate"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	ufsutil "infra/unifiedfleet/app/util"
+	ufsutil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // Allowlist of DUT states that are safe to overwrite.

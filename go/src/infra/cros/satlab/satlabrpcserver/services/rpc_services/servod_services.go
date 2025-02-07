@@ -21,7 +21,7 @@ import (
 	"infra/cros/satlab/common/site"
 	"infra/cros/satlab/common/utils/misc"
 	ufsApi "infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "infra/unifiedfleet/app/util"
+	ufsUtil "go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // StartServod start Docker servod container.

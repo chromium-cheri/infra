@@ -22,7 +22,7 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsmfg "infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
 	ufsds "infra/unifiedfleet/app/model/datastore"
-	"infra/unifiedfleet/app/util"
+	"go.chromium.org/infra2/unifiedfleet/app/util"
 )
 
 // HwidDataKind is the datastore entity kind HwidData.
