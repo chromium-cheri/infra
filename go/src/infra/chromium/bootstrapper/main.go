@@ -274,7 +274,7 @@ func bootstrapMain(ctx context.Context, getOpts getOptionsFn, performBootstrap b
 		logging.Errorf(ctx, err.Error())
 		handleBootstrapError(ctx, err, getStream)
 
-		sleepDuration, _ := bootstrap.SleepBeforeExiting.In(err)
+		sleepDuration, _ := bootstrap.SleepBeforeExiting.GetValue(err)
 		return sleepDuration, err
 	}
 
