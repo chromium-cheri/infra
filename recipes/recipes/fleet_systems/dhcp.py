@@ -1,4 +1,4 @@
-# Copyright 2021 The LUCI Authors. All rights reserved.
+# Copyright 2021 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 """Test chrome-golo repo DHCP configs using dhcpd binaries via docker."""
@@ -14,6 +14,7 @@ DEPS = [
     'infra/docker',
     'recipe_engine/buildbucket',
     'recipe_engine/cipd',
+    'recipe_engine/path',
     'recipe_engine/file',
     'recipe_engine/json',
     'recipe_engine/path',
@@ -32,7 +33,7 @@ _IMAGE_TEMPLATE = 'fleet_systems/dhcp/%s:latest'
 # https://chromium.googlesource.com/infra/infra/+/main/build/images/daily/fleet_systems/dhcp
 #
 # UFS reports these versions for the DHCP servers (Ubuntu LTS only).
-_IMAGE_VERSIONS = [14.04, 16.04, 18.04, 20.04]
+_IMAGE_MAJOR_VERSIONS = [14.04, 16.04, 18.04, 20.04]
 
 _TEST_HOST = 'test-host'
 _TEST_ZONE = 'test_zone'
@@ -94,7 +95,6 @@ def _GetHostOsVersions(api, shivas_path, zone_host_map, zone):
       A set of os versions to test for that zone.
   """
   host_os_map = {}
-  host_warnings = {}
   step_text = []
 
   for host_type in ['host', 'vm']:
@@ -104,20 +104,7 @@ def _GetHostOsVersions(api, shivas_path, zone_host_map, zone):
       host = entry['name']
       # chromeBrowserMachineLse key only exists for hosts but not vms.
       os = entry.get('chromeBrowserMachineLse', entry)['osVersion']['value']
-      try:
-        version = float(os.split('Linux Ubuntu ')[-1])  # 18.04, 20.04 etc.
-      except ValueError:
-        # Set a default value if something goes wrong.
-        version = _IMAGE_VERSIONS[-1]
-
-      # Find the closest image version to use: 12.04 would be 14.04,
-      # 20.04 would be 20.04, 22.04 would be 20.04.
-      closest_version = min(_IMAGE_VERSIONS, key=lambda x: abs(x - version))
-      host_os_map[host] = closest_version
-      if closest_version != version:
-        host_warnings[host] = (
-            'WARNING: No compatible image for \'%s\', testing with \'%s\' '
-            'instead.' % (version, closest_version))
+      host_os_map[host] = _ParseUbuntuVersion(api, os) # 18.04, 20.04 etc.
 
   missing_hosts = set(zone_host_map[zone]).difference(host_os_map)
   if missing_hosts:
@@ -128,13 +115,29 @@ def _GetHostOsVersions(api, shivas_path, zone_host_map, zone):
 
   # Display host/os version that will be tested.
   for host, version in host_os_map.items():
-    warning = ''
-    if host in host_warnings:
-      warning = '  %s' % host_warnings[host]
-    step_text.append('%s: %s%s' % (host, version, warning))
+    step_text.append(f'{host}: {version}')
   api.step.empty('%s:' % zone, step_text='\n'.join(step_text))
 
   return set(host_os_map.values())
+
+
+def _ParseUbuntuVersion(api, version_str):
+  """Extract the ubuntu major version from a given string."""
+  if '.' not in version_str:
+    raise api.step.InfraFailure(
+        f'Unable to parse dhcp server OS version from "{version_str}".')
+  for block in version_str.split():
+    if '.' not in block:
+      continue
+    block_major, block_minor = block.split('.')[:2]
+    for version in _IMAGE_MAJOR_VERSIONS:
+      version_major, version_minor = str(version).split('.')[:2]
+      if block_major == version_major and block_minor == version_minor:
+        return '%s.%s' % (block_major, block_minor)
+  presubmit_versions = ', '.join(map(str, _IMAGE_MAJOR_VERSIONS))
+  raise api.step.InfraFailure(
+      f'No presubmit images (versions {presubmit_versions}) match required '
+      f'version {version_str}')
 
 
 def _PullDockerImages(api, os_versions):
@@ -151,6 +154,7 @@ def _PullDockerImages(api, os_versions):
 
 
 def RunSteps(api):
+  print(api.path.checkout_dir)
   oses_by_zone = {}
 
   assert api.platform.is_linux, 'Unsupported platform, only Linux is supported.'
@@ -177,7 +181,7 @@ def RunSteps(api):
       oses_by_zone[zone] = _GetHostOsVersions(api, shivas_path, zone_host_map,
                                               zone)
     else:
-      oses_by_zone[zone] = set([max(_IMAGE_VERSIONS)])
+      oses_by_zone[zone] = set([max(_IMAGE_MAJOR_VERSIONS)])
 
   _PullDockerImages(api,
                     set([os for oses in oses_by_zone.values() for os in oses]))
@@ -194,11 +198,11 @@ def RunSteps(api):
 
 def GenTests(api):
 
-  def test_ufs_output(os_version):
+  def generate_test_ufs_output(os_version):
     return api.json.output([{
         'name': _TEST_HOST,
         'osVersion': {
-            'value': 'Linux Ubuntu %s' % os_version,
+            'value': 'Ubuntu %s LTS' % os_version,
         }
     }])
 
@@ -215,9 +219,11 @@ def GenTests(api):
       api.buildbucket.try_build(),
       changed_files(),
       api.override_step_data(
-          'get ufs host data', stdout=test_ufs_output(_IMAGE_VERSIONS[0])),
+          'get ufs host data',
+          stdout=generate_test_ufs_output(_IMAGE_MAJOR_VERSIONS[0])),
       api.override_step_data(
-          'get ufs vm data', stdout=test_ufs_output(_IMAGE_VERSIONS[0])),
+          'get ufs vm data',
+          stdout=generate_test_ufs_output(_IMAGE_MAJOR_VERSIONS[0])),
   )
 
   yield api.test(
@@ -246,39 +252,81 @@ def GenTests(api):
       api.buildbucket.try_build(),
       changed_files(),
       api.override_step_data(
-          'get ufs host data', stdout=test_ufs_output(_IMAGE_VERSIONS[0])),
+          'get ufs host data',
+          stdout=generate_test_ufs_output(_IMAGE_MAJOR_VERSIONS[0])),
       api.override_step_data(
-          'get ufs vm data', stdout=test_ufs_output(_IMAGE_VERSIONS[0])),
+          'get ufs vm data',
+          stdout=generate_test_ufs_output(_IMAGE_MAJOR_VERSIONS[0])),
       api.override_step_data(
-          'docker pull %s' % _IMAGE_TEMPLATE % _IMAGE_VERSIONS[0], retcode=1),
+          'docker pull %s' % _IMAGE_TEMPLATE % _IMAGE_MAJOR_VERSIONS[0],
+          retcode=1),
       api.expect_status('INFRA_FAILURE'),
       api.post_process(post_process.StatusException),
       api.post_process(post_process.DropExpectation),
   )
 
   yield api.test(
-      'chrome_golo_dhcp_non_float_os_version',
+      'chrome_golo_dhcp_un_parsable_host_os_version',
       api.properties(),
       api.buildbucket.try_build(),
       changed_files(),
       api.override_step_data(
-          'get ufs host data', stdout=test_ufs_output('bad_version')),
+          'get ufs host data', stdout=generate_test_ufs_output('bad_version')),
+      api.expect_status('INFRA_FAILURE'),
+      api.post_process(post_process.StatusException),
+      api.post_process(post_process.DropExpectation),
+  )
+
+  yield api.test(
+      'chrome_golo_dhcp_un_parsable_vm_os_version',
+      api.properties(),
+      api.buildbucket.try_build(),
+      changed_files(),
       api.override_step_data(
-          'get ufs vm data', stdout=test_ufs_output('bad_version')),
+          'get ufs host data', stdout=generate_test_ufs_output('20.04')),
+      api.override_step_data(
+          'get ufs vm data', stdout=generate_test_ufs_output('bad_version')),
+      api.expect_status('INFRA_FAILURE'),
+      api.post_process(post_process.StatusException),
+      api.post_process(post_process.DropExpectation),
+  )
+
+  yield api.test(
+      'chrome_golo_dhcp_matching_image_for_os_version',
+      api.properties(),
+      api.buildbucket.try_build(),
+      changed_files(),
+      api.override_step_data(
+          'get ufs host data', stdout=generate_test_ufs_output('20.04.7')),
+      api.override_step_data(
+          'get ufs vm data', stdout=generate_test_ufs_output('20.04.7')),
       api.post_process(post_process.StatusSuccess),
       api.post_process(post_process.DropExpectation),
   )
 
   yield api.test(
-      'chrome_golo_dhcp_no_matching_image_for_os_version',
+      'chrome_golo_dhcp_no_matching_image_for_host_os_version',
       api.properties(),
       api.buildbucket.try_build(),
       changed_files(),
       api.override_step_data(
-          'get ufs host data', stdout=test_ufs_output('Linux Ubuntu 100.04')),
+          'get ufs host data', stdout=generate_test_ufs_output('100.04')),
+      api.expect_status('INFRA_FAILURE'),
+      api.post_process(post_process.StatusException),
+      api.post_process(post_process.DropExpectation),
+  )
+
+  yield api.test(
+      'chrome_golo_dhcp_no_matching_image_for_vm_os_version',
+      api.properties(),
+      api.buildbucket.try_build(),
+      changed_files(),
       api.override_step_data(
-          'get ufs vm data', stdout=test_ufs_output('Linux Ubuntu 100.04')),
-      api.post_process(post_process.StatusSuccess),
+          'get ufs host data', stdout=generate_test_ufs_output('20.04')),
+      api.override_step_data(
+          'get ufs vm data', stdout=generate_test_ufs_output('100.04')),
+      api.expect_status('INFRA_FAILURE'),
+      api.post_process(post_process.StatusException),
       api.post_process(post_process.DropExpectation),
   )
 
