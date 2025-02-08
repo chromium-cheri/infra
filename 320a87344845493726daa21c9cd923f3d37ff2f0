@@ -98,6 +98,30 @@
       },
       "revId": "320a87344845493726daa21c9cd923f3d37ff2f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d10c3d8_e1d5ea8d",
+        "filename": "build/packages/btpeer_manager.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-02-08T00:04:28Z",
+      "side": 1,
+      "message": "I think we can remove it, don\u0027t think we have any users on mac for this utility AFAIK.",
+      "parentUuid": "a989d626_97f6ae40",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "320a87344845493726daa21c9cd923f3d37ff2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
