@@ -14,6 +14,7 @@ import (
 	"sync"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/errors/errtag"
 	"go.chromium.org/luci/common/logging"
 
 	"infra/rts"
@@ -58,7 +59,7 @@ var (
 	}
 	requireAllTestsRegexp = regexp.MustCompile(fmt.Sprintf("^(%s)$", strings.Join(requireAllTests, "|")))
 
-	disableRTS = errors.BoolTag{Key: errors.NewTagKey("skip RTS")}
+	disableRTS = errtag.MakeBool("skip RTS")
 )
 
 // selectIndividualTests calls skipFile for individual tests that should be

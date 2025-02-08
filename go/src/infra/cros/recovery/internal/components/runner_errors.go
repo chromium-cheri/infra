@@ -6,6 +6,7 @@ package components
 
 import (
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/errors/errtag"
 )
 
 var (
@@ -17,23 +18,23 @@ var (
 	StdErrTag = errors.NewTagKey("std_error")
 
 	// 127: linux command line error of command not found.
-	SSHErrorCLINotFound = errors.BoolTag{Key: errors.NewTagKey("ssh_error_cli_not_found")}
+	SSHErrorCLINotFound = errtag.MakeBool("ssh_error_cli_not_found")
 
 	// 124: linux command line error of command timeout.
-	SSHErrorLinuxTimeout = errors.BoolTag{Key: errors.NewTagKey("linux_timeout")}
+	SSHErrorLinuxTimeout = errtag.MakeBool("linux_timeout")
 
 	// other linux error tag.
-	GeneralError = errors.BoolTag{Key: errors.NewTagKey("general_error")}
+	GeneralError = errtag.MakeBool("general_error")
 
 	// internal error tag.
-	SSHErrorInternal = errors.BoolTag{Key: errors.NewTagKey("ssh_error_internal")}
+	SSHErrorInternal = errtag.MakeBool("ssh_error_internal")
 
 	// -1: fail to create ssh session.
-	FailToCreateSSHErrorInternal = errors.BoolTag{Key: errors.NewTagKey("fail_to_create_ssh_error_internal")}
+	FailToCreateSSHErrorInternal = errtag.MakeBool("fail_to_create_ssh_error_internal")
 
 	// -2: session is down, but the server sends no confirmation of the exit status.
-	NoExitStatusErrorInternal = errors.BoolTag{Key: errors.NewTagKey("no_exit_status_error_internal")}
+	NoExitStatusErrorInternal = errtag.MakeBool("no_exit_status_error_internal")
 
 	// other internal error tag.
-	OtherErrorInternal = errors.BoolTag{Key: errors.NewTagKey("other_error_internal")}
+	OtherErrorInternal = errtag.MakeBool("other_error_internal")
 )
