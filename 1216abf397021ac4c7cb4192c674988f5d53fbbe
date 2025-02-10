@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaee5e0d_0b40d479",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-10T05:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f5b1930_064e6187",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 62
+      },
+      "revId": "1216abf397021ac4c7cb4192c674988f5d53fbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f270c17_8c330d63",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-02-10T05:36:36Z",
       "side": 1,
       "message": "Can you add `Bug: 395511751`?",
+      "revId": "1216abf397021ac4c7cb4192c674988f5d53fbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "763100d7_a3ddd250",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-10T05:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f270c17_8c330d63",
       "revId": "1216abf397021ac4c7cb4192c674988f5d53fbbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
