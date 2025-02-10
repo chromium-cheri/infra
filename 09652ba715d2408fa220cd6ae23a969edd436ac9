@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d0ebe6b_2c9a5e51",
+        "filename": "go/src/infra/fleetconsole/alembic/env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-10T16:23:17Z",
+      "side": 1,
+      "message": "nit: I guess this is redundant.",
+      "revId": "09652ba715d2408fa220cd6ae23a969edd436ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c9ed34_eef286b9",
+        "filename": "go/src/infra/fleetconsole/alembic/env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-10T16:23:17Z",
+      "side": 1,
+      "message": "nit: maybe you can use else here to not call secret manager service in case of the `local` env",
+      "fixSuggestions": [
+        {
+          "fixId": "89c263cb_0bfa9403",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/alembic/env.py",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "else:\n  secrets_client \u003d secretmanager.SecretManagerServiceClient()\n  if env \u003d\u003d \u0027dev\u0027:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "09652ba715d2408fa220cd6ae23a969edd436ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2626bf95_f230f7b9",
+        "filename": "go/src/infra/fleetconsole/alembic/env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-10T16:23:17Z",
+      "side": 1,
+      "message": "nit: You can interpolate env directly to the `name` getting rid of the `if` statements",
+      "fixSuggestions": [
+        {
+          "fixId": "c259793a_7dece6bc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/alembic/env.py",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "res \u003d secrets_client.access_secret_version(\n    name\u003df\"projects/fleet-console-{env}/secrets/db-uri/versions/latest\")\ndb_uri \u003d res.payload.data.decode(\"UTF-8\")\nconfig.set_main_option(\"sqlalchemy.url\", db_uri)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "09652ba715d2408fa220cd6ae23a969edd436ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
