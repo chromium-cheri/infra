@@ -12,6 +12,8 @@ from analysis.suspect_filters import FilterLessLikelySuspects
 from analysis.suspect_filters import FilterSuspectFromRobotAuthor
 from analysis.type_enums import LogLevel
 
+from findit_common import gerrit
+
 # The ratio of the probabilities of 2 suspects.
 _PROBABILITY_RATIO = 0.5
 _ABSOLUTE_CONFIDENCE_SCORE = 50
