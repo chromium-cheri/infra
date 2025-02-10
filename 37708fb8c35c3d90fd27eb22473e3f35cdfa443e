@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "892d0701_514cb2a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-02-10T21:45:54Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "37708fb8c35c3d90fd27eb22473e3f35cdfa443e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "44bd6d1d_76241f01",
         "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
         "patchSetId": 1
@@ -31,6 +48,30 @@
       "writtenOn": "2025-02-10T21:43:16Z",
       "side": 1,
       "message": "I\u0027m not sure how I feel about the hard-coding, but I\u0027m not sure we have a choice (it\u0027s either this, or we hard-code where system Python is and put that at the front of the PATH... not sure which is better).",
+      "range": {
+        "startLine": 235,
+        "startChar": 2,
+        "endLine": 236,
+        "endChar": 56
+      },
+      "revId": "37708fb8c35c3d90fd27eb22473e3f35cdfa443e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9292b9b_de2e4797",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-02-10T21:45:54Z",
+      "side": 1,
+      "message": "Yeah, agreed about our lack of better choices at the moment, but we can migrate to something less brittle as soon as a new path opens up.",
+      "parentUuid": "44bd6d1d_76241f01",
       "range": {
         "startLine": 235,
         "startChar": 2,
