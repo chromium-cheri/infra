@@ -2,21 +2,53 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from configparser import Error
 from logging.config import fileConfig
 
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
+
+from google.cloud import secretmanager
 
 from alembic import context
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
+alembic_ini = config.config_ini_section
+
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
 if config.config_file_name is not None:
   fileConfig(config.config_file_name)
+
+
+# Allow user to overwrite the port number from the command line, e.g.
+# ALEMBIC_ENV=foo alembic -x port=<port> upgrade head
+env = context.get_x_argument(as_dictionary=True).get("env")
+if env is None:
+  env = "local"
+
+if env not in ("local", "dev", "prod"):
+  raise Error('env must be either "local", "dev" or "prod" not ' + env)
+if env == 'local':
+  config.set_main_option(
+      "sqlalchemy.url",
+      "postgresql://postgres:password@localhost:5432/fleet_console_db")
+
+secrets_client = secretmanager.SecretManagerServiceClient()
+if env == 'dev':
+  res = secrets_client.access_secret_version(
+      name="projects/fleet-console-dev/secrets/db-uri/versions/latest")
+  db_uri = res.payload.data.decode("UTF-8")
+  config.set_main_option("sqlalchemy.url", db_uri)
+if env == 'prod':
+  res = secrets_client.access_secret_version(
+      name="projects/fleet-console-prod/secrets/db-uri/versions/latest")
+  db_uri = res.payload.data.decode("UTF-8")
+  config.set_main_option("sqlalchemy.url", db_uri)
+
 
 # add your model's MetaData object here
 # for 'autogenerate' support
