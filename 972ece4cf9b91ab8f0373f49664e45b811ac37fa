@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4f3aaf6_e0c8d3cb",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-10T05:25:56Z",
+      "side": 1,
+      "message": "nit: This isn\u0027t a \"expand\" function, though.",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 10
+      },
+      "revId": "972ece4cf9b91ab8f0373f49664e45b811ac37fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f67f3e_25c79f84",
         "filename": "go/src/infra/build/siso/build/deps_msvc.go",
         "patchSetId": 2
