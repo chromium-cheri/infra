@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d134d8c_bd246fd2",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/recovery_mode.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-10T23:50:56Z",
+      "side": 1,
+      "message": "i think the action was allowded to fail. does this is critical? what if that is alread in that state?",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 62
+      },
+      "revId": "a26aa7f50bd6940d867a7bbcead2d579462bc905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
