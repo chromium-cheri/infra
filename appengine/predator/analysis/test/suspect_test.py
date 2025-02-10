@@ -33,11 +33,10 @@ DUMMY_CHANGELOG1 = ChangeLog.FromDict({
             'old_path': 'b.cc',
         },
     ],
-    'commit_url':
-        'https://repo.test/+/1',
+    'commit_url': 'https://repo.test/+/1',
     'code_review_url': 'https://codereview.chromium.org/3281',
     'revision': '1',
-    'reverted_revision': None
+    'reverted_revision': None,
 })
 
 DUMMY_CHANGELOG2 = ChangeLog.FromDict({
@@ -60,21 +59,87 @@ DUMMY_CHANGELOG2 = ChangeLog.FromDict({
             'old_path': 'a.cc',
         },
     ],
-    'commit_url':
-        'https://repo.test/+/2',
+    'commit_url': 'https://repo.test/+/2',
     'code_review_url': 'https://codereview.chromium.org/3290',
     'revision': '2',
-    'reverted_revision': None
+    'reverted_revision': None,
+})
+
+DUMMY_CHANGELOG3 = ChangeLog.FromDict({
+    'author': {
+        'name': 'e@chromium.org',
+        'email': 'e@chromium.org',
+        'time': 'Thu Mar 31 21:24:43 2016',
+    },
+    'committer': {
+        'name': 'e',
+        'email': 'e@chromium.org',
+        'time': 'Thu Mar 31 21:28:39 2016',
+    },
+    'message': """
+    Fix typos in the Predator
+    Add buganizer component Id to the output from Predator
+    Change-Id: I5febc3596589016d9fe511e783f5916135790434
+    """,
+    'commit_position': 175911,
+    'touched_files': [
+        {
+            'change_type': 'modify',
+            'new_path': 'a.cc',
+            'old_path': 'a.cc',
+        },
+    ],
+    'commit_url': 'https://repo.test/+/2',
+    'code_review_url': 'https://chromium-review.googlesource.com/c/chromium/src/+/3290',
+    'revision': '2',
+    'reverted_revision': None,
+})
+
+DUMMY_CHANGELOG4 = ChangeLog.FromDict({
+    'author': {
+        'name': 'e@chromium.org',
+        'email': 'e@chromium.org',
+        'time': 'Thu Mar 31 21:24:43 2016',
+    },
+    'committer': {
+        'name': 'e',
+        'email': 'e@chromium.org',
+        'time': 'Thu Mar 31 21:28:39 2016',
+    },
+    'message': """
+    Fix typos in the Predator
+    Add buganizer component Id to the output from Predator
+    Change-Id: I5febc3
+    """,
+    'commit_position': 175911,
+    'touched_files': [
+        {
+            'change_type': 'modify',
+            'new_path': 'a.cc',
+            'old_path': 'a.cc',
+        },
+    ],
+    'commit_url': 'https://repo.test/+/2',
+    'code_review_url': 'https://chromium-review.googlesource.com/c/chromium/src/+/3290',
+    'revision': '2',
+    'reverted_revision': None,
 })
 
 
 class SuspectTest(unittest.TestCase):
 
   def testSuspectToDict(self):
-    suspect = Suspect(DUMMY_CHANGELOG1, 'src/',
-                      confidence=1, reasons=['MinDistance', 0.5, 'some reason'],
-                      changed_files={'file': 'f', 'blame_url': 'http://b',
-                                     'info': 'min distance (LOC) 5'})
+    suspect = Suspect(
+        DUMMY_CHANGELOG1,
+        'src/',
+        confidence=1.0,
+        reasons=['MinDistance', 0.5, 'some reason'],
+        changed_files={
+            'file': 'f',
+            'blame_url': 'http://b',
+            'info': 'min distance (LOC) 5',
+        },
+    )
 
     expected_suspect_json = {
         'url': DUMMY_CHANGELOG1.commit_url,
@@ -84,10 +149,14 @@ class SuspectTest(unittest.TestCase):
         'author': DUMMY_CHANGELOG1.author.email,
         'time': str(DUMMY_CHANGELOG1.author.time),
         'reasons': ['MinDistance', 0.5, 'some reason'],
-        'changed_files': {'file': 'f', 'blame_url': 'http://b',
-                          'info': 'min distance (LOC) 5'},
-        'confidence': 1,
+        'changed_files': {
+            'file': 'f',
+            'blame_url': 'http://b',
+            'info': 'min distance (LOC) 5',
+        },
+        'confidence': 1.0,
         'description': 'dummy',
+        'rollback_cl': None,
     }
 
     self.assertDictEqual(suspect.ToDict(), expected_suspect_json)
@@ -96,3 +165,32 @@ class SuspectTest(unittest.TestCase):
     suspect = Suspect(DUMMY_CHANGELOG1, 'src/', confidence=1)
     self.assertEqual(suspect.ToString(), str(suspect.ToDict()))
     self.assertEqual(str(suspect), str(suspect.ToDict()))
+
+  def testSuspectToChangeID(self):
+    suspect = Suspect(
+        DUMMY_CHANGELOG3,
+        'src/',
+        confidence=1,
+    )
+    self.assertEqual(
+        suspect.ToChangeID(), 'I5febc3596589016d9fe511e783f5916135790434'
+    )
+    suspect = Suspect(
+        DUMMY_CHANGELOG4,
+        'src/',
+        confidence=1,
+    )
+    self.assertEqual(
+        suspect.ToChangeID(), None
+    )
+
+  def testSuspectToRevertURL(self):
+    suspect = Suspect(
+        DUMMY_CHANGELOG3,
+        'src/',
+        confidence=1,
+    )
+    self.assertEqual(
+        suspect.ToRevertURL(567890),
+        'https://chromium-review.googlesource.com/c/chromium/src/+/567890',
+    )

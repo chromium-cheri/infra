@@ -4,6 +4,7 @@
 
 import logging
 
+from analysis import gerrit
 from analysis import log_util
 from analysis.linear.model import UnnormalizedLogLinearModel
 from analysis.suspect import Suspect
@@ -12,10 +13,12 @@ from analysis.suspect_filters import FilterLessLikelySuspects
 from analysis.suspect_filters import FilterSuspectFromRobotAuthor
 from analysis.type_enums import LogLevel
 
+
 # The ratio of the probabilities of 2 suspects.
 _PROBABILITY_RATIO = 0.5
 _ABSOLUTE_CONFIDENCE_SCORE = 50
-
+_HIGH_CONFIDENCE_SCORE = 35
+_HOSTNAME = "chromium-review.googlesource.com"
 
 class ChangelistClassifier(object):
   """A ``LogLinearModel``-based implementation of CL classification."""
@@ -68,7 +71,7 @@ class ChangelistClassifier(object):
     suspects = self.GenerateSuspects(report)
     if not suspects:
       logging.warning('%s.__call__: Found no suspects for report: %s',
-          self.__class__.__name__, str(report))
+                      self.__class__.__name__, str(report))
       return []
 
     if len(suspects) == 1:
@@ -163,10 +166,11 @@ class ChangelistClassifier(object):
       score = score_given_report(suspect)
       if self._model.LogZeroish(score):
         logging.debug('Discarding suspect because it has zero probability: %s'
-            % str(suspect.ToDict()))
+                      % str(suspect.ToDict()))
         continue
 
       suspect.confidence = score
+      suspect.rollback_cl = self.GetRollBackCL(suspect)
       # features is ``MetaFeatureValue`` object containing all feature values.
       features = features_given_report(suspect)
       suspect.reasons = self._model.FilterReasonWithWeight(features.reason)
@@ -193,3 +197,21 @@ class ChangelistClassifier(object):
     suspects = self._FilterSuspects(suspects, self._before_ranking_filters)
     suspects = self.RankSuspects(report, suspects)
     return self._FilterSuspects(suspects, self._after_ranking_filters)
+
+  def GetRollBackCL(self, suspect):
+    if not suspect:
+      return None
+    # if suspect.confidence < _HIGH_CONFIDENCE_SCORE:
+    #   return None
+    change_Id = suspect.ToChangeID()
+    if not change_Id:
+      return None
+    try:
+      change_number = gerrit.rollback_change(_HOSTNAME, change_Id).get('_number')
+      rollback_url = suspect.ToRevertURL(change_number)
+    except Exception as e:
+      logging.warning('Failed to get rollback change for %s: %s',
+                      change_Id, str(e))
+      return None
+    logging.info('Rollback change for %s: %s', change_Id, rollback_url)
+    return rollback_url
