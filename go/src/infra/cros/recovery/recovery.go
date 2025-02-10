@@ -211,7 +211,7 @@ func ParsedDefaultConfiguration(ctx context.Context, tn buildbucket.TaskName, ds
 	if c, err := defaultConfiguration(tn, ds); err != nil {
 		return nil, errors.Annotate(err, "parse default configuration").Err()
 	} else if cv, err := config.Validate(ctx, c, execs.Exist); err != nil {
-		return nil, errors.Annotate(err, "parse default configuration").Err()
+		return nil, errors.Annotate(err, "validate default configuration").Err()
 	} else {
 		return cv, nil
 	}
