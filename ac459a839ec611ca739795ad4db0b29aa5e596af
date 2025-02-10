@@ -16,6 +16,29 @@
       "message": "Swapping myself for Chris who is the SME in this area",
       "revId": "ac459a839ec611ca739795ad4db0b29aa5e596af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d90c25_bc195b66",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/cpcon_publish_upload_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2025-02-10T17:16:26Z",
+      "side": 1,
+      "message": "are these usually equivalent?\n\nin line 102-103 it seems the `buildName` takes precedence over `label-image` but the condition here may terminate if `label-image` is extracted first while `buildName` has yet to be extracted.",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "ac459a839ec611ca739795ad4db0b29aa5e596af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
