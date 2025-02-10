@@ -75,6 +75,9 @@ func (msvc depsMSVC) fixCmdInputs(ctx context.Context, b *Builder, cmd *execute.
 		}
 	} else {
 		clog.Infof(ctx, "cmd platform=%q", cmd.Platform)
+		expandFn = func(ctx context.Context, files []string) []string {
+			return fixCaseSensitiveIncludes(ctx, b, files)
+		}
 	}
 
 	fn := func(ctx context.Context, dir string) (merkletree.TreeEntry, error) {
@@ -246,6 +249,24 @@ func (depsMSVC) scandeps(ctx context.Context, b *Builder, step *Step) ([]string,
 		ins[i] = b.path.Intern(ins[i])
 	}
 	return ins, nil
+}
+
+func fixCaseSensitiveIncludes(ctx context.Context, b *Builder, files []string) []string {
+	m := make(map[string]bool)
+
+	for _, f := range files {
+		m[strings.ToLower(f)] = true
+	}
+	if len(files) == len(m) {
+		return files
+	}
+	clog.Infof(ctx, "fix cs %d -> %d", len(files), len(m))
+	files = make([]string, len(m))
+	for f := range m {
+		files = append(files, f)
+	}
+	sort.Strings(files)
+	return files
 }
 
 func expandCPPCaseSensitiveIncludes(ctx context.Context, b *Builder, files []string) []string {
