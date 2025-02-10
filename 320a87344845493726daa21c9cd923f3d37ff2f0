@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ede17f_33926eff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-10T09:23:45Z",
+      "side": 1,
+      "message": "I\u0027ve actually update an original folder with all linter fixes and reupload it here. \nSo know no linter warnings/errors in CL. \nCan you pls revote again for latest changes?",
+      "parentUuid": "361a3658_b311ecd1",
+      "revId": "320a87344845493726daa21c9cd923f3d37ff2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3989d15c_39ee3a45",
