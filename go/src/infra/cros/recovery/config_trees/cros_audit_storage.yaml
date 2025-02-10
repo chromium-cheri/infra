@@ -390,6 +390,22 @@ plans:
                             - 'mode. In some cases RO FW is not allowed to boot in '
                             - 'recovery mode with active PD, so we will change it to '
                             - sink-mode if required.
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail)
+                              exec_name: servo_set
+                              exec_args:
+                                - command:cold_reset_select
+                                - string_value:gsc_ec_reset
+                              docs:
+                                - https://issuetracker.google.com/302370064 Use gsc_ec_reset instead of gsc_reset for c2d2 devices.
+                                - This is faft ccd should be open and in factory mode, so gsc_ec_reset should be accessible.
+                              conditions:
+                                - name: Servo used c2d2
+                                  exec_name: servo_type_regex_match
+                                  exec_args:
+                                    - regex:c2d2
+                                  docs:
+                                    - Verify that servo uses c2d2
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:
@@ -617,6 +633,21 @@ plans:
                                     - name: Setup has servo info
                                       exec_name: dut_servo_host_present
                       dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail)
+                          exec_name: servo_set
+                          exec_args:
+                            - command:cold_reset_select
+                            - string_value:gsc_ec_reset
+                          docs:
+                            - https://issuetracker.google.com/302370064 Use gsc_ec_reset instead of gsc_reset for c2d2 devices.
+                            - This is faft ccd should be open and in factory mode, so gsc_ec_reset should be accessible.
+                          conditions:
+                            - name: Servo used c2d2
+                              exec_name: servo_type_regex_match
+                              exec_args:
+                                - regex:c2d2
+                              docs:
+                                - Verify that servo uses c2d2
                         - name: Set fw_wp_state to force_off
                           exec_name: servo_set
                           exec_args:
@@ -841,6 +872,22 @@ plans:
                             - 'mode. In some cases RO FW is not allowed to boot in '
                             - 'recovery mode with active PD, so we will change it to '
                             - sink-mode if required.
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail)
+                              exec_name: servo_set
+                              exec_args:
+                                - command:cold_reset_select
+                                - string_value:gsc_ec_reset
+                              docs:
+                                - https://issuetracker.google.com/302370064 Use gsc_ec_reset instead of gsc_reset for c2d2 devices.
+                                - This is faft ccd should be open and in factory mode, so gsc_ec_reset should be accessible.
+                              conditions:
+                                - name: Servo used c2d2
+                                  exec_name: servo_type_regex_match
+                                  exec_args:
+                                    - regex:c2d2
+                                  docs:
+                                    - Verify that servo uses c2d2
                         - name: Wait to be SSHable (normal boot) (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_ssh
                           docs:

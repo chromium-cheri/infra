@@ -264,6 +264,7 @@ func deployActions() map[string]*Action {
 			Dependencies: []string{
 				"Is servod running",
 				"Wait to be SSHable (normal boot)",
+				"Set cold_reset for c2d2",
 			},
 			ExecName: "cros_install_in_recovery_mode",
 			ExecExtraArgs: []string{

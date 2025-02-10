@@ -3734,6 +3734,9 @@ func crosRepairActions() map[string]*Action {
 				"recovery mode with active PD, so we will change it to ",
 				"sink-mode if required.",
 			},
+			Dependencies: []string{
+				"Set cold_reset for c2d2",
+			},
 			ExecName: "cros_install_in_recovery_mode",
 			ExecExtraArgs: []string{
 				"run_custom_commands:false",
@@ -3766,6 +3769,9 @@ func crosRepairActions() map[string]*Action {
 				"recovery mode with active PD, so we will change it to ",
 				"sink-mode if required.",
 			},
+			Dependencies: []string{
+				"Set cold_reset for c2d2",
+			},
 			ExecName: "cros_install_in_recovery_mode",
 			ExecExtraArgs: []string{
 				"run_custom_commands:false",
@@ -3794,6 +3800,9 @@ func crosRepairActions() map[string]*Action {
 		"Restore FW from USB drive": {
 			Docs: []string{
 				"The goal to force update DUT fw when devices booted in the recovery mode from USB-stick",
+			},
+			Dependencies: []string{
+				"Set cold_reset for c2d2",
 			},
 			ExecName: "cros_install_in_recovery_mode",
 			ExecExtraArgs: []string{
@@ -3830,6 +3839,7 @@ func crosRepairActions() map[string]*Action {
 				"Is servo USB key detected",
 			},
 			Dependencies: []string{
+				"Set cold_reset for c2d2",
 				"Set fw_wp_state to force_off",
 			},
 			ExecName: "cros_install_in_recovery_mode",
@@ -5071,6 +5081,30 @@ func crosRepairActions() map[string]*Action {
 				"expected_string_value:force_off",
 			},
 			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"Servo used c2d2": {
+			Docs: []string{
+				"Verify that servo uses c2d2",
+			},
+			ExecName: "servo_type_regex_match",
+			ExecExtraArgs: []string{
+				"regex:c2d2",
+			},
+		},
+		"Set cold_reset for c2d2": {
+			Docs: []string{
+				"https://issuetracker.google.com/302370064 Use gsc_ec_reset instead of gsc_reset for c2d2 devices.",
+				"This is faft ccd should be open and in factory mode, so gsc_ec_reset should be accessible.",
+			},
+			Conditions: []string{
+				"Servo used c2d2",
+			},
+			ExecName: "servo_set",
+			ExecExtraArgs: []string{
+				"command:cold_reset_select",
+				"string_value:gsc_ec_reset",
+			},
 			AllowFailAfterRecovery: true,
 		},
 	}
