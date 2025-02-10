@@ -16,6 +16,24 @@
       "message": "nit: revert blank line",
       "revId": "e17892762b4d6b89d819010db8f2f5689a8e4499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c067ab7_625fe4bf",
+        "filename": "go/src/infra/cros/internal/branch/helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-02-10T03:29:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1660724_6f733a26",
+      "revId": "e17892762b4d6b89d819010db8f2f5689a8e4499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
