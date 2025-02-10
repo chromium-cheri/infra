@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "707a59fb_c24f4567",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-10T21:24:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1b32cd3a_68dc1b3b",
+      "range": {
+        "startLine": 107,
+        "startChar": 111,
+        "endLine": 107,
+        "endChar": 115
+      },
+      "revId": "ac305303a761509afe8df38ba1a05d138f48e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a813eb9c_e8647313",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-10T21:04:46Z",
       "side": 1,
       "message": "same question.",
+      "range": {
+        "startLine": 117,
+        "startChar": 71,
+        "endLine": 117,
+        "endChar": 123
+      },
+      "revId": "ac305303a761509afe8df38ba1a05d138f48e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d6cdb1_866ac673",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-10T21:24:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a813eb9c_e8647313",
       "range": {
         "startLine": 117,
         "startChar": 71,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87107c31_8d876e65",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-10T21:24:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8167d081_c7da1c1b",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 48
+      },
+      "revId": "ac305303a761509afe8df38ba1a05d138f48e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31726a28_7b7a4bcd",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-02-10T21:04:46Z",
       "side": 1,
       "message": "same question aout quantity.",
+      "range": {
+        "startLine": 190,
+        "startChar": 49,
+        "endLine": 190,
+        "endChar": 84
+      },
+      "revId": "ac305303a761509afe8df38ba1a05d138f48e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "929b9a3a_3582a89d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-10T21:24:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "31726a28_7b7a4bcd",
       "range": {
         "startLine": 190,
         "startChar": 49,
