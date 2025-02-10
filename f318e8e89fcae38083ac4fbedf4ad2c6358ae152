@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5f9950_97dcb188",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-10T05:14:50Z",
+      "side": 1,
+      "message": "ah, better to preserve original case?",
+      "revId": "f318e8e89fcae38083ac4fbedf4ad2c6358ae152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
