@@ -152,7 +152,7 @@ func testRun_ConfigTreeChanges(t *testing.T, name string, setupType tlw.DUTSetup
 	ctx := context.Background()
 	config, err := ParsedDefaultConfiguration(ctx, taskName, setupType)
 	if err != nil {
-		t.Errorf("TestConfigTreeChanges:%q -> fail to read configuration", name)
+		t.Errorf("TestConfigTreeChanges:%q -> fail to read configuration: %v", name, err)
 		return
 	}
 	configTree := tree.ConvertConfiguration(config, shortVersion)

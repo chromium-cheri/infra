@@ -2388,6 +2388,10 @@ plans:
                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                  dependencies:
+                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                      conditions:
+                        - name: Servo used c2d2 ('servo_type_regex_match')
                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: Install OS in recovery mode by booting from servo USB-drive (with FW update) ('sample_pass') (ALWAYS_RUN)
@@ -2485,6 +2489,10 @@ plans:
                     - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                  dependencies:
+                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                      conditions:
+                        - name: Servo used c2d2 ('servo_type_regex_match')
                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -2925,6 +2933,10 @@ plans:
                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                  dependencies:
+                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                      conditions:
+                        - name: Servo used c2d2 ('servo_type_regex_match')
                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -2995,6 +3007,9 @@ plans:
                           conditions:
                             - name: Setup has servo info ('dut_servo_host_present')
               dependencies:
+                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                  conditions:
+                    - name: Servo used c2d2 ('servo_type_regex_match')
                 - name: Set fw_wp_state to force_off ('servo_set')
                   dependencies:
                     - name: Setup has servo info ('dut_servo_host_present')
@@ -3058,6 +3073,10 @@ plans:
                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                  dependencies:
+                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                      conditions:
+                        - name: Servo used c2d2 ('servo_type_regex_match')
                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -3371,6 +3390,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -3441,6 +3464,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -3504,6 +3530,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -3776,6 +3806,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -3846,6 +3880,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -3909,6 +3946,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -4181,6 +4222,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -4251,6 +4296,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -4314,6 +4362,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -4586,6 +4638,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -4656,6 +4712,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -4719,6 +4778,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -5009,6 +5072,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -5079,6 +5146,9 @@ plans:
                               conditions:
                                 - name: Setup has servo info ('dut_servo_host_present')
                   dependencies:
+                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                      conditions:
+                        - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Set fw_wp_state to force_off ('servo_set')
                       dependencies:
                         - name: Setup has servo info ('dut_servo_host_present')
@@ -5142,6 +5212,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -5429,6 +5503,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -5499,6 +5577,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -5562,6 +5643,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -5859,6 +5944,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -5990,6 +6079,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -6060,6 +6153,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -6123,6 +6219,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -6420,6 +6520,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -6559,6 +6663,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -6698,6 +6806,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -6837,6 +6949,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -6998,6 +7114,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -7068,6 +7188,9 @@ plans:
                                   conditions:
                                     - name: Setup has servo info ('dut_servo_host_present')
                       dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Set fw_wp_state to force_off ('servo_set')
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present')
@@ -7131,6 +7254,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -7396,6 +7523,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in DEV mode, with force to DEV-mode ('sample_pass')
@@ -7559,6 +7690,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -7629,6 +7764,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -7692,6 +7830,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -7989,6 +8131,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -8283,6 +8429,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in recovery mode by booting from servo USB-drive (with FW update) ('sample_pass') (ALWAYS_RUN)
@@ -8380,6 +8530,10 @@ plans:
                         - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -8667,6 +8821,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -8737,6 +8895,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -8800,6 +8961,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -9097,6 +9262,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -9231,6 +9400,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -9301,6 +9474,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -9364,6 +9540,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -9661,6 +9841,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -9799,6 +9983,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode, with force to DEV-mode ('sample_pass')
@@ -9952,6 +10140,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in recovery mode by booting from servo USB-drive (with FW update) ('sample_pass') (ALWAYS_RUN)
@@ -10049,6 +10241,10 @@ plans:
                         - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -10336,6 +10532,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -10406,6 +10606,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -10469,6 +10672,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -10766,6 +10973,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -10900,6 +11111,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -10970,6 +11185,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -11033,6 +11251,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -11330,6 +11552,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -11468,6 +11694,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode, with force to DEV-mode ('sample_pass')
@@ -11621,6 +11851,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -11755,6 +11989,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -11825,6 +12063,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -11888,6 +12129,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -12185,6 +12430,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -12352,6 +12601,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -12541,6 +12794,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -12685,6 +12942,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -12827,6 +13088,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -12897,6 +13162,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -12960,6 +13228,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -13257,6 +13529,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -13382,6 +13658,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -13532,6 +13812,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -13602,6 +13886,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -13665,6 +13952,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -13962,6 +14253,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -14073,6 +14368,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -14212,6 +14511,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -14282,6 +14585,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -14345,6 +14651,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -14642,6 +14952,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -14780,6 +15094,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode, with force to DEV-mode ('sample_pass')
@@ -14947,6 +15265,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -15104,6 +15426,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -15174,6 +15500,9 @@ plans:
                                   conditions:
                                     - name: Setup has servo info ('dut_servo_host_present')
                       dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Set fw_wp_state to force_off ('servo_set')
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present')
@@ -15237,6 +15566,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -15528,6 +15861,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -15598,6 +15935,9 @@ plans:
                                   conditions:
                                     - name: Setup has servo info ('dut_servo_host_present')
                       dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Set fw_wp_state to force_off ('servo_set')
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present')
@@ -15661,6 +16001,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -15962,6 +16306,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -16032,6 +16380,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -16095,6 +16446,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -16396,6 +16751,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -16466,6 +16825,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -16529,6 +16891,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -16833,6 +17199,10 @@ plans:
                                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                     - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                      dependencies:
+                                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Servo used c2d2 ('servo_type_regex_match')
                                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -16903,6 +17273,9 @@ plans:
                                               conditions:
                                                 - name: Setup has servo info ('dut_servo_host_present')
                                   dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                     - name: Set fw_wp_state to force_off ('servo_set')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present')
@@ -16966,6 +17339,10 @@ plans:
                                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                      dependencies:
+                                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Servo used c2d2 ('servo_type_regex_match')
                                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -17268,6 +17645,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -17338,6 +17719,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -17401,6 +17785,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -17701,6 +18089,10 @@ plans:
                                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                     - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                      dependencies:
+                                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Servo used c2d2 ('servo_type_regex_match')
                                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -17771,6 +18163,9 @@ plans:
                                               conditions:
                                                 - name: Setup has servo info ('dut_servo_host_present')
                                   dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                     - name: Set fw_wp_state to force_off ('servo_set')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present')
@@ -17834,6 +18229,10 @@ plans:
                                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                      dependencies:
+                                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Servo used c2d2 ('servo_type_regex_match')
                                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -18133,6 +18532,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -18203,6 +18606,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -18266,6 +18672,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -18542,6 +18952,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -18612,6 +19026,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -18675,6 +19092,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -18969,6 +19390,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -19039,6 +19464,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -19102,6 +19530,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -19378,6 +19810,10 @@ plans:
                                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                     - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                      dependencies:
+                                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Servo used c2d2 ('servo_type_regex_match')
                                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -19448,6 +19884,9 @@ plans:
                                               conditions:
                                                 - name: Setup has servo info ('dut_servo_host_present')
                                   dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                     - name: Set fw_wp_state to force_off ('servo_set')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present')
@@ -19511,6 +19950,10 @@ plans:
                                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                      dependencies:
+                                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Servo used c2d2 ('servo_type_regex_match')
                                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -19808,6 +20251,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -19878,6 +20325,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -19941,6 +20391,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -20221,6 +20675,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -20291,6 +20749,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -20354,6 +20815,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -20626,6 +21091,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -20696,6 +21165,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -20759,6 +21231,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -21035,6 +21511,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -21105,6 +21585,9 @@ plans:
                                   conditions:
                                     - name: Setup has servo info ('dut_servo_host_present')
                       dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Set fw_wp_state to force_off ('servo_set')
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present')
@@ -21168,6 +21651,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -21451,6 +21938,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -21521,6 +22012,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -21584,6 +22078,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -21881,6 +22379,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -22103,6 +22605,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -22173,6 +22679,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -22236,6 +22745,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -22533,6 +23046,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -22816,6 +23333,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -22886,6 +23407,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -22949,6 +23473,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -23246,6 +23774,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -23380,6 +23912,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -23450,6 +23986,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -23513,6 +24052,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -23810,6 +24353,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -23948,6 +24495,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in DEV mode, with force to DEV-mode ('sample_pass')
@@ -24140,6 +24691,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -24304,6 +24859,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: Set VPD region:us (Allow to fail) ('cros_set_vpd_value')
@@ -24408,6 +24967,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -24478,6 +25041,9 @@ plans:
                                   conditions:
                                     - name: Setup has servo info ('dut_servo_host_present')
                       dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Set fw_wp_state to force_off ('servo_set')
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present')
@@ -24541,6 +25107,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -24827,6 +25397,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -24897,6 +25471,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -24960,6 +25537,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -25257,6 +25838,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
@@ -25645,6 +26230,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -25715,6 +26304,9 @@ plans:
                                   conditions:
                                     - name: Setup has servo info ('dut_servo_host_present')
                       dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Set fw_wp_state to force_off ('servo_set')
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present')
@@ -25778,6 +26370,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -26100,6 +26696,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -26170,6 +26770,9 @@ plans:
                                   conditions:
                                     - name: Setup has servo info ('dut_servo_host_present')
                       dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Set fw_wp_state to force_off ('servo_set')
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present')
@@ -26233,6 +26836,10 @@ plans:
                             - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                          dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                         - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -26617,6 +27224,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -26687,6 +27298,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -26750,6 +27364,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -27027,6 +27645,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -27097,6 +27719,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -27160,6 +27785,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -27432,6 +28061,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -27502,6 +28135,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -27565,6 +28201,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -27837,6 +28477,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -27907,6 +28551,9 @@ plans:
                                       conditions:
                                         - name: Setup has servo info ('dut_servo_host_present')
                           dependencies:
+                            - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                              conditions:
+                                - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Set fw_wp_state to force_off ('servo_set')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present')
@@ -27970,6 +28617,10 @@ plans:
                                 - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                              dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                             - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -28242,6 +28893,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Update FW from fw-image by servo and wait for boot ('sample_pass')
@@ -28312,6 +28967,9 @@ plans:
                                           conditions:
                                             - name: Setup has servo info ('dut_servo_host_present')
                               dependencies:
+                                - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Set fw_wp_state to force_off ('servo_set')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present')
@@ -28375,6 +29033,10 @@ plans:
                                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                                  dependencies:
+                                    - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Servo used c2d2 ('servo_type_regex_match')
                                 - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -28641,6 +29303,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in DEV mode, with force to DEV-mode ('sample_pass')
@@ -28992,6 +29658,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: ADB set Android as always awake ('ctr_make_awake_always') (ALWAYS_RUN)
@@ -29263,6 +29933,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: Read bootId ('cros_read_bootid')
@@ -29495,6 +30169,10 @@ plans:
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Mark as Chrome based OS (Allow to fail) ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive (no storage check) ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in recovery mode by booting from servo USB-drive (with FW update) ('sample_pass') (ALWAYS_RUN)
@@ -29592,6 +30270,10 @@ plans:
                         - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
+                      dependencies:
+                        - name: Set cold_reset for c2d2 (Allow to fail) ('servo_set') (ALWAYS_RUN)
+                          conditions:
+                            - name: Servo used c2d2 ('servo_type_regex_match')
                     - name: Wait to be SSHable (normal boot) ('cros_ssh') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
