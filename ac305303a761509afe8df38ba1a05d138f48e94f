@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3707cc3d_3cb9ef4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-10T21:04:46Z",
+      "side": 1,
+      "message": "me",
+      "revId": "ac305303a761509afe8df38ba1a05d138f48e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b32cd3a_68dc1b3b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-10T21:04:46Z",
+      "side": 1,
+      "message": "that list can be very big, do we want to print it or just a count of devices?",
+      "range": {
+        "startLine": 107,
+        "startChar": 111,
+        "endLine": 107,
+        "endChar": 115
+      },
+      "revId": "ac305303a761509afe8df38ba1a05d138f48e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a813eb9c_e8647313",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-10T21:04:46Z",
+      "side": 1,
+      "message": "same question.",
+      "range": {
+        "startLine": 117,
+        "startChar": 71,
+        "endLine": 117,
+        "endChar": 123
+      },
+      "revId": "ac305303a761509afe8df38ba1a05d138f48e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8167d081_c7da1c1b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-10T21:04:46Z",
+      "side": 1,
+      "message": "i think identifyBotsForRepair gives clear names and skip host need to be after that or i missed something?",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 48
+      },
+      "revId": "ac305303a761509afe8df38ba1a05d138f48e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31726a28_7b7a4bcd",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-10T21:04:46Z",
+      "side": 1,
+      "message": "same question aout quantity.",
+      "range": {
+        "startLine": 190,
+        "startChar": 49,
+        "endLine": 190,
+        "endChar": 84
+      },
+      "revId": "ac305303a761509afe8df38ba1a05d138f48e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
