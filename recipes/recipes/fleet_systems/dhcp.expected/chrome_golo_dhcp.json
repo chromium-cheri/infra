@@ -20,47 +20,6 @@
   },
   {
     "cmd": [
-      "cipd",
-      "ensure",
-      "-root",
-      "[CLEANUP]/packages",
-      "-ensure-file",
-      "infra/shivas/${platform} prod",
-      "-max-threads",
-      "0",
-      "-json-output",
-      "/path/to/tmp/json"
-    ],
-    "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "project:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
-    "name": "ensure shivas installed",
-    "~followup_annotations": [
-      "@@@STEP_LOG_LINE@json.output@{@@@",
-      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
-      "@@@STEP_LOG_LINE@json.output@      {@@@",
-      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-prod------------\",@@@",
-      "@@@STEP_LOG_LINE@json.output@        \"package\": \"infra/shivas/resolved-platform\"@@@",
-      "@@@STEP_LOG_LINE@json.output@      }@@@",
-      "@@@STEP_LOG_LINE@json.output@    ]@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@}@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
       "vpython3",
       "RECIPE_REPO[depot_tools]/gerrit_client.py",
       "changes",
@@ -247,7 +206,7 @@
       "--json-output",
       "/path/to/tmp/json",
       "copy",
-      "[START_DIR]/chrome_golo/services/dhcpd/zone_host_map.json",
+      "[START_DIR]/chrome_golo/services/dhcpd/zone_os_map.json",
       "/path/to/tmp/"
     ],
     "infra_step": true,
@@ -263,15 +222,15 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "read services/dhcpd/zone_host_map.json",
+    "name": "read services/dhcpd/zone_os_map.json",
     "~followup_annotations": [
-      "@@@STEP_LOG_LINE@zone_host_map.json@{@@@",
-      "@@@STEP_LOG_LINE@zone_host_map.json@  \"test_zone\": [@@@",
-      "@@@STEP_LOG_LINE@zone_host_map.json@    \"test-host\"@@@",
-      "@@@STEP_LOG_LINE@zone_host_map.json@  ],@@@",
-      "@@@STEP_LOG_LINE@zone_host_map.json@  \"test_zone_no_hosts\": []@@@",
-      "@@@STEP_LOG_LINE@zone_host_map.json@}@@@",
-      "@@@STEP_LOG_END@zone_host_map.json@@@"
+      "@@@STEP_LOG_LINE@zone_os_map.json@{@@@",
+      "@@@STEP_LOG_LINE@zone_os_map.json@  \"test_zone\": [@@@",
+      "@@@STEP_LOG_LINE@zone_os_map.json@    \"24.04\"@@@",
+      "@@@STEP_LOG_LINE@zone_os_map.json@  ],@@@",
+      "@@@STEP_LOG_LINE@zone_os_map.json@  \"test_zone_no_oses\": []@@@",
+      "@@@STEP_LOG_LINE@zone_os_map.json@}@@@",
+      "@@@STEP_LOG_END@zone_os_map.json@@@"
     ]
   },
   {
@@ -301,87 +260,6 @@
     "~followup_annotations": [
       "@@@STEP_LOG_LINE@files@chrome_golo/services/dhcpd/test_zone/foo@@@",
       "@@@STEP_LOG_END@files@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "[CLEANUP]/packages/shivas",
-      "get",
-      "host",
-      "-json",
-      "-namespace",
-      "browser",
-      "-noemit",
-      "test-host"
-    ],
-    "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "project:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
-    "name": "get ufs host data",
-    "~followup_annotations": [
-      "@@@STEP_LOG_LINE@json.output@[@@@",
-      "@@@STEP_LOG_LINE@json.output@  {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"name\": \"test-host\",@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"osVersion\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@      \"value\": \"Linux Ubuntu 14.04\"@@@",
-      "@@@STEP_LOG_LINE@json.output@    }@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@]@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "[CLEANUP]/packages/shivas",
-      "get",
-      "vm",
-      "-json",
-      "-namespace",
-      "browser",
-      "-noemit",
-      "test-host"
-    ],
-    "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "project:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
-    "name": "get ufs vm data",
-    "~followup_annotations": [
-      "@@@STEP_LOG_LINE@json.output@[@@@",
-      "@@@STEP_LOG_LINE@json.output@  {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"name\": \"test-host\",@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"osVersion\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@      \"value\": \"Linux Ubuntu 14.04\"@@@",
-      "@@@STEP_LOG_LINE@json.output@    }@@@",
-      "@@@STEP_LOG_LINE@json.output@  }@@@",
-      "@@@STEP_LOG_LINE@json.output@]@@@",
-      "@@@STEP_LOG_END@json.output@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "name": "test_zone:",
-    "~followup_annotations": [
-      "@@@STEP_TEXT@test-host: 14.04@@@"
     ]
   },
   {
@@ -440,7 +318,7 @@
       "--config",
       "[CLEANUP]/.docker",
       "pull",
-      "gcr.io/chops-public-images-prod/fleet_systems/dhcp/14.04:latest"
+      "gcr.io/chops-public-images-prod/fleet_systems/dhcp/24.04:latest"
     ],
     "luci_context": {
       "realm": {
@@ -454,7 +332,7 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "docker pull fleet_systems/dhcp/14.04:latest"
+    "name": "docker pull fleet_systems/dhcp/24.04:latest"
   },
   {
     "cmd": [
@@ -464,7 +342,7 @@
       "--config-file",
       "[CLEANUP]/.docker",
       "--image",
-      "gcr.io/chops-public-images-prod/fleet_systems/dhcp/14.04:latest",
+      "gcr.io/chops-public-images-prod/fleet_systems/dhcp/24.04:latest",
       "--dir-map",
       "[START_DIR]/chrome_golo",
       "/src",
@@ -483,7 +361,7 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "DHCP config test for test_zone on 14.04"
+    "name": "DHCP config test for test_zone on 24.04"
   },
   {
     "name": "$result"
