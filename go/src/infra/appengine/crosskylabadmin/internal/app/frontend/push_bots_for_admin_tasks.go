@@ -104,13 +104,17 @@ func (p *adminTaskBotPusher) repairDUTsWithRecentLabstationReboots(ctx context.C
 	if err != nil {
 		return err
 	}
+	logging.Infof(ctx, "repairDUTsWithRecentLabstationReboots - list of duts before filtering skipped hosts: %s", duts)
+
 	var filteredDuts []string
 	for _, dut := range duts {
 		if skipHostMap[dut] {
+			logging.Infof(ctx, "skipped dut: %s", dut)
 			continue
 		}
 		filteredDuts = append(filteredDuts, dut)
 	}
+	logging.Infof(ctx, "repairDUTsWithRecentLabstationReboots - list of duts after filtering skipped hosts: %s", filteredDuts)
 	// TODO(gregorynisbet): Do we want to consider other states here besides repair failed?
 	err = clients.PushRepairDUTs(ctx, filteredDuts, "repair_failed", cfg.Swarming.BotPool)
 	if err != nil {
@@ -129,19 +133,21 @@ func (p *adminTaskBotPusher) pushRepairDUTsForGivenPool(ctx context.Context, swa
 	if p.swarmingClient == nil {
 		return errors.New("swarmingClient cannot be nil in pushRepairDUTsForGivenPool")
 	}
-	var bots []*swarmingv2.BotInfo
 	rawBots, err := p.swarmingClient.ListAliveIdleBotsInPool(ctx, swarmingPool, dims)
 
-	for _, bot := range rawBots {
-		if skipHostMap[bot.BotId] {
-			continue
-		}
-		bots = append(bots, bot)
-	}
 	if err != nil {
 		return errors.Annotate(err, "failed to list alive idle bots with dut_state %q", dutState).Err()
 	} else {
-		logging.Infof(ctx, "successfully get %d alive idle cros bots with dut_state %q in pool %q.", len(bots), dutState, swarmingPool)
+		logging.Infof(ctx, "successfully get %d alive idle cros bots with dut_state %q in pool %q.", len(rawBots), dutState, swarmingPool)
+		var bots []*swarmingv2.BotInfo
+		for _, bot := range rawBots {
+			if skipHostMap[bot.BotId] {
+				logging.Infof(ctx, "skipped host: %s", bot.BotId)
+				continue
+			}
+			bots = append(bots, bot)
+		}
+		logging.Infof(ctx, "pushRepairDUTsForGivenPool - number of alive bots after filtering skipped hosts: %s", len(rawBots))
 		//Parse BOT id to schedule tasks for readability.
 		repairBOTs := identifyBotsForRepair(ctx, bots)
 		err = clients.PushRepairDUTs(ctx, repairBOTs, dutState, swarmingPool)
@@ -181,6 +187,7 @@ func (p *adminTaskBotPusher) pushBotsForAdminTasksImpl(ctx context.Context, req 
 	case fleet.DutState_RepairFailed:
 		skipHostList = cfg.GetParis().GetDutRepairOnRepairFailed().GetSkipHosts()
 	}
+	logging.Infof(ctx, "pushBotsForAdminTasksImpl - skip hosts list: %s", skipHostList)
 
 	skipHostMap := make(map[string]bool, len(skipHostList))
 	for _, value := range skipHostList {
