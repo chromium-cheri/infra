@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b1d800_9b5e3628",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-10T19:06:09Z",
+      "side": 1,
+      "message": "btw recovery boot is power_state:rec and it is called only in a few places, wonder if instead of add the action we can just add it to the code.\n\nalso the question if that is applicable for all devcies which uses c2d2?",
+      "revId": "dd5c48d4ee67fa99d84cda226fbe8f7adb6a1a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbb4ae9_6038db33",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5093,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-10T19:06:09Z",
+      "side": 1,
+      "message": "please apply `MetricsConfig: \u0026MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},`",
+      "range": {
+        "startLine": 5093,
+        "startChar": 3,
+        "endLine": 5093,
+        "endChar": 5
+      },
+      "revId": "dd5c48d4ee67fa99d84cda226fbe8f7adb6a1a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f6c845_ae73f5dc",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-10T19:06:09Z",
+      "side": 1,
+      "message": "I assume that we need to set it always after each retry? if yes, please add run-always options.",
+      "fixSuggestions": [
+        {
+          "fixId": "bd0cdf33_6ea9f652",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 5109,
+                "startChar": 0,
+                "endLine": 5109,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tRunControl:             RunControl_ALWAYS_RUN,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dd5c48d4ee67fa99d84cda226fbe8f7adb6a1a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
