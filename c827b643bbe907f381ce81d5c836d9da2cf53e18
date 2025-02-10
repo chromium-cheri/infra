@@ -34,6 +34,24 @@
       "parentUuid": "7c87d948_b5df36b9",
       "revId": "c827b643bbe907f381ce81d5c836d9da2cf53e18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce6a58f_be639cbc",
+        "filename": "go/src/infra/build/siso/scripts/install-protoc-gen-go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-10T22:39:34Z",
+      "side": 1,
+      "message": "You were 100% correct and I was wrong.\n\nEarlier versions of the script CD\u0027d, but this version does not change directory at all.",
+      "parentUuid": "b0371734_a9400e10",
+      "revId": "c827b643bbe907f381ce81d5c836d9da2cf53e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
