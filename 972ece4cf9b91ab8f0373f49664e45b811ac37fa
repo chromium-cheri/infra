@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f67f3e_25c79f84",
+        "filename": "go/src/infra/build/siso/build/deps_msvc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-10T05:25:04Z",
+      "side": 1,
+      "message": "Can you leave a comment why we need the normalization?",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "972ece4cf9b91ab8f0373f49664e45b811ac37fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
