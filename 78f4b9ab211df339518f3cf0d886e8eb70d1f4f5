@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee701745_2a66a03c",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-02-10T22:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f87322a0_2cdda7a4",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7aa0335_351947e2",
@@ -218,6 +242,30 @@
       "side": 1,
       "message": "as discussed, I expect it likely more methods will be built up in the interface; and its pretty likely all of them will need to use the `req` to pull info from.\n\n\nWe could be more explicit here and only provide each method with what it needs (which is probably a good idea); but that does restrict the flexibility of each implementation of the methods within the interface.\n\n\n\nFor example, if we added a method for `isFinderEligable`, maybe the G3 mobly solver only needs to look @ the suiteTags to determine. But maybe the xTS solver wants to look at the suite arguements. And the Tast solver wants to look @ the string of the GS path provided in the request.... etc",
       "parentUuid": "65945dae_3502080b",
+      "range": {
+        "startLine": 39,
+        "startChar": 44,
+        "endLine": 39,
+        "endChar": 69
+      },
+      "revId": "78f4b9ab211df339518f3cf0d886e8eb70d1f4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995516cf_f7b78db6",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/abstract_finder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-02-10T22:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "712cb7a1_da114af0",
       "range": {
         "startLine": 39,
         "startChar": 44,
