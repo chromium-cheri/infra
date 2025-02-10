@@ -16,23 +16,7 @@ First start the db using docker docker:
 docker compose up -d
 ```
 
-The database is blank when the container first spins up. To set up the database,
-first create a virtualenv and install Alembic database migration tool:
-
-```bash
-python -m venv venv
-
-source venv/bin/activate
-
-pip install -r requirements.txt
-```
-
-The necessary tools to manage the Postgres or AlloyDB database are installed.
-
-You can now apply the migrations:
-```ssh
-alembic upgrade head
-```
+If this is your first time you will have to [run migrations](#migrations-local)
 
 You can now run the web server:
 ```sh
@@ -94,6 +78,60 @@ To see more commands available in the CLI run:
 ## How to run tests
 
 TODO: Add instructions on how to run tests
+
+
+## Run migrations
+
+### Local {#migrations-local}
+
+Create a virtualenv and install Alembic database migration tool:
+
+```bash
+python -m venv venv
+
+source venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+The necessary tools to manage the Postgres or AlloyDB database are installed.
+
+You can now apply the migrations:
+```bash
+alembic upgrade head
+```
+
+### Dev 
+
+Make sure you are logged in gcloud cli for your application-default
+```bash
+gcloud auth application-default login
+```
+
+Create a ssh tunnel inside the db's vpc: [more info](go/gce-beyondcorp-ssh#ssh-tunneling)
+```bash
+# "raw" ssh but include LDAP
+ssh -L 5432:127.0.0.1:5432 -i ~/.ssh/google_compute_engine pietroscutta_google_com@nic0.alloydb-bastion.us-central1-c.c.fleet-console-dev.internal.gcpnode.com
+
+
+# gcloud alternative
+gcloud compute ssh alloydb-bastion \
+    --project fleet-console-dev \
+    --zone us-central1-c \
+    --ssh-flag="-L 5432:10.89.112.2:5432"\
+    -- -o Hostname=nic0.alloydb-bastion.us-central1-c.c.fleet-console-dev.internal.gcpnode.com
+
+# Old
+# gcloud compute ssh --zone "us-central1-c" "alloydb-bastion" \
+#        --project "fleet-console-dev" \
+#        --tunnel-through-iap \
+#        --ssh-flag="-L 5432:10.89.112.2:5432"
+```
+
+Run migrations specifying `env=dev`
+```bash
+alembic -x env=dev upgrade head
+```
 
 ## How to deploy
 
