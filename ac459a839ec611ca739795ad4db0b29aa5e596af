@@ -39,6 +39,30 @@
       },
       "revId": "ac459a839ec611ca739795ad4db0b29aa5e596af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e980d15a_08dd9adc",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/cpcon_publish_upload_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-02-10T17:41:49Z",
+      "side": 1,
+      "message": "They should be the same thing. In fact, I haven\u0027t seen a “build” tag, but in GCS publish upload such tag was used. As for the information in the form \u003cboard_name\u003e_\u003cboard_variant\u003e-\u003cchannel\u003e/\u003cbuild_version\u003e, it was a label-image tag in my tests.",
+      "parentUuid": "86d90c25_bc195b66",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "ac459a839ec611ca739795ad4db0b29aa5e596af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
