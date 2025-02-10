@@ -34,6 +34,24 @@
       "parentUuid": "a3a64e8d_1a35cc53",
       "revId": "ee072211da04cc505d8cd991adf5ee20a9bae06b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca5e9b9_33b8de91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-10T21:59:09Z",
+      "side": 1,
+      "message": "I am not sure. When is this change likely to land?\n\nFrom my perspective, the change to the infra repo does not require special coordination. One of the CLs will win the race, and the other will have to change.\n\nIf this CL is unique in some way, like having many required reviewers or reviewers split across many time zones, then I can delay my change until it has landed. Or just rebase my change on top of this one while it is under development.",
+      "parentUuid": "ddedb51f_f1aee99c",
+      "revId": "ee072211da04cc505d8cd991adf5ee20a9bae06b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
