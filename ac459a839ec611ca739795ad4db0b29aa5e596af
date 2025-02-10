@@ -87,6 +87,106 @@
       },
       "revId": "ac459a839ec611ca739795ad4db0b29aa5e596af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "494cd5a8_0dc82a0a",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/cpcon_publish_upload_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-02-10T23:07:51Z",
+      "side": 1,
+      "message": "I think we can remove this if conditition. The buildbucket tags is a short list, so adding a check here doesn\u0027t provide many benefits but add a bit more complicity for additional maintenance.",
+      "parentUuid": "a032e633_d8f6d9ad",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "ac459a839ec611ca739795ad4db0b29aa5e596af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60065f59_686b3baf",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/cpcon_publish_upload_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-02-10T23:07:51Z",
+      "side": 1,
+      "message": "If the `buildName` takes precedence, it\u0027s more straightforward to assign it first and then fall back to `lebalImage` when the `buildName` is empty.\n\nE.g.\n\n```\ncmd.Build \u003d buildName\nif cmd.Build !\u003d \"\" {\n\tcmd.Build \u003d labelImage\n}\n```",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "57780715_a9e5ccbe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/cpcon_publish_upload_cmd.go",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "\tcmd.Build \u003d buildName\n\tcmd.Build \u003d labelImage // Fallback to label-image if build is not found.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ac459a839ec611ca739795ad4db0b29aa5e596af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5ea5fb_89daa11e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/cpcon_publish_upload_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-02-10T23:07:51Z",
+      "side": 1,
+      "message": "nit: remove the extra line.",
+      "fixSuggestions": [
+        {
+          "fixId": "82d0a305_6ed09144",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/cpcon_publish_upload_cmd.go",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ac459a839ec611ca739795ad4db0b29aa5e596af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
