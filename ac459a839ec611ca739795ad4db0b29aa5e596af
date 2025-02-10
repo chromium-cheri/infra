@@ -63,6 +63,30 @@
       },
       "revId": "ac459a839ec611ca739795ad4db0b29aa5e596af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a032e633_d8f6d9ad",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/cpcon_publish_upload_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2025-02-10T22:36:33Z",
+      "side": 1,
+      "message": "I am not sure if this is the case for TRv1, but I spot checked many TRv2 runs and they have the build tag. \n\nThe redundancy check here is fine to fallback to label-image if the build tag is missing as long as they always map 1:1 with one another.",
+      "parentUuid": "e980d15a_08dd9adc",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "ac459a839ec611ca739795ad4db0b29aa5e596af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
