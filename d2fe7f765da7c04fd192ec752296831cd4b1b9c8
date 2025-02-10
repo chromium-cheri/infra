@@ -16,6 +16,24 @@
       "message": "have you tested this somehow?",
       "revId": "d2fe7f765da7c04fd192ec752296831cd4b1b9c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb043dc6_49c910bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-02-10T03:18:10Z",
+      "side": 1,
+      "message": "There is now a test and a much more verbose log message.",
+      "parentUuid": "976005f4_78346e33",
+      "revId": "d2fe7f765da7c04fd192ec752296831cd4b1b9c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
