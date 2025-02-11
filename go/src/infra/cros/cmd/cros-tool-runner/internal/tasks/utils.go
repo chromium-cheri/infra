@@ -12,14 +12,13 @@ import (
 	"time"
 
 	build_api "go.chromium.org/chromiumos/config/go/build/api"
+	"go.chromium.org/infra/cros/cmd/cros-tool-runner/internal/common"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/target"
 	"go.chromium.org/luci/lucictx"
-
-	"infra/cros/cmd/cros-tool-runner/internal/common"
 )
 
 // readContainersMetadata reads the jsonproto at path containers metadata file.

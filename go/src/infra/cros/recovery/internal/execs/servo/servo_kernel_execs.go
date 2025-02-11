@@ -8,10 +8,9 @@ import (
 	"context"
 	"time"
 
+	"go.chromium.org/infra/cros/recovery/internal/execs"
+	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/execs"
-	"infra/cros/recovery/internal/log"
 )
 
 // servoTriggerKernelPanicExec repairs a Chrome device by sending a system request to the kernel.

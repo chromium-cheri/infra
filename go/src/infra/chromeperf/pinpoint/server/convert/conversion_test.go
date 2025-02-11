@@ -12,12 +12,11 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
+	pinpoint_proto "go.chromium.org/infra/chromeperf/pinpoint/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/convey"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	pinpoint_proto "infra/chromeperf/pinpoint/proto"
 )
 
 const testPriority = 42

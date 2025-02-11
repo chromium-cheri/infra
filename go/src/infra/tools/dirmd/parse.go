@@ -11,9 +11,8 @@ import (
 
 	"google.golang.org/protobuf/encoding/prototext"
 
+	dirmdpb "go.chromium.org/infra/tools/dirmd/proto"
 	"go.chromium.org/luci/common/errors"
-
-	dirmdpb "infra/tools/dirmd/proto"
 )
 
 // ParseFile parses the metadata file to dirmd.Metadata.

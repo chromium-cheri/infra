@@ -13,13 +13,12 @@ import (
 	"cloud.google.com/go/bigquery"
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/rts/filegraph/git"
+	"go.chromium.org/infra/rts/internal/chromium"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/rts/filegraph/git"
-	"infra/rts/internal/chromium"
 )
 
 func cmdFileGraph(authOpt *auth.Options) *subcommands.Command {

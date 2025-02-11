@@ -16,9 +16,8 @@ import (
 	gerritapi "github.com/andygrunwald/go-gerrit"
 	"golang.org/x/sync/errgroup"
 
+	"go.chromium.org/infra/cros/internal/shared"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/internal/shared"
 )
 
 const (

@@ -13,13 +13,12 @@ import (
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/protobuf/testing/protocmp"
 
+	"go.chromium.org/infra/chromeperf/pinpoint"
+	pppb "go.chromium.org/infra/chromeperf/pinpoint/proto"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
-
-	"infra/chromeperf/pinpoint"
-	pppb "infra/chromeperf/pinpoint/proto"
 )
 
 const (

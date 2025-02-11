@@ -14,9 +14,8 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"gotest.tools/assert"
 
+	"go.chromium.org/infra/cros/lib/buildbucket"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-
-	"infra/cros/lib/buildbucket"
 )
 
 var (
