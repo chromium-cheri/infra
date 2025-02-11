@@ -11,19 +11,18 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/cmd/skylab/internal/bb"
+	skycmdlib "go.chromium.org/infra/cmd/skylab/internal/cmd/cmdlib"
+	"go.chromium.org/infra/cmd/skylab/internal/flagx"
+	"go.chromium.org/infra/cmd/skylab/internal/site"
+	"go.chromium.org/infra/cmd/skylab/internal/userinput"
+	"go.chromium.org/infra/cmdsupport/cmdlib"
+	"go.chromium.org/infra/libs/skylab/common/heuristics"
+	"go.chromium.org/infra/libs/skylab/swarming"
 	"go.chromium.org/luci/auth/client/authcli"
 	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cmd/skylab/internal/bb"
-	skycmdlib "infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/flagx"
-	"infra/cmd/skylab/internal/site"
-	"infra/cmd/skylab/internal/userinput"
-	"infra/cmdsupport/cmdlib"
-	"infra/libs/skylab/common/heuristics"
-	"infra/libs/skylab/swarming"
 )
 
 const (

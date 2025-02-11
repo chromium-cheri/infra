@@ -16,11 +16,10 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+	vmlabpb "go.chromium.org/infra/libs/vmlab/api"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	vmlabpb "infra/libs/vmlab/api"
 )
 
 // mockVMLeaserClient mocks vmLeaserServiceClient for testing.

@@ -15,16 +15,15 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
 
+	"go.chromium.org/infra/chromium/bootstrapper/clients/gclient"
+	"go.chromium.org/infra/chromium/bootstrapper/clients/gerrit"
+	"go.chromium.org/infra/chromium/bootstrapper/clients/gitiles"
+	"go.chromium.org/infra/chromium/bootstrapper/clients/gob"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/luciexe/exe"
-
-	"infra/chromium/bootstrapper/clients/gclient"
-	"infra/chromium/bootstrapper/clients/gerrit"
-	"infra/chromium/bootstrapper/clients/gitiles"
-	"infra/chromium/bootstrapper/clients/gob"
 )
 
 type GclientGetter func(ctx context.Context) (*gclient.Client, error)

@@ -15,13 +15,12 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/infra/appengine/drone-queen/api"
+	"go.chromium.org/infra/appengine/drone-queen/internal/clients"
+	"go.chromium.org/infra/appengine/drone-queen/internal/entities"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/gae/service/datastore"
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
-
-	"infra/appengine/drone-queen/api"
-	"infra/appengine/drone-queen/internal/clients"
-	"infra/appengine/drone-queen/internal/entities"
 )
 
 func TestDroneQueenImpl_DeclareDuts(t *testing.T) {

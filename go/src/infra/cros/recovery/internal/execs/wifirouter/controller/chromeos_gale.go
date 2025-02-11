@@ -8,10 +8,9 @@ import (
 	"context"
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
-
-	"infra/cros/recovery/internal/components"
-	"infra/cros/recovery/internal/execs/wifirouter/ssh"
-	"infra/cros/recovery/tlw"
+	"go.chromium.org/infra/cros/recovery/internal/components"
+	"go.chromium.org/infra/cros/recovery/internal/execs/wifirouter/ssh"
+	"go.chromium.org/infra/cros/recovery/tlw"
 )
 
 const (

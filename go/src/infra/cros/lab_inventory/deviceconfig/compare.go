@@ -17,9 +17,8 @@ import (
 	"google.golang.org/protobuf/testing/protocmp"
 
 	"go.chromium.org/chromiumos/infra/proto/go/device"
+	inv "go.chromium.org/infra/cros/lab_inventory/protos"
 	"go.chromium.org/luci/common/logging"
-
-	inv "infra/cros/lab_inventory/protos"
 )
 
 func compareBoxsterWithV0(ctx context.Context, boxsterCfgs, v0Cfgs []*device.Config) error {

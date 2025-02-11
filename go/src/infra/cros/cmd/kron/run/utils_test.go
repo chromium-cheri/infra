@@ -13,10 +13,9 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	kronpb "go.chromium.org/chromiumos/infra/proto/go/test_platform/kron"
 	suschpb "go.chromium.org/chromiumos/infra/proto/go/testplans"
+	"go.chromium.org/infra/cros/cmd/kron/common"
+	"go.chromium.org/infra/cros/cmd/kron/metrics"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
-
-	"infra/cros/cmd/kron/common"
-	"infra/cros/cmd/kron/metrics"
 )
 
 // SetUp sets the RunID and discards the stdout and stderr for cleaner test

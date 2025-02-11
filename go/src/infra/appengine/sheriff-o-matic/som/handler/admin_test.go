@@ -7,13 +7,12 @@ package handler
 import (
 	"testing"
 
+	"go.chromium.org/infra/appengine/sheriff-o-matic/som/model"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	"infra/appengine/sheriff-o-matic/som/model"
 )
 
 func TestRenderSettingsPage(t *testing.T) {

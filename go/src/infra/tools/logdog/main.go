@@ -8,9 +8,8 @@ import (
 	"context"
 	"os"
 
+	"go.chromium.org/infra/libs/infraenv"
 	"go.chromium.org/luci/logdog/client/cli"
-
-	"infra/libs/infraenv"
 )
 
 func main() {

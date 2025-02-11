@@ -18,12 +18,11 @@ import (
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/protobuf/types/known/durationpb"
 
+	"go.chromium.org/infra/rts"
+	evalpb "go.chromium.org/infra/rts/presubmit/eval/proto"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/rts"
-	evalpb "infra/rts/presubmit/eval/proto"
 )
 
 const defaultConcurrency = 100

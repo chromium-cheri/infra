@@ -18,20 +18,19 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
+	"go.chromium.org/infra/cmd/cros_test_platform/internal/execution/args"
+	"go.chromium.org/infra/cmd/cros_test_platform/internal/execution/build"
+	"go.chromium.org/infra/cmd/cros_test_platform/internal/execution/response"
+	"go.chromium.org/infra/cmd/cros_test_platform/internal/execution/retry"
+	"go.chromium.org/infra/cmd/cros_test_platform/internal/execution/testrunner"
+	trservice "go.chromium.org/infra/cmd/cros_test_platform/internal/execution/testrunner/service"
+	"go.chromium.org/infra/cmd/cros_test_platform/internal/execution/types"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	luci_retry "go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/grpc/grpcutil"
-
-	"infra/cmd/cros_test_platform/internal/execution/args"
-	"infra/cmd/cros_test_platform/internal/execution/build"
-	"infra/cmd/cros_test_platform/internal/execution/response"
-	"infra/cmd/cros_test_platform/internal/execution/retry"
-	"infra/cmd/cros_test_platform/internal/execution/testrunner"
-	trservice "infra/cmd/cros_test_platform/internal/execution/testrunner/service"
-	"infra/cmd/cros_test_platform/internal/execution/types"
 )
 
 // Retry count on transient errors

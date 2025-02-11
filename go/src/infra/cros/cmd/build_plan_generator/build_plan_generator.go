@@ -18,17 +18,16 @@ import (
 
 	cros_pb "go.chromium.org/chromiumos/infra/proto/go/chromiumos"
 	testplans_pb "go.chromium.org/chromiumos/infra/proto/go/testplans"
+	"go.chromium.org/infra/cros/internal/buildplan"
+	igerrit "go.chromium.org/infra/cros/internal/gerrit"
+	"go.chromium.org/infra/cros/internal/manifestutil"
+	"go.chromium.org/infra/cros/internal/shared"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	bbproto "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
-
-	"infra/cros/internal/buildplan"
-	igerrit "infra/cros/internal/gerrit"
-	"infra/cros/internal/manifestutil"
-	"infra/cros/internal/shared"
 )
 
 const (

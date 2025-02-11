@@ -15,6 +15,7 @@ import (
 	"cloud.google.com/go/bigquery"
 	"github.com/golang/protobuf/jsonpb"
 
+	"go.chromium.org/infra/appengine/depot_tools_metrics/schema"
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/logging"
@@ -23,8 +24,6 @@ import (
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
-
-	"infra/appengine/depot_tools_metrics/schema"
 )
 
 const (

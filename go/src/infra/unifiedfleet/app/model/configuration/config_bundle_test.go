@@ -15,10 +15,9 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/api"
 	"go.chromium.org/chromiumos/config/go/payload"
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	ufspb "infra/unifiedfleet/api/v1/models"
 )
 
 func mockConfigBundle(id string, programId string, name string) *payload.ConfigBundle {

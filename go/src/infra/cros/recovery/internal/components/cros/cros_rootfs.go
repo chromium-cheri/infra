@@ -9,9 +9,8 @@ import (
 	"strings"
 	"time"
 
+	"go.chromium.org/infra/cros/recovery/internal/components"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/components"
 )
 
 // IsRootFSVerityEnabled checks if rootfs is setup using fs-verity

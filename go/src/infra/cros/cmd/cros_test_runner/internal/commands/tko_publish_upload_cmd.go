@@ -9,10 +9,9 @@ import (
 	"fmt"
 	"os"
 
+	"go.chromium.org/infra/cros/cmd/common_lib/interfaces"
+	"go.chromium.org/infra/cros/cmd/cros_test_runner/data"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/cmd/common_lib/interfaces"
-	"infra/cros/cmd/cros_test_runner/data"
 )
 
 // TkoPublishUploadCmd represents tko publish upload cmd.

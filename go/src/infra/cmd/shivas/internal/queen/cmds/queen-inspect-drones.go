@@ -12,14 +12,13 @@ import (
 	"github.com/golang/protobuf/ptypes"
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/appengine/drone-queen/api"
+	"go.chromium.org/infra/cmd/shivas/site"
+	"go.chromium.org/infra/cmdsupport/cmdlib"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
-
-	"infra/appengine/drone-queen/api"
-	"infra/cmd/shivas/site"
-	"infra/cmdsupport/cmdlib"
 )
 
 // InspectDrones subcommand: Inspect drone queen DUT info.

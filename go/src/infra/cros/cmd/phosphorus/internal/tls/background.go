@@ -14,9 +14,8 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
+	"go.chromium.org/infra/libs/lro"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/libs/lro"
 )
 
 const (

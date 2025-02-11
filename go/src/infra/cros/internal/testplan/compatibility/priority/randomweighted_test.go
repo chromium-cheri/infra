@@ -13,8 +13,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 
 	"go.chromium.org/chromiumos/infra/proto/go/testplans"
-
-	"infra/cros/internal/testplan/compatibility/priority"
+	"go.chromium.org/infra/cros/internal/testplan/compatibility/priority"
 )
 
 func TestRandomWeighted_MixedPriorities(t *testing.T) {

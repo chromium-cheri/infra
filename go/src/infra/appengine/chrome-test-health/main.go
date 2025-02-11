@@ -18,6 +18,10 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/infra/appengine/chrome-test-health/api"
+	"go.chromium.org/infra/appengine/chrome-test-health/internal/coverage"
+	covCron "go.chromium.org/infra/appengine/chrome-test-health/internal/coverage/cron"
+	"go.chromium.org/infra/appengine/chrome-test-health/internal/testmetrics"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/protowalk"
 	"go.chromium.org/luci/grpc/appstatus"
@@ -32,11 +36,6 @@ import (
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/secrets"
-
-	"infra/appengine/chrome-test-health/api"
-	"infra/appengine/chrome-test-health/internal/coverage"
-	covCron "infra/appengine/chrome-test-health/internal/coverage/cron"
-	"infra/appengine/chrome-test-health/internal/testmetrics"
 )
 
 const (

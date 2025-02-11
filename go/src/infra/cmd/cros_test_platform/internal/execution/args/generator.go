@@ -27,16 +27,15 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
+	"go.chromium.org/infra/libs/skylab/inventory"
+	"go.chromium.org/infra/libs/skylab/inventory/autotest/labels"
+	swarming "go.chromium.org/infra/libs/skylab/inventory/swarming"
+	"go.chromium.org/infra/libs/skylab/request"
+	"go.chromium.org/infra/libs/skylab/worker"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/libs/skylab/inventory"
-	"infra/libs/skylab/inventory/autotest/labels"
-	swarming "infra/libs/skylab/inventory/swarming"
-	"infra/libs/skylab/request"
-	"infra/libs/skylab/worker"
 )
 
 // Generator defines the set of inputs for creating a request.Args object.

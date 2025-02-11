@@ -19,6 +19,9 @@ import (
 	"cloud.google.com/go/compute/metadata"
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/cmdsupport/service"
+	"go.chromium.org/infra/libs/infraenv"
+	"go.chromium.org/infra/tools/cloudtail"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/client/versioncli"
@@ -28,10 +31,6 @@ import (
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/target"
-
-	"infra/cmdsupport/service"
-	"infra/libs/infraenv"
-	"infra/tools/cloudtail"
 )
 
 // Where to look for service account JSON creds if not provided via CLI.

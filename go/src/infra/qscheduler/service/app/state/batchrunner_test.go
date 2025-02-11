@@ -23,15 +23,14 @@ import (
 
 	"github.com/google/uuid"
 
+	"go.chromium.org/infra/qscheduler/qslib/tutils"
+	"go.chromium.org/infra/qscheduler/service/app/eventlog"
+	"go.chromium.org/infra/qscheduler/service/app/state"
+	"go.chromium.org/infra/qscheduler/service/app/state/nodestore"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/clock/testclock"
 	. "go.chromium.org/luci/common/testing/truth/convey/facade"
 	swarming "go.chromium.org/luci/swarming/proto/plugin"
-
-	"infra/qscheduler/qslib/tutils"
-	"infra/qscheduler/service/app/eventlog"
-	"infra/qscheduler/service/app/state"
-	"infra/qscheduler/service/app/state/nodestore"
 )
 
 func TestBatcherCancellations(t *testing.T) {
