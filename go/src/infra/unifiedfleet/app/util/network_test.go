@@ -11,13 +11,12 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
+	"go.chromium.org/infra/unifiedfleet/app/util/iputil"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/common/testing/typed"
-
-	ufspb "infra/unifiedfleet/api/v1/models"
-	"infra/unifiedfleet/app/util/iputil"
 )
 
 func TestParseVlan(t *testing.T) {

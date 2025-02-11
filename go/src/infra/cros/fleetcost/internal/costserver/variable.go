@@ -7,9 +7,8 @@ package costserver
 import (
 	"context"
 
+	fleetcostAPI "go.chromium.org/infra/cros/fleetcost/api/rpc"
 	"go.chromium.org/luci/common/errors"
-
-	fleetcostAPI "infra/cros/fleetcost/api/rpc"
 )
 
 // CreateVariable creates a global variable.

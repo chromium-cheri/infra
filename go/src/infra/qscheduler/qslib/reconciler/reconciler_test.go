@@ -23,17 +23,16 @@ import (
 
 	"github.com/kylelemons/godebug/pretty"
 
+	"go.chromium.org/infra/qscheduler/qslib/scheduler"
 	"go.chromium.org/luci/common/data/stringset"
 	. "go.chromium.org/luci/common/testing/truth/convey/facade"
-
-	"infra/qscheduler/qslib/scheduler"
 )
 
 func assertAssignments(t *testing.T, description string,
 	got []Assignment, want []Assignment) {
 	t.Helper()
 	if diff := pretty.Compare(got, want); diff != "" {
-		t.Errorf(fmt.Sprintf("%s got unexpected assignment diff (-got +want): %s", description, diff))
+		t.Error(fmt.Sprintf("%s got unexpected assignment diff (-got +want): %s", description, diff))
 	}
 }
 

@@ -9,6 +9,7 @@ package main
 import (
 	"net/http"
 
+	"go.chromium.org/infra/appengine/cr-rev/config"
 	"go.chromium.org/luci/appengine/gaemiddleware"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/config/server/cfgmodule"
@@ -16,8 +17,6 @@ import (
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
-
-	"infra/appengine/cr-rev/config"
 )
 
 func main() {

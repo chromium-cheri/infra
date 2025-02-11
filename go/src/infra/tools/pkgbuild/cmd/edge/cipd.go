@@ -58,7 +58,7 @@ func (pkg *cipdPackage) checkVersion(ctx context.Context, cipdService, version s
 	if err := runStepCommand(ctx, cmd); err != nil {
 		out := b.String()
 		if strings.Contains(out, "no such tag") || strings.Contains(out, "no such package") {
-			return errPackgeNotExist
+			panic(fmt.Errorf("error handling %q (from %s): %w", cipd.Name, cipd.String(), errPackgeNotExist))
 		} else if strings.Contains(out, "ambiguity when resolving the tag") {
 			return errAmbiguousPackgeTag
 		}

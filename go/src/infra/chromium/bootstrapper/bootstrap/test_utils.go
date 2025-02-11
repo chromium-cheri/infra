@@ -8,10 +8,9 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/types/known/structpb"
 
+	"go.chromium.org/infra/chromium/util"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/luciexe/exe"
-
-	"infra/chromium/util"
 )
 
 func jsonToStruct(json string) *structpb.Struct {

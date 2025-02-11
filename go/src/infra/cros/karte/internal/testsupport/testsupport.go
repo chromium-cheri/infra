@@ -10,12 +10,11 @@ import (
 	"context"
 	"time"
 
+	"go.chromium.org/infra/cros/karte/internal/identifiers"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	"infra/cros/karte/internal/identifiers"
 )
 
 // NewTestingContext creates a new testing context for Karte tetsing.

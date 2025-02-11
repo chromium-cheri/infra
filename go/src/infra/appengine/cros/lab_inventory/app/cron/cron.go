@@ -8,17 +8,16 @@ package cron
 import (
 	"net/http"
 
+	"go.chromium.org/infra/appengine/cros/lab_inventory/app/config"
+	"go.chromium.org/infra/cros/lab_inventory/cfg2datastore"
+	"go.chromium.org/infra/cros/lab_inventory/deviceconfig"
+	"go.chromium.org/infra/libs/git"
 	"go.chromium.org/luci/appengine/gaemiddleware"
 	authclient "go.chromium.org/luci/auth"
 	gitilesapi "go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
-
-	"infra/appengine/cros/lab_inventory/app/config"
-	"infra/cros/lab_inventory/cfg2datastore"
-	"infra/cros/lab_inventory/deviceconfig"
-	"infra/libs/git"
 )
 
 // InstallHandlers installs handlers for cron jobs that are part of this app.
