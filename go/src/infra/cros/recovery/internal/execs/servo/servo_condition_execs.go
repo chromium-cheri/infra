@@ -8,10 +8,9 @@ import (
 	"context"
 	"strings"
 
+	"go.chromium.org/infra/cros/recovery/internal/components/cros"
+	"go.chromium.org/infra/cros/recovery/internal/execs"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/components/cros"
-	"infra/cros/recovery/internal/execs"
 )
 
 // servoHostIsLabstationExec confirms the servo host is a labstation

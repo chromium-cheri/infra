@@ -22,6 +22,8 @@ import (
 	"os"
 	"strings"
 
+	"go.chromium.org/infra/appengine/arquebus/app/config"
+	"go.chromium.org/infra/appengine/arquebus/app/util"
 	"go.chromium.org/luci/appengine/gaeauth/server"
 	gaeserver "go.chromium.org/luci/appengine/gaeauth/server"
 	configpb "go.chromium.org/luci/common/proto/config"
@@ -38,9 +40,6 @@ import (
 	"go.chromium.org/luci/server/auth/xsrf"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
-
-	"infra/appengine/arquebus/app/config"
-	"infra/appengine/arquebus/app/util"
 )
 
 // InstallHandlers adds HTTP handlers that render HTML pages.

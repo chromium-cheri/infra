@@ -7,9 +7,8 @@ package wifirouter
 import (
 	"context"
 
+	"go.chromium.org/infra/cros/recovery/internal/execs"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/execs"
 )
 
 func fetchOpenWrtBuildInfoExec(ctx context.Context, info *execs.ExecInfo) error {

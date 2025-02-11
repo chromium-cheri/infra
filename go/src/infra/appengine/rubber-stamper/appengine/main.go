@@ -5,6 +5,8 @@
 package main
 
 import (
+	"go.chromium.org/infra/appengine/rubber-stamper/cron"
+	"go.chromium.org/infra/appengine/rubber-stamper/internal/gerrit"
 	"go.chromium.org/luci/appengine/gaemiddleware"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgmodule"
@@ -13,9 +15,6 @@ import (
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/tq"
-
-	"infra/appengine/rubber-stamper/cron"
-	"infra/appengine/rubber-stamper/internal/gerrit"
 )
 
 func main() {

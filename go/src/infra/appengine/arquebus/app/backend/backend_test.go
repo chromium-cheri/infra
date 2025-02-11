@@ -8,14 +8,13 @@ import (
 	"testing"
 	"time"
 
+	"go.chromium.org/infra/appengine/arquebus/app/backend/model"
+	monorail "go.chromium.org/infra/monorailv2/api/api_proto"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	"infra/appengine/arquebus/app/backend/model"
-	monorail "infra/monorailv2/api/api_proto"
 )
 
 func TestBackend(t *testing.T) {

@@ -17,18 +17,17 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.chromium.org/infra/appengine/arquebus/app/backend/model"
+	"go.chromium.org/infra/appengine/arquebus/app/config"
+	"go.chromium.org/infra/appengine/arquebus/app/util"
+	rotationproxy "go.chromium.org/infra/appengine/rotation-proxy/proto"
+	monorail "go.chromium.org/infra/monorailv2/api/api_proto"
 	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/appengine/tq/tqtesting"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/truth"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/appengine/arquebus/app/backend/model"
-	"infra/appengine/arquebus/app/config"
-	"infra/appengine/arquebus/app/util"
-	rotationproxy "infra/appengine/rotation-proxy/proto"
-	monorail "infra/monorailv2/api/api_proto"
 )
 
 var (

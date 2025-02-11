@@ -13,11 +13,10 @@ import (
 	buildapi "go.chromium.org/chromiumos/config/go/build/api"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
+	"go.chromium.org/infra/cros/cmd/cros_test_platformV2/containers"
+	managers "go.chromium.org/infra/cros/cmd/cros_test_platformV2/docker_managers"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/cmd/common_lib/common"
-	"infra/cros/cmd/cros_test_platformV2/containers"
-	managers "infra/cros/cmd/cros_test_platformV2/docker_managers"
 )
 
 type FilterExecutor struct {

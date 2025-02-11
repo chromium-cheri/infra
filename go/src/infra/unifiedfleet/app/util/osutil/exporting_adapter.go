@@ -13,13 +13,12 @@ import (
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	deviceconfig "go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/infra/libs/skylab/inventory"
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
+	chromeosLab "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab"
+	ufsmanufacturing "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/libs/skylab/inventory"
-	ufspb "infra/unifiedfleet/api/v1/models"
-	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
-	ufsmanufacturing "infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
 )
 
 var (

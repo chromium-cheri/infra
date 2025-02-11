@@ -11,9 +11,8 @@ import (
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/digest"
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/filemetadata"
 
+	bscas "go.chromium.org/infra/chromium/bootstrapper/clients/cas"
 	"go.chromium.org/luci/common/errors"
-
-	bscas "infra/chromium/bootstrapper/clients/cas"
 )
 
 // Instance provides the fake data for a RBE-CAS instance.

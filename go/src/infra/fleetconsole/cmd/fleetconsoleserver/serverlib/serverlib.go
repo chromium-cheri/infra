@@ -12,6 +12,11 @@ import (
 	"strconv"
 	"strings"
 
+	"go.chromium.org/infra/fleetconsole/cmd/fleetconsoleserver/flags"
+	"go.chromium.org/infra/fleetconsole/internal/consoleserver"
+	"go.chromium.org/infra/fleetconsole/internal/devicemanagerclient"
+	"go.chromium.org/infra/fleetconsole/internal/ufsclient"
+	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
@@ -21,12 +26,6 @@ import (
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/secrets"
-
-	"infra/fleetconsole/cmd/fleetconsoleserver/flags"
-	"infra/fleetconsole/internal/consoleserver"
-	"infra/fleetconsole/internal/devicemanagerclient"
-	"infra/fleetconsole/internal/ufsclient"
-	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 )
 
 func Options() *server.Options {

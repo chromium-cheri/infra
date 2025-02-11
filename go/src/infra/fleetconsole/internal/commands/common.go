@@ -14,12 +14,11 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
-
-	"infra/fleetconsole/api/fleetconsolerpc"
 )
 
 // dmClient creates a DeviceManager client using the command line method.

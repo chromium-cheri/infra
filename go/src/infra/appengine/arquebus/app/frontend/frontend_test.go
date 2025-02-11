@@ -11,6 +11,10 @@ import (
 	"github.com/golang/protobuf/proto"
 	"github.com/julienschmidt/httprouter"
 
+	"go.chromium.org/infra/appengine/arquebus/app/backend"
+	"go.chromium.org/infra/appengine/arquebus/app/backend/model"
+	"go.chromium.org/infra/appengine/arquebus/app/config"
+	"go.chromium.org/infra/appengine/arquebus/app/util"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth"
@@ -23,11 +27,6 @@ import (
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/secrets/testsecrets"
 	"go.chromium.org/luci/server/templates"
-
-	"infra/appengine/arquebus/app/backend"
-	"infra/appengine/arquebus/app/backend/model"
-	"infra/appengine/arquebus/app/config"
-	"infra/appengine/arquebus/app/util"
 )
 
 func makeParams(items ...string) httprouter.Params {

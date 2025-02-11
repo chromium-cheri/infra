@@ -21,13 +21,12 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/infra/appengine/arquebus/app/util"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/server/cfgcache"
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/server/router"
-
-	"infra/appengine/arquebus/app/util"
 )
 
 // A string with unique address used to store and retrieve context values.

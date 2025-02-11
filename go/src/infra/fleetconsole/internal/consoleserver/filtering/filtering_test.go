@@ -7,11 +7,10 @@ package filtering
 import (
 	"testing"
 
+	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra/fleetconsole/internal/testutils"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/fleetconsole/api/fleetconsolerpc"
-	"infra/fleetconsole/internal/testutils"
 )
 
 func TestFiltering(t *testing.T) {

@@ -28,14 +28,13 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.chromium.org/infra/appengine/arquebus/app/backend/model"
+	"go.chromium.org/infra/appengine/arquebus/app/config"
+	monorail "go.chromium.org/infra/monorailv2/api/api_proto"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/gae/service/memcache"
-
-	"infra/appengine/arquebus/app/backend/model"
-	"infra/appengine/arquebus/app/config"
-	monorail "infra/monorailv2/api/api_proto"
 )
 
 const (

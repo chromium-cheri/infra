@@ -17,12 +17,11 @@ package frontend
 import (
 	"net/http"
 
+	"go.chromium.org/infra/appengine/arquebus/app/backend"
+	"go.chromium.org/infra/appengine/arquebus/app/util"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
-
-	"infra/appengine/arquebus/app/backend"
-	"infra/appengine/arquebus/app/util"
 )
 
 func indexPage(c *router.Context) {

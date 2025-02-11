@@ -18,14 +18,13 @@ import (
 	"fmt"
 	"net/http"
 
+	"go.chromium.org/infra/appengine/arquebus/app/backend"
+	"go.chromium.org/infra/appengine/arquebus/app/config"
+	"go.chromium.org/infra/appengine/arquebus/app/util"
 	"go.chromium.org/luci/appengine/gaemiddleware"
 	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
-
-	"infra/appengine/arquebus/app/backend"
-	"infra/appengine/arquebus/app/config"
-	"infra/appengine/arquebus/app/util"
 )
 
 // http500res sets status to 500 and puts a given error message in response.

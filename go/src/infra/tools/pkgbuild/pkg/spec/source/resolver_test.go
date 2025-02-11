@@ -9,12 +9,11 @@ import (
 	"os"
 	"testing"
 
+	"go.chromium.org/infra/tools/pkgbuild/pkg/spec"
 	"go.chromium.org/luci/common/exec/execmock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/tools/pkgbuild/pkg/spec"
 )
 
 func TestResolveSourceSpec(t *testing.T) {

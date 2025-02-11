@@ -12,14 +12,13 @@ import (
 
 	gerrit "github.com/andygrunwald/go-gerrit"
 
+	"go.chromium.org/infra/monorail"
 	"go.chromium.org/luci/appengine/gaeauth/server"
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
-
-	"infra/monorail"
 )
 
 const (

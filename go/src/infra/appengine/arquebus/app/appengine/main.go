@@ -20,14 +20,13 @@ import (
 
 	"google.golang.org/appengine"
 
+	"go.chromium.org/infra/appengine/arquebus/app/backend"
+	"go.chromium.org/infra/appengine/arquebus/app/config"
+	"go.chromium.org/infra/appengine/arquebus/app/cron"
+	"go.chromium.org/infra/appengine/arquebus/app/frontend"
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
 	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/server/router"
-
-	"infra/appengine/arquebus/app/backend"
-	"infra/appengine/arquebus/app/config"
-	"infra/appengine/arquebus/app/cron"
-	"infra/appengine/arquebus/app/frontend"
 )
 
 func main() {

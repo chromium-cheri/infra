@@ -12,10 +12,9 @@ import (
 	"net"
 	"strings"
 
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
+	"go.chromium.org/infra/unifiedfleet/app/util/iputil"
 	"go.chromium.org/luci/common/errors"
-
-	ufspb "infra/unifiedfleet/api/v1/models"
-	"infra/unifiedfleet/app/util/iputil"
 )
 
 // The first ip is the subnet ID
