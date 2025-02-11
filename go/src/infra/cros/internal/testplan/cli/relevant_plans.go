@@ -18,15 +18,14 @@ import (
 	"google.golang.org/protobuf/encoding/prototext"
 
 	"go.chromium.org/chromiumos/config/go/test/plan"
+	"go.chromium.org/infra/cros/internal/gerrit"
+	"go.chromium.org/infra/cros/internal/shared"
+	"go.chromium.org/infra/cros/internal/testplan"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/cros/internal/gerrit"
-	"infra/cros/internal/shared"
-	"infra/cros/internal/testplan"
 )
 
 // getChangeRevs parses each of rawCLURLs and returns a ChangeRev.

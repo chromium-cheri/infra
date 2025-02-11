@@ -10,10 +10,9 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/cros/karte/internal/site"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/karte/internal/site"
 )
 
 // CheckServer checks the status of the Karte server.

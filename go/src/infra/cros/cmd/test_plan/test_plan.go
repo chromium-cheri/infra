@@ -9,6 +9,7 @@ import (
 	"cloud.google.com/go/bigquery"
 	"github.com/maruel/subcommands"
 
+	testplancli "go.chromium.org/infra/cros/internal/testplan/cli"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/api/gerrit"
@@ -16,8 +17,6 @@ import (
 	"go.chromium.org/luci/common/gcloud/gs"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
-
-	testplancli "infra/cros/internal/testplan/cli"
 )
 
 var logCfg = gologger.LoggerConfig{

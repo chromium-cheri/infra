@@ -10,11 +10,10 @@ import (
 	"testing"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/infra/vm_leaser/internal/constants"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/vm_leaser/internal/constants"
 )
 
 func TestHandleLeaseVMError(t *testing.T) {

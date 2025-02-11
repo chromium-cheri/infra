@@ -12,9 +12,8 @@ import (
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 
+	"go.chromium.org/infra/device_manager/internal/config"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/device_manager/internal/config"
 )
 
 type DatabaseConfig struct {

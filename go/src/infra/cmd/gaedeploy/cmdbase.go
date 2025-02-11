@@ -14,13 +14,12 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/infra/cmd/gaedeploy/cache"
+	"go.chromium.org/infra/cmd/gaedeploy/source"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/signals"
-
-	"infra/cmd/gaedeploy/cache"
-	"infra/cmd/gaedeploy/source"
 )
 
 // execCb a signature of a function that executes a subcommand.

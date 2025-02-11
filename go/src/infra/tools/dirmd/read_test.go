@@ -10,11 +10,10 @@ import (
 	"runtime"
 	"testing"
 
+	dirmdpb "go.chromium.org/infra/tools/dirmd/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	dirmdpb "infra/tools/dirmd/proto"
 )
 
 func TestRead(t *testing.T) {

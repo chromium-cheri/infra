@@ -15,10 +15,9 @@ import (
 
 	"cloud.google.com/go/bigquery"
 
+	bqpb "go.chromium.org/infra/cros/fleetcost/api/bigquery"
+	"go.chromium.org/infra/cros/fleetcost/api/bigquery/bqvaluesavers"
 	"go.chromium.org/luci/common/testing/typed"
-
-	bqpb "infra/cros/fleetcost/api/bigquery"
-	"infra/cros/fleetcost/api/bigquery/bqvaluesavers"
 )
 
 // TestResultSaverSimple tests saving a ResultSaver.

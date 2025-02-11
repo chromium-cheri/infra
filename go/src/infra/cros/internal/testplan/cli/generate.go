@@ -20,14 +20,13 @@ import (
 	testpb "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/infra/proto/go/chromiumos"
 	"go.chromium.org/chromiumos/infra/proto/go/testplans"
+	"go.chromium.org/infra/cros/internal/testplan"
+	"go.chromium.org/infra/cros/internal/testplan/compatibility"
+	"go.chromium.org/infra/cros/internal/testplan/protoio"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/cros/internal/testplan"
-	"infra/cros/internal/testplan/compatibility"
-	"infra/cros/internal/testplan/protoio"
 )
 
 func CmdGenerate(authOpts auth.Options) *subcommands.Command {

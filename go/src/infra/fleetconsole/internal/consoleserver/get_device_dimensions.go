@@ -10,12 +10,11 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra/fleetconsole/internal/consoleserver/dimensions"
+	"go.chromium.org/infra/fleetconsole/internal/devicemanagerclient"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/grpcutil"
-
-	"infra/fleetconsole/api/fleetconsolerpc"
-	"infra/fleetconsole/internal/consoleserver/dimensions"
-	"infra/fleetconsole/internal/devicemanagerclient"
 )
 
 // GetDeviceDimensions returns dimensions of all devices

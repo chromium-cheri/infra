@@ -15,12 +15,11 @@ import (
 	"google.golang.org/api/iterator"
 	"google.golang.org/api/option"
 
+	"go.chromium.org/infra/cmd/shivas/site"
+	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
-
-	"infra/cmd/shivas/site"
-	"infra/cmd/shivas/utils"
 )
 
 // ChangelogCmd lists the changes made to a particular entity

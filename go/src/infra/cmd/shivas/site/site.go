@@ -12,12 +12,11 @@ import (
 	"path/filepath"
 	"strings"
 
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
-
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // Environment contains environment specific values.
@@ -302,7 +301,7 @@ func ProdDefaultPRPCOptions() *prpc.Options {
 }
 
 // CipdInstalledPath is the installed path for shivas package.
-var CipdInstalledPath = "infra/shivas/"
+var CipdInstalledPath = "go.chromium.org/infra/shivas/"
 
 // prpcOptionWithUserAgent create prpc option with custom UserAgent.
 //
