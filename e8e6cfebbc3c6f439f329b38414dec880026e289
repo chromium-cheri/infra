@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c96f1a_4c553d15",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-02-11T22:38:10Z",
+      "side": 1,
+      "message": "nit: add a comment to the function.",
+      "range": {
+        "startLine": 263,
+        "startChar": 29,
+        "endLine": 263,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3cfd7d1d_b2208cab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 263,
+                "startChar": 0,
+                "endLine": 263,
+                "endChar": 0
+              },
+              "replacement": "// removeModulePrefix removes the module prefix from the module name.\n// For example, if the module name is `tradefed.gts.module`, it will return `module`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e8e6cfebbc3c6f439f329b38414dec880026e289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2593f6cb_145539a6",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-02-11T22:38:10Z",
+      "side": 1,
+      "message": "nit: add comments what module name will fall into which if condition.",
+      "range": {
+        "startLine": 265,
+        "startChar": 1,
+        "endLine": 271,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "32290b8e_718f92c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 265,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": "\t// If the module name does not match the regex, return the original module name.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 269,
+                "startChar": 0,
+                "endLine": 269,
+                "endChar": 0
+              },
+              "replacement": "\t// If the module name does not have a prefix, return the original module name.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e8e6cfebbc3c6f439f329b38414dec880026e289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
