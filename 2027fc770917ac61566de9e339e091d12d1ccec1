@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "2027fc770917ac61566de9e339e091d12d1ccec1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a628f092_c05959d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2025-02-11T00:31:55Z",
+      "side": 1,
+      "message": "Linux trybots look like they\u0027re successfully downloading the latest drivers, so enabling autosubmit.",
+      "revId": "2027fc770917ac61566de9e339e091d12d1ccec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
