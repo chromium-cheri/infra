@@ -19,14 +19,13 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
+	"go.chromium.org/infra/libs/skylab/inventory"
+	swarming_inventory "go.chromium.org/infra/libs/skylab/inventory/swarming"
+	"go.chromium.org/infra/libs/skylab/worker"
 	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/libs/skylab/inventory"
-	swarming_inventory "infra/libs/skylab/inventory/swarming"
-	"infra/libs/skylab/worker"
 )
 
 // Args defines the set of arguments for creating a request.

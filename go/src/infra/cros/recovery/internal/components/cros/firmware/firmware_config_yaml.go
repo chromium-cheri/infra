@@ -12,11 +12,10 @@ import (
 
 	yaml "gopkg.in/yaml.v3"
 
+	"go.chromium.org/infra/cros/recovery/internal/components"
+	"go.chromium.org/infra/cros/recovery/internal/components/linux"
+	"go.chromium.org/infra/cros/recovery/logger"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/components"
-	"infra/cros/recovery/internal/components/linux"
-	"infra/cros/recovery/logger"
 )
 
 // configData hold data from '/usr/share/chromeos-config/yaml/config.yaml' file.

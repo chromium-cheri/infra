@@ -13,6 +13,7 @@ import (
 	timestamp "github.com/golang/protobuf/ptypes/timestamp"
 	"github.com/google/go-cmp/cmp"
 
+	rpb "go.chromium.org/infra/appengine/rotation-proxy/proto"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
@@ -20,8 +21,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	rpb "infra/appengine/rotation-proxy/proto"
 )
 
 var person1 = &rpb.OncallPerson{Email: "person1@google.com"}

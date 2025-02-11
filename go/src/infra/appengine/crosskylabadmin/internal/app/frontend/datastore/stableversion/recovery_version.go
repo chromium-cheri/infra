@@ -10,11 +10,10 @@ import (
 	"strings"
 
 	"go.chromium.org/chromiumos/infra/proto/go/lab_platform"
+	"go.chromium.org/infra/cros/stableversion/keys"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	"infra/cros/stableversion/keys"
 )
 
 const (

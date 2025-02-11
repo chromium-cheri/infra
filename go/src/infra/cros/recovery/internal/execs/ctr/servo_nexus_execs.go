@@ -12,14 +12,13 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/infra/cros/recovery/ctr"
+	"go.chromium.org/infra/cros/recovery/internal/components/cft"
+	"go.chromium.org/infra/cros/recovery/internal/components/cft/servonexus"
+	"go.chromium.org/infra/cros/recovery/internal/execs"
+	"go.chromium.org/infra/cros/recovery/internal/execs/servo"
+	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/ctr"
-	"infra/cros/recovery/internal/components/cft"
-	"infra/cros/recovery/internal/components/cft/servonexus"
-	"infra/cros/recovery/internal/execs"
-	"infra/cros/recovery/internal/execs/servo"
-	"infra/cros/recovery/internal/log"
 )
 
 // startServoNexusContainerExec starts servo-nexius container.

@@ -13,10 +13,9 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.chromium.org/infra/appengine/drone-queen/api"
+	"go.chromium.org/infra/appengine/drone-queen/internal/config"
 	"go.chromium.org/luci/server/auth"
-
-	"infra/appengine/drone-queen/api"
-	"infra/appengine/drone-queen/internal/config"
 )
 
 // RegisterServers registers RPC servers.

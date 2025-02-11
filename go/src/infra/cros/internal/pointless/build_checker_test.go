@@ -9,9 +9,8 @@ import (
 	"github.com/bmatcuk/doublestar"
 
 	testplans_pb "go.chromium.org/chromiumos/infra/proto/go/testplans"
+	"go.chromium.org/infra/cros/internal/gerrit"
 	bbproto "go.chromium.org/luci/buildbucket/proto"
-
-	"infra/cros/internal/gerrit"
 )
 
 var builderName = "amd64-generic-cq"

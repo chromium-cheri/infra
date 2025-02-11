@@ -12,9 +12,8 @@ import (
 	"github.com/maruel/subcommands"
 	"google.golang.org/protobuf/encoding/prototext"
 
+	"go.chromium.org/infra/build/siso/hashfs"
 	"go.chromium.org/luci/common/cli"
-
-	"infra/build/siso/hashfs"
 )
 
 func cmdFSExport() *subcommands.Command {

@@ -21,9 +21,8 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/testplans"
+	"go.chromium.org/infra/cros/internal/testplan/compatibility"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-
-	"infra/cros/internal/testplan/compatibility"
 )
 
 // newStruct is a convenience method to build a structpb.Struct from a map of

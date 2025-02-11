@@ -10,12 +10,11 @@ import (
 
 	"google.golang.org/grpc/metadata"
 
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
+	ufsmfg "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	ufspb "infra/unifiedfleet/api/v1/models"
-	ufsmfg "infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
 )
 
 func TestUFSStateCoverage(t *testing.T) {

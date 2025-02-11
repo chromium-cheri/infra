@@ -10,12 +10,11 @@ import (
 	"os"
 	"strings"
 
+	"go.chromium.org/infra/cros/recovery/internal/components/cros"
+	"go.chromium.org/infra/cros/recovery/internal/execs"
+	"go.chromium.org/infra/cros/recovery/internal/log"
+	"go.chromium.org/infra/cros/recovery/tlw"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/components/cros"
-	"infra/cros/recovery/internal/execs"
-	"infra/cros/recovery/internal/log"
-	"infra/cros/recovery/tlw"
 )
 
 // updateProvisionedInfoExec updated provision info.

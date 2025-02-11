@@ -7,9 +7,8 @@ package plugsupport
 import (
 	"context"
 
+	"go.chromium.org/infra/tools/migrator"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/tools/migrator"
 )
 
 // ExecuteStatusCheck implements "status" subcommand.

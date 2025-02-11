@@ -17,14 +17,13 @@ import (
 
 	"google.golang.org/protobuf/encoding/protojson"
 
+	"go.chromium.org/infra/experimental/golangbuild/golangbuildpb"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"go.chromium.org/luci/lucictx"
 	"go.chromium.org/luci/luciexe"
-
-	"infra/experimental/golangbuild/golangbuildpb"
 )
 
 // gomoteSetup sets up a basic environment for a gomote from a builder name

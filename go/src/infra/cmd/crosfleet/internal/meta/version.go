@@ -12,11 +12,10 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/cmd/crosfleet/internal/site"
+	"go.chromium.org/infra/libs/cipd"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cmd/crosfleet/internal/site"
-	"infra/libs/cipd"
 )
 
 // Version subcommand: Version of crosfleet tool.

@@ -12,11 +12,10 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"google.golang.org/protobuf/types/known/structpb"
 
+	"go.chromium.org/infra/cmd/crosfleet/internal/buildbucket"
+	"go.chromium.org/infra/cmd/crosfleet/internal/common"
+	crosbb "go.chromium.org/infra/cros/lib/buildbucket"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
-
-	"infra/cmd/crosfleet/internal/buildbucket"
-	"infra/cmd/crosfleet/internal/common"
-	crosbb "infra/cros/lib/buildbucket"
 )
 
 func TestRemoveBackfills(t *testing.T) {

@@ -11,13 +11,12 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/fleetconsole/cmd/consoleadmin/clilib"
+	"go.chromium.org/infra/fleetconsole/cmd/fleetconsoleserver/serverlib"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/lucictx"
 	"go.chromium.org/luci/server/servertest"
-
-	"infra/fleetconsole/cmd/consoleadmin/clilib"
-	"infra/fleetconsole/cmd/fleetconsoleserver/serverlib"
 )
 
 // TestPing tests the ping RPC.

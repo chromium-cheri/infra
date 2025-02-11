@@ -8,13 +8,12 @@ package wifirouter
 import (
 	"context"
 
+	"go.chromium.org/infra/cros/recovery/internal/components/linux"
+	"go.chromium.org/infra/cros/recovery/internal/execs"
+	"go.chromium.org/infra/cros/recovery/internal/execs/wifirouter/controller"
+	"go.chromium.org/infra/cros/recovery/internal/log"
+	"go.chromium.org/infra/cros/recovery/tlw"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/components/linux"
-	"infra/cros/recovery/internal/execs"
-	"infra/cros/recovery/internal/execs/wifirouter/controller"
-	"infra/cros/recovery/internal/log"
-	"infra/cros/recovery/tlw"
 )
 
 // activeHost finds active host related to the executed plan.

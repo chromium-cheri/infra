@@ -16,9 +16,8 @@ import (
 
 	"github.com/golang/protobuf/ptypes"
 
+	kpb "go.chromium.org/infra/cmd/package_index/kythe/proto"
 	"go.chromium.org/luci/common/logging"
-
-	kpb "infra/cmd/package_index/kythe/proto"
 )
 
 // A list of path prefixes to set a different root and path, used by

@@ -11,9 +11,8 @@ import (
 	"github.com/maruel/subcommands"
 	"google.golang.org/protobuf/encoding/protojson"
 
+	"go.chromium.org/infra/tools/dirmd"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/tools/dirmd"
 )
 
 // baseCommandRun provides common command run functionality.

@@ -20,14 +20,13 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/tools/migrator/internal/plugsupport"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
-
-	"infra/tools/migrator/internal/plugsupport"
 )
 
 // TODO(iannucci): the 'subcommands' library is a mess, use something better.

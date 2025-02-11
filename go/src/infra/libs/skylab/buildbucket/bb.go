@@ -13,13 +13,12 @@ import (
 
 	structbuilder "google.golang.org/protobuf/types/known/structpb"
 
+	schedulingapi "go.chromium.org/infra/libs/fleet/scheduling/api"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
-
-	schedulingapi "infra/libs/fleet/scheduling/api"
 )
 
 // Set higher priority for admin task to compite with tests.

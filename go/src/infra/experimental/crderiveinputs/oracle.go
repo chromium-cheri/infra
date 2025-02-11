@@ -20,6 +20,7 @@ import (
 	"google.golang.org/api/option"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/infra/experimental/crderiveinputs/inputpb"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/cipd/client/cipd"
 	"go.chromium.org/luci/cipd/client/cipd/reader"
@@ -28,8 +29,6 @@ import (
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/git/footer"
-
-	"infra/experimental/crderiveinputs/inputpb"
 )
 
 type Oracle struct {

@@ -5,6 +5,8 @@ import (
 	"testing"
 	"time"
 
+	"go.chromium.org/infra/appengine/cr-rev/common"
+	"go.chromium.org/infra/appengine/cr-rev/models"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
@@ -12,9 +14,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	"infra/appengine/cr-rev/common"
-	"infra/appengine/cr-rev/models"
 )
 
 func TestLeaser(t *testing.T) {

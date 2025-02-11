@@ -20,6 +20,7 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/infra/tools/pkgbuild/pkg/spec/loader"
 	"go.chromium.org/luci/cipd/client/cipd/platform"
 	"go.chromium.org/luci/cipkg/base/actions"
 	"go.chromium.org/luci/cipkg/base/generators"
@@ -33,8 +34,6 @@ import (
 	"go.chromium.org/luci/luciexe/build"
 	"go.chromium.org/luci/provenance/api/snooperpb/v1"
 	"go.chromium.org/luci/provenance/client"
-
-	"infra/tools/pkgbuild/pkg/spec/loader"
 )
 
 type Application struct {
