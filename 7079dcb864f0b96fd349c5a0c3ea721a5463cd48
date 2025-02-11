@@ -1,0 +1,160 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085c725f_fbab0cb3",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-02-11T14:54:32Z",
+      "side": 1,
+      "message": "https://go.dev/doc/effective_go#Getters",
+      "range": {
+        "startLine": 330,
+        "startChar": 14,
+        "endLine": 330,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e595f4e5_19d784b3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 323,
+                "startChar": 0,
+                "endLine": 324,
+                "endChar": 0
+              },
+              "replacement": "\t\tuserDefinedFilters \u003d append(c.partnerFilters(), userDefinedFilters...)\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 328,
+                "startChar": 0,
+                "endLine": 329,
+                "endChar": 0
+              },
+              "replacement": "// partnerFilters returns filters specific to partner.\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 330,
+                "startChar": 0,
+                "endLine": 331,
+                "endChar": 0
+              },
+              "replacement": "func (c *Run) partnerFilters() []*api.CTPFilter {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 347,
+                "startChar": 0,
+                "endLine": 348,
+                "endChar": 0
+              },
+              "replacement": "\t\tpartnerFilters \u003d append(partnerFilters, c.crosTestFinderFilter())\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 352,
+                "startChar": 0,
+                "endLine": 353,
+                "endChar": 0
+              },
+              "replacement": "// crosTestFinderFilter returns the cros-test-finder filter for partner configurations.\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 354,
+                "startChar": 0,
+                "endLine": 355,
+                "endChar": 0
+              },
+              "replacement": "func (c *Run) crosTestFinderFilter() *api.CTPFilter {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7079dcb864f0b96fd349c5a0c3ea721a5463cd48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3170163c_59368999",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-02-11T14:54:32Z",
+      "side": 1,
+      "message": "Good change, but if you fixed it - please simplify the whole function",
+      "fixSuggestions": [
+        {
+          "fixId": "52c5dd99_2f50ccdb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 479,
+                "startChar": 0,
+                "endLine": 480,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 481,
+                "startChar": 0,
+                "endLine": 483,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn c.SatlabId, nil\n\t}\n\tif c.Local { // get id of local satlab if one is not provided\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 487,
+                "startChar": 0,
+                "endLine": 488,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn fmt.Sprintf(\"satlab-%s\", localSatlab), nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 489,
+                "startChar": 0,
+                "endLine": 490,
+                "endChar": 0
+              },
+              "replacement": "\treturn \"\", nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7079dcb864f0b96fd349c5a0c3ea721a5463cd48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
