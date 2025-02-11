@@ -22,14 +22,13 @@ import (
 	"github.com/golang/protobuf/ptypes/duration"
 	"google.golang.org/protobuf/types/known/durationpb"
 
+	fleet "go.chromium.org/infra/appengine/crosskylabadmin/api/fleet/v1"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
-
-	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 )
 
 const (

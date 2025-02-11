@@ -15,8 +15,7 @@ import (
 	"google.golang.org/api/option"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
-
-	"infra/cros/cmd/ctpv2-filters/pre_process_filter/structs"
+	"go.chromium.org/infra/cros/cmd/ctpv2-filters/pre_process_filter/structs"
 )
 
 const dataset = "analytics"

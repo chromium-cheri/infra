@@ -14,9 +14,8 @@ import (
 
 	"go.chromium.org/chromiumos/infra/proto/go/chromiumos"
 	"go.chromium.org/chromiumos/infra/proto/go/testplans"
+	"go.chromium.org/infra/cros/internal/gerrit"
 	bbproto "go.chromium.org/luci/buildbucket/proto"
-
-	"infra/cros/internal/gerrit"
 )
 
 const (

@@ -10,10 +10,9 @@ import (
 	"testing"
 	"time"
 
+	kartepb "go.chromium.org/infra/cros/karte/api"
+	"go.chromium.org/infra/cros/karte/internal/testsupport"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	kartepb "infra/cros/karte/api"
-	"infra/cros/karte/internal/testsupport"
 )
 
 // TestActionRangePersisterInsufficientInput tests that invoking actionRangePersister without

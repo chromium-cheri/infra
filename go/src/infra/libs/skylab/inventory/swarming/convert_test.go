@@ -10,9 +10,8 @@ import (
 
 	"github.com/golang/protobuf/proto"
 
+	"go.chromium.org/infra/libs/skylab/inventory"
 	"go.chromium.org/luci/common/testing/typed"
-
-	"infra/libs/skylab/inventory"
 )
 
 const fullTextProto = `

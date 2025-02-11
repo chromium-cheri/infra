@@ -13,14 +13,13 @@ import (
 	"github.com/maruel/subcommands"
 	"google.golang.org/protobuf/encoding/prototext"
 
+	"go.chromium.org/infra/tools/dirmd"
+	dirmdpb "go.chromium.org/infra/tools/dirmd/proto"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
-
-	"infra/tools/dirmd"
-	dirmdpb "infra/tools/dirmd/proto"
 )
 
 // TODO(crbug.com/1505875) - Deprecate this once migration is complete.

@@ -17,8 +17,7 @@ import (
 	artifact "go.chromium.org/chromiumos/config/go/test/artifact"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	server "go.chromium.org/chromiumos/test/ctpv2/common/server_template"
-
-	"infra/cros/cmd/common_lib/common"
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 )
 
 type ANTSPublishUpdater struct {
