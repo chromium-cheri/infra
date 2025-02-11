@@ -11,13 +11,12 @@ import (
 	"cloud.google.com/go/civil"
 	"google.golang.org/grpc/codes"
 
+	"go.chromium.org/infra/appengine/chrome-test-health/api"
 	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/convey"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/appengine/chrome-test-health/api"
 )
 
 type clientMock struct {

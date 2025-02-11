@@ -11,9 +11,8 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.chromium.org/infra/cros/fleetcost/internal/fleetcosterror"
 	"go.chromium.org/luci/common/testing/typed"
-
-	"infra/cros/fleetcost/internal/fleetcosterror"
 )
 
 func TestWithDefaultCode(t *testing.T) {

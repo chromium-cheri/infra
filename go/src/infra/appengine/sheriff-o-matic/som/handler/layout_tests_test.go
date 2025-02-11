@@ -8,6 +8,8 @@ import (
 	"testing"
 	"time"
 
+	testhelper "go.chromium.org/infra/appengine/sheriff-o-matic/som/client/test"
+	te "go.chromium.org/infra/appengine/sheriff-o-matic/som/testexpectations"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -16,9 +18,6 @@ import (
 	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/gae/service/urlfetch"
 	"go.chromium.org/luci/server/router"
-
-	testhelper "infra/appengine/sheriff-o-matic/som/client/test"
-	te "infra/appengine/sheriff-o-matic/som/testexpectations"
 )
 
 const (

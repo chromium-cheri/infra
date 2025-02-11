@@ -14,9 +14,8 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/build/siso/toolsupport/ninjautil"
 	"go.chromium.org/luci/common/cli"
-
-	"infra/build/siso/toolsupport/ninjautil"
 )
 
 const digraphUsage = `show digraph

@@ -9,13 +9,12 @@ import (
 	"fmt"
 	"os"
 
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 	"go.chromium.org/luci/cipd/client/cipd/ensure"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"go.chromium.org/luci/luciexe/build"
-
-	"infra/cros/cmd/common_lib/common"
 )
 
 // UprevContainer performs the logic for upreving a container.

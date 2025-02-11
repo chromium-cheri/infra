@@ -12,10 +12,9 @@ import (
 	"github.com/maruel/subcommands"
 	"google.golang.org/api/option"
 
+	"go.chromium.org/infra/cros/cmd/ipcpubsub/internal/site"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
-
-	"infra/cros/cmd/ipcpubsub/internal/site"
 )
 
 type baseRun struct {

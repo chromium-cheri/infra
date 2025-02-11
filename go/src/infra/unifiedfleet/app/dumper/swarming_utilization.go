@@ -11,15 +11,14 @@ import (
 	"context"
 	"net/http"
 
+	"go.chromium.org/infra/cros/lab_inventory/utilization"
+	"go.chromium.org/infra/unifiedfleet/app/config"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
-
-	"infra/cros/lab_inventory/utilization"
-	"infra/unifiedfleet/app/config"
 )
 
 const (
