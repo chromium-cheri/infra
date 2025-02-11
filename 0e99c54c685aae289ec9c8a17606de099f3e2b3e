@@ -22,6 +22,30 @@
       },
       "revId": "0e99c54c685aae289ec9c8a17606de099f3e2b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "459817e5_71aa2374",
+        "filename": "go/src/infra/cmd/bqexport/test_data/golden.gen.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-11T01:13:34Z",
+      "side": 1,
+      "message": "I forgot about this file!\n\nYeah this file is special.",
+      "parentUuid": "ac4962f2_6359e15e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 45
+      },
+      "revId": "0e99c54c685aae289ec9c8a17606de099f3e2b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
