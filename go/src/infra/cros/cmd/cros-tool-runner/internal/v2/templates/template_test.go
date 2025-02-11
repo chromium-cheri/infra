@@ -12,8 +12,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
-
-	"infra/cros/cmd/cros-tool-runner/internal/v2/commands"
+	"go.chromium.org/infra/cros/cmd/cros-tool-runner/internal/v2/commands"
 )
 
 // mockCmdExecutor mocks cmdExecutor for testing

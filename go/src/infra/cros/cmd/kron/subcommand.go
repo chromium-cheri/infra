@@ -10,13 +10,12 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/cros/cmd/kron/common"
+	kronSubCommands "go.chromium.org/infra/cros/cmd/kron/subcommands"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
-
-	"infra/cros/cmd/kron/common"
-	kronSubCommands "infra/cros/cmd/kron/subcommands"
 )
 
 func getApplication(authOpts auth.Options) *subcommands.DefaultApplication {

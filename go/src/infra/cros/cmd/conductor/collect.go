@@ -11,11 +11,10 @@ import (
 	"time"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/chromiumos"
+	"go.chromium.org/infra/cros/cmd/try/try"
+	"go.chromium.org/infra/cros/internal/shared"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/cmd/try/try"
-	"infra/cros/internal/shared"
 )
 
 // retryBuild retries a build using `cros try retry`. It returns the BBID of the

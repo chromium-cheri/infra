@@ -18,6 +18,8 @@ import (
 
 	"github.com/julienschmidt/httprouter"
 
+	"go.chromium.org/infra/appengine/sheriff-o-matic/som/model"
+	"go.chromium.org/infra/monitoring/messages"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
@@ -29,9 +31,6 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/auth/xsrf"
 	"go.chromium.org/luci/server/router"
-
-	"infra/appengine/sheriff-o-matic/som/model"
-	"infra/monitoring/messages"
 )
 
 var _ = fmt.Printf

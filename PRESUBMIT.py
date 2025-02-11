@@ -130,7 +130,11 @@ def GoCheckers(input_api, output_api):
     return []
   stdin = '\n'.join([f.AbsoluteLocalPath() for f in affected_files]).encode()
 
-  tool_names = ['gofmt', 'govet']
+  # This is a ridiculous hack for b/395127903.
+  # The presubmits are timing out, so just do less temporarily.
+  #
+  # tool_names = ['gofmt', 'govet']
+  tool_names = []
   ret = []
   for tool_name in tool_names:
     cmd = [

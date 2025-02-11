@@ -17,11 +17,10 @@ import (
 	"time"
 
 	xmlrpc_value "go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
+	"go.chromium.org/infra/cros/internal/env"
+	"go.chromium.org/infra/cros/recovery/internal/localtlw/xmlrpc"
+	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/internal/env"
-	"infra/cros/recovery/internal/localtlw/xmlrpc"
-	"infra/cros/recovery/internal/log"
 )
 
 const (

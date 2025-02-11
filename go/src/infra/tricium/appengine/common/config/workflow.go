@@ -9,9 +9,8 @@ import (
 
 	"github.com/golang/protobuf/proto"
 
+	"go.chromium.org/infra/tricium/api/admin/v1"
 	ds "go.chromium.org/luci/gae/service/datastore"
-
-	"infra/tricium/api/admin/v1"
 )
 
 // Workflow config entry for storing in datastore.

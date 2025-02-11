@@ -15,10 +15,9 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
+	apibq "go.chromium.org/infra/appengine/cros/lab_inventory/api/bigquery"
+	"go.chromium.org/infra/cros/lab_inventory/datastore"
 	"go.chromium.org/luci/common/errors"
-
-	apibq "infra/appengine/cros/lab_inventory/api/bigquery"
-	"infra/cros/lab_inventory/datastore"
 )
 
 var testDeviceToBQMsgsData = []struct {
