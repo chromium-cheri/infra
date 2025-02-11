@@ -18,12 +18,11 @@ import (
 	"google.golang.org/appengine"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/infra/appengine/sheriff-o-matic/som/model/gen"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
-
-	"infra/appengine/sheriff-o-matic/som/model/gen"
 )
 
 const (

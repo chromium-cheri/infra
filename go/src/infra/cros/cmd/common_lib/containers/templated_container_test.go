@@ -10,11 +10,10 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+	"go.chromium.org/infra/cros/cmd/common_lib/tools/crostoolrunner"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/cros/cmd/common_lib/tools/crostoolrunner"
 )
 
 func TestCrosDutTemplate(t *testing.T) {

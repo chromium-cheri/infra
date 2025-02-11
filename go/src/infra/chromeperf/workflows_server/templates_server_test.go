@@ -28,14 +28,13 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/grpc/test/bufconn"
 
+	"go.chromium.org/infra/chromeperf/workflows"
 	configProto "go.chromium.org/luci/common/proto/config"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/impl/memory"
-
-	"infra/chromeperf/workflows"
 )
 
 const bufSize = 1024 * 1024

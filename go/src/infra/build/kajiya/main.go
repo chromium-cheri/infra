@@ -26,12 +26,11 @@ import (
 	"google.golang.org/grpc/credentials"
 	"google.golang.org/grpc/reflection"
 
+	"go.chromium.org/infra/build/kajiya/actioncache"
+	"go.chromium.org/infra/build/kajiya/blobstore"
+	"go.chromium.org/infra/build/kajiya/capabilities"
+	"go.chromium.org/infra/build/kajiya/execution"
 	"go.chromium.org/luci/common/system/signals"
-
-	"infra/build/kajiya/actioncache"
-	"infra/build/kajiya/blobstore"
-	"infra/build/kajiya/capabilities"
-	"infra/build/kajiya/execution"
 )
 
 var (

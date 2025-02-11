@@ -15,14 +15,13 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	common_proto "go.chromium.org/chromiumos/infra/proto/go/test_platform/common"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
+	"go.chromium.org/infra/cros/cmd/common_lib/interfaces"
+	"go.chromium.org/infra/cros/cmd/common_lib/tools/suitelimits"
+	"go.chromium.org/infra/cros/cmd/ctpv2/data"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
-
-	"infra/cros/cmd/common_lib/common"
-	"infra/cros/cmd/common_lib/interfaces"
-	"infra/cros/cmd/common_lib/tools/suitelimits"
-	"infra/cros/cmd/ctpv2/data"
 )
 
 // SummarizeCmd represents summarizing of all test results cmd.

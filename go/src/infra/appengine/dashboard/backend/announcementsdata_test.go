@@ -13,13 +13,12 @@ import (
 	"github.com/golang/protobuf/ptypes"
 	"github.com/golang/protobuf/ptypes/timestamp"
 
+	dashpb "go.chromium.org/infra/appengine/dashboard/api/dashboard"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	dashpb "infra/appengine/dashboard/api/dashboard"
 )
 
 var chickenAnn = &Announcement{Message: "chicken is missing", Creator: "farmer1"}
