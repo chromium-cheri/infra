@@ -16,12 +16,11 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 
 	lab "go.chromium.org/chromiumos/infra/proto/go/lab"
+	"go.chromium.org/infra/cros/cmd/labpack/logger"
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
-
-	"infra/cros/cmd/labpack/logger"
-	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // createLogger creates a logger for recovery lib.

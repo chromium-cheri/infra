@@ -22,14 +22,13 @@ import (
 	"github.com/google/uuid"
 	protobuf "google.golang.org/protobuf/proto"
 
+	"go.chromium.org/infra/appengine/poros/api/entities"
 	client "go.chromium.org/luci/cipd/client/cipd"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/mailer"
 	"go.chromium.org/luci/server/tq"
-
-	"infra/appengine/poros/api/entities"
 )
 
 func CreateAssetHandler(ctx context.Context, payload protobuf.Message) error {
@@ -66,7 +65,7 @@ func CreateAssetHandler(ctx context.Context, payload protobuf.Message) error {
 		logging.Infof(ctx, "Failed to initialize CIPD client: %v", err)
 		return err
 	}
-	pin, err := cipdClient.ResolveVersion(ctx, "infra/celab/celab/linux-amd64", "dev")
+	pin, err := cipdClient.ResolveVersion(ctx, "go.chromium.org/infra/celab/celab/linux-amd64", "dev")
 	if err != nil {
 		logging.Infof(ctx, "Failed to collect latest ref: %v", err)
 		return err

@@ -11,11 +11,10 @@ import (
 
 	"google.golang.org/protobuf/types/known/durationpb"
 
+	evalpb "go.chromium.org/infra/rts/presubmit/eval/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	evalpb "infra/rts/presubmit/eval/proto"
 )
 
 func TestPSURL(t *testing.T) {

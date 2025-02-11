@@ -7,9 +7,8 @@ package peripherals
 import (
 	"testing"
 
+	lab "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab"
 	"go.chromium.org/luci/common/testing/typed"
-
-	lab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 )
 
 func TestHmrCleanAndValidateFlags(t *testing.T) {

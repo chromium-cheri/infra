@@ -15,10 +15,9 @@ import (
 	"cloud.google.com/go/storage"
 
 	tpv2 "go.chromium.org/chromiumos/infra/proto/go/test_platform/v2"
+	"go.chromium.org/infra/cros/internal/testorchestrator"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
-
-	"infra/cros/internal/testorchestrator"
 )
 
 var inProps = build.RegisterInputProperty[*tpv2.Request]("")

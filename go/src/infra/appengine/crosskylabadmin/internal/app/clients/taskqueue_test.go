@@ -8,12 +8,11 @@ import (
 	"sort"
 	"testing"
 
+	"go.chromium.org/infra/appengine/crosskylabadmin/internal/tq"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/appengine/crosskylabadmin/internal/tq"
 )
 
 func TestSuccessfulPushDuts(t *testing.T) {

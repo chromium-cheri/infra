@@ -7,11 +7,10 @@ package configs
 import (
 	"fmt"
 
+	"go.chromium.org/infra/cros/cmd/common_lib/commoncommands"
+	"go.chromium.org/infra/cros/cmd/common_lib/interfaces"
+	"go.chromium.org/infra/cros/cmd/cros_test_runner/internal/commands"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/cmd/common_lib/commoncommands"
-	"infra/cros/cmd/common_lib/interfaces"
-	"infra/cros/cmd/cros_test_runner/internal/commands"
 )
 
 // CommandConfig represents command config.

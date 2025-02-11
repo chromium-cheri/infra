@@ -7,11 +7,10 @@ package config
 import (
 	"testing"
 
+	"go.chromium.org/infra/tricium/api/v1"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/tricium/api/v1"
 )
 
 func TestValidate(t *testing.T) {

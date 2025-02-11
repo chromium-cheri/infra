@@ -11,17 +11,16 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 
 	deviceconfig "go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/infra/unifiedfleet/app/config"
+	"go.chromium.org/infra/unifiedfleet/app/external"
+	"go.chromium.org/infra/unifiedfleet/app/model/configuration"
+	"go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
-
-	"infra/unifiedfleet/app/config"
-	"infra/unifiedfleet/app/external"
-	"infra/unifiedfleet/app/model/configuration"
-	"infra/unifiedfleet/app/util"
 )
 
 // grantRealmPerms grants `configurations.get` permissions on all realms to the

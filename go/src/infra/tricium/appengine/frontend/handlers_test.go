@@ -11,15 +11,14 @@ import (
 
 	"github.com/golang/protobuf/proto"
 
+	tricium "go.chromium.org/infra/tricium/api/v1"
+	"go.chromium.org/infra/tricium/appengine/common/triciumtest"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/router"
-
-	tricium "infra/tricium/api/v1"
-	"infra/tricium/appengine/common/triciumtest"
 )
 
 func TestMainPageHandler(t *testing.T) {

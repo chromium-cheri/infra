@@ -7,9 +7,8 @@ package maskutils
 import (
 	"testing"
 
+	fleetcostpb "go.chromium.org/infra/cros/fleetcost/api/models"
 	"go.chromium.org/luci/common/testing/typed"
-
-	fleetcostpb "infra/cros/fleetcost/api/models"
 )
 
 // TestUpdateCostIndicatorProtoHappyPath tests the happy path where the two protos are compatible

@@ -11,9 +11,8 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 
+	dirmdpb "go.chromium.org/infra/tools/dirmd/proto"
 	"go.chromium.org/luci/common/errors"
-
-	dirmdpb "infra/tools/dirmd/proto"
 )
 
 // Compute computes metadata for the given directory key.

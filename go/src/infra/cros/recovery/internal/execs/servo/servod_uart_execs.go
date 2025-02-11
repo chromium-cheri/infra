@@ -8,10 +8,9 @@ import (
 	"context"
 	"path/filepath"
 
+	"go.chromium.org/infra/cros/recovery/internal/components/servo"
+	"go.chromium.org/infra/cros/recovery/internal/execs"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/components/servo"
-	"infra/cros/recovery/internal/execs"
 )
 
 func startUartCaptureExec(ctx context.Context, info *execs.ExecInfo) error {

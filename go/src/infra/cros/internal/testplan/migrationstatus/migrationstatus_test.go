@@ -7,11 +7,10 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
+	"go.chromium.org/infra/cros/internal/repo"
+	"go.chromium.org/infra/cros/internal/testplan/migrationstatus"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	cvpb "go.chromium.org/luci/cv/api/config/v2"
-
-	"infra/cros/internal/repo"
-	"infra/cros/internal/testplan/migrationstatus"
 )
 
 var bbCfg *bbpb.BuildbucketCfg = &bbpb.BuildbucketCfg{

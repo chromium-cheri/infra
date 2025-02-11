@@ -29,14 +29,13 @@ import (
 	"github.com/golang/protobuf/proto"
 	structpb "github.com/golang/protobuf/ptypes/struct"
 
+	"go.chromium.org/infra/tools/kitchen/cookflags"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/led/job"
 	"go.chromium.org/luci/led/ledcli"
 	logdog_types "go.chromium.org/luci/logdog/common/types"
 	swarmingpb "go.chromium.org/luci/swarming/proto/api_v2"
-
-	"infra/tools/kitchen/cookflags"
 )
 
 const bbModPropKey = "$recipe_engine/buildbucket"

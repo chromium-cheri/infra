@@ -8,9 +8,8 @@ import (
 
 	cros_pb "go.chromium.org/chromiumos/infra/proto/go/chromiumos"
 	testplans_pb "go.chromium.org/chromiumos/infra/proto/go/testplans"
+	"go.chromium.org/infra/cros/internal/gerrit"
 	bbproto "go.chromium.org/luci/buildbucket/proto"
-
-	"infra/cros/internal/gerrit"
 )
 
 func makeBuilderConfig(name string, idType cros_pb.BuilderConfig_Id_Type, rwMode cros_pb.BuilderConfig_General_RunWhen_Mode, rwPatterns []string) *cros_pb.BuilderConfig {

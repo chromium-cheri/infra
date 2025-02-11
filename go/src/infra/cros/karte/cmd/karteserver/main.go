@@ -14,6 +14,10 @@ import (
 	"cloud.google.com/go/bigquery"
 	"google.golang.org/api/option"
 
+	"go.chromium.org/infra/cros/karte/internal/externalclients"
+	"go.chromium.org/infra/cros/karte/internal/frontend"
+	"go.chromium.org/infra/cros/karte/internal/identifiers"
+	"go.chromium.org/infra/libs/bqwrapper"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/server"
@@ -21,11 +25,6 @@ import (
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
-
-	"infra/cros/karte/internal/externalclients"
-	"infra/cros/karte/internal/frontend"
-	"infra/cros/karte/internal/identifiers"
-	"infra/libs/bqwrapper"
 )
 
 // Transfer control to the LUCI server

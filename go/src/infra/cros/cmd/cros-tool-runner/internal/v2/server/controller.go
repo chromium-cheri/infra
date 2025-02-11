@@ -19,10 +19,9 @@ import (
 	"google.golang.org/grpc/reflection"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/infra/cros/cmd/cros-tool-runner/internal/v2/templates"
+	"go.chromium.org/infra/cros/cmd/cros-tool-runner/internal/v2/tsmon"
 	"go.chromium.org/luci/common/system/signals"
-
-	"infra/cros/cmd/cros-tool-runner/internal/v2/templates"
-	"infra/cros/cmd/cros-tool-runner/internal/v2/tsmon"
 )
 
 var serverCleanup = &serverStateManager{}

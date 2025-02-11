@@ -23,10 +23,9 @@ import (
 	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
+	"go.chromium.org/infra/cros/internal/env"
+	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/internal/env"
-	"infra/cros/recovery/internal/log"
 )
 
 const (

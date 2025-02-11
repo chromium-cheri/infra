@@ -12,9 +12,8 @@ import (
 
 	"golang.org/x/sync/errgroup"
 
+	"go.chromium.org/infra/experimental/crderiveinputs/inputpb"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/experimental/crderiveinputs/inputpb"
 )
 
 func shortLongStringVar(fs *flag.FlagSet, target *string, short, long string) {
