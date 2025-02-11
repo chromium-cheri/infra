@@ -11,12 +11,11 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/cros/cmd/paris/internal/site"
+	"go.chromium.org/infra/cros/cmd/paris/internal/tasks"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/logging/gologger"
-
-	"infra/cros/cmd/paris/internal/site"
-	"infra/cros/cmd/paris/internal/tasks"
 )
 
 func application() *cli.Application {

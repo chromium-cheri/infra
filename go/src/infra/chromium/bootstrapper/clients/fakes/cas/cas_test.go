@@ -11,13 +11,12 @@ import (
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/digest"
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/filemetadata"
 
+	bscas "go.chromium.org/infra/chromium/bootstrapper/clients/cas"
+	"go.chromium.org/infra/chromium/util"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
-
-	bscas "infra/chromium/bootstrapper/clients/cas"
-	"infra/chromium/util"
 )
 
 func TestFactory(t *testing.T) {

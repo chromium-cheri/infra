@@ -7,9 +7,8 @@ package operations
 import (
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/cmd/shivas/internal/ufs/subcmds/cron"
 	"go.chromium.org/luci/common/cli"
-
-	"infra/cmd/shivas/internal/ufs/subcmds/cron"
 )
 
 type admin struct {
