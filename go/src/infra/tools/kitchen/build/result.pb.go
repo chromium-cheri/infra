@@ -11,7 +11,7 @@ import (
 	proto1 "go.chromium.org/luci/luciexe/legacy/annotee/proto"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	recipe_engine "infra/tools/kitchen/third_party/recipe_engine"
+	recipe_engine "go.chromium.org/infra/tools/kitchen/third_party/recipe_engine"
 	reflect "reflect"
 	sync "sync"
 )

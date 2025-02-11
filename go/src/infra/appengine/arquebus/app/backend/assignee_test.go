@@ -11,8 +11,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"infra/appengine/arquebus/app/config"
-	monorail "infra/monorailv2/api/api_proto"
+	"go.chromium.org/infra/appengine/arquebus/app/config"
+	monorail "go.chromium.org/infra/monorailv2/api/api_proto"
 )
 
 func TestAssignee(t *testing.T) {

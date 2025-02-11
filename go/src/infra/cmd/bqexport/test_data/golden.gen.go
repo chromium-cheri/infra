@@ -5,7 +5,7 @@ package main
 import (
 	civil "cloud.google.com/go/civil"
 
-	pb "infra/libs/bqschema/tabledef"
+	pb "go.chromium.org/infra/libs/bqschema/tabledef"
 )
 
 // TestSchemaTable is the TableDef for the

@@ -16,7 +16,7 @@ syntax = "proto3";
 
 package backend.model;
 
-option go_package = "infra/appengine/arquebus/app/backend/model";
+option go_package = "go.chromium.org/infra/appengine/arquebus/app/backend/model";
 
 // TaskStatus represents the status of an Assigner task.
 enum TaskStatus {

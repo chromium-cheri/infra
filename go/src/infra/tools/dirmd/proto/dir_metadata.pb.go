@@ -13,7 +13,7 @@ package dirmdpb
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	chromeos "infra/tools/dirmd/proto/chromeos"
+	chromeos "go.chromium.org/infra/tools/dirmd/proto/chromeos"
 	reflect "reflect"
 	sync "sync"
 )

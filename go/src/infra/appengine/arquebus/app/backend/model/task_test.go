@@ -14,7 +14,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
 
-	"infra/appengine/arquebus/app/util"
+	"go.chromium.org/infra/appengine/arquebus/app/util"
 )
 
 func TestGetTasks(t *testing.T) {

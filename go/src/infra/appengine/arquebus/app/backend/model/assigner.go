@@ -26,7 +26,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 
-	"infra/appengine/arquebus/app/config"
+	"go.chromium.org/infra/appengine/arquebus/app/config"
 )
 
 const (
