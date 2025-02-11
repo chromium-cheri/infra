@@ -19,13 +19,12 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/types/known/wrapperspb"
 
+	"go.chromium.org/infra/experimental/crderiveinputs/inputpb"
+	"go.chromium.org/infra/experimental/crderiveinputs/inputs"
 	"go.chromium.org/luci/cipd/client/cipd/ensure"
 	"go.chromium.org/luci/cipd/client/cipd/template"
 	"go.chromium.org/luci/cipd/common"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/experimental/crderiveinputs/inputpb"
-	"infra/experimental/crderiveinputs/inputs"
 )
 
 func (o *Oracle) PinCipdEnsureFile(root, ensureFile string) error {

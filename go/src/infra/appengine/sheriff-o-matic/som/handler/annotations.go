@@ -16,6 +16,8 @@ import (
 	"google.golang.org/appengine"
 	"google.golang.org/grpc"
 
+	"go.chromium.org/infra/appengine/sheriff-o-matic/som/model"
+	monorailv3 "go.chromium.org/infra/monorailv2/api/v3/api_proto"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -23,9 +25,6 @@ import (
 	"go.chromium.org/luci/server/auth/xsrf"
 	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/router"
-
-	"infra/appengine/sheriff-o-matic/som/model"
-	monorailv3 "infra/monorailv2/api/v3/api_proto"
 )
 
 const (

@@ -11,9 +11,8 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	deviceconfig "go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/infra/unifiedfleet/app/model/configuration"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/unifiedfleet/app/model/configuration"
 )
 
 // DeviceConfigClient handles read operations for DeviceConfigs

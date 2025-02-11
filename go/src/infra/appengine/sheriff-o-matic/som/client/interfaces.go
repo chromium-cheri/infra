@@ -7,9 +7,8 @@ package client
 import (
 	"context"
 
+	"go.chromium.org/infra/monitoring/messages"
 	bisectionpb "go.chromium.org/luci/bisection/proto/v1"
-
-	"infra/monitoring/messages"
 )
 
 // CrBug returns bug information.

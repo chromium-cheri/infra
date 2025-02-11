@@ -21,6 +21,7 @@ import (
 	"strings"
 	"time"
 
+	"go.chromium.org/infra/experimental/golangbuild/golangbuildpb"
 	"go.chromium.org/luci/auth"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/api/gerrit"
@@ -30,8 +31,6 @@ import (
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/lucictx"
 	"go.chromium.org/luci/luciexe/build"
-
-	"infra/experimental/golangbuild/golangbuildpb"
 )
 
 const (

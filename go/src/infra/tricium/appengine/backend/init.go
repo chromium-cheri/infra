@@ -9,6 +9,9 @@ import (
 
 	"google.golang.org/appengine"
 
+	admin "go.chromium.org/infra/tricium/api/admin/v1"
+	"go.chromium.org/infra/tricium/appengine/common"
+	"go.chromium.org/infra/tricium/appengine/common/config"
 	authServer "go.chromium.org/luci/appengine/gaeauth/server"
 	"go.chromium.org/luci/appengine/gaemiddleware"
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
@@ -20,10 +23,6 @@ import (
 	"go.chromium.org/luci/grpc/discovery"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
-
-	admin "infra/tricium/api/admin/v1"
-	"infra/tricium/appengine/common"
-	"infra/tricium/appengine/common/config"
 )
 
 func init() {

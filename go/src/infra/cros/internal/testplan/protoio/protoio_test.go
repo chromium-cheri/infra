@@ -15,9 +15,8 @@ import (
 	"google.golang.org/protobuf/testing/protocmp"
 
 	test_api_v1 "go.chromium.org/chromiumos/config/go/test/api/v1"
+	"go.chromium.org/infra/cros/internal/testplan/protoio"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-
-	"infra/cros/internal/testplan/protoio"
 )
 
 func TestReadBinaryOrJSONPb(t *testing.T) {
