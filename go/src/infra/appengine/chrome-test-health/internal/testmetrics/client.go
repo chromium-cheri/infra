@@ -16,9 +16,8 @@ import (
 	"cloud.google.com/go/civil"
 	"google.golang.org/api/iterator"
 
+	"go.chromium.org/infra/appengine/chrome-test-health/api"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/appengine/chrome-test-health/api"
 )
 
 // Base queries to build from

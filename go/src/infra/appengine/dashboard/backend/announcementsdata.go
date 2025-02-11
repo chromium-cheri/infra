@@ -11,11 +11,10 @@ import (
 
 	"github.com/golang/protobuf/ptypes"
 
+	dashpb "go.chromium.org/infra/appengine/dashboard/api/dashboard"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	dashpb "infra/appengine/dashboard/api/dashboard"
 )
 
 // Announcement contains details of an announcement

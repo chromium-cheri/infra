@@ -9,8 +9,7 @@ import (
 	"fmt"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
-
-	managers "infra/cros/cmd/cros_test_platformV2/docker_managers"
+	managers "go.chromium.org/infra/cros/cmd/cros_test_platformV2/docker_managers"
 )
 
 // CloudContainerExecutor represents executor

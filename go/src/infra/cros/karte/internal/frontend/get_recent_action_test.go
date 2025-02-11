@@ -11,11 +11,10 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
+	kartepb "go.chromium.org/infra/cros/karte/api"
+	"go.chromium.org/infra/cros/karte/internal/scalars"
+	"go.chromium.org/infra/cros/karte/internal/testsupport"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	kartepb "infra/cros/karte/api"
-	"infra/cros/karte/internal/scalars"
-	"infra/cros/karte/internal/testsupport"
 )
 
 // TestGetMostRecentAction tests that we can get the most recent action of any kind in the datastore db.

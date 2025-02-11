@@ -10,12 +10,11 @@ import (
 	"sort"
 	"testing"
 
+	schedulingapi "go.chromium.org/infra/libs/fleet/scheduling/api"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/grpc/prpc"
-
-	schedulingapi "infra/libs/fleet/scheduling/api"
 )
 
 // TestAsMap tests structbuilder-compatibility.

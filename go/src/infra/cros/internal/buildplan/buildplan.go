@@ -16,10 +16,9 @@ import (
 	cros_pb "go.chromium.org/chromiumos/infra/proto/go/chromiumos"
 	"go.chromium.org/chromiumos/infra/proto/go/testplans"
 	testplans_pb "go.chromium.org/chromiumos/infra/proto/go/testplans"
+	"go.chromium.org/infra/cros/internal/gerrit"
+	"go.chromium.org/infra/cros/internal/match"
 	bbproto "go.chromium.org/luci/buildbucket/proto"
-
-	"infra/cros/internal/gerrit"
-	"infra/cros/internal/match"
 )
 
 var manifestFilePattern = testplans.FilePattern{Pattern: "{manifest,manifest-internal}/*.xml"}

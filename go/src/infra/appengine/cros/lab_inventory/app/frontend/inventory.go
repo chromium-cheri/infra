@@ -18,16 +18,15 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/device"
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	"go.chromium.org/chromiumos/infra/proto/go/manufacturing"
+	api "go.chromium.org/infra/appengine/cros/lab_inventory/api/v1"
+	"go.chromium.org/infra/appengine/cros/lab_inventory/app/config"
+	"go.chromium.org/infra/appengine/cros/lab_inventory/app/external/ufs"
+	"go.chromium.org/infra/cros/lab_inventory/datastore"
+	"go.chromium.org/infra/cros/lab_inventory/deviceconfig"
+	invlibs "go.chromium.org/infra/cros/lab_inventory/protos"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
-
-	api "infra/appengine/cros/lab_inventory/api/v1"
-	"infra/appengine/cros/lab_inventory/app/config"
-	"infra/appengine/cros/lab_inventory/app/external/ufs"
-	"infra/cros/lab_inventory/datastore"
-	"infra/cros/lab_inventory/deviceconfig"
-	invlibs "infra/cros/lab_inventory/protos"
 )
 
 // InventoryServerImpl implements service interfaces.

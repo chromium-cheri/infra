@@ -11,6 +11,9 @@ import (
 	"github.com/golang/mock/gomock"
 	"google.golang.org/protobuf/reflect/protoreflect"
 
+	"go.chromium.org/infra/appengine/rubber-stamper/config"
+	"go.chromium.org/infra/appengine/rubber-stamper/internal/util"
+	"go.chromium.org/infra/appengine/rubber-stamper/tasks/taskspb"
 	"go.chromium.org/luci/common/proto"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/common/testing/ftt"
@@ -18,10 +21,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/server/tq/tqtesting"
-
-	"infra/appengine/rubber-stamper/config"
-	"infra/appengine/rubber-stamper/internal/util"
-	"infra/appengine/rubber-stamper/tasks/taskspb"
 )
 
 func TestScheduleReviews(t *testing.T) {

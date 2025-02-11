@@ -14,11 +14,10 @@ import (
 	log "github.com/golang/glog"
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/build/gong/subcmd/clean"
+	"go.chromium.org/infra/build/gong/subcmd/format"
+	"go.chromium.org/infra/build/gong/subcmd/help"
 	"go.chromium.org/luci/common/cli"
-
-	"infra/build/gong/subcmd/clean"
-	"infra/build/gong/subcmd/format"
-	"infra/build/gong/subcmd/help"
 )
 
 func getApplication() *cli.Application {

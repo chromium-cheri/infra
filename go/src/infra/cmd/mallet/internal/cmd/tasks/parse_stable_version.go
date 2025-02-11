@@ -14,12 +14,11 @@ import (
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/chromiumos/infra/proto/go/lab_platform"
+	commonFlags "go.chromium.org/infra/cmd/mallet/internal/cmd/cmdlib"
+	"go.chromium.org/infra/cmd/mallet/internal/site"
+	"go.chromium.org/infra/cmdsupport/cmdlib"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
-
-	commonFlags "infra/cmd/mallet/internal/cmd/cmdlib"
-	"infra/cmd/mallet/internal/site"
-	"infra/cmdsupport/cmdlib"
 )
 
 var ParseStableVersion = &subcommands.Command{
