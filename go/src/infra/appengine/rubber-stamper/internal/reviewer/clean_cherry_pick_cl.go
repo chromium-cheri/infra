@@ -12,11 +12,10 @@ import (
 
 	"github.com/go-git/go-git/v5/plumbing/format/gitignore"
 
+	"go.chromium.org/infra/appengine/rubber-stamper/config"
+	"go.chromium.org/infra/appengine/rubber-stamper/internal/gerrit"
+	"go.chromium.org/infra/appengine/rubber-stamper/tasks/taskspb"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
-
-	"infra/appengine/rubber-stamper/config"
-	"infra/appengine/rubber-stamper/internal/gerrit"
-	"infra/appengine/rubber-stamper/tasks/taskspb"
 )
 
 // reviewCleanCherryPick checks whether a CL meets the requirements of a clean

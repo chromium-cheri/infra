@@ -8,12 +8,11 @@ import (
 	"context"
 	"net/http"
 
+	gitlib "go.chromium.org/infra/libs/git"
 	authclient "go.chromium.org/luci/auth"
 	gitilesapi "go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/auth"
-
-	gitlib "infra/libs/git"
 )
 
 func getGitClient(ctx context.Context, gitilesHost, project, branch string) (*gitlib.Client, error) {

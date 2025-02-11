@@ -15,10 +15,9 @@ import (
 
 	"github.com/fsnotify/fsnotify"
 
+	"go.chromium.org/infra/tools/cloudtail/internal"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/tools/cloudtail/internal"
 )
 
 // See corresponding fields of TailerOptions.

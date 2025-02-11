@@ -8,11 +8,10 @@ import (
 	"context"
 	"time"
 
+	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
-
-	"infra/fleetconsole/api/fleetconsolerpc"
 )
 
 // PingDB pings the database.

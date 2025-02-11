@@ -11,13 +11,12 @@ import (
 
 	"google.golang.org/grpc/codes"
 
+	"go.chromium.org/infra/chromium/bootstrapper/clients/gitiles"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/grpc/grpcutil"
-
-	"infra/chromium/bootstrapper/clients/gitiles"
 )
 
 func TestFactory(t *testing.T) {
