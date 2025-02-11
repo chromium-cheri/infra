@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbab1526_7537768d",
+        "filename": "recipes/recipes/3pp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-02-11T04:43:34Z",
+      "side": 1,
+      "message": "Recipe doesn\u0027t pick the footer in try-job.\n\nI think https://source.chromium.org/chromium/chromium/src/+/main:third_party/depot_tools/recipes/recipe_modules/tryserver/api.py;l\u003d388?q\u003dget_footer `word.title()` is causing \u00273pp-Migration\u0027 becoming \u00273Pp-Migration\u0027 (see https://logs.chromium.org/logs/fuchsia/buildbucket/cr-buildbucket/8723264293469973985/+/u/parse_description/json.output)\n\nIIUC `get_footer` doesn\u0027t check all possible keys: https://source.chromium.org/chromium/chromium/src/+/main:third_party/depot_tools/recipes/recipe_modules/tryserver/api.py;l\u003d385?q\u003dget_footer\n\nDo you think that\u0027s the issue?",
+      "revId": "91830452ec530d38366cca377ef6d8255d47d641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
