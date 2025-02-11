@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d936001_e5b57466",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-02-11T22:58:49Z",
+      "side": 1,
+      "message": "Why isn\u0027t this block hitting those host warning sections on lines 120, 135?\n\n```\nName                            Stmts   Miss  Cover   Missing\n-------------------------------------------------------------\nrecipes/fleet_systems/dhcp.py     101      2    98%   120, 135\n-------------------------------------------------------------\nTOTAL                            7081      2    99%\n```",
+      "revId": "e623553481e362e351c8cfebaa442cae0d448217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
