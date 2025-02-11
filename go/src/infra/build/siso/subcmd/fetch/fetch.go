@@ -20,14 +20,13 @@ import (
 	"github.com/maruel/subcommands"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/infra/build/siso/auth/cred"
+	"go.chromium.org/infra/build/siso/reapi"
+	"go.chromium.org/infra/build/siso/reapi/digest"
+	"go.chromium.org/infra/build/siso/reapi/merkletree/exporter"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/system/signals"
-
-	"infra/build/siso/auth/cred"
-	"infra/build/siso/reapi"
-	"infra/build/siso/reapi/digest"
-	"infra/build/siso/reapi/merkletree/exporter"
 )
 
 const usage = `fetch contents from CAS.

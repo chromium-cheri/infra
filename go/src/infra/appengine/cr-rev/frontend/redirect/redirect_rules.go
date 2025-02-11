@@ -14,11 +14,10 @@ import (
 	"regexp"
 	"strconv"
 
+	"go.chromium.org/infra/appengine/cr-rev/common"
+	"go.chromium.org/infra/appengine/cr-rev/models"
+	"go.chromium.org/infra/appengine/cr-rev/utils"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	"infra/appengine/cr-rev/common"
-	"infra/appengine/cr-rev/models"
-	"infra/appengine/cr-rev/utils"
 )
 
 var rietveldRedirectRegex = regexp.MustCompile(`^/(\d{9,39})(?:/(.*))?$`)

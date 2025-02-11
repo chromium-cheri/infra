@@ -8,9 +8,8 @@ import (
 	"fmt"
 	"time"
 
+	fleetcostpb "go.chromium.org/infra/cros/fleetcost/api/models"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	fleetcostpb "infra/cros/fleetcost/api/models"
 )
 
 // CachedCostResultKind is the datastore type for a cached DUT.

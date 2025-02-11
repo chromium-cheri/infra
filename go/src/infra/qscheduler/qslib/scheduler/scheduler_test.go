@@ -20,11 +20,10 @@ import (
 	"testing"
 	"time"
 
+	"go.chromium.org/infra/qscheduler/qslib/protos"
+	"go.chromium.org/infra/qscheduler/qslib/tutils"
 	"go.chromium.org/luci/common/data/stringset"
 	. "go.chromium.org/luci/common/testing/truth/convey/facade"
-
-	"infra/qscheduler/qslib/protos"
-	"infra/qscheduler/qslib/tutils"
 )
 
 // TestReprioritize tests that the scheduler correctly changes the priority
@@ -33,7 +32,7 @@ import (
 func TestSchedulerReprioritize(t *testing.T) {
 	// Prepare a situation in which one P0 job (out of 2 running) will be
 	// demoted, and a separate P2 job will be promoted to P1.
-	Convey("Two requests with different costs for account needing 1 demotion from P0, & supports 1 more P1 job", t, func(t *T) {
+	Convey("Two requests needing 1 demotion from P0, & supports 1 more P1 job", t, func(t *T) {
 		ctx := context.Background()
 		tm0 := time.Unix(0, 0)
 		s := New(tm0)
@@ -47,7 +46,7 @@ func TestSchedulerReprioritize(t *testing.T) {
 		}
 		s.state.workers["w2"].runningTask.cost = Balance{1, 0, 0}
 
-		Convey("given both requests running at P0", t, func(t *T) {
+		Convey("both requests running at P0", t, func(t *T) {
 			Convey("when scheduling", t, func(t *T) {
 				s.RunOnce(ctx, NullEventSink)
 				Convey("then the cheaper request should be demoted.", t, func(t *T) {
@@ -116,12 +115,8 @@ func TestSchedulerPreempt(t *testing.T) {
 
 		Convey("given a new P0 request from the same account", t, func(t *T) {
 			s.AddRequest(ctx, NewTaskRequest("r3", "a1", nil, nil, tm0), tm0, nil, NullEventSink)
-			Convey("when scheduling", t, func(t *T) {
-				got := s.RunOnce(ctx, NullEventSink)
-				Convey("then nothing happens.", t, func(t *T) {
-					So(t, got, ShouldBeEmpty)
-				})
-			})
+			got := s.RunOnce(ctx, NullEventSink)
+			So(t, got, ShouldBeEmpty)
 		})
 	})
 }
@@ -259,30 +254,20 @@ func TestWorkerModifiedTime(t *testing.T) {
 		t0 := time.Unix(100, 0)
 		s := New(t0)
 		s.MarkIdle(ctx, "w1", nil, time.Unix(0, 0), NullEventSink)
-		Convey("the worker starts with modification time equal to scheduler's last update time.", t, func(t *T) {
-			So(t, s.state.workers["w1"].modifiedTime, ShouldEqual(t0))
-		})
+		So(t, s.state.workers["w1"].modifiedTime, ShouldEqual(t0))
 
 		t1 := t0.Add(10 * time.Second)
 		s.UpdateTime(ctx, t1)
-		Convey("when scheduler time is updated, worker modificate time is unchanged.", t, func(t *T) {
-			So(t, s.state.workers["w1"].modifiedTime, ShouldEqual(t0))
-		})
+		So(t, s.state.workers["w1"].modifiedTime, ShouldEqual(t0))
 
 		s.MarkIdle(ctx, "w1", nil, time.Unix(100, 0), NullEventSink)
-		Convey("when worker is marked idle with same labels as before, modification time is unchanged", t, func(t *T) {
-			So(t, s.state.workers["w1"].modifiedTime, ShouldEqual(t0))
-		})
+		So(t, s.state.workers["w1"].modifiedTime, ShouldEqual(t0))
 
 		s.MarkIdle(ctx, "w1", stringset.NewFromSlice("foo"), time.Unix(0, 0), NullEventSink)
-		Convey("when worker has an ignored update (timestamp before previous update), modification time is unchanged", t, func(t *T) {
-			So(t, s.state.workers["w1"].modifiedTime, ShouldEqual(t0))
-		})
+		So(t, s.state.workers["w1"].modifiedTime, ShouldEqual(t0))
 
 		s.MarkIdle(ctx, "w1", stringset.NewFromSlice("foo"), time.Unix(200, 0), NullEventSink)
-		Convey("worker has forward in time update with label change, modification time is scheduler's update time", t, func(t *T) {
-			So(t, s.state.workers["w1"].modifiedTime, ShouldEqual(t1))
-		})
+		So(t, s.state.workers["w1"].modifiedTime, ShouldEqual(t1))
 	})
 
 	Convey("Given a state with a running worker", t, func(t *T) {
@@ -316,7 +301,7 @@ func TestExaminedTime(t *testing.T) {
 		})
 
 		s.RunOnce(ctx, NullEventSink)
-		Convey("after a scheduler run in which it is not assigned, its examinedTime gets updated to scheduler's time", t, func(t *T) {
+		Convey("after a scheduler run in which it is not assigned, its examinedTime gets updated", t, func(t *T) {
 			So(t, s.state.queuedRequests["r1"].examinedTime, ShouldEqual(t0))
 		})
 	})

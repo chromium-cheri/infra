@@ -7,9 +7,8 @@ package dut
 import (
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/cros/satlab/common/site"
 	"go.chromium.org/luci/auth/client/authcli"
-
-	"infra/cros/satlab/common/site"
 )
 
 // updateDUTStateFlags is a command that contains the arguments that "shivas update" understands.

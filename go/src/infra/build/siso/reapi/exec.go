@@ -20,9 +20,8 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/infra/build/siso/o11y/clog"
 	"go.chromium.org/luci/common/retry"
-
-	"infra/build/siso/o11y/clog"
 )
 
 // ErrBadPlatformContainerImage is an error if the request used bad platform container image.

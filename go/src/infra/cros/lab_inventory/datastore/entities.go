@@ -13,10 +13,9 @@ import (
 	"github.com/golang/protobuf/ptypes"
 
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
+	inv "go.chromium.org/infra/cros/lab_inventory/protos"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	inv "infra/cros/lab_inventory/protos"
 )
 
 // DeviceEntityID represents the ID of a device. We prefer use asset id as the id.

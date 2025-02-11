@@ -19,12 +19,11 @@ import (
 	"fmt"
 	"os"
 
+	"go.chromium.org/infra/cmd/cros_test_platform/luciexe/execute"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/exe"
-
-	"infra/cmd/cros_test_platform/luciexe/execute"
 )
 
 func main() {

@@ -14,10 +14,9 @@ import (
 
 	"github.com/jackc/pgconn"
 
+	"go.chromium.org/infra/device_manager/internal/database"
 	lucierr "go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/device_manager/internal/database"
 )
 
 // Error types for DeviceLeaseRecord model operations

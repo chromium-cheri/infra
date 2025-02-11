@@ -12,13 +12,12 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
+	kartepb "go.chromium.org/infra/cros/karte/api"
+	"go.chromium.org/infra/cros/karte/internal/identifiers"
+	"go.chromium.org/infra/cros/karte/internal/scalars"
+	"go.chromium.org/infra/cros/karte/internal/testsupport"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
-
-	kartepb "infra/cros/karte/api"
-	"infra/cros/karte/internal/identifiers"
-	"infra/cros/karte/internal/scalars"
-	"infra/cros/karte/internal/testsupport"
 )
 
 // TestModifyingSealedActionShouldFail tests that updating a record after the seal time fails.

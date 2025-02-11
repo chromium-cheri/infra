@@ -13,10 +13,9 @@ import (
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/infra/cmd/cros_test_platform/internal/execution/testrunner"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cmd/cros_test_platform/internal/execution/testrunner"
 )
 
 // RequestStepUpdater provides methods to update a step corresponding to the

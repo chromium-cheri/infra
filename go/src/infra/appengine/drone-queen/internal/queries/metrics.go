@@ -8,12 +8,11 @@ import (
 	"context"
 	"sync"
 
+	"go.chromium.org/infra/appengine/drone-queen/internal/entities"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	"infra/appengine/drone-queen/internal/entities"
 )
 
 var (

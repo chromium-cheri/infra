@@ -9,11 +9,20 @@ import (
 
 	"google.golang.org/protobuf/types/known/emptypb"
 
+<<<<<<< HEAD
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 
 	"infra/fleetconsole/api/fleetconsolerpc"
 	"infra/fleetconsole/internal/database/devicesdb"
+=======
+	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra/fleetconsole/internal/consoleserver/dimensions"
+	"go.chromium.org/infra/fleetconsole/internal/devicemanagerclient"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/grpc/grpcutil"
+>>>>>>> cec8fd8187 ([normalize-infra] Migrate the infra tree from "infra" to "go.chromium.org/infra")
 )
 
 // GetDeviceDimensions returns dimensions of all devices
