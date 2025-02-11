@@ -14,7 +14,7 @@ import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
-	v1 "infra/tricium/api/v1"
+	v1 "go.chromium.org/infra/tricium/api/v1"
 	reflect "reflect"
 	sync "sync"
 )
