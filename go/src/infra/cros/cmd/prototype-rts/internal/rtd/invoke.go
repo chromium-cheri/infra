@@ -11,10 +11,9 @@ import (
 	"github.com/golang/protobuf/proto"
 
 	"go.chromium.org/chromiumos/config/go/api/test/rtd/v1"
+	"go.chromium.org/infra/cros/cmd/prototype-rts/internal/docker"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/cros/cmd/prototype-rts/internal/docker"
 )
 
 // Orchestrator manages the lifecycle of an RTD container and its invocations.

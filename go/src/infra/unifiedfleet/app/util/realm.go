@@ -12,11 +12,10 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/realms"
-
-	ufspb "infra/unifiedfleet/api/v1/models"
 )
 
 // OldBrowserLabAdminRealm is the Old realm for browser lab

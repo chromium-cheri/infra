@@ -19,11 +19,10 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/chromiumos"
+	"go.chromium.org/infra/cros/internal/cmd"
+	bb "go.chromium.org/infra/cros/lib/buildbucket"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/internal/cmd"
-	bb "infra/cros/lib/buildbucket"
 )
 
 var (

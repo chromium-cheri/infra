@@ -9,10 +9,9 @@ import (
 	"fmt"
 	"strings"
 
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
+	"go.chromium.org/infra/unifiedfleet/app/model/inventory"
 	"go.chromium.org/luci/common/errors"
-
-	ufspb "infra/unifiedfleet/api/v1/models"
-	"infra/unifiedfleet/app/model/inventory"
 )
 
 // CreateRackLSE creates a new racklse in datastore.
