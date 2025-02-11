@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c070ebf_7013c53b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-02-11T22:21:07Z",
+      "side": 1,
+      "message": "Please fix the logic error in the if condition below before submitting the CL.",
+      "revId": "a1bf12b56dafb03a29e43110c2fefdf23980f1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ac2278_7dfb784f",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/cpcon_publish_upload_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-02-11T22:21:07Z",
+      "side": 1,
+      "message": "This should be `if cmd.build \u003d\u003d \"\"`",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "df7939c1_18e1b546",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/cpcon_publish_upload_cmd.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "\tif cmd.Build \u003d\u003d \"\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a1bf12b56dafb03a29e43110c2fefdf23980f1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
