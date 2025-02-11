@@ -12,11 +12,10 @@ import (
 
 	"google.golang.org/protobuf/types/known/anypb"
 
+	kpb "go.chromium.org/infra/cmd/package_index/kythe/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	kpb "infra/cmd/package_index/kythe/proto"
 )
 
 func TestGetClangUtil(t *testing.T) {

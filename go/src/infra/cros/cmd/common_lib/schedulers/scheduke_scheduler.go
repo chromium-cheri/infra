@@ -10,12 +10,11 @@ import (
 	"time"
 
 	schedukepb "go.chromium.org/chromiumos/config/go/test/scheduling"
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
+	"go.chromium.org/infra/cros/cmd/common_lib/interfaces"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
-
-	"infra/cros/cmd/common_lib/common"
-	"infra/cros/cmd/common_lib/interfaces"
 )
 
 const schedukePollingWait = 30 * time.Second

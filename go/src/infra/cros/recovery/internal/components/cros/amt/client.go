@@ -16,9 +16,8 @@ import (
 
 	"github.com/beevik/etree"
 
+	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/log"
 )
 
 // Map of human-readable states to AMT power states.

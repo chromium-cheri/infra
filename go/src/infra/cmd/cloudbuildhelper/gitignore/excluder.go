@@ -15,9 +15,8 @@ import (
 
 	"github.com/go-git/go-git/v5/plumbing/format/gitignore"
 
+	"go.chromium.org/infra/cmd/cloudbuildhelper/fileset"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cmd/cloudbuildhelper/fileset"
 )
 
 const gitDir = ".git"

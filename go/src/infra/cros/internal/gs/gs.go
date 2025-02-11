@@ -20,11 +20,10 @@ import (
 	"google.golang.org/api/iterator"
 	"google.golang.org/api/option"
 
+	"go.chromium.org/infra/cros/internal/cmd"
+	"go.chromium.org/infra/cros/internal/shared"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/gcloud/gs"
-
-	"infra/cros/internal/cmd"
-	"infra/cros/internal/shared"
 )
 
 type Client interface {

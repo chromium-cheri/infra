@@ -10,9 +10,8 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
+	"go.chromium.org/infra/cmd/cros_test_platform/internal/execution/testrunner"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
-
-	"infra/cmd/cros_test_platform/internal/execution/testrunner"
 )
 
 var testSummaryData = []struct {

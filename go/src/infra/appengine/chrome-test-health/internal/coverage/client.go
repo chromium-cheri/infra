@@ -12,11 +12,10 @@ import (
 
 	structpb "github.com/golang/protobuf/ptypes/struct"
 
+	"go.chromium.org/infra/appengine/chrome-test-health/api"
+	"go.chromium.org/infra/appengine/chrome-test-health/datastorage"
+	"go.chromium.org/infra/appengine/chrome-test-health/internal/coverage/entities"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/appengine/chrome-test-health/api"
-	"infra/appengine/chrome-test-health/datastorage"
-	"infra/appengine/chrome-test-health/internal/coverage/entities"
 )
 
 const (

@@ -23,10 +23,9 @@ import (
 
 	"github.com/kylelemons/godebug/pretty"
 
+	"go.chromium.org/infra/qscheduler/qslib/scheduler"
 	"go.chromium.org/luci/common/data/stringset"
 	. "go.chromium.org/luci/common/testing/truth/convey/facade"
-
-	"infra/qscheduler/qslib/scheduler"
 )
 
 func assertAssignments(t *testing.T, description string,

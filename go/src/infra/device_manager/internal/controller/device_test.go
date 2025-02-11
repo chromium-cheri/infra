@@ -16,13 +16,12 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	schedulingAPI "go.chromium.org/chromiumos/config/go/test/scheduling"
+	"go.chromium.org/infra/device_manager/internal/database"
+	"go.chromium.org/infra/device_manager/internal/model"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/common/testing/typed"
-
-	"infra/device_manager/internal/database"
-	"infra/device_manager/internal/model"
 )
 
 func TestGetDevice(t *testing.T) {

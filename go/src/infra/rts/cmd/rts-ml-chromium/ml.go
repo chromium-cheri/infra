@@ -23,10 +23,9 @@ import (
 	"google.golang.org/api/iterator"
 	"google.golang.org/protobuf/encoding/protojson"
 
+	"go.chromium.org/infra/rts/cmd/rts-ml-chromium/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/rts/cmd/rts-ml-chromium/proto"
 )
 
 var mlCli string = "ml_cli_logit.py"

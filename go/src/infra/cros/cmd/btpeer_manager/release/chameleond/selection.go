@@ -11,8 +11,7 @@ import (
 	"strings"
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
-
-	"infra/cros/cmd/btpeer_manager/log"
+	"go.chromium.org/infra/cros/cmd/btpeer_manager/log"
 )
 
 func SelectChameleondBundleByChameleondCommit(config *labapi.BluetoothPeerChameleondConfig, chameleondCommit string) (*labapi.BluetoothPeerChameleondConfig_ChameleondBundle, error) {

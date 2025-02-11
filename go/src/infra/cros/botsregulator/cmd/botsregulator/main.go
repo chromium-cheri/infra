@@ -9,14 +9,13 @@ import (
 	"context"
 	"flag"
 
+	"go.chromium.org/infra/cros/botsregulator/internal/cron"
+	"go.chromium.org/infra/cros/botsregulator/internal/regulator"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/server"
 	scron "go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/module"
-
-	"infra/cros/botsregulator/internal/cron"
-	"infra/cros/botsregulator/internal/regulator"
 )
 
 // migrateSeenInfo caches the last successful migrate-bots run.

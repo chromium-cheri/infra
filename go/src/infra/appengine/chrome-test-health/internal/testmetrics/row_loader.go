@@ -10,9 +10,8 @@ import (
 	"cloud.google.com/go/bigquery"
 	"cloud.google.com/go/civil"
 
+	"go.chromium.org/infra/appengine/chrome-test-health/api"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/appengine/chrome-test-health/api"
 )
 
 // rowLoader provides a way of marshalling a BigQuery row.

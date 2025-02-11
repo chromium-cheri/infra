@@ -12,12 +12,11 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	kartepb "go.chromium.org/infra/cros/karte/api"
+	"go.chromium.org/infra/cros/karte/internal/scalars"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/cron"
-
-	kartepb "infra/cros/karte/api"
-	"infra/cros/karte/internal/scalars"
 )
 
 // karteFrontend is the implementation of kartepb.KarteServer
