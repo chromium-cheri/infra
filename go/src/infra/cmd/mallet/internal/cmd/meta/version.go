@@ -12,11 +12,10 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/cmd/mallet/internal/site"
+	"go.chromium.org/infra/libs/cipd"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cmd/mallet/internal/site"
-	"infra/libs/cipd"
 )
 
 // Version subcommand: Version skylab tool.

@@ -14,13 +14,12 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	kartepb "go.chromium.org/infra/cros/karte/api"
+	"go.chromium.org/infra/cros/karte/internal/externalclients"
+	"go.chromium.org/infra/cros/karte/internal/scalars"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	kartepb "infra/cros/karte/api"
-	"infra/cros/karte/internal/externalclients"
-	"infra/cros/karte/internal/scalars"
 )
 
 // PersistAction persists a single action.

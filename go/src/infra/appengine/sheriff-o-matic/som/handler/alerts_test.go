@@ -4,6 +4,7 @@ import (
 	"testing"
 	"time"
 
+	"go.chromium.org/infra/appengine/sheriff-o-matic/som/model"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
@@ -11,8 +12,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	"infra/appengine/sheriff-o-matic/som/model"
 )
 
 func TestFlushAlerts(t *testing.T) {

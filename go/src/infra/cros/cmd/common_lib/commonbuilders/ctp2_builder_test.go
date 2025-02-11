@@ -13,12 +13,11 @@ import (
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/infra/proto/go/chromiumos"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
+	builders "go.chromium.org/infra/cros/cmd/common_lib/commonbuilders"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/luciexe/build"
-
-	builders "infra/cros/cmd/common_lib/commonbuilders"
 )
 
 func MockManifestFetcher(ctx context.Context, gcsPath string) (string, error) {

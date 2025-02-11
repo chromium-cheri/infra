@@ -18,10 +18,9 @@ import (
 	"github.com/waigani/diffparser"
 	"google.golang.org/protobuf/proto"
 
+	tricium "go.chromium.org/infra/tricium/api/v1"
 	"go.chromium.org/luci/common/data/stringset"
 	findingspb "go.chromium.org/luci/common/proto/findings"
-
-	tricium "infra/tricium/api/v1"
 )
 
 // enum contains all the data about a particular enum.

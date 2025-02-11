@@ -24,10 +24,9 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/testplans"
+	"go.chromium.org/infra/cros/internal/testplan/compatibility/priority"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/cros/internal/testplan/compatibility/priority"
 )
 
 // criterionMatchesAttribute returns true if criterion's AttributeId matches

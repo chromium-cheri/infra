@@ -9,15 +9,14 @@ import (
 
 	"github.com/golang/protobuf/proto"
 
+	admin "go.chromium.org/infra/tricium/api/admin/v1"
+	"go.chromium.org/infra/tricium/appengine/common"
+	"go.chromium.org/infra/tricium/appengine/common/config"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	ds "go.chromium.org/luci/gae/service/datastore"
 	tq "go.chromium.org/luci/gae/service/taskqueue"
 	"go.chromium.org/luci/grpc/grpcutil"
-
-	admin "infra/tricium/api/admin/v1"
-	"infra/tricium/appengine/common"
-	"infra/tricium/appengine/common/config"
 )
 
 // LauncherServer represents the Tricium pRPC Launcher server.

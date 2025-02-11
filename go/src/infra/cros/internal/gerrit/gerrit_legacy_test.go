@@ -13,9 +13,8 @@ import (
 	"github.com/golang/mock/gomock"
 	"github.com/google/go-cmp/cmp"
 
+	"go.chromium.org/infra/cros/internal/shared"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
-
-	"infra/cros/internal/shared"
 )
 
 func TestGetChangeRev_success(t *testing.T) {

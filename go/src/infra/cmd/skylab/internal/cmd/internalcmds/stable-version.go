@@ -14,11 +14,10 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	skycmdlib "go.chromium.org/infra/cmd/skylab/internal/cmd/cmdlib"
+	"go.chromium.org/infra/cmd/skylab/internal/site"
+	"go.chromium.org/infra/cmdsupport/cmdlib"
 	"go.chromium.org/luci/auth/client/authcli"
-
-	skycmdlib "infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
-	"infra/cmdsupport/cmdlib"
 )
 
 // DutStableVersion subcommand: Stable versions for DUT.

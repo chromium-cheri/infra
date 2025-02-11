@@ -9,9 +9,8 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/cmd/crosfleet/internal/common"
 	"go.chromium.org/luci/common/cli"
-
-	"infra/cmd/crosfleet/internal/common"
 )
 
 const dutCmdName = "dut"

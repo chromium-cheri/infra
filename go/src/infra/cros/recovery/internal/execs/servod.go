@@ -11,12 +11,11 @@ import (
 	"google.golang.org/protobuf/types/known/durationpb"
 
 	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
+	"go.chromium.org/infra/cros/recovery/internal/components"
+	xmlrpc_utils "go.chromium.org/infra/cros/recovery/internal/localtlw/xmlrpc"
+	"go.chromium.org/infra/cros/recovery/internal/log"
+	"go.chromium.org/infra/cros/recovery/tlw"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/components"
-	xmlrpc_utils "infra/cros/recovery/internal/localtlw/xmlrpc"
-	"infra/cros/recovery/internal/log"
-	"infra/cros/recovery/tlw"
 )
 
 // Local implementation of components.Servod.

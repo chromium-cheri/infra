@@ -7,8 +7,8 @@ package consoleserver
 import (
 	"context"
 
-	"infra/fleetconsole/api/fleetconsolerpc"
-	"infra/fleetconsole/internal/utils"
+	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra/fleetconsole/internal/utils"
 )
 
 // ListResourceRequests lists resource requests.

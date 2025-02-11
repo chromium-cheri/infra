@@ -16,9 +16,8 @@ import (
 
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/cros/cmd/common_lib/common"
 )
 
 const (

@@ -21,9 +21,8 @@ import (
 
 	"github.com/golang/protobuf/ptypes"
 
+	"go.chromium.org/infra/chromeperf/pinpoint/proto"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/chromeperf/pinpoint/proto"
 )
 
 const (

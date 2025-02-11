@@ -18,6 +18,7 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
+	"go.chromium.org/infra/experimental/swarming/fakebuild/fakebuildpb"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/buildbucket"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
@@ -29,8 +30,6 @@ import (
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"go.chromium.org/luci/lucictx"
 	"go.chromium.org/luci/luciexe/build"
-
-	"infra/experimental/swarming/fakebuild/fakebuildpb"
 )
 
 var inputProps = build.RegisterInputProperty[*fakebuildpb.Inputs]("")

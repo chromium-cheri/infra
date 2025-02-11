@@ -15,6 +15,8 @@ import (
 	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/infra/cros/internal/manifestutil"
+	"go.chromium.org/infra/cros/internal/testplan/migrationstatus"
 	"go.chromium.org/luci/auth"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/cli"
@@ -22,9 +24,6 @@ import (
 	"go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/common/logging"
 	cvpb "go.chromium.org/luci/cv/api/config/v2"
-
-	"infra/cros/internal/manifestutil"
-	"infra/cros/internal/testplan/migrationstatus"
 )
 
 func unmarshalTextproto(path string, m proto.Message) error {

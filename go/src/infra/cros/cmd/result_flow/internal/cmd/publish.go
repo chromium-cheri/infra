@@ -13,12 +13,11 @@ import (
 	"google.golang.org/api/option"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/result_flow"
+	"go.chromium.org/infra/cros/cmd/result_flow/internal/message"
+	"go.chromium.org/infra/cros/cmd/result_flow/internal/site"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/cros/cmd/result_flow/internal/message"
-	"infra/cros/cmd/result_flow/internal/site"
 )
 
 // Publish subcommand pushes a build ID to Pub/Sub topic.

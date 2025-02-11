@@ -11,10 +11,9 @@ import (
 	"time"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
-
-	"infra/cros/satlab/common/run"
-	"infra/cros/satlab/common/site"
-	"infra/cros/satlab/common/utils/misc"
+	"go.chromium.org/infra/cros/satlab/common/run"
+	"go.chromium.org/infra/cros/satlab/common/site"
+	"go.chromium.org/infra/cros/satlab/common/utils/misc"
 )
 
 // RunStorageQual run a storage qualification suite or test

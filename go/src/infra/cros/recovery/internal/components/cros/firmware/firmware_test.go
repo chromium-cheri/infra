@@ -14,12 +14,11 @@ import (
 	"github.com/golang/mock/gomock"
 	"github.com/google/go-cmp/cmp"
 
+	"go.chromium.org/infra/cros/recovery/internal/components/mocks"
+	"go.chromium.org/infra/cros/recovery/logger"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/cros/recovery/internal/components/mocks"
-	"infra/cros/recovery/logger"
 )
 
 func getBaseTestRequest(installThroughServo bool) *InstallFirmwareImageRequest {

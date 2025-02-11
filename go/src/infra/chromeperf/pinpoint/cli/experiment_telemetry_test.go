@@ -27,11 +27,10 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	grpc "google.golang.org/grpc"
 
+	"go.chromium.org/infra/chromeperf/pinpoint/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/chromeperf/pinpoint/proto"
 )
 
 const testPriority = 42

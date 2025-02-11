@@ -9,12 +9,11 @@ import (
 	"context"
 	"strings"
 
+	"go.chromium.org/infra/cros/recovery/internal/components/cros/amt"
+	"go.chromium.org/infra/cros/recovery/internal/execs"
+	"go.chromium.org/infra/cros/recovery/internal/log"
+	"go.chromium.org/infra/cros/recovery/tlw"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/components/cros/amt"
-	"infra/cros/recovery/internal/execs"
-	"infra/cros/recovery/internal/log"
-	"infra/cros/recovery/tlw"
 )
 
 // setAMTStateExec sets the state of AMTManager to the value passed in

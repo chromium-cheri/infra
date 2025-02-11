@@ -11,12 +11,11 @@ import (
 	"time"
 
 	"go.chromium.org/chromiumos/config/go/build/api"
+	"go.chromium.org/infra/cros/cmd/common_lib/interfaces"
+	"go.chromium.org/infra/cros/cmd/cros_test_runner/data"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
-
-	"infra/cros/cmd/common_lib/interfaces"
-	"infra/cros/cmd/cros_test_runner/data"
 )
 
 // UpdateContainerImagesLocallyCmd represents build input validation command.

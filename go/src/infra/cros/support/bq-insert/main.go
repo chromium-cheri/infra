@@ -15,9 +15,8 @@ import (
 	"google.golang.org/api/iterator"
 	"google.golang.org/api/option"
 
+	"go.chromium.org/infra/cros/support/internal/cli"
 	"go.chromium.org/luci/auth"
-
-	"infra/cros/support/internal/cli"
 )
 
 type Input struct {

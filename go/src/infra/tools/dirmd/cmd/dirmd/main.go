@@ -7,9 +7,8 @@ package main
 import (
 	"os"
 
+	"go.chromium.org/infra/tools/dirmd/cli"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
-
-	"infra/tools/dirmd/cli"
 )
 
 func main() {

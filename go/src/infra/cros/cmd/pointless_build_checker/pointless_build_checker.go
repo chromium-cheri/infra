@@ -18,17 +18,16 @@ import (
 	"github.com/maruel/subcommands"
 
 	testplans_pb "go.chromium.org/chromiumos/infra/proto/go/testplans"
+	igerrit "go.chromium.org/infra/cros/internal/gerrit"
+	"go.chromium.org/infra/cros/internal/manifestutil"
+	"go.chromium.org/infra/cros/internal/pointless"
+	"go.chromium.org/infra/cros/internal/shared"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	bbproto "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
-
-	igerrit "infra/cros/internal/gerrit"
-	"infra/cros/internal/manifestutil"
-	"infra/cros/internal/pointless"
-	"infra/cros/internal/shared"
 )
 
 const (

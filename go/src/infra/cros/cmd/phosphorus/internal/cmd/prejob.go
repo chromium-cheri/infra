@@ -21,14 +21,13 @@ import (
 	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/phosphorus"
+	"go.chromium.org/infra/cros/cmd/phosphorus/internal/autotest/atutil"
+	"go.chromium.org/infra/cros/cmd/phosphorus/internal/botcache"
+	"go.chromium.org/infra/cros/cmd/phosphorus/internal/tls"
+	"go.chromium.org/infra/libs/lro"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/cros/cmd/phosphorus/internal/autotest/atutil"
-	"infra/cros/cmd/phosphorus/internal/botcache"
-	"infra/cros/cmd/phosphorus/internal/tls"
-	"infra/libs/lro"
 )
 
 // If not set in the prejob requests we default to this bucket.

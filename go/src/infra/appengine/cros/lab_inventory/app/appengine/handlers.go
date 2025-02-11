@@ -5,13 +5,12 @@
 package main
 
 import (
+	"go.chromium.org/infra/appengine/cros/lab_inventory/app/cron"
+	"go.chromium.org/infra/appengine/cros/lab_inventory/app/frontend"
 	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
-
-	"infra/appengine/cros/lab_inventory/app/cron"
-	"infra/appengine/cros/lab_inventory/app/frontend"
 )
 
 func main() {

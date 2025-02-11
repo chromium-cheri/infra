@@ -19,6 +19,7 @@ import (
 	clouddatastore "cloud.google.com/go/datastore"
 	"google.golang.org/api/option"
 
+	"go.chromium.org/infra/experimental/golangbuild/golangbuildpb"
 	"go.chromium.org/luci/auth"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/api/gerrit"
@@ -28,8 +29,6 @@ import (
 	"go.chromium.org/luci/gae/impl/cloud"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	sauth "go.chromium.org/luci/server/auth"
-
-	"infra/experimental/golangbuild/golangbuildpb"
 )
 
 // buildSpec specifies what a single build will begin doing.

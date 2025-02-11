@@ -17,13 +17,12 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.chromium.org/infra/chromium/bootstrapper/clients/gitiles"
+	"go.chromium.org/infra/chromium/util"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/proto/git"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/common/testing/testfs"
-
-	"infra/chromium/bootstrapper/clients/gitiles"
-	"infra/chromium/util"
 )
 
 type PathObject struct {

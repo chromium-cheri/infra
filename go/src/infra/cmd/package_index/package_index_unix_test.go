@@ -22,11 +22,10 @@ import (
 	v1 "github.com/golang/protobuf/proto"
 	"google.golang.org/protobuf/proto"
 
+	kpb "go.chromium.org/infra/cmd/package_index/kythe/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	kpb "infra/cmd/package_index/kythe/proto"
 )
 
 // unitKey is used to identify a unique compilation unit for testing.

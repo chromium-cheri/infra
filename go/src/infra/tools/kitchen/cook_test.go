@@ -18,6 +18,7 @@ import (
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
 
+	"go.chromium.org/infra/tools/kitchen/third_party/recipe_engine"
 	"go.chromium.org/luci/auth/integration/authtest"
 	"go.chromium.org/luci/auth/integration/localauth"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
@@ -28,8 +29,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/lucictx"
-
-	"infra/tools/kitchen/third_party/recipe_engine"
 )
 
 func TestCook(t *testing.T) {
