@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe17c02c_62311773",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-11T22:13:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9377d0f8_77922a07",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 3
+      },
+      "revId": "729454d521050566d83edc566be3f4389058da12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94e7b2b2_45f0c11c",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3aa2acf_ad939c1f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-11T22:13:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94e7b2b2_45f0c11c",
+      "range": {
+        "startLine": 323,
+        "startChar": 28,
+        "endLine": 323,
+        "endChar": 30
+      },
+      "revId": "729454d521050566d83edc566be3f4389058da12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "905c586c_54407a7b",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-02-11T17:47:45Z",
       "side": 1,
       "message": "nits: seem as partially duplicate of identifyBotsForRepair. please a note to update both if issue found.",
+      "range": {
+        "startLine": 336,
+        "startChar": 5,
+        "endLine": 336,
+        "endChar": 25
+      },
+      "revId": "729454d521050566d83edc566be3f4389058da12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "763a21fc_3cb73b6b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-11T22:13:33Z",
+      "side": 1,
+      "message": "refactored. can you check again?",
+      "parentUuid": "905c586c_54407a7b",
       "range": {
         "startLine": 336,
         "startChar": 5,
