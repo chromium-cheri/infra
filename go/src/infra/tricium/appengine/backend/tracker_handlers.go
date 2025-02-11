@@ -12,10 +12,9 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 
+	admin "go.chromium.org/infra/tricium/api/admin/v1"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
-
-	admin "infra/tricium/api/admin/v1"
 )
 
 var tracker = &trackerServer{}

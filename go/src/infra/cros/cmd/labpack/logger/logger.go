@@ -13,12 +13,11 @@ import (
 	"path/filepath"
 	"sync"
 
+	"go.chromium.org/infra/cros/recovery/logger"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/common/logging/teelogger"
-
-	"infra/cros/recovery/logger"
 )
 
 const (

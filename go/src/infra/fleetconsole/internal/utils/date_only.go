@@ -4,7 +4,7 @@
 
 package utils
 
-import "infra/fleetconsole/api/fleetconsolerpc"
+import "go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 
 func NewDateOnly(year int32, month int32, day int32) *fleetconsolerpc.DateOnly {
 	return &fleetconsolerpc.DateOnly{

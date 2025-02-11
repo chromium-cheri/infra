@@ -13,11 +13,10 @@ import (
 	"cloud.google.com/go/storage"
 	"google.golang.org/api/option"
 
+	"go.chromium.org/infra/tools/backuptogs/filetree"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/target"
-
-	"infra/tools/backuptogs/filetree"
 )
 
 // options holds various options for both the main app, as well as modules like tsmon and logging

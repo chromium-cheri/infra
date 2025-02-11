@@ -10,12 +10,11 @@ import (
 
 	empty "github.com/golang/protobuf/ptypes/empty"
 
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
+	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
+	"go.chromium.org/infra/unifiedfleet/app/controller"
+	"go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/grpc/grpcutil"
-
-	ufspb "infra/unifiedfleet/api/v1/models"
-	ufsAPI "infra/unifiedfleet/api/v1/rpc"
-	"infra/unifiedfleet/app/controller"
-	"infra/unifiedfleet/app/util"
 )
 
 // RackRegistration creates rack, switches, kvms, rpms in database.

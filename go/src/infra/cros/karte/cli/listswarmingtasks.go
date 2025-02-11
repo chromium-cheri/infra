@@ -10,13 +10,12 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	kartepb "go.chromium.org/infra/cros/karte/api"
+	"go.chromium.org/infra/cros/karte/client"
+	"go.chromium.org/infra/cros/karte/internal/site"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
-
-	kartepb "infra/cros/karte/api"
-	"infra/cros/karte/client"
-	"infra/cros/karte/internal/site"
 )
 
 // ListSwarmingTasks lists the swarming tasks in the recent past.

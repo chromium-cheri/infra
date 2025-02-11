@@ -13,15 +13,14 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/testing/protocmp"
 
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
+	ufsmfg "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
+	ufsds "go.chromium.org/infra/unifiedfleet/app/model/datastore"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	ufspb "infra/unifiedfleet/api/v1/models"
-	ufsmfg "infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
-	ufsds "infra/unifiedfleet/app/model/datastore"
 )
 
 func mockHwidData() *ufspb.HwidData {

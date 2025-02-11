@@ -13,14 +13,13 @@ import (
 
 	"google.golang.org/grpc/metadata"
 
+	"go.chromium.org/infra/cmdsupport/cmdlib"
+	"go.chromium.org/infra/cros/cmd/kron/common"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/buildbucket"
 	bb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/lucictx"
-
-	"infra/cmdsupport/cmdlib"
-	"infra/cros/cmd/kron/common"
 )
 
 // buildBucketHost is the URL host for the BuildBucket API.

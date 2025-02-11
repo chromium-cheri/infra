@@ -14,12 +14,11 @@ import (
 	"google.golang.org/grpc"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/infra/cr_builder_health/healthpb"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/cr_builder_health/healthpb"
 )
 
 type bbClientMock struct {

@@ -19,15 +19,14 @@ import (
 	"github.com/maruel/subcommands"
 	"google.golang.org/api/iterator"
 
+	"go.chromium.org/infra/rts"
+	"go.chromium.org/infra/rts/filegraph/git"
+	"go.chromium.org/infra/rts/internal/chromium"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/flag"
-
-	"infra/rts"
-	"infra/rts/filegraph/git"
-	"infra/rts/internal/chromium"
 )
 
 func cmdGenTrainingData(authOpt *auth.Options) *subcommands.Command {

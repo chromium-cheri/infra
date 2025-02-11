@@ -14,12 +14,11 @@ import (
 	"google.golang.org/grpc"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
+	"go.chromium.org/infra/cros/satlab/common/site"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
 	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
-
-	"infra/cros/satlab/common/site"
 )
 
 // Task contains the information that we want

@@ -22,11 +22,10 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	libsv "go.chromium.org/infra/cros/stableversion"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	libsv "infra/cros/stableversion"
 )
 
 const (

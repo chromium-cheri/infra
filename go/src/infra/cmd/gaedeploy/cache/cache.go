@@ -17,11 +17,10 @@ import (
 
 	"github.com/dustin/go-humanize"
 
+	"go.chromium.org/infra/cmd/gaedeploy/source"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/cmd/gaedeploy/source"
 )
 
 // Cache represents an on-disk cache of unpacked tarballs.

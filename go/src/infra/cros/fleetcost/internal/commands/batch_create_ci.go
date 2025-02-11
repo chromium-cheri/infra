@@ -16,16 +16,15 @@ import (
 	"github.com/maruel/subcommands"
 	"google.golang.org/genproto/googleapis/type/money"
 
+	"go.chromium.org/infra/cmdsupport/cmdlib"
+	fleetcostpb "go.chromium.org/infra/cros/fleetcost/api/models"
+	fleetcostAPI "go.chromium.org/infra/cros/fleetcost/api/rpc"
+	"go.chromium.org/infra/cros/fleetcost/internal/site"
+	"go.chromium.org/infra/cros/fleetcost/internal/validation"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 	prpc "go.chromium.org/luci/grpc/prpc"
-
-	"infra/cmdsupport/cmdlib"
-	fleetcostpb "infra/cros/fleetcost/api/models"
-	fleetcostAPI "infra/cros/fleetcost/api/rpc"
-	"infra/cros/fleetcost/internal/site"
-	"infra/cros/fleetcost/internal/validation"
 )
 
 var BatchCreateCICommand *subcommands.Command = &subcommands.Command{

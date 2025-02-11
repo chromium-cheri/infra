@@ -16,13 +16,12 @@ import (
 	"github.com/maruel/subcommands"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/chromiumos"
+	"go.chromium.org/infra/cros/internal/cmd"
+	"go.chromium.org/infra/cros/internal/gerrit"
 	"go.chromium.org/luci/auth"
 	lucigerrit "go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
-
-	"infra/cros/internal/cmd"
-	"infra/cros/internal/gerrit"
 )
 
 var (

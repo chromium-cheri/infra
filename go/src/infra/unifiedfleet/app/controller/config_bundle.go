@@ -11,10 +11,9 @@ import (
 	"google.golang.org/genproto/protobuf/field_mask"
 
 	"go.chromium.org/chromiumos/config/go/payload"
+	"go.chromium.org/infra/unifiedfleet/app/model/configuration"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/unifiedfleet/app/model/configuration"
 )
 
 // UpdateConfigBundle updates ConfigBundle in datastore.

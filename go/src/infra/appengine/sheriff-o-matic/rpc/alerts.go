@@ -11,10 +11,9 @@ import (
 	"fmt"
 	"regexp"
 
+	pb "go.chromium.org/infra/appengine/sheriff-o-matic/proto/v1"
+	"go.chromium.org/infra/appengine/sheriff-o-matic/som/handler"
 	"go.chromium.org/luci/common/errors"
-
-	pb "infra/appengine/sheriff-o-matic/proto/v1"
-	"infra/appengine/sheriff-o-matic/som/handler"
 )
 
 type alertsServer struct {

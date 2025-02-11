@@ -15,15 +15,14 @@ import (
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 
+	. "go.chromium.org/infra/appengine/poros/api/entities"
+	proto "go.chromium.org/infra/appengine/poros/api/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
-
-	. "infra/appengine/poros/api/entities"
-	proto "infra/appengine/poros/api/proto"
 )
 
 func mockCreateAssetInstanceRequest(assetId string, statusValue int32) *proto.CreateAssetInstanceRequest {
