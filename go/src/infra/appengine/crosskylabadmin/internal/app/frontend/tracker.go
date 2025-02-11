@@ -145,6 +145,10 @@ func (tsi *TrackerServerImpl) PushBotsForAdminAuditTasks(ctx context.Context, re
 		logging.Infof(ctx, "No action specified", err)
 		return nil, errors.New("failed to push audit bots")
 	}
+	skipHostMap := make(map[string]bool, len(skipHostList))
+	for _, value := range skipHostList {
+		skipHostMap[value] = true
+	}
 
 	scheduleTasks := func(swarmingHost, swarmingPool string) error {
 		sc, err := tsi.newSwarmingClient(ctx, swarmingHost)
@@ -164,17 +168,13 @@ func (tsi *TrackerServerImpl) PushBotsForAdminAuditTasks(ctx context.Context, re
 		}
 		logging.Infof(ctx, "successfully get %d alive cros bots", len(bots))
 
-		// Remove bots that are skipped through config
-		botsNotSkipped := FilterBotBySkipHosts(skipHostList, bots)
-		logging.Infof(ctx, "PushBotsForAdminAuditTasks - number of remaining bots after filtering out skipped hosts: %s", len(botsNotSkipped))
+		botIDs := identifyBotsForAudit(ctx, bots, dutStates, req.Task, skipHostMap)
+		logging.Infof(ctx, "number of bots ids pushed for audit task %s: %s", taskname, len(botIDs))
 
-		if len(botsNotSkipped) == 0 {
+		if len(botIDs) == 0 {
 			logging.Infof(ctx, "No bots for audit")
 			return errors.Reason("failed to push audit bots").Err()
 		}
-
-		botIDs := identifyBotsForAudit(ctx, botsNotSkipped, dutStates, req.Task)
-		logging.Infof(ctx, "number of bots ids pushed for audit task %s: %s", taskname, len(botIDs))
 
 		err = clients.PushAuditDUTs(ctx, botIDs, actions, taskname, swarmingPool)
 		if err != nil {
@@ -226,18 +226,20 @@ func (tsi *TrackerServerImpl) PushRepairJobsForLabstations(ctx context.Context, 
 	}
 	logging.Infof(ctx, "successfully get %d alive idle labstation bots.", len(bots))
 
-	// Remove bots that are skipped through config
-	botsNotSkipped := FilterBotBySkipHosts(cfg.GetParis().GetLabstationRepair().GetSkipHosts(), bots)
-	logging.Infof(ctx, "PushRepairJobsForLabstations - number of remaining bots after filtering out skipped hosts: %s", len(botsNotSkipped))
+	// Create map of bots that are skipped through config
+	skipHostList := cfg.GetParis().GetLabstationRepair().GetSkipHosts()
+	skipHostMap := make(map[string]bool, len(skipHostList))
+	for _, value := range skipHostList {
+		skipHostMap[value] = true
+	}
+	// Parse BOT id to schedule tasks for readability.
+	botIDs := identifyLabstationsForRepair(ctx, bots, skipHostMap)
+	logging.Infof(ctx, "number of labstations pushed for repair: %s", len(botIDs))
 
-	if len(botsNotSkipped) == 0 {
+	if len(botIDs) == 0 {
 		logging.Infof(ctx, "No bots for repair labstations")
 		return nil, errors.Reason("failed to push repair labstations").Err()
 	}
-
-	// Parse BOT id to schedule tasks for readability.
-	botIDs := identifyLabstationsForRepair(ctx, botsNotSkipped)
-	logging.Infof(ctx, "number of labstations pushed for repair: %s", len(botIDs))
 
 	err = clients.PushRepairLabstations(ctx, botIDs, swarmingPool)
 	if err != nil {
@@ -284,7 +286,7 @@ var dutStatesForRepairTask = map[fleet.DutState]bool{
 }
 
 // identifyBotsForRepair identifies duts that need run admin repair.
-func identifyBotsForRepair(ctx context.Context, bots []*swarmingv2.BotInfo) (repairBOTs []string) {
+func identifyBotsForRepair(ctx context.Context, bots []*swarmingv2.BotInfo, skipHostMap map[string]bool) (repairBOTs []string) {
 	repairBOTs = make([]string, 0, len(bots))
 	for _, b := range bots {
 		dims := util.DimensionsMapV2(b.Dimensions)
@@ -308,19 +310,30 @@ func identifyBotsForRepair(ctx context.Context, bots []*swarmingv2.BotInfo) (rep
 			}
 			logging.Infof(ctx, "cloudbots: succesfully got dut name - %q", id)
 		}
-
+		if strings.HasPrefix(id, "crossk-") {
+			logging.Infof(ctx, "swarming BotID: %q - getting dut name", id)
+			id, err = util.ExtractSingleValuedDimension(dims, clients.DutNameDimensionKey)
+			if err != nil {
+				logging.Errorf(ctx, "failed to obtain BOT id for swarming bot - %q", b.BotId)
+				continue
+			}
+			logging.Infof(ctx, "swarming BotID: succesfully got dut name - %q", id)
+		}
+		if skipHostMap[id] {
+			logging.Infof(ctx, "BOT: %s is skipped", id)
+			continue
+		}
 		s := clients.GetStateDimensionV2(b.GetDimensions())
 		if dutStatesForRepairTask[s] {
 			logging.Infof(ctx, "BOT: %s - Needs repair", id)
 			repairBOTs = append(repairBOTs, id)
 		}
 	}
-	logging.Infof(ctx, "identifyBotsForRepair - number of repairBOTs: %s", len(repairBOTs))
 	return repairBOTs
 }
 
 // identifyBotsForAudit identifies duts to run admin audit.
-func identifyBotsForAudit(ctx context.Context, bots []*swarmingv2.BotInfo, dutStateMap map[fleet.DutState]bool, auditTask fleet.AuditTask) []string {
+func identifyBotsForAudit(ctx context.Context, bots []*swarmingv2.BotInfo, dutStateMap map[fleet.DutState]bool, auditTask fleet.AuditTask, skipHostMap map[string]bool) []string {
 	logging.Infof(ctx, "Filtering bots for task: %s", auditTask)
 	botIDs := make([]string, 0, len(bots))
 	for _, b := range bots {
@@ -345,6 +358,19 @@ func identifyBotsForAudit(ctx context.Context, bots []*swarmingv2.BotInfo, dutSt
 				continue
 			}
 			logging.Infof(ctx, "cloudbots: succesfully got dut name - %q", id)
+		}
+		if strings.HasPrefix(id, "crossk-") {
+			logging.Infof(ctx, "swarming BotID: %q - getting dut name", id)
+			id, err = util.ExtractSingleValuedDimension(dims, clients.DutNameDimensionKey)
+			if err != nil {
+				logging.Errorf(ctx, "failed to obtain BOT id for swarming bot - %q", b.BotId)
+				continue
+			}
+			logging.Infof(ctx, "swarming BotID: succesfully got dut name - %q", id)
+		}
+		if skipHostMap[id] {
+			logging.Infof(ctx, "BOT: %s is skipped", id)
+			continue
 		}
 
 		switch auditTask {
@@ -374,7 +400,7 @@ func identifyBotsForAudit(ctx context.Context, bots []*swarmingv2.BotInfo, dutSt
 }
 
 // identifyLabstationsForRepair identifies labstations that need repair.
-func identifyLabstationsForRepair(ctx context.Context, bots []*swarmingv2.BotInfo) []string {
+func identifyLabstationsForRepair(ctx context.Context, bots []*swarmingv2.BotInfo, skipHostMap map[string]bool) []string {
 	botIDs := make([]string, 0, len(bots))
 	for _, b := range bots {
 		dims := util.DimensionsMapV2(b.GetDimensions())
@@ -400,6 +426,19 @@ func identifyLabstationsForRepair(ctx context.Context, bots []*swarmingv2.BotInf
 				continue
 			}
 			logging.Infof(ctx, "cloudbots: succesfully got dut name - %q", id)
+		}
+		if strings.HasPrefix(id, "crossk-") {
+			logging.Infof(ctx, "swarming BotID: %q - getting dut name", id)
+			id, err = util.ExtractSingleValuedDimension(dims, clients.DutNameDimensionKey)
+			if err != nil {
+				logging.Errorf(ctx, "failed to obtain BOT id for swarming bot - %q", b.BotId)
+				continue
+			}
+			logging.Infof(ctx, "swarming BotID: succesfully got dut name - %q", id)
+		}
+		if skipHostMap[id] {
+			logging.Infof(ctx, "BOT: %s is skipped", id)
+			continue
 		}
 
 		state, err := util.ExtractSingleValuedDimension(dims, clients.DutStateDimensionKey)
