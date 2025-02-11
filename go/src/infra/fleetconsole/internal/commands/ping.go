@@ -10,11 +10,10 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra/fleetconsole/internal/site"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/fleetconsole/api/fleetconsolerpc"
-	"infra/fleetconsole/internal/site"
 )
 
 // PingCommand pings the service.
