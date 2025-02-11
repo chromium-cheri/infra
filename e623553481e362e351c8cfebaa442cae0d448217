@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98576ace_a1afe165",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-02-11T23:53:52Z",
+      "side": 1,
+      "message": "```suggestion\n  def test_ufs_output(os_version, is_lts\u003dFalse):\n    return api.json.output([{\n        \u0027name\u0027: _TEST_HOST,\n        \u0027osVersion\u0027: {\n            \u0027value\u0027: \u0027Ubuntu %s%s\u0027 % (os_version, \u0027 LTS\u0027 if is_lts else \u0027\u0027),\n        }\n    }])\n```",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 7
+      },
+      "revId": "e623553481e362e351c8cfebaa442cae0d448217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d936001_e5b57466",
         "filename": "recipes/recipes/fleet_systems/dhcp.py",
         "patchSetId": 1
@@ -31,6 +54,47 @@
       "writtenOn": "2025-02-11T22:58:49Z",
       "side": 1,
       "message": "Why isn\u0027t this block hitting those host warning sections on lines 120, 135?\n\n```\nName                            Stmts   Miss  Cover   Missing\n-------------------------------------------------------------\nrecipes/fleet_systems/dhcp.py     101      2    98%   120, 135\n-------------------------------------------------------------\nTOTAL                            7081      2    99%\n```",
+      "revId": "e623553481e362e351c8cfebaa442cae0d448217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "867f241b_cd2bf81a",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-02-11T23:53:52Z",
+      "side": 1,
+      "message": "It\u0027s cause the eventual output string we\u0027re mocking here comes out to `Ubuntu Ubuntu 100.04.5 LTS LTS`\n\nI\u0027m sure that screws up the parsing. Gave you some suggest-edits to fix. Can change as you want.",
+      "parentUuid": "7d936001_e5b57466",
+      "revId": "e623553481e362e351c8cfebaa442cae0d448217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f08dcd_7dccb808",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-02-11T23:53:52Z",
+      "side": 1,
+      "message": "```suggestion\n      api.override_step_data(\n          \u0027get ufs host data\u0027, stdout\u003dtest_ufs_output(\u0027100.04.5\u0027, is_lts\u003dTrue)),\n      api.override_step_data(\n          \u0027get ufs vm data\u0027, stdout\u003dtest_ufs_output(\u0027100.04.5\u0027, is_lts\u003dTrue)),\n```",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 76
+      },
       "revId": "e623553481e362e351c8cfebaa442cae0d448217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
