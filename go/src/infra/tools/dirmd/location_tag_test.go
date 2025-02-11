@@ -7,14 +7,13 @@ package dirmd
 import (
 	"testing"
 
+	dirmdpb "go.chromium.org/infra/tools/dirmd/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/resultdb/pbutil"
 	resultpb "go.chromium.org/luci/resultdb/proto/v1"
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
-
-	dirmdpb "infra/tools/dirmd/proto"
 )
 
 func TestLocationTag(t *testing.T) {

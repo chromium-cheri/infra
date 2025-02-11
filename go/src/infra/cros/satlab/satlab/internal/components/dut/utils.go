@@ -13,11 +13,10 @@ import (
 	"strconv"
 	"strings"
 
+	"go.chromium.org/infra/cros/satlab/common/satlabcommands"
+	"go.chromium.org/infra/cros/satlab/common/site"
+	"go.chromium.org/infra/cros/satlab/common/utils/executor"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/satlab/common/satlabcommands"
-	"infra/cros/satlab/common/site"
-	"infra/cros/satlab/common/utils/executor"
 )
 
 // Flagmap is a map from the name of a flag to its value(s).

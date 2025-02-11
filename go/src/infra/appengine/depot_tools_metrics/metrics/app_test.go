@@ -9,9 +9,8 @@ import (
 
 	"github.com/golang/protobuf/jsonpb"
 
+	"go.chromium.org/infra/appengine/depot_tools_metrics/schema"
 	"go.chromium.org/luci/auth/identity"
-
-	"infra/appengine/depot_tools_metrics/schema"
 )
 
 func TestExtractsMetrics(t *testing.T) {

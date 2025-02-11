@@ -12,11 +12,10 @@ import (
 	"cloud.google.com/go/bigquery"
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/cros/internal/testplan/coveragerules"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
-
-	"infra/cros/internal/testplan/coveragerules"
 )
 
 func CmdChromeosCoverageRulesUpdateRun(authOpts auth.Options) *subcommands.Command {

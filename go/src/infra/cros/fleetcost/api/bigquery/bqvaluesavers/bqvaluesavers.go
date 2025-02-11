@@ -11,9 +11,8 @@ package bqvaluesavers
 import (
 	"cloud.google.com/go/bigquery"
 
+	bqpb "go.chromium.org/infra/cros/fleetcost/api/bigquery"
 	"go.chromium.org/luci/common/errors"
-
-	bqpb "infra/cros/fleetcost/api/bigquery"
 )
 
 // ResultSaver saves a cost result.
