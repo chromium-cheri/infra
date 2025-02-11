@@ -11,6 +11,7 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/cros/cmd/cros-tool-runner/internal/tasks"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -18,8 +19,6 @@ import (
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	serverauth "go.chromium.org/luci/server/auth"
-
-	"infra/cros/cmd/cros-tool-runner/internal/tasks"
 )
 
 func main() {

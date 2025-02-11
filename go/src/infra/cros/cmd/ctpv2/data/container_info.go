@@ -11,9 +11,8 @@ import (
 	buildapi "go.chromium.org/chromiumos/config/go/build/api"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/cmd/common_lib/common"
 )
 
 // ContainerInfo represents all container related info.

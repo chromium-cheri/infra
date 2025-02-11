@@ -10,11 +10,10 @@ import (
 	"cloud.google.com/go/bigquery"
 	"cloud.google.com/go/civil"
 
+	"go.chromium.org/infra/appengine/chrome-test-health/api"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/appengine/chrome-test-health/api"
 )
 
 func TestCreateFetchMetricsQuery(t *testing.T) {

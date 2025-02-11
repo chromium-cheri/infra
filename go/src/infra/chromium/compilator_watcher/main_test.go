@@ -13,6 +13,7 @@ import (
 	grpcStatus "google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/structpb"
 
+	bb "go.chromium.org/infra/chromium/compilator_watcher/internal/bb"
 	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
@@ -20,8 +21,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/luciexe/exe"
-
-	bb "infra/chromium/compilator_watcher/internal/bb"
 )
 
 const fakeTagName = "fake_tag_name"

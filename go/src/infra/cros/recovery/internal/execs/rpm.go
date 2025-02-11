@@ -7,9 +7,8 @@ package execs
 import (
 	"context"
 
+	"go.chromium.org/infra/cros/recovery/tlw"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/tlw"
 )
 
 // RPMAction perform RPM action on RPM outlet.

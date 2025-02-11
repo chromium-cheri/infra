@@ -7,10 +7,9 @@ package servo
 import (
 	"context"
 
+	"go.chromium.org/infra/cros/recovery/internal/components"
+	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/components"
-	"infra/cros/recovery/internal/log"
 )
 
 // ServoSupportsBuiltInPDControl checks whether or not the attached

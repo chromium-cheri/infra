@@ -7,16 +7,15 @@ package main
 import (
 	"context"
 
+	admin "go.chromium.org/infra/tricium/api/admin/v1"
+	tricium "go.chromium.org/infra/tricium/api/v1"
+	"go.chromium.org/infra/tricium/appengine/common/config"
+	"go.chromium.org/infra/tricium/appengine/common/track"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	ds "go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
-
-	admin "infra/tricium/api/admin/v1"
-	tricium "infra/tricium/api/v1"
-	"infra/tricium/appengine/common/config"
-	"infra/tricium/appengine/common/track"
 )
 
 // trackerServer represents the Tricium pRPC Tracker service.

@@ -18,13 +18,12 @@ import (
 
 	"github.com/DATA-DOG/go-sqlmock"
 
+	"go.chromium.org/infra/device_manager/internal/database"
+	"go.chromium.org/infra/libs/skylab/inventory/swarming"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/common/testing/typed"
-
-	"infra/device_manager/internal/database"
-	"infra/libs/skylab/inventory/swarming"
 )
 
 func TestGetDeviceByID(t *testing.T) {

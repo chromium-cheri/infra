@@ -7,7 +7,7 @@ package dimensions
 import (
 	"strconv"
 
-	"infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 )
 
 type DimensionDescriptor struct {

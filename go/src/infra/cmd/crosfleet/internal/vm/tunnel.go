@@ -20,10 +20,9 @@ import (
 	"github.com/maruel/subcommands"
 	"golang.org/x/crypto/ssh"
 
+	"go.chromium.org/infra/cmd/crosfleet/internal/common"
+	"go.chromium.org/infra/vm_leaser/client"
 	"go.chromium.org/luci/common/cli"
-
-	"infra/cmd/crosfleet/internal/common"
-	"infra/vm_leaser/client"
 )
 
 const tunnelCmd = "tunnel"

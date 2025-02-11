@@ -27,10 +27,9 @@ import (
 	"github.com/docker/docker/pkg/stdcopy"
 	"github.com/docker/go-connections/nat"
 
+	"go.chromium.org/infra/cros/recovery/dev"
+	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/dev"
-	"infra/cros/recovery/internal/log"
 )
 
 // TODO(otabek): Add basic unittest for each method.
