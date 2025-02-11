@@ -18,7 +18,7 @@ package arquebus.config;
 
 import "google/protobuf/duration.proto";
 
-option go_package = "infra/appengine/arquebus/app/config";
+option go_package = "go.chromium.org/infra/appengine/arquebus/app/config";
 
 // Config is the service-wide configuration data for Arquebus
 message Config {

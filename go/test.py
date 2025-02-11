@@ -11,7 +11,7 @@ to set them up.
 Usage:
   test.py [root package path]
 
-By default runs all tests for infra/*.
+By default runs all tests for go.chromium.org/infra/*.
 """
 
 # TODO(vadimsh): Get rid of this and call "go test ./..." directly from recipes.
@@ -194,7 +194,7 @@ def run_all(package_root):
 
 def main(args):
   if not args:
-    package_root = 'infra'
+    package_root = 'go.chromium.org/infra'
   elif len(args) == 1:
     package_root = args[0]
   else:
