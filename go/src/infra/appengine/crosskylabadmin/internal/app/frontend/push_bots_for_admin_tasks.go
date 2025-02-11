@@ -64,7 +64,7 @@ func (p *adminTaskBotPusher) getLabstations(ctx context.Context, startTime time.
 }
 
 // getDUTsForLabstations gets all the DUTs associated with a labstation.
-func (p *adminTaskBotPusher) getDUTsForLabstations(ctx context.Context, labstations []string) ([]string, error) {
+func (p *adminTaskBotPusher) getDUTsForLabstations(ctx context.Context, labstations []string, skipHostMap map[string]bool) ([]string, error) {
 	if p.ufsClient == nil {
 		return nil, nil
 	}
@@ -77,6 +77,10 @@ func (p *adminTaskBotPusher) getDUTsForLabstations(ctx context.Context, labstati
 	}
 	for _, item := range resp.GetItems() {
 		for _, hostname := range item.GetDutName() {
+			if skipHostMap[hostname] {
+				logging.Infof(ctx, "Skipped dut: %s", hostname)
+				continue
+			}
 			duts = append(duts, fmt.Sprintf("crossk-%s", hostname))
 		}
 	}
@@ -84,12 +88,12 @@ func (p *adminTaskBotPusher) getDUTsForLabstations(ctx context.Context, labstati
 }
 
 // getDUTsWithRecentLabstationReboots gets DUTs that are associated with recent labstation reboots.
-func (p *adminTaskBotPusher) getDUTsWithRecentLabstationReboots(ctx context.Context, startTime time.Time, stopTime time.Time) ([]string, error) {
+func (p *adminTaskBotPusher) getDUTsWithRecentLabstationReboots(ctx context.Context, startTime time.Time, stopTime time.Time, skipHostMap map[string]bool) ([]string, error) {
 	labstations, err := p.getLabstations(ctx, startTime, stopTime)
 	if err != nil {
 		return nil, err
 	}
-	duts, err := p.getDUTsForLabstations(ctx, labstations)
+	duts, err := p.getDUTsForLabstations(ctx, labstations, skipHostMap)
 	if err != nil {
 		return nil, err
 	}
@@ -99,23 +103,13 @@ func (p *adminTaskBotPusher) getDUTsWithRecentLabstationReboots(ctx context.Cont
 // repairRecentDuts repairs DUTs whose labstations have rebooted in the given time range.
 func (p *adminTaskBotPusher) repairDUTsWithRecentLabstationReboots(ctx context.Context, startTime time.Time, stopTime time.Time, skipHostMap map[string]bool) error {
 	cfg := config.Get(ctx)
-	duts, err := p.getDUTsWithRecentLabstationReboots(ctx, startTime, stopTime)
+	duts, err := p.getDUTsWithRecentLabstationReboots(ctx, startTime, stopTime, skipHostMap)
 	if err != nil {
 		return err
 	}
-	logging.Infof(ctx, "repairDUTsWithRecentLabstationReboots - number of duts before filtering skipped hosts: %s", len(duts))
-
-	var filteredDuts []string
-	for _, dut := range duts {
-		if skipHostMap[dut] {
-			logging.Infof(ctx, "skipped dut: %s", dut)
-			continue
-		}
-		filteredDuts = append(filteredDuts, dut)
-	}
-	logging.Infof(ctx, "repairDUTsWithRecentLabstationReboots - number of duts after filtering skipped hosts: %s", len(filteredDuts))
+	logging.Infof(ctx, "repairDUTsWithRecentLabstationReboots - number of duts after filtering skipped hosts: %s", len(duts))
 	// TODO(gregorynisbet): Do we want to consider other states here besides repair failed?
-	err = clients.PushRepairDUTs(ctx, filteredDuts, "repair_failed", cfg.Swarming.BotPool)
+	err = clients.PushRepairDUTs(ctx, duts, "repair_failed", cfg.Swarming.BotPool)
 	if err != nil {
 		return err
 	}
@@ -139,17 +133,9 @@ func (p *adminTaskBotPusher) pushRepairDUTsForGivenPool(ctx context.Context, swa
 	}
 	logging.Infof(ctx, "successfully get %d alive idle cros bots with dut_state %q in pool %q.", len(rawBots), dutState, swarmingPool)
 	//Parse BOT id to schedule tasks for readability.
-	repairBOTs := identifyBotsForRepair(ctx, rawBots)
-	var filteredRepairBOTs []string
-	for _, dut := range repairBOTs {
-		if skipHostMap[dut] {
-			logging.Infof(ctx, "skipped dut: %s", dut)
-			continue
-		}
-		filteredRepairBOTs = append(filteredRepairBOTs, dut)
-	}
-	logging.Infof(ctx, "pushRepairDUTsForGivenPool - number of alive bots after filtering skipped hosts: %s", len(filteredRepairBOTs))
-	err = clients.PushRepairDUTs(ctx, filteredRepairBOTs, dutState, swarmingPool)
+	repairBOTs := identifyBotsForRepair(ctx, rawBots, skipHostMap)
+	logging.Infof(ctx, "pushRepairDUTsForGivenPool - number of repairBOTs after filtering skipped hosts: %s", len(repairBOTs))
+	err = clients.PushRepairDUTs(ctx, repairBOTs, dutState, swarmingPool)
 	if err != nil {
 		logging.Infof(ctx, "Push repair bots in pool %q: %v", swarmingPool, err)
 		return errors.Annotate(err, "Failed to push repair duts in pool %q", swarmingPool).Err()
