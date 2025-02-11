@@ -19,6 +19,7 @@ import (
 	"github.com/maruel/subcommands"
 	"golang.org/x/oauth2"
 
+	"go.chromium.org/infra/cmd/cloudbuildhelper/manifest"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -26,8 +27,6 @@ import (
 	"go.chromium.org/luci/common/flag/stringmapflag"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/signals"
-
-	"infra/cmd/cloudbuildhelper/manifest"
 )
 
 // execCb a signature of a function that executes a subcommand.

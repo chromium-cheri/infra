@@ -9,11 +9,18 @@ import (
 	"os"
 	"path/filepath"
 
+<<<<<<< HEAD
 	"infra/build/gong/gn/build"
 	"infra/build/gong/gn/fs"
 	"infra/build/gong/gn/parse"
 	"infra/build/gong/gn/resolve"
 	"infra/build/gong/gn/syntax"
+=======
+	"go.chromium.org/infra/build/gong/gn/fs"
+	"go.chromium.org/infra/build/gong/gn/parse"
+	"go.chromium.org/infra/build/gong/gn/resolve"
+	"go.chromium.org/infra/build/gong/gn/syntax"
+>>>>>>> 16d48e127c ([normalize-infra] Migrate the infra tree from "infra" to "go.chromium.org/infra")
 )
 
 const gnFile = ".gn"

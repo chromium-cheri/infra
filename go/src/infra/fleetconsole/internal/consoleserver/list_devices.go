@@ -12,6 +12,7 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
+<<<<<<< HEAD
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
@@ -20,6 +21,17 @@ import (
 	"infra/fleetconsole/internal/database/devicesdb"
 	"infra/fleetconsole/internal/internalproto"
 	"infra/fleetconsole/internal/utils"
+=======
+	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra/fleetconsole/internal/consoleserver/filtering"
+	"go.chromium.org/infra/fleetconsole/internal/consoleserver/sorting"
+	"go.chromium.org/infra/fleetconsole/internal/devicemanagerclient"
+	"go.chromium.org/infra/fleetconsole/internal/internalproto"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/grpcutil"
+>>>>>>> 16d48e127c ([normalize-infra] Migrate the infra tree from "infra" to "go.chromium.org/infra")
 )
 
 const maxPageSize int = 50

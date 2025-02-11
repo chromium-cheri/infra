@@ -12,10 +12,9 @@ import (
 	"strings"
 	"time"
 
+	"go.chromium.org/infra/cros/recovery/internal/components"
+	"go.chromium.org/infra/cros/recovery/logger"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/components"
-	"infra/cros/recovery/logger"
 )
 
 const (

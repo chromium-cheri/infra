@@ -8,9 +8,8 @@ import (
 	"fmt"
 	"strings"
 
+	tricium "go.chromium.org/infra/tricium/api/v1"
 	"go.chromium.org/luci/common/errors"
-
-	tricium "infra/tricium/api/v1"
 )
 
 // Validate validates the provided project config using the provided service

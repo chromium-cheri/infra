@@ -10,13 +10,12 @@ import (
 
 	"google.golang.org/appengine"
 
+	"go.chromium.org/infra/appengine/sheriff-o-matic/som/analyzer"
+	"go.chromium.org/infra/appengine/sheriff-o-matic/som/handler"
 	"go.chromium.org/luci/appengine/gaeauth/server"
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
-
-	"infra/appengine/sheriff-o-matic/som/analyzer"
-	"infra/appengine/sheriff-o-matic/som/handler"
 )
 
 // base is the root of the middleware chain.

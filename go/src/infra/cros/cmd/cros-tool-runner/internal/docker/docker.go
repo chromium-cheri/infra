@@ -24,14 +24,13 @@ import (
 	"github.com/mitchellh/go-homedir"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+	common_lib "go.chromium.org/infra/cros/cmd/common_lib/common"
+	"go.chromium.org/infra/cros/cmd/cros-tool-runner/internal/common"
+	"go.chromium.org/infra/cros/internal/env"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
-
-	common_lib "infra/cros/cmd/common_lib/common"
-	"infra/cros/cmd/cros-tool-runner/internal/common"
-	"infra/cros/internal/env"
 )
 
 const (

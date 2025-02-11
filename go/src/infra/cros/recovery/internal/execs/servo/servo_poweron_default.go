@@ -7,10 +7,9 @@ package servo
 import (
 	"context"
 
+	"go.chromium.org/infra/cros/recovery/internal/execs"
+	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/execs"
-	"infra/cros/recovery/internal/log"
 )
 
 func servoSetPoweronDefaultsExec(ctx context.Context, info *execs.ExecInfo) error {
