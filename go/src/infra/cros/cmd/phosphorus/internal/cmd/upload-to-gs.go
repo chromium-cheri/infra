@@ -16,6 +16,8 @@ import (
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/phosphorus"
+	"go.chromium.org/infra/cros/cmd/phosphorus/internal/profile"
+	"go.chromium.org/infra/libs/skylab/gs"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -23,9 +25,6 @@ import (
 	gcgs "go.chromium.org/luci/common/gcloud/gs"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/lucictx"
-
-	"infra/cros/cmd/phosphorus/internal/profile"
-	"infra/libs/skylab/gs"
 )
 
 // UploadToGS subcommand: Upload selected directory to Google Storage.

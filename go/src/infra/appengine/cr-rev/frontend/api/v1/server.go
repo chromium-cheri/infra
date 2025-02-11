@@ -6,12 +6,11 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.chromium.org/infra/appengine/cr-rev/frontend/redirect"
+	"go.chromium.org/infra/appengine/cr-rev/models"
+	"go.chromium.org/infra/appengine/cr-rev/utils"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	"infra/appengine/cr-rev/frontend/redirect"
-	"infra/appengine/cr-rev/models"
-	"infra/appengine/cr-rev/utils"
 )
 
 type server struct {

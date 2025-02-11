@@ -7,10 +7,9 @@ package servo
 import (
 	"context"
 
+	"go.chromium.org/infra/cros/recovery/internal/components"
+	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/components"
-	"infra/cros/recovery/internal/log"
 )
 
 // TODO(b/222941834): These constants are repeated from the package

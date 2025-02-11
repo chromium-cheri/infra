@@ -15,13 +15,12 @@ import (
 	multierror "github.com/hashicorp/go-multierror"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/infra/vm_leaser/internal/constants"
+	"go.chromium.org/infra/vm_leaser/internal/controller"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/runtime/paniccatcher"
 	"go.chromium.org/luci/server"
-
-	"infra/vm_leaser/internal/constants"
-	"infra/vm_leaser/internal/controller"
 )
 
 // Options are server options for the cron server

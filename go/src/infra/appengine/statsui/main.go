@@ -11,14 +11,13 @@ import (
 	"cloud.google.com/go/bigquery"
 	"google.golang.org/grpc/codes"
 
+	"go.chromium.org/infra/appengine/statsui/api"
+	"go.chromium.org/infra/appengine/statsui/internal/datasources"
 	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
-
-	"infra/appengine/statsui/api"
-	"infra/appengine/statsui/internal/datasources"
 )
 
 func main() {

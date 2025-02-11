@@ -12,11 +12,10 @@ import (
 	"os"
 	"regexp"
 
+	"go.chromium.org/infra/cros/internal/cmd"
+	"go.chromium.org/infra/cros/internal/git"
+	"go.chromium.org/infra/cros/internal/util"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/internal/cmd"
-	"infra/cros/internal/git"
-	"infra/cros/internal/util"
 )
 
 var (

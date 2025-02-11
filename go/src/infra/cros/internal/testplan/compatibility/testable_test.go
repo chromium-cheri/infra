@@ -13,9 +13,8 @@ import (
 	testpb "go.chromium.org/chromiumos/config/go/test/api"
 	test_api_v1 "go.chromium.org/chromiumos/config/go/test/api/v1"
 	"go.chromium.org/chromiumos/infra/proto/go/chromiumos"
+	"go.chromium.org/infra/cros/internal/testplan/compatibility"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-
-	"infra/cros/internal/testplan/compatibility"
 )
 
 // coverageRule returns a CoverageRule with programs as the values for

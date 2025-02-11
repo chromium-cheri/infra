@@ -12,13 +12,12 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 
 	deviceconfig "go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/infra/unifiedfleet/app/model/configuration"
+	"go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
-
-	"infra/unifiedfleet/app/model/configuration"
-	"infra/unifiedfleet/app/util"
 )
 
 // makeDevCfgForTesting creates a basic DeviceConfig. These configs have no

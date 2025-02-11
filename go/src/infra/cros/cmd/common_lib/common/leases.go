@@ -9,11 +9,10 @@ import (
 	"time"
 
 	schedukepb "go.chromium.org/chromiumos/config/go/test/scheduling"
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	"go.chromium.org/luci/auth"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
-
-	ufspb "infra/unifiedfleet/api/v1/models"
 )
 
 const (

@@ -11,6 +11,7 @@ import (
 	"os"
 	"time"
 
+	dashpb "go.chromium.org/infra/appengine/dashboard/api/dashboard"
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server"
@@ -23,8 +24,6 @@ import (
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/templates"
-
-	dashpb "infra/appengine/dashboard/api/dashboard"
 )
 
 const authGroup = "chopsdash-access"

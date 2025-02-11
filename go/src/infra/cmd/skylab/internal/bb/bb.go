@@ -27,6 +27,8 @@ import (
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
+	"go.chromium.org/infra/cmd/skylab/internal/logutils"
+	"go.chromium.org/infra/cmd/skylab/internal/site"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
@@ -34,9 +36,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
-
-	"infra/cmd/skylab/internal/logutils"
-	"infra/cmd/skylab/internal/site"
 )
 
 const dutLeaseTaskPriority = 15

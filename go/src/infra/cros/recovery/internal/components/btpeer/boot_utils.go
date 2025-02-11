@@ -9,11 +9,10 @@ import (
 	"fmt"
 	"time"
 
+	"go.chromium.org/infra/cros/recovery/internal/components"
+	"go.chromium.org/infra/cros/recovery/internal/components/cros"
+	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/components"
-	"infra/cros/recovery/internal/components/cros"
-	"infra/cros/recovery/internal/log"
 )
 
 // TempBootIntoPartition temporarily boots into a specific partition.

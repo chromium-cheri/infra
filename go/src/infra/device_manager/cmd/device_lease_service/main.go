@@ -13,6 +13,10 @@ import (
 	"golang.org/x/oauth2/google"
 	"google.golang.org/api/compute/v1"
 
+	"go.chromium.org/infra/device_manager/internal/database"
+	"go.chromium.org/infra/device_manager/internal/external"
+	"go.chromium.org/infra/device_manager/internal/frontend"
+	"go.chromium.org/infra/device_manager/internal/jobs"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
@@ -20,11 +24,6 @@ import (
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/secrets"
-
-	"infra/device_manager/internal/database"
-	"infra/device_manager/internal/external"
-	"infra/device_manager/internal/frontend"
-	"infra/device_manager/internal/jobs"
 )
 
 func main() {

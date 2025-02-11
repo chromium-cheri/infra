@@ -23,12 +23,11 @@ import (
 
 	"github.com/golang/protobuf/proto"
 
+	"go.chromium.org/infra/tools/vpython/legacy/vpython2.7/luci/api/vpython"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/testfs"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/tools/vpython/legacy/vpython2.7/luci/api/vpython"
 )
 
 func TestLoadForScript(t *testing.T) {

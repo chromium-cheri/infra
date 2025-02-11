@@ -9,10 +9,9 @@ import (
 	"fmt"
 	"regexp"
 
+	"go.chromium.org/infra/libs/skylab/common/heuristics"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/libs/skylab/common/heuristics"
 )
 
 // PermilleData contains information on what portion of traffic to opt

@@ -12,15 +12,14 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/cmdsupport/cmdlib"
+	fleetcostAPI "go.chromium.org/infra/cros/fleetcost/api/rpc"
+	"go.chromium.org/infra/cros/fleetcost/internal/site"
+	"go.chromium.org/infra/cros/fleetcost/internal/utils"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 	prpc "go.chromium.org/luci/grpc/prpc"
-
-	"infra/cmdsupport/cmdlib"
-	fleetcostAPI "infra/cros/fleetcost/api/rpc"
-	"infra/cros/fleetcost/internal/site"
-	"infra/cros/fleetcost/internal/utils"
 )
 
 // GetCostResultCommand pings UFS via the fleet cost service.

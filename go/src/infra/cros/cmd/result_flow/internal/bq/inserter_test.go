@@ -14,17 +14,16 @@ import (
 	bqapi "google.golang.org/api/bigquery/v2"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/result_flow"
+	"go.chromium.org/infra/cros/cmd/result_flow/internal/bq"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/cros/cmd/result_flow/internal/bq"
 )
 
-// Original TestRAMBufferedBQInserter was at "infra/qscheduler/service/app/eventlog/ram_test.go".
+// Original TestRAMBufferedBQInserter was at "go.chromium.org/infra/qscheduler/service/app/eventlog/ram_test.go".
 // Tests here verify that insert_id is propagated correctly because it is important for deduplication.
 
 func TestRamBufferedBQInserter(t *testing.T) {
