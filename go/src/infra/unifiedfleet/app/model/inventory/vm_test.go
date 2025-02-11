@@ -7,14 +7,13 @@ package inventory
 import (
 	"testing"
 
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
+	. "go.chromium.org/infra/unifiedfleet/app/model/datastore"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	ufspb "infra/unifiedfleet/api/v1/models"
-	. "infra/unifiedfleet/app/model/datastore"
 )
 
 func mockVM(id string) *ufspb.VM {

@@ -11,9 +11,8 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
-
-	ufspb "infra/unifiedfleet/api/v1/models"
 )
 
 func TestConsolidateAvailableDUTs(t *testing.T) {

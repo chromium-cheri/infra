@@ -28,6 +28,10 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps/execute"
+	"go.chromium.org/infra/cmd/cros_test_platform/internal/execution"
+	trservice "go.chromium.org/infra/cmd/cros_test_platform/internal/execution/testrunner/service"
+	"go.chromium.org/infra/libs/skylab/request"
+	ufsapi "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
@@ -40,11 +44,6 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/luciexe/exe"
-
-	"infra/cmd/cros_test_platform/internal/execution"
-	trservice "infra/cmd/cros_test_platform/internal/execution/testrunner/service"
-	"infra/libs/skylab/request"
-	ufsapi "infra/unifiedfleet/api/v1/rpc"
 )
 
 func TestLaunchAndWaitTest(t *testing.T) {

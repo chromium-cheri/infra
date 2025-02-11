@@ -13,11 +13,10 @@ import (
 	"github.com/golang/protobuf/proto"
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/qscheduler/cmd/qscheduler/internal/site"
+	qscheduler "go.chromium.org/infra/qscheduler/service/api/qscheduler/v1"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
-
-	"infra/qscheduler/cmd/qscheduler/internal/site"
-	qscheduler "infra/qscheduler/service/api/qscheduler/v1"
 )
 
 // Inspect subcommand: Inspect a qscheduler pool.
@@ -224,7 +223,7 @@ func printAccountDescriptionTable(tw *tabwriter.Writer, report *qscheduler.Inspe
 		r := make(row, 0, 2)
 		r = append(r, []string{
 			account,
-			fmt.Sprintf("%s", config.GetDescription()),
+			config.GetDescription(),
 		}...)
 		t = append(t, r)
 	}

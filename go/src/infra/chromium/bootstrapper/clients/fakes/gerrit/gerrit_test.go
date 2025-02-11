@@ -10,12 +10,11 @@ import (
 	"strconv"
 	"testing"
 
+	"go.chromium.org/infra/chromium/bootstrapper/clients/gerrit"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/chromium/bootstrapper/clients/gerrit"
 )
 
 func TestFactory(t *testing.T) {
