@@ -12,6 +12,9 @@ import (
 	"cloud.google.com/go/bigquery"
 	"google.golang.org/api/option"
 
+	"go.chromium.org/infra/cros/fleetcost/internal/costserver"
+	"go.chromium.org/infra/libs/bqwrapper"
+	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgmodule"
@@ -23,10 +26,6 @@ import (
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
-
-	"infra/cros/fleetcost/internal/costserver"
-	"infra/libs/bqwrapper"
-	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 )
 
 // GetModules computes the modules needed to run the service from the command-line flags.

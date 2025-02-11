@@ -7,10 +7,9 @@ package models
 import (
 	"context"
 
+	"go.chromium.org/infra/appengine/cr-rev/common"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	"infra/appengine/cr-rev/common"
 )
 
 // Commit represents a document in datastore. Commit is generated and persisted

@@ -20,10 +20,9 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 
+	fleet "go.chromium.org/infra/appengine/crosskylabadmin/api/fleet/v1"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 )
 
 // TestMakeSatlabStableVersionEntry tests that we correctly convert form
