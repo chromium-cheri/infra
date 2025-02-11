@@ -10,9 +10,8 @@ import (
 	"github.com/google/go-cmp/cmp"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
+	"go.chromium.org/infra/cmd/crosfleet/internal/common"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
-
-	"infra/cmd/crosfleet/internal/common"
 )
 
 func TestAddServiceVersion(t *testing.T) {

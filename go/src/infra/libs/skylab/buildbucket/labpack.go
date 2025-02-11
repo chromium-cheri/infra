@@ -12,9 +12,8 @@ import (
 
 	structbuilder "google.golang.org/protobuf/types/known/structpb"
 
+	schedulingapi "go.chromium.org/infra/libs/fleet/scheduling/api"
 	"go.chromium.org/luci/common/errors"
-
-	schedulingapi "infra/libs/fleet/scheduling/api"
 )
 
 // Params are the parameters to the labpack job.

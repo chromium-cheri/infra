@@ -160,9 +160,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"go.chromium.org/infra/experimental/golangbuild/golangbuildpb"
 	"go.chromium.org/luci/luciexe/build"
-
-	"infra/experimental/golangbuild/golangbuildpb"
 )
 
 var ioProps = build.RegisterSplitProperty[*golangbuildpb.Inputs, *golangbuildpb.Outputs]("")

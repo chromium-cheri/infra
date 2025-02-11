@@ -24,6 +24,11 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
+	"go.chromium.org/infra/cmd/cros_test_platform/internal/execution/types"
+	"go.chromium.org/infra/cmd/cros_test_platform/internal/execution/vmlab"
+	"go.chromium.org/infra/libs/skylab/request"
+	"go.chromium.org/infra/libs/skylab/swarming"
+	ufsapi "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/buildbucket"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
@@ -33,12 +38,6 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/lucictx"
 	resultpb "go.chromium.org/luci/resultdb/proto/v1"
-
-	"infra/cmd/cros_test_platform/internal/execution/types"
-	"infra/cmd/cros_test_platform/internal/execution/vmlab"
-	"infra/libs/skylab/request"
-	"infra/libs/skylab/swarming"
-	ufsapi "infra/unifiedfleet/api/v1/rpc"
 )
 
 // TaskReference is an implementation-independent way to identify test_runner tasks.

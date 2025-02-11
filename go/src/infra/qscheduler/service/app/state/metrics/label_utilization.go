@@ -17,9 +17,8 @@ package metrics
 import (
 	"sync"
 
+	"go.chromium.org/infra/qscheduler/qslib/scheduler"
 	"go.chromium.org/luci/common/data/stringset"
-
-	"infra/qscheduler/qslib/scheduler"
 )
 
 type labelUtilization struct {

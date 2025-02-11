@@ -10,13 +10,12 @@ import (
 	"google.golang.org/grpc"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/infra/vm_leaser/internal/acl"
+	"go.chromium.org/infra/vm_leaser/internal/frontend"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/openid"
-
-	"infra/vm_leaser/internal/acl"
-	"infra/vm_leaser/internal/frontend"
 )
 
 // InstallServices takes a VM Leaser service server and exposes it to a

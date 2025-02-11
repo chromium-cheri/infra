@@ -13,9 +13,8 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/infra/cmd/crosfleet/internal/common"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
-
-	"infra/cmd/crosfleet/internal/common"
 )
 
 // ScheduleParams encapsulates a subset of ScheduleBuildRequest fields to

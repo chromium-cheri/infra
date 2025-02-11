@@ -12,12 +12,11 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"google.golang.org/protobuf/testing/protocmp"
 
+	kartepb "go.chromium.org/infra/cros/karte/api"
+	"go.chromium.org/infra/cros/karte/internal/identifiers"
+	"go.chromium.org/infra/cros/karte/internal/scalars"
+	"go.chromium.org/infra/cros/karte/internal/testsupport"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	kartepb "infra/cros/karte/api"
-	"infra/cros/karte/internal/identifiers"
-	"infra/cros/karte/internal/scalars"
-	"infra/cros/karte/internal/testsupport"
 )
 
 // TestPersistObservations tests persisting observations.

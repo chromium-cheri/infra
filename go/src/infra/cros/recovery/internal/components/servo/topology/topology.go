@@ -7,10 +7,9 @@ package topology
 import (
 	"context"
 
+	"go.chromium.org/infra/cros/recovery/internal/log"
+	"go.chromium.org/infra/cros/recovery/tlw"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/cros/recovery/internal/log"
-	"infra/cros/recovery/tlw"
 )
 
 // IsItemGood checks whether a ServoTopologyItem has

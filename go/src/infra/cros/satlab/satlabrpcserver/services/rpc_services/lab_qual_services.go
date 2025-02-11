@@ -7,8 +7,7 @@ import (
 	"context"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
-
-	"infra/cros/satlab/common/run"
+	"go.chromium.org/infra/cros/satlab/common/run"
 )
 
 // RunBvt run a bvt test with special parameters

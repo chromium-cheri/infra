@@ -23,8 +23,7 @@ import (
 	_go "go.chromium.org/chromiumos/config/go"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	testerrors "go.chromium.org/chromiumos/test/execution/errors"
-
-	"infra/cros/cmd/cft/execution/cros-test/internal/device"
+	"go.chromium.org/infra/cros/cmd/cft/execution/cros-test/internal/device"
 )
 
 // TestScanner makes a scanner to read from test streams.

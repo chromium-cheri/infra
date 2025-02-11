@@ -12,12 +12,11 @@ import (
 	"github.com/maruel/subcommands"
 	"golang.org/x/sync/errgroup"
 
+	"go.chromium.org/infra/rts/internal/chromium"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/rts/internal/chromium"
 )
 
 func cmdSelect() *subcommands.Command {

@@ -16,11 +16,10 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/infra/tricium/functions/shellcheck/runner"
 	findingspb "go.chromium.org/luci/common/proto/findings"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/tricium/functions/shellcheck/runner"
 )
 
 const testInputDir = "testdata"

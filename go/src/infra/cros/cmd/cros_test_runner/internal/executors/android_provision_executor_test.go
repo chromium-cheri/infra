@@ -11,13 +11,12 @@ import (
 
 	"github.com/golang/mock/gomock"
 
+	"go.chromium.org/infra/cros/cmd/common_lib/containers"
+	"go.chromium.org/infra/cros/cmd/common_lib/tools/crostoolrunner"
+	"go.chromium.org/infra/cros/cmd/cros_test_runner/internal/mocked_services"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/cros/cmd/common_lib/containers"
-	"infra/cros/cmd/common_lib/tools/crostoolrunner"
-	"infra/cros/cmd/cros_test_runner/internal/mocked_services"
 )
 
 func TestAndroidProvisionServiceStart(t *testing.T) {

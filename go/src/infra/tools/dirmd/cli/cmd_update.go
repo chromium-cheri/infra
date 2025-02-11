@@ -14,11 +14,10 @@ import (
 	"golang.org/x/oauth2"
 	"google.golang.org/api/option"
 
+	"go.chromium.org/infra/tools/dirmd/cli/updater"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
-
-	"infra/tools/dirmd/cli/updater"
 )
 
 var bqTableRe = regexp.MustCompile(`^([^.]+)\.([^.]+)\.([^.]+)$`)

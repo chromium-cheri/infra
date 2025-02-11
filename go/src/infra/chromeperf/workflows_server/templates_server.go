@@ -9,11 +9,10 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/encoding/prototext"
 
+	"go.chromium.org/infra/chromeperf/workflows"
+	"go.chromium.org/infra/chromeperf/workflows_server/proto"
 	configProto "go.chromium.org/luci/common/proto/config"
 	"go.chromium.org/luci/config"
-
-	"infra/chromeperf/workflows"
-	"infra/chromeperf/workflows_server/proto"
 )
 
 // Scopes to use for OAuth2.0 credentials.

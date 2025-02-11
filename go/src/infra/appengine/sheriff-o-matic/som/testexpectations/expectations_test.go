@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	testhelper "go.chromium.org/infra/appengine/sheriff-o-matic/som/client/test"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -13,8 +14,6 @@ import (
 	"go.chromium.org/luci/gae/impl/dummy"
 	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/gae/service/urlfetch"
-
-	testhelper "infra/appengine/sheriff-o-matic/som/client/test"
 )
 
 func TestUpdateExpectations(t *testing.T) {

@@ -12,13 +12,12 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/infra/appengine/cros/lab_inventory/app/external"
 	"go.chromium.org/luci/appengine/gaesecrets"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgcache"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/secrets"
-
-	"infra/appengine/cros/lab_inventory/app/external"
 )
 
 const configFile = "config.cfg"

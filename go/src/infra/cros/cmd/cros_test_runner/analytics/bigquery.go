@@ -11,9 +11,8 @@ import (
 	"cloud.google.com/go/civil"
 	"google.golang.org/api/option"
 
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/cros/cmd/common_lib/common"
 )
 
 const saProject = "chromeos-test-platform-data"

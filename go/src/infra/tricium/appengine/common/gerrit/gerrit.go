@@ -20,13 +20,12 @@ import (
 	"github.com/waigani/diffparser"
 	gr "golang.org/x/build/gerrit"
 
+	tricium "go.chromium.org/infra/tricium/api/v1"
+	"go.chromium.org/infra/tricium/appengine/common/track"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/server/auth"
-
-	tricium "infra/tricium/api/v1"
-	"infra/tricium/appengine/common/track"
 )
 
 const (

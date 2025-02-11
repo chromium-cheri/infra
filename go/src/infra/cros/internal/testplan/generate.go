@@ -15,10 +15,9 @@ import (
 	testpb "go.chromium.org/chromiumos/config/go/test/api"
 	test_api_v1 "go.chromium.org/chromiumos/config/go/test/api/v1"
 	"go.chromium.org/chromiumos/config/go/test/plan"
+	"go.chromium.org/infra/cros/internal/testplan/starlark"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
-
-	"infra/cros/internal/testplan/starlark"
 )
 
 // validateTemplateParameters validates that all the plans used as keys in

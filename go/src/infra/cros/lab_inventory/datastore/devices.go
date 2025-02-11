@@ -15,11 +15,10 @@ import (
 	"github.com/google/uuid"
 
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
+	"go.chromium.org/infra/cros/lab_inventory/utils"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	"infra/cros/lab_inventory/utils"
 )
 
 const (

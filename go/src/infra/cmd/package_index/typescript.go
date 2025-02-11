@@ -9,9 +9,8 @@ import (
 	"path/filepath"
 	"strings"
 
+	kpb "go.chromium.org/infra/cmd/package_index/kythe/proto"
 	"go.chromium.org/luci/common/logging"
-
-	kpb "infra/cmd/package_index/kythe/proto"
 )
 
 type tsTarget struct {

@@ -18,10 +18,9 @@ import (
 	"google.golang.org/grpc/credentials"
 	"google.golang.org/grpc/credentials/oauth"
 
+	"go.chromium.org/infra/build/siso/o11y/clog"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
-
-	"infra/build/siso/o11y/clog"
 )
 
 // Cred holds credentials and derived values.

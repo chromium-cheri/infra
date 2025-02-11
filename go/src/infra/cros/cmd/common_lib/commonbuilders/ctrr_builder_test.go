@@ -14,12 +14,11 @@ import (
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	tpcommon "go.chromium.org/chromiumos/infra/proto/go/test_platform/common"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
+	builders "go.chromium.org/infra/cros/cmd/common_lib/commonbuilders"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/cros/cmd/common_lib/common"
-	builders "infra/cros/cmd/common_lib/commonbuilders"
 )
 
 func TestCrosTestRunnerRequestBuilder(t *testing.T) {

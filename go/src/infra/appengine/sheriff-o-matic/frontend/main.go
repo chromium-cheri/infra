@@ -11,6 +11,9 @@ import (
 	"html/template"
 	"net/http"
 
+	sompb "go.chromium.org/infra/appengine/sheriff-o-matic/proto/v1"
+	"go.chromium.org/infra/appengine/sheriff-o-matic/rpc"
+	"go.chromium.org/infra/appengine/sheriff-o-matic/som/handler"
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
@@ -25,10 +28,6 @@ import (
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/secrets"
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
-
-	sompb "infra/appengine/sheriff-o-matic/proto/v1"
-	"infra/appengine/sheriff-o-matic/rpc"
-	"infra/appengine/sheriff-o-matic/som/handler"
 )
 
 const (

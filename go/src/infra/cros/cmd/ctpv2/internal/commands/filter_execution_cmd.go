@@ -12,12 +12,11 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
+	"go.chromium.org/infra/cros/cmd/common_lib/interfaces"
+	"go.chromium.org/infra/cros/cmd/ctpv2/data"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/luciexe/build"
-
-	"infra/cros/cmd/common_lib/common"
-	"infra/cros/cmd/common_lib/interfaces"
-	"infra/cros/cmd/ctpv2/data"
 )
 
 // FilterExecutionCmd represents test execution cmd.
