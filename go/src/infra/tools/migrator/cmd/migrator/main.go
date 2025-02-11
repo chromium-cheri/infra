@@ -10,12 +10,11 @@ import (
 
 	"github.com/maruel/subcommands"
 
+	"go.chromium.org/infra/tools/migrator/internal/plugsupport"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/client/versioncli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
-
-	"infra/tools/migrator/internal/plugsupport"
 )
 
 const (

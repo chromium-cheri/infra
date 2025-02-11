@@ -15,11 +15,10 @@ import (
 	"github.com/golang/protobuf/ptypes"
 	"google.golang.org/protobuf/proto"
 
+	kpb "go.chromium.org/infra/cmd/package_index/kythe/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	kpb "infra/cmd/package_index/kythe/proto"
 )
 
 func TestRemoveFilepathsFiles(t *testing.T) {

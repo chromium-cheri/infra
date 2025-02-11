@@ -21,11 +21,10 @@ import (
 	"github.com/google/uuid"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/infra/chromeperf/pinpoint/proto"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"infra/chromeperf/pinpoint/proto"
 )
 
 func TestJobRenderingLegacyURL(t *testing.T) {

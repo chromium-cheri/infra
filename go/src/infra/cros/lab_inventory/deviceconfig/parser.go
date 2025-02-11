@@ -13,11 +13,10 @@ import (
 	"go.chromium.org/chromiumos/config/go/api"
 	"go.chromium.org/chromiumos/config/go/payload"
 	"go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/infra/libs/git"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	luciproto "go.chromium.org/luci/common/proto"
-
-	"infra/libs/git"
 )
 
 type gitilesInfo struct {

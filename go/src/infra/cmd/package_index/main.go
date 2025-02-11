@@ -15,11 +15,10 @@ import (
 	"text/tabwriter"
 	"time"
 
+	kpb "go.chromium.org/infra/cmd/package_index/kythe/proto"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
-
-	kpb "infra/cmd/package_index/kythe/proto"
 )
 
 // Size of buffered channels.

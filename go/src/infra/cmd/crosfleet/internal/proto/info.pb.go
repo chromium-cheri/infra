@@ -14,7 +14,7 @@ import (
 	proto "go.chromium.org/luci/buildbucket/proto"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	models "infra/unifiedfleet/api/v1/models"
+	models "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"

@@ -12,13 +12,12 @@ import (
 	"net/http"
 	"time"
 
+	"go.chromium.org/infra/appengine/sheriff-o-matic/som/model"
+	"go.chromium.org/infra/monitoring/messages"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/router"
-
-	"infra/appengine/sheriff-o-matic/som/model"
-	"infra/monitoring/messages"
 )
 
 const (

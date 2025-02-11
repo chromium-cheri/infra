@@ -31,13 +31,12 @@ import (
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/filemetadata"
 	"gopkg.in/yaml.v2"
 
+	"go.chromium.org/infra/chromeperf/pinpoint"
+	"go.chromium.org/infra/chromeperf/pinpoint/proto"
 	"go.chromium.org/luci/client/casclient"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
-
-	"infra/chromeperf/pinpoint"
-	"infra/chromeperf/pinpoint/proto"
 )
 
 type downloadArtifactsMixin struct {

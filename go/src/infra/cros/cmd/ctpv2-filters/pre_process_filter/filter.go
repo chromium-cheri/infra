@@ -8,8 +8,7 @@ import (
 	"log"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
-
-	"infra/cros/cmd/ctpv2-filters/pre_process_filter/structs"
+	"go.chromium.org/infra/cros/cmd/ctpv2-filters/pre_process_filter/structs"
 )
 
 // Filter struct tracks the data that was removed, items not found, and other relevant details.

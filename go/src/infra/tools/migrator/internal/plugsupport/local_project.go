@@ -15,11 +15,10 @@ import (
 
 	"github.com/golang/protobuf/proto"
 
+	"go.chromium.org/infra/tools/migrator"
 	"go.chromium.org/luci/common/errors"
 	lucipb "go.chromium.org/luci/common/proto"
 	configpb "go.chromium.org/luci/common/proto/config"
-
-	"infra/tools/migrator"
 )
 
 type localProject struct {

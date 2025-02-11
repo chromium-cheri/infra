@@ -11,11 +11,10 @@ import (
 	"github.com/golang/protobuf/ptypes/duration"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	fleet "go.chromium.org/infra/appengine/crosskylabadmin/api/fleet/v1"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/testing/typed"
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
-
-	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 )
 
 func TestGetStateDimension(t *testing.T) {

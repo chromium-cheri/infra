@@ -20,13 +20,12 @@ import (
 
 	"github.com/golang/protobuf/proto"
 
+	"go.chromium.org/infra/appengine/arquebus/app/config"
+	"go.chromium.org/infra/appengine/arquebus/app/util"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
-
-	"infra/appengine/arquebus/app/config"
-	"infra/appengine/arquebus/app/util"
 )
 
 // updateAndGetAllAssigners stores Assigners entities based on given configs,

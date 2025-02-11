@@ -9,14 +9,13 @@ import (
 	"testing"
 	"time"
 
+	"go.chromium.org/infra/appengine/arquebus/app/util"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 	ds "go.chromium.org/luci/gae/service/datastore"
-
-	"infra/appengine/arquebus/app/util"
 )
 
 func TestUpdateAssigners(t *testing.T) {

@@ -19,9 +19,8 @@ import (
 	"fmt"
 	"os"
 
+	vpython "go.chromium.org/infra/tools/vpython/legacy/vpython2.7/luci"
 	"go.chromium.org/luci/common/errors"
-
-	vpython "infra/tools/vpython/legacy/vpython2.7/luci"
 )
 
 // returnCodeError is an error wrapping a return code value.
