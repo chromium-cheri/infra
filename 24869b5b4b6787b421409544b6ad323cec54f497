@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d2c362_776ae75e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-12T18:32:49Z",
+      "side": 1,
+      "message": "i think we still need to add return as we are done here or make else for following logic",
+      "range": {
+        "startLine": 239,
+        "startChar": 2,
+        "endLine": 239,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "844adcba_8537360f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 240,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \u0026fleet.PushRepairJobsForLabstationsResponse{}, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "24869b5b4b6787b421409544b6ad323cec54f497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
