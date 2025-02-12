@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ee91d6_b70c2d77",
+        "filename": "go/src/infra/fleetconsole/alembic/env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-12T13:53:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08623396_7407fda0",
+      "revId": "df1aaed86006928a27acaa2fe59abbdf1871114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4515ade4_0a22679d",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "got it, could you add a short comment to explain that?",
       "parentUuid": "6b9a073c_d2aaef81",
+      "revId": "df1aaed86006928a27acaa2fe59abbdf1871114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "736007e9_60742d56",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/consoleserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-12T13:53:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fa14cdf_61004b2a",
       "revId": "df1aaed86006928a27acaa2fe59abbdf1871114c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
