@@ -99,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ba909e_ec928dd9",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T10:53:33Z",
+      "side": 1,
+      "message": "Base64 is just the more standard encoding, there\u0027s nothing wrong with base36 though. We could even use the uint type directly. If the max is 36 then I\u0027m fine with it",
+      "parentUuid": "807a79bb_8114395c",
+      "revId": "43b207f00df683e13a4979f3dc6e3a22d7a65a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "378626cd_57918222",
