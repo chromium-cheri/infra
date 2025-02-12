@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e310a23_3fd377df",
+        "filename": "go/src/infra/fleetconsole/alembic/env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T13:10:59Z",
+      "side": 1,
+      "message": "I don\u0027t understand, why is prod/dev db address on localhost?",
+      "revId": "df1aaed86006928a27acaa2fe59abbdf1871114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4515ade4_0a22679d",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/consoleserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T13:10:59Z",
+      "side": 1,
+      "message": "why does it look like local db and not the dev db?",
+      "revId": "df1aaed86006928a27acaa2fe59abbdf1871114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
