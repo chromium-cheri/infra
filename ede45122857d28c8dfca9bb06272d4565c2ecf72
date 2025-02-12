@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2111a17_adf12e4b",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T13:01:56Z",
+      "side": 1,
+      "message": "does this produce error 400? This also relates to all the other errors, if they return a correct code",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d06340_40f28eeb",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T13:01:56Z",
+      "side": 1,
+      "message": "I would extract another function that queries the devices and returns an already mapped list of `fleetconsolerpc.Device`",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25cbb1c5_32b494f8",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T13:01:56Z",
+      "side": 1,
+      "message": "In general it\u0027s risky to log query statements as they may include sensitive data and logs usually have different access permissions than the db. I think we should avoid that if we can",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e706a61_aebba97f",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T13:01:56Z",
+      "side": 1,
+      "message": "if we are doing such mappings it would be better to go with a separate DAO object and a mapping and keep the fleetconsolerpc.Device type as an immutable type. Also I think Pietro already created a DAO object for that",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7ca0d19_b9e4f566",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T13:01:56Z",
+      "side": 1,
+      "message": "that\u0027s a good idea and I would make it more visible in this function. So that above we are querying for `pageSize + 1` devices. If the whole db access is extracted into a function then this comment won\u0027t even be necessary because it will be visible from the flow",
+      "range": {
+        "startLine": 189,
+        "startChar": 35,
+        "endLine": 189,
+        "endChar": 44
+      },
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "454904b6_31f7b20e",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T13:01:56Z",
+      "side": 1,
+      "message": "could this be also used by the \"repopulate cache\" method for saving to this table?",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f066272_acd07d55",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/orderby_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T13:01:56Z",
+      "side": 1,
+      "message": "good idea to add it!",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f5e367_d91c9867",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/orderby_generator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T13:01:56Z",
+      "side": 1,
+      "message": "shouldn\u0027t this just return an error?",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56b4169_17427dd0",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T13:01:56Z",
+      "side": 1,
+      "message": "I think we would benefit from splitting this into 2 functions\n\n`WithSelectClause(selectClause string)`\n`WithSelectAllClause()`",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e5c84b8_d272080e",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T13:01:56Z",
+      "side": 1,
+      "message": "what\u0027s the scenario in which we wouldn\u0027t want to query the table name? If the query is attached to a table how could we not want to query this exact table?",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f70bbab_28d190e3",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T13:01:56Z",
+      "side": 1,
+      "message": "as mentioned above, this is very hidden here. We would be better off passing a bigger pageSize from the calling function. If the caller is passing pageSize 20 he wouldn\u0027t expect it to return 21 items.\n\nAnother option would be to query `pageSize + 1` items here, but make sure we return only `pageSize` amount of items, with a boolean `hasNextPage`",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
