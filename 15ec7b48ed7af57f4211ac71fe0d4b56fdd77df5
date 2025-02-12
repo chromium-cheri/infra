@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ce5348_1d686949",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128684
+      },
+      "writtenOn": "2025-02-12T16:19:53Z",
+      "side": 1,
+      "message": "Sam, I think I just need a +1 here, as we have Code-Owners approval. Once this is submitted and the new docker image is minted, this should unblock the tester until the recipe changes are made.",
+      "revId": "15ec7b48ed7af57f4211ac71fe0d4b56fdd77df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
