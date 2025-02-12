@@ -1,0 +1,41 @@
+// Package finders contains the implementations of the abstract finder interface.
+package finders
+
+import (
+	"fmt"
+	"testing"
+
+	"infra/cros/cmd/ctpv2-filters/test-finder/common"
+
+	"go.chromium.org/chromiumos/config/go/test/api"
+)
+
+// intentionally commented out. Useful for debugging E2E on real artifacts, but not suited for a real unittest.
+// func TestFoo(t *testing.T) {
+// 	te, err := getSourceData(context.Background(), "mobly_priv_artifacts/out")
+// 	fmt.Println(err)
+
+// 	metadata := translateSrcToMetadata(te)
+// 	fmt.Println(metadata)
+// 	t.Fatalf("intentionalFail")
+// 	return
+// }
+
+func TestSuiteFromTestplan(t *testing.T) {
+	internalTestPlan := &api.InternalTestplan{
+		SuiteInfo: common.GenerateSuiteInfo(),
+	}
+	fmt.Println(internalTestPlan)
+	tests, err := matchTests(common.GenerateTestMetadata(), internalTestPlan)
+	if err != nil {
+		t.Fatalf("got err: %s", err)
+	}
+	fmt.Println(tests)
+	if len(tests) != 1 {
+		t.Fatal("Found incorrect num of tests")
+	}
+	if tests[0].GetTestCase().GetName() != "fakeTest1" {
+		t.Fatalf("wrong test matched")
+	}
+
+}
