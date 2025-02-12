@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc67483a_607177d3",
+        "filename": "go/src/infra/build/gong/gn/parse/parse_node.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-12T05:41:34Z",
+      "side": 1,
+      "message": "// *BlockNode or *ConditionNode\n?",
+      "revId": "21e212fefa979d40cb0d6792c4dbc54c3dabbfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a28ff7_abed044f",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-12T05:41:34Z",
+      "side": 1,
+      "message": "better to align grammar so Assignment is not Expr ?\n\nhttps://gn.googlesource.com/gn/+/main/docs/reference.md#grammar",
+      "revId": "21e212fefa979d40cb0d6792c4dbc54c3dabbfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
