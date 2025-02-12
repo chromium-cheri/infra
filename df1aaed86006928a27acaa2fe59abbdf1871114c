@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08623396_7407fda0",
+        "filename": "go/src/infra/fleetconsole/alembic/env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T13:34:10Z",
+      "side": 1,
+      "message": "got it, could you add a short comment to explain that?",
+      "parentUuid": "a543731a_fe50ad3f",
+      "revId": "df1aaed86006928a27acaa2fe59abbdf1871114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4515ade4_0a22679d",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/consoleserver.go",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Because we connect to the remote db via the ssh tunnel to the bastion vm, and that is reposonsible to re route localhost to the remote ip.\nThe username, password and database are the ones of the remote db but we get to it via localhost",
       "parentUuid": "4515ade4_0a22679d",
+      "revId": "df1aaed86006928a27acaa2fe59abbdf1871114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa14cdf_61004b2a",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/consoleserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T13:34:10Z",
+      "side": 1,
+      "message": "got it, could you add a short comment to explain that?",
+      "parentUuid": "6b9a073c_d2aaef81",
       "revId": "df1aaed86006928a27acaa2fe59abbdf1871114c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
