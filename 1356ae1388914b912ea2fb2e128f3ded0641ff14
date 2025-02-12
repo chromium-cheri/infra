@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6301dc7_37ab78f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-12T23:10:20Z",
+      "side": 1,
+      "message": "last comments",
+      "revId": "1356ae1388914b912ea2fb2e128f3ded0641ff14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201f7c84_77e6fbc2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-12T23:10:20Z",
+      "side": 1,
+      "message": "that seems need to be\n```\nif err !\u003d nil {\n  return err\n}\n\nif os \u003d\u003d \"\" || os \u003d\u003d \"OS_TYPE_LABSTATION\"{\n   error os is empty of incorrect.\n}\nreturn nil\n```",
+      "range": {
+        "startLine": 409,
+        "startChar": 18,
+        "endLine": 409,
+        "endChar": 44
+      },
+      "revId": "1356ae1388914b912ea2fb2e128f3ded0641ff14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

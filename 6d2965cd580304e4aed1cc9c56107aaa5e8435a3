@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45db58b_be587819",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-12T23:10:20Z",
+      "side": 0,
+      "message": "original logic skips cases when no os or that is labstation. \n\na new logis does 1 but it make sure that we only run for labstation. did i got it wrong?",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 3
+      },
+      "revId": "6d2965cd580304e4aed1cc9c56107aaa5e8435a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
