@@ -22,6 +22,241 @@
       },
       "revId": "caf4c35b9403894ea671728a1c8051cd091cbd15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0abfc754_a68e976d",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/server/ants_publish_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-02-12T22:18:58Z",
+      "side": 1,
+      "message": "Prefer to use `%w` to wrap the error object.\n\nhttps://pkg.go.dev/golang.org/x/xerrors#section-readme",
+      "range": {
+        "startLine": 91,
+        "startChar": 51,
+        "endLine": 91,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bad0779f_f56d0320",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/server/ants_publish_server.go",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlog.Printf(\"Skipping publishing to Ants due to: %w\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "caf4c35b9403894ea671728a1c8051cd091cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82c6b3a_d4fe807c",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/server/ants_publish_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-02-12T22:18:58Z",
+      "side": 1,
+      "message": "Shall we include the invocation id in the error message to make debugging easier?",
+      "range": {
+        "startLine": 91,
+        "startChar": 16,
+        "endLine": 91,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cb095710_4385ad18",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/server/ants_publish_server.go",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlog.Printf(\"Skipping publishing to Ants for invocation %s due to: %s\", req.InvocationID, err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "caf4c35b9403894ea671728a1c8051cd091cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56f22791_88549208",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-02-12T22:18:58Z",
+      "side": 1,
+      "message": "nit: skipping -\u003e Skipping",
+      "range": {
+        "startLine": 82,
+        "startChar": 43,
+        "endLine": 82,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd875f36_e680a6f3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"Could not get invocation id. Skipping adding build info to results due to: %q. \", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "caf4c35b9403894ea671728a1c8051cd091cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b27a6f81_61962b52",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-02-12T22:18:58Z",
+      "side": 1,
+      "message": "nit: prefer to use %w",
+      "range": {
+        "startLine": 82,
+        "startChar": 89,
+        "endLine": 82,
+        "endChar": 91
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a909ebd1_3b81748e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"Could not get invocation id. skipping adding build info to results due to: %v. \", err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlog.Printf(\"Cannot find dut properties due to: %v\", err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tlog.Printf(\"unable to create test run workunit for %s due to %v\", wuName, err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 421,
+                "startChar": 0,
+                "endLine": 422,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlog.Printf(\"Cannot open file: %s due to error: %v. Skipping upload\", path, err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "caf4c35b9403894ea671728a1c8051cd091cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a6a84a3_65a76b8d",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-02-12T22:18:58Z",
+      "side": 1,
+      "message": "nit: add the invocation id here as well?",
+      "range": {
+        "startLine": 84,
+        "startChar": 14,
+        "endLine": 84,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "13fc3714_f9b4fa3a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Printf(\"Invocation %s is already sealed. Nothing to do. Invocation State: %s\", inv.InvocationId, inv.SchedulerState)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "caf4c35b9403894ea671728a1c8051cd091cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
