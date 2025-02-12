@@ -84,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69a1e9a4_2da64af0",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-12T12:20:35Z",
+      "side": 1,
+      "message": "Sorry a bit late. I don\u0027t think it need to be changed to DeviceId as, e.g. in my CL I am treating it as an Offset, but in the future we may change that as well. In that sense I fill like Token is a more natural name.",
+      "parentUuid": "29e903f9_d3b73b0a",
+      "revId": "43b207f00df683e13a4979f3dc6e3a22d7a65a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "641c20c7_dc2b3b6d",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
         "patchSetId": 2
