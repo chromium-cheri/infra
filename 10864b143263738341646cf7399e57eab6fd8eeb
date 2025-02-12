@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e64a2fb_c8d1b5c3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-12T22:24:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42641b5d_c094dfd9",
+      "range": {
+        "startLine": 175,
+        "startChar": 3,
+        "endLine": 175,
+        "endChar": 42
+      },
+      "revId": "10864b143263738341646cf7399e57eab6fd8eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "379683ea_d0287389",
@@ -55,6 +79,30 @@
       "writtenOn": "2025-02-12T18:32:49Z",
       "side": 1,
       "message": "that is ambiques name. I think `IsLabstationByDims` will explain it better and i think in some cases we need `IsDutByDims` for dut repair.",
+      "range": {
+        "startLine": 422,
+        "startChar": 5,
+        "endLine": 422,
+        "endChar": 16
+      },
+      "revId": "10864b143263738341646cf7399e57eab6fd8eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977eaedf_e4af0bb2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-12T22:24:12Z",
+      "side": 1,
+      "message": "not sure I get this one. Do we need to refactor if we end up with 2 different methods doing about the same thing?",
+      "parentUuid": "379683ea_d0287389",
       "range": {
         "startLine": 422,
         "startChar": 5,
