@@ -16,6 +16,24 @@
       "message": "It\u0027s the same as line 38, shouldn\u0027t it be \"add ssh keys\" or sth?",
       "revId": "83f7aaed9d035333ac648ca4b3d36c70ca684a18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b4238a_5b51d889",
+        "filename": "go/src/infra/fleetconsole/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-12T10:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0729ee5_24674248",
+      "revId": "83f7aaed9d035333ac648ca4b3d36c70ca684a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
