@@ -147,7 +147,7 @@ func TestGetDUTsForLabstations(t *testing.T) {
 	defer validate()
 	ctx := tf.C
 	// Make the UFS call successfully return exactly one fake DUT.
-	tf.MockUFS.EXPECT().GetDUTsForLabstation(gomock.Any(), gomock.Any()).Return(
+	tf.MockUFS.EXPECT().GetDUTsForLabstation(gomock.Any(), gomock.Any(), gomock.Any()).Return(
 		&ufsAPI.GetDUTsForLabstationResponse{
 			Items: []*ufsAPI.GetDUTsForLabstationResponse_LabstationMapping{
 				{
