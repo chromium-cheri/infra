@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c11737c_7161bb5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-02-12T08:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c070ebf_7013c53b",
+      "revId": "a1bf12b56dafb03a29e43110c2fefdf23980f1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6ac2278_7dfb784f",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "a1bf12b56dafb03a29e43110c2fefdf23980f1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "655b8d8e_87240a00",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/cpcon_publish_upload_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-02-12T08:34:25Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e6ac2278_7dfb784f",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 19
+      },
       "revId": "a1bf12b56dafb03a29e43110c2fefdf23980f1c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
