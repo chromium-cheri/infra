@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f22fa9ce_0ea53229",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-12T12:23:41Z",
+      "side": 1,
+      "message": "I think it makes sense for the field name to be descriptive since token is too generic. If we are moving to another approach, we can rename the field to the corresponding identifier (e.g offset). Moreover, I don\u0027t think we will have to change the field name a lot in the future. What do you think?",
+      "parentUuid": "69a1e9a4_2da64af0",
+      "revId": "43b207f00df683e13a4979f3dc6e3a22d7a65a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "641c20c7_dc2b3b6d",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
         "patchSetId": 2
