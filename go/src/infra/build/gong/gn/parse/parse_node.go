@@ -73,6 +73,21 @@ func (n *BlockNode) LocationRange() syntax.LocationRange {
 	return syntax.LocationRange{}
 }
 
+// ConditionNode represents a conditional in the AST.
+type ConditionNode struct {
+	IfToken   syntax.Token
+	Condition ParseNode
+	IfTrue    *BlockNode
+	IfFalse   ParseNode
+}
+
+func (n *ConditionNode) LocationRange() syntax.LocationRange {
+	if n.IfFalse != nil {
+		return n.IfToken.Range().Union(n.IfFalse.LocationRange())
+	}
+	return n.IfToken.Range().Union(n.IfTrue.LocationRange())
+}
+
 // FunctionCallNode represents a function call in the AST.
 type FunctionCallNode struct {
 	Function syntax.Token
