@@ -64,6 +64,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e903f9_d3b73b0a",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-12T12:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9850b649_6a20dd84",
+      "revId": "43b207f00df683e13a4979f3dc6e3a22d7a65a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "641c20c7_dc2b3b6d",
@@ -148,6 +166,24 @@
       "side": 1,
       "message": "We have this [mapping between error codes and http status](http://docs/document/d/1gLT3qJIk_6bmZflwnTOsGkA29Ynbl8lqnBAZQQIxB2g/edit#heading\u003dh.fh1bm04sintb) implemented in /infra/go/src/go.chromium.org/luci/grpc/grpcutil/errors.go. So it should work in theory. I\u0027ll look at it a bit more.",
       "parentUuid": "378626cd_57918222",
+      "revId": "43b207f00df683e13a4979f3dc6e3a22d7a65a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "698c110f_beb67676",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-12T12:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f13c0731_470683a2",
       "revId": "43b207f00df683e13a4979f3dc6e3a22d7a65a98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
