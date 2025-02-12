@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1e5b15_d42ae85e",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-02-12T01:57:04Z",
+      "side": 1,
+      "message": "Thanks!  They\u0027re all LTS so I\u0027m making it constant.",
+      "parentUuid": "98576ace_a1afe165",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 7
+      },
+      "revId": "e623553481e362e351c8cfebaa442cae0d448217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d936001_e5b57466",
@@ -76,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1c93fe_4e53ac81",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-02-12T01:57:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "867f241b_cd2bf81a",
+      "revId": "e623553481e362e351c8cfebaa442cae0d448217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72f08dcd_7dccb808",
@@ -89,6 +131,30 @@
       "writtenOn": "2025-02-11T23:53:52Z",
       "side": 1,
       "message": "```suggestion\n      api.override_step_data(\n          \u0027get ufs host data\u0027, stdout\u003dtest_ufs_output(\u0027100.04.5\u0027, is_lts\u003dTrue)),\n      api.override_step_data(\n          \u0027get ufs vm data\u0027, stdout\u003dtest_ufs_output(\u0027100.04.5\u0027, is_lts\u003dTrue)),\n```",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 76
+      },
+      "revId": "e623553481e362e351c8cfebaa442cae0d448217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f45ab4_98404eab",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-02-12T01:57:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "72f08dcd_7dccb808",
       "range": {
         "startLine": 279,
         "startChar": 0,
