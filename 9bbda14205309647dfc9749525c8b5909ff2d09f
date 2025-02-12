@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8888bc_f2a57c25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-12T10:47:25Z",
+      "side": 1,
+      "message": "@vadimsh@chromium.org Can you pls review again, there were problems with building that package for win and mac. I resolve them in original folder and reupload it here. \nCQ Dry run pass all tests now",
+      "revId": "9bbda14205309647dfc9749525c8b5909ff2d09f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
