@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94414ba3_4ff1567c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/push_bots_for_admin_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-12T03:30:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "94353ff0_c033a0f5",
+      "range": {
+        "startLine": 104,
+        "startChar": 29,
+        "endLine": 104,
+        "endChar": 66
+      },
+      "revId": "406c98da3626a137fb0457ef7d82a3db282d9d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64a4089c_86e33ac5",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-11T22:27:17Z",
       "side": 1,
       "message": "please set name for return values or add description to explain what is it return and how it will be used.\n\ni think set name will be eaier as it just defind understanding of return values.\n\nlaosif i got it right then instead true you can just return error as not valid case but in this cases i would remove skip host check from the function and make another one or just kepp it in the caller (as it will be small_",
+      "range": {
+        "startLine": 412,
+        "startChar": 96,
+        "endLine": 412,
+        "endChar": 108
+      },
+      "revId": "406c98da3626a137fb0457ef7d82a3db282d9d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "509a8f10_bc92afed",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-12T03:30:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "64a4089c_86e33ac5",
       "range": {
         "startLine": 412,
         "startChar": 96,
