@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5b1ed1_bed5205e",
+        "filename": "go/src/infra/build/gong/gn/parse/parse_node.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-02-12T06:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc67483a_607177d3",
+      "revId": "21e212fefa979d40cb0d6792c4dbc54c3dabbfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8a28ff7_abed044f",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-12T05:41:34Z",
       "side": 1,
       "message": "better to align grammar so Assignment is not Expr ?\n\nhttps://gn.googlesource.com/gn/+/main/docs/reference.md#grammar",
+      "revId": "21e212fefa979d40cb0d6792c4dbc54c3dabbfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9df5f0b_239466fb",
+        "filename": "go/src/infra/build/gong/gn/parse/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-02-12T06:56:07Z",
+      "side": 1,
+      "message": "Other usages of parseExpression exist, will mark this as todo for followup CL.",
+      "parentUuid": "e8a28ff7_abed044f",
       "revId": "21e212fefa979d40cb0d6792c4dbc54c3dabbfeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
