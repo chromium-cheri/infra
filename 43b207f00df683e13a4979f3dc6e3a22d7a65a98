@@ -1,0 +1,83 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29cc6000_f29099c5",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T09:30:58Z",
+      "side": 1,
+      "message": "I guess at this point we could rename this field to \"DeviceID\" since it\u0027s not holding the whole token anymore",
+      "fixSuggestions": [
+        {
+          "fixId": "31e4edd2_a24b511f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "\ttoken :\u003d tokenProto.GetDeviceId()\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "\t\tDeviceId: pageToken,\n\t\tHash:     hashListDevicesRequest(req),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "43b207f00df683e13a4979f3dc6e3a22d7a65a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641c20c7_dc2b3b6d",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T09:30:58Z",
+      "side": 1,
+      "message": "is it formatting in base36? why not base64?",
+      "revId": "43b207f00df683e13a4979f3dc6e3a22d7a65a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378626cd_57918222",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-12T09:30:58Z",
+      "side": 1,
+      "message": "I see that we are returning this grpc code instead of 400 http code. I guess it\u0027s handled somehow underneath with the prpc framework. Do you know how it works? Is there like a mapping between these codes and http codes?",
+      "revId": "43b207f00df683e13a4979f3dc6e3a22d7a65a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
