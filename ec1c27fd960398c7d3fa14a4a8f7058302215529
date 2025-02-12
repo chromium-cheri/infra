@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ee2cae_cef9d206",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-12T10:44:16Z",
+      "side": 1,
+      "message": "I was expecting the `InvalidArgument` to be handled as 400 but it\u0027s still returning 500.",
+      "fixSuggestions": [
+        {
+          "fixId": "977b22c4_3f1de1fb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", errors.Annotate(err, \"failed to decode page token\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", errors.Annotate(err, \"failed to unmarshal page token\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", errors.New(\"request message fields do not match page token\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ec1c27fd960398c7d3fa14a4a8f7058302215529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

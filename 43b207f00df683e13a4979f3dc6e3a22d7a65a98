@@ -48,6 +48,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9850b649_6a20dd84",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-12T10:44:16Z",
+      "side": 1,
+      "message": "Yes, I had the same thought but was a bit afraid of breaking things lol. I\u0027ll update it",
+      "parentUuid": "29cc6000_f29099c5",
+      "revId": "43b207f00df683e13a4979f3dc6e3a22d7a65a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "641c20c7_dc2b3b6d",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
         "patchSetId": 2
@@ -65,6 +83,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "807a79bb_8114395c",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-12T10:44:16Z",
+      "side": 1,
+      "message": "Hey, tbh I\u0027ve just copied it from the paginator.go source file. However, looking at the docs (https://pkg.go.dev/strconv#FormatUint), 32 is the maximum base we can use with FormatUint. WHat are the main advantages of using base64 instead of base32 in this context?",
+      "parentUuid": "641c20c7_dc2b3b6d",
+      "revId": "43b207f00df683e13a4979f3dc6e3a22d7a65a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "378626cd_57918222",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
         "patchSetId": 2
@@ -76,6 +112,24 @@
       "writtenOn": "2025-02-12T09:30:58Z",
       "side": 1,
       "message": "I see that we are returning this grpc code instead of 400 http code. I guess it\u0027s handled somehow underneath with the prpc framework. Do you know how it works? Is there like a mapping between these codes and http codes?",
+      "revId": "43b207f00df683e13a4979f3dc6e3a22d7a65a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13c0731_470683a2",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-02-12T10:44:16Z",
+      "side": 1,
+      "message": "We have this [mapping between error codes and http status](http://docs/document/d/1gLT3qJIk_6bmZflwnTOsGkA29Ynbl8lqnBAZQQIxB2g/edit#heading\u003dh.fh1bm04sintb) implemented in /infra/go/src/go.chromium.org/luci/grpc/grpcutil/errors.go. So it should work in theory. I\u0027ll look at it a bit more.",
+      "parentUuid": "378626cd_57918222",
       "revId": "43b207f00df683e13a4979f3dc6e3a22d7a65a98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
