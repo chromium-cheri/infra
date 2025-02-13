@@ -293,6 +293,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6110a40_869ba4f1",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/orderby_generator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-13T16:23:38Z",
+      "side": 1,
+      "message": "makes sense, closing",
+      "parentUuid": "c98e4ec7_a4394982",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f56b4169_17427dd0",
