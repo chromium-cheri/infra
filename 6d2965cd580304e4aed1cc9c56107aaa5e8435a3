@@ -22,6 +22,30 @@
       },
       "revId": "6d2965cd580304e4aed1cc9c56107aaa5e8435a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b25d04_33a5663c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-13T03:09:31Z",
+      "side": 0,
+      "message": "Ok, I get it. And will update for labstation repair too",
+      "parentUuid": "e45db58b_be587819",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 3
+      },
+      "revId": "6d2965cd580304e4aed1cc9c56107aaa5e8435a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
