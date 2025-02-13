@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826bc3f6_388e3751",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-13T18:08:15Z",
+      "side": 1,
+      "message": "this need to be `IsLabstationOS()` as we need only labstation devices here.",
+      "range": {
+        "startLine": 359,
+        "startChar": 9,
+        "endLine": 359,
+        "endChar": 19
+      },
+      "revId": "c30b481dc9aa13f0809174bcbcdaef90e67c9c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd3f0bb7_af85c2c9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-13T18:08:15Z",
+      "side": 1,
+      "message": "nits: can we rename it to `isDutOS()` as it will answer the question if we return only one value then it look like yes/no(err)",
+      "range": {
+        "startLine": 403,
+        "startChar": 5,
+        "endLine": 403,
+        "endChar": 15
+      },
+      "revId": "c30b481dc9aa13f0809174bcbcdaef90e67c9c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
