@@ -140,6 +140,30 @@
       },
       "revId": "637bd77698d2e0984a3bde7a75b2363ef3021bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da862eb_2e1a180b",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-13T07:19:41Z",
+      "side": 1,
+      "message": "https://ninja-build.org/manual.html#_extra_tools\n\n\u003e Where ENVFILE is a binary file that contains an environment block suitable for CreateProcessA() on Windows (i.e. a series of zero-terminated strings that look like NAME\u003dVALUE, followed by an extra zero terminator).",
+      "parentUuid": "0afa8c94_78686af6",
+      "range": {
+        "startLine": 555,
+        "startChar": 8,
+        "endLine": 555,
+        "endChar": 36
+      },
+      "revId": "637bd77698d2e0984a3bde7a75b2363ef3021bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
