@@ -2,7 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package resolve
+// Package build builds a graph of GN targets based on an invocation.
+package build
 
 import "path/filepath"
 
