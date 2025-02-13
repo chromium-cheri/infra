@@ -46,6 +46,76 @@
       },
       "revId": "637bd77698d2e0984a3bde7a75b2363ef3021bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af253e78_0f555e0a",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-13T07:04:40Z",
+      "side": 1,
+      "message": "Ah, the flag parser sets the \"-e\" to `s.envfile` where `s` is stepDef.",
+      "parentUuid": "f029fd05_cb168057",
+      "range": {
+        "startLine": 443,
+        "startChar": 15,
+        "endLine": 443,
+        "endChar": 41
+      },
+      "revId": "637bd77698d2e0984a3bde7a75b2363ef3021bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0afa8c94_78686af6",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-13T07:04:40Z",
+      "side": 1,
+      "message": "Just curious. Is this documented somewhere? or is it a common format for env vars?",
+      "range": {
+        "startLine": 555,
+        "startChar": 8,
+        "endLine": 555,
+        "endChar": 36
+      },
+      "revId": "637bd77698d2e0984a3bde7a75b2363ef3021bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d805400_a3aed9df",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-13T07:04:40Z",
+      "side": 1,
+      "message": "Is this documented somewhere?",
+      "range": {
+        "startLine": 555,
+        "startChar": 30,
+        "endLine": 555,
+        "endChar": 34
+      },
+      "revId": "637bd77698d2e0984a3bde7a75b2363ef3021bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
