@@ -16,6 +16,24 @@
       "message": "build.BuildSettings seems stutter?",
       "revId": "71874da4164427840f53c9527e0e064850beebe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca4a560_94268faa",
+        "filename": "go/src/infra/build/gong/gn/build/build_settings.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-02-13T02:50:56Z",
+      "side": 1,
+      "message": "Ah you\u0027re right. I think having both \"BuildSettings\"/\"Settings\" naming is strange here, \"Settings\" needs a better name...\n\nWill leave to followup",
+      "parentUuid": "5831e8b8_c9dff4b8",
+      "revId": "71874da4164427840f53c9527e0e064850beebe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
