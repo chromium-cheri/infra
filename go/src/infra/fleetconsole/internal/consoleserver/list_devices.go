@@ -7,6 +7,7 @@ package consoleserver
 import (
 	"context"
 	"encoding/base64"
+	"encoding/json"
 	"fmt"
 	"hash/fnv"
 	"strconv"
@@ -21,8 +22,10 @@ import (
 	"infra/fleetconsole/api/fleetconsolerpc"
 	"infra/fleetconsole/internal/consoleserver/filtering"
 	"infra/fleetconsole/internal/consoleserver/sorting"
+	"infra/fleetconsole/internal/database/queryutils"
 	"infra/fleetconsole/internal/devicemanagerclient"
 	"infra/fleetconsole/internal/internalproto"
+	"infra/fleetconsole/internal/utils"
 )
 
 const maxPageSize int = 50
@@ -93,21 +96,131 @@ func (frontend *FleetConsoleFrontend) ListDevices(ctx context.Context, req *flee
 	}, nil
 }
 
+// ListDevicesFromDB lists devices from DB. When everything with the db is ready it should replace the ListDevices.
+func (frontend *FleetConsoleFrontend) ListDevicesFromDB(ctx context.Context, req *fleetconsolerpc.ListDevicesRequest) (_ *fleetconsolerpc.ListDevicesResponse, err error) {
+	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
+
+	pageToken, err := pageTokenToDeviceID(ctx, req)
+	if err != nil {
+		logging.Errorf(ctx, "failed to extract page token: %s", err)
+		return nil, err
+	}
+
+	// Since we're using index-based pagination, we can assume the pageToken is equivalent to the offset
+	// TODO: Move this logic into pageTokenToDeviceID (later pageTokenToOffset) as it part of the pageToken parsing
+	var offset int
+	if pageToken == "" {
+		offset = 0
+	} else {
+		offset, err = strconv.Atoi(pageToken)
+		if err != nil {
+			return nil, utils.InvalidTokenError(fmt.Errorf("the page number should be an integer"))
+		}
+	}
+
+	pageSize := maxPageSize
+	if req.PageSize != 0 {
+		pageSize = min(int(req.PageSize), maxPageSize)
+	}
+
+	query, err := queryutils.BuildListDevicesQuery(offset, pageSize, req.Filter, req.OrderBy)
+	if err != nil {
+		logging.Errorf(ctx, "failed to construct the query: %s", err)
+		return nil, err
+	}
+
+	rows, err := frontend.dbConnection.QueryContext(ctx, query.Statement, query.Parameters...)
+	if err != nil {
+		logging.Errorf(ctx, "failed to read from the DB: %s", err)
+		return nil, fmt.Errorf("DB QueryContext: %w", err)
+	}
+	defer rows.Close()
+
+	var results []*fleetconsolerpc.Device
+	for rows.Next() {
+		var (
+			device      fleetconsolerpc.Device
+			host        string
+			portDB      string
+			deviceType  string
+			deviceState string
+			labelsJSON  []byte
+		)
+		err := rows.Scan(
+			&device.Id,
+			&device.DutId,
+			&host,
+			&portDB,
+			&deviceType,
+			&deviceState,
+			&labelsJSON,
+		)
+
+		if err != nil {
+			return nil, fmt.Errorf("ListDevices: %w", err)
+		}
+
+		port, err := strconv.Atoi(portDB)
+		if err != nil {
+			return nil, fmt.Errorf("invalid port value: %s", portDB)
+		}
+
+		device.Type = fleetconsolerpc.DeviceType(fleetconsolerpc.DeviceType_value[deviceType])
+		device.State = fleetconsolerpc.DeviceState(fleetconsolerpc.DeviceState_value[deviceState])
+		device.Address = &fleetconsolerpc.DeviceAddress{
+			Host: host,
+			Port: int32(port),
+		}
+		err = json.Unmarshal(labelsJSON, &device.DeviceSpec)
+		if err != nil {
+			return nil, fmt.Errorf("ListDevices: %w", err)
+		}
+
+		results = append(results, &device)
+	}
+
+	if err := rows.Close(); err != nil {
+		return nil, fmt.Errorf("ListDevices: %w", err)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("ListDevices: %w", err)
+	}
+
+	var nextPageToken string
+	// This is because we fetched one extra row to check for the next page
+	if len(results) > pageSize {
+		nextPageToken, err = deviceIDToPageToken(ctx, strconv.Itoa(offset+pageSize), req)
+		if err != nil {
+			logging.Errorf(ctx, "failed to encode next page token: %s", err)
+			return nil, err
+		}
+		results = results[0:pageSize] // Trim results to page size
+	}
+
+	return &fleetconsolerpc.ListDevicesResponse{
+		Devices:       results,
+		NextPageToken: nextPageToken,
+	}, nil
+}
+
+// TODO: after switching to limit-offset adjust the names of the following functions accordingly
+
 func pageTokenToDeviceID(ctx context.Context, req *fleetconsolerpc.ListDevicesRequest) (string, error) {
 	encodedProto, err := base64.RawURLEncoding.DecodeString(req.GetPageToken())
 	if err != nil {
-		return "", InvalidTokenError(err)
+		return "", utils.InvalidTokenError(err)
 	}
 
 	var tokenProto internalproto.ListDevicesPaginationToken
 	if err := proto.Unmarshal(encodedProto, &tokenProto); err != nil {
-		return "", InvalidTokenError(err)
+		return "", utils.InvalidTokenError(err)
 	}
 
 	// Only compare request hashes when a `deviceID` is provided.
 	deviceID := tokenProto.GetDeviceId()
 	if deviceID != "" && tokenProto.GetParamsHash() != hashListDevicesRequest(req) {
-		return "", InvalidTokenError(errors.New("request message fields do not match page deviceID"))
+		return "", utils.InvalidTokenError(errors.New("request message fields do not match page deviceID"))
 	}
 
 	return deviceID, nil
@@ -148,8 +261,4 @@ func hashListDevicesRequest(req *fleetconsolerpc.ListDevicesRequest) string {
 	// page_size and page_token are omitted
 	// as they are allowed to change between requests
 	return strconv.FormatUint(hash.Sum64(), 36)
-}
-
-func InvalidTokenError(err error) error {
-	return errors.Annotate(err, "invalid_page_token").Tag(grpcutil.InvalidArgumentTag).Err()
 }
