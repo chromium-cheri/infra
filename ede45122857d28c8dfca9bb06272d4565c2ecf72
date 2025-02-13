@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "328ae75d_66c553c3",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-13T16:16:38Z",
+      "side": 1,
+      "message": "Good point! It doesn\u0027t. It is now ))",
+      "parentUuid": "e2111a17_adf12e4b",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0d06340_40f28eeb",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-12T13:01:56Z",
       "side": 1,
       "message": "I would extract another function that queries the devices and returns an already mapped list of `fleetconsolerpc.Device`",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46599d9d_12ebadd9",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-13T16:16:38Z",
+      "side": 1,
+      "message": "Agree, done.",
+      "parentUuid": "c0d06340_40f28eeb",
       "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d8881b1_d1e9dbc1",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-13T16:16:38Z",
+      "side": 1,
+      "message": "Left them by mistake, thanks for pointing out!",
+      "parentUuid": "25cbb1c5_32b494f8",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e706a61_aebba97f",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-02-12T13:01:56Z",
       "side": 1,
       "message": "if we are doing such mappings it would be better to go with a separate DAO object and a mapping and keep the fleetconsolerpc.Device type as an immutable type. Also I think Pietro already created a DAO object for that",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5895445_6d3c60b1",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-13T16:16:38Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "6e706a61_aebba97f",
       "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +166,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "32ecd0c2_735d4c40",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-13T16:16:38Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "a7ca0d19_b9e4f566",
+      "range": {
+        "startLine": 189,
+        "startChar": 35,
+        "endLine": 189,
+        "endChar": 44
+      },
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "454904b6_31f7b20e",
         "filename": "go/src/infra/fleetconsole/internal/database/queryutils/devices.go",
         "patchSetId": 2
@@ -111,6 +207,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0802583c_79fdf4de",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-13T16:16:38Z",
+      "side": 1,
+      "message": "I think so. Actually I just wanted to have something which will hold info about the table. We can modify this over time and try to keep table related info here to prevent duplications, like treat it as a constant.",
+      "parentUuid": "454904b6_31f7b20e",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5f066272_acd07d55",
         "filename": "go/src/infra/fleetconsole/internal/database/queryutils/orderby_generator.go",
         "patchSetId": 2
@@ -122,6 +236,24 @@
       "writtenOn": "2025-02-12T13:01:56Z",
       "side": 1,
       "message": "good idea to add it!",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76bdbdf2_824cd21b",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/orderby_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-13T16:16:38Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "5f066272_acd07d55",
       "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -145,6 +277,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c98e4ec7_a4394982",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/orderby_generator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-13T16:16:38Z",
+      "side": 1,
+      "message": "I don\u0027t think so. One can just click on the id column to sort by id (like descending). I guess in that case as we will have a unique column, it would be better to ignore the uniqueFieldForDeterminism parameter.",
+      "parentUuid": "d2f5e367_d91c9867",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f56b4169_17427dd0",
         "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
         "patchSetId": 2
@@ -156,6 +306,24 @@
       "writtenOn": "2025-02-12T13:01:56Z",
       "side": 1,
       "message": "I think we would benefit from splitting this into 2 functions\n\n`WithSelectClause(selectClause string)`\n`WithSelectAllClause()`",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff3f82f_34e992b1",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-13T16:16:38Z",
+      "side": 1,
+      "message": "Agree.",
+      "parentUuid": "f56b4169_17427dd0",
       "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +345,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3330c4_b170f073",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-13T16:16:38Z",
+      "side": 1,
+      "message": "I was actually thinking that this can be used in case there is a need to `join` multiple tables. But as you mentioned it, now I am thinking that it is better to keep thinks simple and evolve the definition in case needed in the future.",
+      "parentUuid": "5e5c84b8_d272080e",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f70bbab_28d190e3",
@@ -190,6 +376,24 @@
       "writtenOn": "2025-02-12T13:01:56Z",
       "side": 1,
       "message": "as mentioned above, this is very hidden here. We would be better off passing a bigger pageSize from the calling function. If the caller is passing pageSize 20 he wouldn\u0027t expect it to return 21 items.\n\nAnother option would be to query `pageSize + 1` items here, but make sure we return only `pageSize` amount of items, with a boolean `hasNextPage`",
+      "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e13a218_f882265a",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-13T16:16:38Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "3f70bbab_28d190e3",
       "revId": "ede45122857d28c8dfca9bb06272d4565c2ecf72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
