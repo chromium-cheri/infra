@@ -22,6 +22,30 @@
       },
       "revId": "637bd77698d2e0984a3bde7a75b2363ef3021bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f029fd05_cb168057",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-13T06:37:14Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/build/siso/build/ninjabuild/step_def.go#181\n\nand\n\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/build/siso/build/ninjabuild/step_def.go#254",
+      "parentUuid": "f2b0e7a2_8591d99a",
+      "range": {
+        "startLine": 443,
+        "startChar": 15,
+        "endLine": 443,
+        "endChar": 41
+      },
+      "revId": "637bd77698d2e0984a3bde7a75b2363ef3021bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
