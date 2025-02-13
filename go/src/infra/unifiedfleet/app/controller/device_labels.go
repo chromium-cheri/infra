@@ -26,6 +26,7 @@ import (
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/util"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // CreateDeviceLabels creates a new DeviceLabel in datastore.
@@ -299,6 +300,7 @@ func getBrowserLabelsResponse(name, state, zone string) *ufspb.DeviceLabels {
 			"dut_state": {LabelValues: []string{state}},
 			"ufs_zone":  {LabelValues: []string{zone}},
 		},
+		Realm: ufsUtil.ToUFSRealm(zone),
 	}
 }
 
@@ -310,6 +312,11 @@ func GetSchedulingUnitLabels(ctx context.Context, su *ufspb.SchedulingUnit, lses
 	deviceLabels := convertSwarmingDimensionsToDeviceLabels(dims)
 	deviceLabels.Name = util.AddPrefix(util.SchedulingUnitCollection, su.GetName())
 	deviceLabels.ResourceType = ufspb.ResourceType_RESOURCE_TYPE_SCHEDULING_UNIT
+
+	if len(lses) > 0 {
+		deviceLabels.Realm = lses[0].Realm
+	}
+
 	return deviceLabels, nil
 }
 
@@ -356,6 +363,7 @@ func getChromeOSDeviceLabels(ctx context.Context, deviceData *ufspb.ChromeOSDevi
 	deviceLabels := convertSwarmingDimensionsToDeviceLabels(dims)
 	deviceLabels.Name = util.AddPrefix(util.MachineLSECollection, deviceData.GetLabConfig().GetName())
 	deviceLabels.ResourceType = ufspb.ResourceType_RESOURCE_TYPE_CHROMEOS_DEVICE
+	deviceLabels.Realm = deviceData.Machine.Realm
 	return deviceLabels
 }
 
@@ -381,6 +389,7 @@ func getAttachedDeviceLabels(ctx context.Context, deviceData *ufsAPI.AttachedDev
 	deviceLabels := convertSwarmingDimensionsToDeviceLabels(dims)
 	deviceLabels.Name = util.AddPrefix(util.MachineLSECollection, deviceData.GetLabConfig().GetName())
 	deviceLabels.ResourceType = ufspb.ResourceType_RESOURCE_TYPE_ATTACHED_DEVICE
+	deviceLabels.Realm = deviceData.Machine.Realm
 	return deviceLabels
 }
 

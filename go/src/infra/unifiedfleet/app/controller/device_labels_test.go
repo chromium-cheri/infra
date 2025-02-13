@@ -296,6 +296,7 @@ func TestGetMachineLSELabels(t *testing.T) {
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, resp.GetName(), should.Equal(util.AddPrefix(util.MachineLSECollection, lse1.GetName())))
 			assert.Loosely(t, resp.GetResourceType(), should.Equal(ufspb.ResourceType_RESOURCE_TYPE_BROWSER_DEVICE))
+			assert.Loosely(t, resp.GetRealm(), should.Equal(ufspb.ResourceType_RESOURCE_TYPE_BROWSER_DEVICE))
 			labels := resp.GetLabels()
 			assert.Loosely(t, labels, should.HaveLength(3))
 			assert.Loosely(t, labels["ufs_zone"], should.NotBeNil)
