@@ -89,6 +89,7 @@ func androidActions(actions map[string]*Action) {
 			RecoveryActions: []string{
 				"Cold reset by servo and wait for ping",
 				"Install Android OS by booting from servo USB-drive",
+				"Update FW and install Android OS from servo USB-drive",
 			},
 			RunControl: RunControl_ALWAYS_RUN,
 		},
@@ -146,7 +147,7 @@ func androidActions(actions map[string]*Action) {
 				"The install performs real install Android on the DUT.",
 			},
 			Conditions: []string{
-				"Execution not on Mobile Harness box",
+				"Do not run on Mobile Harness box",
 				"Is Android based by ADB or provision-info",
 			},
 			Dependencies: []string{
@@ -169,7 +170,6 @@ func androidActions(actions map[string]*Action) {
 				"The logic is copy from foil-provision",
 			},
 			Conditions: []string{
-				"Execution on Mobile Harness box",
 				"Is a Chromebook",
 				"Is servod running",
 				"Is Android based by ADB or provision-info",
@@ -204,7 +204,6 @@ func androidActions(actions map[string]*Action) {
 				"The logic is copy from foil-provision",
 			},
 			Conditions: []string{
-				"Execution on Mobile Harness box",
 				"Is a Chromebook",
 				"Is servod running",
 				"Is Android based by ADB or provision-info",
