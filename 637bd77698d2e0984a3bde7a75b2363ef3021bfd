@@ -116,6 +116,30 @@
       },
       "revId": "637bd77698d2e0984a3bde7a75b2363ef3021bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5cbcfba_bf3bbcfc",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-13T07:05:01Z",
+      "side": 1,
+      "message": "(Duplicated comment)",
+      "parentUuid": "6d805400_a3aed9df",
+      "range": {
+        "startLine": 555,
+        "startChar": 30,
+        "endLine": 555,
+        "endChar": 34
+      },
+      "revId": "637bd77698d2e0984a3bde7a75b2363ef3021bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
