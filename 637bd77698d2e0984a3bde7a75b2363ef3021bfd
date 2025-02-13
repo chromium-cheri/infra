@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b0e7a2_8591d99a",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-13T06:33:03Z",
+      "side": 1,
+      "message": "The ninja rule doens\u0027t have `envfile` binding. What that be fine?\n\n```\nrule cxx\n  command \u003d ninja -t msvc -e environment.x64 -- \"C:\\src\\dawn\\third_party\\depot_tools\\win_toolchain\\vs_files\\7393122652\\VC\\Tools\\MSVC\\14.39.33519\\bin\\Hostx64\\x64\\cl.exe\" /c ${in} /Fo${out} /nologo /showIncludes  description \u003d CXX ${out}\n  deps \u003d msvc\n```",
+      "range": {
+        "startLine": 443,
+        "startChar": 15,
+        "endLine": 443,
+        "endChar": 41
+      },
+      "revId": "637bd77698d2e0984a3bde7a75b2363ef3021bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
