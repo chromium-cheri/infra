@@ -1,0 +1,144 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d2d953_41c1c853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-13T19:42:42Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "7d4776616cf8adacd182ebd00634da8b8f73c4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46adf64c_84acf557",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-13T19:42:42Z",
+      "side": 1,
+      "message": "i think that need to be `!\u003d` as we need block empty and not labstation. i think we can also simplify it to `if os !\u003d \"OS_TYPE_LABSTATION\"`",
+      "range": {
+        "startLine": 408,
+        "startChar": 19,
+        "endLine": 408,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c2e603c6_603aa129",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 408,
+                "startChar": 0,
+                "endLine": 409,
+                "endChar": 0
+              },
+              "replacement": "\tif os !\u003d \"OS_TYPE_LABSTATION\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d4776616cf8adacd182ebd00634da8b8f73c4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9a3368_b21ca9ec",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-13T19:42:42Z",
+      "side": 1,
+      "message": "please make it a %q as it will show empty value as `\"\"`",
+      "range": {
+        "startLine": 409,
+        "startChar": 73,
+        "endLine": 409,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "41ba7b3a_c9014ad7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 409,
+                "startChar": 0,
+                "endLine": 410,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"This bot may not have an os dimensionos \u003d %q\", os).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d4776616cf8adacd182ebd00634da8b8f73c4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd0b153_fde4135e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-13T19:42:42Z",
+      "side": 1,
+      "message": "use %q, sorry missed in last review.",
+      "range": {
+        "startLine": 424,
+        "startChar": 73,
+        "endLine": 424,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0bc35960_9c4bec9f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 409,
+                "startChar": 0,
+                "endLine": 410,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"This bot may not have an os dimensionos \u003d %q\", os).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d4776616cf8adacd182ebd00634da8b8f73c4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
