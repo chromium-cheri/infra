@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1bbbb8_17413c18",
+        "filename": "go/src/infra/experimental/golangbuild/buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-02-13T20:12:36Z",
+      "side": 1,
+      "message": "I don\u0027t think it matters much, but if it ever does, we could consider only setting this env var on Unix-y systems and not OSes where it\u0027s not expected to be used (similarly to how GOBUILDEXIT is only set for windows hosts).",
+      "revId": "6bf4be2d3e96c61e4750b7281f081122d6cf8cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
