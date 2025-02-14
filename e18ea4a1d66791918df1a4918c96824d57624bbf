@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a2510f4_d8c854bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-02-14T18:15:59Z",
+      "side": 1,
+      "message": "LGTM + Don\u0027t forget to mark the rpc as deprecated",
+      "revId": "e18ea4a1d66791918df1a4918c96824d57624bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0f9e07_ff75a293",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-02-14T18:15:59Z",
+      "side": 1,
+      "message": "Add deprecated option",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 83
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "129dbe6a_54f159e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+              "range": {
+                "startLine": 281,
+                "startChar": 0,
+                "endLine": 282,
+                "endChar": 0
+              },
+              "replacement": "  rpc UpdateDutState(UpdateDutStateRequest) returns (models.chromeos.lab.DutState) {\n    option deprecated \u003d true;\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e18ea4a1d66791918df1a4918c96824d57624bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
