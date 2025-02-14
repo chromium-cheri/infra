@@ -12,6 +12,35 @@ Siso is a build tool that aims to significantly speed up Chromium's build.
 * It collects performance metrics for each action during a build and allows to
   analyze them using cloud trace/cloud profiler.
 
+## Key Differences from Ninja
+
+1.  **Remote execution capabilities:**
+
+    * **Ninja:** Primarily focuses on local build execution. Ninja supports mainly
+      c/cxx compiles by integrating with Reclient.
+    * **Siso:** Offers extensive support for various remote execution.
+      You can find Chromium's remote configurations [here](https://source.chromium.org/chromium/chromium/src/+/main:build/config/siso/).
+      The configurations are currently maintained by the Browser Build team.
+
+1.  **Handling of missing output files during restat:**
+
+    * **Ninja:** May silently ignore missing output files when performing a restat operation.
+    * **Siso:** Enforces stricter checks. If an output file is missing during a restat operation, Siso will fail the build, providing a clear indication of the issue.
+
+1.  **Handling of missing input files during scheduling:**
+
+    * **Ninja:** May silently ignore missing input files when scheduling build steps.
+    * **Siso:** Enforces strict input dependency checks. If an input file is missing when scheduling a build step, Siso will fail the build.
+
+1. **Targets from special syntax *target^***
+    * Requested in [crbug.com/396522989](https://crbug.com/396522989)
+    * **Ninja:** Specifies only the first target that contains the source file
+      with a specifal syntax [target^](https://ninja-build.org/manual.html#_running_ninja:~:text=a%20special%20syntax-,target%5E,-for%20specifying%20a).
+      For example, `foo.c^` will speicfy `foo.o`.
+    * **Siso:** Expands `target^` to all the targets that contains the source
+      file. For example, `foo.java^` will get expanded to all Java steps that
+      use files such as javac, errorprone, turbine etc.
+
 ## FAQ
 
 Please check [go/siso-faq](http://go/siso-faq).
