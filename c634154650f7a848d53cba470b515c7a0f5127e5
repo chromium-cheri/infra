@@ -16,6 +16,23 @@
       "message": "This was originially intended to fix sfo36-br but I standardized 22 and 24 with the changes.\n\nFailed 18 run on sfo here https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8722994410218395121/+/u/DHCP_config_test_for_sfo36-br_on_18.04/stdout",
       "revId": "c634154650f7a848d53cba470b515c7a0f5127e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be553f9d_c6dda33e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-02-14T20:13:45Z",
+      "side": 1,
+      "message": "This is required prior to updating the DHCP check recipe as that will correctly align sfo with 18.04 instead of it using 20.04 which it does now: https://ci.chromium.org/ui/p/infra-internal/builders/try/chrome-golo-dhcp/b8722929075967911249/infra",
+      "revId": "c634154650f7a848d53cba470b515c7a0f5127e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
