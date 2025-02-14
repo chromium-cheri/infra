@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a5bff58_88751894",
+        "filename": "go/src/infra/fleetconsole/internal/bigquery_client/bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-14T14:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4dfa95_e9020a06",
+      "revId": "7d2d1205289e41dbda2bfdf93bdc1d18b45af670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49e94464_acc024e5",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-02-14T10:20:57Z",
       "side": 1,
       "message": "I think it would be better to have a timeout here (as in case of the ping_db) to not wait forever in case of a failure (of course if it doesn\u0027t have it by default).",
+      "revId": "7d2d1205289e41dbda2bfdf93bdc1d18b45af670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b94aa9_3d6b1d66",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/ping_bq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-14T14:36:30Z",
+      "side": 1,
+      "message": "good point! added",
+      "parentUuid": "49e94464_acc024e5",
       "revId": "7d2d1205289e41dbda2bfdf93bdc1d18b45af670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
