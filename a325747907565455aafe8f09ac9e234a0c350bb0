@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e6226b7_4449d416",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-14T18:15:19Z",
+      "side": 1,
+      "message": "we can keep like that just wonder how often we will have cases when state just fixed by ops or others to avoid deploy or repair.",
+      "parentUuid": "9b1c1c76_6ffd863b",
+      "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9392a926_32b040d7",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
         "patchSetId": 2
@@ -283,6 +301,30 @@
       "side": 1,
       "message": "I don\u0027t know the before state, as I don\u0027t wanna add another RPC call to UFS...Updated this to \"Updated state of DUT \u003cname\u003e to \u003cstate\u003e\".",
       "parentUuid": "719dda89_608f8488",
+      "range": {
+        "startLine": 97,
+        "startChar": 13,
+        "endLine": 97,
+        "endChar": 47
+      },
+      "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c888cf8e_34c0f730",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-14T18:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "889c9db0_bc397ec6",
       "range": {
         "startLine": 97,
         "startChar": 13,
