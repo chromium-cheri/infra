@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "322a6a3f_f7a98d9c",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/ping_bq.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-02-14T18:36:15Z",
+      "side": 1,
+      "message": "I think these needs to be in separate import group.\n\n```\n\"cloud.google.com/go/bigquery\"\n\n\"go.chromium.org/luci/common/logging\"\n\n\"infra/fleetconsole/api/fleetconsolerpc\"\n\"infra/fleetconsole/internal/bigqueryclient\"\n```",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 45
+      },
+      "revId": "ab2f7398be4aee8f29a5a538128baa9faea3a48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
