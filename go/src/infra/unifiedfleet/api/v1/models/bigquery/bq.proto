@@ -149,3 +149,39 @@ message HwidDataRow {
 message DeviceConfigRow {
     models.chromeos.device.Config device_config = 1;
 }
+
+// Latest DUT Info Table Schema
+//
+// Next tag: 32
+message LatestDutInfoRow {
+	string update_timestamp = 1;
+	string serial_number = 3;
+	string hwid = 4;
+	string dut_name = 5;
+	string location_zone = 6;
+	string dut_state = 7;
+	string dut_state_reason = 8;
+	string board = 9;
+	string model = 10;
+	string phase = 11;
+	repeated string pool = 12;
+	string is_cbx = 13;
+	string has_servo = 14;
+	string servo_hostname = 15;
+	string servo_serial = 16;
+	string servo_port = 17;
+	string servo_usb_state = 18;
+	string servo_fw_channel = 19;
+	string servo_host_type = 20;
+	string servo_state = 21;
+	string rpm_hostname = 22;
+	string rpm_outlet = 23;
+	string switch_name = 24;
+	string switch_port = 25;
+	string storage_state = 26;
+	string rpm_state = 27;
+	string battery_state = 28;
+	string wifi_state = 29;
+	string bluetooth_state = 30;
+	string dolos_state = 31;
+}
