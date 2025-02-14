@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6064b1a_582ca866",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-02-14T00:21:14Z",
+      "side": 0,
+      "message": "Why is this removed?  This was added previously due to uncaught case where check failed but still return dut ready state.",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "e23e23bd96b1c1736ea52aa20774e4cb22c12580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
