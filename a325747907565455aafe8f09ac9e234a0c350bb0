@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bca1c14_9545a922",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-02-14T17:59:18Z",
+      "side": 1,
+      "message": "it has to be in a separate CL, as it\u0027s all other files\u0027 lint problem, not this newly-added file.",
+      "parentUuid": "16f538fc_13f6bedc",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cc6cae4_87f58ebc",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-02-14T17:41:15Z",
       "side": 1,
       "message": "did we create acls in the API before land this feature? to keep it available only for service and FIS.",
+      "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b1c1c76_6ffd863b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-02-14T17:59:18Z",
+      "side": 1,
+      "message": "I give up setting up this command\u0027s permission I think. Before I wanna use a different API to do that. But I think I will just wait for the field control as \"dutstate.Update\" only update the machinelse with field_mask.\n\nOr I don\u0027t use \"dutstate.Update\", but instead, call a separate API in UFS service and control the permission in the API server side.\n\nThoughts?",
+      "parentUuid": "8cc6cae4_87f58ebc",
       "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +151,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48a18e5_3c2d5fd1",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-02-14T17:59:18Z",
+      "side": 1,
+      "message": "ah I intend to add dut- for all variables, in case people get confused about name/state.",
+      "parentUuid": "9392a926_32b040d7",
+      "range": {
+        "startLine": 45,
+        "startChar": 33,
+        "endLine": 45,
+        "endChar": 37
+      },
+      "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c9755f1_87438e1d",
@@ -140,6 +206,24 @@
           ]
         }
       ],
+      "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e042d3e_3fce835b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-02-14T17:59:18Z",
+      "side": 1,
+      "message": "state is validated below: \"if dutstate.ConvertToUFSState(ufsState) \u003d\u003d ufsProto.State_STATE_UNSPECIFIED\". \n\nName is valudated in dutstate.Update already.",
+      "parentUuid": "9c9755f1_87438e1d",
       "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -181,6 +265,30 @@
           ]
         }
       ],
+      "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889c9db0_bc397ec6",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-02-14T17:59:18Z",
+      "side": 1,
+      "message": "I don\u0027t know the before state, as I don\u0027t wanna add another RPC call to UFS...Updated this to \"Updated state of DUT \u003cname\u003e to \u003cstate\u003e\".",
+      "parentUuid": "719dda89_608f8488",
+      "range": {
+        "startLine": 97,
+        "startChar": 13,
+        "endLine": 97,
+        "endChar": 47
+      },
       "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
