@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f96bf0_03ce5317",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-02-14T18:33:35Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "5731034f5a085536a48248df5883577acea22ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4290809_5b5286cb",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-02-14T18:33:35Z",
+      "side": 1,
+      "message": "Add valid dutstate",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 83
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "72d763dc_b69e47b7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "\t\tc.Flags.StringVar(\u0026c.dutState, \"dut-state\", \"\", \"dut state of the DUT to update. Valid states: \"+strings.Join(dutstate.ValidDUTStateStrings, \", \"))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5731034f5a085536a48248df5883577acea22ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
