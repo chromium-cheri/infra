@@ -42,21 +42,6 @@ func (fs *FleetServerImpl) UpdateDutState(ctx context.Context, req *ufsAPI.Updat
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	if err := controller.UpdateDutMeta(ctx, req.GetDutMeta()); err != nil {
-		logging.Errorf(ctx, "fail to update dut meta: %s", err.Error())
-		return nil, err
-	}
-
-	if err := controller.UpdateAssetMeta(ctx, req.GetDutMeta()); err != nil {
-		logging.Errorf(ctx, "fail to update asset meta: %s", err.Error())
-		return nil, err
-	}
-
-	if err := controller.UpdateLabMeta(ctx, req.GetLabMeta()); err != nil {
-		logging.Errorf(ctx, "fail to update lab meta: %s", err.Error())
-		return nil, err
-	}
-
 	res, err := controller.UpdateDutState(ctx, req.GetDutState())
 	if err != nil {
 		return nil, err

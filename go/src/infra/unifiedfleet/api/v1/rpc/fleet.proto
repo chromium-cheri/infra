@@ -279,6 +279,9 @@ service Fleet {
 
   // UpdateDutState updates the state config for a DUT
   // If the dut state doesn't exist before, it will create the dut state record.
+  //
+  // This is only used now by Clank bots. Please consult fleet-infra-sw team
+  // if you want to use this API.
   rpc UpdateDutState(UpdateDutStateRequest) returns (models.chromeos.lab.DutState);
 
   // UpdateDeviceRecoveryData updates the device configs for a DUT
@@ -1814,12 +1817,10 @@ message UpdateDutStateRequest {
   // The state record to update.
   models.chromeos.lab.DutState dut_state = 1 [(google.api.field_behavior) = REQUIRED];
 
-  // The list of fields to be updated.
-  google.protobuf.FieldMask update_mask = 2;
-
-  // Used for updating back essential configs from repair/deploy task.
-  models.DutMeta dut_meta = 3;
-  models.LabMeta lab_meta = 4;
+  // DeprecatedFields
+  google.protobuf.FieldMask update_mask = 2 [deprecated=true];
+  models.DutMeta dut_meta = 3 [deprecated=true];
+  models.LabMeta lab_meta = 4 [deprecated=true];
 }
 
 // Next ID: 4
