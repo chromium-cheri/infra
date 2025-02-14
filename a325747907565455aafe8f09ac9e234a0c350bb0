@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80994ecd_64a56920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-14T17:41:15Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f538fc_13f6bedc",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-14T17:41:15Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\n\nImport order is not sorted.\nRun `golangci-lint run --fix cmd/shivas/internal/ufs/subcmds/dut` to fix this.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc6cae4_87f58ebc",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-14T17:41:15Z",
+      "side": 1,
+      "message": "did we create acls in the API before land this feature? to keep it available only for service and FIS.",
+      "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9392a926_32b040d7",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-14T17:41:15Z",
+      "side": 1,
+      "message": "nits: i think we do not need `dut-` here as it is described in the tool name.",
+      "range": {
+        "startLine": 45,
+        "startChar": 33,
+        "endLine": 45,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "625946b2_39e8d2fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "shivas update dut-state -name\u003dhost1 -state\u003dneeds_repair\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "\t\tc.Flags.StringVar(\u0026c.dutName, \"name\", \"\", \"hostname of the DUT.\")\n\t\tc.Flags.StringVar(\u0026c.dutState, \"state\", \"\", \"dut state of the DUT to update\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c9755f1_87438e1d",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-14T17:41:15Z",
+      "side": 1,
+      "message": "please validate that state and name specified.",
+      "fixSuggestions": [
+        {
+          "fixId": "299ca81d_b57a9a6f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "\tif c.dutName \u003d\u003d \"\" {\n\t\treturn fmt.Errorf(\"dut-name is required\")\n\t}\n\tif c.dutState \u003d\u003d \"\" {\n\t\treturn fmt.Errorf(\"dut-state is required\")\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "719dda89_608f8488",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-14T17:41:15Z",
+      "side": 1,
+      "message": "nits: probably `updated state of DUT %q to %q.",
+      "range": {
+        "startLine": 97,
+        "startChar": 13,
+        "endLine": 97,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "50fe1033_877aa891",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "\tfmt.Printf(\"Successfully updated state of DUT %q to %q\\n\", c.dutName, ufsState)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a325747907565455aafe8f09ac9e234a0c350bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
