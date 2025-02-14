@@ -57,6 +57,30 @@
       ],
       "revId": "5731034f5a085536a48248df5883577acea22ec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d91758d_ad69d7ef",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut_state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-02-14T20:39:29Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e4290809_5b5286cb",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 83
+      },
+      "revId": "5731034f5a085536a48248df5883577acea22ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
