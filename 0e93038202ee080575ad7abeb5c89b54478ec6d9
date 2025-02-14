@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8fde473_2f3998b3",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-14T05:09:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d52bdb06_8ac79e6d",
+      "range": {
+        "startLine": 38,
+        "startChar": 33,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "0e93038202ee080575ad7abeb5c89b54478ec6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0b5b532_334b78e3",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1ed79e_42615fc0",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-14T05:09:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0b5b532_334b78e3",
+      "revId": "0e93038202ee080575ad7abeb5c89b54478ec6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09ac3cf8_8b0c6b12",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-02-14T04:19:09Z",
       "side": 1,
       "message": "phony_out (android extension): https://crrev.com/c/5837586\n\nconcurrent invocation in the same out dir\n- ninja allows (potentially race problem)\n- siso would wait for lock\n\nfailed to parse depfile.\n- ninja: ignore\n- siso: fail",
+      "revId": "0e93038202ee080575ad7abeb5c89b54478ec6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d36e2bb_da639482",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-14T05:09:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09ac3cf8_8b0c6b12",
       "revId": "0e93038202ee080575ad7abeb5c89b54478ec6d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
