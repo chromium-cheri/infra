@@ -16,6 +16,29 @@
       "message": "This change itself looks good to me. But we should document the difference between Siso and Ninja. http://b/337965997\n\nCan you add the bug number? I will follow it up.",
       "revId": "2c73b8a3c96b513138d1c6326af82d9654a1ee10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438873bd_2fc028cb",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-14T01:49:14Z",
+      "side": 1,
+      "message": "I\u0027m not comfortable leaving a chat URL as a reference :/ \nCan you file a bug and link it here?",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 58
+      },
+      "revId": "2c73b8a3c96b513138d1c6326af82d9654a1ee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
