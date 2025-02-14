@@ -132,7 +132,7 @@ func versionInterceptor(ctx context.Context, req interface{}, info *grpc.UnarySe
 		}
 		if major < SupportedClientMajorVersionNumber {
 			return nil, status.Errorf(codes.FailedPrecondition,
-				fmt.Sprintf("Unsupported client version. Please update your client version to v%d.X.X or above.", SupportedClientMajorVersionNumber))
+				"%s", fmt.Sprintf("Unsupported client version. Please update your client version to v%d.X.X or above.", SupportedClientMajorVersionNumber))
 		}
 	}
 
