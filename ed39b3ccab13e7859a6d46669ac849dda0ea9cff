@@ -34,6 +34,24 @@
       "parentUuid": "e53e1b02_6842b382",
       "revId": "ed39b3ccab13e7859a6d46669ac849dda0ea9cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990638e4_05dc1473",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-02-14T01:30:57Z",
+      "side": 1,
+      "message": "Here are the steps anyway:\n\n1. Upload dummy chrome-golo CL. I used https://chrome-internal-review.googlesource.com/c/chrome-golo/chrome-golo/+/8028672\n2. cd into the checkout that has this patch applied\n3. run `led get-builder infra-internal/try/chrome-golo-dhcp | led edit-gerrit-cl $URL_FROM_STEP_ONE | led edit-recipe-bundle | led launch`. eg: $URL_FROM_STEP_ONE \u003d\u003d `https://chrome-internal-review.googlesource.com/c/chrome-golo/chrome-golo/+/8028672/1` (needs to include patchset)",
+      "parentUuid": "973e23f2_2cca1c44",
+      "revId": "ed39b3ccab13e7859a6d46669ac849dda0ea9cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
