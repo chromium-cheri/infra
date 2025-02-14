@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a4dfa95_e9020a06",
+        "filename": "go/src/infra/fleetconsole/internal/bigquery_client/bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-14T10:20:57Z",
+      "side": 1,
+      "message": "As `golangci-lint` says )",
+      "fixSuggestions": [
+        {
+          "fixId": "b39282a0_ebdc36df",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/bigquery_client/bigquery.go",
+              "range": {
+                "startLine": 5,
+                "startChar": 0,
+                "endLine": 7,
+                "endChar": 0
+              },
+              "replacement": "// Package bigqueryclient contains utils to connect to Big Query\npackage bigqueryclient\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d2d1205289e41dbda2bfdf93bdc1d18b45af670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e94464_acc024e5",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/ping_bq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-14T10:20:57Z",
+      "side": 1,
+      "message": "I think it would be better to have a timeout here (as in case of the ping_db) to not wait forever in case of a failure (of course if it doesn\u0027t have it by default).",
+      "revId": "7d2d1205289e41dbda2bfdf93bdc1d18b45af670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
