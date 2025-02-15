@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6886941f_4c012e46",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/frontend.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-15T00:55:10Z",
+      "side": 1,
+      "message": "I think we do not need fmt.sprintf here",
+      "fixSuggestions": [
+        {
+          "fixId": "2e118e59_814f4f9d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/frontend.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/frontend.go",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Unsupported client version. Please update your client version to v%d.X.X or above.\", SupportedClientMajorVersionNumber)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "255b0d66e68cede2e6c05f258d225d70dac70688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44cdd86e_feb2b56b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-15T00:55:10Z",
+      "side": 1,
+      "message": "Nits: It can create a lot of noice",
+      "fixSuggestions": [
+        {
+          "fixId": "74e65012_55d2dbde",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 409,
+                "startChar": 0,
+                "endLine": 410,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "255b0d66e68cede2e6c05f258d225d70dac70688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
