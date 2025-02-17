@@ -34,6 +34,24 @@
       "parentUuid": "a0cfe29c_affcafb9",
       "revId": "9341b984d1bfbb17e88c85873d31000e49d6adb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662023df_61b8e558",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/sorting/sorting_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-17T13:59:48Z",
+      "side": 0,
+      "message": "sure, just wanted to make sure that we tested everything that we can test",
+      "parentUuid": "b07edfc8_96f7fe57",
+      "revId": "9341b984d1bfbb17e88c85873d31000e49d6adb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
