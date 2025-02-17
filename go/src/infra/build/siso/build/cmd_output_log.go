@@ -117,7 +117,9 @@ func (c *cmdOutputLog) Msg(width int, console, verboseFailure bool) string {
 		fmt.Fprintf(&sb, "err: %v\n", c.err)
 	}
 	const cmdlineTooLong = "  ...(too long)"
-	if verboseFailure || width < len(cmdlineTooLong)-1 {
+	if c.result == cmdOutputResultSUCCESS {
+		// don't print command line for success step
+	} else if verboseFailure || width < len(cmdlineTooLong)-1 {
 		fmt.Fprintf(&sb, "%s\n", c.cmdline)
 	} else {
 		cmdline := c.cmdline

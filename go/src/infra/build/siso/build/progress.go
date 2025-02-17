@@ -319,6 +319,8 @@ func (p *progress) step(ctx context.Context, b *Builder, step *Step, s string) {
 				// 2 more lines, so outputResult won't
 				// be overwritten by next progress report.
 				lines = append(lines, outputResult+"\n", "", "")
+				// start from current lines
+				lines[0] = "\n" + lines[0]
 			} else {
 				lines = append(lines, outputResult+"\n")
 			}
