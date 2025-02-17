@@ -100,6 +100,10 @@ func (t *TermUI) PrintLines(msgs ...string) {
 	} else {
 		// Clear the last N lines, where N is len(msgs).
 		for i := 0; i < len(msgs)-1; i++ {
+			if msgs[i][0] == '\n' {
+				msgs[i] = msgs[i][1:]
+				break
+			}
 			fmt.Fprintf(&buf, "\r\033[K\033[A")
 		}
 		fmt.Fprintf(&buf, "\r\033[K")
