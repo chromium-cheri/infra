@@ -70,6 +70,24 @@
       "parentUuid": "430bdd13_3f379184",
       "revId": "2496bcab7f0c79b0b9c6ed2745583e86e1ab5a76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c72fdfa5_8f3826d8",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-17T14:25:57Z",
+      "side": 1,
+      "message": "IIUC fleet-console-access is for everyone that wants to use Fleet Console.\n\nMaybe this one might be good: https://chrome-infra-auth.appspot.com/auth/groups/fleet-console-admins\n\nMaybe let\u0027s create a separate bug for that and continue a discussion there?",
+      "parentUuid": "8500975b_42da7d4f",
+      "revId": "2496bcab7f0c79b0b9c6ed2745583e86e1ab5a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
