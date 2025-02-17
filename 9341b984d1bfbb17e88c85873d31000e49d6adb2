@@ -16,6 +16,24 @@
       "message": "are all these scenarios covered by some new tests?",
       "revId": "9341b984d1bfbb17e88c85873d31000e49d6adb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b07edfc8_96f7fe57",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/sorting/sorting_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-17T13:26:19Z",
+      "side": 0,
+      "message": "Creating the sql statement, yes. But getting the data based on that, no. I guess we still need to figure out how it is better to have tests with the db. But I guess this can be considered as a separate Bug and needs a bit of research maybe (e.g. I remember there was a discussion about having postgres in the cipd package).",
+      "parentUuid": "a0cfe29c_affcafb9",
+      "revId": "9341b984d1bfbb17e88c85873d31000e49d6adb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
