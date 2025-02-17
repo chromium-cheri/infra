@@ -34,6 +34,24 @@
       "parentUuid": "cfa8380e_b803840c",
       "revId": "2496bcab7f0c79b0b9c6ed2745583e86e1ab5a76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430bdd13_3f379184",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-17T13:58:26Z",
+      "side": 1,
+      "message": "I agree, let\u0027s either remove it the next CL or change the ACLs to only us",
+      "parentUuid": "406d3a54_bfdb22ab",
+      "revId": "2496bcab7f0c79b0b9c6ed2745583e86e1ab5a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
