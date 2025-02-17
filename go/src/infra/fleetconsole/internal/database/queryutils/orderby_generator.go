@@ -6,6 +6,7 @@ package queryutils
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 
 	"go.chromium.org/luci/common/data/aip132"
@@ -21,6 +22,11 @@ import (
 // The returned order clause is safe against SQL injection; only
 // strings appearing from Table appear in the output.
 func (q *QueryBuilder) WithOrderByClause(order, uniqueFieldForDeterminism string) (*QueryBuilder, error) {
+	// As aip132 parser allows doesn't alloy "-" in the identifiers
+	// we need to add quotation marks for the dynamic labels as they can have it
+	re := regexp.MustCompile(`labels\.([^\s]+)`)
+	order = re.ReplaceAllString(order, "labels.`$1`")
+
 	orderby, err := aip132.ParseOrderBy(order)
 	if err != nil {
 		return q, err
