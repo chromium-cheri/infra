@@ -46,6 +46,30 @@
       },
       "revId": "4457e7ef3d5d216b623a91341a0130978d6a0478",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43664976_4f22f825",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-17T16:04:40Z",
+      "side": 1,
+      "message": "Are you sure? I tried adding it and running `go generate` and it all seems to work, we are also importing `empty.proto` from the same place.\nI dont really know much about the package but it seems better than manually handling the encoding.",
+      "parentUuid": "82651db5_10a24c5a",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 0
+      },
+      "revId": "4457e7ef3d5d216b623a91341a0130978d6a0478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
