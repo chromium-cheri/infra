@@ -109,7 +109,7 @@ func (c *cmdOutputLog) Msg(width int, console, verboseFailure bool) string {
 	case cmdOutputResultFAILED:
 		fmt.Fprint(&sb, ui.SGR(ui.Red, result))
 	case cmdOutputResultSUCCESS:
-		fmt.Fprint(&sb, ui.SGR(ui.Green, result))
+		// don't print success result
 	default:
 		fmt.Fprint(&sb, result)
 	}
@@ -117,7 +117,9 @@ func (c *cmdOutputLog) Msg(width int, console, verboseFailure bool) string {
 		fmt.Fprintf(&sb, "err: %v\n", c.err)
 	}
 	const cmdlineTooLong = "  ...(too long)"
-	if verboseFailure || width < len(cmdlineTooLong)-1 {
+	if c.result == cmdOutputResultSUCCESS {
+		// don't print command line for success step
+	} else if verboseFailure || width < len(cmdlineTooLong)-1 {
 		fmt.Fprintf(&sb, "%s\n", c.cmdline)
 	} else {
 		cmdline := c.cmdline

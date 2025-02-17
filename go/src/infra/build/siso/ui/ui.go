@@ -83,6 +83,7 @@ func writeLinesMaxWidth(buf *bytes.Buffer, msgs []string, width int) {
 		if i > 0 {
 			fmt.Fprintln(buf)
 		}
+		msg = strings.TrimSuffix(msg, "\n")
 		fmt.Fprint(buf, msg)
 	}
 }
