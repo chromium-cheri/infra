@@ -118,6 +118,30 @@
       },
       "revId": "4457e7ef3d5d216b623a91341a0130978d6a0478",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "173b22f9_7895bc15",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-17T16:08:06Z",
+      "side": 1,
+      "message": "right, this works for me too, but here we need the `Date` type, which causes errors on import",
+      "parentUuid": "3baa0674_b40392e5",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 0
+      },
+      "revId": "4457e7ef3d5d216b623a91341a0130978d6a0478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
