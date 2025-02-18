@@ -142,6 +142,30 @@
       },
       "revId": "4457e7ef3d5d216b623a91341a0130978d6a0478",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "614e10a8_253a6138",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-18T14:56:17Z",
+      "side": 1,
+      "message": "done with a custom type as discussed with the team",
+      "parentUuid": "173b22f9_7895bc15",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 0
+      },
+      "revId": "4457e7ef3d5d216b623a91341a0130978d6a0478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
