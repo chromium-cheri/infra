@@ -679,7 +679,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	})
 
 	if c.reopt.IsValid() {
-		ui.Default.PrintLines(fmt.Sprintf("reapi instance: %s\n", c.reopt.Instance))
+		fmt.Printf("reapi instance: %s\n", c.reopt.Instance)
 	}
 	ds, err := c.initDataSource(ctx, credential)
 	if err != nil {
