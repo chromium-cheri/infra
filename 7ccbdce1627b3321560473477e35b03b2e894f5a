@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcfea28a_f360d53d",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/common_types.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-18T17:26:05Z",
+      "side": 1,
+      "message": "Nit: 2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b3ee8929_f1b4bbec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/api/fleetconsolerpc/common_types.proto",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright 2025 The Chromium Authors\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7ccbdce1627b3321560473477e35b03b2e894f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
