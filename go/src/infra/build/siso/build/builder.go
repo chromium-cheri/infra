@@ -62,7 +62,7 @@ const (
 )
 
 // chromium recipe module expects this string.
-const ninjaNoWorkToDo = "ninja: no work to do.\n"
+const ninjaNoWorkToDo = "ninja: no work to do.\n\n"
 
 // OutputLocalFunc is a function to determine the file should be downloaded or not.
 type OutputLocalFunc func(context.Context, string) bool
