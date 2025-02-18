@@ -40,6 +40,41 @@
       ],
       "revId": "7ccbdce1627b3321560473477e35b03b2e894f5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "241af172_d44e4a82",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-18T17:30:02Z",
+      "side": 1,
+      "message": "To follow AIP, I think we should add a resource name field to this proto: https://google.aip.dev/122\n\nThis can be in addition to the rr_id field for convenience.",
+      "fixSuggestions": [
+        {
+          "fixId": "10c8f07c_ded124f0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+              "range": {
+                "startLine": 229,
+                "startChar": 0,
+                "endLine": 235,
+                "endChar": 0
+              },
+              "replacement": "  // The resource name of the resource request.\n  // Format: resourceRequests/{rr_id}\n  string name \u003d 1;\n\n  // The ID of the resource request.\n  string rr_id \u003d 2;\n\n  // The details of the resource request.\n  string resource_details \u003d 3;\n\n  // The procurement end date of the resource request.\n  DateOnly procurement_end_date \u003d 4;\n\n  // The build end date of the resource request.\n  DateOnly build_end_date \u003d 5;\n\n  // The QA end date of the resource request.\n  DateOnly qa_end_date \u003d 6;\n\n  // The config end date of the resource request.\n  DateOnly config_end_date \u003d 7;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7ccbdce1627b3321560473477e35b03b2e894f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
