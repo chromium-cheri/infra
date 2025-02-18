@@ -16,6 +16,23 @@
       "message": "Unsure if this will \"just work\"",
       "revId": "c7c94cac960713f63f3c09ad2d6bd626bc1380bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd998ec_5f8c5325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-18T23:08:48Z",
+      "side": 1,
+      "message": "infra-experimental is a separate LUCI Project. I think the config should be added there instead: https://chromium.googlesource.com/infra/experimental/+/HEAD/infra/config",
+      "revId": "c7c94cac960713f63f3c09ad2d6bd626bc1380bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
