@@ -264,7 +264,7 @@ type TestJobMessage struct {
 	JobInfo []*KeyValuesMessage `json:"jobInfo,omitempty"`
 	// PluginData: Key values message.
 	PluginData  []*KeyValuesMessage `json:"plugin_data,omitempty"`
-	Priority    int64               `json:"priority,omitempty,string"`
+	Priority    int64               `json:"priority,omitempty"`
 	ResultLinks []string            `json:"resultLinks,omitempty"`
 	// Possible values:
 	//   "ANDROIDX_FTL"
