@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9805b605_3d19e765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-19T01:37:29Z",
+      "side": 1,
+      "message": "They need to land atomically. go.chromium.org/infra/... doesn\u0027t exist yet, the builder doesn\u0027t know what to build.\n\nIf you really want to move this into a separate CL, add a hack to build.py to temporary replace \"go.chromium.org/infra/\" with \"infra/\" and then remove this hack in the same CL that actually renames the package.",
+      "revId": "256ff4439a126a30d2184ddd648dd9e4e54507a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
