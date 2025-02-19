@@ -57,6 +57,30 @@
       ],
       "revId": "56dc045b5ef3ae5442066416a154af1fb80c1ed8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "475881be_a7422d4c",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/atp_switcher_proto.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-02-19T21:51:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2400c8ac_2c46652f",
+      "range": {
+        "startLine": 267,
+        "startChar": 49,
+        "endLine": 267,
+        "endChar": 58
+      },
+      "revId": "56dc045b5ef3ae5442066416a154af1fb80c1ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
