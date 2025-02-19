@@ -50,6 +50,30 @@
       ],
       "revId": "0aa94a37d8f558b5db9c96f073ee282e40900bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f53dd1df_8fc165cb",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/bigquery/bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-02-19T22:08:45Z",
+      "side": 1,
+      "message": "ah?! I forget how I get this list though: b/380312458#comment4, definitely I run some commands to get this array and it doesn\u0027t include hive/os_type/.. for me. Double checking.",
+      "parentUuid": "e079409d_d55f78bb",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 28
+      },
+      "revId": "0aa94a37d8f558b5db9c96f073ee282e40900bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
