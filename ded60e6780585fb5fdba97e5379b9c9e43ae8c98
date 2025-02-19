@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1207de7e_6d4e4a71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-02-19T00:15:34Z",
+      "side": 1,
+      "message": "LGTM w/ some naming nits.",
+      "revId": "ded60e6780585fb5fdba97e5379b9c9e43ae8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1fab817_05a025da",
+        "filename": "go/src/infra/unifiedfleet/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-02-19T00:15:34Z",
+      "side": 1,
+      "message": "cronTabTriggered or cronTabTriggerCounter?",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7cd78d1f_00811b0a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/cron/cron.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\tcronTabTriggered \u003d metric.NewCounter(\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/cron/cron.go",
+              "range": {
+                "startLine": 218,
+                "startChar": 0,
+                "endLine": 219,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcronTabTriggered.Add(ctx, 1, cronTab.Name)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ded60e6780585fb5fdba97e5379b9c9e43ae8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfabba45_3e67e7e0",
+        "filename": "go/src/infra/unifiedfleet/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-02-19T00:15:34Z",
+      "side": 1,
+      "message": "nit: I guess \"name\" or \"job_name\" should be better?",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "61bf23aa_bce30f7d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/cron/cron.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\t\tfield.String(\"name\"),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ded60e6780585fb5fdba97e5379b9c9e43ae8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
