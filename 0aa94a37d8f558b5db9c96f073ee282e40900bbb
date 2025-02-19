@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e079409d_d55f78bb",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/bigquery/bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-02-19T21:39:32Z",
+      "side": 1,
+      "message": "How these fields are decided? I see some existing latest_dut_info fields are missing from here, e.g. os_type, os_version, hive.",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "52602a86_8f79ea49",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/bigquery/bq.proto",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "// Next tag: 33\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/bigquery/bq.proto",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 187,
+                "endChar": 0
+              },
+              "replacement": "    string os_type \u003d 32;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0aa94a37d8f558b5db9c96f073ee282e40900bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
