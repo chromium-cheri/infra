@@ -33,6 +33,24 @@
       "message": "infra-experimental is a separate LUCI Project. I think the config should be added there instead: https://chromium.googlesource.com/infra/experimental/+/HEAD/infra/config",
       "revId": "c7c94cac960713f63f3c09ad2d6bd626bc1380bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dca92de_922ea68c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-02-19T01:15:07Z",
+      "side": 1,
+      "message": "Lol whoops, I didn\u0027t even bother checking if it was its own luci-config project. Will reupload there.",
+      "parentUuid": "9bd998ec_5f8c5325",
+      "revId": "c7c94cac960713f63f3c09ad2d6bd626bc1380bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
