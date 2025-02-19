@@ -42,7 +42,7 @@ func dmClient(ctx context.Context, host string, authFlags authcli.Flags) (testap
 //
 // We always authenticate, even to  local server. However, we use the HTTP as the transport protocol
 // if (and only if) we are talking to a local client.
-func consoleClient(ctx context.Context, host string, authFlags authcli.Flags, useHTTP bool) (fleetconsolerpc.FleetConsoleClient, error) {
+func consoleClient(ctx context.Context, host string, authFlags authcli.Flags, useHTTP bool, timeout time.Duration) (fleetconsolerpc.FleetConsoleClient, error) {
 	httpClient, err := authenticatedClient(ctx, host, authFlags)
 	if err != nil {
 		return nil, errors.Annotate(err, "ping").Err()
@@ -52,7 +52,7 @@ func consoleClient(ctx context.Context, host string, authFlags authcli.Flags, us
 		Host: host,
 		Options: &prpc.Options{
 			Insecure:      useHTTP,
-			PerRPCTimeout: 30 * time.Second,
+			PerRPCTimeout: timeout,
 		},
 	}
 	consoleClient := fleetconsolerpc.NewFleetConsoleClient(prpcClient)

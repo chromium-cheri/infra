@@ -6,7 +6,14 @@
 package ufsclient
 
 import (
+	"context"
+
+	"google.golang.org/grpc/metadata"
+
+	ufsmodel "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+	ufspb "infra/unifiedfleet/api/v1/rpc"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 const (
@@ -20,3 +27,31 @@ const (
 
 // Client is a client for UFS.
 type Client = ufsAPI.FleetClient
+
+func SetUfsNameSpace(ctx context.Context, nameSpace string) context.Context {
+	md := metadata.Pairs(ufsUtil.Namespace, ufsUtil.OSNamespace)
+	return metadata.NewOutgoingContext(ctx, md)
+}
+
+func GetAllUfsDevices(ctx context.Context, ufsClient Client) ([]*ufsmodel.DeviceLabels, error) {
+	var devices []*ufsmodel.DeviceLabels
+	nextPageToken := ""
+	ctx = SetUfsNameSpace(ctx, ufsUtil.OSNamespace)
+	for {
+		res, err := ufsClient.ListDeviceLabels(ctx, &ufspb.ListDeviceLabelsRequest{
+			PageToken: nextPageToken,
+		})
+		if err != nil {
+			return nil, err
+		}
+
+		devices = append(devices, res.Labels...)
+
+		nextPageToken = res.GetNextPageToken()
+		if nextPageToken == "" {
+			break
+		}
+	}
+
+	return devices, nil
+}
