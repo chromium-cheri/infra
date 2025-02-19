@@ -39,6 +39,30 @@
       },
       "revId": "439816f7c4108705501d6d5b316ec47afe9c482a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2a89c2_0a07d5a1",
+        "filename": "go/src/infra/device_manager/internal/jobs/lease_expiration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-02-19T19:06:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "840f1e03_461f11f1",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 100
+      },
+      "revId": "439816f7c4108705501d6d5b316ec47afe9c482a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
