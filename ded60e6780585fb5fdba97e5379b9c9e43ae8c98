@@ -69,6 +69,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ef351e_03cb01d2",
+        "filename": "go/src/infra/unifiedfleet/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-02-19T00:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1fab817_05a025da",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "ded60e6780585fb5fdba97e5379b9c9e43ae8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfabba45_3e67e7e0",
@@ -106,6 +130,30 @@
           ]
         }
       ],
+      "revId": "ded60e6780585fb5fdba97e5379b9c9e43ae8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47be00ca_8926cc4e",
+        "filename": "go/src/infra/unifiedfleet/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-02-19T00:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfabba45_3e67e7e0",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 24
+      },
       "revId": "ded60e6780585fb5fdba97e5379b9c9e43ae8c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
