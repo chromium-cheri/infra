@@ -154,10 +154,31 @@ func assertReleaseProcessMatchesExec(ctx context.Context, info *execs.ExecInfo) 
 	return nil
 }
 
+// Temporary function to prevent chameleond updates on btpeers, should be removed when image based release become stable
+func assertIgnoreFilePresented(ctx context.Context, info *execs.ExecInfo) error {
+	sshRunner := btpeer.NewSshRunner(info.GetAccess(), info.GetActiveResource())
+	pathToFile := "~/ignore_btpeer_update"
+	notExistMsg := "Not exist"
+	// run a sequence of commands, if file exist output will be empty, otherwise
+	// message will be shown in output
+	execCmd := fmt.Sprintf("test -f %s || echo \"%s\"", pathToFile, notExistMsg)
+	out, err := sshRunner.Run(ctx, 30*time.Second, execCmd)
+	if err != nil {
+		return errors.Annotate(err, "assert ignore file presented: failed to verify if file exist or not").Err()
+	}
+
+	if out != notExistMsg {
+		return errors.Reason("Ignore file exist on btpeer").Err()
+	}
+
+	return nil
+}
+
 func init() {
 	execs.Register("btpeer_state_broken", setStateBrokenExec)
 	execs.Register("btpeer_state_working", setStateWorkingExec)
 	execs.Register("btpeer_reboot", rebootExec)
 	execs.Register("btpeer_assert_uptime_is_less_than_duration", assertUptimeIsLessThanDurationExec)
 	execs.Register("btpeer_assert_release_process_matches", assertReleaseProcessMatchesExec)
+	execs.Register("btpeer_assert_ingore_file_presented", assertIgnoreFilePresented)
 }
