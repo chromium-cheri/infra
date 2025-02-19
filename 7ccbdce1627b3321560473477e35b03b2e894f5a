@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e41021c9_58502d57",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/common_types.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-19T11:56:04Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "dcfea28a_f360d53d",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "7ccbdce1627b3321560473477e35b03b2e894f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "241af172_d44e4a82",
@@ -73,6 +97,24 @@
           ]
         }
       ],
+      "revId": "7ccbdce1627b3321560473477e35b03b2e894f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c481e1_d7f30cee",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-19T11:56:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "241af172_d44e4a82",
       "revId": "7ccbdce1627b3321560473477e35b03b2e894f5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
