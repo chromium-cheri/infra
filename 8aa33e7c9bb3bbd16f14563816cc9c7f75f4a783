@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac2b031f_6c83727b",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_resource_requests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-19T14:48:04Z",
+      "side": 1,
+      "message": "Nit: unnecessary renaming, its alreay called utils",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "abf73ea9_cdaf54ac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/list_resource_requests.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": "\t\"infra/fleetconsole/internal/utils\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8aa33e7c9bb3bbd16f14563816cc9c7f75f4a783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
