@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c271b1c_b288f500",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-02-19T16:56:57Z",
+      "side": 1,
+      "message": "nit: `present` rather than `presented`",
+      "range": {
+        "startLine": 100,
+        "startChar": 41,
+        "endLine": 100,
+        "endChar": 50
+      },
+      "revId": "9846d1d0259a78e25ac432525d5dcaab36777263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815cc1a4_36bd2cd0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-02-19T16:56:57Z",
+      "side": 1,
+      "message": "Wonder if there is a more global location for this that doesn\u0027t depend on the ssh user?\n\nMaybe under `/etc/chromiumos/`?",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "88325827_5e43817e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "\tpathToFile :\u003d \"/etc/chromiumos/ignore_btpeer_update\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9846d1d0259a78e25ac432525d5dcaab36777263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
