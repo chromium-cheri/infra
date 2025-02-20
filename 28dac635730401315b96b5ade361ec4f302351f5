@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faecb580_0a09855d",
+        "filename": "go/src/infra/tools/backuptogs/backuptogs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-20T21:33:02Z",
+      "side": 1,
+      "message": "I will check later. I\u0027ll just land the change now.",
+      "parentUuid": "5a624137_a087fbb1",
+      "revId": "28dac635730401315b96b5ade361ec4f302351f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d1c908e_797260e8",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-20T21:10:01Z",
       "side": 1,
       "message": "What was the intent of this code originally?\n\nAre we supposed to wait until the context is over to begin offloading stuff?\n\nIf so that requires a comment.\n\nThe relationship between the context deadline and the work that we are supposed to do is unclear.",
+      "revId": "28dac635730401315b96b5ade361ec4f302351f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7ade2d3_54a72822",
+        "filename": "go/src/infra/tools/backuptogs/backuptogs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-20T21:33:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4d1c908e_797260e8",
       "revId": "28dac635730401315b96b5ade361ec4f302351f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
