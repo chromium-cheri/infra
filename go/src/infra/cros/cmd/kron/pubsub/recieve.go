@@ -13,7 +13,7 @@ import (
 
 	"cloud.google.com/go/pubsub"
 
-	"go.chromium.org/infra/cros/cmd/kron/common"
+	"infra/cros/cmd/kron/common"
 )
 
 const (

@@ -45,7 +45,7 @@ import (
 	"io"
 	"strings"
 
-	"go.chromium.org/infra/cros/servo/errors/stack"
+	"infra/cros/servo/errors/stack"
 )
 
 // E is the error implementation used by this package.

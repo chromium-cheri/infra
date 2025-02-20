@@ -11,8 +11,8 @@ import (
 	"os"
 	"os/signal"
 
-	"go.chromium.org/infra/cros/cmd/btpeer_manager/cmd"
-	"go.chromium.org/infra/cros/cmd/btpeer_manager/log"
+	"infra/cros/cmd/btpeer_manager/cmd"
+	"infra/cros/cmd/btpeer_manager/log"
 )
 
 func main() {

@@ -13,7 +13,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/tools/migrator/internal/migratorpb"
+	"infra/tools/migrator/internal/migratorpb"
 )
 
 // ProjectDir is an absolute path to a migrator project directory.

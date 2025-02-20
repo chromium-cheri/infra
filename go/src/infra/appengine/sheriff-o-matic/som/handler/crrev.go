@@ -10,7 +10,7 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 
-	"go.chromium.org/infra/appengine/sheriff-o-matic/som/client"
+	"infra/appengine/sheriff-o-matic/som/client"
 )
 
 // getOAuthClient returns a client capable of making HTTP requests authenticated

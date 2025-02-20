@@ -10,7 +10,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
-	"go.chromium.org/infra/cmd/crosfleet/internal/common"
+	"infra/cmd/crosfleet/internal/common"
 )
 
 var testSplitKeyValData = []struct {

@@ -23,7 +23,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
 
-	"go.chromium.org/infra/cros/cmd/ctpv2/data"
+	"infra/cros/cmd/ctpv2/data"
 )
 
 const dataset = "analytics"

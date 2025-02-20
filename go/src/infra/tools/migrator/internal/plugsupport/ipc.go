@@ -14,7 +14,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
-	"go.chromium.org/infra/tools/migrator"
+	"infra/tools/migrator"
 )
 
 // Command is passed to the plugin subprocess in a JSON-serialized form.

@@ -7,7 +7,7 @@ package api
 import (
 	"os"
 
-	"go.chromium.org/infra/cros/cmd/lucifer/internal/logdog"
+	"infra/cros/cmd/lucifer/internal/logdog"
 )
 
 func ExampleClient_step_tracking() {

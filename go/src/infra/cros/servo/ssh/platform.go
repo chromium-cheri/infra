@@ -7,7 +7,7 @@ package ssh
 import (
 	"fmt"
 
-	"go.chromium.org/infra/cros/servo/shutil"
+	"infra/cros/servo/shutil"
 )
 
 // Platform defines platform-specific behaviours for SSH connections.

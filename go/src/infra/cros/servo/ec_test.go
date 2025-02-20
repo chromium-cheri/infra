@@ -7,7 +7,7 @@ package servo
 import (
 	"testing"
 
-	"go.chromium.org/infra/cros/servo/errors"
+	"infra/cros/servo/errors"
 )
 
 func TestErrorChecking(t *testing.T) {

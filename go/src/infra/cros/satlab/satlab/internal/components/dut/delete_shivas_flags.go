@@ -9,7 +9,7 @@ import (
 
 	"go.chromium.org/luci/auth/client/authcli"
 
-	"go.chromium.org/infra/cros/satlab/common/site"
+	"infra/cros/satlab/common/site"
 )
 
 // ShivasDeleteDUT holds the delete DUT flags inherited from shivas.

@@ -18,7 +18,7 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/tools/dirmd/cli/updater"
+	"infra/tools/dirmd/cli/updater"
 )
 
 var bqTableRe = regexp.MustCompile(`^([^.]+)\.([^.]+)\.([^.]+)$`)

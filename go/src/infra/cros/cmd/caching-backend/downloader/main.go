@@ -51,7 +51,7 @@ import (
 	"google.golang.org/api/googleapi"
 	"google.golang.org/api/option"
 
-	"go.chromium.org/infra/libs/otil"
+	"infra/libs/otil"
 )
 
 var (

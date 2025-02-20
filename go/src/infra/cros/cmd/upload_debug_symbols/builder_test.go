@@ -25,7 +25,7 @@ import (
 	"strings"
 	"testing"
 
-	"go.chromium.org/infra/cros/internal/gs"
+	"infra/cros/internal/gs"
 )
 
 type mockClient struct {

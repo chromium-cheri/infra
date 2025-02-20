@@ -15,7 +15,7 @@ import (
 
 	"go.chromium.org/luci/common/cli"
 
-	"go.chromium.org/infra/build/siso/toolsupport/ninjautil"
+	"infra/build/siso/toolsupport/ninjautil"
 )
 
 const commandsUsage = `list all commands required to rebuild given targets

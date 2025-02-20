@@ -17,7 +17,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/internal/git"
+	"infra/cros/internal/git"
 )
 
 // VersionComponent is an individual component of a version.

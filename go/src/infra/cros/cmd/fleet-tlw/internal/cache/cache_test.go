@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	ufsmodels "go.chromium.org/infra/unifiedfleet/api/v1/models"
+	ufsmodels "infra/unifiedfleet/api/v1/models"
 )
 
 type mockEnv struct {

@@ -19,7 +19,7 @@ import (
 	"os"
 	"os/signal"
 
-	"go.chromium.org/infra/chromeperf/pinpoint/server"
+	"infra/chromeperf/pinpoint/server"
 )
 
 func main() {

@@ -11,7 +11,7 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 
-	"go.chromium.org/infra/appengine/depot_tools_metrics/schema"
+	"infra/appengine/depot_tools_metrics/schema"
 )
 
 func TestExtractsMetrics(t *testing.T) {

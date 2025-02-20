@@ -8,7 +8,7 @@ package testmetrics
 
 import (
 	"context"
-	"go.chromium.org/infra/appengine/chrome-test-health/api"
+	"infra/appengine/chrome-test-health/api"
 	"os"
 	"path/filepath"
 	"strings"

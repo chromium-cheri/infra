@@ -13,10 +13,10 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.chromium.org/infra/build/siso/o11y/clog"
-	"go.chromium.org/infra/build/siso/o11y/trace"
-	"go.chromium.org/infra/build/siso/reapi"
-	"go.chromium.org/infra/build/siso/reapi/retry"
+	"infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/trace"
+	"infra/build/siso/reapi"
+	"infra/build/siso/reapi/retry"
 )
 
 func (b *Builder) execRemote(ctx context.Context, step *Step) error {

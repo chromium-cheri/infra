@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/infra/build/siso/hashfs"
+	"infra/build/siso/hashfs"
 )
 
 func TestFilesystemUpdate(t *testing.T) {

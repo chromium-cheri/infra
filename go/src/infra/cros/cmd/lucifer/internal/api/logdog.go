@@ -7,7 +7,7 @@ package api
 import (
 	"fmt"
 
-	"go.chromium.org/infra/cros/cmd/lucifer/internal/logdog"
+	"infra/cros/cmd/lucifer/internal/logdog"
 )
 
 // Logger returns the root LogDog logger.

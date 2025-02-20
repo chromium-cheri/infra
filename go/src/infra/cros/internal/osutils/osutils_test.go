@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"go.chromium.org/infra/cros/internal/assert"
+	"infra/cros/internal/assert"
 )
 
 func TestFindInPathParents(t *testing.T) {

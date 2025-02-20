@@ -9,7 +9,7 @@ import (
 
 	"github.com/maruel/subcommands"
 
-	"go.chromium.org/infra/libs/skylab/common/heuristics"
+	"infra/libs/skylab/common/heuristics"
 )
 
 // TestValidateGetVlanArgs tests how we parse and validate arguments to `shivas get vlan`.

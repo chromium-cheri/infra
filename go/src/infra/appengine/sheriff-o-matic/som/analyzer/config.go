@@ -7,7 +7,7 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 
-	"go.chromium.org/infra/appengine/sheriff-o-matic/som/client"
+	"infra/appengine/sheriff-o-matic/som/client"
 )
 
 const configURL = "https://chromium.googlesource.com/infra/infra/+/HEAD/go/src/infra/appengine/sheriff-o-matic/config/config.json?format=text"

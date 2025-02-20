@@ -18,7 +18,7 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
 
-	"go.chromium.org/infra/tools/cloudtail/internal"
+	"infra/tools/cloudtail/internal"
 )
 
 // See corresponding fields of TailerOptions.

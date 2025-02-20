@@ -9,7 +9,7 @@ import (
 
 	"google.golang.org/grpc/metadata"
 
-	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // SetupContext sets up context with namespace

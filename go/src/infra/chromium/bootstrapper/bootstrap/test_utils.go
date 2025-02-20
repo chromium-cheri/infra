@@ -11,7 +11,7 @@ import (
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/luciexe/exe"
 
-	"go.chromium.org/infra/chromium/util"
+	"infra/chromium/util"
 )
 
 func jsonToStruct(json string) *structpb.Struct {

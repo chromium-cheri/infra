@@ -7,7 +7,7 @@ package engine
 import (
 	"context"
 
-	"go.chromium.org/infra/cros/recovery/logger/metrics"
+	"infra/cros/recovery/logger/metrics"
 )
 
 // FakeMetrics implementation that stores all actions.

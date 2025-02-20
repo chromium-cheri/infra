@@ -17,7 +17,7 @@ import (
 
 	"go.chromium.org/luci/common/cli"
 
-	"go.chromium.org/infra/build/siso/toolsupport/ninjautil"
+	"infra/build/siso/toolsupport/ninjautil"
 )
 
 const targetsUsage = `list targets by their rule or depth in the DAG

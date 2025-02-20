@@ -5,7 +5,7 @@
 package commands
 
 import (
-	"go.chromium.org/infra/cros/cmd/common_lib/interfaces"
+	"infra/cros/cmd/common_lib/interfaces"
 )
 
 // TestServiceStartCmd represents test service start cmd.

@@ -22,7 +22,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"go.chromium.org/infra/cros/servo/errors"
+	"infra/cros/servo/errors"
 )
 
 const (

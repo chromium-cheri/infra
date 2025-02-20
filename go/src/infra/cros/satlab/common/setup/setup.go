@@ -21,8 +21,8 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"google.golang.org/api/option"
 
-	"go.chromium.org/infra/cros/satlab/common/site"
-	"go.chromium.org/infra/cros/satlab/common/utils/misc"
+	"infra/cros/satlab/common/site"
+	"infra/cros/satlab/common/utils/misc"
 )
 
 type Setup struct {

@@ -23,8 +23,8 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/anypb"
 
-	"go.chromium.org/infra/build/kajiya/actioncache"
-	"go.chromium.org/infra/build/kajiya/blobstore"
+	"infra/build/kajiya/actioncache"
+	"infra/build/kajiya/blobstore"
 )
 
 // Service implements the REAPI Execution service.

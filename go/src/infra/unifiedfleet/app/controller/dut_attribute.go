@@ -9,7 +9,7 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 
-	"go.chromium.org/infra/unifiedfleet/app/model/configuration"
+	"infra/unifiedfleet/app/model/configuration"
 )
 
 // GetDutAttribute returns DutAttribute for the given DutAttribute ID from datastore.

@@ -16,7 +16,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 
-	"go.chromium.org/infra/chromium/bootstrapper/clients/gob"
+	"infra/chromium/bootstrapper/clients/gob"
 )
 
 // Client provides the gitiles-oriented operations required for bootstrapping.

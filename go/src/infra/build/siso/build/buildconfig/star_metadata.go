@@ -10,7 +10,7 @@ import (
 
 	"go.starlark.net/starlark"
 
-	"go.chromium.org/infra/build/siso/build/metadata"
+	"infra/build/siso/build/metadata"
 )
 
 type starMDReceiver struct {

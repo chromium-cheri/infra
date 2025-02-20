@@ -7,7 +7,7 @@ platforms:
   - windows-amd64
   - windows-arm64
 go_packages:
-  - go.chromium.org/infra/cros/satlab/satlabrpcserver
+  - infra/cros/satlab/satlabrpcserver
 root: ../../go/bin
 data:
   - file: satlabrpcserver${exe_suffix}

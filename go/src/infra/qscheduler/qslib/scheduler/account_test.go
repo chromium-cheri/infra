@@ -19,7 +19,7 @@ import (
 
 	"github.com/kylelemons/godebug/pretty"
 
-	"go.chromium.org/infra/qscheduler/qslib/protos"
+	"infra/qscheduler/qslib/protos"
 )
 
 // TestBestPriority tests that BestPriorityFor behaves correctly.

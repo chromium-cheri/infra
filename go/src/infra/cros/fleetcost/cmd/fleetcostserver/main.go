@@ -10,7 +10,7 @@ import (
 
 	"go.chromium.org/luci/server"
 
-	"go.chromium.org/infra/cros/fleetcost/cmd/fleetcostserver/serverlib"
+	"infra/cros/fleetcost/cmd/fleetcostserver/serverlib"
 )
 
 // main starts the fleet cost server.

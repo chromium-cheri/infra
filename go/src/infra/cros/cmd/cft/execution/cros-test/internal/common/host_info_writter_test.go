@@ -11,7 +11,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
-	"go.chromium.org/infra/cros/cmd/cft/execution/cros-test/internal/device"
+	"infra/cros/cmd/cft/execution/cros-test/internal/device"
 )
 
 func TestGenHostInfoStore(t *testing.T) {

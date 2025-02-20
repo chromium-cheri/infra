@@ -7,7 +7,7 @@ package inputs
 import (
 	"fmt"
 
-	"go.chromium.org/infra/experimental/crderiveinputs/inputpb"
+	"infra/experimental/crderiveinputs/inputpb"
 )
 
 func Unresolved(requested string) *inputpb.ResolvableString {

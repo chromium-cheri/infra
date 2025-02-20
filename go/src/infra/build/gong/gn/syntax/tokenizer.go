@@ -5,7 +5,7 @@
 package syntax
 
 import (
-	"go.chromium.org/infra/build/gong/gn/fs"
+	"infra/build/gong/gn/fs"
 )
 
 // whitespaceTransform is option for tokenization whitespace handling.

@@ -13,7 +13,7 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 
-	"go.chromium.org/infra/rts/filegraph"
+	"infra/rts/filegraph"
 )
 
 var cmdQuery = &subcommands.Command{

@@ -18,7 +18,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/infra/build/siso/reapi/digest"
+	"infra/build/siso/reapi/digest"
 )
 
 func TestSet(t *testing.T) {

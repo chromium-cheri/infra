@@ -13,7 +13,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.chromium.org/infra/libs/vmlab/api"
+	"infra/libs/vmlab/api"
 )
 
 type mockImageApi struct {

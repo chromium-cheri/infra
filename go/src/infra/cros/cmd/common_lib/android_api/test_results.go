@@ -7,7 +7,7 @@ package androidapi
 import (
 	"context"
 
-	atp "go.chromium.org/infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
+	atp "infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
 )
 
 // TestResultService handles API calls related to testResults.

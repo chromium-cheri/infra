@@ -7,7 +7,7 @@ package execs
 import (
 	"time"
 
-	"go.chromium.org/infra/cros/recovery/logger/metrics"
+	"infra/cros/recovery/logger/metrics"
 )
 
 // AddObservation adds observation to the metric assigned to the current exec.

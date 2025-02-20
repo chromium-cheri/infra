@@ -15,7 +15,7 @@ import (
 	"go.starlark.net/starlark"
 	"go.starlark.net/starlarkstruct"
 
-	"go.chromium.org/infra/build/siso/build"
+	"infra/build/siso/build"
 )
 
 // starFS returns fs module.
