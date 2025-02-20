@@ -938,6 +938,7 @@ SPECS.update({
                 'mac-x64-py3.11',
                 'mac-arm64-py3.8',
                 'mac-arm64-py3.11',
+                'windows-x64-py3.11',
             ],
             pyversions=['py3'],
         ),
