@@ -67,7 +67,7 @@ func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient
 	return devices, nil
 }
 
-func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*devicesdb.DeviceDAO) {
+func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*devicesdb.DeviceDAO) error {
 	q := `INSERT INTO "Devices" (
 			id,
 			dut_id,
@@ -95,8 +95,11 @@ func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*devicesdb
 			args...)
 		if err != nil {
 			logging.Warningf(ctx, "Failed to write device %v\n", err)
+			return err
 		}
 	}
+
+	return nil
 }
 
 // Returns a string in the shape of "($1, $2, $3), ($4, $5, $6)"
