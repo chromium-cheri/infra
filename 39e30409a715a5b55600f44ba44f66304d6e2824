@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f228ba_b16f9d38",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-02-20T04:50:28Z",
+      "side": 1,
+      "message": "acquires?",
+      "range": {
+        "startLine": 264,
+        "startChar": 25,
+        "endLine": 264,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "01d4e1e9_8a99aaf4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/progress.go",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": "\t\t// fastLocal step also acquires localSema,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "39e30409a715a5b55600f44ba44f66304d6e2824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
