@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ddfe618_0e945be3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-20T21:27:08Z",
+      "side": 1,
+      "message": "lgtm - the previous code made no sense (it would be equivalent to just dropping the whole select).",
+      "revId": "a2ac5df09db17cb94f5ffad02bbcd329e6750344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
