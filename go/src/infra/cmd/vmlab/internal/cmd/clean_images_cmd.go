@@ -14,8 +14,8 @@ import (
 
 	"github.com/maruel/subcommands"
 
-	"go.chromium.org/infra/libs/vmlab"
-	"go.chromium.org/infra/libs/vmlab/api"
+	"infra/libs/vmlab"
+	"infra/libs/vmlab/api"
 )
 
 var CleanImagesCmd = &subcommands.Command{

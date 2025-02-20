@@ -4,7 +4,7 @@
 package platform
 
 import (
-	"go.chromium.org/infra/cros/satlab/common/utils/executor"
+	"infra/cros/satlab/common/utils/executor"
 )
 
 type Chromeos struct {

@@ -18,7 +18,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/internal/log"
+	"infra/cros/recovery/internal/log"
 )
 
 // Map of human-readable states to AMT power states.

@@ -5,7 +5,7 @@ import (
 
 	"google.golang.org/grpc"
 
-	"go.chromium.org/infra/monorail"
+	"infra/monorail"
 )
 
 // NewClient creates as client based on a server implementation.

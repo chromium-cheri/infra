@@ -10,7 +10,7 @@ import (
 
 	"go.chromium.org/luci/auth"
 
-	"go.chromium.org/infra/cros/karte/client"
+	"infra/cros/karte/client"
 )
 
 // Flags are the flags shared by most Karte commands.

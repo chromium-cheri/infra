@@ -15,8 +15,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 
-	"go.chromium.org/infra/chromium/bootstrapper/clients/gerrit"
-	"go.chromium.org/infra/chromium/util"
+	"infra/chromium/bootstrapper/clients/gerrit"
+	"infra/chromium/util"
 )
 
 // Patchset is the fake data for a patchset of a change.

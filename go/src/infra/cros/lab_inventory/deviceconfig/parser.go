@@ -17,7 +17,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	luciproto "go.chromium.org/luci/common/proto"
 
-	"go.chromium.org/infra/libs/git"
+	"infra/libs/git"
 )
 
 type gitilesInfo struct {

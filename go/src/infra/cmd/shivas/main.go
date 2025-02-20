@@ -11,7 +11,7 @@ import (
 
 	"github.com/maruel/subcommands"
 
-	"go.chromium.org/infra/cmd/shivas/clilib"
+	"infra/cmd/shivas/clilib"
 )
 
 func main() {

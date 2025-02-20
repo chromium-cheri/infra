@@ -8,7 +8,7 @@ import (
 	"context"
 	"regexp"
 
-	"go.chromium.org/infra/cros/servo/errors"
+	"infra/cros/servo/errors"
 )
 
 // ClearServoAccumulators clears underlying accumulators given the controls.

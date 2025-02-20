@@ -15,8 +15,8 @@ import (
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 
-	"go.chromium.org/infra/chromium/bootstrapper/clients/cas"
-	"go.chromium.org/infra/chromium/bootstrapper/clients/cipd"
+	"infra/chromium/bootstrapper/clients/cas"
+	"infra/chromium/bootstrapper/clients/cipd"
 )
 
 // ID values for referring to the packages to be downloaded during bootstrapping

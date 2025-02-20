@@ -7,7 +7,7 @@ package config
 import (
 	"context"
 
-	tricium "go.chromium.org/infra/tricium/api/v1"
+	tricium "infra/tricium/api/v1"
 )
 
 // ProviderAPI supplies Tricium service and project configs.

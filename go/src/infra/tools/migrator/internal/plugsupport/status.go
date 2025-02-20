@@ -9,7 +9,7 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 
-	"go.chromium.org/infra/tools/migrator"
+	"infra/tools/migrator"
 )
 
 // ExecuteStatusCheck implements "status" subcommand.

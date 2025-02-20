@@ -8,7 +8,7 @@ import (
 	"os"
 	"os/signal"
 
-	"go.chromium.org/infra/chromeperf/pinpoint/fakelegacy"
+	"infra/chromeperf/pinpoint/fakelegacy"
 )
 
 var (

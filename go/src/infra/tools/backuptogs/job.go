@@ -10,7 +10,7 @@ import (
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
 
-	"go.chromium.org/infra/tools/backuptogs/filetree"
+	"infra/tools/backuptogs/filetree"
 )
 
 var (

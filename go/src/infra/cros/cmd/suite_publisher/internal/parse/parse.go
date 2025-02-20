@@ -12,7 +12,7 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 
-	"go.chromium.org/infra/cros/cmd/suite_publisher/internal/suite"
+	"infra/cros/cmd/suite_publisher/internal/suite"
 )
 
 // ReadSuitesAndSuiteSets reads the proto files and returns a map of

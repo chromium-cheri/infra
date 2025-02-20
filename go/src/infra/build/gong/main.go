@@ -16,9 +16,9 @@ import (
 
 	"go.chromium.org/luci/common/cli"
 
-	"go.chromium.org/infra/build/gong/subcmd/clean"
-	"go.chromium.org/infra/build/gong/subcmd/format"
-	"go.chromium.org/infra/build/gong/subcmd/help"
+	"infra/build/gong/subcmd/clean"
+	"infra/build/gong/subcmd/format"
+	"infra/build/gong/subcmd/help"
 )
 
 func getApplication() *cli.Application {

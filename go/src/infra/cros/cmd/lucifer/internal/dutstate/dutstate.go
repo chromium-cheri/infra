@@ -9,7 +9,7 @@ import (
 	"log"
 	"path/filepath"
 
-	"go.chromium.org/infra/cros/cmd/lucifer/internal/event"
+	"infra/cros/cmd/lucifer/internal/event"
 )
 
 const dutStateFilename = "dut_state.repair"

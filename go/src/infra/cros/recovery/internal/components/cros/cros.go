@@ -12,11 +12,11 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/internal/components"
-	"go.chromium.org/infra/cros/recovery/internal/components/cros/power"
-	"go.chromium.org/infra/cros/recovery/internal/components/servo"
-	"go.chromium.org/infra/cros/recovery/internal/log"
-	"go.chromium.org/infra/cros/recovery/tlw"
+	"infra/cros/recovery/internal/components"
+	"infra/cros/recovery/internal/components/cros/power"
+	"infra/cros/recovery/internal/components/servo"
+	"infra/cros/recovery/internal/log"
+	"infra/cros/recovery/tlw"
 )
 
 const (

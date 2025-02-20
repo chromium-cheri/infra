@@ -22,7 +22,7 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 
-	"go.chromium.org/infra/cros/internal/env"
+	"infra/cros/internal/env"
 )
 
 const (

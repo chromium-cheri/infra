@@ -9,7 +9,7 @@ import (
 	"errors"
 	"strings"
 
-	"go.chromium.org/infra/build/gong/gn/syntax"
+	"infra/build/gong/gn/syntax"
 )
 
 // FormatError formats provided GN syntax error for printing.

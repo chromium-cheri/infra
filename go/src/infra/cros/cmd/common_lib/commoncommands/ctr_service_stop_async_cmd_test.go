@@ -12,10 +12,10 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"go.chromium.org/infra/cros/cmd/common_lib/commoncommands"
-	"go.chromium.org/infra/cros/cmd/common_lib/commonexecutors"
-	"go.chromium.org/infra/cros/cmd/common_lib/tools/crostoolrunner"
-	"go.chromium.org/infra/cros/cmd/cros_test_runner/data"
+	"infra/cros/cmd/common_lib/commoncommands"
+	"infra/cros/cmd/common_lib/commonexecutors"
+	"infra/cros/cmd/common_lib/tools/crostoolrunner"
+	"infra/cros/cmd/cros_test_runner/data"
 )
 
 func TestCtrServiceStopCmd_NoDeps(t *testing.T) {

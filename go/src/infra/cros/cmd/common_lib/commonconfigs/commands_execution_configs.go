@@ -17,9 +17,9 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
 
-	"go.chromium.org/infra/cros/cmd/common_lib/analytics"
-	"go.chromium.org/infra/cros/cmd/common_lib/interfaces"
-	"go.chromium.org/infra/cros/cmd/ctpv2/data"
+	"infra/cros/cmd/common_lib/analytics"
+	"infra/cros/cmd/common_lib/interfaces"
+	"infra/cros/cmd/ctpv2/data"
 )
 
 // CommandExecutorPairedConfig represents command and executor pair

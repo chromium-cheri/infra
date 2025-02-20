@@ -15,7 +15,7 @@ import (
 	log "github.com/golang/glog"
 	"google.golang.org/api/option"
 
-	"go.chromium.org/infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/clog"
 )
 
 // Options is options for trace exporter.

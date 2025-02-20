@@ -8,7 +8,7 @@ import (
 	"context"
 	"os"
 
-	"go.chromium.org/infra/cros/cmd/cft/execution/cros-test/cli"
+	"infra/cros/cmd/cft/execution/cros-test/cli"
 )
 
 func main() {

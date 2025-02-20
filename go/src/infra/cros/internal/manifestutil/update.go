@@ -15,7 +15,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/internal/repo"
+	"infra/cros/internal/repo"
 )
 
 const (

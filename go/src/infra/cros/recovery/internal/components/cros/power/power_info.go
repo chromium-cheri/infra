@@ -12,7 +12,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/internal/components"
+	"infra/cros/recovery/internal/components"
 )
 
 // TODO(b/223055228): This has been taken from the package

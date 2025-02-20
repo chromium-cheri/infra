@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"go.chromium.org/infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/clog"
 )
 
 // File name of ninja log.

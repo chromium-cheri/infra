@@ -9,7 +9,7 @@ import (
 	"net"
 	"strconv"
 
-	"go.chromium.org/infra/cros/servo/errors"
+	"infra/cros/servo/errors"
 )
 
 func parseIPAddressAndPort(s string) (net.IP, int, error) {

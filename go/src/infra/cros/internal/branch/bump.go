@@ -10,8 +10,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	mv "go.chromium.org/infra/cros/internal/chromeosversion"
-	"go.chromium.org/infra/cros/internal/git"
+	mv "infra/cros/internal/chromeosversion"
+	"infra/cros/internal/git"
 )
 
 func (c *Client) bumpVersionIfNeeded(

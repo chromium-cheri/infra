@@ -18,7 +18,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"go.chromium.org/infra/cros/cmd/result_flow/internal/message"
+	"infra/cros/cmd/result_flow/internal/message"
 )
 
 type received struct {

@@ -5,7 +5,7 @@
 package devicesdb
 
 import (
-	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
+	"infra/fleetconsole/internal/database/queryutils"
 )
 
 var (

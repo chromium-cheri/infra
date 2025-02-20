@@ -7,7 +7,7 @@ package servod
 import (
 	"testing"
 
-	"go.chromium.org/infra/cros/recovery/tlw"
+	"infra/cros/recovery/tlw"
 )
 
 // Test cases for TestDUTPlans

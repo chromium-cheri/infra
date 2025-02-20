@@ -14,9 +14,9 @@ import (
 
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
 
-	"go.chromium.org/infra/build/siso/build"
-	"go.chromium.org/infra/build/siso/hashfs"
-	"go.chromium.org/infra/build/siso/reapi/reapitest"
+	"infra/build/siso/build"
+	"infra/build/siso/hashfs"
+	"infra/build/siso/reapi/reapitest"
 )
 
 func TestBuild_Depfile_OutputLocalMinimum(t *testing.T) {

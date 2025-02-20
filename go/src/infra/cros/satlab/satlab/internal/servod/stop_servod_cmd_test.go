@@ -9,7 +9,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
-	"go.chromium.org/infra/cros/satlab/common/services/ufs"
+	"infra/cros/satlab/common/services/ufs"
 )
 
 // TestStopServodCmd tests that given a command + docker/ufs client behavior we get expected end conditions

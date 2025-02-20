@@ -14,7 +14,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	. "go.chromium.org/infra/chromium/util"
+	. "infra/chromium/util"
 )
 
 func TestMultierror(t *testing.T) {

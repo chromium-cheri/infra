@@ -7,7 +7,7 @@ package shutil_test
 import (
 	"testing"
 
-	"go.chromium.org/infra/cros/servo/shutil"
+	"infra/cros/servo/shutil"
 )
 
 func TestEscape(t *testing.T) {

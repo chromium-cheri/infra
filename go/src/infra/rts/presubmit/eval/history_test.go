@@ -16,7 +16,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	evalpb "go.chromium.org/infra/rts/presubmit/eval/proto"
+	evalpb "infra/rts/presubmit/eval/proto"
 )
 
 func TestReadDurationData(t *testing.T) {

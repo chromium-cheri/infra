@@ -11,8 +11,8 @@ import (
 
 	"go.chromium.org/luci/common/cli"
 
-	"go.chromium.org/infra/cros/satlab/common/site"
-	"go.chromium.org/infra/cros/satlab/satlab/internal/components/dut"
+	"infra/cros/satlab/common/site"
+	"infra/cros/satlab/satlab/internal/components/dut"
 )
 
 // UpdateBase is the type for the placeholder command.

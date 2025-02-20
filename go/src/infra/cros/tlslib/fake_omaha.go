@@ -22,7 +22,7 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 
-	"go.chromium.org/infra/cros/tlslib/internal/nebraska"
+	"infra/cros/tlslib/internal/nebraska"
 )
 
 // CreateFakeOmaha implements TLS CreateFakeOmaha API.

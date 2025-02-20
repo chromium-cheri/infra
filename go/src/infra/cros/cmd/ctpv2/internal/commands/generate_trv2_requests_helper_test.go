@@ -10,7 +10,7 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 
-	. "go.chromium.org/infra/cros/cmd/ctpv2/internal/commands"
+	. "infra/cros/cmd/ctpv2/internal/commands"
 )
 
 func TestSchedulingMatch(t *testing.T) {

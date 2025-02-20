@@ -10,7 +10,7 @@ import (
 	"regexp"
 	"time"
 
-	"go.chromium.org/infra/cros/cmd/cros-tool-runner/internal/docker"
+	"infra/cros/cmd/cros-tool-runner/internal/docker"
 )
 
 const (

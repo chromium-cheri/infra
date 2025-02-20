@@ -8,9 +8,9 @@ import (
 	"context"
 	"fmt"
 
-	"go.chromium.org/infra/build/siso/execute"
-	"go.chromium.org/infra/build/siso/o11y/clog"
-	"go.chromium.org/infra/build/siso/toolsupport/makeutil"
+	"infra/build/siso/execute"
+	"infra/build/siso/o11y/clog"
+	"infra/build/siso/toolsupport/makeutil"
 )
 
 type depsDepfile struct{}

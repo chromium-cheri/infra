@@ -13,7 +13,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"go.chromium.org/infra/rts/filegraph"
+	"infra/rts/filegraph"
 )
 
 func TestGraph(t *testing.T) {

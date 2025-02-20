@@ -7,7 +7,7 @@ package tree
 import (
 	"fmt"
 
-	"go.chromium.org/infra/cros/recovery/config"
+	"infra/cros/recovery/config"
 )
 
 // Configuration provides the plans to be used by the recovery engine.

@@ -19,8 +19,8 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/cmd/cros-tool-runner/internal/common"
-	"go.chromium.org/infra/cros/cmd/cros-tool-runner/internal/preprocess"
+	"infra/cros/cmd/cros-tool-runner/internal/common"
+	"infra/cros/cmd/cros-tool-runner/internal/preprocess"
 )
 
 type preProcessCmd struct {

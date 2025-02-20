@@ -11,7 +11,7 @@ import (
 	"runtime"
 	"testing"
 
-	"go.chromium.org/infra/build/siso/hashfs/osfs"
+	"infra/build/siso/hashfs/osfs"
 )
 
 func TestDirectoryLookup_Symlink(t *testing.T) {

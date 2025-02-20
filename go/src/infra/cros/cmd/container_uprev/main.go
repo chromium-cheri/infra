@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"os"
 
-	"go.chromium.org/infra/cros/cmd/container_uprev/cli"
+	"infra/cros/cmd/container_uprev/cli"
 )
 
 func main() {

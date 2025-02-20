@@ -13,7 +13,7 @@ import (
 	"strings"
 	"sync"
 
-	"go.chromium.org/infra/build/siso/scandeps"
+	"infra/build/siso/scandeps"
 )
 
 var (

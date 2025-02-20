@@ -18,7 +18,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/environ"
 
-	"go.chromium.org/infra/cmd/gaedeploy/gcloud"
+	"infra/cmd/gaedeploy/gcloud"
 )
 
 var cmdYaml = &subcommands.Command{

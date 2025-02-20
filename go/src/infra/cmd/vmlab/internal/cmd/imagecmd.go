@@ -12,8 +12,8 @@ import (
 	"github.com/maruel/subcommands"
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"go.chromium.org/infra/libs/vmlab"
-	"go.chromium.org/infra/libs/vmlab/api"
+	"infra/libs/vmlab"
+	"infra/libs/vmlab/api"
 )
 
 var ImageCmd = &subcommands.Command{

@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"go.chromium.org/infra/cros/internal/assert"
-	"go.chromium.org/infra/cros/internal/cmd"
-	"go.chromium.org/infra/cros/internal/gerrit"
-	bb "go.chromium.org/infra/cros/lib/buildbucket"
+	"infra/cros/internal/assert"
+	"infra/cros/internal/cmd"
+	"infra/cros/internal/gerrit"
+	bb "infra/cros/lib/buildbucket"
 )
 
 // TestGetReleaseOrchestratorName tests getReleaseOrchestratorName.

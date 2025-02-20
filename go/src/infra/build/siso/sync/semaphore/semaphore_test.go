@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/infra/build/siso/sync/semaphore"
+	"infra/build/siso/sync/semaphore"
 )
 
 func TestWaitAcquire(t *testing.T) {

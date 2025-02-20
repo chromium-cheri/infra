@@ -12,7 +12,7 @@ import (
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 
-	"go.chromium.org/infra/cmd/crosfleet/internal/common"
+	"infra/cmd/crosfleet/internal/common"
 )
 
 var testTestPlanForTestsData = []struct {
