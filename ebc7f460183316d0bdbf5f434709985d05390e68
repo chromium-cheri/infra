@@ -66,6 +66,346 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09eb3697_4f1cb0de",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-02-20T04:01:20Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\tExecName: \"btpeer_assert_ignore_file_presented\",\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2bcb39_ffcfbc49",
+        "filename": "go/src/infra/cros/recovery/config_trees/browser_deploy_short.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 34024,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-02-20T04:01:20Z",
+      "side": 1,
+      "message": "ignore\n```suggestion\n            - name: Btpeer should not have ignore file presented (\u0027btpeer_assert_ignore_file_presented\u0027) (RUN_ONCE)\n```",
+      "range": {
+        "startLine": 34024,
+        "startChar": 67,
+        "endLine": 34024,
+        "endChar": 102
+      },
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeda679d_edf075b1",
+        "filename": "go/src/infra/cros/recovery/config_trees/browser_repair_short.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-02-20T04:01:20Z",
+      "side": 1,
+      "message": "```suggestion\n            - name: Btpeer should not have ignore file presented (\u0027btpeer_assert_ignore_file_presented\u0027) (RUN_ONCE)\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fed1f1a_fdd3582e",
+        "filename": "go/src/infra/cros/recovery/config_trees/cros_deploy.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 113387,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-02-20T04:01:20Z",
+      "side": 1,
+      "message": "```suggestion\n              exec_name: btpeer_assert_ignore_file_presented\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30216211_8b638334",
+        "filename": "go/src/infra/cros/recovery/config_trees/cros_deploy_short.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 34024,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-02-20T04:01:20Z",
+      "side": 1,
+      "message": "```suggestion\n            - name: Btpeer should not have ignore file presented (\u0027btpeer_assert_ignore_file_presented\u0027) (RUN_ONCE)\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69bb838a_ce2b316a",
+        "filename": "go/src/infra/cros/recovery/config_trees/cros_repair.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 6394,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-02-20T04:01:20Z",
+      "side": 1,
+      "message": "```suggestion\n              exec_name: btpeer_assert_ignore_file_presented\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "746ffef2_96c65360",
+        "filename": "go/src/infra/cros/recovery/config_trees/cros_repair_short.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-02-20T04:01:20Z",
+      "side": 1,
+      "message": "```suggestion\n            - name: Btpeer should not have ignore file presented (\u0027btpeer_assert_ignore_file_presented\u0027) (RUN_ONCE)\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ada3a3d_b56fcb48",
+        "filename": "go/src/infra/cros/recovery/config_trees/mh_repair.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 6356,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-02-20T04:01:20Z",
+      "side": 1,
+      "message": "```suggestion\n              exec_name: btpeer_assert_ignore_file_presented\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5af962c_16f19e91",
+        "filename": "go/src/infra/cros/recovery/config_trees/mh_repair_short.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 2165,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-02-20T04:01:20Z",
+      "side": 1,
+      "message": "```suggestion\n            - name: Btpeer should not have ignore file presented (\u0027btpeer_assert_ignore_file_presented\u0027) (RUN_ONCE)\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81faed2a_67a20ecd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-02-20T04:01:20Z",
+      "side": 1,
+      "message": "Let\u0027s follow the common style for Golang funcion: \nFirst paragraph, one liner of the form: \"$function_name does what...\"\n\nSecond paragraph: Elaborate what this function is.\n\n```suggestion\n// assertIgnoreFilePresented asserts the chameleond update proocess if the ignore_btpeer file presents in a btpeer device.\n\nThis is a temporary function to prevent chameleond updates on btpeers. It should be removed when the image-based release becomes stable.\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8a3d24_542e2f74",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-02-20T04:01:20Z",
+      "side": 1,
+      "message": "Remove the comment when using ssh.TestFileExists, which becomes self-explanatory.",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e2ae9947_fed2fdff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "// Temporary function to prevent chameleond updates on btpeers, should be removed\n// when image based release become stable\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "\texists, err :\u003d ssh.TestFileExists(ctx, sshRunner, pathToFile)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "\tif exists {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31e968d_c6ebac28",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-02-20T04:01:20Z",
+      "side": 1,
+      "message": "Use TestFileExists in infra/cros/recovery/internal/execs/wifirouter/ssh.",
+      "range": {
+        "startLine": 164,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ad1492e7_55715913",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "\texists, err :\u003d ssh.TestFileExists(ctx, sshRunner, pathToFile)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "\tif exists {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857e42f6_c64f91a4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-02-20T04:01:20Z",
+      "side": 1,
+      "message": "```suggestion\n\t\treturn errors.Annotate(err, \"failed to verify if ignore_btpeer_update exists or not\").Err()\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77ab212f_fdb0617b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-02-20T04:01:20Z",
+      "side": 1,
+      "message": "assert btpeer from running as %s is presented. pathToFile",
+      "fixSuggestions": [
+        {
+          "fixId": "47557d83_f9d56f6e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Reason(\"assert btpeer from running as %s is presented\", pathToFile).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0679852_4ca2bfcc",
         "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
         "patchSetId": 3
@@ -101,6 +441,23 @@
           ]
         }
       ],
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aa065da_83b94579",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-02-20T04:01:20Z",
+      "side": 1,
+      "message": "```suggestion\n\texecs.Register(\"btpeer_assert_ignore_file_presented\", assertIgnoreFilePresented)\n```",
       "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
