@@ -16,6 +16,24 @@
       "message": "this is probably actually a bug?",
       "revId": "fa42a045129db53a85bd25b1729ba864c505548a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ec2ddc_8dc35e29",
+        "filename": "go/src/infra/tools/backuptogs/backuptogs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-20T21:11:11Z",
+      "side": 1,
+      "message": "raised a CL for it. \n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/6288944",
+      "parentUuid": "4dcf3d10_2526654e",
+      "revId": "fa42a045129db53a85bd25b1729ba864c505548a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
