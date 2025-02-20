@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a3408f6_4366cc1f",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dd4bce9_d0a9c9e8",
+      "range": {
+        "startLine": 190,
+        "startChar": 47,
+        "endLine": 190,
+        "endChar": 48
+      },
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c77005e_4b2f5ed4",
@@ -81,6 +105,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "983dd3cd_498e61c9",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c77005e_4b2f5ed4",
+      "range": {
+        "startLine": 195,
+        "startChar": 42,
+        "endLine": 195,
+        "endChar": 50
+      },
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93540c6_9b316b53",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09eb3697_4f1cb0de",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e2bcb39_ffcfbc49",
@@ -94,6 +160,30 @@
       "writtenOn": "2025-02-20T04:01:20Z",
       "side": 1,
       "message": "ignore\n```suggestion\n            - name: Btpeer should not have ignore file presented (\u0027btpeer_assert_ignore_file_presented\u0027) (RUN_ONCE)\n```",
+      "range": {
+        "startLine": 34024,
+        "startChar": 67,
+        "endLine": 34024,
+        "endChar": 102
+      },
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "093b2285_bb805b81",
+        "filename": "go/src/infra/cros/recovery/config_trees/browser_deploy_short.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 34024,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e2bcb39_ffcfbc49",
       "range": {
         "startLine": 34024,
         "startChar": 67,
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc746e45_a962df0d",
+        "filename": "go/src/infra/cros/recovery/config_trees/browser_repair_short.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeda679d_edf075b1",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fed1f1a_fdd3582e",
@@ -134,6 +242,24 @@
       "writtenOn": "2025-02-20T04:01:20Z",
       "side": 1,
       "message": "```suggestion\n              exec_name: btpeer_assert_ignore_file_presented\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "464ec022_0841ef72",
+        "filename": "go/src/infra/cros/recovery/config_trees/cros_deploy.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 113387,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fed1f1a_fdd3582e",
       "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +281,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e22c5be6_73390645",
+        "filename": "go/src/infra/cros/recovery/config_trees/cros_deploy_short.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 34024,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30216211_8b638334",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69bb838a_ce2b316a",
@@ -168,6 +312,24 @@
       "writtenOn": "2025-02-20T04:01:20Z",
       "side": 1,
       "message": "```suggestion\n              exec_name: btpeer_assert_ignore_file_presented\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5fb31b2_d0037016",
+        "filename": "go/src/infra/cros/recovery/config_trees/cros_repair.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 6394,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69bb838a_ce2b316a",
       "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +351,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78b3dec0_87a9079f",
+        "filename": "go/src/infra/cros/recovery/config_trees/cros_repair_short.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "746ffef2_96c65360",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ada3a3d_b56fcb48",
@@ -202,6 +382,24 @@
       "writtenOn": "2025-02-20T04:01:20Z",
       "side": 1,
       "message": "```suggestion\n              exec_name: btpeer_assert_ignore_file_presented\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f5493dd_33171217",
+        "filename": "go/src/infra/cros/recovery/config_trees/mh_repair.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 6356,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ada3a3d_b56fcb48",
       "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -223,6 +421,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6a005b_6c2db275",
+        "filename": "go/src/infra/cros/recovery/config_trees/mh_repair_short.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 2165,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5af962c_16f19e91",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81faed2a_67a20ecd",
@@ -236,6 +452,24 @@
       "writtenOn": "2025-02-20T04:01:20Z",
       "side": 1,
       "message": "Let\u0027s follow the common style for Golang funcion: \nFirst paragraph, one liner of the form: \"$function_name does what...\"\n\nSecond paragraph: Elaborate what this function is.\n\n```suggestion\n// assertIgnoreFilePresented asserts the chameleond update proocess if the ignore_btpeer file presents in a btpeer device.\n\nThis is a temporary function to prevent chameleond updates on btpeers. It should be removed when the image-based release becomes stable.\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a8f80e_de67556d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81faed2a_67a20ecd",
       "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -301,6 +535,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5fa7250_c311cbeb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a8a3d24_542e2f74",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 35
+      },
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a31e968d_c6ebac28",
@@ -352,6 +610,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4904946f_e3475cba",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a31e968d_c6ebac28",
+      "range": {
+        "startLine": 164,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 56
+      },
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "857e42f6_c64f91a4",
@@ -365,6 +647,24 @@
       "writtenOn": "2025-02-20T04:01:20Z",
       "side": 1,
       "message": "```suggestion\n\t\treturn errors.Annotate(err, \"failed to verify if ignore_btpeer_update exists or not\").Err()\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56630ede_eded60d5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "857e42f6_c64f91a4",
       "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -400,6 +700,24 @@
           ]
         }
       ],
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8362a0ee_b5db5a8f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77ab212f_fdb0617b",
       "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -458,6 +776,48 @@
       "writtenOn": "2025-02-20T04:01:20Z",
       "side": 1,
       "message": "```suggestion\n\texecs.Register(\"btpeer_assert_ignore_file_presented\", assertIgnoreFilePresented)\n```",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e6b8ae_c91c3445",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aa065da_83b94579",
+      "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4fc089_2afa4c1f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-02-20T09:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0679852_4ca2bfcc",
+      "range": {
+        "startLine": 183,
+        "startChar": 44,
+        "endLine": 183,
+        "endChar": 52
+      },
       "revId": "ebc7f460183316d0bdbf5f434709985d05390e68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
