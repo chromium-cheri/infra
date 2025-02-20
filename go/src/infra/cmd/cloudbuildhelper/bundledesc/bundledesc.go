@@ -14,7 +14,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cmd/cloudbuildhelper/fileset"
+	"infra/cmd/cloudbuildhelper/fileset"
 )
 
 // Path is a path where the description is stored within the bundle.

@@ -11,7 +11,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"go.chromium.org/infra/tricium/api/v1"
+	"infra/tricium/api/v1"
 )
 
 func TestValidate(t *testing.T) {

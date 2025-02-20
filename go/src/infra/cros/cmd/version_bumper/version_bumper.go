@@ -14,7 +14,7 @@ import (
 
 	"go.chromium.org/luci/common/cli"
 
-	"go.chromium.org/infra/cros/internal/chromeosversion"
+	"infra/cros/internal/chromeosversion"
 )
 
 func cmdBumpVersion() *subcommands.Command {

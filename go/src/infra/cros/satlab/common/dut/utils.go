@@ -12,8 +12,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/satlab/common/satlabcommands"
-	"go.chromium.org/infra/cros/satlab/common/utils/executor"
+	"infra/cros/satlab/common/satlabcommands"
+	"infra/cros/satlab/common/utils/executor"
 )
 
 type Flagmap = map[string][]string

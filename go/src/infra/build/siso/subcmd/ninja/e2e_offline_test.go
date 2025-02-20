@@ -9,8 +9,8 @@ import (
 	"os"
 	"testing"
 
-	"go.chromium.org/infra/build/siso/build"
-	"go.chromium.org/infra/build/siso/ui"
+	"infra/build/siso/build"
+	"infra/build/siso/ui"
 )
 
 func TestBuild_offline(t *testing.T) {

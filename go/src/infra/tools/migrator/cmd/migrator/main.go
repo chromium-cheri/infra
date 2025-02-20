@@ -15,7 +15,7 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 
-	"go.chromium.org/infra/tools/migrator/internal/plugsupport"
+	"infra/tools/migrator/internal/plugsupport"
 )
 
 const (

@@ -9,7 +9,7 @@ import (
 
 	"cloud.google.com/go/bigquery"
 
-	"go.chromium.org/infra/libs/bqschema/tabledef"
+	"infra/libs/bqschema/tabledef"
 )
 
 // TestSchemaTable is a schema table used for testing.

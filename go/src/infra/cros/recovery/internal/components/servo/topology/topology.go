@@ -9,8 +9,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/internal/log"
-	"go.chromium.org/infra/cros/recovery/tlw"
+	"infra/cros/recovery/internal/log"
+	"infra/cros/recovery/tlw"
 )
 
 // IsItemGood checks whether a ServoTopologyItem has

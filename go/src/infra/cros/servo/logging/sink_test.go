@@ -13,7 +13,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
-	"go.chromium.org/infra/cros/servo/logging"
+	"infra/cros/servo/logging"
 )
 
 // memorySink is a Sink that accumulates logs to an in-memory buffer.

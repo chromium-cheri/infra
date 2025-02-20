@@ -12,8 +12,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/testing/testfs"
 
-	real "go.chromium.org/infra/chromium/bootstrapper/clients/cipd"
-	"go.chromium.org/infra/chromium/util"
+	real "infra/chromium/bootstrapper/clients/cipd"
+	"infra/chromium/util"
 )
 
 // PackageInstance is the fake data for an instance of a package.

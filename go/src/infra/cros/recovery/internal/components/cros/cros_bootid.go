@@ -11,8 +11,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/internal/components"
-	"go.chromium.org/infra/cros/recovery/internal/log"
+	"infra/cros/recovery/internal/components"
+	"infra/cros/recovery/internal/log"
 )
 
 const (

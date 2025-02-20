@@ -9,7 +9,7 @@ import (
 	"log"
 	"os/exec"
 
-	"go.chromium.org/infra/cros/satlab/common/utils/executor"
+	"infra/cros/satlab/common/utils/executor"
 )
 
 // MultipleCommandsExecutor a executor for executing multiple commands.

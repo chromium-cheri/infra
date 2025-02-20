@@ -28,8 +28,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/common/testing/typed"
 
-	"go.chromium.org/infra/libs/skylab/inventory"
-	"go.chromium.org/infra/libs/skylab/request"
+	"infra/libs/skylab/inventory"
+	"infra/libs/skylab/request"
 )
 
 func TestBuilderID(t *testing.T) {

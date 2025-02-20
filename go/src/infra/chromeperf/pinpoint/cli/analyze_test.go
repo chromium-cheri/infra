@@ -24,7 +24,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"go.chromium.org/infra/chromeperf/pinpoint/proto"
+	"infra/chromeperf/pinpoint/proto"
 )
 
 func TestAnalyzeTelemetryExperiment(t *testing.T) {

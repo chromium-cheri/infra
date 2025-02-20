@@ -4,7 +4,7 @@
 
 package parse
 
-import "go.chromium.org/infra/build/gong/gn/syntax"
+import "infra/build/gong/gn/syntax"
 
 // ParseNode is a node in the AST.
 type ParseNode interface {

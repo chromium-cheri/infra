@@ -9,7 +9,7 @@ import (
 
 	"go.chromium.org/luci/common/cli"
 
-	"go.chromium.org/infra/cmd/shivas/internal/ufs/subcmds/cron"
+	"infra/cmd/shivas/internal/ufs/subcmds/cron"
 )
 
 type admin struct {

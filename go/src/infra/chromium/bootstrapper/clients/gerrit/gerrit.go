@@ -17,7 +17,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 
-	"go.chromium.org/infra/chromium/bootstrapper/clients/gob"
+	"infra/chromium/bootstrapper/clients/gob"
 )
 
 type Client struct {
@@ -38,7 +38,7 @@ var _ GerritClient = (gerritpb.GerritClient)(nil)
 // instance.
 type GerritClientFactory func(ctx context.Context, host string) (GerritClient, error)
 
-var ctxKey = "go.chromium.org/infra/chromium/bootstrapper/clients/gerrit.GerritClientFactory"
+var ctxKey = "infra/chromium/bootstrapper/clients/gerrit.GerritClientFactory"
 
 // UseGerritClientFactory returns a context that causes new Client instances to
 // use the given factory when getting gerrit clients.

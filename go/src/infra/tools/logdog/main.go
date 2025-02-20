@@ -10,7 +10,7 @@ import (
 
 	"go.chromium.org/luci/logdog/client/cli"
 
-	"go.chromium.org/infra/libs/infraenv"
+	"infra/libs/infraenv"
 )
 
 func main() {

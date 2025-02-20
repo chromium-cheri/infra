@@ -13,8 +13,8 @@ import (
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 
-	"go.chromium.org/infra/cros/internal/assert"
-	"go.chromium.org/infra/cros/internal/cmd"
+	"infra/cros/internal/assert"
+	"infra/cros/internal/cmd"
 )
 
 const (

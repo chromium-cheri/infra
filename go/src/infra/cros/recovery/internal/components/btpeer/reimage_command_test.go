@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/infra/cros/recovery/internal/components"
+	"infra/cros/recovery/internal/components"
 )
 
 // mockResult is a runner that always returns the same value to test result parsing.

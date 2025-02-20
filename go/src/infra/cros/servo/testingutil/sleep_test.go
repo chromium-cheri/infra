@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/infra/cros/servo/testingutil"
+	"infra/cros/servo/testingutil"
 )
 
 func TestSleep(t *testing.T) {

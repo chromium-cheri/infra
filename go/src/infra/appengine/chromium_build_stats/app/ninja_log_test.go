@@ -8,7 +8,7 @@ import (
 	"io"
 	"testing"
 
-	"go.chromium.org/infra/appengine/chromium_build_stats/ninjalog"
+	"infra/appengine/chromium_build_stats/ninjalog"
 )
 
 func TestNinjalogPath(t *testing.T) {

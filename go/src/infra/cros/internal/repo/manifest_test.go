@@ -12,7 +12,7 @@ import (
 	"reflect"
 	"testing"
 
-	"go.chromium.org/infra/cros/internal/assert"
+	"infra/cros/internal/assert"
 )
 
 func ManifestEq(a, b *Manifest) bool {

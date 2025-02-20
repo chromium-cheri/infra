@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"os"
 
-	"go.chromium.org/infra/cros/cmd/ctpv2/cli"
+	"infra/cros/cmd/ctpv2/cli"
 )
 
 func main() {

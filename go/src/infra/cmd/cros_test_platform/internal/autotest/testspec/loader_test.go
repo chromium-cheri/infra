@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"go.chromium.org/infra/cmd/cros_test_platform/internal/testutils"
+	"infra/cmd/cros_test_platform/internal/testutils"
 )
 
 func TestCreation(t *testing.T) {

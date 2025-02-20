@@ -13,8 +13,8 @@ import (
 
 	"go.chromium.org/luci/common/cli"
 
-	"go.chromium.org/infra/build/siso/auth/cred"
-	"go.chromium.org/infra/build/siso/reapi"
+	"infra/build/siso/auth/cred"
+	"infra/build/siso/reapi"
 )
 
 func Cmd(authOpts cred.Options) *subcommands.Command {

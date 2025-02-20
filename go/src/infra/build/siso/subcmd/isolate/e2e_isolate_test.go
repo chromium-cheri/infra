@@ -12,8 +12,8 @@ import (
 	"runtime"
 	"testing"
 
-	"go.chromium.org/infra/build/siso/hashfs"
-	"go.chromium.org/infra/build/siso/reapi/reapitest"
+	"infra/build/siso/hashfs"
+	"infra/build/siso/reapi/reapitest"
 )
 
 func setupFiles(t *testing.T, dir, name string) {

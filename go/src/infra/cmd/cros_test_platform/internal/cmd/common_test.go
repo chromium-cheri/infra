@@ -12,7 +12,7 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cmd/cros_test_platform/internal/testutils"
+	"infra/cmd/cros_test_platform/internal/testutils"
 )
 
 func TestExitCodeWithVanillaError(t *testing.T) {

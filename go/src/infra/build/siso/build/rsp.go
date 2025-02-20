@@ -15,8 +15,8 @@ import (
 
 	log "github.com/golang/glog"
 
-	"go.chromium.org/infra/build/siso/o11y/clog"
-	"go.chromium.org/infra/build/siso/o11y/trace"
+	"infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/trace"
 )
 
 func (b *Builder) setupRSP(ctx context.Context, step *Step) error {

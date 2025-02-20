@@ -18,8 +18,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"go.chromium.org/infra/tools/dirmd"
-	dirmdpb "go.chromium.org/infra/tools/dirmd/proto"
+	"infra/tools/dirmd"
+	dirmdpb "infra/tools/dirmd/proto"
 )
 
 type mockInserter struct {

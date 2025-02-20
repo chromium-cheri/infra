@@ -17,7 +17,7 @@ import (
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
 
-	"go.chromium.org/infra/appengine/cr-rev/config"
+	"infra/appengine/cr-rev/config"
 )
 
 func main() {

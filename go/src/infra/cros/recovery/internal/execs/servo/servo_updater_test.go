@@ -9,7 +9,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
-	"go.chromium.org/infra/cros/recovery/tlw"
+	"infra/cros/recovery/tlw"
 )
 
 var createServoDeviceFwUpdateCmdTestCases = []struct {

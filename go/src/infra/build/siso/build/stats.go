@@ -8,7 +8,7 @@ import (
 	"context"
 	"sync"
 
-	"go.chromium.org/infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/clog"
 )
 
 type stats struct {

@@ -14,7 +14,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"go.chromium.org/infra/appengine/chrome-test-health/api"
+	"infra/appengine/chrome-test-health/api"
 )
 
 func TestCreateFetchMetricsQuery(t *testing.T) {

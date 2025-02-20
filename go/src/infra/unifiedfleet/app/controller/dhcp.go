@@ -7,8 +7,8 @@ package controller
 import (
 	"context"
 
-	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
-	"go.chromium.org/infra/unifiedfleet/app/model/configuration"
+	ufspb "infra/unifiedfleet/api/v1/models"
+	"infra/unifiedfleet/app/model/configuration"
 )
 
 // GetDHCPConfig returns a dhcp reecord based on hostname from datastore.

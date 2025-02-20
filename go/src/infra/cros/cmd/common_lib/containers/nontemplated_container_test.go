@@ -13,7 +13,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"go.chromium.org/infra/cros/cmd/common_lib/tools/crostoolrunner"
+	"infra/cros/cmd/common_lib/tools/crostoolrunner"
 )
 
 func TestNonTemplatedInitialize(t *testing.T) {

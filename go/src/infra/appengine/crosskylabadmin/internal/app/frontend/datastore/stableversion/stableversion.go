@@ -26,7 +26,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 
-	libsv "go.chromium.org/infra/cros/stableversion"
+	libsv "infra/cros/stableversion"
 )
 
 const (

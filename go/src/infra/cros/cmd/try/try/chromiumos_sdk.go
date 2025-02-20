@@ -14,8 +14,8 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/internal/cmd"
-	bb "go.chromium.org/infra/cros/lib/buildbucket"
+	"infra/cros/internal/cmd"
+	bb "infra/cros/lib/buildbucket"
 )
 
 func GetCmdChromiumOSSDK(authOpts auth.Options) *subcommands.Command {

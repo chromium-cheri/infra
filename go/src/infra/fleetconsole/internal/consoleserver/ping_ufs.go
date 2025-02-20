@@ -10,8 +10,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/grpcutil"
 
-	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
-	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
+	"infra/fleetconsole/api/fleetconsolerpc"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 )
 
 // PingUfs pings UFS.

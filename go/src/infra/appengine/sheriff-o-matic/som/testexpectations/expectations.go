@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"go.chromium.org/infra/appengine/sheriff-o-matic/som/client"
+	"infra/appengine/sheriff-o-matic/som/client"
 )
 
 const (

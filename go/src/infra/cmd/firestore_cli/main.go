@@ -18,7 +18,7 @@ import (
 
 	"go.chromium.org/luci/common/cli"
 
-	"go.chromium.org/infra/cmdsupport/cmdlib"
+	"infra/cmdsupport/cmdlib"
 )
 
 func getCollection(ctx context.Context, common commonFlags) (*firestore.CollectionRef, error) {

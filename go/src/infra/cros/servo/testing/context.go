@@ -9,7 +9,7 @@ import (
 	"context"
 	"fmt"
 
-	"go.chromium.org/infra/cros/servo/logging"
+	"infra/cros/servo/logging"
 )
 
 // ContextLog formats its arguments using default formatting and logs them via

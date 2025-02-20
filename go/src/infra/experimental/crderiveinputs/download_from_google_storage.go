@@ -14,7 +14,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/experimental/crderiveinputs/inputpb"
+	"infra/experimental/crderiveinputs/inputpb"
 )
 
 func shortLongStringVar(fs *flag.FlagSet, target *string, short, long string) {

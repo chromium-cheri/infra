@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"go.chromium.org/infra/cros/internal/assert"
-	"go.chromium.org/infra/cros/internal/gerrit"
+	"infra/cros/internal/assert"
+	"infra/cros/internal/gerrit"
 )
 
 // TestParseEmailFromAuthInfo tests parseEmailFromAuthInfo.

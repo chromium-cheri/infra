@@ -11,7 +11,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/internal/components"
+	"infra/cros/recovery/internal/components"
 )
 
 // IsDeviceInFastbootMode checks if an Android device is in fastboot mode.

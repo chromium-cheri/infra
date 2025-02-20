@@ -18,8 +18,8 @@ import (
 
 	log "github.com/golang/glog"
 
-	"go.chromium.org/infra/build/siso/o11y/clog"
-	"go.chromium.org/infra/build/siso/o11y/trace"
+	"infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/trace"
 )
 
 // TODO(b/276390237): Provide user friendly build dependency errors caught by file trace

@@ -12,8 +12,8 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 
-	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
-	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
+	"infra/fleetconsole/api/fleetconsolerpc"
+	"infra/fleetconsole/internal/database/devicesdb"
 )
 
 // GetDeviceDimensions returns dimensions of all devices

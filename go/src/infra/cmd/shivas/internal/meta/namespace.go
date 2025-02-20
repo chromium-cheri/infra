@@ -13,7 +13,7 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 
-	"go.chromium.org/infra/cmd/shivas/site"
+	"infra/cmd/shivas/site"
 )
 
 // GetNamespace is a diagnostic utility that shows the current namespace based on the environment

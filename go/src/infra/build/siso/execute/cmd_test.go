@@ -10,8 +10,8 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
-	"go.chromium.org/infra/build/siso/reapi/digest"
-	"go.chromium.org/infra/build/siso/reapi/merkletree"
+	"infra/build/siso/reapi/digest"
+	"infra/build/siso/reapi/merkletree"
 )
 
 func TestCanonicalizeDir(t *testing.T) {

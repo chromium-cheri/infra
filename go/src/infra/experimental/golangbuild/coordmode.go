@@ -21,7 +21,7 @@ import (
 	"go.chromium.org/luci/luciexe/build"
 	resultdbpb "go.chromium.org/luci/resultdb/proto/v1"
 
-	"go.chromium.org/infra/experimental/golangbuild/golangbuildpb"
+	"infra/experimental/golangbuild/golangbuildpb"
 )
 
 // coordRunner ensures a prebuilt Go toolchain exists (launching a build to build one if

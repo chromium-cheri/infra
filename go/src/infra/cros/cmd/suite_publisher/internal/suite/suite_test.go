@@ -6,7 +6,7 @@ package suite
 import (
 	"testing"
 
-	"go.chromium.org/infra/cros/cmd/suite_publisher/test"
+	"infra/cros/cmd/suite_publisher/test"
 )
 
 func TestNewSuite(t *testing.T) {

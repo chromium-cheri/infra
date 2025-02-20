@@ -14,9 +14,10 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	atp "go.chromium.org/infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
-	"go.chromium.org/infra/cros/cmd/common_lib/common"
-	"go.chromium.org/infra/cros/servo/logging"
+	"go.chromium.org/luci/common/logging"
+
+	atp "infra/cros/cmd/common_lib/ants/androidbuildinternal/v3"
+	"infra/cros/cmd/common_lib/common"
 )
 
 const (

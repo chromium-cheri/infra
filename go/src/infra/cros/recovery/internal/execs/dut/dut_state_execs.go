@@ -9,9 +9,9 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/dutstate"
-	"go.chromium.org/infra/cros/recovery/internal/execs"
-	"go.chromium.org/infra/cros/recovery/internal/log"
+	"infra/cros/dutstate"
+	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/log"
 )
 
 // dutStateReadyActionExec sets dut-state as ready.

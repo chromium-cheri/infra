@@ -13,7 +13,7 @@ import (
 
 	"go.chromium.org/luci/auth/client/authcli"
 
-	"go.chromium.org/infra/cmd/stable_version2/internal/site"
+	"infra/cmd/stable_version2/internal/site"
 )
 
 // Update is the command to update the stable_version2 tool.

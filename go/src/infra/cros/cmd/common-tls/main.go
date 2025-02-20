@@ -17,7 +17,7 @@ import (
 
 	"google.golang.org/grpc"
 
-	"go.chromium.org/infra/cros/tlslib"
+	"infra/cros/tlslib"
 )
 
 var (

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/infra/build/siso/execute"
+	"infra/build/siso/execute"
 )
 
 func TestStepMetricsDone_NoExecutionMetadata(t *testing.T) {

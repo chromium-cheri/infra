@@ -9,7 +9,7 @@ import (
 
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 
-	"go.chromium.org/infra/tools/dirmd/cli"
+	"infra/tools/dirmd/cli"
 )
 
 func main() {

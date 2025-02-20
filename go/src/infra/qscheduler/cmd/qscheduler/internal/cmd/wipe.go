@@ -12,8 +12,8 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 
-	"go.chromium.org/infra/qscheduler/cmd/qscheduler/internal/site"
-	qscheduler "go.chromium.org/infra/qscheduler/service/api/qscheduler/v1"
+	"infra/qscheduler/cmd/qscheduler/internal/site"
+	qscheduler "infra/qscheduler/service/api/qscheduler/v1"
 )
 
 // Wipe subcommand: Wipe a qscheduler pool.

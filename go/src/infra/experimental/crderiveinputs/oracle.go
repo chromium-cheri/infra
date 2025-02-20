@@ -29,7 +29,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/git/footer"
 
-	"go.chromium.org/infra/experimental/crderiveinputs/inputpb"
+	"infra/experimental/crderiveinputs/inputpb"
 )
 
 type Oracle struct {

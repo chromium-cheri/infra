@@ -17,7 +17,7 @@ import (
 	"go.starlark.net/starlark"
 	"go.starlark.net/starlarkstruct"
 
-	"go.chromium.org/infra/build/siso/execute"
+	"infra/build/siso/execute"
 )
 
 // starCmdActions returns actions, which contains

@@ -24,7 +24,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/exe"
 
-	"go.chromium.org/infra/cmd/cros_test_platform/luciexe/execute"
+	"infra/cmd/cros_test_platform/luciexe/execute"
 )
 
 func main() {

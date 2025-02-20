@@ -16,7 +16,7 @@ import (
 	swarm_v1 "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/logging"
 
-	"go.chromium.org/infra/cmdsupport/cmdlib"
+	"infra/cmdsupport/cmdlib"
 )
 
 var BotCountCache sync.Map

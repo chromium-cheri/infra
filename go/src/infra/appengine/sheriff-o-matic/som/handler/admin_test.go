@@ -13,7 +13,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
 
-	"go.chromium.org/infra/appengine/sheriff-o-matic/som/model"
+	"infra/appengine/sheriff-o-matic/som/model"
 )
 
 func TestRenderSettingsPage(t *testing.T) {

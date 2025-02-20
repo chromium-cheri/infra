@@ -8,7 +8,7 @@ import (
 	"errors"
 	"fmt"
 
-	"go.chromium.org/infra/appengine/cr-rev/models"
+	"infra/appengine/cr-rev/models"
 )
 
 var (

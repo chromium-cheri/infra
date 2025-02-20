@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"os"
 
-	"go.chromium.org/infra/cros/cmd/cft/publish/ants-publish/cli"
+	"infra/cros/cmd/cft/publish/ants-publish/cli"
 )
 
 func main() {

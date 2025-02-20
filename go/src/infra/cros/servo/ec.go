@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"go.chromium.org/infra/cros/servo/errors"
-	"go.chromium.org/infra/cros/servo/testing"
+	"infra/cros/servo/errors"
+	"infra/cros/servo/testing"
 )
 
 // These are the EC Servo controls which can be get/set with a string value.

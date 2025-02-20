@@ -5,7 +5,7 @@
 package commands
 
 import (
-	"go.chromium.org/infra/cros/cmd/common_lib/interfaces"
+	"infra/cros/cmd/common_lib/interfaces"
 )
 
 // VMProvisionServiceStartCmd represents vm-provision service start cmd.

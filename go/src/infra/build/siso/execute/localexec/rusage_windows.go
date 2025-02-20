@@ -9,7 +9,7 @@ package localexec
 import (
 	"os/exec"
 
-	epb "go.chromium.org/infra/build/siso/execute/proto"
+	epb "infra/build/siso/execute/proto"
 )
 
 func rusage(cmd *exec.Cmd) *epb.Rusage {

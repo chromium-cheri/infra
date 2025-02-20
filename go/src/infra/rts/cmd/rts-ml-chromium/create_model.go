@@ -24,9 +24,9 @@ import (
 	"go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/common/logging"
 
-	"go.chromium.org/infra/rts/filegraph/git"
-	"go.chromium.org/infra/rts/internal/chromium"
-	"go.chromium.org/infra/rts/presubmit/eval"
+	"infra/rts/filegraph/git"
+	"infra/rts/internal/chromium"
+	"infra/rts/presubmit/eval"
 )
 
 func cmdCreateModel(authOpt *auth.Options) *subcommands.Command {
