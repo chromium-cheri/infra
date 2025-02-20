@@ -20,7 +20,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/chromeperf/pinpoint/proto"
+	"infra/chromeperf/pinpoint/proto"
 )
 
 var (

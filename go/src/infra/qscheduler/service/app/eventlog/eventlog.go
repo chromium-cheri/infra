@@ -21,7 +21,7 @@ import (
 
 	"go.chromium.org/luci/common/bq"
 
-	"go.chromium.org/infra/qscheduler/qslib/protos/metrics"
+	"infra/qscheduler/qslib/protos/metrics"
 )
 
 const (

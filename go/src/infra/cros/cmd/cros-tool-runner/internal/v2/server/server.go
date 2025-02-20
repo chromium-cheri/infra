@@ -16,9 +16,9 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/cmd/cros-tool-runner/internal/v2/commands"
-	"go.chromium.org/infra/cros/cmd/cros-tool-runner/internal/v2/state"
-	"go.chromium.org/infra/cros/cmd/cros-tool-runner/internal/v2/templates"
+	"infra/cros/cmd/cros-tool-runner/internal/v2/commands"
+	"infra/cros/cmd/cros-tool-runner/internal/v2/state"
+	"infra/cros/cmd/cros-tool-runner/internal/v2/templates"
 )
 
 // ContainerServerImpl implements the gRPC services by running commands and

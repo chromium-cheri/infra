@@ -5,7 +5,7 @@
 package swarming
 
 import (
-	"go.chromium.org/infra/libs/skylab/inventory"
+	"infra/libs/skylab/inventory"
 )
 
 func init() {

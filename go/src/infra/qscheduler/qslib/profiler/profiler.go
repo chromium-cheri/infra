@@ -24,7 +24,7 @@ import (
 
 	"go.chromium.org/luci/common/data/stringset"
 
-	"go.chromium.org/infra/qscheduler/qslib/scheduler"
+	"infra/qscheduler/qslib/scheduler"
 )
 
 // StateParams defines size parameters used to construct a qscheduler state.

@@ -10,7 +10,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 
-	"go.chromium.org/infra/appengine/cr-rev/common"
+	"infra/appengine/cr-rev/common"
 )
 
 // Commit represents a document in datastore. Commit is generated and persisted

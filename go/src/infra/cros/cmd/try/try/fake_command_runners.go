@@ -10,7 +10,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/internal/cmd"
+	"infra/cros/internal/cmd"
 )
 
 // fakeBBBuildersRunner mocks stdout for `bb builders {projectBucket}`.

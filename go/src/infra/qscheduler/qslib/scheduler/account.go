@@ -15,7 +15,7 @@
 package scheduler
 
 import (
-	"go.chromium.org/infra/qscheduler/qslib/protos"
+	"infra/qscheduler/qslib/protos"
 )
 
 const (

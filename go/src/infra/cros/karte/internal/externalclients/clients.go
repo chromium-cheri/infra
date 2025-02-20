@@ -7,7 +7,7 @@ package externalclients
 import (
 	"context"
 
-	"go.chromium.org/infra/libs/bqwrapper"
+	"infra/libs/bqwrapper"
 )
 
 type key string

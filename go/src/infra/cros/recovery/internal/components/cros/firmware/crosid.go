@@ -11,7 +11,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/internal/components"
+	"infra/cros/recovery/internal/components"
 )
 
 // Regexp that match to output of `crosid` from a given DUT.

@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 	"sync"
 
-	"go.chromium.org/infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/clog"
 )
 
 // Path manages paths used by the build.

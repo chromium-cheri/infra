@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"go.chromium.org/infra/cros/recovery/internal/log"
+	"infra/cros/recovery/internal/log"
 )
 
 const (

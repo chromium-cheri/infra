@@ -17,7 +17,7 @@ import (
 	log "github.com/golang/glog"
 	"go.starlark.net/starlark"
 
-	"go.chromium.org/infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/clog"
 )
 
 const (

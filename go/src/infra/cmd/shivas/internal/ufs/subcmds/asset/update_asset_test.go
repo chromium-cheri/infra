@@ -7,7 +7,7 @@ package asset
 import (
 	"testing"
 
-	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // TestUpdateAssetNamespace tests the output of getNamespace to ensure the

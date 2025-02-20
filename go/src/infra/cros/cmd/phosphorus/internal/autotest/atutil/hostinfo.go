@@ -17,7 +17,7 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.chromium.org/infra/cros/cmd/phosphorus/internal/tls"
+	"infra/cros/cmd/phosphorus/internal/tls"
 )
 
 const (

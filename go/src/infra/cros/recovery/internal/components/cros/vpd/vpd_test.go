@@ -11,7 +11,7 @@ import (
 
 	"github.com/golang/mock/gomock"
 
-	"go.chromium.org/infra/cros/recovery/internal/components/mocks"
+	"infra/cros/recovery/internal/components/mocks"
 )
 
 func TestSet(t *testing.T) {

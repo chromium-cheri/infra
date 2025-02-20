@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"os"
 
-	"go.chromium.org/infra/cros/cmd/cros_test_runner/cli"
+	"infra/cros/cmd/cros_test_runner/cli"
 )
 
 func main() {

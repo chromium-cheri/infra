@@ -14,9 +14,9 @@ import (
 
 	log "github.com/golang/glog"
 
-	"go.chromium.org/infra/build/siso/hashfs"
-	"go.chromium.org/infra/build/siso/o11y/clog"
-	"go.chromium.org/infra/build/siso/o11y/trace"
+	"infra/build/siso/hashfs"
+	"infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/trace"
 )
 
 // ScanDeps is a simple C/C++ dependency scanner.

@@ -9,7 +9,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/internal/components"
+	"infra/cros/recovery/internal/components"
 )
 
 // GetString retrieves from servod the value of servod command passed

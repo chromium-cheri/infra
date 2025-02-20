@@ -12,7 +12,7 @@ import (
 	gotesting "testing"
 	"time"
 
-	"go.chromium.org/infra/cros/cmd/cros-tool-runner/internal/common"
+	"infra/cros/cmd/cros-tool-runner/internal/common"
 )
 
 func TestPoll(t *gotesting.T) {

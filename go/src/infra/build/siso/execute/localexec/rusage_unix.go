@@ -12,7 +12,7 @@ import (
 
 	durationpb "google.golang.org/protobuf/types/known/durationpb"
 
-	epb "go.chromium.org/infra/build/siso/execute/proto"
+	epb "infra/build/siso/execute/proto"
 )
 
 func rusage(cmd *exec.Cmd) *epb.Rusage {

@@ -17,7 +17,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/grpc/grpcutil"
 
-	"go.chromium.org/infra/chromium/bootstrapper/clients/gitiles"
+	"infra/chromium/bootstrapper/clients/gitiles"
 )
 
 func TestFactory(t *testing.T) {

@@ -6,7 +6,7 @@ package sized_queue
 import (
 	"sync"
 
-	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils"
+	"infra/cros/satlab/satlabrpcserver/utils"
 )
 
 // SizedQueue the queue uses the standard `List`.

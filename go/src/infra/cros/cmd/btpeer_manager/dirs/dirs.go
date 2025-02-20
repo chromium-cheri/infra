@@ -13,7 +13,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"go.chromium.org/infra/cros/cmd/btpeer_manager/log"
+	"infra/cros/cmd/btpeer_manager/log"
 )
 
 const defaultWorkingDirPath = "/tmp/btpeer_manager"

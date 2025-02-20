@@ -12,7 +12,7 @@ import (
 	"context"
 	"time"
 
-	"go.chromium.org/infra/cros/recovery/tlw"
+	"infra/cros/recovery/tlw"
 )
 
 // Access provides a single method for executing ssh commands on devices.

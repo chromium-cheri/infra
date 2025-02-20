@@ -18,7 +18,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/appengine/chrome-test-health/api"
+	"infra/appengine/chrome-test-health/api"
 )
 
 // Base queries to build from

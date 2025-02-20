@@ -10,8 +10,8 @@ import (
 	"cloud.google.com/go/bigquery"
 	"github.com/google/go-cmp/cmp"
 
-	"go.chromium.org/infra/cros/cmd/suite_publisher/internal/suite"
-	"go.chromium.org/infra/cros/cmd/suite_publisher/test"
+	"infra/cros/cmd/suite_publisher/internal/suite"
+	"infra/cros/cmd/suite_publisher/test"
 )
 
 func TestSavePublishInfo(t *testing.T) {

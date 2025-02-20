@@ -7,7 +7,7 @@ package vmlab
 import (
 	"strings"
 
-	"go.chromium.org/infra/libs/skylab/request"
+	"infra/libs/skylab/request"
 )
 
 const (

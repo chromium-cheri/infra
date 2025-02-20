@@ -6,7 +6,7 @@ package parser
 import (
 	"regexp"
 
-	"go.chromium.org/infra/cros/satlab/common/utils/errors"
+	"infra/cros/satlab/common/utils/errors"
 )
 
 var deployRe = regexp.MustCompile(`Follow the deploy job at (?P<URL>(?:(?:https?):\/\/)?[\w/\-?=%.]+\.[\w/\-&?=%.]+)`)

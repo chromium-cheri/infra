@@ -16,7 +16,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/libs/vmlab/api"
+	"infra/libs/vmlab/api"
 )
 
 type mockImageClient struct {

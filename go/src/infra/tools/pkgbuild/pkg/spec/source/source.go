@@ -17,7 +17,7 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.chromium.org/infra/tools/pkgbuild/pkg/spec"
+	"infra/tools/pkgbuild/pkg/spec"
 )
 
 // Source represents the source for the package.

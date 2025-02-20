@@ -12,7 +12,7 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_local_state"
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/libs/skylab/dutstate"
+	"infra/libs/skylab/dutstate"
 )
 
 func validateMultiBotHostInfo(message *skylab_local_state.MultiBotHostInfo) error {

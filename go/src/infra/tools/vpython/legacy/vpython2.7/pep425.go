@@ -13,8 +13,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/tools/vpython/legacy/vpython2.7/luci/api/vpython"
-	"go.chromium.org/infra/tools/vpython/legacy/vpython2.7/luci/cipd"
+	"infra/tools/vpython/legacy/vpython2.7/luci/api/vpython"
+	"infra/tools/vpython/legacy/vpython2.7/luci/cipd"
 )
 
 // pep425MacPlatform is a parsed PEP425 Mac platform string.

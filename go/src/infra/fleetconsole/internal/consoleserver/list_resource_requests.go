@@ -13,9 +13,9 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 
-	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
-	"go.chromium.org/infra/fleetconsole/internal/bigqueryclient"
-	"go.chromium.org/infra/fleetconsole/internal/utils"
+	"infra/fleetconsole/api/fleetconsolerpc"
+	"infra/fleetconsole/internal/bigqueryclient"
+	"infra/fleetconsole/internal/utils"
 )
 
 // ListResourceRequests lists resource requests.

@@ -8,7 +8,7 @@ import (
 	"context"
 	"testing"
 
-	"go.chromium.org/infra/cros/cmd/ipcpubsub/pubsublib"
+	"infra/cros/cmd/ipcpubsub/pubsublib"
 )
 
 type dummyMessage struct {

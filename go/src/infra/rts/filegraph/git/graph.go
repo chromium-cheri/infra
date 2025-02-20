@@ -10,7 +10,7 @@ import (
 	"strings"
 	"sync"
 
-	"go.chromium.org/infra/rts/filegraph"
+	"infra/rts/filegraph"
 )
 
 // Graph is a file graph based on the git history.

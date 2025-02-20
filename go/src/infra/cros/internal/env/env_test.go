@@ -8,7 +8,7 @@ import (
 	"os"
 	"testing"
 
-	"go.chromium.org/infra/cros/internal/assert"
+	"infra/cros/internal/assert"
 )
 
 func TestRunningOnBot(t *testing.T) {

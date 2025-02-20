@@ -18,7 +18,7 @@ import (
 
 	"go.chromium.org/luci/common/cli"
 
-	"go.chromium.org/infra/build/siso/build"
+	"infra/build/siso/build"
 )
 
 const cmpUsage = `compare siso_metrics.json.

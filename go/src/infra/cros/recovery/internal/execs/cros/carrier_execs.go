@@ -10,7 +10,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/execs"
 )
 
 func init() {

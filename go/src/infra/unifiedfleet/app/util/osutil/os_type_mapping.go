@@ -5,7 +5,7 @@
 package osutil
 
 import (
-	"go.chromium.org/infra/libs/skylab/inventory"
+	"infra/libs/skylab/inventory"
 )
 
 var boardToOsTypeMapping = map[string]inventory.SchedulableLabels_OSType{

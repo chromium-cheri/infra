@@ -17,7 +17,7 @@ import (
 	labPlatform "go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 	"go.chromium.org/luci/common/gcloud/gs"
 
-	"go.chromium.org/infra/cros/stableversion/validateconfig"
+	"infra/cros/stableversion/validateconfig"
 )
 
 const DONTCARE = "f7e8bdf6-f67c-4d63-aea3-46fa5e980403"

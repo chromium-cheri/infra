@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"time"
 
-	"go.chromium.org/infra/cros/servo/ctxutil"
-	"go.chromium.org/infra/cros/servo/errors"
+	"infra/cros/servo/ctxutil"
+	"infra/cros/servo/errors"
 )
 
 const defaultPollInterval = 100 * time.Millisecond

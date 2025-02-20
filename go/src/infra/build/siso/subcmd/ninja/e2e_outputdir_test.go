@@ -13,8 +13,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"go.chromium.org/infra/build/siso/build"
-	"go.chromium.org/infra/build/siso/hashfs"
+	"infra/build/siso/build"
+	"infra/build/siso/hashfs"
 )
 
 func TestBuild_OutputDir(t *testing.T) {

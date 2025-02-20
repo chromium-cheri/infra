@@ -8,7 +8,7 @@ import (
 	"context"
 	"testing"
 
-	"go.chromium.org/infra/cros/recovery/scopes"
+	"infra/cros/recovery/scopes"
 )
 
 var enrichWithTrackingIdsCases = []struct {

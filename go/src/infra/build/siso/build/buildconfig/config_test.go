@@ -12,9 +12,9 @@ import (
 	"runtime"
 	"testing"
 
-	"go.chromium.org/infra/build/siso/build"
-	"go.chromium.org/infra/build/siso/execute"
-	"go.chromium.org/infra/build/siso/hashfs"
+	"infra/build/siso/build"
+	"infra/build/siso/execute"
+	"infra/build/siso/hashfs"
 )
 
 func TestConfig(t *testing.T) {

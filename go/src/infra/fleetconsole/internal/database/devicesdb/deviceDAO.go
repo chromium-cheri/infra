@@ -9,7 +9,7 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 
-	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"infra/fleetconsole/api/fleetconsolerpc"
 )
 
 // DeviceDAO represents a device as saved in AlloyDB

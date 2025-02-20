@@ -15,7 +15,7 @@ import (
 
 	"go.chromium.org/luci/common/api/gerrit"
 
-	"go.chromium.org/infra/cros/internal/shared"
+	"infra/cros/internal/shared"
 )
 
 type ExpectedFetch struct {

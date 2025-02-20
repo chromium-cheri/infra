@@ -10,7 +10,7 @@ import (
 	"log"
 	"os"
 
-	"go.chromium.org/infra/cros/cmd/cft/base-adb/internal/parser"
+	"infra/cros/cmd/cft/base-adb/internal/parser"
 )
 
 func main() {

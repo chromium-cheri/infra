@@ -10,7 +10,7 @@ import (
 
 	"cloud.google.com/go/datastore"
 
-	"go.chromium.org/infra/appengine/chrome-test-health/datastorage"
+	"infra/appengine/chrome-test-health/datastorage"
 )
 
 type SummaryCoverageData struct {

@@ -12,7 +12,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 
-	"go.chromium.org/infra/build/gong/gn/fs"
+	"infra/build/gong/gn/fs"
 )
 
 func TestTokenizer(t *testing.T) {

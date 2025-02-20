@@ -13,9 +13,9 @@ import (
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/internal/components"
-	"go.chromium.org/infra/cros/recovery/internal/components/linux"
-	"go.chromium.org/infra/cros/recovery/internal/execs/wifirouter/ssh"
+	"infra/cros/recovery/internal/components"
+	"infra/cros/recovery/internal/components/linux"
+	"infra/cros/recovery/internal/execs/wifirouter/ssh"
 )
 
 const (

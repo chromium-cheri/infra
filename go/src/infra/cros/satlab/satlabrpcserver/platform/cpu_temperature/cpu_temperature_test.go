@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils"
+	"infra/cros/satlab/satlabrpcserver/utils"
 )
 
 func TestGetCurrentTemperature(t *testing.T) {

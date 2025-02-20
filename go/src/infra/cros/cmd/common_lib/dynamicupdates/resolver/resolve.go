@@ -11,7 +11,7 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/cmd/common_lib/common"
+	"infra/cros/cmd/common_lib/common"
 )
 
 type DynamicPlaceholderLookup map[string]string

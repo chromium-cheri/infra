@@ -9,7 +9,7 @@ import (
 
 	"github.com/maruel/subcommands"
 
-	"go.chromium.org/infra/fleetconsole/cmd/consoleadmin/clilib"
+	"infra/fleetconsole/cmd/consoleadmin/clilib"
 )
 
 func main() {

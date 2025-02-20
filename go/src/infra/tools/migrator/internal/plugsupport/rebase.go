@@ -8,7 +8,7 @@ import (
 	"context"
 	"fmt"
 
-	"go.chromium.org/infra/tools/migrator"
+	"infra/tools/migrator"
 )
 
 // ExecuteRebase implements "rebase" subcommand.

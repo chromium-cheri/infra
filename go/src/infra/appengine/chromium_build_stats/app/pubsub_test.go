@@ -17,7 +17,7 @@ import (
 	"github.com/googleapis/google-cloud-go-testing/storage/stiface"
 	"google.golang.org/api/option"
 
-	"go.chromium.org/infra/appengine/chromium_build_stats/ninjalog"
+	"infra/appengine/chromium_build_stats/ninjalog"
 )
 
 var (
