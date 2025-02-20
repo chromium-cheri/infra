@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/infra/build/siso/execute"
+	"infra/build/siso/execute"
 )
 
 type fakeStepDef struct {

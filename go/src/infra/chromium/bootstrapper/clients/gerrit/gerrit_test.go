@@ -21,7 +21,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/grpc/grpcutil"
 
-	"go.chromium.org/infra/chromium/bootstrapper/clients/gob"
+	"infra/chromium/bootstrapper/clients/gob"
 )
 
 func TestGerritClientForHost(t *testing.T) {

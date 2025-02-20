@@ -12,8 +12,8 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 
-	"go.chromium.org/infra/tools/dirmd"
-	dirmdpb "go.chromium.org/infra/tools/dirmd/proto"
+	"infra/tools/dirmd"
+	dirmdpb "infra/tools/dirmd/proto"
 )
 
 func cmdCompute() *subcommands.Command {

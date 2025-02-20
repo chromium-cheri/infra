@@ -2,7 +2,7 @@ package main
 
 // import (
 // 	"context"
-// 	"go.chromium.org/infra/cros/internal/assert"
+// 	"infra/cros/internal/assert"
 // 	"testing"
 
 // 	testpb "go.chromium.org/chromiumos/config/go/test/api"

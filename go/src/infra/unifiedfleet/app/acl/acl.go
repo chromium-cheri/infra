@@ -7,7 +7,7 @@ package acl
 import (
 	"regexp"
 
-	"go.chromium.org/infra/unifiedfleet/app/config"
+	"infra/unifiedfleet/app/config"
 )
 
 // ACL contains a regular expression and mdb groups to map

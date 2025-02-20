@@ -18,7 +18,7 @@ import (
 
 	log "github.com/golang/glog"
 
-	"go.chromium.org/infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/clog"
 )
 
 // DepsLog is an in-memory representation of ninja's depslog.

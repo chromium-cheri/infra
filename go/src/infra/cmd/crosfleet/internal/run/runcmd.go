@@ -11,7 +11,7 @@ import (
 
 	"go.chromium.org/luci/common/cli"
 
-	"go.chromium.org/infra/cmd/crosfleet/internal/common"
+	"infra/cmd/crosfleet/internal/common"
 )
 
 const runCmdName = "run"

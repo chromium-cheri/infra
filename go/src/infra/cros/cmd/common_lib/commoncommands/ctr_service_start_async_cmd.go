@@ -5,7 +5,7 @@
 package commoncommands
 
 import (
-	"go.chromium.org/infra/cros/cmd/common_lib/interfaces"
+	"infra/cros/cmd/common_lib/interfaces"
 )
 
 // CtrServiceStartAsyncCmd represents ctr service start async command.

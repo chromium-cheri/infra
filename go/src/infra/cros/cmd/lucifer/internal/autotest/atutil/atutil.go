@@ -21,7 +21,7 @@ import (
 
 	"github.com/pkg/errors"
 
-	"go.chromium.org/infra/cros/cmd/lucifer/internal/autotest"
+	"infra/cros/cmd/lucifer/internal/autotest"
 )
 
 const (

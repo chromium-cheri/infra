@@ -7,7 +7,7 @@ package plugsupport
 import (
 	"context"
 
-	"go.chromium.org/infra/tools/migrator"
+	"infra/tools/migrator"
 )
 
 type reportSink struct {

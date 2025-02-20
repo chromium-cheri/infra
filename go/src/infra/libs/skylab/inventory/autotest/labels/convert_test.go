@@ -13,7 +13,7 @@ import (
 
 	"go.chromium.org/luci/common/testing/typed"
 
-	"go.chromium.org/infra/libs/skylab/inventory"
+	"infra/libs/skylab/inventory"
 )
 
 const fullTextProto = `

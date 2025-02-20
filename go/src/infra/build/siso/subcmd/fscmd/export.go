@@ -14,7 +14,7 @@ import (
 
 	"go.chromium.org/luci/common/cli"
 
-	"go.chromium.org/infra/build/siso/hashfs"
+	"infra/build/siso/hashfs"
 )
 
 func cmdFSExport() *subcommands.Command {

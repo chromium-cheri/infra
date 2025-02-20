@@ -22,7 +22,7 @@ import (
 	"google.golang.org/api/iterator"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.chromium.org/infra/libs/vmlab/api"
+	"infra/libs/vmlab/api"
 )
 
 const (

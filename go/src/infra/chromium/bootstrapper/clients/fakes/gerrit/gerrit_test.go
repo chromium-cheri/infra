@@ -15,7 +15,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"go.chromium.org/infra/chromium/bootstrapper/clients/gerrit"
+	"infra/chromium/bootstrapper/clients/gerrit"
 )
 
 func TestFactory(t *testing.T) {

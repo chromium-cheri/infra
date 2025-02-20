@@ -5,8 +5,8 @@
 package hostinfo
 
 import (
-	"go.chromium.org/infra/libs/skylab/inventory"
-	"go.chromium.org/infra/libs/skylab/inventory/autotest/labels"
+	"infra/libs/skylab/inventory"
+	"infra/libs/skylab/inventory/autotest/labels"
 )
 
 // ConvertDut converts the inventory DUT struct to Autotest hostinfo.

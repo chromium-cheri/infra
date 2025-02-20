@@ -19,7 +19,7 @@ import (
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/infra/build/siso/reapi/retry"
+	"infra/build/siso/reapi/retry"
 )
 
 // Empty is a digest of empty content.

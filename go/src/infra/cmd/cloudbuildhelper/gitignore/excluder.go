@@ -17,7 +17,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cmd/cloudbuildhelper/fileset"
+	"infra/cmd/cloudbuildhelper/fileset"
 )
 
 const gitDir = ".git"

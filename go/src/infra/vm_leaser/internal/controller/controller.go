@@ -23,8 +23,8 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/logging"
 
-	"go.chromium.org/infra/vm_leaser/internal/constants"
-	"go.chromium.org/infra/vm_leaser/internal/validation"
+	"infra/vm_leaser/internal/constants"
+	"infra/vm_leaser/internal/validation"
 )
 
 // computeInstancesClient interfaces the GCE instance client API.

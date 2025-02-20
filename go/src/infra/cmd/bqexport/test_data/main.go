@@ -10,8 +10,8 @@ import (
 	"cloud.google.com/go/bigquery"
 	"github.com/golang/protobuf/proto"
 
-	"go.chromium.org/infra/cmd/bqexport/testing"
-	"go.chromium.org/infra/libs/bqschema/tabledef"
+	"infra/cmd/bqexport/testing"
+	"infra/libs/bqschema/tabledef"
 )
 
 func main() {

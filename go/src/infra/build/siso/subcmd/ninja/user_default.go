@@ -10,7 +10,7 @@ import (
 	"context"
 	"os/user"
 
-	"go.chromium.org/infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/clog"
 )
 
 func lookupUser(ctx context.Context) string {

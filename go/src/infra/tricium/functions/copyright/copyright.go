@@ -15,7 +15,7 @@ import (
 	"regexp"
 	"strings"
 
-	tricium "go.chromium.org/infra/tricium/api/v1"
+	tricium "infra/tricium/api/v1"
 )
 
 const (

@@ -3,7 +3,7 @@ package monorailtest
 import (
 	"context"
 
-	"go.chromium.org/infra/monorail"
+	"infra/monorail"
 )
 
 // ServerMock delegates method implementations to function pointers.

@@ -10,7 +10,7 @@ import (
 	"sort"
 	"time"
 
-	"go.chromium.org/infra/cmd/labtunnel/log"
+	"infra/cmd/labtunnel/log"
 )
 
 type Executor func(ctx context.Context, r *Runner) error

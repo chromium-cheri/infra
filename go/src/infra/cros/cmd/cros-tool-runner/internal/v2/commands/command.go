@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"go.chromium.org/infra/cros/cmd/cros-tool-runner/internal/common"
+	"infra/cros/cmd/cros-tool-runner/internal/common"
 )
 
 const (

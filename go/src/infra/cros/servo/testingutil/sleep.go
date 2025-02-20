@@ -8,7 +8,7 @@ import (
 	"context"
 	"time"
 
-	"go.chromium.org/infra/cros/servo/errors"
+	"infra/cros/servo/errors"
 )
 
 // Sleep implements testing.Sleep.

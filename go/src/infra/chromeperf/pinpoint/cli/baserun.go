@@ -36,7 +36,7 @@ import (
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/chromeperf/pinpoint/proto"
+	"infra/chromeperf/pinpoint/proto"
 )
 
 type baseCommandRun struct {

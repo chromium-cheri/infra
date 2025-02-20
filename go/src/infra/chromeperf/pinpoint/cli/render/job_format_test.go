@@ -25,7 +25,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"go.chromium.org/infra/chromeperf/pinpoint/proto"
+	"infra/chromeperf/pinpoint/proto"
 )
 
 func TestJobRenderingLegacyURL(t *testing.T) {

@@ -13,7 +13,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 
-	"go.chromium.org/infra/appengine/crosskylabadmin/site"
+	"infra/appengine/crosskylabadmin/site"
 )
 
 // Constants for possible locations of the CrOSSkylabAdmin service.

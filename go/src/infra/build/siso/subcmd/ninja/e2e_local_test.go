@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"go.chromium.org/infra/build/siso/build"
-	"go.chromium.org/infra/build/siso/hashfs"
+	"infra/build/siso/build"
+	"infra/build/siso/hashfs"
 )
 
 // Test schedule for abs path correctly. b/354792946

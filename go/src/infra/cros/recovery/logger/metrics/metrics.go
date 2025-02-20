@@ -12,7 +12,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/libs/skylab/buildbucket"
+	"infra/libs/skylab/buildbucket"
 )
 
 // ActionStatus is the status of an action.

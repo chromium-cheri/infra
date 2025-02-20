@@ -13,8 +13,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/internal/log"
-	"go.chromium.org/infra/cros/recovery/tlw"
+	"infra/cros/recovery/internal/log"
+	"infra/cros/recovery/tlw"
 )
 
 // Store holds a DUT's localDUTState and dut host name.

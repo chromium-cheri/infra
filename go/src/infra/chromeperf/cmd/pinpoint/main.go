@@ -17,7 +17,7 @@ package main
 import (
 	"os"
 
-	"go.chromium.org/infra/chromeperf/pinpoint/cli"
+	"infra/chromeperf/pinpoint/cli"
 )
 
 func main() {

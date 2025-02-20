@@ -12,7 +12,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"go.chromium.org/infra/appengine/chromium_build_stats/ninjalog"
+	"infra/appengine/chromium_build_stats/ninjalog"
 )
 
 var ninjaLog = flag.String("ninjalog", "", "")

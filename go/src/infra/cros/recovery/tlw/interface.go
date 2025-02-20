@@ -8,7 +8,7 @@ package tlw
 import (
 	"context"
 
-	"go.chromium.org/infra/cros/dutstate"
+	"infra/cros/dutstate"
 )
 
 // Access represent TLW level to access to the devices and inventory.

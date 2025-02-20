@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/infra/cros/recovery/logger"
+	"infra/cros/recovery/logger"
 )
 
 // Use cases to test parseServodLogTime function.

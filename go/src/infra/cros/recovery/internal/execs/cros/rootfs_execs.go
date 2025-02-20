@@ -9,8 +9,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/internal/components/cros"
-	"go.chromium.org/infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/components/cros"
+	"infra/cros/recovery/internal/execs"
 )
 
 // verifyRootfsIsUsingVerity confirms that rootfs is using verity

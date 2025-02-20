@@ -27,7 +27,7 @@ import (
 	"runtime/pprof"
 	"time"
 
-	"go.chromium.org/infra/appengine/chromium_build_stats/ninjalog"
+	"infra/appengine/chromium_build_stats/ninjalog"
 )
 
 var (

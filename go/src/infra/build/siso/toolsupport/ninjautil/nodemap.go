@@ -10,7 +10,7 @@ import (
 	"hash/maphash"
 	"sync/atomic"
 
-	"go.chromium.org/infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/clog"
 )
 
 const nodeMapArraySize = 1 << 25

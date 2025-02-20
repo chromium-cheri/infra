@@ -12,7 +12,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	"go.chromium.org/infra/cros/recovery/tlw"
+	"infra/cros/recovery/tlw"
 )
 
 func TestToLabDut(t *testing.T) {

@@ -15,7 +15,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
-	"go.chromium.org/infra/cros/cmd/common_lib/common"
+	"infra/cros/cmd/common_lib/common"
 )
 
 // AdbBase implements the prepper for adb-base container.

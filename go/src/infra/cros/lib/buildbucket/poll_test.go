@@ -16,7 +16,7 @@ import (
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 
-	"go.chromium.org/infra/cros/lib/buildbucket"
+	"infra/cros/lib/buildbucket"
 )
 
 var (

@@ -13,8 +13,8 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/router"
 
-	"go.chromium.org/infra/appengine/sheriff-o-matic/som/client"
-	"go.chromium.org/infra/appengine/sheriff-o-matic/som/client/test"
+	"infra/appengine/sheriff-o-matic/som/client"
+	"infra/appengine/sheriff-o-matic/som/client/test"
 )
 
 func TestRevRangeHandler(t *testing.T) {

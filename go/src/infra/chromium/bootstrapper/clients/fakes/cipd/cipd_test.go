@@ -14,8 +14,8 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	real "go.chromium.org/infra/chromium/bootstrapper/clients/cipd"
-	"go.chromium.org/infra/chromium/util"
+	real "infra/chromium/bootstrapper/clients/cipd"
+	"infra/chromium/util"
 )
 
 func collect(cipdRoot, subdir string) map[string]string {

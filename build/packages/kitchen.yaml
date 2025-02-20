@@ -39,7 +39,7 @@ platforms:
   - windows-amd64
   - windows-arm64
 go_packages:
-  - go.chromium.org/infra/tools/kitchen
+  - infra/tools/kitchen
 root: ../../go/bin
 data:
   - file: kitchen${exe_suffix}

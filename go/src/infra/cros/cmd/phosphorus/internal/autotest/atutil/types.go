@@ -5,8 +5,8 @@
 package atutil
 
 import (
-	"go.chromium.org/infra/cros/cmd/phosphorus/internal/autotest"
-	"go.chromium.org/infra/cros/cmd/phosphorus/internal/osutil"
+	"infra/cros/cmd/phosphorus/internal/autotest"
+	"infra/cros/cmd/phosphorus/internal/osutil"
 )
 
 // MainJob describes the overall job, which dictates certain job

@@ -14,7 +14,7 @@ import (
 
 	"go.chromium.org/chromiumos/infra/proto/go/testplans"
 
-	"go.chromium.org/infra/cros/internal/testplan/compatibility/priority"
+	"infra/cros/internal/testplan/compatibility/priority"
 )
 
 func TestRandomWeighted_MixedPriorities(t *testing.T) {

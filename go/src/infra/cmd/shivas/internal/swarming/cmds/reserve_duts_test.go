@@ -8,7 +8,7 @@ import (
 	"context"
 	"testing"
 
-	"go.chromium.org/infra/cmd/shivas/site"
+	"infra/cmd/shivas/site"
 )
 
 // TestScheduleReserveBuilder tests that scheduling a repair builder produces the correct taskID.

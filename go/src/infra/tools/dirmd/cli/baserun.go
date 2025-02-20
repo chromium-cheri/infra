@@ -13,7 +13,7 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 
-	"go.chromium.org/infra/tools/dirmd"
+	"infra/tools/dirmd"
 )
 
 // baseCommandRun provides common command run functionality.
