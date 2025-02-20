@@ -16,10 +16,10 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/satlab/common/paths"
-	"go.chromium.org/infra/cros/satlab/common/satlabcommands"
-	"go.chromium.org/infra/cros/satlab/common/utils/executor"
-	"go.chromium.org/infra/cros/satlab/common/utils/misc"
+	"infra/cros/satlab/common/paths"
+	"infra/cros/satlab/common/satlabcommands"
+	"infra/cros/satlab/common/utils/executor"
+	"infra/cros/satlab/common/utils/misc"
 )
 
 const gcloudSDKVersion = "507.0.0"

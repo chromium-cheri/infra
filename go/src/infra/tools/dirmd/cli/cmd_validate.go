@@ -11,7 +11,7 @@ import (
 
 	"go.chromium.org/luci/common/data/text"
 
-	"go.chromium.org/infra/tools/dirmd"
+	"infra/tools/dirmd"
 )
 
 func cmdValidate() *subcommands.Command {

@@ -12,7 +12,7 @@ import (
 
 	suschpb "go.chromium.org/chromiumos/infra/proto/go/testplans"
 
-	"go.chromium.org/infra/cros/cmd/kron/common"
+	"infra/cros/cmd/kron/common"
 )
 
 func TestIsBuildTooOldDaily(t *testing.T) {

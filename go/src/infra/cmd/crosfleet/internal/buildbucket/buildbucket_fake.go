@@ -15,7 +15,7 @@ import (
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 
-	"go.chromium.org/infra/cmd/crosfleet/internal/common"
+	"infra/cmd/crosfleet/internal/common"
 )
 
 // ScheduleParams encapsulates a subset of ScheduleBuildRequest fields to

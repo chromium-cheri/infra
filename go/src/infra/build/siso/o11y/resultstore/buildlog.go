@@ -5,7 +5,7 @@
 package resultstore
 
 import (
-	"go.chromium.org/infra/build/siso/reapi/digest"
+	"infra/build/siso/reapi/digest"
 )
 
 func (u *Uploader) AddBuildLog(msg string) {

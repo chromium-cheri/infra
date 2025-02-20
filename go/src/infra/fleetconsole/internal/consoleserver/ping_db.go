@@ -12,7 +12,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 
-	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"infra/fleetconsole/api/fleetconsolerpc"
 )
 
 // PingDB pings the database.

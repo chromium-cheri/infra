@@ -9,7 +9,7 @@ import (
 
 	"github.com/maruel/subcommands"
 
-	"go.chromium.org/infra/tools/migrator/internal/plugsupport"
+	"infra/tools/migrator/internal/plugsupport"
 )
 
 func cmdStatus(opts cmdBaseOptions) *subcommands.Command {

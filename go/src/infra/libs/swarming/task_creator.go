@@ -13,8 +13,8 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cmdsupport/cmdlib"
-	sw "go.chromium.org/infra/libs/skylab/swarming"
+	"infra/cmdsupport/cmdlib"
+	sw "infra/libs/skylab/swarming"
 )
 
 const (

@@ -9,7 +9,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/tlw"
+	"infra/cros/recovery/tlw"
 )
 
 // RPMAction perform RPM action on RPM outlet.

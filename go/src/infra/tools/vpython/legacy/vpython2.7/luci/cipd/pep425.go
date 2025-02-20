@@ -17,7 +17,7 @@ package cipd
 import (
 	"strings"
 
-	"go.chromium.org/infra/tools/vpython/legacy/vpython2.7/luci/api/vpython"
+	"infra/tools/vpython/legacy/vpython2.7/luci/api/vpython"
 )
 
 // PlatformForPEP425Tag returns the CIPD platform inferred from a given Python

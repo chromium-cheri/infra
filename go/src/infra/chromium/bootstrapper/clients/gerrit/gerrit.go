@@ -17,7 +17,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 
-	"go.chromium.org/infra/chromium/bootstrapper/clients/gob"
+	"infra/chromium/bootstrapper/clients/gob"
 )
 
 type Client struct {

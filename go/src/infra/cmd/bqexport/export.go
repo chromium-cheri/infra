@@ -20,7 +20,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	luciproto "go.chromium.org/luci/common/proto"
 
-	"go.chromium.org/infra/libs/bqschema/tabledef"
+	"infra/libs/bqschema/tabledef"
 )
 
 func sanitizeComment(v string) string {
@@ -52,7 +52,7 @@ var structTemplate = template.Must(template.New("").
 
 package {{.Package}}
 
-import pb "go.chromium.org/infra/libs/bqschema/tabledef"
+import pb "infra/libs/bqschema/tabledef"
 {{range .Imports -}}
 import {{.Alias}} "{{.Path}}"
 {{end -}}

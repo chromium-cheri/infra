@@ -22,7 +22,7 @@ import (
 	spb "google.golang.org/genproto/googleapis/rpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.chromium.org/infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/clog"
 )
 
 // Context is a trace context.

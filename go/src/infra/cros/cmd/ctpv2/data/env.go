@@ -9,7 +9,7 @@ import (
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
 
-	"go.chromium.org/infra/libs/skylab/worker"
+	"infra/libs/skylab/worker"
 )
 
 // env implements the worker.Environment interface.

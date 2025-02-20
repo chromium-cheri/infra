@@ -18,7 +18,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
-	. "go.chromium.org/infra/cros/cmd/ctpv2-filters/provision-filter"
+	. "infra/cros/cmd/ctpv2-filters/provision-filter"
 )
 
 const (

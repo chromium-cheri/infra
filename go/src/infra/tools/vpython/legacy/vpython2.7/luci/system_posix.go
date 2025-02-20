@@ -25,8 +25,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/system/environ"
 
-	"go.chromium.org/infra/tools/vpython/legacy/vpython2.7/luci/python"
-	"go.chromium.org/infra/tools/vpython/legacy/vpython2.7/luci/venv"
+	"infra/tools/vpython/legacy/vpython2.7/luci/python"
+	"infra/tools/vpython/legacy/vpython2.7/luci/venv"
 )
 
 // systemSpecificLaunch launches the process described by "cmd" while ensuring

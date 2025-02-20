@@ -9,7 +9,7 @@ package repoimport
 import (
 	"context"
 
-	"go.chromium.org/infra/appengine/cr-rev/common"
+	"infra/appengine/cr-rev/common"
 )
 
 // Importer defines interface for importing a repository.

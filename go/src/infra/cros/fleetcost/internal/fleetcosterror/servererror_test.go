@@ -13,7 +13,7 @@ import (
 
 	"go.chromium.org/luci/common/testing/typed"
 
-	"go.chromium.org/infra/cros/fleetcost/internal/fleetcosterror"
+	"infra/cros/fleetcost/internal/fleetcosterror"
 )
 
 func TestWithDefaultCode(t *testing.T) {

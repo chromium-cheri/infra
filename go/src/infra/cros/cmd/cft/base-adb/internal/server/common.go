@@ -20,7 +20,7 @@ import (
 	"go.chromium.org/chromiumos/test/util/portdiscovery"
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/cmd/cft/base-adb/internal/version"
+	"infra/cros/cmd/cft/base-adb/internal/version"
 )
 
 // Server to run adb service.

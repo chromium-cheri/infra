@@ -30,7 +30,7 @@ import (
 	"go.chromium.org/luci/lucictx"
 	"go.chromium.org/luci/luciexe/build"
 
-	"go.chromium.org/infra/experimental/swarming/fakebuild/fakebuildpb"
+	"infra/experimental/swarming/fakebuild/fakebuildpb"
 )
 
 var inputProps = build.RegisterInputProperty[*fakebuildpb.Inputs]("")

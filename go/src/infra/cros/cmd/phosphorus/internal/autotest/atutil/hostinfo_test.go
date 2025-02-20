@@ -15,7 +15,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
-	"go.chromium.org/infra/cros/internal/assert"
+	"infra/cros/internal/assert"
 )
 
 // Matches the sample host info file at test_data/host_info.json.

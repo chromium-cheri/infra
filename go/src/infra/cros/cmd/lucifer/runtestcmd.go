@@ -12,8 +12,8 @@ import (
 
 	"github.com/google/subcommands"
 
-	"go.chromium.org/infra/cros/cmd/lucifer/internal/api"
-	"go.chromium.org/infra/cros/cmd/lucifer/internal/event"
+	"infra/cros/cmd/lucifer/internal/api"
+	"infra/cros/cmd/lucifer/internal/event"
 )
 
 type runTestCmd struct {

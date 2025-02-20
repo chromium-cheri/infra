@@ -15,8 +15,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/internal/cmd"
-	"go.chromium.org/infra/cros/internal/util"
+	"infra/cros/internal/cmd"
+	"infra/cros/internal/util"
 )
 
 type Client struct {

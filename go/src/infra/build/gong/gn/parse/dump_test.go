@@ -10,7 +10,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
-	"go.chromium.org/infra/build/gong/gn/syntax"
+	"infra/build/gong/gn/syntax"
 )
 
 func TestDump(t *testing.T) {

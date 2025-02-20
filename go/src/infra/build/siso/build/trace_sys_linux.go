@@ -15,7 +15,7 @@ import (
 	"strconv"
 	"time"
 
-	"go.chromium.org/infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/clog"
 )
 
 type sysRecord struct {

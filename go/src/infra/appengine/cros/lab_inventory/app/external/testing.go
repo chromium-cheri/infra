@@ -7,7 +7,7 @@ package external
 import (
 	"context"
 
-	"go.chromium.org/infra/appengine/cros/lab_inventory/app/frontend/fake"
+	"infra/appengine/cros/lab_inventory/app/frontend/fake"
 )
 
 // WithTestingContext allows for mocked external interface.

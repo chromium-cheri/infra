@@ -10,7 +10,7 @@ import (
 
 	"go.chromium.org/chromiumos/infra/proto/go/testplans"
 
-	"go.chromium.org/infra/cros/internal/match"
+	"infra/cros/internal/match"
 )
 
 type testType int

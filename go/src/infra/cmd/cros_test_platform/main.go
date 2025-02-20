@@ -15,8 +15,8 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/logging/gologger"
 
-	"go.chromium.org/infra/cmd/cros_test_platform/internal/cmd"
-	"go.chromium.org/infra/cmd/cros_test_platform/internal/site"
+	"infra/cmd/cros_test_platform/internal/cmd"
+	"infra/cmd/cros_test_platform/internal/site"
 )
 
 func getApplication() *cli.Application {

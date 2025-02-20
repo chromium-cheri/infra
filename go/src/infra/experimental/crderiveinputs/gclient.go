@@ -25,7 +25,7 @@ import (
 	"go.chromium.org/luci/common/exec"
 	"go.chromium.org/luci/common/flag/stringmapflag"
 
-	"go.chromium.org/infra/experimental/crderiveinputs/inputpb"
+	"infra/experimental/crderiveinputs/inputpb"
 )
 
 //go:embed all:embed

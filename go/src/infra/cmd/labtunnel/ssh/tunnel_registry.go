@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"strings"
 
-	"go.chromium.org/infra/cmd/labtunnel/log"
+	"infra/cmd/labtunnel/log"
 )
 
 // TunnelRegistry records mappings of remote hostnames to local hostnames that

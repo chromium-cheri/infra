@@ -10,7 +10,7 @@ import (
 
 	"go.chromium.org/luci/common/testing/ftt"
 
-	"go.chromium.org/infra/appengine/cr-rev/common"
+	"infra/appengine/cr-rev/common"
 )
 
 func factoryFunc(m map[common.GitRepository]Importer) ImporterFactory {

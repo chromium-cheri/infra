@@ -7,7 +7,7 @@ package dumper
 import (
 	"context"
 
-	"go.chromium.org/infra/unifiedfleet/app/controller"
+	"infra/unifiedfleet/app/controller"
 )
 
 // getBotConfigs reads the bot configs.

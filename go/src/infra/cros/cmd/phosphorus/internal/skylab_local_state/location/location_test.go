@@ -10,7 +10,7 @@ package location_test
 import (
 	"testing"
 
-	"go.chromium.org/infra/cros/cmd/phosphorus/internal/skylab_local_state/location"
+	"infra/cros/cmd/phosphorus/internal/skylab_local_state/location"
 )
 
 func TestResultsParentDir(t *testing.T) {

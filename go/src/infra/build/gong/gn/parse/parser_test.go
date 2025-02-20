@@ -14,8 +14,8 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 
-	"go.chromium.org/infra/build/gong/gn/fs"
-	"go.chromium.org/infra/build/gong/gn/syntax"
+	"infra/build/gong/gn/fs"
+	"infra/build/gong/gn/syntax"
 )
 
 func TestParse_Simple(t *testing.T) {

@@ -14,7 +14,7 @@ import (
 
 	log "github.com/golang/glog"
 
-	"go.chromium.org/infra/build/siso/o11y/clog"
+	"infra/build/siso/o11y/clog"
 )
 
 // ParseDepsFile parses *.d file in fname on fsys.

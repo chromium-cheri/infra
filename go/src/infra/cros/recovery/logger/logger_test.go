@@ -11,7 +11,7 @@ import (
 	"os"
 	"testing"
 
-	"go.chromium.org/infra/cros/internal/assert"
+	"infra/cros/internal/assert"
 )
 
 var want = `

@@ -9,7 +9,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"go.chromium.org/infra/cros/cmd/btpeer_manager/dirs"
+	"infra/cros/cmd/btpeer_manager/dirs"
 )
 
 func cleanCmd(dirContext *dirs.DirContext) *cobra.Command {

@@ -7,7 +7,7 @@ package commands
 import (
 	"testing"
 
-	"go.chromium.org/infra/libs/skylab/inventory"
+	"infra/libs/skylab/inventory"
 )
 
 func TestCreateLabels(t *testing.T) {

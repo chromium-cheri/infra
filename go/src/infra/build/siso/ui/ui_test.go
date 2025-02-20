@@ -7,7 +7,7 @@ package ui_test
 import (
 	"testing"
 
-	"go.chromium.org/infra/build/siso/ui"
+	"infra/build/siso/ui"
 )
 
 func TestStripANSIEscapeCodes(t *testing.T) {

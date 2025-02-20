@@ -7,7 +7,7 @@ package config
 import (
 	"github.com/spf13/cobra"
 
-	"go.chromium.org/infra/cros/cmd/btpeer_manager/dirs"
+	"infra/cros/cmd/btpeer_manager/dirs"
 )
 
 const defaultLocalConfigFilename = "raspios_cros_btpeer_image_config.json"

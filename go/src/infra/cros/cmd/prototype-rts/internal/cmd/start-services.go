@@ -6,7 +6,7 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/logging"
 
-	"go.chromium.org/infra/cros/cmd/prototype-rts/internal/service"
+	"infra/cros/cmd/prototype-rts/internal/service"
 )
 
 // StartServices starts the RTS gRPC services.

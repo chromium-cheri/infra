@@ -18,7 +18,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.chromium.org/infra/build/kajiya/blobstore"
+	"infra/build/kajiya/blobstore"
 )
 
 // Service implements the REAPI ActionCache service.

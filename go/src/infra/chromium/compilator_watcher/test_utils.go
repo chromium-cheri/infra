@@ -4,7 +4,7 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.chromium.org/infra/chromium/util"
+	"infra/chromium/util"
 )
 
 func jsonToStruct(json string) *structpb.Struct {

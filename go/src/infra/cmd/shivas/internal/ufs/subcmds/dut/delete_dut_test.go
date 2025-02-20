@@ -7,7 +7,7 @@ package dut
 import (
 	"testing"
 
-	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // TestDeleteDutNamespace tests the output of getNamespace to ensure the

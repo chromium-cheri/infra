@@ -162,7 +162,7 @@ import (
 
 	"go.chromium.org/luci/luciexe/build"
 
-	"go.chromium.org/infra/experimental/golangbuild/golangbuildpb"
+	"infra/experimental/golangbuild/golangbuildpb"
 )
 
 var ioProps = build.RegisterSplitProperty[*golangbuildpb.Inputs, *golangbuildpb.Outputs]("")

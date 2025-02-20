@@ -20,7 +20,7 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/infra/libs/skylab/common/errctx"
+	"infra/libs/skylab/common/errctx"
 )
 
 func TestCustomCancel(t *testing.T) {

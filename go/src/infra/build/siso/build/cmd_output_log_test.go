@@ -9,8 +9,8 @@ import (
 	"errors"
 	"testing"
 
-	"go.chromium.org/infra/build/siso/execute"
-	"go.chromium.org/infra/build/siso/ui"
+	"infra/build/siso/execute"
+	"infra/build/siso/ui"
 )
 
 func TestCmdOutput(t *testing.T) {

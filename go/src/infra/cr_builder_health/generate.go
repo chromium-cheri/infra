@@ -22,7 +22,7 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/luciexe/build"
 
-	"go.chromium.org/infra/cr_builder_health/healthpb"
+	"infra/cr_builder_health/healthpb"
 )
 
 type Row struct {

@@ -21,11 +21,11 @@ import (
 	"go.chromium.org/luci/common/errors"
 	prpc "go.chromium.org/luci/grpc/prpc"
 
-	"go.chromium.org/infra/cmdsupport/cmdlib"
-	fleetcostpb "go.chromium.org/infra/cros/fleetcost/api/models"
-	fleetcostAPI "go.chromium.org/infra/cros/fleetcost/api/rpc"
-	"go.chromium.org/infra/cros/fleetcost/internal/site"
-	"go.chromium.org/infra/cros/fleetcost/internal/validation"
+	"infra/cmdsupport/cmdlib"
+	fleetcostpb "infra/cros/fleetcost/api/models"
+	fleetcostAPI "infra/cros/fleetcost/api/rpc"
+	"infra/cros/fleetcost/internal/site"
+	"infra/cros/fleetcost/internal/validation"
 )
 
 var BatchCreateCICommand *subcommands.Command = &subcommands.Command{

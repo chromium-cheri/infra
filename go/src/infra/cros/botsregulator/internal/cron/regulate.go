@@ -11,7 +11,7 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 
-	"go.chromium.org/infra/cros/botsregulator/internal/regulator"
+	"infra/cros/botsregulator/internal/regulator"
 )
 
 var dronePrefix = "crossk"

@@ -5,7 +5,7 @@
 package config
 
 import (
-	"go.chromium.org/infra/libs/vmlab/api"
+	"infra/libs/vmlab/api"
 )
 
 var ConfigMapping = map[string]*BuiltinConfig{

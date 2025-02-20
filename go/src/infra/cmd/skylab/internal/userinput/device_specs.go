@@ -16,8 +16,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/libs/skylab/common/heuristics"
-	"go.chromium.org/infra/libs/skylab/inventory"
+	"infra/libs/skylab/common/heuristics"
+	"infra/libs/skylab/inventory"
 )
 
 const defaultCriticalPool = "DUT_POOL_QUOTA"

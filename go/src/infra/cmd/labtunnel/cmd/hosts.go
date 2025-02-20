@@ -10,7 +10,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"go.chromium.org/infra/cmd/labtunnel/ssh"
+	"infra/cmd/labtunnel/ssh"
 )
 
 var (

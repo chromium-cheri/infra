@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"time"
 
-	"go.chromium.org/infra/appengine/chrome-test-health/datastorage"
+	"infra/appengine/chrome-test-health/datastorage"
 )
 
 type DependencyRepository struct {

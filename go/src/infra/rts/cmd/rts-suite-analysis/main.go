@@ -18,7 +18,7 @@ import (
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 
-	"go.chromium.org/infra/rts/internal/chromium"
+	"infra/rts/internal/chromium"
 )
 
 var logCfg = gologger.LoggerConfig{

@@ -15,7 +15,7 @@ import (
 
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 
-	"go.chromium.org/infra/cros/internal/shared"
+	"infra/cros/internal/shared"
 )
 
 func TestGetChangeRev_success(t *testing.T) {

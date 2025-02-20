@@ -11,7 +11,7 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 
-	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"infra/fleetconsole/api/fleetconsolerpc"
 )
 
 func CountDevices(ctx context.Context, dbConn *sql.DB, filter string) (*fleetconsolerpc.CountDevicesResponse, error) {

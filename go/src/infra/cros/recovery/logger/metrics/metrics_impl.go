@@ -13,7 +13,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/logger"
+	"infra/cros/recovery/logger"
 )
 
 // metrics is a default Metric implementation that logs all events

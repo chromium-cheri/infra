@@ -10,7 +10,7 @@ import (
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/luciexe/build"
 
-	"go.chromium.org/infra/cros/cmd/common_lib/interfaces"
+	"infra/cros/cmd/common_lib/interfaces"
 )
 
 // DryRunScheduler defines a scheduler that doesn't schedule request(s)

@@ -8,7 +8,7 @@ import (
 	"context"
 	"os"
 
-	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"infra/fleetconsole/api/fleetconsolerpc"
 )
 
 // CleanExit exits the current process.
