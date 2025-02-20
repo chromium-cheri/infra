@@ -63,6 +63,30 @@
       },
       "revId": "5ae57522ca380a1f6d43c09b49af4b2940ebd246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3032df_9834bcf6",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/frontend.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-20T23:05:39Z",
+      "side": 1,
+      "message": "Done. Fixed with a whole mess of CLs.",
+      "parentUuid": "41a44d56_c024361b",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 64
+      },
+      "revId": "5ae57522ca380a1f6d43c09b49af4b2940ebd246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
