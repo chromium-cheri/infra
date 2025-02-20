@@ -16,6 +16,23 @@
       "message": "Add owner of golangbuild",
       "revId": "392faf09496854b2842230f672a931ca17686e32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b73f4bf1_7ba2c653",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-02-20T19:43:26Z",
+      "side": 1,
+      "message": "In golangbuild it changes some of the %v to %w, which is a behavior and API change rather than formatting. In some of the cases it might be no-op or a slight improvement, in others it\u0027s not an really an improvement but harmless.\n\nThe rationale I see from golanglint-ci output is: \"non-wrapping format verb for fmt.Errorf. Use `%w` to format errors (errorlint)\", which isn\u0027t very motivating. https://go.dev/blog/go1.13-errors#whether-to-wrap covers some of the factors going into the decision of whether to wrap.\n\nIt\u0027s fine for now, and I\u0027ll look if its configuration is something we can refine in this directory if needed. Thanks.",
+      "revId": "392faf09496854b2842230f672a931ca17686e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
