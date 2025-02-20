@@ -16,6 +16,24 @@
       "message": "hmmmmmmmm should these be removed?",
       "revId": "8d77e6a3fd7d979461b733dfb07ebc0a40de9786",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8029caf3_0e79b497",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-20T20:20:42Z",
+      "side": 1,
+      "message": "crosskylabadmin needs some general cleanup, sadly. I can do it in a follow-up CL.\n\nThey are used in other files.\n\nHonestly, I think I\u0027ll just remove the type and use a string instead. This was massive overengineering.",
+      "parentUuid": "68cc876c_b173d915",
+      "revId": "8d77e6a3fd7d979461b733dfb07ebc0a40de9786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
