@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e745257e_fc317f23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-20T22:23:29Z",
+      "side": 1,
+      "message": "The presubmit failure is due to a staticcheck config setting that is too strict. That is why I chumped.",
+      "revId": "7083b768879f1367644dc43bee4f944dea1a1d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
