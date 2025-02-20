@@ -16,6 +16,24 @@
       "message": "Ah, does RBE retain the link error? So, will this fix retrieve it instead of surpressing it due to reapi error?",
       "revId": "917944de139ec31b35cd2e4617e3979ba3aeff8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac145751_d5416c6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-20T07:27:32Z",
+      "side": 1,
+      "message": "yeah, response had stdout digest\nso we could show link error, but fail with internal error, not exit\u003d1?",
+      "parentUuid": "bd7d7f0f_c9723a81",
+      "revId": "917944de139ec31b35cd2e4617e3979ba3aeff8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
