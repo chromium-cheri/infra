@@ -98,6 +98,30 @@
       },
       "revId": "0aa94a37d8f558b5db9c96f073ee282e40900bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89c3183c_0e1bbf59",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/bigquery/bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-02-20T17:57:45Z",
+      "side": 1,
+      "message": "updated.\n\nI remove bot-related fields (bot status, event, cur task, ...), drone-related fields (UFS doesn\u0027t have these), os_version (it\u0027s from version in bot attributes, not sure why we capture it),",
+      "parentUuid": "735fd7dc_1e9fcfc7",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 28
+      },
+      "revId": "0aa94a37d8f558b5db9c96f073ee282e40900bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
