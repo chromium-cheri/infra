@@ -34,6 +34,24 @@
       "parentUuid": "bd7d7f0f_c9723a81",
       "revId": "917944de139ec31b35cd2e4617e3979ba3aeff8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33dbb85e_7e5c8119",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-20T07:29:27Z",
+      "side": 1,
+      "message": "Oh, that\u0027s better! I think users don\u0027t care if it\u0027s internal error or exit\u003d1 that much. \nCan you update this in the CL description?",
+      "parentUuid": "ac145751_d5416c6d",
+      "revId": "917944de139ec31b35cd2e4617e3979ba3aeff8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
