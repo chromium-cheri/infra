@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7347a137_b3cf9f4d",
+        "filename": "appengine/predator/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1172779
+      },
+      "writtenOn": "2025-02-20T17:19:40Z",
+      "side": 1,
+      "message": "You can omit this line. Fracas was a crash project that no longer exists. Code/references to \"fracas\" can be removed when convenient to do.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd9eb823_7f1a6007",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "appengine/predator/README.md",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3bda5fcbe8b24aadde0a05cd5ab3d9b19b10d408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
