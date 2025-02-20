@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ea0d91_e6faa30a",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastorage/datastore_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-20T06:42:26Z",
+      "side": 1,
+      "message": "We have a discussion in the team that you need to decide if `%w` is appropriate. \n\nhttps://go.dev/blog/go1.13-errors#whether-to-wrap\n\u003e When adding additional context to an error, either with fmt.Errorf or by implementing a custom type, you need to decide whether the new error should wrap the original. There is no single answer to this question; it depends on the context in which the new error is created. Wrap an error to expose it to callers. Do not wrap an error when doing so would expose implementation details.\n\nCan we tweak the config about the error wrapping before enforcing the format to the repo entirely?",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "4a074e9a338ea14c215a2cf7496a7f64fef231ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
