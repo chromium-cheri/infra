@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a624137_a087fbb1",
+        "filename": "go/src/infra/tools/backuptogs/backuptogs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-20T21:27:54Z",
+      "side": 1,
+      "message": "ugh, this code is... yuck... is this thing even built/used?",
+      "revId": "28dac635730401315b96b5ade361ec4f302351f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d1c908e_797260e8",
         "filename": "go/src/infra/tools/backuptogs/backuptogs.go",
         "patchSetId": 1
