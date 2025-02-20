@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d07f595c_f2140201",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-02-20T20:37:59Z",
+      "side": 1,
+      "message": "golangbuild changes LGTM.",
+      "revId": "5ae57522ca380a1f6d43c09b49af4b2940ebd246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b71dcf5_28261504",
