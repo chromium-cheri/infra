@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05e9688_e4dbddce",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-02-20T16:01:09Z",
+      "side": 1,
+      "message": "From chat: I don\u0027t think this leaks information, If we already had a env var for this (which gets published to milo/logs). \n\nNit: I\u0027d be more concerned about this not being the default path on some wierd setup somewhere. (or the one you checked was an outlier)",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 3
+      },
+      "revId": "29a2bccd7faf6468e29a004efa6c9f88f4e36fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
