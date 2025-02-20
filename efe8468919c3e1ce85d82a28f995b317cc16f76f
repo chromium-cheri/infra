@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cbe99d8_b4b6df48",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-02-20T10:14:17Z",
+      "side": 1,
+      "message": "What if we have one bad batch of devices at the beginning but the rest would be good to write? I would prefer writing all the chunks that we can and maybe failing later after that.\nAlternatively, if we decide that if we can\u0027t write one we shouldn\u0027t write any, we should be doing all of this in a transaction.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 13
+      },
+      "revId": "efe8468919c3e1ce85d82a28f995b317cc16f76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
