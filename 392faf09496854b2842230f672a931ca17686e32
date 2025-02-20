@@ -51,6 +51,24 @@
       "parentUuid": "b73f4bf1_7ba2c653",
       "revId": "392faf09496854b2842230f672a931ca17686e32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9534e42a_1db5282a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-02-20T20:35:07Z",
+      "side": 1,
+      "message": "Thanks, sounds good. Leaving golangbuild as is is fine, those 3 instances where it changed are really minor.",
+      "parentUuid": "4ca035a5_1b7a15c9",
+      "revId": "392faf09496854b2842230f672a931ca17686e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
