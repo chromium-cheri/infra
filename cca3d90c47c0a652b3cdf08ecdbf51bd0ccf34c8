@@ -40,6 +40,30 @@
       ],
       "revId": "cca3d90c47c0a652b3cdf08ecdbf51bd0ccf34c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d1a353_eef98175",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/deps_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-20T01:22:29Z",
+      "side": 1,
+      "message": "I think it\u0027s better to match with buf[pathSize-1] below..",
+      "parentUuid": "b0760776_a9bc73b2",
+      "range": {
+        "startLine": 155,
+        "startChar": 23,
+        "endLine": 155,
+        "endChar": 46
+      },
+      "revId": "cca3d90c47c0a652b3cdf08ecdbf51bd0ccf34c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
