@@ -24,7 +24,7 @@ type termSpinner struct {
 func (s *termSpinner) Start(format string, args ...any) {
 	s.started = time.Now()
 	s.msg = fmt.Sprintf(format, args...)
-	fmt.Printf("%s...", s.msg)
+	fmt.Printf("\r\033[K%s...", s.msg)
 	s.quit = make(chan struct{})
 	s.done = make(chan struct{})
 	fmt.Printf(" ")
