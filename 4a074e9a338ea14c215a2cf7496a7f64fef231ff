@@ -46,6 +46,30 @@
       },
       "revId": "4a074e9a338ea14c215a2cf7496a7f64fef231ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8a35ecb_c2b70133",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastorage/datastore_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-02-20T07:42:15Z",
+      "side": 1,
+      "message": "\u003e Can we tweak the config about the error wrapping before enforcing the format to the repo entirely?\n\n+1 - this isn\u0027t a simple formatting change, it changes the behavior of the code (errors.Is / errors.As will behave differently) and the output of printed error messages.",
+      "parentUuid": "d82d2ac6_cb28e9bf",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "4a074e9a338ea14c215a2cf7496a7f64fef231ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
