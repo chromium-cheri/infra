@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4a4e18_0e4897d7",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-02-20T07:44:23Z",
+      "side": 1,
+      "message": "optional: just check if it has GetEqcInfo() and populate when it does?\nThe assumption is that it\u0027s only populated when it\u0027s 3d but also adds the extra nil check.",
+      "fixSuggestions": [
+        {
+          "fixId": "2b3c4a36_6650bde3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 244,
+                "startChar": 0,
+                "endLine": 247,
+                "endChar": 0
+              },
+              "replacement": "\t\tif testInvocation.GetEqcInfo() !\u003d nil {\n\t\t\ttags \u003d AppendTags(tags, \"is_3d_run\", \"true\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "20e7a0d18ad5cb880964f81d4c8baec3664fa339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
