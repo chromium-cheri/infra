@@ -40,6 +40,30 @@
       ],
       "revId": "39e30409a715a5b55600f44ba44f66304d6e2824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6816df71_8044ecb1",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-20T04:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1f228ba_b16f9d38",
+      "range": {
+        "startLine": 264,
+        "startChar": 25,
+        "endLine": 264,
+        "endChar": 32
+      },
+      "revId": "39e30409a715a5b55600f44ba44f66304d6e2824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
