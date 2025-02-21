@@ -22,6 +22,30 @@
       },
       "revId": "ae883344873ab748ef8ebedb62ffbcb46e06baed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ba0da8_fd220a69",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-21T02:00:47Z",
+      "side": 1,
+      "message": "I think it always runs all the checks and has options for suppressing changes that it concludes are old. For example in the logic below.\n\nhttps://github.com/golangci/golangci-lint/blob/6194858885d395c29c784f30fd0f0a6b3f6d96e0/pkg/result/processors/diff.go#L51\n\nI am not deeply familiar with how golangci-lint works though.\n\nAnyway, in my opinion, it is straightforward enough to start out with a baseline that the codebase meets and then ratchet it up over time rather than forgiving old issues.\n\nThe advantage to this approach is that it\u0027s easier to understand and doesn\u0027t block refactoring, and you get good signal about which errors are actually useful as you turn them on one by one.\n\nThe disadvantage is that you can\u0027t be as strict on new code.",
+      "parentUuid": "854d0bdc_e3a70c33",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "ae883344873ab748ef8ebedb62ffbcb46e06baed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
