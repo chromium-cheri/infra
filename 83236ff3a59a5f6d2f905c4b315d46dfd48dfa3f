@@ -1,0 +1,111 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a637d1_70822cd3",
+        "filename": "infra/tools/dockerbuild/README.wheels.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-21T17:09:05Z",
+      "side": 1,
+      "message": "nit: recommend `experimental/chromium.org/username/...`",
+      "fixSuggestions": [
+        {
+          "fixId": "084eb909_231d7868",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "infra/tools/dockerbuild/README.wheels.md",
+              "range": {
+                "startLine": 215,
+                "startChar": 0,
+                "endLine": 216,
+                "endChar": 0
+              },
+              "replacement": "https://chrome-infra-packages.appspot.com/p/experimental/chromium.org/username/...\n"
+            },
+            {
+              "path": "infra/tools/dockerbuild/README.wheels.md",
+              "range": {
+                "startLine": 241,
+                "startChar": 0,
+                "endLine": 242,
+                "endChar": 0
+              },
+              "replacement": "and prepend experimental/chromium.org/username/ to the package name. Finally,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "83236ff3a59a5f6d2f905c4b315d46dfd48dfa3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f7d6f1_6c6241fb",
+        "filename": "infra/tools/dockerbuild/README.wheels.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-21T17:09:05Z",
+      "side": 1,
+      "message": "I think you want to drop the \u0027--upload\u0027 and \u0027--upload-sources\u0027 here... But we should also probably just add a single flag to let you set a package prefix for uploads.",
+      "fixSuggestions": [
+        {
+          "fixId": "86b47c92_cca2b185",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "infra/tools/dockerbuild/README.wheels.md",
+              "range": {
+                "startLine": 228,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "infra/tools/dockerbuild/README.wheels.md",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 232,
+                "endChar": 0
+              },
+              "replacement": "  --wheel_re websocket_client-1.8.0\n"
+            }
+          ]
+        }
+      ],
+      "revId": "83236ff3a59a5f6d2f905c4b315d46dfd48dfa3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "673a6651_4afb9555",
+        "filename": "infra/tools/dockerbuild/README.wheels.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-21T17:09:05Z",
+      "side": 1,
+      "message": "yeah all the rest of this is kind of bogus... let me see about adding in a real flag for this",
+      "revId": "83236ff3a59a5f6d2f905c4b315d46dfd48dfa3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
