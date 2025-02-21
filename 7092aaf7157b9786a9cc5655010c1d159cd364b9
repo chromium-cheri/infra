@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3038bd8c_6782677c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2025-02-21T21:40:03Z",
+      "side": 1,
+      "message": "Test cases:\n\nRedirect - Issue Entry - Component\nhttps://71782-b97a2f6-tainted-dtu-ndb-dot-monorail-prod.appspot.com/p/chromium/issues/entry?template\u003dAdmin\n\nRedirect - Issue Entry - Component\nhttps://71782-b97a2f6-tainted-dtu-ndb-dot-monorail-prod.appspot.com/p/chromium/issues/entry?template\u003dBlink%3EEditing%3EIME\n\nRedirect - Issue Entry - Component with template\nhttps://71782-b97a2f6-tainted-dtu-ndb-dot-monorail-prod.appspot.com/p/chromium/issues/entry?template\u003dAudio/Video%20Communication%20Bugs\n\nRedirect - Issue Entry - Component with template\nhttps://71782-b97a2f6-tainted-dtu-ndb-dot-monorail-prod.appspot.com/p/chromium/issues/entry?template\u003dSecurity%20Bug\n\nRedirect - Issue Search - Hotlist mapping\nhttps://71782-b97a2f6-tainted-dtu-ndb-dot-monorail-prod.appspot.com/p/chromium/issues?q\u003dlabel:Archived\n\nRedirect - Issue Search - Custom field mapping\nhttps://71807-50b65ec-tainted-dtu-ndb-dot-monorail-prod.appspot.com/p/chromium/issues/?q\u003dlabel:cve-2020-6445\n\nRedirect - Issue Search - Custom field mapping - append\nhttps://71807-50b65ec-tainted-dtu-ndb-dot-monorail-prod.appspot.com/p/chromium/issues/?q\u003dlabel:early-respin-yes\n\nRedirect - Issue Search - Custom field mapping - numeric\nhttps://71807-50b65ec-tainted-dtu-ndb-dot-monorail-prod.appspot.com/p/chromium/issues/?q\u003dlabel:m-123\n\nRedirect - Issue Search - Custom field mapping - numeric / can\nhttps://71807-50b65ec-tainted-dtu-ndb-dot-monorail-prod.appspot.com/p/chromium/issues/?q\u003dlabel:m-123\u0026can\u003d1\n\nRedirect - Issue Search - Custom field mapping - numeric / can\nhttps://71807-50b65ec-tainted-dtu-ndb-dot-monorail-prod.appspot.com/p/chromium/issues/?q\u003dlabel:merge-request-6723\u0026can\u003d1",
+      "revId": "7092aaf7157b9786a9cc5655010c1d159cd364b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
