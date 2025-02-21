@@ -400,6 +400,8 @@ func storeAlertsSummary(c context.Context, a *analyzer.Analyzer, tree string, al
 	}
 	alertsSummary.Timestamp = messages.TimeToEpochTime(time.Now())
 
+	// Also put into bq table for chrome-dev-infra monitoring
+
 	return putAlertsDatastore(c, tree, alertsSummary, true)
 }
 
