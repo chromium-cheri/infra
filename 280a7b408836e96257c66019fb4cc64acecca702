@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2636ccfe_424acb8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-21T08:54:30Z",
+      "side": 1,
+      "message": "NOTE: This still needs:\n1) Documentation\n2) Hookup to PRESUBMIT.py\n3) These mod.allow files don\u0027t yet pass the check - I\u0027m removing some of the sillier dependencies which show up everywhere:\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6291087 and https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6290818",
+      "revId": "280a7b408836e96257c66019fb4cc64acecca702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
