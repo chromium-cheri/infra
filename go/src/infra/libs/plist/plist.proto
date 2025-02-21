@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package fleetlibs.plist;
+
+option go_package = "go.chromium.org/infra/libs/plist";
+
+message Node {
+  string name = 1;
+  repeated string key = 2;
+  repeated string real = 3;
+  repeated Node array = 4;
+  repeated Node dict = 5;
+  repeated string str = 6;
+}
