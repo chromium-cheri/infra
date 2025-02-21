@@ -50,6 +50,24 @@
       "message": "Please ignore comment lines beginning with `#`",
       "revId": "06b248f3aabf1046dfa5e5df03f3b78e38969679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d459da83_927491b8",
+        "filename": "go/check_imports.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-21T17:12:36Z",
+      "side": 1,
+      "message": "oh, d\u0027oh... I ignore then on line 96 which is the wrong place.",
+      "parentUuid": "4b832b9e_9dfe0f7e",
+      "revId": "06b248f3aabf1046dfa5e5df03f3b78e38969679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
