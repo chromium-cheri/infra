@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "497ddc80_9f890cc4",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-02-21T20:32:25Z",
+      "side": 1,
+      "message": "We also need to add this condition to `Validate RPM info` in labstation_deploy config.",
+      "revId": "a67391a443c28a5e659a805db30b292cc26a6a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
