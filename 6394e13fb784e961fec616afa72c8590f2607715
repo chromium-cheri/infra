@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f6916a6_cb16f62b",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/cas/cas.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-21T00:11:44Z",
+      "side": 1,
+      "message": "strictly speaking this was \"correct\" replacement 😊 (and it doesn\u0027t matter)",
+      "range": {
+        "startLine": 38,
+        "startChar": 14,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "6394e13fb784e961fec616afa72c8590f2607715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
