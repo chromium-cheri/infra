@@ -111,6 +111,30 @@
       },
       "revId": "4a074e9a338ea14c215a2cf7496a7f64fef231ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7c7127_3e2feeae",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastorage/datastore_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-21T01:24:58Z",
+      "side": 1,
+      "message": "Thank you for fixing the config! \n\nFYI: @msta@google.com, who is changing the golangci-lint in presubmit.",
+      "parentUuid": "f1974982_6398507e",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "4a074e9a338ea14c215a2cf7496a7f64fef231ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
