@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b7b7b6a_8c1e987b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-21T17:01:50Z",
+      "side": 1,
+      "message": "LGTM in principle, but\n\n1) we should have a mod.deny as well to record previously rejected dependencies.\n2) opening up ownership of `go.mod` to everyone will open the floodgates to new dependencies and I don\u0027t think we should do that (if the goal is to limit our dependency footprint)\n\nFor (2) I realize the irony here since I just got ownership of `go.mod` and `go.sum` in the past week or so.",
+      "revId": "06b248f3aabf1046dfa5e5df03f3b78e38969679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b832b9e_9dfe0f7e",
+        "filename": "go/check_imports.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-21T17:01:50Z",
+      "side": 1,
+      "message": "Please ignore comment lines beginning with `#`",
+      "revId": "06b248f3aabf1046dfa5e5df03f3b78e38969679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
