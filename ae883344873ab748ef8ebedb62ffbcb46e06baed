@@ -46,6 +46,30 @@
       },
       "revId": "ae883344873ab748ef8ebedb62ffbcb46e06baed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19816a9f_85d01183",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-21T02:00:55Z",
+      "side": 1,
+      "message": "Matt previousely changed PRESUBMIT.py to have `--new-from-rev` option.\n\n\u003e       --new-from-rev REV               Show only new issues created after git revision REV\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/PRESUBMIT.py;l\u003d154;drc\u003dd158479cea677154e162ed205706717645e7b437\n\nBut, [infra-go-lint builder](https://ci.chromium.org/ui/p/infra/builders/try/infra-go-lint) doesn\u0027t seem to use this option.\nhttps://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8722389021350591409/+/u/run_golangci-lint_in_./l_execution_details#L744_1\n\nIt runs `golangci-lint (list of affected pakcages)`.",
+      "parentUuid": "854d0bdc_e3a70c33",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "ae883344873ab748ef8ebedb62ffbcb46e06baed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
