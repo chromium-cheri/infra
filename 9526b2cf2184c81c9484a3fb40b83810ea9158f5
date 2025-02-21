@@ -16,6 +16,24 @@
       "message": "Is there a way I can test these wheels ahead of landing this Cl? My fear is that Im gonna realize later that I need more dependency wheels",
       "revId": "9526b2cf2184c81c9484a3fb40b83810ea9158f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98df7e5_29b0e19d",
+        "filename": "infra/tools/dockerbuild/wheels.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339017
+      },
+      "writtenOn": "2025-02-21T10:52:39Z",
+      "side": 1,
+      "message": "Done, I verified with vapier@\u0027s instructions\n\n$ mkdir x \u0026\u0026 cd x\n$ unzip ../.dockerbuild/packages/websocket_client-1.8.0-py2.py3-none-any.whl.pkg\n$ chmod 644 .cipdpkg/manifest.json\n\u003cedit .cipdpkg/manifest.json package name to live in experimental/victorvianna_at_google.com\u003e\n$ zip -r ../x.pkg .\n$ cipd pkg-register ../x.pkg -tag version:1.18.0",
+      "parentUuid": "37b957db_01219e95",
+      "revId": "9526b2cf2184c81c9484a3fb40b83810ea9158f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
