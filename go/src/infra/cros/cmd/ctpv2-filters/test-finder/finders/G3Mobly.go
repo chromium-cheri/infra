@@ -54,19 +54,6 @@ func (ex *G3MoblyFinder) FindTestsAB() (*api.InternalTestplan, error) {
 	return ex.Testplan, nil
 }
 
-// append the magical `moblySuite` key on the suiteArgs to be processed by cros-test.
-func addMoblyFlagToSuiteArgs(tp *api.InternalTestplan) {
-	existingMD := tp.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata()
-	if existingMD == nil || len(existingMD.Args) == 0 {
-		existingMD = &api.ExecutionMetadata{Args: []*api.Arg{}}
-	}
-	existingMD.Args = append(existingMD.Args, &api.Arg{
-		Flag:  "moblySuite",
-		Value: "true",
-	})
-	tp.SuiteInfo.SuiteMetadata.ExecutionMetadata = existingMD
-}
-
 func NewG3MoblyFinder(ctx context.Context, req *api.InternalTestplan, log *log.Logger) *G3MoblyFinder {
 	absExec := common.NewAbstractFinder(ctx, req, G3MoblyFinderType, log)
 	return &G3MoblyFinder{AbstractFinder: absExec}
