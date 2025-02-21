@@ -6718,6 +6718,8 @@ plans:
                   docs:
                     - Verifies that the RPM configuration provides some data for the hostname and outlet.
                     - This action does not verify the correctness of the data.
+                - name: rpm_action_enabled
+                  exec_name: rpm_action_enabled
               dependencies:
                 - name: rpm_power_cycle
                   exec_name: rpm_power_cycle
@@ -6829,6 +6831,8 @@ plans:
                       docs:
                         - Verifies that the RPM configuration provides some data for the hostname and outlet.
                         - This action does not verify the correctness of the data.
+                    - name: rpm_action_enabled
+                      exec_name: rpm_action_enabled
                   dependencies:
                     - name: rpm_power_cycle
                       exec_name: rpm_power_cycle
@@ -15261,6 +15265,8 @@ plans:
                   docs:
                     - Verify RPM when battery is present on the DUT.
                   conditions:
+                    - name: rpm_action_enabled
+                      exec_name: rpm_action_enabled
                     - name: Battery is present on device (ALWAYS_RUN)
                       exec_name: cros_is_battery_present
                       docs:
@@ -15276,6 +15282,8 @@ plans:
                   docs:
                     - Verify RPM configs and set RPM state for DUT without battery
                   conditions:
+                    - name: rpm_action_enabled
+                      exec_name: rpm_action_enabled
                     - name: No Battery is present on device
                       exec_name: sample_fail
                       conditions:
@@ -21328,6 +21336,8 @@ plans:
                   docs:
                     - Verifies that the RPM configuration provides some data for the hostname and outlet.
                     - This action does not verify the correctness of the data.
+                - name: rpm_action_enabled
+                  exec_name: rpm_action_enabled
               dependencies:
                 - name: rpm_power_cycle
                   exec_name: rpm_power_cycle
@@ -53719,6 +53729,8 @@ plans:
                           docs:
                             - Verifies that the RPM configuration provides some data for the hostname and outlet.
                             - This action does not verify the correctness of the data.
+                        - name: rpm_action_enabled
+                          exec_name: rpm_action_enabled
                       dependencies:
                         - name: rpm_power_cycle
                           exec_name: rpm_power_cycle
@@ -54348,6 +54360,8 @@ plans:
                           docs:
                             - Verifies that the RPM configuration provides some data for the hostname and outlet.
                             - This action does not verify the correctness of the data.
+                        - name: rpm_action_enabled
+                          exec_name: rpm_action_enabled
                       dependencies:
                         - name: rpm_power_cycle
                           exec_name: rpm_power_cycle
@@ -110977,6 +110991,8 @@ plans:
                       docs:
                         - Verifies that the RPM configuration provides some data for the hostname and outlet.
                         - This action does not verify the correctness of the data.
+                    - name: rpm_action_enabled
+                      exec_name: rpm_action_enabled
                   dependencies:
                     - name: rpm_power_cycle
                       exec_name: rpm_power_cycle
@@ -111860,6 +111876,8 @@ plans:
                       docs:
                         - Verifies that the RPM configuration provides some data for the hostname and outlet.
                         - This action does not verify the correctness of the data.
+                    - name: rpm_action_enabled
+                      exec_name: rpm_action_enabled
                   dependencies:
                     - name: rpm_power_cycle
                       exec_name: rpm_power_cycle

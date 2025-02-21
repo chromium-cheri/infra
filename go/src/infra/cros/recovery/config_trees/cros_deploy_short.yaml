@@ -2295,6 +2295,7 @@ plans:
             - name: Power cycle DUT by RPM and wait for ping ('sample_pass') (ALWAYS_RUN)
               conditions:
                 - name: RPM config present ('device_has_rpm_info')
+                - name: rpm_action_enabled
               dependencies:
                 - name: rpm_power_cycle
                 - name: Set servo PD to src (Allow to fail) ('servo_set') (ALWAYS_RUN)
@@ -2332,6 +2333,7 @@ plans:
                 - name: Power cycle DUT by RPM and wait for ping ('sample_pass') (ALWAYS_RUN)
                   conditions:
                     - name: RPM config present ('device_has_rpm_info')
+                    - name: rpm_action_enabled
                   dependencies:
                     - name: rpm_power_cycle
                     - name: Set servo PD to src (Allow to fail) ('servo_set') (ALWAYS_RUN)
@@ -4888,11 +4890,13 @@ plans:
                 - name: Device is SSHable (simple) ('cros_ssh') (ALWAYS_RUN) (time:'15s')
                 - name: Audit RPM config (with battery) ('rpm_audit_with_battery') (time:'10m0s')
                   conditions:
+                    - name: rpm_action_enabled
                     - name: Battery is present on device ('cros_is_battery_present') (ALWAYS_RUN)
                   dependencies:
                     - name: 'RPM set state: WRONG_CONFIG (''set_rpm_state'')'
                 - name: Audit RPM config (without battery) ('rpm_audit_without_battery') (time:'10m0s')
                   conditions:
+                    - name: rpm_action_enabled
                     - name: No Battery is present on device ('sample_fail')
                       conditions:
                         - name: Battery is present on device ('cros_is_battery_present') (ALWAYS_RUN)
@@ -6713,6 +6717,7 @@ plans:
             - name: Power cycle DUT by RPM and wait for ping ('sample_pass') (ALWAYS_RUN)
               conditions:
                 - name: RPM config present ('device_has_rpm_info')
+                - name: rpm_action_enabled
               dependencies:
                 - name: rpm_power_cycle
                 - name: Set servo PD to src (Allow to fail) ('servo_set') (ALWAYS_RUN)
@@ -16346,6 +16351,7 @@ plans:
                     - name: Power cycle DUT by RPM and wait for ping ('sample_pass') (ALWAYS_RUN)
                       conditions:
                         - name: RPM config present ('device_has_rpm_info')
+                        - name: rpm_action_enabled
                       dependencies:
                         - name: rpm_power_cycle
                         - name: Set servo PD to src (Allow to fail) ('servo_set') (ALWAYS_RUN)
@@ -16535,6 +16541,7 @@ plans:
                     - name: Power cycle DUT by RPM and wait for ping ('sample_pass') (ALWAYS_RUN)
                       conditions:
                         - name: RPM config present ('device_has_rpm_info')
+                        - name: rpm_action_enabled
                       dependencies:
                         - name: rpm_power_cycle
                         - name: Set servo PD to src (Allow to fail) ('servo_set') (ALWAYS_RUN)
@@ -33344,6 +33351,7 @@ plans:
                 - name: Power cycle DUT by RPM and wait for ping ('sample_pass') (ALWAYS_RUN)
                   conditions:
                     - name: RPM config present ('device_has_rpm_info')
+                    - name: rpm_action_enabled
                   dependencies:
                     - name: rpm_power_cycle
                     - name: Set servo PD to src (Allow to fail) ('servo_set') (ALWAYS_RUN)
@@ -33618,6 +33626,7 @@ plans:
                 - name: Power cycle DUT by RPM and wait for ping ('sample_pass') (ALWAYS_RUN)
                   conditions:
                     - name: RPM config present ('device_has_rpm_info')
+                    - name: rpm_action_enabled
                   dependencies:
                     - name: rpm_power_cycle
                     - name: Set servo PD to src (Allow to fail) ('servo_set') (ALWAYS_RUN)

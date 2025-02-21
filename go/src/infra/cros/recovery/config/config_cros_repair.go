@@ -2886,6 +2886,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			Conditions: []string{
 				"RPM config present",
+				"rpm_action_enabled",
 			},
 			Dependencies: []string{
 				"rpm_power_cycle",
@@ -3988,6 +3989,7 @@ func crosRepairActions() map[string]*Action {
 				"Verify RPM configs and set RPM state for DUT without battery",
 			},
 			Conditions: []string{
+				"rpm_action_enabled",
 				"No Battery is present on device",
 			},
 			Dependencies: []string{
@@ -4001,6 +4003,7 @@ func crosRepairActions() map[string]*Action {
 				"Verify RPM when battery is present on the DUT.",
 			},
 			Conditions: []string{
+				"rpm_action_enabled",
 				"Battery is present on device",
 			},
 			Dependencies: []string{
