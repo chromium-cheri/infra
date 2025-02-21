@@ -33,6 +33,24 @@
       "message": "Do we need to worry about chrome_release Roll Tester (infra)?",
       "revId": "0c7fb80cbe06b1b85a55373e050610dfc4511b51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e51acd1c_1e068b04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2025-02-21T19:06:47Z",
+      "side": 1,
+      "message": "It should be ok, the bot was broken overnight but looks like it\u0027s been fixed this morning.",
+      "parentUuid": "3f2f8063_ce7e77d2",
+      "revId": "0c7fb80cbe06b1b85a55373e050610dfc4511b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
