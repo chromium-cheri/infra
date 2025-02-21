@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c63f95_8117f125",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-21T01:35:15Z",
+      "side": 1,
+      "message": "please validate the case with drones and if that is drone issue then rollback this change",
+      "revId": "9963d341d33e507cf795acfd836a42941cf6c468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
