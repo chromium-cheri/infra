@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "653cb22b_bd537bfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-21T17:11:38Z",
+      "side": 1,
+      "message": "FWIW though I fully support granting a lot more people ownership of the `go.mod` and `go.sum` files, especially in non-US time zones.",
+      "revId": "06b248f3aabf1046dfa5e5df03f3b78e38969679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b832b9e_9dfe0f7e",
         "filename": "go/check_imports.py",
         "patchSetId": 3
