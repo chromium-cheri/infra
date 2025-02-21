@@ -16,6 +16,24 @@
       "message": "this was the big one",
       "revId": "d158479cea677154e162ed205706717645e7b437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f3785b2_67f6a363",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/packages.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-21T00:13:34Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b63f2130_3ad66404",
+      "revId": "d158479cea677154e162ed205706717645e7b437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
