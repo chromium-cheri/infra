@@ -70,6 +70,30 @@
       },
       "revId": "ae883344873ab748ef8ebedb62ffbcb46e06baed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab0475b4_c1583859",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-02-21T04:34:58Z",
+      "side": 1,
+      "message": "Chatted offline: \nI misunderstood that `infra-go-lint` has been enforcing the checks, but it just leaves non blocking comments. The disparency between presubmit and infra-go-lint with/without `--new-from-rev` isn\u0027t expected :/ And I agree that they should be consistent.",
+      "parentUuid": "19816a9f_85d01183",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "ae883344873ab748ef8ebedb62ffbcb46e06baed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
