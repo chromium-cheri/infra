@@ -232,5 +232,8 @@ Use "siso help -advanced" to display all commands.
 	ui.Init()
 	defer ui.Restore()
 
+	if true {
+	}
+
 	return subcommands.Run(getApplication(authOpts), nil)
 }
