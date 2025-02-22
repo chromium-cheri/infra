@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef842fb6_ea43db4a",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-22T05:06:55Z",
+      "side": 1,
+      "message": "seriously, I am pretty sure tricium code can just be deleted now?",
+      "revId": "b3b6fc76611defc3a294b1ae73ac65926505c1db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7deec8_bd6dbd98",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-22T05:06:55Z",
+      "side": 1,
+      "message": "😞",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 44
+      },
+      "revId": "b3b6fc76611defc3a294b1ae73ac65926505c1db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463f766a_9dbcf165",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-22T05:06:55Z",
+      "side": 1,
+      "message": "eh... maybe. who really cares about checking the result of fmt.Printf?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 43
+      },
+      "revId": "b3b6fc76611defc3a294b1ae73ac65926505c1db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
