@@ -69,6 +69,24 @@
       "parentUuid": "eb4cd535_50576744",
       "revId": "b788cdcaaf56a80f21039f53d96511b3d6de8720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0edd6905_cdb100ab",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-22T05:55:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4d700e1f_7be401b1",
+      "revId": "b788cdcaaf56a80f21039f53d96511b3d6de8720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
