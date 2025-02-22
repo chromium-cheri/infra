@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e434a02c_9d66e29d",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-22T01:12:38Z",
+      "side": 1,
+      "message": "maybe add case for UNSPECIFIED and set broken in default case?",
+      "range": {
+        "startLine": 451,
+        "startChar": 2,
+        "endLine": 452,
+        "endChar": 47
+      },
+      "revId": "403ebd98c2019d2aa10c4782925ec2cb72a24d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
