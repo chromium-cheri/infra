@@ -157,9 +157,8 @@ func TestEnv_DownloadMetadata(t *testing.T) {
 			[]string{fullPayloadPattern, deltaPayloadPattern},
 		},
 	}
-	gsPrefix := "gs://bucket/build/version"
+	const gsPrefix = "gs://bucket/build/version"
 	for _, tc := range tests {
-		tc := tc
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			got := ""
