@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb37aa38_a4398cf1",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-22T06:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef842fb6_ea43db4a",
+      "revId": "b3b6fc76611defc3a294b1ae73ac65926505c1db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da7deec8_bd6dbd98",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d20973_02ea89a5",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-22T06:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da7deec8_bd6dbd98",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 44
+      },
+      "revId": "b3b6fc76611defc3a294b1ae73ac65926505c1db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "463f766a_9dbcf165",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-02-22T05:06:55Z",
       "side": 1,
       "message": "eh... maybe. who really cares about checking the result of fmt.Printf?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 43
+      },
+      "revId": "b3b6fc76611defc3a294b1ae73ac65926505c1db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec341f88_0761db40",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-22T06:14:32Z",
+      "side": 1,
+      "message": "You can allowlist it. Which I will do in subsequent CLs.\n\nMany things caught by this linter though are actual bugs, so we do want to turn it on.",
+      "parentUuid": "463f766a_9dbcf165",
       "range": {
         "startLine": 17,
         "startChar": 0,
