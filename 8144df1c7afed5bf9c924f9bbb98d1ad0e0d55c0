@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18da2a2c_3abadb79",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-02-22T07:05:14Z",
+      "side": 1,
+      "message": "plz fix",
+      "range": {
+        "startLine": 49,
+        "startChar": 34,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "49c6685f_68e510be",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/android/cros_android_connect.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tlog.Debugf(ctx, \"Reenforce disconnect first\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8144df1c7afed5bf9c924f9bbb98d1ad0e0d55c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
