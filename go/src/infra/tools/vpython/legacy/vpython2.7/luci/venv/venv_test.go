@@ -311,7 +311,6 @@ func testVirtualEnvWith(t *testing.T, ri *resolvedInterpreter) {
 			envs := make([]*vpython.Environment, workers)
 			err := parallel.FanOutIn(func(taskC chan<- func() error) {
 				for i := 0; i < workers; i++ {
-					i := i
 
 					taskC <- func() error {
 						return With(c, config, func(c context.Context, v *Env) error {
@@ -354,7 +353,6 @@ func TestVirtualEnv(t *testing.T) {
 		{"python27", python27},
 		{"python3", python3},
 	} {
-		tc := tc
 
 		t.Run(fmt.Sprintf(`Testing Virtualenv for: %s`, tc.name), func(t *testing.T) {
 			testVirtualEnvWith(t, tc.ri)

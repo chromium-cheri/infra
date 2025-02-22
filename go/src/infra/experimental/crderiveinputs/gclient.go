@@ -253,7 +253,6 @@ func (e EmbedTools) ParseDEPS(ctx context.Context, oracle *Oracle, solutionRoot,
 			continue
 		}
 
-		subdir := subdir
 		eg.Go(func() error {
 			target := subdir
 			if parsed.UseRelativePaths {
@@ -271,7 +270,6 @@ func (e EmbedTools) ParseDEPS(ctx context.Context, oracle *Oracle, solutionRoot,
 		hookCwd = solutionRoot
 	}
 	for _, hook := range parsed.Hooks {
-		hook := hook
 
 		eg.Go(func() error {
 			for _, hookImpl := range hookImpls {

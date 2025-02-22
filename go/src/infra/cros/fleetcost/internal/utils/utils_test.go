@@ -64,7 +64,7 @@ func TestToIndicatorType(t *testing.T) {
 	}
 
 	for _, tt := range cases {
-		tt := tt
+
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
@@ -129,7 +129,7 @@ func TestToUSD(t *testing.T) {
 	}
 
 	for _, tt := range cases {
-		tt := tt
+
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
@@ -184,7 +184,7 @@ func TestToCostCadence(t *testing.T) {
 	}
 
 	for _, tt := range cases {
-		tt := tt
+
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
@@ -239,7 +239,7 @@ func TestToLocation(t *testing.T) {
 	}
 
 	for _, tt := range cases {
-		tt := tt
+
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 

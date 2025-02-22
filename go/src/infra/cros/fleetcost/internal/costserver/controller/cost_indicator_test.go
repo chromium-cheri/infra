@@ -102,7 +102,7 @@ func TestGetIndicatorFallbacks(t *testing.T) {
 	}
 
 	for _, tt := range cases {
-		tt := tt
+
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
@@ -167,7 +167,7 @@ func TestNormalizeToHourlyCost(t *testing.T) {
 	}
 
 	for _, tt := range cases {
-		tt := tt
+
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 

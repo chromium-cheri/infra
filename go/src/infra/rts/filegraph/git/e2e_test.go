@@ -71,7 +71,7 @@ func BenchmarkE2E(b *testing.B) {
 
 	// Run queries for each top-level file.
 	for _, n := range g.root.children {
-		n := n
+
 		if len(n.children) > 0 {
 			continue
 		}
