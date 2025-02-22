@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad611fdb_8aeef4f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-22T05:49:54Z",
+      "side": 1,
+      "message": "+yiwzhang to double check this is good to go",
+      "revId": "b788cdcaaf56a80f21039f53d96511b3d6de8720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77d1a924_be0cceb7",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "A debugger ultimately depends on having a pty library through its test suite.\n\nSeems reasonable enough.\n\n```\nsh:2 $ go mod why github.com/creack/pty\n# github.com/creack/pty\ngo.chromium.org/infra\ngithub.com/go-delve/delve/cmd/dlv\ngithub.com/go-delve/delve/cmd/dlv/cmds\ngithub.com/go-delve/delve/service/debugger\ngithub.com/go-delve/delve/service/debugger.test\ngithub.com/creack/pty\n```",
       "parentUuid": "77d1a924_be0cceb7",
+      "revId": "b788cdcaaf56a80f21039f53d96511b3d6de8720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d700e1f_7be401b1",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-02-22T05:49:54Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s weird... go mod is kind of mysterious sometimes 😞",
+      "parentUuid": "eb4cd535_50576744",
       "revId": "b788cdcaaf56a80f21039f53d96511b3d6de8720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
