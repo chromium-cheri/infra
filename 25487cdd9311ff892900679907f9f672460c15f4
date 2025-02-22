@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71fcc85b_9bda8bbf",
+        "filename": "go/src/infra/libs/plist/plist.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-22T02:42:53Z",
+      "side": 1,
+      "message": "This approach is actually completely unworkable.\n\nIn a plist dictionary the order of key elements and their association value is important.\n\nI will need to think about this.",
+      "revId": "25487cdd9311ff892900679907f9f672460c15f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
