@@ -19,6 +19,7 @@ import (
 	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/infra/cros/recovery/logger/metrics"
 	"go.chromium.org/infra/cros/recovery/tlw"
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 )
 
 // StorageState is a description of the DUT's storage state given the type of the DUT storage.
@@ -41,7 +42,7 @@ const (
 // supported storageType : MMC, NVME, SSD
 // supported storageState: storageStateUndefined, storageStateNomral, storageStateWarning, storageStateCritical
 type storageSMART struct {
-	StorageType  tlw.Storage_Type
+	StorageType  ufspb.StorageType
 	StorageState StorageState
 }
 
@@ -57,23 +58,23 @@ func ParseSMARTInfo(ctx context.Context, rawOutput string) (*storageSMART, error
 
 type storageStateFunc func(context.Context, []string) (StorageState, error)
 
-var typeToStateFuncMap map[tlw.Storage_Type]storageStateFunc = map[tlw.Storage_Type]storageStateFunc{
-	tlw.Storage_SSD:  detectSSDState,
-	tlw.Storage_MMC:  detectMMCState,
-	tlw.Storage_NVME: detectNVMEState,
-	tlw.Storage_UFS:  detectUFSState,
+var typeToStateFuncMap map[ufspb.StorageType]storageStateFunc = map[ufspb.StorageType]storageStateFunc{
+	ufspb.StorageType_SSD:  detectSSDState,
+	ufspb.StorageType_MMC:  detectMMCState,
+	ufspb.StorageType_NVME: detectNVMEState,
+	ufspb.StorageType_UFS:  detectUFSState,
 }
 
 // storageSMARTFieldValue takes the raw output from the command line and return the field value of the storageSMART struct.
-func storageSMARTFieldValue(ctx context.Context, rawOutput string) (tlw.Storage_Type, StorageState, error) {
+func storageSMARTFieldValue(ctx context.Context, rawOutput string) (ufspb.StorageType, StorageState, error) {
 	rawOutput = strings.TrimSpace(rawOutput)
 	if rawOutput == "" {
-		return tlw.Storage_TYPE_UNSPECIFIED, StorageStateUndefined, errors.Reason("storageSMART field value: storage info is empty").Err()
+		return ufspb.StorageType_UNSPECIFIED, StorageStateUndefined, errors.Reason("storageSMART field value: storage info is empty").Err()
 	}
 	storageInfoSlice := strings.Split(rawOutput, "\n")
 	storageType, err := extractStorageType(ctx, storageInfoSlice)
 	if err != nil {
-		return tlw.Storage_TYPE_UNSPECIFIED, StorageStateUndefined, errors.Annotate(err, "storageSMART field value").Err()
+		return ufspb.StorageType_UNSPECIFIED, StorageStateUndefined, errors.Annotate(err, "storageSMART field value").Err()
 	}
 	funcToCall, typeInMap := typeToStateFuncMap[storageType]
 	if !typeInMap {
@@ -99,32 +100,32 @@ const (
 
 // extractStorageType extracts the storage type information from storageInfoSlice.
 // return error if the regular expression cannot compile.
-func extractStorageType(ctx context.Context, storageInfoSlice []string) (tlw.Storage_Type, error) {
+func extractStorageType(ctx context.Context, storageInfoSlice []string) (ufspb.StorageType, error) {
 	log.Debugf(ctx, "Extracting storage type")
 	ssdTypeRegexp, err := regexp.Compile(ssdTypeStorageGlob)
 	if err != nil {
-		return tlw.Storage_TYPE_UNSPECIFIED, errors.Annotate(err, "extract storage type").Err()
+		return ufspb.StorageType_UNSPECIFIED, errors.Annotate(err, "extract storage type").Err()
 	}
 	mmcTypeRegexp, err := regexp.Compile(mmcTypeStorageGlob)
 	if err != nil {
-		return tlw.Storage_TYPE_UNSPECIFIED, errors.Annotate(err, "extract storage type").Err()
+		return ufspb.StorageType_UNSPECIFIED, errors.Annotate(err, "extract storage type").Err()
 	}
 	nvmeTypeRegexp, err := regexp.Compile(nvmeTypeStorageGlob)
 	if err != nil {
-		return tlw.Storage_TYPE_UNSPECIFIED, errors.Annotate(err, "extract storage type").Err()
+		return ufspb.StorageType_UNSPECIFIED, errors.Annotate(err, "extract storage type").Err()
 	}
 	ufsTypeRegexp, err := regexp.Compile(ufsTypeStorageGlob)
 	if err != nil {
-		return tlw.Storage_TYPE_UNSPECIFIED, errors.Annotate(err, "extract storage type").Err()
+		return ufspb.StorageType_UNSPECIFIED, errors.Annotate(err, "extract storage type").Err()
 	}
 	for _, line := range storageInfoSlice {
 		// check if storage type is SSD
 		if ssdTypeRegexp.MatchString(line) {
-			return tlw.Storage_SSD, nil
+			return ufspb.StorageType_SSD, nil
 		}
 		// check if storage type is UFS
 		if ufsTypeRegexp.MatchString(line) {
-			return tlw.Storage_UFS, nil
+			return ufspb.StorageType_UFS, nil
 		}
 		// check if storage type is MMC
 		mMMC, err := regexpSubmatchToMap(mmcTypeRegexp, line)
@@ -133,14 +134,14 @@ func extractStorageType(ctx context.Context, storageInfoSlice []string) (tlw.Sto
 			if version, ok := mMMC["version"]; ok {
 				log.Infof(ctx, "Found eMMC device, version: %s", version)
 			}
-			return tlw.Storage_MMC, nil
+			return ufspb.StorageType_MMC, nil
 		}
 		// check if storage type is nvme
 		if nvmeTypeRegexp.MatchString(line) {
-			return tlw.Storage_NVME, nil
+			return ufspb.StorageType_NVME, nil
 		}
 	}
-	return tlw.Storage_TYPE_UNSPECIFIED, nil
+	return ufspb.StorageType_UNSPECIFIED, nil
 }
 
 const (
