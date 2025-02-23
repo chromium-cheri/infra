@@ -178,6 +178,10 @@ type ninjaCmdRun struct {
 
 // Run runs the `ninja` subcommand.
 func (c *ninjaCmdRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	if len(args) != 0 {
+		fmt.Fprintf(os.Stderr, "ninja subcommand does not take positional parameters")
+		return 2
+	}
 	c.started = time.Now()
 	ctx := cli.GetContext(a, c, env)
 	err := parseFlagsFully(&c.Flags)
