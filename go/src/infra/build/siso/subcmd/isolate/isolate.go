@@ -350,8 +350,16 @@ func upload(ctx context.Context, execRoot, buildDir string, hashFS *hashfs.HashF
 	}
 	ds := digest.NewStore()
 	tree := merkletree.New(ds)
+<<<<<<< PATCH SET (7506a8 [code-cleanup] Fix some int range checks.)
+	for i := range len(fnames) {
+		pathname := filepath.ToSlash(filepath.Join(buildDir, fnames[i]))
+||||||| BASE
+	for i := 0; i < len(fnames); i++ {
+		pathname := filepath.ToSlash(filepath.Join(buildDir, fnames[i]))
+=======
 	for _, fname := range fnames {
 		pathname := filepath.ToSlash(filepath.Join(buildDir, fname))
+>>>>>>> BASE      (937b9e recovery: uprev AL provisioning version)
 		// To match with the implementation of `isolate` command,
 		// exclude only *.pyc file, while keeping an empty __pycache__/ dir.
 		if strings.HasSuffix(pathname, ".pyc") {
