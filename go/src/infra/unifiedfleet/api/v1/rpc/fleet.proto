@@ -33,6 +33,7 @@ import "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab/modeminfo.
 import "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto";
 import "go.chromium.org/infra/unifiedfleet/api/v1/models/machine_lse_deployment.proto";
 import "go.chromium.org/infra/unifiedfleet/api/v1/models/scheduling_unit.proto";
+import "go.chromium.org/infra/unifiedfleet/api/v1/models/storage.proto";
 import "go.chromium.org/chromiumos/config/proto/chromiumos/test/lab/api/cbi.proto";
 import "go.chromium.org/infra/unifiedfleet/api/v1/models/ownership.proto";
 import "go.chromium.org/chromiumos/config/proto/chromiumos/test/lab/api/usb_drive.proto";
@@ -1829,6 +1830,7 @@ message ChromeOsRecoveryData {
     string hwID = 2;
     string device_sku = 3;
     string dlm_sku_id = 4;
+    models.StorageType storage_type = 5;
   }
 
   // Used for updating back essential configs from repair/deploy task.
@@ -1855,14 +1857,14 @@ message ChromeOsRecoveryData {
     string fw_version = 2;
   }
 
-message ModemInfo {
-  // The device model cellular sub-variant.
-  string model_variant = 1;
-  // The modem hardware type.
-  models.chromeos.lab.ModemType type = 2;
-  // Equipment Identifier
-  string imei = 3;
-}
+  message ModemInfo {
+    // The device model cellular sub-variant.
+    string model_variant = 1;
+    // The modem hardware type.
+    models.chromeos.lab.ModemType type = 2;
+    // Equipment Identifier
+    string imei = 3;
+  }
 
   message LabData {
     string servo_type = 1;
