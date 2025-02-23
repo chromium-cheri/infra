@@ -114,7 +114,13 @@ func (r *parseRun) parseStdin() (*dirmdpb.Metadata, string) {
 func (r *parseRun) printAsJson(mds []*dirmdpb.Metadata, errMsgs, files []string) int {
 	res := make(map[string]map[string]interface{})
 	exitCode := 0
+<<<<<<< PATCH SET (d7873e [code-cleanup] Fix up the tools directory.)
+	for i := range files {
+||||||| BASE
+	for i := range len(files) {
+=======
 	for i := 0; i < len(files); i++ {
+>>>>>>> BASE      (3daece siso: update version string to v1.1.18)
 		md := mds[i]
 		errMsg := errMsgs[i]
 		file := files[i]
