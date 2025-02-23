@@ -11,7 +11,7 @@ import (
 
 func TestString(t *testing.T) {
 	t.Parallel()
-	for c := 0; c < 50; c++ {
+	for c := range 50 {
 		l := c
 		name := fmt.Sprintf("case %d", l)
 		t.Run(name, func(t *testing.T) {
