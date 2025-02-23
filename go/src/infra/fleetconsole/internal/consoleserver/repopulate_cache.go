@@ -132,6 +132,25 @@ func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*devicesdb
 	}
 }
 
+// Returns a string in the shape of "($1, $2, $3), ($4, $5, $6)"
+// lenValues is the total number of values (6 in the example above)
+// numberOfArgs is the number of args in each parenthesis (3 in the example above)
+//
+// If lenValues is not cleanly divisible by numberOfArgs the remaining values will be ignored:
+// E.G: getValuesString(5, 2) = "($1, $2), ($3, $4)"
+func getValuesString(lenValues int, numberOfArgs int) string {
+	values := make([]string, lenValues/numberOfArgs)
+
+	for i := range values {
+		inner := make([]string, numberOfArgs)
+		for j := range numberOfArgs {
+			inner[j] = fmt.Sprintf("$%d", j+i*numberOfArgs+1)
+		}
+		values[i] = "(" + strings.Join(inner, ", ") + ")"
+	}
+	return strings.Join(values, ", ")
+}
+
 func deleteOtherDevices(ctx context.Context, dbConnection *sql.DB, devices []*devicesdb.DeviceDAO) error {
 	if len(devices) > maxQueryParametersCount {
 		return fmt.Errorf("cannot perform delete with more than %d devices, got %d", maxQueryParametersCount, len(devices))
