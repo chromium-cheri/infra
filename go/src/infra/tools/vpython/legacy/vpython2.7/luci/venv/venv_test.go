@@ -178,9 +178,21 @@ func TestResolvePythonInterpreter(t *testing.T) {
 		}
 
 		t.Run(`First interpreter in slice is selected by default`, func(t *ftt.Test) {
+<<<<<<< PATCH SET (d7873e [code-cleanup] Fix up the tools directory.)
+			for i := range pythons {
+||||||| BASE
+			for i := range len(pythons) {
+=======
 			for i := 0; i < len(pythons); i += 1 {
+>>>>>>> BASE      (3daece siso: update version string to v1.1.18)
 				cfgPythons := SliceFlag{pythons[i].py.Python}
+<<<<<<< PATCH SET (d7873e [code-cleanup] Fix up the tools directory.)
+				for j := range pythons {
+||||||| BASE
+				for j := range len(pythons) {
+=======
 				for j := 0; j < len(pythons); j += 1 {
+>>>>>>> BASE      (3daece siso: update version string to v1.1.18)
 					if i != j {
 						cfgPythons = append(cfgPythons, pythons[j].py.Python)
 					}
