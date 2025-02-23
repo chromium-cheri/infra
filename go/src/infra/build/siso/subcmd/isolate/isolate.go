@@ -350,7 +350,7 @@ func upload(ctx context.Context, execRoot, buildDir string, hashFS *hashfs.HashF
 	}
 	ds := digest.NewStore()
 	tree := merkletree.New(ds)
-	for i := range len(fnames) {
+	for i := range fnames {
 		pathname := filepath.ToSlash(filepath.Join(buildDir, fnames[i]))
 		// To match with the implementation of `isolate` command,
 		// exclude only *.pyc file, while keeping an empty __pycache__/ dir.
