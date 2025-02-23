@@ -16,7 +16,7 @@ import (
 	"go.chromium.org/infra/cros/recovery/internal/components/linux"
 	"go.chromium.org/infra/cros/recovery/internal/execs"
 	"go.chromium.org/infra/cros/recovery/internal/log"
-	"go.chromium.org/infra/cros/recovery/tlw"
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 )
 
 // auditStorageSMARTExec confirms that it is able to audit
@@ -127,7 +127,7 @@ func UpdateStorageInfoToInvExec(ctx context.Context, info *execs.ExecInfo) error
 	actionArgs := info.GetActionArgs(ctx)
 	allowedOverride := actionArgs.AsBool(ctx, "allowed_override", false)
 	storageType := info.GetChromeos().GetStorage().GetType()
-	if storageType != tlw.Storage_TYPE_UNSPECIFIED {
+	if storageType != ufspb.StorageType_UNSPECIFIED {
 		if allowedOverride {
 			log.Debugf(ctx, "Storage type is %q and override is allowed.", storageType)
 		} else {
@@ -140,7 +140,10 @@ func UpdateStorageInfoToInvExec(ctx context.Context, info *execs.ExecInfo) error
 		return errors.Annotate(err, "fail to get storage type").Err()
 	}
 	storageTypeStr = strings.TrimSpace(storageTypeStr)
-	newStorageType := tlw.Storage_Type(tlw.Storage_Type_value[storageTypeStr])
+	newStorageType := ufspb.StorageType_UNSPECIFIED
+	if k, ok := ufspb.StorageType_value[storageTypeStr]; ok {
+		newStorageType = ufspb.StorageType(k)
+	}
 	info.GetChromeos().GetStorage().Type = newStorageType
 	log.Debugf(ctx, "Update Storage Type to %q", newStorageType)
 	return nil
