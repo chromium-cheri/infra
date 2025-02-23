@@ -8,6 +8,7 @@ import (
 	deviceconfig "go.chromium.org/chromiumos/infra/proto/go/device"
 
 	"go.chromium.org/infra/cros/recovery/tlw"
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufslab "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab"
 )
 
@@ -50,19 +51,19 @@ func convertFirmwareChannel(s ufslab.ServoFwChannel) tlw.ServoFwChannel {
 	return tlw.ServoFwChannel_STABLE
 }
 
-var storageTypes = map[deviceconfig.Config_Storage]tlw.Storage_Type{
-	deviceconfig.Config_STORAGE_SSD:  tlw.Storage_SSD,
-	deviceconfig.Config_STORAGE_HDD:  tlw.Storage_HDD,
-	deviceconfig.Config_STORAGE_MMC:  tlw.Storage_MMC,
-	deviceconfig.Config_STORAGE_NVME: tlw.Storage_NVME,
-	deviceconfig.Config_STORAGE_UFS:  tlw.Storage_UFS,
+var storageTypes = map[deviceconfig.Config_Storage]ufspb.StorageType{
+	deviceconfig.Config_STORAGE_SSD:  ufspb.StorageType_SSD,
+	deviceconfig.Config_STORAGE_HDD:  ufspb.StorageType_HDD,
+	deviceconfig.Config_STORAGE_MMC:  ufspb.StorageType_MMC,
+	deviceconfig.Config_STORAGE_NVME: ufspb.StorageType_NVME,
+	deviceconfig.Config_STORAGE_UFS:  ufspb.StorageType_UFS,
 }
 
-func convertStorageType(t deviceconfig.Config_Storage) tlw.Storage_Type {
+func convertStorageType(t deviceconfig.Config_Storage) ufspb.StorageType {
 	if v, ok := storageTypes[t]; ok {
 		return v
 	}
-	return tlw.Storage_TYPE_UNSPECIFIED
+	return ufspb.StorageType_UNSPECIFIED
 }
 
 func convertAudioLoopbackState(s ufslab.PeripheralState) tlw.DUTAudio_LoopbackState {
