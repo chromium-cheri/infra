@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4d8e8e_2ff6e524",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-02-24T20:26:55Z",
+      "side": 0,
+      "message": "You don\u0027t need to call UFS anymore? Is the idea that the information you were pulling out of UFS is now in some static json file you checked in at https://crrev.com/i/8024675 ?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 34
+      },
+      "revId": "7ac4ca61f0764499cde56bbe95affb85ed9013df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

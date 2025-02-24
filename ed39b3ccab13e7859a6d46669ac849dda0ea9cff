@@ -70,6 +70,29 @@
       "parentUuid": "990638e4_05dc1473",
       "revId": "ed39b3ccab13e7859a6d46669ac849dda0ea9cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b963d04c_cf42a9e8",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-02-24T20:26:55Z",
+      "side": 1,
+      "message": "nit: put test-specific constants inside GenTests(), at the top. [example](https://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipe_modules/test_utils/tests/present_gtest_failures.py;drc\u003d15a92d8a1bd3adda9fe73fbd291177f4c4e61f0a;l\u003d23-26)",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "ed39b3ccab13e7859a6d46669ac849dda0ea9cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
