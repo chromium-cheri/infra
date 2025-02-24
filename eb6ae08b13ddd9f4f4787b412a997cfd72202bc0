@@ -1,0 +1,148 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3533f17f_e36ba037",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-24T18:17:55Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "eb6ae08b13ddd9f4f4787b412a997cfd72202bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe222b67_bf5c93dd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-24T18:17:55Z",
+      "side": 1,
+      "message": "please use timeout from the actions `info.GetExecTimeout()`",
+      "range": {
+        "startLine": 138,
+        "startChar": 33,
+        "endLine": 138,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ca987b45_221d7e2c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "\tstorageTypeStr, err :\u003d run(ctx, info.GetExecTimeout(), \"cros_config /hardware-properties storage-type\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eb6ae08b13ddd9f4f4787b412a997cfd72202bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b6190e_e3cd8107",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-24T18:17:55Z",
+      "side": 1,
+      "message": "please print the value to debug for easy understand expectation type, also validate that value is not empty.",
+      "fixSuggestions": [
+        {
+          "fixId": "0722accc_c670aa10",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Debugf(ctx, \"Storage type is %q\", storageTypeStr)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "\tif storageTypeStr \u003d\u003d \"\" {\n\t\treturn errors.Reason(\"fail to get storage type: storage type is empty\").Err()\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eb6ae08b13ddd9f4f4787b412a997cfd72202bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6481f77_499cf695",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-24T18:17:55Z",
+      "side": 1,
+      "message": "please validate that storage is exist before convert to newstorage",
+      "range": {
+        "startLine": 143,
+        "startChar": 36,
+        "endLine": 143,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bf5380d7_57fb8598",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": "\tnewStorageType, ok :\u003d tlw.Storage_Type_value[storageTypeStr]\n\tif !ok {\n\t\treturn errors.Reason(\"fail to convert storage type %q to enum\", storageTypeStr).Err()\n\t}\n\tnewStorageType \u003d tlw.Storage_Type(newStorageType)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eb6ae08b13ddd9f4f4787b412a997cfd72202bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
