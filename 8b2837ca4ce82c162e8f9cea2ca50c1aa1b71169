@@ -33,6 +33,24 @@
       "message": "@gregorynisbet@google.com This seems to be reverting your move to go.chromium.org/infra.\n\n@juahurta@google.com Is this a necessary change?",
       "revId": "8b2837ca4ce82c162e8f9cea2ca50c1aa1b71169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f110a124_1955be71",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-02-24T17:40:09Z",
+      "side": 1,
+      "message": "Good catch, this was accidental, for the new changes how should I update the pins? I just ran `go mod tidy` like usual.",
+      "parentUuid": "3c5ba380_c97a87ed",
+      "revId": "8b2837ca4ce82c162e8f9cea2ca50c1aa1b71169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
