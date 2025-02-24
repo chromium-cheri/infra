@@ -22,6 +22,30 @@
       },
       "revId": "7ac4ca61f0764499cde56bbe95affb85ed9013df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c758b0d_393f29ee",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-02-24T22:00:59Z",
+      "side": 0,
+      "message": "Yes, exactly.  If we\u0027re updating OSes of control hosts we can update that map file much more easily than hoping that UFS and the docker containers align with what exists already.",
+      "parentUuid": "ff4d8e8e_2ff6e524",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 34
+      },
+      "revId": "7ac4ca61f0764499cde56bbe95affb85ed9013df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

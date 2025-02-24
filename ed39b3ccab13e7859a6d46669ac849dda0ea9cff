@@ -93,6 +93,30 @@
       },
       "revId": "ed39b3ccab13e7859a6d46669ac849dda0ea9cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "865de185_27b30079",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-02-24T22:00:59Z",
+      "side": 1,
+      "message": "Got it but one issue with reading json and the testdata in this patchset",
+      "parentUuid": "b963d04c_cf42a9e8",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "ed39b3ccab13e7859a6d46669ac849dda0ea9cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
