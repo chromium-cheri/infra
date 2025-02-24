@@ -1024,12 +1024,12 @@ func GetChromeOSDeviceData(ctx context.Context, id, hostname string) (*ufspb.Chr
 			LabConfig: lse,
 		}, nil
 	}
-	return getChromeOSDeviceDataWithLSEAndMachine(ctx, lse, machine)
+	return getChromeOSDeviceDataWithLSEOrMachine(ctx, lse, machine)
 }
 
-// GetChromeOSDeviceDataWithLSEAndMachine returns ChromeOSDeviceData using the provided lse/machine
+// getChromeOSDeviceDataWithLSEOrMachine returns ChromeOSDeviceData using the provided lse/machine
 // Succeeds if at least one of lse and machine are non-nil
-func getChromeOSDeviceDataWithLSEAndMachine(ctx context.Context, lse *ufspb.MachineLSE, machine *ufspb.Machine) (*ufspb.ChromeOSDeviceData, error) {
+func getChromeOSDeviceDataWithLSEOrMachine(ctx context.Context, lse *ufspb.MachineLSE, machine *ufspb.Machine) (*ufspb.ChromeOSDeviceData, error) {
 	if lse == nil && machine == nil {
 		return nil, fmt.Errorf("both the MachineLSE and Machine are nil")
 	}
@@ -1051,18 +1051,12 @@ func getChromeOSDeviceDataWithLSEAndMachine(ctx context.Context, lse *ufspb.Mach
 	var err error
 	if machine == nil {
 		if len(lse.GetMachines()) == 0 {
-			logging.Warningf(ctx, "MachineLSE %d does not include machine info.", lse.GetName())
-			return &ufspb.ChromeOSDeviceData{
-				LabConfig: lse,
-			}, nil
+			return nil, errors.Reason("MachineLSE %s does not include machine info.", lse.GetName()).Err()
 		}
 		id := lse.GetMachines()[0]
 		machine, err = GetMachine(ctx, id)
 		if err != nil {
-			logging.Errorf(ctx, "Machine for %s not found. Error: %s", id, err)
-			return &ufspb.ChromeOSDeviceData{
-				LabConfig: lse,
-			}, nil
+			return nil, errors.Annotate(err, "Machine for %s not found.", id).Err()
 		}
 	}
 
