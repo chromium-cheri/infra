@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "201f1585_1bcf74af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-02-24T21:46:38Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "1155126353f661e306580955b9d36b4d550c1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5a1c1b71_5fcb8ba8",
         "filename": "go/src/infra/experimental/golangbuild/testmode.go",
         "patchSetId": 1
@@ -55,6 +72,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "52f48856_dbcaef96",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-02-24T21:46:38Z",
+      "side": 1,
+      "message": "I also kinda liked the other less indented way, but felt bad to indent the common case. Oh well, I need to accept neither case is optimal. Flipped. Thanks.",
+      "parentUuid": "d459153d_c52738c6",
+      "revId": "1155126353f661e306580955b9d36b4d550c1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "282ad442_bf39d3de",
         "filename": "go/src/infra/experimental/golangbuild/testmode.go",
         "patchSetId": 1
@@ -66,6 +101,24 @@
       "writtenOn": "2025-02-24T21:17:23Z",
       "side": 1,
       "message": "FWIW, this seems a bit overcomplicated for something that only needs to live for 6 months. It would be way simpler to just chmod `go_js_wasm_exec` and `go_wasip1_wasm_exec`.\n\nThat only fails if we get a new wasm GOOS before 1.25, right?\n\nThat said, this implementation is written already and I don\u0027t see a problem with it, so I\u0027m leaving this resolved.",
+      "revId": "1155126353f661e306580955b9d36b4d550c1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e45d8f_ce9866d5",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-02-24T21:46:38Z",
+      "side": 1,
+      "message": "I completely agree this is complicated, but an upside was that the diff against what the go command does (https://cs.opensource.google/go/go/+/master:src/cmd/go/internal/toolchain/select.go;l\u003d377-428;drc\u003dcb72406c36e5c39c049fd150d65be67372ba60e2) was smaller. I started with that and simplified it slightly (since there\u0027s no need to worry about parallel execution here; addGoWasmExecToPath will be run sequentially).\n\nMaybe I underestimated how painful living with this for 6 months will be, so I might as well spend a few more mins and make this much smaller.\n\n\u003e That only fails if we get a new wasm GOOS before 1.25, right?\n\nThis only needs to run on Go 1.23 release branch, not for 1.24+, and we\u0027re definitely not going to be backporting a new Wasm port to 1.23. :) The runtime.GOOS !\u003d windows check isn\u0027t needed either since we\u0027re unlikely to add a 1.23 js/wasm builder that runs on a Windows a host. If we do that, we can add it then.",
+      "parentUuid": "282ad442_bf39d3de",
       "revId": "1155126353f661e306580955b9d36b4d550c1448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
