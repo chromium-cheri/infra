@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1293ec93_64301d9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-24T17:34:50Z",
+      "side": 1,
+      "message": "setting CR-1 to block the change until we figure out if the module change is correct.",
+      "revId": "8b2837ca4ce82c162e8f9cea2ca50c1aa1b71169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5ba380_c97a87ed",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-24T17:34:50Z",
+      "side": 1,
+      "message": "@gregorynisbet@google.com This seems to be reverting your move to go.chromium.org/infra.\n\n@juahurta@google.com Is this a necessary change?",
+      "revId": "8b2837ca4ce82c162e8f9cea2ca50c1aa1b71169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
