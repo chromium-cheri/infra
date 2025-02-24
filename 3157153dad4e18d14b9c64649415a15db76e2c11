@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4279706_0b7f851e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-02-24T23:23:09Z",
+      "side": 1,
+      "message": "This code path is unchanged. Swarming bots will still get a partial response.",
+      "revId": "3157153dad4e18d14b9c64649415a15db76e2c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
