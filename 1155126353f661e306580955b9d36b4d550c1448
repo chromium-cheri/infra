@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d459153d_c52738c6",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1112930
+      },
+      "writtenOn": "2025-02-24T21:19:40Z",
+      "side": 1,
+      "message": "Oops, I started reviewing before your comment came through. Personally I think I\u0027d perfer the flipped control flow (a comment could make it clear that is the common/easy case), but I don\u0027t feel strongly.",
+      "parentUuid": "6e80f88c_c81e8924",
+      "revId": "1155126353f661e306580955b9d36b4d550c1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "282ad442_bf39d3de",
         "filename": "go/src/infra/experimental/golangbuild/testmode.go",
         "patchSetId": 1
