@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f70083de_1d7ec294",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-02-24T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe222b67_bf5c93dd",
+      "range": {
+        "startLine": 138,
+        "startChar": 33,
+        "endLine": 138,
+        "endChar": 44
+      },
+      "revId": "eb6ae08b13ddd9f4f4787b412a997cfd72202bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80b6190e_e3cd8107",
@@ -104,6 +128,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a666d64_929c4b05",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-02-24T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80b6190e_e3cd8107",
+      "revId": "eb6ae08b13ddd9f4f4787b412a997cfd72202bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6481f77_499cf695",
@@ -141,6 +183,30 @@
           ]
         }
       ],
+      "revId": "eb6ae08b13ddd9f4f4787b412a997cfd72202bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "739a39ad_4db741b6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-02-24T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6481f77_499cf695",
+      "range": {
+        "startLine": 143,
+        "startChar": 36,
+        "endLine": 143,
+        "endChar": 74
+      },
       "revId": "eb6ae08b13ddd9f4f4787b412a997cfd72202bc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
