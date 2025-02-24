@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd15a8e_5d648cbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-24T18:59:26Z",
+      "side": 1,
+      "message": "This revert was blocking a critical change in TSE. I skipped only testing on windows with my chump.\n\nI will happily answer for this decision if asked.",
+      "revId": "9d6dc66941b40e35bf80a121abb413fbec198e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
