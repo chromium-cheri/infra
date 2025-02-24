@@ -16,6 +16,63 @@
       "message": "I was thinking about https://go.dev/s/style#indent-error-flow and also considered flipping the if here, so that most of the logic here would have one less indent:\n\n```\nif environ.FromCtx(ctx).Get(\"GOTOOLCHAIN\") \u003d\u003d \"local\" {\n    // the short case\n}\n\n// most of the complex logic\n```\n\nBut ended up keeping as it is to emphasize that–at least for now—the indented code is the rare, unusual (and more complex) case, and to avoid indenting the \"common case\" path. It probably doesn\u0027t make much difference either way, and this will become smaller after 1.23 special case goes away.",
       "revId": "1155126353f661e306580955b9d36b4d550c1448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e80f88c_c81e8924",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1112930
+      },
+      "writtenOn": "2025-02-24T21:17:23Z",
+      "side": 1,
+      "message": "nit: I think this function would be easier to follow with less indentation using early returns.\n\ni.e.,\n\n```\nif environ.FromCtx(ctx).Get(\"GOTOOLCHAIN\") \u003d\u003d \"local\" {\n  return ctx, nil\n}\n```",
+      "revId": "1155126353f661e306580955b9d36b4d550c1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "282ad442_bf39d3de",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1112930
+      },
+      "writtenOn": "2025-02-24T21:17:23Z",
+      "side": 1,
+      "message": "FWIW, this seems a bit overcomplicated for something that only needs to live for 6 months. It would be way simpler to just chmod `go_js_wasm_exec` and `go_wasip1_wasm_exec`.\n\nThat only fails if we get a new wasm GOOS before 1.25, right?\n\nThat said, this implementation is written already and I don\u0027t see a problem with it, so I\u0027m leaving this resolved.",
+      "revId": "1155126353f661e306580955b9d36b4d550c1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c1fa65_4dd5fd79",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1112930
+      },
+      "writtenOn": "2025-02-24T21:17:23Z",
+      "side": 1,
+      "message": "Painful amount of nesting here too, but you can\u0027t early return since PATH is set later. Consider moving all of this block to a new fixupWasmExecPerm function so it can bail out early.",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 36
+      },
+      "revId": "1155126353f661e306580955b9d36b4d550c1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
