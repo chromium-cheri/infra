@@ -33,6 +33,24 @@
       "message": "This is required prior to updating the DHCP check recipe as that will correctly align sfo with 18.04 instead of it using 20.04 which it does now: https://ci.chromium.org/ui/p/infra-internal/builders/try/chrome-golo-dhcp/b8722929075967911249/infra",
       "revId": "c634154650f7a848d53cba470b515c7a0f5127e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d2a386_2cf39cc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-02-24T16:14:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "be553f9d_c6dda33e",
+      "revId": "c634154650f7a848d53cba470b515c7a0f5127e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
