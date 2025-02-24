@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a68d6dd_afbff846",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-02-24T23:16:19Z",
+      "side": 1,
+      "message": "```suggestion\n      api.override_step_data(f\u0027read {_ZONE_OS_MAP_FILE}\u0027,\n                             api.file.read_json(zone_os_map)),\n```\n\nMea culpa",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 59
+      },
+      "revId": "574f2142f42971a673d7a8f54fb6f3a646236298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
