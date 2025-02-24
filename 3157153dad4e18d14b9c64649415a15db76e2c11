@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d01dc3a8_fadb09f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-24T23:44:43Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "3157153dad4e18d14b9c64649415a15db76e2c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a4279706_0b7f851e",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
         "patchSetId": 3
@@ -14,6 +31,103 @@
       "writtenOn": "2025-02-24T23:23:09Z",
       "side": 1,
       "message": "This code path is unchanged. Swarming bots will still get a partial response.",
+      "revId": "3157153dad4e18d14b9c64649415a15db76e2c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6d090b_b485f0d6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-24T23:44:43Z",
+      "side": 1,
+      "message": "nits: can we revert contdion for readability?",
+      "range": {
+        "startLine": 1038,
+        "startChar": 4,
+        "endLine": 1038,
+        "endChar": 14
+      },
+      "revId": "3157153dad4e18d14b9c64649415a15db76e2c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ac4ccc_fd2ce710",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-24T23:44:43Z",
+      "side": 1,
+      "message": "nits: move close to usage",
+      "range": {
+        "startLine": 1051,
+        "startChar": 1,
+        "endLine": 1051,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8ea69da7_d486b92b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 1051,
+                "startChar": 0,
+                "endLine": 1052,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/dut.go",
+              "range": {
+                "startLine": 1057,
+                "startChar": 0,
+                "endLine": 1057,
+                "endChar": 0
+              },
+              "replacement": "\t\tvar err error\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3157153dad4e18d14b9c64649415a15db76e2c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4023140b_829e3ac6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-24T23:44:43Z",
+      "side": 1,
+      "message": "nitsL reverse the condition",
+      "range": {
+        "startLine": 1052,
+        "startChar": 1,
+        "endLine": 1052,
+        "endChar": 18
+      },
       "revId": "3157153dad4e18d14b9c64649415a15db76e2c11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
