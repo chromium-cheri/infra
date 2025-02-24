@@ -16,6 +16,23 @@
       "message": "I\u0027m going to add Anu because he worked extensively on the realm checks. Otherwise, LGTM.",
       "revId": "93fb99a94c31750b6779446938ba6c893c4d2269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f170aa73_e0c9a970",
+        "filename": "go/src/infra/unifiedfleet/app/model/datastore/datastore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-02-24T19:48:51Z",
+      "side": 1,
+      "message": "Dumper sets this flag to true: https://chromium.googlesource.com/infra/infra/+/d158479cea677154e162ed205706717645e7b437/go/src/infra/unifiedfleet/cmd/dumper/main.go#25",
+      "revId": "93fb99a94c31750b6779446938ba6c893c4d2269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
