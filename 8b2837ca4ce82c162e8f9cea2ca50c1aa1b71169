@@ -51,6 +51,24 @@
       "parentUuid": "3c5ba380_c97a87ed",
       "revId": "8b2837ca4ce82c162e8f9cea2ca50c1aa1b71169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e649d7fb_cbf4989a",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-02-24T17:44:47Z",
+      "side": 1,
+      "message": "tbh, I don\u0027t know. I think the migration is still in-flight so I\u0027ll defer the question to @gregorynisbet@google.com. I can provide the owner vote at the end.",
+      "parentUuid": "f110a124_1955be71",
+      "revId": "8b2837ca4ce82c162e8f9cea2ca50c1aa1b71169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
