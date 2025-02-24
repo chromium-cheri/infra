@@ -16,6 +16,24 @@
       "message": "There it is again!\n\nThis depenency is so weird.",
       "revId": "b5f6991f739499af139e509b97723d5b9439f4ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2fa5eb8_28b947b5",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-24T19:45:21Z",
+      "side": 1,
+      "message": "This comment is non-blocking.",
+      "parentUuid": "7358c71f_ce35f98a",
+      "revId": "b5f6991f739499af139e509b97723d5b9439f4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
