@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b58bb9d5_0cdc3994",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-24T18:55:46Z",
+      "side": 1,
+      "message": "Do not land this. Instead land the bulk deletion of tricium code, which has to be rolled back for other reasons.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/6300267",
+      "revId": "37914d7b33f3e1b77579b25acbcebcc05491e30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
