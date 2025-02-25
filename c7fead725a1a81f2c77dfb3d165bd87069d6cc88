@@ -16,6 +16,24 @@
       "message": "Not sure if it would be better to make the owners of the code to change by themselves? Or apply some AI to lint the code? \n\nAre we going to rollout some strict lint rules which won\u0027t tolerage this legacy coding style?",
       "revId": "c7fead725a1a81f2c77dfb3d165bd87069d6cc88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db3ab30_2a00613a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-25T01:15:40Z",
+      "side": 1,
+      "message": "The plan is to roll out strict lint settings incrementally.\n\nFix every style issue and then update the lint setting.\n\nIf we fan out responsibility to individual teams to migrate their stuff, then some projects will migrate and some will not, it\u0027s just easier to do it all at once.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/6295198/2/go/src/infra/.golangci.yml",
+      "parentUuid": "9d26fd83_b71495f2",
+      "revId": "c7fead725a1a81f2c77dfb3d165bd87069d6cc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
