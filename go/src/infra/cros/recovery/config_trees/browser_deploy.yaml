@@ -15562,6 +15562,10 @@ plans:
                     - regex:^satlab
                   docs:
                     - Verify that DUT name is belong Satlab.
+            - name: Read storage type from DUT (ALWAYS_RUN)
+              exec_name: cros_update_storage_type_to_inventory
+              docs:
+                - Read storage type from DUT.
             - name: Read device SKU (Allow to fail)
               exec_name: cros_update_device_sku
               docs:
