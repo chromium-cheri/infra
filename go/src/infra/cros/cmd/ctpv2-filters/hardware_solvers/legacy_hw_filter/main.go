@@ -55,6 +55,19 @@ func populatePrimaryTargetInSchedUnit(schedUnit *api.SchedulingUnit, swarmingLab
 	if schedUnit.GetPrimaryTarget().GetSwReq() != nil {
 		schedUnit.PrimaryTarget.SwReq = &api.LegacySW{}
 	}
+
+	// Dedupe the swarming labels
+	labels := schedUnit.GetPrimaryTarget().GetSwarmingDef().GetSwarmingLabels()
+	labelsMap := map[string]struct{}{}
+	cleanedLabels := []string{}
+	for _, label := range labels {
+		if _, ok := labelsMap[label]; ok {
+			continue
+		}
+		labelsMap[label] = struct{}{}
+		cleanedLabels = append(cleanedLabels, label)
+	}
+	schedUnit.PrimaryTarget.SwarmingDef.SwarmingLabels = cleanedLabels
 }
 
 // generateTcHwReqs will return a list that represents all HW the test
