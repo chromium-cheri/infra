@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d26fd83_b71495f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-02-25T01:12:46Z",
+      "side": 1,
+      "message": "Not sure if it would be better to make the owners of the code to change by themselves? Or apply some AI to lint the code? \n\nAre we going to rollout some strict lint rules which won\u0027t tolerage this legacy coding style?",
+      "revId": "c7fead725a1a81f2c77dfb3d165bd87069d6cc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
