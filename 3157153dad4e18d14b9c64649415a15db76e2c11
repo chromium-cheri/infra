@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "261c7f9c_02d3afd5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-02-25T15:32:14Z",
+      "side": 1,
+      "message": "Here I was thinking:\n```\nif lse \u003d\u003d nil {\n  // fetch lse\n}\nif machine \u003d\u003d nil {\n  // fetch machine\n}\n```\n\nShould I still invert these? Clear up the code comments? Something else?",
+      "parentUuid": "dc6d090b_b485f0d6",
+      "range": {
+        "startLine": 1038,
+        "startChar": 4,
+        "endLine": 1038,
+        "endChar": 14
+      },
+      "revId": "3157153dad4e18d14b9c64649415a15db76e2c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8ac4ccc_fd2ce710",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
         "patchSetId": 3
