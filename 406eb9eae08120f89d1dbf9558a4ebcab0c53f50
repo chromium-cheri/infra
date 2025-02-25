@@ -16,6 +16,71 @@
       "message": "two comments:\n\n1. \"should contain at least one value\" -- but in L399 we say it\u0027s OK to have \u003c1, and in L374 we set a default. So I don\u0027t think this comment is accurate.\n2. \"we always only respect the first value\" -- If someone passes multiple values, that would be incorrect usage, and we would silently swallow it. We should raise an error if there is more than one test-type value.",
       "revId": "406eb9eae08120f89d1dbf9558a4ebcab0c53f50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5d7ae0_d2e2df8a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-02-25T21:16:05Z",
+      "side": 1,
+      "message": "As above -- let\u0027s make stronger assertions here to prevent silently swallowing bugs. Let\u0027s expect _exactly_ two extra builds, and fail otherwise.\n\nSimilar for L432.",
+      "fixSuggestions": [
+        {
+          "fixId": "4e447a1c_6b379d98",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+              "range": {
+                "startLine": 425,
+                "startChar": 0,
+                "endLine": 428,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif len(testJobMsg.ExtraBuilds) !\u003d 2 {\n\t\t\t\treturn nil, fmt.Errorf(\"expected 2 extra builds for kernel test, got %d\", len(testJobMsg.ExtraBuilds))\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+              "range": {
+                "startLine": 429,
+                "startChar": 0,
+                "endLine": 429,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tpopulatePrimaryBuildInfo(testJobMsg.ExtraBuilds[0], executionMetadata)\n\t\t\tpopulateExtraBuildInfo(testJobMsg.ExtraBuilds[1], executionMetadata)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+              "range": {
+                "startLine": 432,
+                "startChar": 0,
+                "endLine": 434,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif len(testJobMsg.ExtraBuilds) !\u003d 1 {\n\t\t\t\treturn nil, fmt.Errorf(\"expected 1 extra build for OS test, got %d\", len(testJobMsg.ExtraBuilds))\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+              "range": {
+                "startLine": 435,
+                "startChar": 0,
+                "endLine": 435,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tpopulateExtraBuildInfo(testJobMsg.ExtraBuilds[0], executionMetadata)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "406eb9eae08120f89d1dbf9558a4ebcab0c53f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
