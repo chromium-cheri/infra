@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fafa47d_a5ac0398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-02-25T20:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fcc5400_7441bde5",
+      "revId": "2897a9b1e227895cf8769b8b1b198d751b453a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18eac211_31b94760",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-24T19:05:07Z",
       "side": 1,
       "message": "not sure about usage protos from UFS as if we will integrate with CFT code then we can have diff from dut-topology conversion.",
+      "revId": "2897a9b1e227895cf8769b8b1b198d751b453a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "888f367b_50600080",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-02-25T20:57:28Z",
+      "side": 1,
+      "message": "Switch to use chromiumos API protos.",
+      "parentUuid": "18eac211_31b94760",
       "revId": "2897a9b1e227895cf8769b8b1b198d751b453a9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
