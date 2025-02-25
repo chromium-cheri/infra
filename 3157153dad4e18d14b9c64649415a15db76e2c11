@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0174f29_3f62d181",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-02-25T21:32:59Z",
+      "side": 1,
+      "message": "I remember why I did it this way now. We only want to fetch the value if it is nil. If both the lse and machine values are non-nil, then we want to use the passed in values. I added some code comments to hopefully clarify this aspect.",
+      "parentUuid": "29ec1cc3_80d6e46d",
+      "range": {
+        "startLine": 1038,
+        "startChar": 4,
+        "endLine": 1038,
+        "endChar": 14
+      },
+      "revId": "3157153dad4e18d14b9c64649415a15db76e2c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8ac4ccc_fd2ce710",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
         "patchSetId": 3
@@ -157,6 +181,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d74f8f_8dca1958",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-02-25T21:32:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8ac4ccc_fd2ce710",
+      "range": {
+        "startLine": 1051,
+        "startChar": 1,
+        "endLine": 1051,
+        "endChar": 14
+      },
+      "revId": "3157153dad4e18d14b9c64649415a15db76e2c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4023140b_829e3ac6",
@@ -170,6 +218,30 @@
       "writtenOn": "2025-02-24T23:44:43Z",
       "side": 1,
       "message": "nitsL reverse the condition",
+      "range": {
+        "startLine": 1052,
+        "startChar": 1,
+        "endLine": 1052,
+        "endChar": 18
+      },
+      "revId": "3157153dad4e18d14b9c64649415a15db76e2c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ebf30e4_eccd5852",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-02-25T21:32:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4023140b_829e3ac6",
       "range": {
         "startLine": 1052,
         "startChar": 1,
