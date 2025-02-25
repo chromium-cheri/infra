@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdcd3c4e_b2c300a5",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-02-25T00:11:51Z",
+      "side": 0,
+      "message": "Can you restore this line to all tests here? We generally want to avoid checking-in more expectation files since refactor CLs end up generating diffs with 100s of json files, which makes it very noisy.\n\nIf there\u0027s something you\u0027re looking for in the json files, I\u0027d suggest using various post_process calls to enforce that automatically. I can provide examples/suggestions on that if you LMK what you\u0027re looking for.",
+      "range": {
+        "startLine": 231,
+        "startChar": 6,
+        "endLine": 231,
+        "endChar": 53
+      },
+      "revId": "1f56d383e0be7d95611eacad1c6399cc98b43ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
