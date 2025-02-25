@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39750028_1d84e061",
+        "filename": "go/src/infra/cros/satlab/common/run/run_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-02-25T14:01:25Z",
+      "side": 1,
+      "message": "Now the function does not contain \"Get\".",
+      "range": {
+        "startLine": 383,
+        "startChar": 5,
+        "endLine": 383,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0b5e69af_8eeb933a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run_test.go",
+              "range": {
+                "startLine": 383,
+                "startChar": 0,
+                "endLine": 384,
+                "endChar": 0
+              },
+              "replacement": "func TestPartnerFilters(t *testing.T) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "acdc9dc8d3be5ec9f10936badd56237ea1f4a65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
