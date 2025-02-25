@@ -25,8 +25,8 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// The message represents ListDevices pagination token.
-type ListDevicesPaginationToken struct {
+// The message represents a generic offset-based pagination token.
+type PaginationToken struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Offset        int32                  `protobuf:"varint,1,opt,name=offset,proto3" json:"offset,omitempty"`
 	ParamsHash    string                 `protobuf:"bytes,2,opt,name=params_hash,json=paramsHash,proto3" json:"params_hash,omitempty"`
@@ -41,11 +41,11 @@ func (x *ListDevicesPaginationToken) Reset() {
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ListDevicesPaginationToken) String() string {
+func (x *PaginationToken) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ListDevicesPaginationToken) ProtoMessage() {}
+func (*PaginationToken) ProtoMessage() {}
 
 func (x *ListDevicesPaginationToken) ProtoReflect() protoreflect.Message {
 	mi := &file_go_chromium_org_infra_fleetconsole_internal_internalproto_internalproto_proto_msgTypes[0]
@@ -64,14 +64,14 @@ func (*ListDevicesPaginationToken) Descriptor() ([]byte, []int) {
 	return file_go_chromium_org_infra_fleetconsole_internal_internalproto_internalproto_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *ListDevicesPaginationToken) GetOffset() int32 {
+func (x *PaginationToken) GetOffset() int32 {
 	if x != nil {
 		return x.Offset
 	}
 	return 0
 }
 
-func (x *ListDevicesPaginationToken) GetParamsHash() string {
+func (x *PaginationToken) GetParamsHash() string {
 	if x != nil {
 		return x.ParamsHash
 	}
