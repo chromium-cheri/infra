@@ -8,6 +8,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"sync"
 	"time"
 
 	"cloud.google.com/go/firestore"
@@ -73,7 +74,13 @@ func FetchFiltersFromFirestore(ctx context.Context, creds, tag string) (filters 
 	return
 }
 
+var firestoreSyncMap = sync.Map{}
+
 func FetchContainerInfoFromFirestore(ctx context.Context, firestoreDatabaseName, creds, tag, name string) (containerInfo *api.ContainerInfo, err error) {
+	mapKey := firestoreDatabaseName + tag + name
+	if containerInfoAny, ok := firestoreSyncMap.Load(mapKey); ok {
+		return containerInfoAny.(*api.ContainerInfo), nil
+	}
 	firestoreClient, err := EstablishFirestoreConnection(ctx, firestoreDatabaseName, creds)
 	if err != nil {
 		err = errors.Annotate(err, "failed to initialize firestore client").Err()
@@ -89,6 +96,7 @@ func FetchContainerInfoFromFirestore(ctx context.Context, firestoreDatabaseName,
 	collection := firestoreClient.Collection(collectionName)
 	containerInfo, err = fetchContainerInfoFromFirestoreCollection(ctx, collection, name)
 
+	firestoreSyncMap.Store(mapKey, containerInfo)
 	return
 }
 
