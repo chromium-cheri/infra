@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5535018c_c7b2dc0d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-02-25T21:13:16Z",
+      "side": 1,
+      "message": "two comments:\n\n1. \"should contain at least one value\" -- but in L399 we say it\u0027s OK to have \u003c1, and in L374 we set a default. So I don\u0027t think this comment is accurate.\n2. \"we always only respect the first value\" -- If someone passes multiple values, that would be incorrect usage, and we would silently swallow it. We should raise an error if there is more than one test-type value.",
+      "revId": "406eb9eae08120f89d1dbf9558a4ebcab0c53f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
