@@ -16,6 +16,24 @@
       "message": "can we move it to chromium or other open protos so UFS and other client can use it as needed?",
       "revId": "dc67655680faf1adb5da2ead26493d20568d9577",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfdf03e8_1c0b3832",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-02-25T19:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39b9a2a9_452df4a3",
+      "revId": "dc67655680faf1adb5da2ead26493d20568d9577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
