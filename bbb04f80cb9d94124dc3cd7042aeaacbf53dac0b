@@ -92,6 +92,30 @@
       ],
       "revId": "bbb04f80cb9d94124dc3cd7042aeaacbf53dac0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe50d1c_89186fc9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-26T22:13:28Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "fa077e53_48b63ebb",
+      "range": {
+        "startLine": 420,
+        "startChar": 1,
+        "endLine": 421,
+        "endChar": 16
+      },
+      "revId": "bbb04f80cb9d94124dc3cd7042aeaacbf53dac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
