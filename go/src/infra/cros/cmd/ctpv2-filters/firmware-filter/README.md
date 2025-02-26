@@ -2,22 +2,18 @@
 
 There are several flags that can be passed to the firmware-filter.
 
-<!-- mdformat off(Don't break my tables) -->
+Arg | Description --|-- `-ro SPEC` | Flash the RO and RW AP & EC firmware from
+specified location. `-rw SPEC` | Flash the RW AP & EC firmware from specified
+location. This takes place after the RO flashing. `-fallbackToCros` | If `-ro`
+or -`rw` is set to `firmwareBoardBranch`, and no branch build can be found,
+fallback to `cros` instead. This is handy for new boards that don't have a
+branch yet.
 
-Arg | Description
---|--
-`-ro SPEC` | Flash the RO and RW AP & EC firmware from specified location.
-`-rw SPEC` | Flash the RW AP & EC firmware from specified location. This takes place after the RO flashing.
-`-fallbackToCros` | If `-ro` or -`rw` is set to `firmwareBoardBranch`, and no branch build can be found, fallback to `cros` instead. This is handy for new boards that don't have a branch yet.
-
-The SPEC arg can be one of the following:
-SPEC | Description
---|--
-`gs://tar.bz2` url | Specify a specific url to a firmware_from_source.tar.bz2 archive.
-`firmwareBoardBranch` | Find the latest branch build for the DUT's board.
-`cros` | Use the firmware_from_source.tar.bz2 from the OS build. NOTE: Many launched devices do not build firmware in the OS build.
-
-<!-- mdformat on -->
+The SPEC arg can be one of the following: SPEC | Description --|--
+`gs://tar.bz2` url | Specify a specific url to a firmware_from_source.tar.bz2
+archive. `firmwareBoardBranch` | Find the latest branch build for the DUT's
+board. `cros` | Use the firmware_from_source.tar.bz2 from the OS build. NOTE:
+Many launched devices do not build firmware in the OS build.
 
 ## In suite schedule
 
