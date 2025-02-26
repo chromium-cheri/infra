@@ -2051,7 +2051,7 @@ plans:
                             - requests:PROVISION,REIMAGE_BY_USBKEY
                           docs:
                             - Remove REIMAGE_BY_USBKEY and PROVISION repair-requests.
-                - name: Install OS in DEV mode, with force to DEV-mode with test firmware
+                - name: Install OS in DEV mode, with force to DEV-mode with test firmware (ALWAYS_RUN)
                   exec_name: sample_pass
                   docs:
                     - Second attempt to install image in DEV mode
