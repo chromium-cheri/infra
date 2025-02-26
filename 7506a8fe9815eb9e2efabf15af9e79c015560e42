@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2dca8d4_ba132afb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-26T01:01:06Z",
+      "side": 1,
+      "message": "lgtm for infra/build",
+      "revId": "7506a8fe9815eb9e2efabf15af9e79c015560e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d610b90_a761e1b3",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-26T01:01:06Z",
+      "side": 1,
+      "message": "```\nfor _, fname :\u003d range fnames {\n  pathname :\u003d filepath.ToSlash(filepath.Join(buildDir, fname))\n```\n?",
+      "revId": "7506a8fe9815eb9e2efabf15af9e79c015560e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
