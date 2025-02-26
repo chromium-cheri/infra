@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a141816d_d74b41d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2025-02-26T01:17:41Z",
+      "side": 1,
+      "message": "Is this true?\nIt seems to me that the existence of /dev/tty doesn\u0027t matter.\nBut I\u0027m not familiar with it so I could be wrong.\n\nhttps://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8721998964998368193/+/u/e2e/stdout",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "22b7eeac19fe1958c9c86c2f4fac568aade7067c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45c24542_0a7b68d4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
