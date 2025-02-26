@@ -50,6 +50,24 @@
       "message": "Recipes are not allowed to do checks like that, they aren\u0027t mockable.",
       "revId": "22b7eeac19fe1958c9c86c2f4fac568aade7067c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0bccb76_e6b5ca28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-26T00:47:52Z",
+      "side": 1,
+      "message": "This CL won\u0027t fix anything. It will just fail fast if we\u0027re on an unsuitable device.\n\nI need to fix how we SSH to devices in the first place.",
+      "parentUuid": "2aa9ecdd_e4b65fb2",
+      "revId": "22b7eeac19fe1958c9c86c2f4fac568aade7067c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
