@@ -16,6 +16,74 @@
       "message": "why cros_repair yaml not get updated?",
       "revId": "0712dd2873ddb1f22e5d6f5fcb96dc690a1d8922",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8065fe1_d316e0d3",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-26T06:29:13Z",
+      "side": 1,
+      "message": "please add it here to update repair flow.",
+      "revId": "0712dd2873ddb1f22e5d6f5fcb96dc690a1d8922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab1ca921_5b6a4d97",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-26T06:29:13Z",
+      "side": 1,
+      "message": "please make it private function.",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "27c0d21a_7bc7a43c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "// updateStorageTypeToInvExec read storage type from the resource and update DUT info.\nfunc updateStorageTypeToInvExec(ctx context.Context, info *execs.ExecInfo) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "\texecs.Register(\"cros_update_storage_type_to_inventory\", updateStorageTypeToInvExec)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0712dd2873ddb1f22e5d6f5fcb96dc690a1d8922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
