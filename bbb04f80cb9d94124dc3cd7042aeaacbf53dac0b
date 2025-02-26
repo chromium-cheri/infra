@@ -16,6 +16,82 @@
       "message": "This is how I envisioned it. Let me know if that works or you think the nested solution is more efficient.",
       "revId": "bbb04f80cb9d94124dc3cd7042aeaacbf53dac0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f4e100_36c95ef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-26T21:21:42Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "bbb04f80cb9d94124dc3cd7042aeaacbf53dac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "348175c0_b60b4875",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-26T21:21:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ca0735f9_26c06d7a",
+      "revId": "bbb04f80cb9d94124dc3cd7042aeaacbf53dac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa077e53_48b63ebb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-26T21:21:42Z",
+      "side": 1,
+      "message": "nits: the condition can be inline",
+      "range": {
+        "startLine": 420,
+        "startChar": 1,
+        "endLine": 421,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "14fe5379_fe28653e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 420,
+                "startChar": 0,
+                "endLine": 422,
+                "endChar": 0
+              },
+              "replacement": "\tif _, err \u003d util.ExtractSingleValuedDimension(dims, clients.ManagedDutDimensionKey); err \u003d\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bbb04f80cb9d94124dc3cd7042aeaacbf53dac0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
