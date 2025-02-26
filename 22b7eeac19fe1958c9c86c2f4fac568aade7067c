@@ -68,6 +68,24 @@
       "parentUuid": "2aa9ecdd_e4b65fb2",
       "revId": "22b7eeac19fe1958c9c86c2f4fac568aade7067c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e590e7a_ae1d4e1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-26T00:49:32Z",
+      "side": 1,
+      "message": "It does, however, exactly reproduce the error that we are running into now.\n\nCypress wants a terminal at `/dev/tty`.\n\nHow do I specify that my recipe or job or whatever requires a tty.",
+      "parentUuid": "ef144b68_0f429d47",
+      "revId": "22b7eeac19fe1958c9c86c2f4fac568aade7067c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
