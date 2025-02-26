@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a3bd6b_e5ef5fa6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-26T01:34:52Z",
+      "side": 1,
+      "message": "I suppose not. That is pretty solid evidence that we aren\u0027t using the /dev/tty.",
+      "parentUuid": "a141816d_d74b41d9",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "22b7eeac19fe1958c9c86c2f4fac568aade7067c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45c24542_0a7b68d4",
@@ -124,6 +148,24 @@
       "writtenOn": "2025-02-26T00:56:02Z",
       "side": 1,
       "message": "I\u0027d assume you\u0027d need to pipe this information through the recipe engine guts, since existing mechanism to run arbitrary scripts may mess with meaning /dev/tty but I\u0027m not familiar with this.",
+      "revId": "22b7eeac19fe1958c9c86c2f4fac568aade7067c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ad5bcb_750ae1e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-02-26T01:34:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "45c24542_0a7b68d4",
       "revId": "22b7eeac19fe1958c9c86c2f4fac568aade7067c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
