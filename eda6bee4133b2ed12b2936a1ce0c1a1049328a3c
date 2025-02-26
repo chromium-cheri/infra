@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1010543a_555fca3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-26T01:12:46Z",
+      "side": 1,
+      "message": "lgtm as an experiment, but I have a feeling no one will be creating these mod.allow files for new tools. And I\u0027m not sure they solve an existing problem. In fact, I worry this may introduce more toil to libraries writers.\n\nFor go.mod.allow I think it would be nice either to keep only direct dependencies (something that infra.git is allowed to import directly) or mark direct and indirect dependencies.\n\nI think the problem worth solving is how to allow a large set of people to update versions of direct dependencies in go.mod, without also allowing adding arbitrary new direct dependencies.\n\ngo.mod.allow almost solves it, except:\n1. There\u0027ll be no OWNERS check if a formely indirect dependency is promoted to be a direct dependency.\n2. There will be OWNERS check if a new indirect dependency is added when updating a direct dependency. This most of the time is just waste of energy, since there\u0027s no action other than to allow new indirect dependency (because we can\u0027t just block the roll of the direct dependency, and usually have no ability to check it to not introduce an indirect dependency).",
+      "revId": "eda6bee4133b2ed12b2936a1ce0c1a1049328a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
