@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca8e18a_24edb091",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-26T06:22:30Z",
+      "side": 1,
+      "message": "not sure i underatand the logic.\n\nwe need to return nil when that is a dut or multidut, right?\n\nso that should be like \n```\nos, err :\u003d util.ExtractSingleValuedDimension(dims, clients.DutOSDimensionKey)\nif err !\u003d nil {\n       // is os is not specified then it can be multi-dut\n       if _, err :\u003d util.ExtractSingleValuedDimension(dims, clients.ManagedDutDimensionKey);err \u003d\u003d nil {\n       \t   //that is multi-dut\n\t   return nil\n       }\n       return errors.Annotate(err, \"failed to extract Dut OS\").Err()\n}\nif os \u003d\u003d \"\" || os \u003d\u003d \"OS_TYPE_LABSTATION\" {\n\treturn fmt.Errorf(\"this bot may not have an os dimensionos \u003d %q\", os)\n}\nreturn nil\n```",
+      "range": {
+        "startLine": 420,
+        "startChar": 1,
+        "endLine": 423,
+        "endChar": 2
+      },
+      "revId": "d4c041127cafcafcad34f01ada6a3b8818c0bfee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
