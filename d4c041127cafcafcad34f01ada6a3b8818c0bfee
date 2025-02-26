@@ -22,6 +22,30 @@
       },
       "revId": "d4c041127cafcafcad34f01ada6a3b8818c0bfee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed7130e_b165fcab",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-26T16:25:41Z",
+      "side": 1,
+      "message": "You are right. The return for the first if condition should be nil. I also wanted to avoid the nested \"if\" statements",
+      "parentUuid": "0ca8e18a_24edb091",
+      "range": {
+        "startLine": 420,
+        "startChar": 1,
+        "endLine": 423,
+        "endChar": 2
+      },
+      "revId": "d4c041127cafcafcad34f01ada6a3b8818c0bfee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
