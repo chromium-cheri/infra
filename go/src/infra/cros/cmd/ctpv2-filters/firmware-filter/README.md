@@ -4,9 +4,11 @@ There are several flags that can be passed to the firmware-filter.
 
 Arg | Description
 --|--
-`-ro SPEC` | Flash the RO and RW AP & EC firmware from specified location.
-`-rw SPEC` | Flash the RW AP & EC firmware from specified location. This takes place after the RO flashing.
-`-fallbackToCros` | If `-ro` or -`rw` is set to `firmwareBoardBranch`, and no branch build can be found, fallback to `cros` instead. This is handy for new boards that don't have a branch yet.
+`-ro SPEC,SPEC,...` | Flash the RO and RW AP firmware from specified location.
+`-rw SPEC,SPEC,...` | Flash the RW AP firmware from specified location. This takes place after the RO flashing.
+`-ec-ro SPEC,SPEC,...` | Flash the RO EC firmware from specified location. Defaults to the same as AP RO.
+`-ec-rw SPEC,SPEC,...` | Flash the RW EC firmware from specified location. Defaults to the same as AP RW.
+`-fallbackToCros` | Deprecated: If `-ro` or -`rw` is set to `firmwareBoardBranch`, and no branch build can be found, fallback to `cros` instead. This is handy for new boards that don't have a branch yet.
 
 The SPEC arg can be one of the following:
 SPEC | Description
@@ -14,6 +16,11 @@ SPEC | Description
 `gs://tar.bz2` url | Specify a specific url to a firmware_from_source.tar.bz2 archive.
 `firmwareBoardBranch` | Find the latest branch build for the DUT's board.
 `cros` | Use the firmware_from_source.tar.bz2 from the OS build. NOTE: Many launched devices do not build firmware in the OS build.
+`M-1` | The newest EC milestone branch. Normally one version below the Chrome OS version at ToT.
+`M-2` | The 2nd newest EC milestone branch.
+`M-n` | The nth newest EC milestone branch.
+
+Specifications can be comma separated
 
 ## In suite schedule
 
@@ -25,7 +32,11 @@ config_gen.create_config(
     karbon_filters = [
         config_gen.create_known_udf(
             "firmware-filter",
-            args = ["-ro", "firmwareBoardBranch", "-fallbackToCros"],
+            args = [
+                "-ro", "firmwareBoardBranch,cros",
+                "-ec-ro", "M-1,firmwareBoardBranch,cros",
+                "-ec-rw", "M-1,firmwareBoardBranch,cros",
+            ],
         ),
     ],
     run_via_trv2 = True,
@@ -42,7 +53,7 @@ to RO and RW.
 ```shell
 crosfleet run test -trv2 -dynamic-trv2 -harness=tast \
   -board nissa -model joxer -pool faft-test \
-  -user-defined-filter='{"containerInfo":{"binaryArgs":["-ro","firmwareBoardBranch","-fallbackToCros"],"container": {"name":"firmware-filter"}}}' \
+  -user-defined-filter='{"containerInfo":{"binaryArgs":["-ro", "firmwareBoardBranch,cros", "-ec-ro", "M-1,firmwareBoardBranch,cros", "-ec-rw", "M-1,firmwareBoardBranch,cros"],"container": {"name":"firmware-filter"}}}' \
   -exit-early -dim label-servo_state:WORKING firmware.FwSplashScreen
 ```
 
@@ -83,7 +94,7 @@ See https://chromium.googlesource.com/infra/infra/+/main/doc/source.md#checkout-
 eval `~/infra/infra/go/env.py` && \
 cd ~/infra/infra/go/src/infra && \
 export CGO_ENABLED=0 && \
-go install infra/cros/cmd/ctpv2-filters/firmware-filter
+go install go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter
 ```
 
 The binary will be installed into ~/infra/infra/go/bin
@@ -114,8 +125,8 @@ Be sure to note the digest printed by this command.
 eval `~/infra/infra/go/env.py` && \
 cd ~/infra/infra/go/src/infra && \
 export CGO_ENABLED=0
-go fmt infra/cros/cmd/ctpv2-filters/firmware-filter && \
-golangci-lint run --fix cros/cmd/ctpv2-filters/firmware-filter
+go fmt go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter && \
+golangci-lint run --fix cros/cmd/ctpv2-filters/firmware-filter/...
 ```
 
 ## Unit tests
@@ -125,7 +136,7 @@ golangci-lint run --fix cros/cmd/ctpv2-filters/firmware-filter
 eval `~/infra/infra/go/env.py` && \
 cd ~/infra/infra/go/src/infra && \
 export CGO_ENABLED=0
-go test infra/cros/cmd/ctpv2-filters/firmware-filter
+go test go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter/...
 ```
 
 ## Locally
@@ -135,7 +146,10 @@ go test infra/cros/cmd/ctpv2-filters/firmware-filter
 3) Run
 
 ```shell
-firmware-filter server -port 0 -serviceAccountCred ~/.config/gcloud/legacy_credentials/*/adc.json -ro firmwareBoardBranch
+firmware-filter server -port 0 -serviceAccountCred ~/.config/gcloud/legacy_credentials/*/adc.json \
+        -ro firmwareBoardBranch,cros \
+        -ec-ro M-1,firmwareBoardBranch,cros \
+        -ec-rw M-1,firmwareBoardBranch,cros
 ```
 
 4) In another window make an RPC call
