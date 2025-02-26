@@ -16,6 +16,23 @@
       "message": "So I know why the UI promoter is sometimes flaking.\n\nIt expects to run on a machine with a real `/dev/tty`.\n\nI don\u0027t know how to mark this recipe to restrict it to only run on machines satisfying this constraint.\n\nAnd it is doubly weird that Cypress doesn\u0027t just use a PTY.",
       "revId": "22b7eeac19fe1958c9c86c2f4fac568aade7067c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa9ecdd_e4b65fb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-02-26T00:47:10Z",
+      "side": 1,
+      "message": "Nice! I\u0027m not an expert in this, but I think it\u0027d be exciting if this fixes things. \n\nAdding mdraz@ and weiweilin@ as an FYI.",
+      "revId": "22b7eeac19fe1958c9c86c2f4fac568aade7067c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
