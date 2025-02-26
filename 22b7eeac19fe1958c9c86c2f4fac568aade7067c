@@ -33,6 +33,23 @@
       "message": "Nice! I\u0027m not an expert in this, but I think it\u0027d be exciting if this fixes things. \n\nAdding mdraz@ and weiweilin@ as an FYI.",
       "revId": "22b7eeac19fe1958c9c86c2f4fac568aade7067c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef144b68_0f429d47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-02-26T00:47:40Z",
+      "side": 1,
+      "message": "Recipes are not allowed to do checks like that, they aren\u0027t mockable.",
+      "revId": "22b7eeac19fe1958c9c86c2f4fac568aade7067c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
