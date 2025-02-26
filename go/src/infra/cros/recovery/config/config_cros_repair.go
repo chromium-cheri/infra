@@ -4995,7 +4995,8 @@ func crosRepairActions() map[string]*Action {
 				"Install OS in DEV mode by USB-drive",
 				"Remove REFLASH_FW repair-request",
 			},
-			ExecName: "sample_pass",
+			ExecName:   "sample_pass",
+			RunControl: RunControl_ALWAYS_RUN,
 		},
 		"Is it first deployment task": {
 			Docs: []string{
