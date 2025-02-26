@@ -16,6 +16,24 @@
       "message": "It looks like there are a lot of unrelated changes mixed in with this CL -- removing `buildEnv` logic, changing how we populate the execution metadata, etc. I\u0027m concerned that that increases the likelihood of the kernel change being reverted for unrelated reasons. If this file had unit test coverage I\u0027d be a little less nervous, but it doesn\u0027t so I\u0027m not confident that this still covers all the important use cases.\n\nWhat do you think about breaking this into a few, smaller CLs? It\u0027s a little churn now, to decrease the risk of more churn later. But you know this codebase best, so if the tradeoff doesn\u0027t seem worthwhile to you, then I defer to your expertise.",
       "revId": "aafa29bf129be25d3502e2db08a69a811db040a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c32a9c2_34fc6c1e",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-02-26T23:52:34Z",
+      "side": 0,
+      "message": "Ah, I shouldn\u0027t be looking a gift horse in the mouth. If it\u0027s good enough for Derek\u0027s CR+1, it\u0027s good enough for me.",
+      "parentUuid": "108241ba_f0370f39",
+      "revId": "aafa29bf129be25d3502e2db08a69a811db040a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
