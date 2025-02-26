@@ -25,6 +25,8 @@ GAE_REPO_URL = 'https://chrome-internal.googlesource.com/infradata/gae'
 
 def RunSteps(api):
   assert api.platform.is_linux, 'Unsupported platform, only Linux is supported.'
+  with open('/dev/tty') as fh:
+    assert fh.isatty(), "No! /dev/tty must be a tty or Cypress won't run."
 
   # Checkout the repo with GAE deployment configs.
   api.cloudbuildhelper.do_roll(
