@@ -16,6 +16,24 @@
       "message": "intentionally rolled back from v0.7.0 to v0.6.0 ?",
       "revId": "efc940387ed9da2aee611aacfb4bc5cbf572803f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ff4d87_7d6c7ab5",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-02-27T17:25:16Z",
+      "side": 1,
+      "message": "i just ran go mod tidy to update my pin, this auto went back",
+      "parentUuid": "a887691d_feab9418",
+      "revId": "efc940387ed9da2aee611aacfb4bc5cbf572803f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
