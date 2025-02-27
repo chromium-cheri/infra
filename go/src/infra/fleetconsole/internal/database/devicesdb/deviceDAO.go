@@ -24,6 +24,7 @@ type DeviceDAO struct {
 	Type       string
 	State      string
 	DeviceSpec *DeviceSpecDAO
+	Realm      string
 }
 
 type DeviceAddressDAO struct {
@@ -107,6 +108,7 @@ func (device *DeviceDAO) DeviceAsDBArguments() []any {
 		device.Type,
 		device.State,
 		device.DeviceSpec.Labels,
+		device.Realm,
 	}
 }
 
@@ -119,6 +121,7 @@ func FromUfsDevice(device *ufsmodel.DeviceLabels) *DeviceDAO {
 		Address: nil, // At the moment we are not getting any address (not even from device manager)
 		// Type: deprecated
 		DeviceSpec: hardwareReqs,
+		Realm:      device.Realm,
 	}
 
 	for k, v := range device.GetLabels() {
