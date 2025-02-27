@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a887691d_feab9418",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-27T01:32:34Z",
+      "side": 1,
+      "message": "intentionally rolled back from v0.7.0 to v0.6.0 ?",
+      "revId": "efc940387ed9da2aee611aacfb4bc5cbf572803f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
