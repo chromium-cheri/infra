@@ -877,7 +877,7 @@ func stepLogEntry(ctx context.Context, logger *clog.Logger, step *Step, duration
 		// https://cloud.google.com/apis/design/errors#handling_errors
 		httpStatus = 499 // Client closed request
 	} else if err != nil {
-		logEntry.Severity = logging.Warning
+		logEntry.Severity = logging.Error
 		httpStatus = http.StatusBadRequest
 	}
 	logEntry.HTTPRequest = &logging.HTTPRequest{
