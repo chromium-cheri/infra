@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d92d992f_680e5f6c",
+        "filename": "go/src/infra/cros/cmd/common_lib/commonbuilders/ctp2_builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-02-27T23:13:22Z",
+      "side": 1,
+      "message": "don\u0027t think partner builders have access to this",
+      "range": {
+        "startLine": 51,
+        "startChar": 23,
+        "endLine": 51,
+        "endChar": 79
+      },
+      "revId": "796a6b8882810bfaf6585fb95624e91722b3c75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3baca6a3_c47eb1cd",
+        "filename": "go/src/infra/cros/cmd/common_lib/commonbuilders/ctp2_builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-02-27T23:13:22Z",
+      "side": 1,
+      "message": "scheduke pools?",
+      "range": {
+        "startLine": 53,
+        "startChar": 77,
+        "endLine": 53,
+        "endChar": 84
+      },
+      "revId": "796a6b8882810bfaf6585fb95624e91722b3c75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b92fc2c_3c5e09dd",
+        "filename": "go/src/infra/cros/cmd/common_lib/commonbuilders/ctp2_builder_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-02-27T23:13:22Z",
+      "side": 1,
+      "message": "if this is set and the pool is in the allowlist, we still send traffic through QS\n\ni think this is not intended,right?",
+      "range": {
+        "startLine": 287,
+        "startChar": 1,
+        "endLine": 287,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3bd78c30_c7195bf4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/commonbuilders/ctp2_builder_helper.go",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "\tif runWithQS \u0026\u0026 slices.Contains(schedukePools, getSchedulingPool(v1)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "796a6b8882810bfaf6585fb95624e91722b3c75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
