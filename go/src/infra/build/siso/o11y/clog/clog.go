@@ -160,9 +160,6 @@ func (l *Logger) log(e logging.Entry) {
 			l.glogEntry(e)
 			return
 		}
-		if e.Severity >= logging.Warning && e.HTTPRequest.Status >= 400 && e.HTTPRequest.Status < 499 {
-			e.Severity = logging.Error
-		}
 		l.accessLogger.Log(e)
 		return
 	}
