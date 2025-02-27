@@ -42,7 +42,8 @@ func TestCTPv1Tov2Translation(t *testing.T) {
 		requests := map[string]*test_platform.Request{
 			"r1": getCTPv1Request("board", "model", "board-release/R123.0.0", "suite", "", "", false, false),
 		}
-		v2RequestMap, _, _ := builders.NewCTPV2FromV1(context.Background(), requests, &build.State{}).BuildRequest()
+		newCTPV2FromV1, _ := builders.NewCTPV2FromV1(context.Background(), requests, &build.State{})
+		v2RequestMap, _, _ := newCTPV2FromV1.BuildRequest()
 		result := ConstructCtpv2Req(v2RequestMap)
 
 		assert.Loosely(t, result.GetRequests(), should.HaveLength(1))
