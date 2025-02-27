@@ -262,6 +262,24 @@
       "parentUuid": "f857c64e_bea87883",
       "revId": "c8c49aa572c7b813a4ade7f08257046f77754271",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5233d128_7b8b3b24",
+        "filename": "go/src/infra/fleetconsole/internal/ufsclient/client.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-27T15:12:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8812b6d9_aa8a2716",
+      "revId": "c8c49aa572c7b813a4ade7f08257046f77754271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
