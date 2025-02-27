@@ -42,7 +42,7 @@ var (
 	maxHTTPRetries                  = 5
 	blockedPoolsURL                 = poolConfigsDirURL + "blocked_pools.txt?format=text"
 	dmPoolsURL                      = poolConfigsDirURL + "dm_pools.txt?format=text"
-	schedukePoolsURL                = poolConfigsDirURL + "ctp2_pools.txt?format=text"
+	SchedukePoolsURL                = poolConfigsDirURL + "ctp2_pools.txt?format=text"
 )
 
 type SchedukeClient struct {
