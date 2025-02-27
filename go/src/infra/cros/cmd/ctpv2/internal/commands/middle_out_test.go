@@ -439,7 +439,7 @@ func TestAssignHardware(t *testing.T) {
 	solverData.cfg = cfg
 	solverData.flatHWUUIDMap = flatUUIDLoadingMap
 
-	assignHardware(solverData, selectedDevice, expandCurrentShard, shardedtc)
+	assignHardware(solverData, selectedDevice, expandCurrentShard, shardedtc, selectedDevice)
 	if flatUUIDLoadingMap[selectedDevice].labLoading.value != 1 {
 		t.Fatalf("Assigning a device did not reduce its lab loading")
 	}
@@ -447,7 +447,7 @@ func TestAssignHardware(t *testing.T) {
 		t.Fatalf("Assigning an empty shard 1 test did not increase its num in shard count")
 	}
 
-	assignHardware(solverData, selectedDevice, true, shardedtc2)
+	assignHardware(solverData, selectedDevice, true, shardedtc2, selectedDevice)
 	if flatUUIDLoadingMap[selectedDevice].labLoading.value != 1 {
 		t.Fatalf("Assigning a device did not reduce its lab loading")
 	}
@@ -455,7 +455,7 @@ func TestAssignHardware(t *testing.T) {
 		t.Fatalf("Filling a shard did not reset the count")
 	}
 
-	assignHardware(solverData, selectedDevice, false, shardedtc3)
+	assignHardware(solverData, selectedDevice, false, shardedtc3, selectedDevice)
 	if flatUUIDLoadingMap[selectedDevice].labLoading.value != 0 {
 		t.Fatalf("Assigning a device did not reduce its lab loading")
 	}
@@ -463,7 +463,7 @@ func TestAssignHardware(t *testing.T) {
 		t.Fatalf("Filling a shard did not reset the count")
 	}
 
-	assignHardware(solverData, selectedDevice2, false, shardedtc)
+	assignHardware(solverData, selectedDevice2, false, shardedtc, selectedDevice)
 	if flatUUIDLoadingMap[selectedDevice].labLoading.value != -1 {
 		t.Fatalf("Same HW; different groupping should share the same lab resource but didn't")
 	}

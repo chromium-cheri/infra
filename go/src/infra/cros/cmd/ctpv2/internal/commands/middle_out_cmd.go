@@ -295,6 +295,8 @@ type middleOutData struct {
 	tcUUIDMap map[string]*api.CTPTestCase
 
 	finalAssignments map[uint64][][]string
+
+	lookBack map[uint64]map[string]*api.SchedulingUnitOptions
 }
 
 // newMiddleOutData returns a struct of the middleOutData with the data init'd but empty.
@@ -342,39 +344,18 @@ func middleOut(ctx context.Context, resp *api.InternalTestplan, cfg distroCfg) (
 		}
 		solverData.tcUUIDMap[tcUUID] = tcForMap
 
-		// TODO; when HwRequirements is fully deprecated, remove this.
-		if oldProto(tc.HwRequirements) {
-			for _, hw := range tc.HwRequirements {
-				// Note: Each `hw` is still a repeated list of HW *options* for the test.
-				hash := oldAddHWtohwUUIDMap(solverData.oldhwUUIDMap, hw)
-				for k, v := range oldFlattenList(ctx, []*api.HWRequirements{hw}) {
-					err := addHWtoFlatHWUUIDMap(ctx, solverData.flatHWUUIDMap, k, v)
-					if err != nil {
-						logging.Infof(ctx, fmt.Sprintf("error found in addHWtoFlatHWUUIDMap: %s", err))
-						return nil, err
-					}
+		for _, hw := range tc.SchedulingUnitOptions {
+			// Note: Each `hw` is still a repeated list of HW *options* for the test.
+			hash := addHWtohwUUIDMap(solverData.hwUUIDMap, hw)
+			for k, v := range flattenList(ctx, []*api.SchedulingUnitOptions{hw}) {
+				err := addHWtoFlatHWUUIDMap(ctx, solverData.flatHWUUIDMap, k, v)
+				if err != nil {
+					logging.Infof(ctx, fmt.Sprintf("error found in addHWtoFlatHWUUIDMap: %s", err))
+					return nil, err
 				}
-				solverData.hwToTCMap[hash] = append(solverData.hwToTCMap[hash], tcUUID)
-
 			}
-		} else
-		// tc.HwRequirements example:
-		// [[hw1] && [hw2] && [hw3]]
-		// OR [[hw1 || hw2] && [hw3 || hw4]]
-		{
-			for _, hw := range tc.SchedulingUnitOptions {
-				// Note: Each `hw` is still a repeated list of HW *options* for the test.
-				hash := addHWtohwUUIDMap(solverData.hwUUIDMap, hw)
-				for k, v := range flattenList(ctx, []*api.SchedulingUnitOptions{hw}) {
-					err := addHWtoFlatHWUUIDMap(ctx, solverData.flatHWUUIDMap, k, v)
-					if err != nil {
-						logging.Infof(ctx, fmt.Sprintf("error found in addHWtoFlatHWUUIDMap: %s", err))
-						return nil, err
-					}
-				}
-				solverData.hwToTCMap[hash] = append(solverData.hwToTCMap[hash], tcUUID)
+			solverData.hwToTCMap[hash] = append(solverData.hwToTCMap[hash], tcUUID)
 
-			}
 		}
 	}
 
@@ -401,6 +382,8 @@ func createTrRequests(distro map[uint64][][]string, solverData *middleOutData) (
 		for _, tcs := range shards {
 			shardedtcs := []*api.TestCase_Id{}
 			for _, tc := range tcs {
+				ORIGINAL := solverData.lookBack[k][tc]
+				fmt.Println(ORIGINAL)
 				lltc, ok := solverData.tcUUIDMap[tc]
 				if !ok {
 					return TrRequests, fmt.Errorf("tc assigned but was not given, something critically wrong happened to end up here")
@@ -460,7 +443,7 @@ func greedyDistro(ctx context.Context, solverData *middleOutData) map[uint64][][
 				harness = getHarness(shardedtc[0])
 			}
 			selectedDevice, expandCurrentShard := getDevices(solverData, len(shardedtc), hwHash, harness)
-			assignHardware(solverData, selectedDevice, expandCurrentShard, shardedtc)
+			assignHardware(solverData, selectedDevice, expandCurrentShard, shardedtc, hwHash)
 
 		}
 	}
@@ -491,7 +474,7 @@ func greedyDistro(ctx context.Context, solverData *middleOutData) map[uint64][][
 
 // assignHardware will add the tests to the selectedDevice, being aware if it should go into a non-filled hard, or a new one.
 // assignHardware will also decrement the number of devices remaining every time device is assigned tests.
-func assignHardware(solverData *middleOutData, selectedDevice uint64, expandCurrentShard bool, shardedtc []string) {
+func assignHardware(solverData *middleOutData, selectedDevice uint64, expandCurrentShard bool, shardedtc []string, hash uint64) {
 	if expandCurrentShard {
 		lastElement := len(solverData.finalAssignments[selectedDevice])
 		solverData.finalAssignments[selectedDevice][lastElement-1] = append(solverData.finalAssignments[selectedDevice][lastElement-1], shardedtc...)
@@ -506,6 +489,7 @@ func assignHardware(solverData *middleOutData, selectedDevice uint64, expandCurr
 		}
 
 		solverData.finalAssignments[selectedDevice] = append(solverData.finalAssignments[selectedDevice], shardedtc)
+		solverData.lookBack[selectedDevice] = createLookback(solverData, shardedtc, hash)
 
 		// Only decrement real devices.
 		if solverData.flatHWUUIDMap[selectedDevice].labLoading.value > NoDevicesInt {
@@ -517,6 +501,13 @@ func assignHardware(solverData *middleOutData, selectedDevice uint64, expandCurr
 			solverData.flatHWUUIDMap[selectedDevice].shardHarness = getHarness(shardedtc[0])
 		}
 	}
+}
+
+func createLookback(solverData *middleOutData, shardedtc []string, hash uint64) (lookback map[string]*api.SchedulingUnitOptions) {
+	for _, tc := range shardedtc {
+		lookback[tc] = solverData.hwUUIDMap[hash]
+	}
+	return lookback
 }
 
 type helper struct {
