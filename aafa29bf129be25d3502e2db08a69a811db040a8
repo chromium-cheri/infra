@@ -34,6 +34,24 @@
       "parentUuid": "108241ba_f0370f39",
       "revId": "aafa29bf129be25d3502e2db08a69a811db040a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6322085a_622930e0",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-02-27T02:15:45Z",
+      "side": 0,
+      "message": "Having unittests here would really make things more robust. these code was mostly built incrementally and it was changing very fast in early days. But now I think adding unittests would be good code coverage. I have it as a todo when I get some time to do so.\n\nRegarding this CL, I feel confident because:\n1. Led tests were done for OS and Kernel types.\n2. Will bake it in staging for couple of days before rolling in prod. this should expose regression if any.",
+      "parentUuid": "1c32a9c2_34fc6c1e",
+      "revId": "aafa29bf129be25d3502e2db08a69a811db040a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
