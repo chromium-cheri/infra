@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f41d40f_1913a83e",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-02-27T04:43:56Z",
+      "side": 1,
+      "message": "s/deployBuilderHive :\u003d ufsUtil.GetHiveForDut(newDut.GetName(), c.hive)/ \n https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/unifiedfleet/app/util/common.go#249",
+      "range": {
+        "startLine": 1160,
+        "startChar": 1,
+        "endLine": 1163,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a5355b4b_88426b25",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+              "range": {
+                "startLine": 1160,
+                "startChar": 0,
+                "endLine": 1164,
+                "endChar": 0
+              },
+              "replacement": "\tdeployBuilderHive :\u003d ufsUtil.GetHiveForDut(newDut.GetName(), c.hive)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f3214fc1942ba0942428b8d3147a9236ffd8e08d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
