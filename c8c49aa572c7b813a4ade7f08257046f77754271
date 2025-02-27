@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60fbc290_02c345fc",
+        "filename": "go/src/infra/fleetconsole/internal/commands/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-27T12:32:40Z",
+      "side": 1,
+      "message": "redundant",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 74
+      },
+      "revId": "c8c49aa572c7b813a4ade7f08257046f77754271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d2df6c0_85d389b4",
+        "filename": "go/src/infra/fleetconsole/internal/commands/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-27T12:32:40Z",
+      "side": 1,
+      "message": "does this comment make sense for swarmingClient?",
+      "range": {
+        "startLine": 65,
+        "startChar": 36,
+        "endLine": 65,
+        "endChar": 41
+      },
+      "revId": "c8c49aa572c7b813a4ade7f08257046f77754271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9614bf7c_8ade5230",
+        "filename": "go/src/infra/fleetconsole/internal/commands/compare_devices.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-27T12:32:40Z",
+      "side": 1,
+      "message": "FYI I don\u0027t think we need to review this one, so LGTM :)",
+      "revId": "c8c49aa572c7b813a4ade7f08257046f77754271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "544ac9d9_d744c77c",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-27T12:32:40Z",
+      "side": 1,
+      "message": "if there is err here, shouldn\u0027t we exit the goroutine here? Won\u0027t the Map function panic?",
+      "revId": "c8c49aa572c7b813a4ade7f08257046f77754271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8028f88_7000384a",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-27T12:32:40Z",
+      "side": 1,
+      "message": "in general it\u0027s good to have objects immutable if possible. It\u0027s more robust if you make sure that objects are always in a correct state. In case of the `DeviceDao` here when we are mapping the objects we create an incomplete object. I would consider instead to have a mapper with this signature:\n`devicesdb.FromUfsDevice(ufsDevice *ufsDevice, state string)`\nthis will make sure that at no point we have a `deviceDAO` object that doesn\u0027t have its state",
+      "revId": "c8c49aa572c7b813a4ade7f08257046f77754271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b60a4321_8dfbf4d9",
+        "filename": "go/src/infra/fleetconsole/internal/ufsclient/client.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-27T12:32:40Z",
+      "side": 1,
+      "message": "are we using this argument?",
+      "range": {
+        "startLine": 31,
+        "startChar": 42,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "c8c49aa572c7b813a4ade7f08257046f77754271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f857c64e_bea87883",
+        "filename": "go/src/infra/fleetconsole/internal/ufsclient/client.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-02-27T12:32:40Z",
+      "side": 1,
+      "message": "why not have it as part of UfsClient struct or as part of ListDeviceLabels call?",
+      "revId": "c8c49aa572c7b813a4ade7f08257046f77754271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
