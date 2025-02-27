@@ -925,6 +925,9 @@ func stepLogEntry(ctx context.Context, logger *clog.Logger, step *Step, duration
 	if step.metrics.Fallback {
 		logEntry.Labels["fallback"] = "true"
 	}
+	if step.metrics.Err {
+		logEntry.Labels["err"] = "true"
+	}
 	if step.metrics.MaxRSS > 0 {
 		logEntry.Labels["max_rss"] = strconv.FormatInt(step.metrics.MaxRSS, 10)
 	}
