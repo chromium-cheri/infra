@@ -321,7 +321,7 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 			UseLatestVersion: c.latestVersion,
 			BBProject:        c.deployBBProject,
 			BBBucket:         c.deployBBBucket,
-			BBBuilderName:    ufsUtil.GetDeployBBBuilderName(param.DUT.GetName()),
+			BBBuilderName:    ufsUtil.GetDeployBBBuilderName(param.DUT.GetName(), c.hive),
 		}
 
 		if err := utils.ScheduleDeployTask(ctx, deployParams); err != nil {
