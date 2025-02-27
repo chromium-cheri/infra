@@ -7,6 +7,10 @@
 
 FROM ${dockcross_base}
 
+RUN sed -i '/mirrorlist/d' /etc/yum.repos.d/{CentOS-Base,CentOS-SCLo-scl-rh}.repo && \
+  sed -i 's/^#baseurl/baseurl/' /etc/yum.repos.d/{CentOS-Base,CentOS-SCLo-scl-rh}.repo && \
+  sed -i 's/mirror\.centos\.org/vault\.centos\.org/' /etc/yum.repos.d/{CentOS-Base,CentOS-SCLo-scl-rh}.repo
+
 # Fix a bug in "dockcross" on some platforms where "cpp" points to an invalid
 # path (see #132).
 #
