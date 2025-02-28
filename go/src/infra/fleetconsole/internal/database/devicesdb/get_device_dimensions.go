@@ -6,12 +6,12 @@ package devicesdb
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"fmt"
 	"slices"
 
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
@@ -19,7 +19,7 @@ import (
 )
 
 // GetLabels gets all the dynamic labels and their possible values
-func GetLabels(ctx context.Context, dbConn *sql.DB) (map[string]*fleetconsolerpc.LabelValues, error) {
+func GetLabels(ctx context.Context, dbConn sqldb.DB) (map[string]*fleetconsolerpc.LabelValues, error) {
 	query := buildGetColumnQuery(false, LabelsColumn)
 	rows, err := dbConn.QueryContext(ctx, query.Statement, query.Parameters...)
 	if err != nil {
@@ -82,7 +82,7 @@ func GetLabels(ctx context.Context, dbConn *sql.DB) (map[string]*fleetconsolerpc
 }
 
 // GetBaseDimensions gets all the base dimensions and their possible values
-func GetBaseDimensions(ctx context.Context, dbConn *sql.DB) (map[string]*fleetconsolerpc.LabelValues, error) {
+func GetBaseDimensions(ctx context.Context, dbConn sqldb.DB) (map[string]*fleetconsolerpc.LabelValues, error) {
 	results := map[string]*LabelValuesDAO{}
 
 	for _, column := range DevicesTable.Columns {

@@ -9,6 +9,7 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
+	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
@@ -32,7 +33,7 @@ func (frontend *FleetConsoleFrontend) ListDevices(ctx context.Context, req *flee
 		pageSize = min(int(req.PageSize), maxPageSize)
 	}
 
-	results, hasMoreData, err := devicesdb.List(ctx, frontend.dbConnection, req.Filter, req.OrderBy, offset, pageSize)
+	results, hasMoreData, err := devicesdb.List(ctx, sqldb.GetDB(ctx), req.Filter, req.OrderBy, offset, pageSize)
 	if err != nil {
 		return nil, err
 	}

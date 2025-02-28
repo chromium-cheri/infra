@@ -6,15 +6,15 @@ package devicesdb
 
 import (
 	"context"
-	"database/sql"
 	"fmt"
 
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 )
 
-func CountDevices(ctx context.Context, dbConn *sql.DB, filter string) (*fleetconsolerpc.CountDevicesResponse, error) {
+func CountDevices(ctx context.Context, dbConn sqldb.DB, filter string) (*fleetconsolerpc.CountDevicesResponse, error) {
 	query, err := buildCountDevicesQuery(filter)
 	if err != nil {
 		logging.Errorf(ctx, "failed to construct the query: %s", err)

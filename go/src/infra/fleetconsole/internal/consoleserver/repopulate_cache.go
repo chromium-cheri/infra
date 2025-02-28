@@ -6,7 +6,6 @@ package consoleserver
 
 import (
 	"context"
-	"database/sql"
 	"fmt"
 	"slices"
 	"sync"
@@ -14,6 +13,7 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
+	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
@@ -49,9 +49,9 @@ func (frontend *FleetConsoleFrontend) RepopulateCache(ctx context.Context, req *
 	}
 	logging.Infof(ctx, "Got %d devices", len(devices))
 
-	saveDevices(ctx, frontend.dbConnection, devices)
+	saveDevices(ctx, sqldb.GetDB(ctx), devices)
 
-	err = deleteOtherDevices(ctx, frontend.dbConnection, devices)
+	err = deleteOtherDevices(ctx, sqldb.GetDB(ctx), devices)
 	if err != nil {
 		logging.Warningf(ctx, "Error while deleting old devices", err)
 	}
@@ -100,7 +100,7 @@ func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient
 	return devices, nil
 }
 
-func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*devicesdb.DeviceDAO) {
+func saveDevices(ctx context.Context, dbConnection sqldb.DB, devices []*devicesdb.DeviceDAO) {
 	q := `INSERT INTO "Devices" (
 			id,
 			dut_id,
@@ -132,7 +132,7 @@ func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*devicesdb
 	}
 }
 
-func deleteOtherDevices(ctx context.Context, dbConnection *sql.DB, devices []*devicesdb.DeviceDAO) error {
+func deleteOtherDevices(ctx context.Context, dbConnection sqldb.DB, devices []*devicesdb.DeviceDAO) error {
 	if len(devices) > maxQueryParametersCount {
 		return fmt.Errorf("cannot perform delete with more than %d devices, got %d", maxQueryParametersCount, len(devices))
 	}

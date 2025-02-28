@@ -6,18 +6,18 @@ package devicesdb
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"fmt"
 	"strconv"
 
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/infra/fleetconsole/internal/utils"
 )
 
-func List(ctx context.Context, dbConn *sql.DB, filter, orderby string, offset, pageSize int) ([]*fleetconsolerpc.Device, bool, error) {
+func List(ctx context.Context, dbConn sqldb.DB, filter, orderby string, offset, pageSize int) ([]*fleetconsolerpc.Device, bool, error) {
 	// Fetch one extra row to check whether there is more data available
 	query, err := buildListDevicesQuery(offset, pageSize+1, filter, orderby)
 	hasMoreData := false

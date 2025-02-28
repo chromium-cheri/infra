@@ -8,6 +8,7 @@ import (
 	"context"
 
 	"go.chromium.org/luci/grpc/grpcutil"
+	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
@@ -16,7 +17,7 @@ import (
 func (frontend *FleetConsoleFrontend) CountDevices(ctx context.Context, req *fleetconsolerpc.CountDevicesRequest) (_ *fleetconsolerpc.CountDevicesResponse, err error) {
 	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
 
-	result, err := devicesdb.CountDevices(ctx, frontend.dbConnection, req.GetFilter())
+	result, err := devicesdb.CountDevices(ctx, sqldb.GetDB(ctx), req.GetFilter())
 	if err != nil {
 		return nil, err
 	}
