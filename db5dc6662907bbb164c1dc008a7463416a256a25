@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf7061a_29ebd070",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-02-28T18:05:05Z",
+      "side": 1,
+      "message": "This part can be simplified as q.bind already returns the paramateter name.",
+      "fixSuggestions": [
+        {
+          "fixId": "b59e3501_a29f6337",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "\tvaluesStrings :\u003d make([]string, 0, len(realms))\n\tfor _, realm :\u003d range realms {\n\t\tvaluesStrings \u003d append(valuesStrings, q.bind(realm))\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "db5dc6662907bbb164c1dc008a7463416a256a25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
