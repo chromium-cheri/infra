@@ -34,6 +34,24 @@
       "parentUuid": "e2ae46b2_a4303758",
       "revId": "c08dba5b10baae311e25610019dca3137a21623c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef5ae1e_5bd33977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-02-28T01:08:12Z",
+      "side": 1,
+      "message": "because siso already controls output for such step error.\nglog error log would be verbose and unnecessary",
+      "parentUuid": "8ad86e70_01c92236",
+      "revId": "c08dba5b10baae311e25610019dca3137a21623c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
