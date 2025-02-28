@@ -295,6 +295,8 @@ type middleOutData struct {
 	tcUUIDMap map[string]*api.CTPTestCase
 
 	finalAssignments map[uint64][][]string
+
+	lookBack map[uint64]map[string]*api.SchedulingUnitOptions
 }
 
 // newMiddleOutData returns a struct of the middleOutData with the data init'd but empty.
@@ -342,39 +344,18 @@ func middleOut(ctx context.Context, resp *api.InternalTestplan, cfg distroCfg) (
 		}
 		solverData.tcUUIDMap[tcUUID] = tcForMap
 
-		// TODO; when HwRequirements is fully deprecated, remove this.
-		if oldProto(tc.HwRequirements) {
-			for _, hw := range tc.HwRequirements {
-				// Note: Each `hw` is still a repeated list of HW *options* for the test.
-				hash := oldAddHWtohwUUIDMap(solverData.oldhwUUIDMap, hw)
-				for k, v := range oldFlattenList(ctx, []*api.HWRequirements{hw}) {
-					err := addHWtoFlatHWUUIDMap(ctx, solverData.flatHWUUIDMap, k, v)
-					if err != nil {
-						logging.Infof(ctx, fmt.Sprintf("error found in addHWtoFlatHWUUIDMap: %s", err))
-						return nil, err
-					}
+		for _, hw := range tc.SchedulingUnitOptions {
+			// Note: Each `hw` is still a repeated list of HW *options* for the test.
+			hash := addHWtohwUUIDMap(solverData.hwUUIDMap, hw)
+			for k, v := range flattenList(ctx, []*api.SchedulingUnitOptions{hw}) {
+				err := addHWtoFlatHWUUIDMap(ctx, solverData.flatHWUUIDMap, k, v)
+				if err != nil {
+					logging.Infof(ctx, fmt.Sprintf("error found in addHWtoFlatHWUUIDMap: %s", err))
+					return nil, err
 				}
-				solverData.hwToTCMap[hash] = append(solverData.hwToTCMap[hash], tcUUID)
-
 			}
-		} else
-		// tc.HwRequirements example:
-		// [[hw1] && [hw2] && [hw3]]
-		// OR [[hw1 || hw2] && [hw3 || hw4]]
-		{
-			for _, hw := range tc.SchedulingUnitOptions {
-				// Note: Each `hw` is still a repeated list of HW *options* for the test.
-				hash := addHWtohwUUIDMap(solverData.hwUUIDMap, hw)
-				for k, v := range flattenList(ctx, []*api.SchedulingUnitOptions{hw}) {
-					err := addHWtoFlatHWUUIDMap(ctx, solverData.flatHWUUIDMap, k, v)
-					if err != nil {
-						logging.Infof(ctx, fmt.Sprintf("error found in addHWtoFlatHWUUIDMap: %s", err))
-						return nil, err
-					}
-				}
-				solverData.hwToTCMap[hash] = append(solverData.hwToTCMap[hash], tcUUID)
+			solverData.hwToTCMap[hash] = append(solverData.hwToTCMap[hash], tcUUID)
 
-			}
 		}
 	}
 
@@ -400,17 +381,25 @@ func createTrRequests(distro map[uint64][][]string, solverData *middleOutData) (
 	for k, shards := range distro {
 		for _, tcs := range shards {
 			shardedtcs := []*api.TestCase_Id{}
+			mergedPublishKeys := []*api.PublishKey{}
 			for _, tc := range tcs {
+				hw := solverData.lookBack[k][tc]
 				lltc, ok := solverData.tcUUIDMap[tc]
 				if !ok {
 					return TrRequests, fmt.Errorf("tc assigned but was not given, something critically wrong happened to end up here")
 				}
 				shardedtcs = append(shardedtcs, getTCId(lltc))
+				for _, pk := range hw.PublishKeys {
+					if pk.Subject == "3D" {
+						pk.KeyValues["testId"] = getTCId(lltc).GetValue()
+					}
+				}
+				mergedPublishKeys = append(mergedPublishKeys, hw.PublishKeys...)
 			}
 
 			// TODO; when HwRequirements is fully deprecated, remove `Req`.
 
-			solverData.flatHWUUIDMap[k].req.PublishKeys = solverData.flatHWUUIDMap[k].publishKeys
+			solverData.flatHWUUIDMap[k].req.PublishKeys = mergedPublishKeys
 			trReq := &data.TrRequest{
 				Req:    solverData.flatHWUUIDMap[k].oldReq,
 				NewReq: solverData.flatHWUUIDMap[k].req,
@@ -460,7 +449,7 @@ func greedyDistro(ctx context.Context, solverData *middleOutData) map[uint64][][
 				harness = getHarness(shardedtc[0])
 			}
 			selectedDevice, expandCurrentShard := getDevices(solverData, len(shardedtc), hwHash, harness)
-			assignHardware(solverData, selectedDevice, expandCurrentShard, shardedtc)
+			assignHardware(solverData, selectedDevice, expandCurrentShard, shardedtc, hwHash)
 
 		}
 	}
@@ -491,7 +480,7 @@ func greedyDistro(ctx context.Context, solverData *middleOutData) map[uint64][][
 
 // assignHardware will add the tests to the selectedDevice, being aware if it should go into a non-filled hard, or a new one.
 // assignHardware will also decrement the number of devices remaining every time device is assigned tests.
-func assignHardware(solverData *middleOutData, selectedDevice uint64, expandCurrentShard bool, shardedtc []string) {
+func assignHardware(solverData *middleOutData, selectedDevice uint64, expandCurrentShard bool, shardedtc []string, hash uint64) {
 	if expandCurrentShard {
 		lastElement := len(solverData.finalAssignments[selectedDevice])
 		solverData.finalAssignments[selectedDevice][lastElement-1] = append(solverData.finalAssignments[selectedDevice][lastElement-1], shardedtc...)
@@ -517,6 +506,27 @@ func assignHardware(solverData *middleOutData, selectedDevice uint64, expandCurr
 			solverData.flatHWUUIDMap[selectedDevice].shardHarness = getHarness(shardedtc[0])
 		}
 	}
+	if solverData.lookBack == nil {
+		solverData.lookBack = make(map[uint64]map[string]*api.SchedulingUnitOptions)
+	}
+
+	lbd := createLookback(solverData, shardedtc, hash)
+	if solverData.lookBack[selectedDevice] == nil || len(solverData.lookBack[selectedDevice]) == 0 {
+		solverData.lookBack[selectedDevice] = lbd
+	} else {
+		for tc, hwid := range lbd {
+			solverData.lookBack[selectedDevice][tc] = hwid
+		}
+	}
+}
+
+func createLookback(solverData *middleOutData, shardedtc []string, hash uint64) map[string]*api.SchedulingUnitOptions {
+	lookback := make(map[string]*api.SchedulingUnitOptions)
+	for _, tc := range shardedtc {
+		og := solverData.hwUUIDMap[hash]
+		lookback[tc] = og
+	}
+	return lookback
 }
 
 type helper struct {
