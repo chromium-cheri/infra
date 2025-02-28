@@ -2248,6 +2248,9 @@ func crosRepairActions() map[string]*Action {
 			Docs: []string{
 				"Read storage type from DUT.",
 			},
+			Conditions: []string{
+				"Not Flex device",
+			},
 			ExecName:   "cros_update_storage_type_to_inventory",
 			RunControl: RunControl_ALWAYS_RUN,
 		},
@@ -2690,6 +2693,18 @@ func crosRepairActions() map[string]*Action {
 			ExecName:               "cros_switch_to_secure_mode",
 			RunControl:             RunControl_ALWAYS_RUN,
 			AllowFailAfterRecovery: true,
+		},
+		"Not Flex device": {
+			Docs: []string{
+				"Check that DUT is not a Flex board",
+			},
+			ExecName: "dut_check_board",
+			ExecExtraArgs: []string{
+				"string_values:aurora,reven",
+				"invert_result:true",
+			},
+			RunControl:    RunControl_RUN_ONCE,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Is Flex device": {
 			Docs: []string{

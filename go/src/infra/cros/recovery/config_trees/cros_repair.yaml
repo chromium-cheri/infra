@@ -93898,6 +93898,14 @@ plans:
                   exec_name: cros_update_storage_type_to_inventory
                   docs:
                     - Read storage type from DUT.
+                  conditions:
+                    - name: Not Flex device (RUN_ONCE)
+                      exec_name: dut_check_board
+                      exec_args:
+                        - string_values:aurora,reven
+                        - invert_result:true
+                      docs:
+                        - Check that DUT is not a Flex board
             - name: Collect dmesg logs from DUT (Allow to fail)
               exec_name: cros_dmesg
               exec_args:
