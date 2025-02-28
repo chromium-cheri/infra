@@ -1,0 +1,105 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e853eaed_b4205423",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-28T02:35:33Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "28ca6bd572cb977cd9777e7a9bbd2575fe83f790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0272e679_904a3e7f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-28T02:35:33Z",
+      "side": 1,
+      "message": "can be simplier `if IsLabstationOS(ctx, b.BotId, dims) {`",
+      "range": {
+        "startLine": 293,
+        "startChar": 2,
+        "endLine": 293,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f65524f7_de6daaff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 293,
+                "startChar": 0,
+                "endLine": 294,
+                "endChar": 0
+              },
+              "replacement": "\t\tif IsLabstationOS(ctx, b.BotId, dims) {\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 317,
+                "startChar": 0,
+                "endLine": 318,
+                "endChar": 0
+              },
+              "replacement": "\t\tif IsLabstationOS(ctx, b.BotId, dims) {\n"
+            },
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+              "range": {
+                "startLine": 357,
+                "startChar": 0,
+                "endLine": 358,
+                "endChar": 0
+              },
+              "replacement": "\t\tif !IsLabstationOS(ctx, b.BotId, dims) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "28ca6bd572cb977cd9777e7a9bbd2575fe83f790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b097e43_f832fc63",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-02-28T02:35:33Z",
+      "side": 1,
+      "message": "can be simplier `if !IsLabstationOS(ctx, b.BotId, dims)` also please add not that we all other devices are DUTs or multi-duts.",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 70
+      },
+      "revId": "28ca6bd572cb977cd9777e7a9bbd2575fe83f790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
