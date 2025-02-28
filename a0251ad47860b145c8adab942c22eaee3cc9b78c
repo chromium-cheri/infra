@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee1a5704_d53259bf",
+        "filename": "go/src/infra/cros/cmd/common_lib/commonbuilders/ctp2_builder_helper.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-02-28T00:40:19Z",
+      "side": 1,
+      "message": "nit: at this point, this is not respected anymore.. which is okay\n\nso may be take this line out completely and leave a comment saying that schedukePool list will dictate what scheduler will be used",
+      "range": {
+        "startLine": 287,
+        "startChar": 1,
+        "endLine": 287,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b5627247_b27323f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/commonbuilders/ctp2_builder_helper.go",
+              "range": {
+                "startLine": 287,
+                "startChar": 0,
+                "endLine": 293,
+                "endChar": 0
+              },
+              "replacement": "\t// schedukePool list will dictate what scheduler will be used\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/commonbuilders/ctp2_builder_helper.go",
+              "range": {
+                "startLine": 296,
+                "startChar": 0,
+                "endLine": 299,
+                "endChar": 0
+              },
+              "replacement": "\t} else if isVmlabPoolReq(v1) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a0251ad47860b145c8adab942c22eaee3cc9b78c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
