@@ -5,6 +5,7 @@
 package devicesdb
 
 import (
+	"context"
 	"regexp"
 
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
@@ -16,6 +17,8 @@ func buildListDevicesQuery(offset, pageSize int, filter, orderby string) (*query
 	if err != nil {
 		return nil, utils.InvalidFilterError(err)
 	}
+
+	q, err = q.WithRealmCheck(context.TODO())
 
 	// As aip132 parser doesn't allow "-" in the identifiers
 	// we need to add quotation marks for the dynamic labels as they may have it.
@@ -34,7 +37,7 @@ func buildGetColumnQuery(distinct bool, column *queryutils.Column) *queryutils.Q
 	return queryutils.NewQueryBuilder(DevicesTable).WithSelectClause(distinct, column).WithFromClause().Build()
 }
 
-func buildCountDevicesQuery(filter string) (*queryutils.Query, error) {
+func buildCountDevicesQuery(ctx context.Context, filter string) (*queryutils.Query, error) {
 	q, err := queryutils.NewQueryBuilder(DevicesTable).WithCustomSelectClause(`SELECT
 		COUNT(*) AS total,
 		COUNT(CASE WHEN state = 'DEVICE_STATE_LEASED' THEN 1 ELSE NULL END) AS leased,
@@ -46,6 +49,7 @@ func buildCountDevicesQuery(filter string) (*queryutils.Query, error) {
 	if err != nil {
 		return nil, utils.InvalidFilterError(err)
 	}
+	q, err = q.WithRealmCheck(ctx)
 
 	return q.Build(), nil
 }

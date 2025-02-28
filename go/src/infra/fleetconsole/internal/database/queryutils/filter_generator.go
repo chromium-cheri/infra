@@ -5,11 +5,14 @@
 package queryutils
 
 import (
+	"context"
 	"fmt"
 	"strings"
 
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 	"go.chromium.org/luci/common/data/aip160"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/server/auth"
 )
 
 // compositeArgInfo is the info used when the `arg` has composite expression.
@@ -40,6 +43,21 @@ func (q *QueryBuilder) WithWhereClause(filter string) (*QueryBuilder, error) {
 
 	q.whereClause = fmt.Sprintf("WHERE %s", clause)
 	return q, nil
+}
+
+func (q *QueryBuilder) WithRealmCheck(ctx context.Context) (*QueryBuilder, error) {
+	validRealms, err := auth.QueryRealms(ctx, ufsUtil.InventoriesList, "", nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if q.whereClause != "" {
+		q.whereClause += " AND "
+	}
+
+	q.whereClause += fmt.Sprintf("realm in (%s)", strings.Join(validRealms, ", "))
+	return q, nil
+
 }
 
 // expressionQuery returns the SQL expression equivalent to the given

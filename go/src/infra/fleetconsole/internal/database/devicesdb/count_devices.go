@@ -9,13 +9,12 @@ import (
 	"database/sql"
 	"fmt"
 
-	"go.chromium.org/luci/common/logging"
-
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/luci/common/logging"
 )
 
 func CountDevices(ctx context.Context, dbConn *sql.DB, filter string) (*fleetconsolerpc.CountDevicesResponse, error) {
-	query, err := buildCountDevicesQuery(filter)
+	query, err := buildCountDevicesQuery(ctx, filter)
 	if err != nil {
 		logging.Errorf(ctx, "failed to construct the query: %s", err)
 		return nil, err
