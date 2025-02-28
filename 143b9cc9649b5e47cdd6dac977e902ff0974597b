@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b12539f_f4f461c5",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/filter_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-28T10:47:59Z",
+      "side": 1,
+      "message": "```suggestion\n\tq.whereClause +\u003d fmt.Sprintf(\"realm IN (%s)\", strings.Join(validRealms, \", \"))\n```\nnit: in -\u003e IN",
+      "range": {
+        "startLine": 58,
+        "startChar": 37,
+        "endLine": 58,
+        "endChar": 39
+      },
+      "revId": "143b9cc9649b5e47cdd6dac977e902ff0974597b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e8c1590_f9ac8cef",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/filter_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-02-28T10:47:59Z",
+      "side": 1,
+      "message": "Wondering about SQLInjection",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8ea21921_317e78ac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/queryutils/filter_generator.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\tq.whereClause +\u003d fmt.Sprintf(\"realm in (%s)\", q.bind(strings.Join(validRealms, \", \")))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "143b9cc9649b5e47cdd6dac977e902ff0974597b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
