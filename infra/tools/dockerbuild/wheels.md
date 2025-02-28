@@ -5969,6 +5969,20 @@ wheel: <
 
 * *manylinux-x64-py3.8*
 
+## **mobly-py3**
+
+### 1.12.4
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/mobly-py3"
+  version: "version:1.12.4"
+>
+```
+
+
+* *universal*
+
 ## **mock**
 
 ### 2.0.0
@@ -7761,6 +7775,20 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/portpicker-py2_py3"
   version: "version:1.3.1"
+>
+```
+
+
+* *universal*
+
+## **portpicker-py3**
+
+### 1.6.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/portpicker-py3"
+  version: "version:1.6.0"
 >
 ```
 
@@ -10120,6 +10148,19 @@ wheel: <
 * *windows-x86-py3.11*
 * *windows-x86-py3.8*
 
+### 308
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/pywin32/${vpython_platform}"
+  version: "version:308"
+>
+```
+
+
+* *windows-x64-py3.11*
+* *windows-x86-py3.11*
+
 ## **pywinauto**
 
 ### 0.6.8
@@ -10824,6 +10865,33 @@ wheel: <
 
 
 * *universal*
+
+## **snippet-uiautomator**
+
+### 1.1.2
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/snippet-uiautomator/${vpython_platform}"
+  version: "version:1.1.2"
+>
+```
+
+
+* *linux-arm64-py3.11*
+* *linux-arm64-py3.8*
+* *linux-armv6-py3.11*
+* *linux-armv6-py3.8*
+* *mac-arm64-py3.11*
+* *mac-arm64-py3.8*
+* *mac-x64-py3.11*
+* *mac-x64-py3.8*
+* *manylinux-x64-py3.11*
+* *manylinux-x64-py3.8*
+* *windows-x64-py3.11*
+* *windows-x64-py3.8*
+* *windows-x86-py3.11*
+* *windows-x86-py3.8*
 
 ## **sortedcontainers-py3**
 

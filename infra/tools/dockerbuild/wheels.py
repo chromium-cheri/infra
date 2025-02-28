@@ -1518,6 +1518,12 @@ SPECS.update({
             packaged=(),
             pyversions=['py3'],
         ),
+        SourceOrPrebuilt(
+            'snippet-uiautomator',
+            '1.1.2',
+            packaged=(),
+            pyversions=['py3'],
+        ),
         # typed-ast will not be available for python 3.11.
         # Users should switch the native ast module instead.
         SourceOrPrebuilt(
@@ -1829,6 +1835,12 @@ SPECS.update({
             pyversions=['py3'],
         ),
         Prebuilt(
+            'pywin32',
+            '308',
+            ['windows-x86-py3.11', 'windows-x64-py3.11'],
+            pyversions=['py3'],
+        ),
+        Prebuilt(
             'scipy',
             '1.6.0',
             ['manylinux-x64-py3.8'],
@@ -2007,6 +2019,7 @@ SPECS.update({
         UniversalSource('libusb1', '1.7.1', default=False),
         UniversalSource('license-expression', '30.1.1', pyversions=['py3']),
         UniversalSource('lit', '13.0.0', pyversions=['py3']),
+        UniversalSource('mobly', '1.12.4', pyversions=['py3']),
         UniversalSource('mox', '0.5.3'),
         UniversalSource('mozinfo', '0.10'),
         UniversalSource('mozinfo', '1.1.0'),
@@ -2439,6 +2452,7 @@ SPECS.update({
         Universal('pluggy', '1.5.0', pyversions=['py3']),
         Universal('ply', '3.11'),
         Universal('portend', '2.2'),
+        Universal('portpicker', '1.6.0', pyversions=['py3']),
         Universal('proto-plus', '1.20.3', pyversions=['py3']),
         Universal('proto-plus', '1.22.2', pyversions=['py3']),
         Universal('proto-plus', '1.22.3', pyversions=['py3']),
