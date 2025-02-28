@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d2ecb0_a0850821",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-02-28T08:16:48Z",
+      "side": 1,
+      "message": "Better to leave comment explaining why we don\u0027t use d.Seconds() directly?",
+      "revId": "024bd5b5669ca486cc717b5ee1223884f1a83a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
