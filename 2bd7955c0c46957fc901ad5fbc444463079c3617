@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cad03ad_cf138fac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-28T23:28:17Z",
+      "side": 1,
+      "message": "MaintenanceConfig was create with to save the whole configs in datastore. But we also need to map and save each botId to a maintenance configuration.",
+      "parentUuid": "e15b143b_fd1ce07d",
+      "revId": "2bd7955c0c46957fc901ad5fbc444463079c3617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac8bcd09_15fb7d4a",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-02-28T18:36:40Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 19,
+        "startChar": 38,
+        "endLine": 19,
+        "endChar": 39
+      },
+      "revId": "2bd7955c0c46957fc901ad5fbc444463079c3617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22d0122_3d0107dd",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/bot_maintenance_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-02-28T23:28:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ac8bcd09_15fb7d4a",
       "range": {
         "startLine": 19,
         "startChar": 38,
