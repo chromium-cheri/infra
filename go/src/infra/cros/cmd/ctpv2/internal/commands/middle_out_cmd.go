@@ -53,7 +53,6 @@ type MiddleOutRequestCmd struct {
 
 const (
 	TautoTastPrefix = "tauto.tast"
-	NoDevicesInt    = math.MinInt32 + 1
 	TastPrefix      = "tast"
 )
 
@@ -508,7 +507,7 @@ func assignHardware(solverData *middleOutData, selectedDevice uint64, expandCurr
 		solverData.finalAssignments[selectedDevice] = append(solverData.finalAssignments[selectedDevice], shardedtc)
 
 		// Only decrement real devices.
-		if solverData.flatHWUUIDMap[selectedDevice].labLoading.value > NoDevicesInt {
+		if solverData.flatHWUUIDMap[selectedDevice].labDevices > 0 {
 			solverData.flatHWUUIDMap[selectedDevice].labLoading.value--
 		}
 		// If the shard is not full, mark it as such.
@@ -888,8 +887,11 @@ func populateLabAvalability(ctx context.Context, solverData *middleOutData) {
 
 		if solverData.cfg.unitTestDevices != 0 {
 			hwFound[hash] = &loading{value: solverData.cfg.unitTestDevices}
+			value.labDevices = int64(solverData.cfg.unitTestDevices)
 		} else {
 			value.labLoading = &loading{value: 5}
+			value.labDevices = int64(5)
+
 		}
 		toComplete = append(toComplete, value)
 		value.labLoading = hwFound[hash]
@@ -921,18 +923,7 @@ func populateLabAvalability(ctx context.Context, solverData *middleOutData) {
 					logging.Infof(ctx, fmt.Sprintf("error found in GetBOTcount: %s", err))
 				}
 
-				// When there are no devices we want to set the max negative amount
-				// thus when we "fill" a device up which has 1 to few DUTs, we still will create a queue
-				// on the real device, and not a device which DNE.
-				if int(botCount) == 0 {
-					// The +1 is needed so that when we distribute tasks (which is checked vs minInt32)
-					// We will still ""assign"" a device; to later be rejected.
-					// Without this clause the tests with no devices would likely be silently rejected;
-					// which while functionally the same, it would be a rough UX for tests to be silently dropped.
-					hwInfoInput.labLoading = &loading{value: NoDevicesInt}
-				} else {
-					hwInfoInput.labLoading = &loading{value: int(botCount)}
-				}
+				hwInfoInput.labLoading = &loading{value: int(botCount)}
 
 				// Note: This field is reserved for the `bot_params_rejected` check.
 				hwInfoInput.labDevices = totalBotCount
@@ -1181,7 +1172,7 @@ func getDevices(solverData *middleOutData, numTests int, hwHash uint64, harness 
 		}
 
 		// Only assign it into a shard if there is actually devices.
-		if solverData.flatHWUUIDMap[device].labLoading.value > NoDevicesInt {
+		if solverData.flatHWUUIDMap[device].labDevices != 0 {
 			// There are cases where a test requires a device which doesn't exist (to later be rejected)
 			// But in these examples, its viewed as an "open shard", so we toss other tests with overlapping eq classes
 			// into the shard; resulting in those tests being skipped.
