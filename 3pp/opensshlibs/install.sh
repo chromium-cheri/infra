@@ -27,6 +27,16 @@ esac
 
 ./configure "${_CONFIG_ARGS[@]}" || cat config.log
 
+# For debugging purposes.
+cat Makefile
+cat buildpkg.sh
+cat opensshd.init
+cat openssh.xml
+cat openbsd-compat/Makefile
+cat openbsd-compat/regress/Makefile
+cat survey.sh
+cat config.h
+
 make -j $(nproc) libssh.a openbsd-compat/libopenbsd-compat.a
 
 # OpenSSH does not export *.a and *.h files with a make install. So we have to
