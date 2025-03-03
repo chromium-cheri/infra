@@ -34,6 +34,24 @@
       ],
       "revId": "d6d9e7db9658045aca1a0e88af87912561752f31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9af9a9_6e7fd9a6",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-03T12:26:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "eef42a2d_38cd397a",
+      "revId": "d6d9e7db9658045aca1a0e88af87912561752f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
