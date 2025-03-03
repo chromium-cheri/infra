@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610d60d0_1919e74e",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-03T04:45:07Z",
+      "side": 1,
+      "message": "nil?",
+      "range": {
+        "startLine": 199,
+        "startChar": 13,
+        "endLine": 199,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2dcd50d4_eeb668ba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/reapi/cas.go",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "\treturn buf, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9d483360ef2138ca54ffe899dd5b7a6d871ca45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
