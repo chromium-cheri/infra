@@ -40,6 +40,30 @@
       ],
       "revId": "b273915f95bcf97bfb602a4d20213e83aabfd633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662c31cf_02cfe1e6",
+        "filename": "go/src/infra/cros/cmd/ctpv2/executions/build_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-03-03T22:10:03Z",
+      "side": 1,
+      "message": "Reaching out offline but will target any improvements for a follow-up",
+      "parentUuid": "61e022d4_f54a446a",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "b273915f95bcf97bfb602a4d20213e83aabfd633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
