@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c92fb3e_90dc5b62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2025-03-03T23:38:16Z",
+      "side": 1,
+      "message": "Is this what\u0027s reported in the Friendly Name for the driver once it\u0027s installed?\n`GeForce RTX 3060 Ti Lite Hash Rate`",
+      "parentUuid": "1c020a67_aa6dcf57",
+      "revId": "cb35e5571d16d85e534be6941b19351403aeb710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0ea100e_bfc54e72",
         "filename": "3pp/nvidia_rtx_3060_ti_drivers/PRESUBMIT.py",
         "patchSetId": 1
