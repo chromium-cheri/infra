@@ -51,6 +51,24 @@
       "message": "Just doing some cleanup of open CLs and wondering if this one is still relevant or we can close/abandon it?",
       "revId": "036e9f9ed53123db843f2d1a29a2ce409eb9028b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d490c8d_4a5e25ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-03T13:43:31Z",
+      "side": 1,
+      "message": "I think we can abandon it",
+      "parentUuid": "06d370da_abfa145f",
+      "revId": "036e9f9ed53123db843f2d1a29a2ce409eb9028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
