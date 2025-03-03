@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e022d4_f54a446a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/executions/build_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-03-03T22:01:38Z",
+      "side": 1,
+      "message": "make it part of statekeeper so that commands have visibility to this\n\nokay with doing it in a follow up CL.",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1d555161_374a553a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/executions/build_execution.go",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// TODO: Make this part of the statekeeper so that commands have visibility to this.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b273915f95bcf97bfb602a4d20213e83aabfd633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
