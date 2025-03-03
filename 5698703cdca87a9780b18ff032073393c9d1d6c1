@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d99a785_147da5ef",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-03T05:22:29Z",
+      "side": 1,
+      "message": "Is this change necessary?",
+      "range": {
+        "startLine": 120,
+        "startChar": 73,
+        "endLine": 120,
+        "endChar": 98
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dbbebfee_8aead6cb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/reapi/cas.go",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": "func (c *Client) Get(ctx context.Context, d digest.Digest, name string) ([]byte, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5698703cdca87a9780b18ff032073393c9d1d6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
