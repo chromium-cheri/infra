@@ -149,6 +149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b22411b4_26691a2a",
+        "filename": "3pp/nvidia_rtx_3060_ti_drivers/pull_current_nvidia_drivers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2025-03-03T23:37:47Z",
+      "side": 1,
+      "message": "We still specify Windows 10 for the RTX 4070 Super drivers even though the machines are actually running Windows 11 https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/3pp/nvidia_rtx_4070_super_drivers/pull_current_nvidia_drivers.py;l\u003d49\n\nSo, sticking with Windows 10 for now should be fine from an installation perspective.",
+      "parentUuid": "a1c222d8_399f2dd7",
+      "revId": "cb35e5571d16d85e534be6941b19351403aeb710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62735e7d_8675a329",
         "filename": "3pp/nvidia_rtx_3060_ti_drivers/pull_current_nvidia_drivers_unittest.py",
         "patchSetId": 1
