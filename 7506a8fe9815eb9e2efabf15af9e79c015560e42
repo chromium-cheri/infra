@@ -33,6 +33,24 @@
       "message": "```\nfor _, fname :\u003d range fnames {\n  pathname :\u003d filepath.ToSlash(filepath.Join(buildDir, fname))\n```\n?",
       "revId": "7506a8fe9815eb9e2efabf15af9e79c015560e42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc68123_39a11bcc",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-03T19:52:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d610b90_a761e1b3",
+      "revId": "7506a8fe9815eb9e2efabf15af9e79c015560e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
