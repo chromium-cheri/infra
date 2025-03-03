@@ -132,6 +132,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1c222d8_399f2dd7",
+        "filename": "3pp/nvidia_rtx_3060_ti_drivers/pull_current_nvidia_drivers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2025-03-03T23:22:37Z",
+      "side": 1,
+      "message": "The bug linked is requesting Windows 11 but this is configured for Windows 10. I imagine this isn\u0027t the first time we\u0027ve deployed to Windows 11 too.\n\nWhich brings up how we want to handle 3pp packages for Windows 10 vs Windows 11. From my understanding Nvidia has the same installer for Windows 10 and Windows 11, I would imagine this will stay the same at least for now, however this could change in the future with Windows 10 going EoS later this year.\n\nI would like to avoid creating an additional 3pp packages based on OS when they will have the same installer included in them as this also needs to trickle down into Puppet which requires additional logic.\n\nShould we stick with Windows 10 here `OS_ID \u003d 57` and re-evaluate switching to the equivalent for Windows 11 at a future date?\n\n@bsheedy@chromium.org and @fancl@chromium.org what are your thoughts on how we proceed.",
+      "revId": "cb35e5571d16d85e534be6941b19351403aeb710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62735e7d_8675a329",
         "filename": "3pp/nvidia_rtx_3060_ti_drivers/pull_current_nvidia_drivers_unittest.py",
         "patchSetId": 1
