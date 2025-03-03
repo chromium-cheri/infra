@@ -257,6 +257,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e05d1bae_24dfbdda",
+        "filename": "3pp/nvidia_rtx_3060_ti_drivers/pull_current_nvidia_drivers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-03-03T23:56:31Z",
+      "side": 1,
+      "message": "https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8721569152716553345/+/u/build_packages__pkgbuild_/stdout\n\nI was thinking nvidia_gtx_1660_drivers but now I noticed more failures. hmmm...",
+      "parentUuid": "1783a69d_06a5ffe2",
+      "revId": "cb35e5571d16d85e534be6941b19351403aeb710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62735e7d_8675a329",
         "filename": "3pp/nvidia_rtx_3060_ti_drivers/pull_current_nvidia_drivers_unittest.py",
         "patchSetId": 1
