@@ -239,6 +239,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1783a69d_06a5ffe2",
+        "filename": "3pp/nvidia_rtx_3060_ti_drivers/pull_current_nvidia_drivers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2025-03-03T23:50:33Z",
+      "side": 1,
+      "message": "Are you referring to the `amd_ryzen_5_pro_5650ge_drivers` failure? That wasn\u0027t added by the GPU team, but I can take a look since it likely just copied the script that we originally wrote.",
+      "parentUuid": "563175fe_73fba5a0",
+      "revId": "cb35e5571d16d85e534be6941b19351403aeb710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62735e7d_8675a329",
         "filename": "3pp/nvidia_rtx_3060_ti_drivers/pull_current_nvidia_drivers_unittest.py",
         "patchSetId": 1
