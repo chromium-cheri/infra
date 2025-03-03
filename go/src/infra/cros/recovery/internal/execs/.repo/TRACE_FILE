@@ -1,0 +1,16 @@
+PID: 4040517 START: 1741033920220874752 :+++++++++++++++NEW COMMAND+++++++++++++++++++ starting new command: init [sid=repo-20250303T203150Z-P003da745/repo-20250303T203200Z-P003da745]
+
+PID: 4040517 START: 1741033920235621120 :git command None ['git', 'config', '--get', 'trace2.eventtarget'] with debug: : git config --get trace2.eventtarget 1>| 2>|
+
+PID: 4040517 END: 1741033920245316608 :git command None ['git', 'config', '--get', 'trace2.eventtarget'] with debug: : git config --get trace2.eventtarget 1>| 2>|
+
+PID: 4040517 END: 1741033920245852160 :+++++++++++++++NEW COMMAND+++++++++++++++++++ starting new command: init [sid=repo-20250303T203150Z-P003da745/repo-20250303T203200Z-P003da745]
+
+PID: 4040580 START: 1741033938012747264 :+++++++++++++++NEW COMMAND+++++++++++++++++++ starting new command: init, -b, main [sid=repo-20250303T203217Z-P003da784/repo-20250303T203218Z-P003da784]
+
+PID: 4040580 START: 1741033938028290560 :git command None ['git', 'config', '--get', 'trace2.eventtarget'] with debug: : git config --get trace2.eventtarget 1>| 2>|
+
+PID: 4040580 END: 1741033938037817088 :git command None ['git', 'config', '--get', 'trace2.eventtarget'] with debug: : git config --get trace2.eventtarget 1>| 2>|
+
+PID: 4040580 END: 1741033938038225408 :+++++++++++++++NEW COMMAND+++++++++++++++++++ starting new command: init, -b, main [sid=repo-20250303T203217Z-P003da784/repo-20250303T203218Z-P003da784]
+
