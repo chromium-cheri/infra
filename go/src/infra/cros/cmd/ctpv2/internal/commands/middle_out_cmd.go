@@ -459,7 +459,9 @@ func greedyDistro(ctx context.Context, solverData *middleOutData) map[uint64][][
 			if len(shardedtc) > 0 {
 				harness = getHarness(shardedtc[0])
 			}
-			selectedDevice, expandCurrentShard := getDevices(solverData, len(shardedtc), hwHash, harness)
+			logging.Infof(ctx, "looking for dut")
+			selectedDevice, expandCurrentShard := getDevices(solverData, len(shardedtc), hwHash, harness, ctx)
+			logging.Infof(ctx, "Selected: %s Expand : %s", selectedDevice, expandCurrentShard)
 			assignHardware(solverData, selectedDevice, expandCurrentShard, shardedtc)
 
 		}
@@ -508,7 +510,7 @@ func assignHardware(solverData *middleOutData, selectedDevice uint64, expandCurr
 		solverData.finalAssignments[selectedDevice] = append(solverData.finalAssignments[selectedDevice], shardedtc)
 
 		// Only decrement real devices.
-		if solverData.flatHWUUIDMap[selectedDevice].labLoading.value > NoDevicesInt {
+		if solverData.flatHWUUIDMap[selectedDevice].labDevices > 0 {
 			solverData.flatHWUUIDMap[selectedDevice].labLoading.value--
 		}
 		// If the shard is not full, mark it as such.
@@ -860,39 +862,25 @@ func getHarness(t string) string {
 	return v[0]
 }
 
+type lookUpCache struct {
+	loading    *loading
+	labDevices int64
+}
+
 // Will add the amount of devices in the lab to each of the HW items.
 func populateLabAvalability(ctx context.Context, solverData *middleOutData) {
 	// toComplete will track what hwInfo will need labAvailibility info to be populated.
 	toComplete := []*hwInfo{}
-	hwFound := make(map[uint64]*loading)
 	for _, value := range solverData.flatHWUUIDMap {
-		hash := uint64(0)
-
-		// TODO remove this if block (keep the else) once hwRequirements has been fully removed.
-		if len(value.oldReq.GetHwDefinition()) > 0 {
-			hash, _ = hashstructure.Hash(value.oldReq.GetHwDefinition()[0].GetDutInfo(), hashstructure.FormatV2, nil)
-		} else {
-
-			// 0 index is safe as this is coming from the flatHWUUIDMap; which garuntees the list to be flat.
-			// We have to use the `HwOnly` hashfor; as we should consider a variant as the same underlying hardware.
-			// Eg; Brya and brya-kernelnext, are the same underlying DUT.
-			hash = hashForSchedulingUnitHwOnly(value.req.GetSchedulingUnits()[0])
-
-		}
-
-		_, exists := hwFound[hash]
-		if exists {
-			value.labLoading = hwFound[hash]
-			continue
-		}
 
 		if solverData.cfg.unitTestDevices != 0 {
-			hwFound[hash] = &loading{value: solverData.cfg.unitTestDevices}
+			l := &loading{value: solverData.cfg.unitTestDevices}
+			ld := int64(solverData.cfg.unitTestDevices)
+			value.labLoading = l
+			value.labDevices = ld
 		} else {
-			value.labLoading = &loading{value: 5}
+			toComplete = append(toComplete, value)
 		}
-		toComplete = append(toComplete, value)
-		value.labLoading = hwFound[hash]
 	}
 
 	if solverData.cfg.unitTestDevices == 0 {
@@ -921,9 +909,6 @@ func populateLabAvalability(ctx context.Context, solverData *middleOutData) {
 					logging.Infof(ctx, fmt.Sprintf("error found in GetBOTcount: %s", err))
 				}
 
-				// When there are no devices we want to set the max negative amount
-				// thus when we "fill" a device up which has 1 to few DUTs, we still will create a queue
-				// on the real device, and not a device which DNE.
 				if int(botCount) == 0 {
 					// The +1 is needed so that when we distribute tasks (which is checked vs minInt32)
 					// We will still ""assign"" a device; to later be rejected.
@@ -933,7 +918,6 @@ func populateLabAvalability(ctx context.Context, solverData *middleOutData) {
 				} else {
 					hwInfoInput.labLoading = &loading{value: int(botCount)}
 				}
-
 				// Note: This field is reserved for the `bot_params_rejected` check.
 				hwInfoInput.labDevices = totalBotCount
 				hwInfoInput.dimsExcludingReady = dimsExcludingReady
@@ -1161,13 +1145,12 @@ func requiresNewShard(currentPodHarness, currentTestHarness string) bool {
 // getDevices finds a device from the devicepool + hwEquivalenceMap to satsify the need for the test
 // It will first look for a matching device with a non-full shard that fits,
 // otherwise it will look for a device with the most availability in the lab.
-func getDevices(solverData *middleOutData, numTests int, hwHash uint64, harness string) (selectedDevice uint64, append bool) {
+func getDevices(solverData *middleOutData, numTests int, hwHash uint64, harness string, ctx context.Context) (selectedDevice uint64, append bool) {
 	// This is a pretty expensive approach to sharding:
 	// We will always check all devices to see if they have room in a non-empty shard.
 	// So even when we fully fill a device, or it hasn't been touched, we still check it.
 	// First, try to fill a non-empty shard
 	devices := solverData.hwEquivalenceMap[hwHash]
-
 	for _, device := range devices {
 		// if the shard is empty, we need to use the labloading process block
 		// not the shard filler.
@@ -1181,7 +1164,7 @@ func getDevices(solverData *middleOutData, numTests int, hwHash uint64, harness 
 		}
 
 		// Only assign it into a shard if there is actually devices.
-		if solverData.flatHWUUIDMap[device].labLoading.value > NoDevicesInt {
+		if solverData.flatHWUUIDMap[device].labDevices != 0 {
 			// There are cases where a test requires a device which doesn't exist (to later be rejected)
 			// But in these examples, its viewed as an "open shard", so we toss other tests with overlapping eq classes
 			// into the shard; resulting in those tests being skipped.
@@ -1195,11 +1178,17 @@ func getDevices(solverData *middleOutData, numTests int, hwHash uint64, harness 
 	// If that cannot be done, then just pick the device with the most available.
 	maxAvalibleFound := math.MinInt32
 	for _, device := range devices {
+		logging.Infof(ctx, "Device loop: %s   :%s   :%s", device, maxAvalibleFound, solverData.flatHWUUIDMap[device].labLoading.value)
 		if solverData.flatHWUUIDMap[device].labLoading.value > maxAvalibleFound {
 			maxAvalibleFound = solverData.flatHWUUIDMap[device].labLoading.value
 			selectedDevice = device
 		}
 	}
+	logging.Infof(ctx, "selected: %s", selectedDevice)
+	logging.Infof(ctx, "selected: %v", solverData.flatHWUUIDMap[selectedDevice])
+	logging.Infof(ctx, "selected: %v", solverData.flatHWUUIDMap[selectedDevice].labDevices)
+	logging.Infof(ctx, "selected: %v", solverData.flatHWUUIDMap[selectedDevice].labLoading.value)
+
 	return selectedDevice, false
 }
 
