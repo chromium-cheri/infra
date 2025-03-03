@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef42a2d_38cd397a",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-03T12:18:39Z",
+      "side": 1,
+      "message": "Parentheses are required here to keep the right precedence. (e.g. if there is a filter like `state \u003d \u0027DEVICE_STATE_AVAILABLE\u0027 AND realms IN (...) OR realm is NULL`, it will show the devices that has DEVICE_STATE_LEASED and NULL realm)",
+      "fixSuggestions": [
+        {
+          "fixId": "f7ea531e_683a6bce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "\trealmsClause +\u003d fmt.Sprintf(\"(realm IN (%s) OR realm is NULL)\", strings.Join(valuesStrings, \", \"))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d6d9e7db9658045aca1a0e88af87912561752f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
