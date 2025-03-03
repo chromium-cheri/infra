@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c020a67_aa6dcf57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540127
+      },
+      "writtenOn": "2025-03-03T23:22:27Z",
+      "side": 1,
+      "message": "had to open one to swap a drive, it looks to be a full sized GPU.\n\npcilookup confirmed, as well. \n\nhttps://www.pcilookup.com/?ven\u003d10de\u0026dev\u003d2489\u0026action\u003dsubmit",
+      "parentUuid": "09967d43_75d8eb32",
+      "revId": "cb35e5571d16d85e534be6941b19351403aeb710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0ea100e_bfc54e72",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-03T23:03:28Z",
       "side": 1,
       "message": "```suggestion\n# Copyright 2025 The Chromium Authors\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "cb35e5571d16d85e534be6941b19351403aeb710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49897f50_6deb2b56",
+        "filename": "3pp/nvidia_rtx_3060_ti_drivers/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1540127
+      },
+      "writtenOn": "2025-03-03T23:22:27Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a0ea100e_bfc54e72",
       "range": {
         "startLine": 1,
         "startChar": 12,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1057a46b_948c4c1f",
+        "filename": "3pp/nvidia_rtx_3060_ti_drivers/pull_current_nvidia_drivers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1540127
+      },
+      "writtenOn": "2025-03-03T23:22:27Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "bdaecc29_4d44b05d",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "cb35e5571d16d85e534be6941b19351403aeb710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62735e7d_8675a329",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-03-03T23:03:28Z",
       "side": 1,
       "message": "```suggestion\n# Copyright 2025 The Chromium Authors\n```",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "cb35e5571d16d85e534be6941b19351403aeb710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed81e013_bfa3fe54",
+        "filename": "3pp/nvidia_rtx_3060_ti_drivers/pull_current_nvidia_drivers_unittest.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1540127
+      },
+      "writtenOn": "2025-03-03T23:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62735e7d_8675a329",
       "range": {
         "startLine": 2,
         "startChar": 12,
