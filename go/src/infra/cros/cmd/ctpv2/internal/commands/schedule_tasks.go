@@ -176,16 +176,17 @@ func (cmd *ScheduleTasksCmd) extractDepsFromFilterStateKeeper(
 	cmd.Config = sk.Config
 	cmd.AlStateInfo = sk.AlStateInfo
 	// Assign scheduler
-	switch s := sk.Scheduler; s {
-	case api.SchedulerInfo_QSCHEDULER:
-		cmd.Scheduler = schedulers.NewDirectBBScheduler()
-	case api.SchedulerInfo_PRINT_REQUEST_ONLY:
-		cmd.Scheduler = schedulers.NewDryRunScheduler()
-	case api.SchedulerInfo_SCHEDUKE:
-		cmd.Scheduler = schedulers.NewSchedukeScheduler()
-	default:
-		return fmt.Errorf("cmd %q specified invalid scheduler type %s", cmd.GetCommandType(), s)
-	}
+	cmd.Scheduler = schedulers.NewDryRunScheduler()
+	// switch s := sk.Scheduler; s {
+	// case api.SchedulerInfo_QSCHEDULER:
+	// 	cmd.Scheduler = schedulers.NewDirectBBScheduler()
+	// case api.SchedulerInfo_PRINT_REQUEST_ONLY:
+	// 	cmd.Scheduler = schedulers.NewDryRunScheduler()
+	// case api.SchedulerInfo_SCHEDUKE:
+	// 	cmd.Scheduler = schedulers.NewSchedukeScheduler()
+	// default:
+	// 	return fmt.Errorf("cmd %q specified invalid scheduler type %s", cmd.GetCommandType(), s)
+	// }
 
 	cmd.ExecutionError = sk.ExecutionError
 	cmd.IsAlRun = sk.IsAlRun
@@ -605,27 +606,30 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	cmd.ObserveTrSchedulingStart(ctx, buildReq)
 
 	// BQ TODO log the request is in the scheduling tool (ie log the scheduke ID if possible?)
-	scheduledBuild, leaseID, err := cmd.Scheduler.ScheduleRequest(ctx, req, step)
-	if err != nil {
-		err = fmt.Errorf("error while scheduling req: %w", err)
-		cmd.ObserveTrSchedulingFail(ctx, buildReq, err.Error(), trSchedulingStart)
-		setTopLevelError(ctx, step, result, resultsChan, err, attemptNode, nil, bbClient)
-		return
-	}
-	if leaseID != "" {
-		step.Log(fmt.Sprintf("Device Manager lease ID: %s", leaseID))
-	}
+	// scheduledBuild, leaseID, err := cmd.Scheduler.ScheduleRequest(ctx, req, step)
+	// if err != nil {
+	// 	err = fmt.Errorf("error while scheduling req: %w", err)
+	// 	cmd.ObserveTrSchedulingFail(ctx, buildReq, err.Error(), trSchedulingStart)
+	// 	setTopLevelError(ctx, step, result, resultsChan, err, attemptNode, nil, bbClient)
+	// 	return
+	// }
+	// if leaseID != "" {
+	// 	step.Log(fmt.Sprintf("Device Manager lease ID: %s", leaseID))
+	// }
 
-	// Don't poll for build status if this is a dry-run.
-	dryRun := cmd.Scheduler.GetSchedulerType() == schedulers.DryRunSchedulerType
-	if dryRun {
-		// Return incomplete results so that we don't completely ignore this failure
-		// in the recipe summary step.
-		result.Results = getIncompleteRunResults(buildReq)
-		err = fmt.Errorf("dry run skipped running TR")
-		setTopLevelError(ctx, step, result, resultsChan, err, attemptNode, nil, bbClient)
-		return
-	}
+	// // Don't poll for build status if this is a dry-run.
+	// dryRun := cmd.Scheduler.GetSchedulerType() == schedulers.DryRunSchedulerType
+	// if dryRun {
+	// 	// Return incomplete results so that we don't completely ignore this failure
+	// 	// in the recipe summary step.
+	// 	result.Results = getIncompleteRunResults(buildReq)
+	// 	err = fmt.Errorf("dry run skipped running TR")
+	// 	setTopLevelError(ctx, step, result, resultsChan, err, attemptNode, nil, bbClient)
+	// 	return
+	// }
+
+	scheduledBuild := &buildbucketpb.Build{Id: 8721396979252768113}
+	leaseID := ""
 
 	summaries := []string{}
 	if scheduledBuild != nil && scheduledBuild.GetId() != 0 {
