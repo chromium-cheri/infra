@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42c9bab_3cff6848",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1409227
+      },
+      "writtenOn": "2025-03-03T20:43:02Z",
+      "side": 1,
+      "message": "@fsammoura please confirm these are correct",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "466cff55_24cb3cb8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_fingerprint_execs.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"gwendolin\":    {\"NPCX99FP\": \"276\"}, // TODO: This is a guess, please confirm.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "44cfe01735c6f7b2d9190fdcec531bb4e9d2bb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
