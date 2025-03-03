@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2bc65b_4c703274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-03T21:53:34Z",
+      "side": 1,
+      "message": "Arthur I am adding you for context since you recently contributed non-cleanup CLs to `rts-*-chromium`, which is the only place in the code that uses this library.",
+      "revId": "b142b3686d581cda0e3b14c48b1187dffb65bdfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
