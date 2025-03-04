@@ -130,7 +130,7 @@ func (p *Pins) Add(pin Pin) error {
 func (p *Pins) Visit(cb func(p *Pin) error) error {
 	return parallel.WorkPool(16, func(tasks chan<- func() error) {
 		for i := range p.Pins {
-			i := i
+
 			tasks <- func() error {
 				pin := p.Pins[i]
 				key := pin.ImageRef()
