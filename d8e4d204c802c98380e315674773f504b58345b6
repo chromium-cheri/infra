@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e458e2_774355fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-03-04T10:43:29Z",
+      "side": 1,
+      "message": "Great catch on the map random ordering. Can you please confirm that it works fine when pageSize changes? For example, if I filter the devices, go to the second page then increase the number of devices shown from 20 to 50, does it work fine?",
+      "revId": "d8e4d204c802c98380e315674773f504b58345b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
