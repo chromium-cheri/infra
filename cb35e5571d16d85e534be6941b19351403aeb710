@@ -275,6 +275,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cee9fea0_2162bb3b",
+        "filename": "3pp/nvidia_rtx_3060_ti_drivers/pull_current_nvidia_drivers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2025-03-04T00:08:26Z",
+      "side": 1,
+      "message": "`urllib.error.HTTPError: HTTP Error 403: rate limit exceeded`\n\nThat seems somewhat unexpected, as we only pull Linux/NVIDIA drivers for the GTX 1660 and RTX 4070 Super. Each one will send two queries (one to get the driver version, another to get the download link), but 4 requests doesn\u0027t seem like it should be enough to hit the rate limit.",
+      "parentUuid": "e05d1bae_24dfbdda",
+      "revId": "cb35e5571d16d85e534be6941b19351403aeb710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62735e7d_8675a329",
         "filename": "3pp/nvidia_rtx_3060_ti_drivers/pull_current_nvidia_drivers_unittest.py",
         "patchSetId": 1
