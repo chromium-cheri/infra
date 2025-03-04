@@ -16,6 +16,24 @@
       "message": "Could this be reliably populated? If this is only used to populate the `hwid_sku`, prefer to not have to add this and directly populate `hwid_sku` than having 2 fields that are occassionally populated.",
       "revId": "50fc4ba3a5823113114a4f3403a2bb680ad69469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6218cdc9_16fb14d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-03-04T03:42:40Z",
+      "side": 1,
+      "message": "As I mentione in another comment(https://chromium-review.googlesource.com/c/chromiumos/config/+/6311790/comment/91d51887_cecb737d/), hwid is much more reliable than hwid_sku.\n\nHow can we directly populate hwid_sku without adding hwid? The reason why we add hwid is because we cannot populate hwid_sku because the upstream cannot dump it in swarming bot dimensions.",
+      "parentUuid": "ce5fb361_2566bd22",
+      "revId": "50fc4ba3a5823113114a4f3403a2bb680ad69469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
