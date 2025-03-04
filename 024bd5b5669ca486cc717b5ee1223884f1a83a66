@@ -16,6 +16,24 @@
       "message": "Better to leave comment explaining why we don\u0027t use d.Seconds() directly?",
       "revId": "024bd5b5669ca486cc717b5ee1223884f1a83a66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eaa5a0d_91cd09bb",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-04T02:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11d2ecb0_a0850821",
+      "revId": "024bd5b5669ca486cc717b5ee1223884f1a83a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
