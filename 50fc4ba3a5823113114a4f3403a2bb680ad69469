@@ -34,6 +34,23 @@
       "parentUuid": "ce5fb361_2566bd22",
       "revId": "50fc4ba3a5823113114a4f3403a2bb680ad69469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b00dc0_388f7973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-03-04T23:07:05Z",
+      "side": 1,
+      "message": "I\u0027m fine if we can reliably populate this. \n\nIf not, then it\u0027s adding maintenance burden (in terms of data quality of the fields we populate reliably) and the more direct path seems to populate the `hwid_sku`. \n\nPrasad, could you weigh in here?",
+      "revId": "50fc4ba3a5823113114a4f3403a2bb680ad69469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
