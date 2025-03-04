@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb09b88_46641c6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-04T01:15:51Z",
+      "side": 1,
+      "message": "The blank lines were inserted because golangci-lint run --fix ./... is somewhat buggy and will sometimes keep blank lines. (It also sometimes fixes stuff incorrectly (just a thing to watch out for))",
+      "revId": "bc554e771546c18a6917a4a542aa1924c7ab9c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

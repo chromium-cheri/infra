@@ -16,6 +16,24 @@
       "message": "why the blank line?",
       "revId": "33823bbb8e318a9eb2f811062f10a7ba3c9bf725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00587a42_eb78b0e2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/swarming_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-04T01:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "061d1f16_756ce0b3",
+      "revId": "33823bbb8e318a9eb2f811062f10a7ba3c9bf725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
