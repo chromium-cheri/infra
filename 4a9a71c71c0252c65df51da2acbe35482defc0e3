@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7368630_784c3863",
+        "filename": "go/src/infra/tools/dirmd/cli/updater/legacy_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-04T00:43:49Z",
+      "side": 1,
+      "message": "it\u0027s looking at the `testdata/root` subdir (of this repo)",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 84
+      },
+      "revId": "4a9a71c71c0252c65df51da2acbe35482defc0e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
