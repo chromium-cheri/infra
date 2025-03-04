@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce5fb361_2566bd22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-03-04T03:37:14Z",
+      "side": 1,
+      "message": "Could this be reliably populated? If this is only used to populate the `hwid_sku`, prefer to not have to add this and directly populate `hwid_sku` than having 2 fields that are occassionally populated.",
+      "revId": "50fc4ba3a5823113114a4f3403a2bb680ad69469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
