@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e66676d_5c8815e3",
+        "filename": "go/src/infra/cros/cmd/ctpv2/executions/build_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-03-04T20:35:14Z",
+      "side": 0,
+      "message": "why getting rid of the setter?\n\nis the plan to plumb through stateKeeper? Julio set this so that instead of plumbing, any cmd can call the common lib func to get the values.",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 41
+      },
+      "revId": "a749b46871c1812fea56b58d291bd51d34557ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
