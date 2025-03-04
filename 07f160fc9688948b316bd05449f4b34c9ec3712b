@@ -64,6 +64,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fa86164_50449d4e",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-03-04T19:14:50Z",
+      "side": 1,
+      "message": "Should this be hwInfoInput.labLoading.allDevices?",
+      "fixSuggestions": [
+        {
+          "fixId": "57bd702a_dd0134b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 956,
+                "startChar": 0,
+                "endLine": 957,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\thwInfoInput.labLoading.allDevices \u003d int(totalBotCount)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "07f160fc9688948b316bd05449f4b34c9ec3712b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86329428_c3eb72ec",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
         "patchSetId": 8
