@@ -51,6 +51,24 @@
       "message": "I\u0027m fine if we can reliably populate this. \n\nIf not, then it\u0027s adding maintenance burden (in terms of data quality of the fields we populate reliably) and the more direct path seems to populate the `hwid_sku`. \n\nPrasad, could you weigh in here?",
       "revId": "50fc4ba3a5823113114a4f3403a2bb680ad69469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a27595_7825544a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-03-04T23:19:15Z",
+      "side": 1,
+      "message": "I think in most of the cases DUT should have the hwid, unless DUT is in very early stages of bring-up process. I am fine with landing this.",
+      "parentUuid": "67b00dc0_388f7973",
+      "revId": "50fc4ba3a5823113114a4f3403a2bb680ad69469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
