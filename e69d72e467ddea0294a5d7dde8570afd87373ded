@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bdaceaf_ad5597bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-03-04T04:52:25Z",
+      "side": 1,
+      "message": "Not tested with fuchsia builders because I can\u0027t create try-job in their shadow bucket. But from python wheel recipe looks like fixed.",
+      "revId": "e69d72e467ddea0294a5d7dde8570afd87373ded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
