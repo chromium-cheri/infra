@@ -420,11 +420,13 @@ func TestAssignHardware(t *testing.T) {
 		req:               vars.SU1,
 		labLoading:        l,
 		numInCurrentShard: 0,
+		labDevices:        2,
 	}
 	flatUUIDLoadingMap[selectedDevice2] = &hwInfo{
 		req:               vars.SU2,
 		labLoading:        l,
 		numInCurrentShard: 0,
+		labDevices:        2,
 	}
 
 	shardedtc := []string{"1"}
@@ -441,7 +443,7 @@ func TestAssignHardware(t *testing.T) {
 
 	assignHardware(solverData, selectedDevice, expandCurrentShard, shardedtc)
 	if flatUUIDLoadingMap[selectedDevice].labLoading.value != 1 {
-		t.Fatalf("Assigning a device did not reduce its lab loading")
+		t.Fatalf("Assigning a device did not reduce its lab loading :%v", flatUUIDLoadingMap[selectedDevice])
 	}
 	if flatUUIDLoadingMap[selectedDevice].numInCurrentShard != 1 {
 		t.Fatalf("Assigning an empty shard 1 test did not increase its num in shard count")
