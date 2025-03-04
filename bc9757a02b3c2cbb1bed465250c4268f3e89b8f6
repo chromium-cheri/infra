@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d73eeb83_12dc2e78",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-04T08:23:54Z",
+      "side": 1,
+      "message": "use b.path.MaybeToWD ?",
+      "revId": "bc9757a02b3c2cbb1bed465250c4268f3e89b8f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
