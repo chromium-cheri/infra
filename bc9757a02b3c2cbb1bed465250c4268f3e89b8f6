@@ -16,6 +16,24 @@
       "message": "use b.path.MaybeToWD ?",
       "revId": "bc9757a02b3c2cbb1bed465250c4268f3e89b8f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f6296a8_8dcdbbfc",
+        "filename": "go/src/infra/build/siso/build/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-04T08:27:13Z",
+      "side": 1,
+      "message": "Ah, nice. done.",
+      "parentUuid": "d73eeb83_12dc2e78",
+      "revId": "bc9757a02b3c2cbb1bed465250c4268f3e89b8f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
