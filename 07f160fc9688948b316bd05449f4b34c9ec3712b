@@ -62,6 +62,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8662dd_858f6b4b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-03-04T19:21:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf902ca1_0d6bbf64",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 13
+      },
+      "revId": "07f160fc9688948b316bd05449f4b34c9ec3712b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fa86164_50449d4e",
@@ -93,6 +117,24 @@
           ]
         }
       ],
+      "revId": "07f160fc9688948b316bd05449f4b34c9ec3712b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef56fdf0_0aa3d76a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-03-04T19:21:54Z",
+      "side": 1,
+      "message": "good catch",
+      "parentUuid": "1fa86164_50449d4e",
       "revId": "07f160fc9688948b316bd05449f4b34c9ec3712b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +186,30 @@
           ]
         }
       ],
+      "revId": "07f160fc9688948b316bd05449f4b34c9ec3712b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "139ce7f9_3afc9c3f",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-03-04T19:21:54Z",
+      "side": 1,
+      "message": "offline discussion:\nTLDR  n is linear here, and never will scale to the point of the runtime perf being worth the cost of readability",
+      "parentUuid": "86329428_c3eb72ec",
+      "range": {
+        "startLine": 1228,
+        "startChar": 1,
+        "endLine": 1250,
+        "endChar": 2
+      },
       "revId": "07f160fc9688948b316bd05449f4b34c9ec3712b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
