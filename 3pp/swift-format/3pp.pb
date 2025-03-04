@@ -2,7 +2,7 @@ create {
   platform_re: "mac-.*"
   source {
     git {
-      repo: "https://github.com/apple/swift-format.git"
+      repo: "https://github.com/swiftlang/swift-format.git"
       tag_pattern: "0.%s00.0"
       tag_filter_re: "0.50500.0"
     }
@@ -15,4 +15,3 @@ create {
 }
 
 upload { pkg_prefix: "tools" }
-
