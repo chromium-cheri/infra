@@ -1,0 +1,116 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf902ca1_0d6bbf64",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-03-04T19:11:55Z",
+      "side": 1,
+      "message": "the comments are helpful\n\nif use of each var is reflected in the var names, it would be more helpful",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "746eecb9_7d81ddfb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 241,
+                "startChar": 0,
+                "endLine": 242,
+                "endChar": 0
+              },
+              "replacement": "\t// freeDevices is the current count of free devices for this\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 244,
+                "endChar": 0
+              },
+              "replacement": "\t// allDevices is the count of total devices, including busy. Used to balance EQC distro once all free devices have been used\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "\t// totalDevices is a *static* count of all devices in the lab. Used for bot params rejection checks.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "07f160fc9688948b316bd05449f4b34c9ec3712b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86329428_c3eb72ec",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-03-04T19:11:55Z",
+      "side": 1,
+      "message": "I think these two loops can be combined but that may reduce readability\n\npointing it out incase runtime can be a concern here",
+      "range": {
+        "startLine": 1228,
+        "startChar": 1,
+        "endLine": 1250,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "61b02d4f_c7c62217",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 475,
+                "startChar": 0,
+                "endLine": 497,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 815,
+                "startChar": 0,
+                "endLine": 817,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "07f160fc9688948b316bd05449f4b34c9ec3712b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
