@@ -8,10 +8,12 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"path/filepath"
 	"time"
 
 	epb "go.chromium.org/infra/build/siso/execute/proto"
 	"go.chromium.org/infra/build/siso/o11y/clog"
+	"go.chromium.org/luci/common/logging"
 )
 
 // IntervalMetric is a time duration, but serialized as seconds in JSON.
@@ -150,7 +152,12 @@ func (m *StepMetric) init(ctx context.Context, b *Builder, step *Step, stepStart
 	m.StepID = step.def.String()
 	m.Rule = step.def.RuleName()
 	m.Action = step.def.ActionName()
-	m.Output = step.def.Outputs(ctx)[0]
+	out, err := filepath.Rel(b.path.Dir, step.def.Outputs(ctx)[0])
+	if err != nil {
+		logging.Warningf(ctx, "fail to get relative path of output. output: %s, workdir:%s", step.def.Outputs(ctx)[0], b.path.Dir)
+		out = step.def.Outputs(ctx)[0]
+	}
+	m.Output = out
 	m.GNTarget = step.def.Binding("gn_target")
 	m.PrevStepID = step.prevStepID
 	m.PrevStepOut = prevStepOut
