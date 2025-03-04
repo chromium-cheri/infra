@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "903a149a_262bd6ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540127
+      },
+      "writtenOn": "2025-03-04T00:57:26Z",
+      "side": 1,
+      "message": "```\n Get-PnpDevice | ?{$_.Class -eq \"Display\"} | FT -AutoSize\n\nStatus Class   FriendlyName               InstanceId                                                   \n------ -----   ------------               ----------                                                   \nOK     Display NVIDIA GeForce RTX 3060 Ti PCI\\VEN_10DE\u0026DEV_2489\u0026SUBSYS_884F1043\u0026REV_A1\\4\u0026C55B2A1\u00260\u00260008\n\n```",
+      "parentUuid": "2d70839c_989298dc",
+      "revId": "cb35e5571d16d85e534be6941b19351403aeb710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0ea100e_bfc54e72",
         "filename": "3pp/nvidia_rtx_3060_ti_drivers/PRESUBMIT.py",
         "patchSetId": 1
