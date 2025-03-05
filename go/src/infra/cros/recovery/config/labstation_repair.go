@@ -400,6 +400,7 @@ func LabstationRepairConfig() *Configuration {
 			ExecName: "cros_wait_for_system",
 			RecoveryActions: []string{
 				"Start system services",
+				"Sleep 1 minute",
 			},
 		},
 		"Start system services": {
