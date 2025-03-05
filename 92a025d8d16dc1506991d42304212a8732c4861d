@@ -16,6 +16,23 @@
       "message": "let\u0027s regenerate before protoc roll",
       "revId": "92a025d8d16dc1506991d42304212a8732c4861d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8da2bd_dd2ce1d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-05T17:08:49Z",
+      "side": 1,
+      "message": "Note this specifically uses old version of protoc to be compatible with GAE py2 (see https://chromium.googlesource.com/infra/infra/+/refs/heads/main/python_pb2/Makefile#23). So it was just stale for some other reason unrelated to \"non-legacy\" protoc roll.",
+      "revId": "92a025d8d16dc1506991d42304212a8732c4861d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
