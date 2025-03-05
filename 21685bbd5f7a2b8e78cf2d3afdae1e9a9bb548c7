@@ -34,6 +34,24 @@
       "parentUuid": "8d37974e_ce61cc26",
       "revId": "21685bbd5f7a2b8e78cf2d3afdae1e9a9bb548c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a96a56_7364fa41",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-05T05:26:29Z",
+      "side": 1,
+      "message": "ah, no need to export this method?\nused in this package?",
+      "parentUuid": "ecd0e9e5_b7b7fe8a",
+      "revId": "21685bbd5f7a2b8e78cf2d3afdae1e9a9bb548c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
