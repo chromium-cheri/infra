@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e64986b_b6cd9ebc",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2025-03-05T23:07:23Z",
+      "side": 1,
+      "message": "nit: place this in a common file or a file level const",
+      "range": {
+        "startLine": 447,
+        "startChar": 31,
+        "endLine": 447,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9b4ae8a3_38242af6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\tlogFileName       \u003d \"log.txt\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 447,
+                "startChar": 0,
+                "endLine": 448,
+                "endChar": 0
+              },
+              "replacement": "\tif strings.HasSuffix(artName, logFileName) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c0e588b8ee55b9970b737a34ca56027897325bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
