@@ -16,6 +16,23 @@
       "message": "https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6290527 need to be merged first",
       "revId": "bd0b0cc1b91b45e3a666663e12228c2f80842504",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7ff11a_eb2d88e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-05T23:49:44Z",
+      "side": 1,
+      "message": "I assume redness is due to the dependency on luci-go CL landing",
+      "revId": "bd0b0cc1b91b45e3a666663e12228c2f80842504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
