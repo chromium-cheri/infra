@@ -16,6 +16,24 @@
       "message": "Hmm, it\u0027s expected to return ErrNoDepsLog? https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/build/siso/subcmd/ninja/e2e_deps_test.go;l\u003d60;drc\u003dd158479cea677154e162ed205706717645e7b437",
       "revId": "16b4de9f634f861a3673742755083f9e3021ef37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa6bb49_c128e7d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-05T07:53:54Z",
+      "side": 1,
+      "message": "This works as intended. The depfile isn\u0027t stored in depslog.\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/build/siso/build/ninjabuild/step_def.go;l\u003d412;drc\u003dd158479cea677154e162ed205706717645e7b437",
+      "parentUuid": "5db09756_964c5349",
+      "revId": "16b4de9f634f861a3673742755083f9e3021ef37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
