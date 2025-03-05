@@ -87,6 +87,24 @@
       "parentUuid": "80a27595_7825544a",
       "revId": "50fc4ba3a5823113114a4f3403a2bb680ad69469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43a380a8_658f17aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-03-05T01:37:57Z",
+      "side": 1,
+      "message": "Thank you both for the confirmation!\n\nI will proceed with this approach and keep an eye on the data once the E2E support fully lands.",
+      "parentUuid": "9f7f1e0b_2be3ee93",
+      "revId": "50fc4ba3a5823113114a4f3403a2bb680ad69469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
