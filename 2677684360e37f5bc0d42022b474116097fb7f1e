@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a2be28_16fac57d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-03-05T23:55:21Z",
+      "side": 1,
+      "message": "This CL itself looks good.\n\nDo we want to use fullname for other files as well?\n\nIn addition, will it be more convenient to include the test case name into the dir path to organize test specific files?\n\n@amirmousavi@google.com Amir, what do you think?",
+      "revId": "2677684360e37f5bc0d42022b474116097fb7f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
