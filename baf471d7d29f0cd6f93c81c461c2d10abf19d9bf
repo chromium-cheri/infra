@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa068b8e_8619f17b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-05T20:38:47Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "baf471d7d29f0cd6f93c81c461c2d10abf19d9bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f63b691_7c896b10",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-05T20:38:47Z",
+      "side": 1,
+      "message": "add comment before \"Sleep 1 minute\" that it is only helps in cases start is flaky",
+      "range": {
+        "startLine": 403,
+        "startChar": 4,
+        "endLine": 403,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "20e3067e_223ceaab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/labstation_repair.go",
+              "range": {
+                "startLine": 403,
+                "startChar": 0,
+                "endLine": 403,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t// Sleep 1 minute to help in cases where starting system services is flaky.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "baf471d7d29f0cd6f93c81c461c2d10abf19d9bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
