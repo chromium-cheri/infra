@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14d52fc4_2f5db5c0",
+        "filename": "go/src/infra/fleetconsole/tools/setup_dev_db_tunnel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-06T14:01:32Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "adc289d0_a237cd2d",
+      "revId": "74e9c600ef6aabf71b1cd3164506fbde1f065e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08edc9af_f4929bfe",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-06T12:27:50Z",
       "side": 1,
       "message": "Missing shebang\n\n\n```suggestion\n#!/usr/bin/env bash\n\n# Copyright 2025 The Chromium Authors\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "74e9c600ef6aabf71b1cd3164506fbde1f065e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4fde4b_2ba13f02",
+        "filename": "go/src/infra/fleetconsole/tools/setup_prod_db_tunnel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-06T14:01:32Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "08edc9af_f4929bfe",
       "range": {
         "startLine": 1,
         "startChar": 17,
