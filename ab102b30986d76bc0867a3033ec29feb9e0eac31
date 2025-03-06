@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4addce_f580cbc8",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-06T14:28:28Z",
+      "side": 1,
+      "message": "swarming",
+      "revId": "ab102b30986d76bc0867a3033ec29feb9e0eac31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b89f7f7_a70a44eb",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-06T14:28:28Z",
+      "side": 1,
+      "message": "have you tried using Credential Forwarding? In general we decided that we don\u0027t want service-to-service authentication, so if we have to go with AsSelf we need to understand the context pretty well",
+      "revId": "ab102b30986d76bc0867a3033ec29feb9e0eac31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
