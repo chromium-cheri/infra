@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6bedb11_01865468",
+        "filename": "go/src/infra/cros/cmd/paris/internal/tasks/local_recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-06T22:27:13Z",
+      "side": 1,
+      "message": "note: without karte metric the logs will be in the local logs and find them in the bucket complicated. having this data in metrics can help to create dashboard and also quick find assosiation with a run.",
+      "parentUuid": "5ee0f3a7_9168080f",
+      "range": {
+        "startLine": 420,
+        "startChar": 1,
+        "endLine": 420,
+        "endChar": 49
+      },
+      "revId": "e77ba8160cacc0afec11b45fa046f437872f261d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "381b9aba_ee2f5cab",
         "filename": "go/src/infra/cros/cmd/paris/internal/tasks/local_recovery.go",
         "patchSetId": 2
