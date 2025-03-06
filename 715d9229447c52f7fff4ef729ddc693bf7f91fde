@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75828279_879dbf1c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-03-06T15:25:04Z",
+      "side": 1,
+      "message": "Do these functions need to be exported outside of the `controller` package?",
+      "revId": "715d9229447c52f7fff4ef729ddc693bf7f91fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c323f243_c584bb4d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/maintenance_config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-03-06T15:25:04Z",
+      "side": 1,
+      "message": "If you\u0027d like, you can probably reduce the code duplication between this file and `bot_config_reader.go` with a bit of functional programming. Feel free to leave that as a TODO.",
+      "revId": "715d9229447c52f7fff4ef729ddc693bf7f91fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ac79730_31098551",
+        "filename": "go/src/infra/unifiedfleet/app/controller/maintenance_config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-03-06T15:25:04Z",
+      "side": 1,
+      "message": "Nit: We usually write `TODO`",
+      "revId": "715d9229447c52f7fff4ef729ddc693bf7f91fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d833abb_bba53284",
+        "filename": "go/src/infra/unifiedfleet/app/controller/maintenance_config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-03-06T15:25:04Z",
+      "side": 1,
+      "message": "`maintenanceConfigs.GetMaintenanceConfig()` to avoid panicking on nil.",
+      "fixSuggestions": [
+        {
+          "fixId": "fb9bcd54_455594e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/maintenance_config_reader.go",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "\tfor _, cfg :\u003d range maintenanceConfigs.GetMaintenanceConfig() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "715d9229447c52f7fff4ef729ddc693bf7f91fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72d894e_fc7a3414",
+        "filename": "go/src/infra/unifiedfleet/app/controller/maintenance_config_reader_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-03-06T15:25:04Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\n\nImport order is not sorted.\nRun `golangci-lint run --fix unifiedfleet/app/controller` to fix this.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "715d9229447c52f7fff4ef729ddc693bf7f91fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
