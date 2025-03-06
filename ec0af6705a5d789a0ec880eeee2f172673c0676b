@@ -94,6 +94,30 @@
       },
       "revId": "ec0af6705a5d789a0ec880eeee2f172673c0676b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cf7db0_d241074d",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-06T06:42:51Z",
+      "side": 1,
+      "message": "Looks much better. Thanks! I\u0027m fine to submit the CLs separately to move forward quickly.",
+      "parentUuid": "515ec0fc_cae72ab7",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 0
+      },
+      "revId": "ec0af6705a5d789a0ec880eeee2f172673c0676b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
