@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "467a40dc_fe94d888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-03-06T23:08:32Z",
+      "side": 1,
+      "message": "LED TEST (log):\nhttp://screen/8JA2N6dYBWXhcnJ\n\nThe above log is showing some logs from test code that I have removed which was placed after the strings contains if statement. This is the main pool and worked as expected. Therefore the inverse (pool in the list) must be true and so we have coverage on an external CTPv2 run.",
+      "revId": "7823b796ddf0c0e57a67a60553fbe5e6a8f55f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
