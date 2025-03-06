@@ -1,0 +1,125 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b1f7ac0_221d7bcb",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-03-06T23:17:29Z",
+      "side": 1,
+      "message": "you don\u0027t need to do this.\n\nJust do if suiteInfo.GetSuiteMetadata().GetExecutionMetadata().GetArgs() !\u003d nil/lencheck etc",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7e3f3b7a_80a17aa5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/infra/cros/cmd/common_lib/constants\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "\tservodId :\u003d dynamic_common.NewTaskIdentifier(constants.ServoNexus).AddDeviceId(dynamic_common.NewPrimaryDeviceIdentifier())\n\ttaskID :\u003d dynamic_common.NewTaskIdentifier(constants.CrosProvision).AddDeviceId(dynamic_common.NewPrimaryDeviceIdentifier())\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\t\tservodId.Id, constants.ServoNexus, updater.ServoPath,\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "\t\ttaskID.Id, constants.CrosProvision, updater.ProvisionPath,\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "\tif getTestType(req) \u003d\u003d constants.KernelTestType {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 189,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tconstants.AndroidBuildPrefix+\"%s/%s/%s-ota-%s.zip\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 202,
+                "endChar": 0
+              },
+              "replacement": "\ttrimmedPath :\u003d strings.TrimPrefix(installPath, constants.AndroidBuildPrefix)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 248,
+                "startChar": 0,
+                "endLine": 270,
+                "endChar": 0
+              },
+              "replacement": "func getTestType(req *api.InternalTestplan) constants.TestType {\n\tconst defaultTestType \u003d constants.OSTestType\n\targs :\u003d req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata().GetArgs()\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 275,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "\t\tcase string(constants.OSTestType):\n\t\t\treturn constants.OSTestType\n\t\tcase string(constants.KernelTestType):\n\t\t\treturn constants.KernelTestType\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b00e7e6740386ca935664010e9ab4693a9f572ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
