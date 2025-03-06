@@ -22,6 +22,30 @@
       },
       "revId": "ac166344dcfe6bebbb3069dfb7b4b1791494fc63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e867c535_c488a9e5",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_deps_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-06T10:38:01Z",
+      "side": 1,
+      "message": "mtime is updated when file is modified",
+      "parentUuid": "58ad020a_39efb3f1",
+      "range": {
+        "startLine": 232,
+        "startChar": 26,
+        "endLine": 232,
+        "endChar": 42
+      },
+      "revId": "ac166344dcfe6bebbb3069dfb7b4b1791494fc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
