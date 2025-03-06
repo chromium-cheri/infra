@@ -220,7 +220,7 @@ func parseConfigs(ctx context.Context, config *ufspb.SecurityInfos) (map[string]
 		for _, host := range pool.Hosts {
 			if strings.Contains(host, "{") {
 				// Parse the Host Range
-				hosts = append(hosts, parseBotIds(host)...)
+				hosts = append(hosts, ParseBotIds(host)...)
 			} else {
 				hosts = append(hosts, host)
 			}
@@ -435,12 +435,12 @@ func isBotOwnershipUpdated(ctx context.Context, botId string, newOwnership *ufsp
 		return true, assetType, err
 	}
 	pm := p.(*ufspb.OwnershipData)
-	if isOwnershipFieldUpdated(pm.GetCustomer(), newOwnership.GetCustomer()) ||
-		isOwnershipFieldUpdated(pm.GetSecurityLevel(), newOwnership.GetSecurityLevel()) ||
-		isOwnershipFieldUpdated(pm.GetPoolName(), newOwnership.GetPoolName()) ||
-		isOwnershipFieldUpdated(pm.GetSwarmingInstance(), newOwnership.GetSwarmingInstance()) ||
-		isOwnershipArrayFieldUpdated(pm.GetPools(), newOwnership.GetPools()) ||
-		isOwnershipArrayFieldUpdated(pm.GetBuilders(), newOwnership.GetBuilders()) {
+	if IsStringFieldUpdated(pm.GetCustomer(), newOwnership.GetCustomer()) ||
+		IsStringFieldUpdated(pm.GetSecurityLevel(), newOwnership.GetSecurityLevel()) ||
+		IsStringFieldUpdated(pm.GetPoolName(), newOwnership.GetPoolName()) ||
+		IsStringFieldUpdated(pm.GetSwarmingInstance(), newOwnership.GetSwarmingInstance()) ||
+		IsArrayFieldUpdated(pm.GetPools(), newOwnership.GetPools()) ||
+		IsArrayFieldUpdated(pm.GetBuilders(), newOwnership.GetBuilders()) {
 		diff := cmp.Diff(pm, newOwnership, protocmp.Transform())
 		logging.Debugf(ctx, "Found ownership diff for bot  %s - %s", botId, diff)
 		return true, assetType, nil
@@ -449,12 +449,12 @@ func isBotOwnershipUpdated(ctx context.Context, botId string, newOwnership *ufsp
 }
 
 // Checks if the Ownership.Builder field was updated, ignoring an empty slice
-func isOwnershipArrayFieldUpdated(oldVal []string, newVal []string) bool {
+func IsArrayFieldUpdated(oldVal []string, newVal []string) bool {
 	if len(newVal) != 0 && len(oldVal) != len(newVal) {
 		return true
 	}
 	for i := range newVal {
-		if isOwnershipFieldUpdated(oldVal[i], newVal[i]) {
+		if IsStringFieldUpdated(oldVal[i], newVal[i]) {
 			return true
 		}
 	}
@@ -462,7 +462,7 @@ func isOwnershipArrayFieldUpdated(oldVal []string, newVal []string) bool {
 }
 
 // Checks if the ownership field was updated, ignoring empty values
-func isOwnershipFieldUpdated(oldVal string, newVal string) bool {
+func IsStringFieldUpdated(oldVal string, newVal string) bool {
 	if (oldVal == "" && newVal != "") || (oldVal != "" && newVal != "" && oldVal != newVal) {
 		return true
 	}
@@ -690,8 +690,8 @@ func GetOwnershipData(ctx context.Context, hostName string) (*ufspb.OwnershipDat
 	return proto.(*ufspb.OwnershipData), err
 }
 
-// parseBotIds parses a range of bot Ids from the input string and returns an array of bot Ids
-func parseBotIds(idExpr string) []string {
+// ParseBotIds parses a range of bot Ids from the input string and returns an array of bot Ids
+func ParseBotIds(idExpr string) []string {
 	prefix := ""
 	suffix := ""
 	botsIds := []string{}

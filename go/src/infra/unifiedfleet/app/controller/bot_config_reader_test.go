@@ -102,7 +102,7 @@ func mockChromeBrowserMachine(id, name string) *ufspb.Machine {
 }
 
 // Dummy MachineLSE
-func mockMachineLSE(id string) *ufspb.MachineLSE {
+func MockMachineLSE(id string) *ufspb.MachineLSE {
 	return &ufspb.MachineLSE{
 		Name: id,
 	}
@@ -310,7 +310,7 @@ func TestImportSecurityConfig(t *testing.T) {
 			ctx = config.Use(ctx, contextConfig)
 			ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
 			assert.Loosely(t, err, should.BeNil)
-			resp, err := inventory.CreateMachineLSE(ctx, mockMachineLSE("testLSE1"))
+			resp, err := inventory.CreateMachineLSE(ctx, MockMachineLSE("testLSE1"))
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, err, should.BeNil)
 
@@ -473,23 +473,23 @@ func TestParseBotIds(t *testing.T) {
 	t.Parallel()
 	ftt.Run("Parse ENC Bot Config", t, func(t *ftt.Test) {
 		t.Run("Parse comma separated and ranges", func(t *ftt.Test) {
-			ids := parseBotIds("mac{9,10..11,12}-483")
+			ids := ParseBotIds("mac{9,10..11,12}-483")
 			assert.Loosely(t, ids, should.Match([]string{"mac9-483", "mac10-483", "mac11-483", "mac12-483"}))
 		})
 		t.Run("Parse multiple ranges", func(t *ftt.Test) {
-			ids := parseBotIds("mac{9,10..11,18..20}-483")
+			ids := ParseBotIds("mac{9,10..11,18..20}-483")
 			assert.Loosely(t, ids, should.Match([]string{"mac9-483", "mac10-483", "mac11-483", "mac18-483", "mac19-483", "mac20-483"}))
 		})
 		t.Run("Parse invalid range - ignores invalid range", func(t *ftt.Test) {
-			ids := parseBotIds("mac{9,10..11,22..20}-483")
+			ids := ParseBotIds("mac{9,10..11,22..20}-483")
 			assert.Loosely(t, ids, should.Match([]string{"mac9-483", "mac10-483", "mac11-483"}))
 		})
 		t.Run("Parse mal formed range - ignores malformed range", func(t *ftt.Test) {
-			ids := parseBotIds("mac{9,10..11,..20}-483")
+			ids := ParseBotIds("mac{9,10..11,..20}-483")
 			assert.Loosely(t, ids, should.Match([]string{"mac9-483", "mac10-483", "mac11-483"}))
 		})
 		t.Run("Parse non digit characters in range - ignores", func(t *ftt.Test) {
-			ids := parseBotIds("mac{9,10,11..a}-483")
+			ids := ParseBotIds("mac{9,10,11..a}-483")
 			assert.Loosely(t, ids, should.Match([]string{"mac9-483", "mac10-483"}))
 		})
 	})
@@ -537,7 +537,7 @@ func TestGetOwnershipData(t *testing.T) {
 		t.Run("happy path - machineLSE", func(t *ftt.Test) {
 			ctx := encTestingContext()
 			ctx = config.Use(ctx, contextConfig)
-			resp, err := inventory.CreateMachineLSE(ctx, mockMachineLSE("testLSE1"))
+			resp, err := inventory.CreateMachineLSE(ctx, MockMachineLSE("testLSE1"))
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, err, should.BeNil)
 
