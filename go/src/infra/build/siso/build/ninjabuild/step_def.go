@@ -25,6 +25,7 @@ import (
 
 	"go.chromium.org/infra/build/siso/build"
 	"go.chromium.org/infra/build/siso/execute"
+	"go.chromium.org/infra/build/siso/hashfs"
 	"go.chromium.org/infra/build/siso/o11y/clog"
 	"go.chromium.org/infra/build/siso/o11y/trace"
 	"go.chromium.org/infra/build/siso/toolsupport/cmdutil"
@@ -389,6 +390,23 @@ func (s *StepDef) DepInputs(ctx context.Context) (func(yield func(string) bool),
 	return s.deps, s.deperr
 }
 
+func DepsLog(ctx context.Context, hashFS *hashfs.HashFS, depsLog *ninjautil.DepsLog, bpath *build.Path, target string) ([]string, time.Time, error) {
+	deps, depsTime, err := depsLog.Get(ctx, target)
+	if err != nil {
+		return nil, time.Time{}, fmt.Errorf("%w: failed to lookup deps log %s: %w", build.ErrMissingDeps, target, err)
+	}
+	if hashFS != nil {
+		fi, err := hashFS.Stat(ctx, bpath.ExecRoot, bpath.MaybeFromWD(ctx, target))
+		if err != nil {
+			return deps, depsTime, fmt.Errorf("%w: missing deps output %s: %w", build.ErrStaleDeps, target, err)
+		}
+		if fi.ModTime().After(depsTime) {
+			return deps, depsTime, fmt.Errorf("%w: output mtime %s: fs=%v depslog=%v", build.ErrStaleDeps, target, fi.ModTime(), depsTime)
+		}
+	}
+	return deps, depsTime, nil
+}
+
 // depInputs returns deps inputs of the step.
 func depInputs(ctx context.Context, s *StepDef) (func(yield func(string) bool), error) {
 	var deps []string
@@ -401,17 +419,9 @@ func depInputs(ctx context.Context, s *StepDef) (func(yield func(string) bool), 
 			return nil, fmt.Errorf("%w: no outputs", build.ErrMissingDeps)
 		}
 		out := outputs[0].Path()
-		var depsTime time.Time
-		deps, depsTime, err = s.globals.depsLog.Get(ctx, out)
+		deps, _, err = DepsLog(ctx, s.globals.hashFS, s.globals.depsLog, s.globals.path, out)
 		if err != nil {
-			return nil, fmt.Errorf("%w: failed to lookup deps log %s: %w", build.ErrMissingDeps, out, err)
-		}
-		fi, err := s.globals.hashFS.Stat(ctx, s.globals.path.ExecRoot, s.globals.path.MaybeFromWD(ctx, out))
-		if err != nil {
-			return nil, fmt.Errorf("%w: missing deps output %s: %w", build.ErrStaleDeps, out, err)
-		}
-		if fi.ModTime().After(depsTime) {
-			return nil, fmt.Errorf("%w: output mtime %s: fs=%v depslog=%v", build.ErrStaleDeps, out, fi.ModTime(), depsTime)
+			return nil, err
 		}
 		if log.V(1) {
 			clog.Infof(ctx, "depslog %s: %d", out, len(deps))
