@@ -344,8 +344,9 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 		return errors.Annotate(err, "getting auth opts").Err()
 	}
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
-	for _, req := range requests {
+	for i, req := range requests {
 		// Check if the deployment is needed.
+		fmt.Println("Handling the request %s", i)
 		deployArgs, ok := deployTasks[req.MachineLSE.GetName()]
 		if !ok {
 			// Deploy Task not required.
@@ -370,7 +371,10 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 				BBBuilderName:    ufsUtil.GetDeployBBBuilderName(req.GetMachineLSE().GetHostname(), deployArgs.deployBuilderHive),
 			}
 
-			utils.ScheduleDeployTask(ctx, deployParams)
+			err := utils.ScheduleDeployTask(ctx, deployParams)
+			if err != nil {
+				fmt.Printf("\nFailed to trigger deployment task: %s", err)
+			}
 			resTable.RecordResult(swarmOp, req.MachineLSE.GetName(), err)
 
 			// Remove the task entry to avoid triggering multiple tasks.
