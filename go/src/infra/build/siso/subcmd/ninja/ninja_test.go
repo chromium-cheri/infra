@@ -50,7 +50,8 @@ func setupFiles(t *testing.T, dir, name string, deletes []string) {
 		return os.WriteFile(filepath.Join(dir, name), buf, info.Mode())
 	})
 	if err != nil {
-		t.Fatal(err)
+		cwd, derr := os.Getwd()
+		t.Fatalf("setupFiles %v: at %s: %v", err, cwd, derr)
 	}
 	for _, name := range deletes {
 		err = os.Remove(filepath.Join(dir, name))
