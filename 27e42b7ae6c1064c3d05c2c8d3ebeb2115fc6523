@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49dd841d_ed568f79",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2025-03-06T00:09:42Z",
+      "side": 1,
+      "message": "Looks like there is a bug with submodule only:\n\nFound recuredep entry luci but it is not found in\n deps itself. Remove it from recurcedeps or add deps entry.\n\nI know it works for infra_superproject, so we are hitting some special case. Mind filing a bug so I can take a look tomorrow or day after?",
+      "revId": "27e42b7ae6c1064c3d05c2c8d3ebeb2115fc6523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
