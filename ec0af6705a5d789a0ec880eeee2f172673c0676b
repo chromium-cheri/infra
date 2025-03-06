@@ -46,6 +46,30 @@
       },
       "revId": "ec0af6705a5d789a0ec880eeee2f172673c0676b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b16086_b8301cb6",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-06T06:15:30Z",
+      "side": 1,
+      "message": "I think the logic should be synced otherwise this issue may happen again?",
+      "parentUuid": "6e4d84b7_206b73d9",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 0
+      },
+      "revId": "ec0af6705a5d789a0ec880eeee2f172673c0676b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
