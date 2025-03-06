@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c662a0_14f23041",
+        "filename": "go/src/infra/cros/cmd/paris/internal/tasks/local_recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-03-06T21:51:47Z",
+      "side": 1,
+      "message": "Really no preference here. I just thought it is nice to have the same log contents in the local and remote. So I chose to upload the logs right before closing the logger.",
+      "parentUuid": "75f03f8d_b552d347",
+      "revId": "e77ba8160cacc0afec11b45fa046f437872f261d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8b8cc88_754659d3",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-06T17:42:29Z",
       "side": 1,
       "message": "no need steps as paris does not show them on UI.  maybe add metricts instead of them?",
+      "range": {
+        "startLine": 420,
+        "startChar": 1,
+        "endLine": 420,
+        "endChar": 49
+      },
+      "revId": "e77ba8160cacc0afec11b45fa046f437872f261d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee0f3a7_9168080f",
+        "filename": "go/src/infra/cros/cmd/paris/internal/tasks/local_recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-03-06T21:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8b8cc88_754659d3",
       "range": {
         "startLine": 420,
         "startChar": 1,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c5893f_732ead7d",
+        "filename": "go/src/infra/cros/cmd/paris/internal/tasks/local_recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-03-06T21:51:47Z",
+      "side": 1,
+      "message": "This will be looked at in b/401301368",
+      "parentUuid": "381b9aba_ee2f5cab",
+      "range": {
+        "startLine": 473,
+        "startChar": 1,
+        "endLine": 473,
+        "endChar": 12
+      },
+      "revId": "e77ba8160cacc0afec11b45fa046f437872f261d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "751fc160_63da71ca",
@@ -77,6 +143,24 @@
       "writtenOn": "2025-03-06T17:42:29Z",
       "side": 1,
       "message": "can we avoid copy this function here?",
+      "revId": "e77ba8160cacc0afec11b45fa046f437872f261d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d63595b_fcc5b706",
+        "filename": "go/src/infra/cros/cmd/paris/internal/tasks/local_recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-03-06T21:51:47Z",
+      "side": 1,
+      "message": "Synced offline. It is not as simple as it looks. we will look at this in b/401301368",
+      "parentUuid": "751fc160_63da71ca",
       "revId": "e77ba8160cacc0afec11b45fa046f437872f261d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
