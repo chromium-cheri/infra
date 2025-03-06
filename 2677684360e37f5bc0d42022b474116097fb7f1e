@@ -16,6 +16,51 @@
       "message": "This CL itself looks good.\n\nDo we want to use fullname for other files as well?\n\nIn addition, will it be more convenient to include the test case name into the dir path to organize test specific files?\n\n@amirmousavi@google.com Amir, what do you think?",
       "revId": "2677684360e37f5bc0d42022b474116097fb7f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2915f0d_309b1881",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-03-06T05:50:16Z",
+      "side": 1,
+      "message": "Is this standard for Android? i.e. does the plugin do something similar?",
+      "fixSuggestions": [
+        {
+          "fixId": "f05cc378_a246a38d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 456,
+                "startChar": 0,
+                "endLine": 461,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2677684360e37f5bc0d42022b474116097fb7f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
