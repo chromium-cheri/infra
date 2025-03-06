@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e4034c_5d2d0cc1",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-06T05:07:51Z",
+      "side": 1,
+      "message": "Is it possible to share the logic with `siso query deps`? It looks they have a silently different condition. \n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/build/siso/subcmd/query/deps.go;l\u003d180;drc\u003d77104adf0ee196b5f99a04ae2b963a216ed955b3",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 0
+      },
+      "revId": "ec0af6705a5d789a0ec880eeee2f172673c0676b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
