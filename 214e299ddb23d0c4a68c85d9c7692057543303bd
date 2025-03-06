@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f30f361_6abc6ca8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-06T08:26:14Z",
+      "side": 1,
+      "message": "This LGTM. But left an optional comment.",
+      "revId": "214e299ddb23d0c4a68c85d9c7692057543303bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4ea1c1_4eecc88c",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-06T08:26:14Z",
+      "side": 1,
+      "message": "Probaly, it\u0027s possible to containt these as a struct and pass the state around.\nIt can already have the state. e.g. Stale, Valid, Unknown.\n\n```\nconst (\n\t// DepsLogStateUnknown means the state is unknown becuase hashfs isn\u0027t given.\n\tDepsLogStateUnknown DepsLogState \u003d iota\n\t// DepsLogStateValid means deps log is valid.\n\tDepsLogStateValid\n\t// DepsLogStateStale means deps log is stale.\n\tDepsLogStateStale\n)\n\n// DepsLog contains deps log information.\ntype DepsLog struct {\n\t// Deps is a list of deps inputs.\n\tDeps []string\n\t// DepsTime is a mtime of deps log.\n\tDepsTime time.Time\n\t// State is a state of deps log.\n\tState DepsLogState\n}\n```",
+      "range": {
+        "startLine": 397,
+        "startChar": 120,
+        "endLine": 397,
+        "endChar": 146
+      },
+      "revId": "214e299ddb23d0c4a68c85d9c7692057543303bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
