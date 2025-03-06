@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d872d8da_4f58f507",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-03-06T18:23:33Z",
+      "side": 1,
+      "message": "no. ok, uppercase is only for exporting outside packages.. thanks",
+      "parentUuid": "75828279_879dbf1c",
+      "revId": "715d9229447c52f7fff4ef729ddc693bf7f91fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c323f243_c584bb4d",
         "filename": "go/src/infra/unifiedfleet/app/controller/maintenance_config_reader.go",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-06T15:25:04Z",
       "side": 1,
       "message": "If you\u0027d like, you can probably reduce the code duplication between this file and `bot_config_reader.go` with a bit of functional programming. Feel free to leave that as a TODO.",
+      "revId": "715d9229447c52f7fff4ef729ddc693bf7f91fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b059f2_99986f4b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/maintenance_config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-03-06T18:23:33Z",
+      "side": 1,
+      "message": "That\u0027s the plan, yes",
+      "parentUuid": "c323f243_c584bb4d",
       "revId": "715d9229447c52f7fff4ef729ddc693bf7f91fde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2025-03-06T15:25:04Z",
       "side": 1,
       "message": "Nit: We usually write `TODO`",
+      "revId": "715d9229447c52f7fff4ef729ddc693bf7f91fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d5453e_44634545",
+        "filename": "go/src/infra/unifiedfleet/app/controller/maintenance_config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-03-06T18:23:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8ac79730_31098551",
       "revId": "715d9229447c52f7fff4ef729ddc693bf7f91fde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9f6a7e_febeec22",
+        "filename": "go/src/infra/unifiedfleet/app/controller/maintenance_config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-03-06T18:23:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d833abb_bba53284",
+      "revId": "715d9229447c52f7fff4ef729ddc693bf7f91fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a72d894e_fc7a3414",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-03-06T15:25:04Z",
       "side": 1,
       "message": "Please fix this WARNING reported by golangci-lint: \n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\n\nImport order is not sorted.\nRun `golangci-lint run --fix unifiedfleet/app/controller` to fix this.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "715d9229447c52f7fff4ef729ddc693bf7f91fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a84921_f25431f2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/maintenance_config_reader_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-03-06T18:23:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a72d894e_fc7a3414",
       "range": {
         "startLine": 12,
         "startChar": 0,
