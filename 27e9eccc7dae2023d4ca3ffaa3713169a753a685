@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac32c1c6_228f822e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-06T19:49:16Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "27e9eccc7dae2023d4ca3ffaa3713169a753a685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f7c6a9_76e08056",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-06T19:49:16Z",
+      "side": 1,
+      "message": "so we can ovveride `BuilderName`, `BuilderBucket`, `BuilderProject` let add project also in case we need in in future.",
+      "fixSuggestions": [
+        {
+          "fixId": "1af9ebb4_0ca3f042",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "    // The builder project specifies the project to use to run swarming task.\n    string builder_project \u003d 7;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "27e9eccc7dae2023d4ca3ffaa3713169a753a685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
