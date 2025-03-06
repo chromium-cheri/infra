@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3dd3907d_7126a734",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2025-03-06T16:41:55Z",
+      "side": 1,
+      "message": "The directories are actually based on the work unit hierarchy, and it seems the most granual one is at the test_runner level (i.e. a tradefed run) so everything will pile up under there?\n\n@srinivashegde@google.com would it be possible to organize the workunits to also show the module it is executing? e.g. see this mobile harness run:\n\nhttps://screenshot.googleplex.com/7946UV6fj3DUuGj\n\nhttps://android-build.corp.google.com/test_investigate/invocation/I19500010297715366/?itab\u003dartifacts",
+      "parentUuid": "79a2be28_16fac57d",
+      "revId": "2677684360e37f5bc0d42022b474116097fb7f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2915f0d_309b1881",
         "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
         "patchSetId": 3
