@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c18477_f1157c26",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/get_device_dimensions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-06T13:34:33Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d9af381a_906d939e",
+      "revId": "9d0a0f5057f932e526f3a83a0fe0eed4d43e6334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffea8442_f7168501",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-03-06T12:13:41Z",
       "side": 1,
       "message": "nit: we have \u0027utils/errors\u0027. you can also put this error there just for the consistency?",
+      "revId": "9d0a0f5057f932e526f3a83a0fe0eed4d43e6334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38a43ef_c34a79b6",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/list.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-06T13:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffea8442_f7168501",
       "revId": "9d0a0f5057f932e526f3a83a0fe0eed4d43e6334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
