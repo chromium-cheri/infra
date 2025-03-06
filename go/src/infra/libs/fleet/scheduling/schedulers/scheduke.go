@@ -95,6 +95,8 @@ func (s *schedukeAPI) ScheduleTask(ctx context.Context, req *api.ScheduleTaskReq
 		return nil, errors.Annotate(err, "scheduling task via Scheduke: scheduling execution request on Scheduke").Err()
 	}
 	taskID, ok := resp.GetIds()[common.SchedukeTaskKey]
+	fmt.Println("Scheduke task ID: ", taskID)
+	return nil, errors.Reason("Fail to schedule scheduke task: %s", taskID).Err()
 	if !ok {
 		return nil, errors.Reason("scheduling task via Scheduke: response %v from Scheduke did not include an ID for the requested %s build", resp, builderName).Err()
 	}
