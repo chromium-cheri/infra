@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f03f8d_b552d347",
+        "filename": "go/src/infra/cros/cmd/paris/internal/tasks/local_recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-06T17:42:29Z",
+      "side": 1,
+      "message": "nits: i do not think we need try to print to the logs which we already uploaded. so we can upload logs after we closed logger.",
+      "revId": "e77ba8160cacc0afec11b45fa046f437872f261d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b8cc88_754659d3",
+        "filename": "go/src/infra/cros/cmd/paris/internal/tasks/local_recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-06T17:42:29Z",
+      "side": 1,
+      "message": "no need steps as paris does not show them on UI.  maybe add metricts instead of them?",
+      "range": {
+        "startLine": 420,
+        "startChar": 1,
+        "endLine": 420,
+        "endChar": 49
+      },
+      "revId": "e77ba8160cacc0afec11b45fa046f437872f261d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381b9aba_ee2f5cab",
+        "filename": "go/src/infra/cros/cmd/paris/internal/tasks/local_recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-06T17:42:29Z",
+      "side": 1,
+      "message": "if we create metrics then we can add observation with link and collect it in dashboard. let converst step to metrics in this case. also please store start time and end time to understand duration of the uploading-logs",
+      "range": {
+        "startLine": 473,
+        "startChar": 1,
+        "endLine": 473,
+        "endChar": 12
+      },
+      "revId": "e77ba8160cacc0afec11b45fa046f437872f261d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751fc160_63da71ca",
+        "filename": "go/src/infra/cros/cmd/paris/internal/tasks/local_recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-06T17:42:29Z",
+      "side": 1,
+      "message": "can we avoid copy this function here?",
+      "revId": "e77ba8160cacc0afec11b45fa046f437872f261d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
