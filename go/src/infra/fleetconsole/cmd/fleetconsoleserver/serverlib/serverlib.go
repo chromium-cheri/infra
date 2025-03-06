@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/infra/fleetconsole/cmd/fleetconsoleserver/flags"
 	"go.chromium.org/infra/fleetconsole/internal/consoleserver"
 	"go.chromium.org/infra/fleetconsole/internal/devicemanagerclient"
+	"go.chromium.org/infra/fleetconsole/internal/swarmingclient"
 	"go.chromium.org/infra/fleetconsole/internal/ufsclient"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 )
@@ -58,6 +59,7 @@ var ACLMap rpcacl.Map = map[string]string{
 	"/fleetconsole.FleetConsole/PingBigQuery":         "fleet-console-access",
 	"/fleetconsole.FleetConsole/PingDeviceManager":    "fleet-console-access",
 	"/fleetconsole.FleetConsole/PingUfs":              "fleet-console-access",
+	"/fleetconsole.FleetConsole/PingSwarming":         "fleet-console-access",
 	"/fleetconsole.FleetConsole/RepopulateCache":      "fleet-console-access",
 	"/discovery.Discovery/Describe":                   rpcacl.All,
 	"/grpc.health.v1.Health/Watch":                    rpcacl.All,
@@ -74,6 +76,7 @@ func ServerMain(srv *server.Server) error {
 	consoleserver.InstallServices(consoleFrontend, srv)
 	consoleserver.SetDeviceManagerClient(consoleFrontend, GetDeviceManagerClient)
 	consoleserver.SetUFSClient(consoleFrontend, GetUfsClient)
+	consoleserver.SetSwarmingClient(consoleFrontend, GetSwarmingClient)
 	consoleserver.MustSetDBConnection(srv.Context, consoleFrontend)
 
 	cron.RegisterHandler("ping-db", func(ctx context.Context) error {
@@ -184,6 +187,48 @@ func GetUfsClient(ctx context.Context, cloudProject string) (ufsclient.Client, e
 
 	logging.Infof(ctx, "Initializing ufs client with address: %s:%d", ufsAddr, ufsPort)
 	return ufsClient, nil
+}
+
+func GetSwarmingClient(ctx context.Context, cloudProject string) (swarmingclient.Client, error) {
+	swarmingPort := swarmingclient.SwarmingPort
+	swarmingAddr := swarmingclient.SwarmingDevURL
+	if isProdEnvironment(cloudProject) {
+		swarmingAddr = swarmingclient.SwarmingProdURL
+	}
+
+	if *flags.UseLocalSwarming {
+		logging.Infof(ctx, "using local Swarming")
+		swarmingAddr = "localhost"
+		swarmingPort = 8800
+	}
+
+	if *flags.SwarmingAddr != "" {
+		res := strings.Split(*flags.SwarmingAddr, ":")
+		swarmingAddr = res[0]
+		port, err := strconv.Atoi(res[1])
+		if err != nil {
+			return nil, errors.Annotate(err, "parsing ufs port from flag").Err()
+		}
+
+		swarmingPort = port
+	}
+
+	// This stanza is copied from the fleet cost service.
+	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
+	if err != nil {
+		return nil, errors.Annotate(err, "setting up Swarming client").Err()
+	}
+	httpClient := &http.Client{
+		Transport: t,
+	}
+
+	swarmingClient, err := swarmingclient.NewClient(ctx, httpClient, swarmingAddr, swarmingPort)
+	if err != nil {
+		return nil, errors.Annotate(err, "configuring Swarming client").Err()
+	}
+
+	logging.Infof(ctx, "Initialized Swarming client at: %s:%d", swarmingAddr, swarmingPort)
+	return swarmingClient, nil
 }
 
 func isProdEnvironment(cloudProject string) bool {

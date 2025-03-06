@@ -16,6 +16,7 @@ import (
 	"go.chromium.org/infra/fleetconsole/cmd/fleetconsoleserver/flags"
 	"go.chromium.org/infra/fleetconsole/internal/database"
 	"go.chromium.org/infra/fleetconsole/internal/devicemanagerclient"
+	"go.chromium.org/infra/fleetconsole/internal/swarmingclient"
 	"go.chromium.org/infra/fleetconsole/internal/ufsclient"
 )
 
@@ -31,6 +32,7 @@ type FleetConsoleFrontend struct {
 	cloudProject        string
 	deviceManagerClient func(context.Context, string) (*devicemanagerclient.Client, error)
 	ufsClient           func(context.Context, string) (ufsclient.Client, error)
+	swarmingClient      func(context.Context, string) (swarmingclient.Client, error)
 	// dbConnectionSource is a diagnostic field set to the source of the secret.
 	dbConnectionSource string
 	dbConnection       *sql.DB
@@ -49,6 +51,11 @@ func SetDeviceManagerClient(consoleFrontend *FleetConsoleFrontend, deviceManager
 // SetUFSClient sets the UFS client.
 func SetUFSClient(consoleFrontend *FleetConsoleFrontend, ufsClient func(context.Context, string) (ufsclient.Client, error)) {
 	consoleFrontend.ufsClient = ufsClient
+}
+
+// SetSwarmingClient sets the Swarming client.
+func SetSwarmingClient(consoleFrontend *FleetConsoleFrontend, swarmingClient func(context.Context, string) (swarmingclient.Client, error)) {
+	consoleFrontend.swarmingClient = swarmingClient
 }
 
 // SetCloudProject sets the cloud project

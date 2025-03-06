@@ -24,6 +24,9 @@ service FleetConsole {
   // PingUfs attempts to contact UFS through Fleet Console. Useful for debugging.
   rpc PingUfs(PingUfsRequest) returns (PingUfsResponse);
 
+  // PingSwarming attempts to contact Swarming through Fleet Console. Useful for debugging.
+  rpc PingSwarming(PingSwarmingRequest) returns (PingSwarmingResponse);
+
   // ListDevices managed by Device Manager.
   rpc ListDevices(ListDevicesRequest) returns (ListDevicesResponse) {};
 
@@ -78,6 +81,14 @@ message PingUfsRequest {
 
 // PingUfsResponse intentionally contains nothing.
 message PingUfsResponse {
+}
+
+// PingSwarmingRequest intentionally contains nothing.
+message PingSwarmingRequest {
+}
+
+// PingSwarmingResponse intentionally contains nothing.
+message PingSwarmingResponse {
 }
 
 message Device {
