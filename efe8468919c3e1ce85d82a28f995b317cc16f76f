@@ -22,6 +22,30 @@
       },
       "revId": "efe8468919c3e1ce85d82a28f995b317cc16f76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9fa6b6a_42c59534",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-06T13:28:15Z",
+      "side": 1,
+      "message": "Friendly ping. @gregorynisbet@google.com",
+      "parentUuid": "7cbe99d8_b4b6df48",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 13
+      },
+      "revId": "efe8468919c3e1ce85d82a28f995b317cc16f76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
