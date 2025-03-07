@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "addf0676_38cc0bd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-07T21:18:04Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this is for? The supported way to use these repos is to use gclient get infra.git (possibly via infra_superproject)",
+      "revId": "e4631712fe9d2c98ba5178f36f183febd69abdb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
