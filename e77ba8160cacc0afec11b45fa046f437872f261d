@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce026f1_f3886ec1",
+        "filename": "go/src/infra/cros/cmd/paris/internal/tasks/local_recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-03-07T00:00:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e6bedb11_01865468",
+      "range": {
+        "startLine": 420,
+        "startChar": 1,
+        "endLine": 420,
+        "endChar": 49
+      },
+      "revId": "e77ba8160cacc0afec11b45fa046f437872f261d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "381b9aba_ee2f5cab",
