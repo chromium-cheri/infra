@@ -84,8 +84,8 @@ type ScheduleTasksCmd struct {
 
 // ExtractDependencies extracts all the command dependencies from state keeper.
 func (cmd *ScheduleTasksCmd) ExtractDependencies(
-	ctx context.Context,
-	ski interfaces.StateKeeperInterface) error {
+		ctx context.Context,
+		ski interfaces.StateKeeperInterface) error {
 
 	var err error
 	switch sk := ski.(type) {
@@ -105,8 +105,8 @@ func (cmd *ScheduleTasksCmd) ExtractDependencies(
 
 // UpdateStateKeeper updates the state keeper with info from the cmd.
 func (cmd *ScheduleTasksCmd) UpdateStateKeeper(
-	ctx context.Context,
-	ski interfaces.StateKeeperInterface) error {
+		ctx context.Context,
+		ski interfaces.StateKeeperInterface) error {
 
 	var err error
 	switch sk := ski.(type) {
@@ -122,8 +122,8 @@ func (cmd *ScheduleTasksCmd) UpdateStateKeeper(
 }
 
 func (cmd *ScheduleTasksCmd) extractDepsFromFilterStateKeeper(
-	ctx context.Context,
-	sk *data.FilterStateKeeper) error {
+		ctx context.Context,
+		sk *data.FilterStateKeeper) error {
 
 	if sk.MiddledOutResp == nil {
 		return fmt.Errorf("cmd %q missing dependency: MiddleOutResponse", cmd.GetCommandType())
