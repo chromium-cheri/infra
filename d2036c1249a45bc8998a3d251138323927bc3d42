@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f8c5b98_9e962451",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-03-07T13:49:58Z",
+      "side": 1,
+      "message": "Why do you use our bucket in generall use case?",
+      "range": {
+        "startLine": 302,
+        "startChar": 31,
+        "endLine": 302,
+        "endChar": 61
+      },
+      "revId": "d2036c1249a45bc8998a3d251138323927bc3d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
