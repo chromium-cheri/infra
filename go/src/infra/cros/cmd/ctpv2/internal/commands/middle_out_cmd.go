@@ -667,7 +667,7 @@ func findMatches(ctx context.Context, oneOfHws *api.SchedulingUnitOptions, allFl
 	EqClassList := []*helper{}
 	for _, child := range oneOfHws.SchedulingUnits {
 
-		childHash := hashForSchedulingUnit(child)
+		childHash := hashForSchedulingUnit(child, ctx)
 
 		h := &helper{
 			hashV:          childHash,
@@ -872,7 +872,7 @@ func getHarness(t string) string {
 	return v[0]
 }
 
-func getDeviceHash(value *hwInfo) uint64 {
+func getDeviceHash(value *hwInfo, ctx context.Context) uint64 {
 	hash := uint64(0)
 	// TODO remove this if block (keep the else) once hwRequirements has been fully removed.
 	if len(value.oldReq.GetHwDefinition()) > 0 {
@@ -881,7 +881,7 @@ func getDeviceHash(value *hwInfo) uint64 {
 		// 0 index is safe as this is coming from the flatHWUUIDMap; which garuntees the list to be flat.
 		// We have to use the `HwOnly` hashfor; as we should consider a variant as the same underlying hardware.
 		// Eg; Brya and brya-kernelnext, are the same underlying DUT.
-		hash = hashForSchedulingUnitHwOnly(value.req.GetSchedulingUnits()[0])
+		hash = hashForSchedulingUnitHwOnly(value.req.GetSchedulingUnits()[0], ctx)
 
 	}
 	return hash
@@ -898,12 +898,15 @@ func populateLabAvalability(ctx context.Context, solverData *middleOutData) {
 
 		// This is to ensure when we have to physically identical devices; but which have different software/
 		// runtime adjustable instructions, we properly view them as "1" physical device come labLoading time.
-		hash := getDeviceHash(value)
+		hash := hashWithDeps(value.req.GetSchedulingUnits()[0], ctx)
 
 		// We do this check to see if a specific hash has already been discovered. In this case, we'd
 		// want to point them both to the same pointer such that when one of the EQC's pulls a device
 		// its properly removed from all.
 
+		f := CreateDims(ctx, value, solverData.cfg.pool, true)
+		logging.Infof(ctx, "checking for dims in :%s", f)
+		logging.Infof(ctx, "Hash2 :%s", hash)
 		_, exists := hwFound[hash]
 		if exists {
 			value.labLoading = hwFound[hash]
@@ -1160,8 +1163,8 @@ func flattenList(ctx context.Context, allHw []*api.SchedulingUnitOptions) map[ui
 
 			newHwInfo := &hwInfo{
 				req:           flattened,
-				hwValue:       hashForSchedulingUnit(innerHW),
-				matchingValue: hashForSchedulingUnit(innerHW),
+				hwValue:       hashForSchedulingUnit(innerHW, ctx),
+				matchingValue: hashForSchedulingUnit(innerHW, ctx),
 				publishKeys:   hw.GetPublishKeys(),
 			}
 
@@ -1320,20 +1323,39 @@ func addHWtoFlatHWUUIDMap(ctx context.Context, flatHWUUIDMap map[uint64]*hwInfo,
 }
 
 type hashHelper struct {
-	S *labapi.Dut
-	V string
+	S    *labapi.Dut
+	V    string
+	Deps []string
 }
 
-func hashForSchedulingUnit(unit *api.SchedulingUnit) uint64 {
-	return hashSchedulingUnit(unit, false)
+func hashWithDeps(unit *api.SchedulingUnit, ctx context.Context) uint64 {
+	h := hashHelper{S: unit.GetPrimaryTarget().GetSwarmingDef().GetDutInfo(),
+		Deps: unit.GetPrimaryTarget().GetSwarmingDef().GetSwarmingLabels()}
+
+	hasher := []hashHelper{h}
+	for _, secondary := range unit.GetCompanionTargets() {
+
+		if secondary.GetSwarmingDef().GetDutInfo() != nil {
+			sh := hashHelper{S: secondary.GetSwarmingDef().GetDutInfo()}
+
+			hasher = append(hasher, sh)
+		}
+	}
+	logging.Infof(ctx, "GOING TO HASH1: %s", hasher)
+	hash, _ := hashstructure.Hash(hasher, hashstructure.FormatV2, nil)
+	return hash
+}
+
+func hashForSchedulingUnit(unit *api.SchedulingUnit, ctx context.Context) uint64 {
+	return hashSchedulingUnit(unit, false, ctx)
 }
 
 // This only looks at the actual DUTinfo, thus it ignores variant.
-func hashForSchedulingUnitHwOnly(unit *api.SchedulingUnit) uint64 {
-	return hashSchedulingUnit(unit, true)
+func hashForSchedulingUnitHwOnly(unit *api.SchedulingUnit, ctx context.Context) uint64 {
+	return hashSchedulingUnit(unit, true, ctx)
 }
 
-func hashSchedulingUnit(unit *api.SchedulingUnit, hwOnly bool) uint64 {
+func hashSchedulingUnit(unit *api.SchedulingUnit, hwOnly bool, ctx context.Context) uint64 {
 	h := hashHelper{S: unit.GetPrimaryTarget().GetSwarmingDef().GetDutInfo()}
 	if !hwOnly {
 		h.V = unit.GetPrimaryTarget().GetSwarmingDef().GetVariant()
@@ -1350,6 +1372,7 @@ func hashSchedulingUnit(unit *api.SchedulingUnit, hwOnly bool) uint64 {
 			hasher = append(hasher, sh)
 		}
 	}
+	logging.Infof(ctx, "GOING TO HASH: %s", hasher)
 	hash, _ := hashstructure.Hash(hasher, hashstructure.FormatV2, nil)
 	return hash
 }
