@@ -10966,6 +10966,18 @@ wheel: <
 
 ## **setuptools**
 
+### 34.0.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/setuptools-py2_py3"
+  version: "version:34.0.0"
+>
+```
+
+
+* *universal*
+
 ### 34.3.2
 
 ```protobuf
