@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8cb1957_16bd6696",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-03-07T22:18:46Z",
+      "side": 1,
+      "message": "TF does this in streaming manner and knows where to put the artifacts, but we do this at the end of the run and is a bit difficult to know the hierarchy. I have FR to look into this.",
+      "parentUuid": "3dd3907d_7126a734",
+      "revId": "2677684360e37f5bc0d42022b474116097fb7f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2915f0d_309b1881",
@@ -77,6 +95,24 @@
           ]
         }
       ],
+      "revId": "2677684360e37f5bc0d42022b474116097fb7f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be30687d_a4077f56",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-03-07T22:18:46Z",
+      "side": 1,
+      "message": "This depends on how we name our files. All our files are called log.txt and hence the confusion. TF does not and also append a random string at the end (http://screen/5c4A4678yZfwk5c). So, this is less of an issue for android.",
+      "parentUuid": "b2915f0d_309b1881",
       "revId": "2677684360e37f5bc0d42022b474116097fb7f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
