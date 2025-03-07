@@ -39,6 +39,30 @@
       },
       "revId": "214e299ddb23d0c4a68c85d9c7692057543303bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4a8051_555d527b",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-07T02:38:03Z",
+      "side": 1,
+      "message": "hmm, changed just share CheckDepsLogState.\n\nRetriaving deps info seems subtle difference between ninja vs query deps, so \nmay not be good to share.\ni.e. query deps is more simpler initialization, and lookup by name, not by node/edge, try deps log only (when state is not available) or before checking deps/depfile in edge.",
+      "parentUuid": "3f4ea1c1_4eecc88c",
+      "range": {
+        "startLine": 397,
+        "startChar": 120,
+        "endLine": 397,
+        "endChar": 146
+      },
+      "revId": "214e299ddb23d0c4a68c85d9c7692057543303bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
