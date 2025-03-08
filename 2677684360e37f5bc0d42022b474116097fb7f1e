@@ -115,6 +115,24 @@
       "parentUuid": "b2915f0d_309b1881",
       "revId": "2677684360e37f5bc0d42022b474116097fb7f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ece9967_7c0ac6b9",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-03-08T00:07:52Z",
+      "side": 1,
+      "message": "I see. I\u0027m leaning to make it uniform with Android if possible. e.g. similar to the VM results in the screen above. But if that\u0027s not possible, then this is still a bit more informative than before.",
+      "parentUuid": "be30687d_a4077f56",
+      "revId": "2677684360e37f5bc0d42022b474116097fb7f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
