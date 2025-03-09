@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b222cd94_9c58c435",
+        "filename": "go/src/infra/cmd/shivas/utils/deploy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-03-09T07:57:39Z",
+      "side": 1,
+      "message": "yes, fallback to use buildbucket",
+      "parentUuid": "01ff859f_e88ad43e",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "b3a5333070293d1edae20b9f6a69daaad8ba3a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eafb47fd_fa8de807",
@@ -113,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4f8837_57c33502",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-03-09T07:57:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eafb47fd_fa8de807",
+      "range": {
+        "startLine": 152,
+        "startChar": 74,
+        "endLine": 152,
+        "endChar": 75
+      },
+      "revId": "b3a5333070293d1edae20b9f6a69daaad8ba3a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26d05f6d_08044341",
@@ -150,6 +198,30 @@
           ]
         }
       ],
+      "revId": "b3a5333070293d1edae20b9f6a69daaad8ba3a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e8760b_bef27a3b",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-03-09T07:57:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26d05f6d_08044341",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 48
+      },
       "revId": "b3a5333070293d1edae20b9f6a69daaad8ba3a1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
