@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01ff859f_e88ad43e",
+        "filename": "go/src/infra/cmd/shivas/utils/deploy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-03-09T07:48:06Z",
+      "side": 1,
+      "message": "What happens when `SchedulingClient` is `nil`? is it fall backs to default(swarming?)",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0228764c_64057694",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/utils/deploy.go",
+              "range": {
+                "startLine": 12,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/utils/deploy.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/utils/deploy.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/utils/deploy.go",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\tadminServicePath :\u003d params.Env.AdminServicePath\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b3a5333070293d1edae20b9f6a69daaad8ba3a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eafb47fd_fa8de807",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-03-09T07:48:06Z",
+      "side": 1,
+      "message": "No need addtional space here.",
+      "range": {
+        "startLine": 152,
+        "startChar": 74,
+        "endLine": 152,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "773a1a5d_80dab570",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/skylab/buildbucket/bb.go",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tfmt.Println(\"Successfully triggered task via scheduling client, taskID:\", t.GetId())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b3a5333070293d1edae20b9f6a69daaad8ba3a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d05f6d_08044341",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-03-09T07:48:06Z",
+      "side": 1,
+      "message": "Would be good to add some documentation of example build names for both true and false case?",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "843acfb8_aa3c861f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "// IfUseScheduke checks whether the builder name is eligible to use scheduke to schedule.\n//\n// For example,\n// - \"labpack_builder\" -\u003e true\n// - \"labpack_builder-latest\" -\u003e true\n// - \"labpack_builder-dev\" -\u003e false\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b3a5333070293d1edae20b9f6a69daaad8ba3a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
