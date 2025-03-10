@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "261e273b_a6e11231",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-03-10T20:20:23Z",
+      "side": 1,
+      "message": "is this possible to be its own method for readability? (and maybe a few mehtods @ that)",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 4
+      },
+      "revId": "04f7932a7826d4780fb75c84d6e781198e468718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db07187f_2fe16be3",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-03-10T20:20:23Z",
+      "side": 1,
+      "message": "comment these back out",
+      "range": {
+        "startLine": 1619,
+        "startChar": 0,
+        "endLine": 1654,
+        "endChar": 1
+      },
+      "revId": "04f7932a7826d4780fb75c84d6e781198e468718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
