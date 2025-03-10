@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "432e9546_1ad29927",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-10T07:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f639d94c_137545af",
+      "range": {
+        "startLine": 128,
+        "startChar": 18,
+        "endLine": 128,
+        "endChar": 21
+      },
+      "revId": "86c290d0b454f76653d255adc1dc82c72d5e51d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a3a9c0e_cdbf0711",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-10T07:51:03Z",
       "side": 1,
       "message": "Btw, is there a more general approach than the specific check for \".framework/Headers\"?",
+      "range": {
+        "startLine": 130,
+        "startChar": 19,
+        "endLine": 130,
+        "endChar": 62
+      },
+      "revId": "86c290d0b454f76653d255adc1dc82c72d5e51d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20cbbde_ce204b41",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-10T07:57:48Z",
+      "side": 1,
+      "message": "maybe, no?",
+      "parentUuid": "2a3a9c0e_cdbf0711",
       "range": {
         "startLine": 130,
         "startChar": 19,
