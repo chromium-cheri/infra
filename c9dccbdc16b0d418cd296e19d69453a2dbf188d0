@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12994eaf_3929cd35",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-03-10T22:29:44Z",
+      "side": 1,
+      "message": "typo please fix",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "830847cc_ed9261d6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "\texpectedMessages :\u003d []string{\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "\tfor _, msg :\u003d range expectedMessages {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9dccbdc16b0d418cd296e19d69453a2dbf188d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8628d6f0_7f0db8fe",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-03-10T22:29:44Z",
+      "side": 1,
+      "message": "Why is matching expexted message returning erros?  Shouldn\u0027t it be unexpected message or unwanted message?",
+      "range": {
+        "startLine": 153,
+        "startChar": 21,
+        "endLine": 153,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bc4d5668_77a49314",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "\tunwantedMessages :\u003d []string{\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "\tfor _, msg :\u003d range unwantedMessages {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9dccbdc16b0d418cd296e19d69453a2dbf188d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
