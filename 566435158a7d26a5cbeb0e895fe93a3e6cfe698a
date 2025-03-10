@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e5b101_e40a4a73",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-10T07:45:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a77c8066_2e16a879",
+      "range": {
+        "startLine": 232,
+        "startChar": 43,
+        "endLine": 232,
+        "endChar": 51
+      },
+      "revId": "566435158a7d26a5cbeb0e895fe93a3e6cfe698a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c9b6e6a_984f1bc5",
@@ -93,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "709a2815_4a4d582a",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-10T07:45:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c9b6e6a_984f1bc5",
+      "range": {
+        "startLine": 292,
+        "startChar": 33,
+        "endLine": 292,
+        "endChar": 51
+      },
+      "revId": "566435158a7d26a5cbeb0e895fe93a3e6cfe698a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c2a87e7_f37dd5e0",
@@ -106,6 +154,24 @@
       "writtenOn": "2025-03-10T07:37:59Z",
       "side": 1,
       "message": "Why does this test pass with the typos above?",
+      "revId": "566435158a7d26a5cbeb0e895fe93a3e6cfe698a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f438cf8_e0cc9b74",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-10T07:45:02Z",
+      "side": 1,
+      "message": "oh, wrong condition?",
+      "parentUuid": "8c2a87e7_f37dd5e0",
       "revId": "566435158a7d26a5cbeb0e895fe93a3e6cfe698a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
