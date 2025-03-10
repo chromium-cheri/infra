@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "216585d0_f7a11894",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-03-10T23:52:44Z",
+      "side": 1,
+      "message": "Targeting machine_type is a little funky from our pov since we use the \"builderfull\" concept in chromium. But infra doesn\u0027t really have that precedent AIUI. So lgtm",
+      "revId": "3539e912f6d07eba2cc75e304e073e9845558808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
