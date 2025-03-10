@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c45077_dd02de69",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-10T08:23:11Z",
+      "side": 1,
+      "message": "Can you also explain why it\u0027s fine to bypass the checkDir() logic for framework headers?",
+      "fixSuggestions": [
+        {
+          "fixId": "7bcacf0f_81917cb5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/scandeps/fsview.go",
+              "range": {
+                "startLine": 236,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "\t\t// framework headers are symlinks to the framework bundle.\n\t\t// so we don\u0027t need to check the directory existence.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "137179e6b8e12f2aa0928d9ed16f740dfc868098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b61f10_62eafa91",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-10T08:23:11Z",
+      "side": 1,
+      "message": "Does it make sense to do this around line 236-238?",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 36
+      },
+      "revId": "137179e6b8e12f2aa0928d9ed16f740dfc868098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
