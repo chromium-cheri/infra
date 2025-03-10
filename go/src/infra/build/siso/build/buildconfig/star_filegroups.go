@@ -9,9 +9,12 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"runtime"
 	"strings"
+	"sync"
 
 	"go.starlark.net/starlark"
+	"golang.org/x/sync/errgroup"
 
 	"go.chromium.org/infra/build/siso/build"
 	"go.chromium.org/infra/build/siso/hashfs"
@@ -110,26 +113,34 @@ func parseFilegroupUpdater(ctx context.Context, key string, v starlark.Value) (f
 // Otherwise, gets the file list by the filegroup operation. e.g. glob.
 func (cfg *Config) UpdateFilegroups(ctx context.Context, hashFS *hashfs.HashFS, buildPath *build.Path, filegroups Filegroups) (Filegroups, error) {
 	fsys := hashFS.FileSystem(ctx, buildPath.ExecRoot)
+	var mu sync.Mutex
 	fg := Filegroups{
 		ETags:      make(map[string]string),
 		Filegroups: make(map[string][]string),
 	}
+	var eg errgroup.Group
+	eg.SetLimit(runtime.NumCPU())
 	for k, g := range cfg.filegroups {
-		clog.Infof(ctx, "filegroup %s", k)
-		v := filegroup{
-			etag:  filegroups.ETags[k],
-			files: filegroups.Filegroups[k],
-		}
-		v, err := g.Update(ctx, fsys, v)
-		if errors.Is(err, fs.ErrNotExist) {
-			// ignore the filegroup. b/283203079
-			continue
-		}
-		if err != nil {
-			return Filegroups{}, err
-		}
-		fg.ETags[k] = v.etag
-		fg.Filegroups[k] = v.files
+		eg.Go(func() error {
+			clog.Infof(ctx, "filegroup %s", k)
+			v := filegroup{
+				etag:  filegroups.ETags[k],
+				files: filegroups.Filegroups[k],
+			}
+			v, err := g.Update(ctx, fsys, v)
+			if errors.Is(err, fs.ErrNotExist) {
+				// ignore the filegroup. b/283203079
+				return nil
+			}
+			if err != nil {
+				return err
+			}
+			mu.Lock()
+			defer mu.Unlock()
+			fg.ETags[k] = v.etag
+			fg.Filegroups[k] = v.files
+			return nil
+		})
 	}
-	return fg, nil
+	return fg, eg.Wait()
 }
