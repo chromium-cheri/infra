@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b87de5_fac60a06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-03-10T07:46:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure this will help enough - we would probably have to parallelize the actual stat and lgetxattr syscalls that are happening as part of updating the filegroups. When I checked Siso\u0027s strace while it was in this slow phase, it was doing them serially, spending 99% of its time just sleeping to wait until it completes, then doing the next one.",
+      "revId": "980987a77cd871b22384ebf888e42006a9ddf375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "def6398b_87975693",
