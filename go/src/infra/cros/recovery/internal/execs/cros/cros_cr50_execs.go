@@ -138,8 +138,30 @@ func reflashCr50FwExec(ctx context.Context, info *execs.ExecInfo) (rErr error) {
 	return nil
 }
 
+func isFwWriteProtectionEnabled(ctx context.Context, info *execs.ExecInfo) error {
+	ha := info.NewHostAccess(info.GetDut().Name)
+	res, err := ha.Run(ctx, info.GetExecTimeout(), "gsctool -aw")
+	if err != nil {
+		return errors.Annotate(err, "if FW WP enabled").Err()
+	}
+	out := res.GetStdout()
+	log.Debugf(ctx, "FW WP output from gsctool: \n%s", res.GetStdout())
+	expecetdMessages := []string{
+		"Flash WP: forced disabled",
+		"at boot: forced disabled",
+	}
+	for _, msg := range expecetdMessages {
+		if strings.Contains(out, msg) {
+			return errors.Reason("if FW WP enabled: fwmp is disabling write protection").Err()
+		}
+	}
+	log.Infof(ctx, "FW WP is not disabled!")
+	return nil
+}
+
 func init() {
 	execs.Register("cros_update_cr50_label", updateCr50LabelExec)
 	execs.Register("cros_update_cr50_key_id_label", updateCr50KeyIdLabelExec)
 	execs.Register("cros_reflash_cr50_fw", reflashCr50FwExec)
+	execs.Register("cros_is_fw_wp_enabled", isFwWriteProtectionEnabled)
 }

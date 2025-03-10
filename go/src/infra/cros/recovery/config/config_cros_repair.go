@@ -98,6 +98,7 @@ func crosRepairActions() map[string]*Action {
 				"Verify tpm_fwver is updated correctly",
 				"Verify tpm_kernver is updated correctly",
 				"Verify present of gsctool",
+				"FWMP is force to enable WP",
 				"Audit battery",
 				"Audit storage (SMART only)",
 				"Audit wifi",
@@ -1562,9 +1563,6 @@ func crosRepairActions() map[string]*Action {
 				"Is a Chromebook",
 				"DUT has Cr50 phase label",
 			},
-			Dependencies: []string{
-				"Read OS version",
-			},
 			ExecName: "cros_run_shell_command",
 			ExecExtraArgs: []string{
 				"gsctool -a -f",
@@ -1575,6 +1573,29 @@ func crosRepairActions() map[string]*Action {
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Install OS in DEV mode by USB-drive",
 			},
+			AllowFailAfterRecovery: true,
+		},
+		"Is gsctool preent": {
+			Docs: []string{
+				"Condition to check  the present of gsctool on the DUT.",
+			},
+			ExecName: "cros_run_shell_command",
+			ExecExtraArgs: []string{
+				"gsctool -a -f",
+			},
+		},
+		"FWMP is force to enable WP": {
+			Docs: []string{
+				"If fwmp shows up in the gsctool -aw output, ",
+				"then the fwmp is forcing wp enable. You should report that.",
+			},
+			Conditions: []string{
+				//TODO(b:231609148: Flex device don't have security chip and gsctool.
+				"Is a Chromebook",
+				"DUT has Cr50 phase label",
+				"Is gsctool preent",
+			},
+			ExecName:               "cros_is_fw_wp_enabled",
 			AllowFailAfterRecovery: true,
 		},
 		"Audit battery": {
