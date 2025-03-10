@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77c8066_2e16a879",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-10T07:37:59Z",
+      "side": 1,
+      "message": "typo? Headers",
+      "range": {
+        "startLine": 232,
+        "startChar": 43,
+        "endLine": 232,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "62186d7b_667aeb2a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/scandeps/fsview.go",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "\tif !strings.Contains(incpath, \".framework/Headers/\") {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "566435158a7d26a5cbeb0e895fe93a3e6cfe698a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c9b6e6a_984f1bc5",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-10T07:37:59Z",
+      "side": 1,
+      "message": "typo? Headers",
+      "range": {
+        "startLine": 292,
+        "startChar": 33,
+        "endLine": 292,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "14d37dbd_fe953a2b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/scandeps/fsview.go",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "\tif !strings.Contains(incpath, \".framework/Headers/\") {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/scandeps/fsview.go",
+              "range": {
+                "startLine": 292,
+                "startChar": 0,
+                "endLine": 293,
+                "endChar": 0
+              },
+              "replacement": "\tif !strings.Contains(incpath, \".framework/Headers/\") {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "566435158a7d26a5cbeb0e895fe93a3e6cfe698a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c2a87e7_f37dd5e0",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-10T07:37:59Z",
+      "side": 1,
+      "message": "Why does this test pass with the typos above?",
+      "revId": "566435158a7d26a5cbeb0e895fe93a3e6cfe698a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
