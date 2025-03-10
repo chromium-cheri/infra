@@ -945,6 +945,7 @@ func crosRepairActions() map[string]*Action {
 				"Device not in MP Signed AP FW pool",
 			},
 			Dependencies: []string{
+				"FWMP is force WP enable",
 				"Ensure firmware is in good state",
 				"RO Firmware version matches the recovery-version",
 				"Verify servo keyboard firmware",
@@ -953,6 +954,23 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName:      "sample_pass",
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"FWMP is force WP enable": {
+			Docs: []string{
+				"If fwmp shows up in the gsctool -aw output, ",
+				"then the fwmp is forcing wp enable. You should report that.",
+			},
+			Conditions: []string{
+				//TODO(b:231609148: Flex device don't have security chip and gsctool.
+				"Is a Chromebook",
+				"DUT has Cr50 phase label",
+				"Is gsctool preent",
+			},
+			ExecName: "cros_is_fwmp_force_wp_enabled",
+			RecoveryActions: []string{
+				"Cleanup the enrollment state and wait for boot",
+			},
+			AllowFailAfterRecovery: true,
 		},
 		"Ensure firmware is in good state": {
 			Docs: []string{
@@ -1562,9 +1580,6 @@ func crosRepairActions() map[string]*Action {
 				"Is a Chromebook",
 				"DUT has Cr50 phase label",
 			},
-			Dependencies: []string{
-				"Read OS version",
-			},
 			ExecName: "cros_run_shell_command",
 			ExecExtraArgs: []string{
 				"gsctool -a -f",
@@ -1576,6 +1591,15 @@ func crosRepairActions() map[string]*Action {
 				"Install OS in DEV mode by USB-drive",
 			},
 			AllowFailAfterRecovery: true,
+		},
+		"Is gsctool preent": {
+			Docs: []string{
+				"Condition to check  the present of gsctool on the DUT.",
+			},
+			ExecName: "cros_run_shell_command",
+			ExecExtraArgs: []string{
+				"gsctool -a -f",
+			},
 		},
 		"Audit battery": {
 			Docs: []string{
