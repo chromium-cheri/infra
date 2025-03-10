@@ -22,6 +22,30 @@
       },
       "revId": "980987a77cd871b22384ebf888e42006a9ddf375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f602928_2628782d",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star_filegroups.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-10T07:40:29Z",
+      "side": 1,
+      "message": "g - filegroupUpdater per loop / goroutine\nv - filegroup local, per loop\nctx, fsys - concurrent safe\n\nso concurrent safe?",
+      "parentUuid": "def6398b_87975693",
+      "range": {
+        "startLine": 130,
+        "startChar": 13,
+        "endLine": 130,
+        "endChar": 21
+      },
+      "revId": "980987a77cd871b22384ebf888e42006a9ddf375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
