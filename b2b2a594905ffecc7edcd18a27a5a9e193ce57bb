@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e13aff1_ba729cb2",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-03-11T20:14:28Z",
+      "side": 1,
+      "message": "Normally this is not advised. This messes up anyone currently using the proto. We should not change the order of the proto elements. So instead of `expected_eta \u003d 4`, you would make it `expected_eta \u003d 8`.\n\nIs the proto currently in use? If yes, let\u0027s make `expected_eta \u003d 8`.",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bd2752ec_18041304",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 239,
+                "endChar": 0
+              },
+              "replacement": "  // The config end date of the resource request.\n  DateOnly config_end_date \u003d 4;\n\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+              "range": {
+                "startLine": 240,
+                "startChar": 0,
+                "endLine": 241,
+                "endChar": 0
+              },
+              "replacement": "  DateOnly expected_eta \u003d 5;\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 244,
+                "endChar": 0
+              },
+              "replacement": "  DateOnly procurement_end_date \u003d 6;\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+              "range": {
+                "startLine": 246,
+                "startChar": 0,
+                "endLine": 247,
+                "endChar": 0
+              },
+              "replacement": "  DateOnly build_end_date \u003d 7;\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+              "range": {
+                "startLine": 249,
+                "startChar": 0,
+                "endLine": 253,
+                "endChar": 0
+              },
+              "replacement": "  DateOnly qa_end_date \u003d 8;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b2b2a594905ffecc7edcd18a27a5a9e193ce57bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
