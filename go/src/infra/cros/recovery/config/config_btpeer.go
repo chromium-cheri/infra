@@ -16,6 +16,7 @@ func btpeerRepairPlan() *Plan {
 			"Set state: BROKEN",
 			"Device is pingable",
 			"Device is SSHable",
+			"Restart networking service on btpeer",
 			"Fetch btpeer image release config from GCS",
 			"OS image is up to date",
 			"Chameleond version is up to date",
@@ -434,6 +435,13 @@ func btpeerRepairPlan() *Plan {
 					"allow_legacy_image:false",
 				},
 				RunControl: RunControl_ALWAYS_RUN,
+			},
+			"Restart networking service on btpeer": {
+				Docs: []string{
+					"Restart networking service on btpeer to prevent fails while downloading image and configs from GCS",
+				},
+				ExecName: "btpeer_restart_networking_service",
+				RunControl: RunControl_RUN_ONCE,
 			},
 		},
 	}
