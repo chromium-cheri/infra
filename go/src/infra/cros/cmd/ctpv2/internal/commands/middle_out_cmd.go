@@ -339,6 +339,8 @@ func middleOut(ctx context.Context, resp *api.InternalTestplan, cfg distroCfg) (
 	solverData.cfg = cfg
 	for _, tc := range resp.GetTestCases() {
 		tcUUID := getName(tc)
+		logging.Infof(ctx, fmt.Sprintf("For TC: %s UUID is %s", tc, tcUUID))
+
 		// Drop all of the HW fluff in the TC for memory sakes.
 		tcForMap := &api.CTPTestCase{
 			Name:     tc.GetName(),
@@ -463,9 +465,11 @@ func greedyDistro(ctx context.Context, solverData *middleOutData) map[uint64][][
 			if len(shardedtc) > 0 {
 				harness = getHarness(shardedtc[0])
 			}
-			logging.Infof(ctx, "looking for dut")
+			logging.Infof(ctx, fmt.Sprintf("Looking for Tcs: %s", shardedtc))
+
 			selectedDevice, expandCurrentShard := getDevices(solverData, len(shardedtc), hwHash, harness)
 			logging.Infof(ctx, "Selected: %s Expand : %s", selectedDevice, expandCurrentShard)
+			logging.Infof(ctx, "selected expanded: ", solverData.hwUUIDMap[selectedDevice])
 			assignHardware(solverData, selectedDevice, expandCurrentShard, shardedtc)
 
 		}
@@ -1240,14 +1244,35 @@ func bestChoice(solverData *middleOutData, devices []uint64) (selectedDevice uin
 	// This will be a self-balancing function as if CTPs build a queue on the more deployed devices
 	// the less deployed devices will start to free up, then other CTPs will grab them in the upper loop.
 
-	maxAvalibleFound = 0
+	// Reset the selectedDevice.
+	selectedDevice = uint64(0)
+	maxAvalibleFound = math.MinInt32
+	for _, device := range devices {
+		if solverData.flatHWUUIDMap[device].labLoading.totalDevicesUnAssigned > maxAvalibleFound {
+			// Skip devices which do not actually exist.
+			if solverData.flatHWUUIDMap[device].labLoading.staticBotCount == 0 {
+				continue
+			}
+			maxAvalibleFound = solverData.flatHWUUIDMap[device].labLoading.totalDevicesUnAssigned
+			selectedDevice = device
+		}
+	}
+
+	// If a device was found, then return it.
+	if selectedDevice != uint64(0) {
+		return selectedDevice
+
+	}
+
+	// Finally, if we have no free devices, and no busy but real devices, we will select
+	// the device that was requested; and thus will reject the task.
+	maxAvalibleFound = math.MinInt32
 	for _, device := range devices {
 		if solverData.flatHWUUIDMap[device].labLoading.totalDevicesUnAssigned > maxAvalibleFound {
 			maxAvalibleFound = solverData.flatHWUUIDMap[device].labLoading.totalDevicesUnAssigned
 			selectedDevice = device
 		}
 	}
-
 	return selectedDevice
 }
 
