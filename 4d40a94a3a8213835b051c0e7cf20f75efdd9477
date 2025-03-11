@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577a60bf_89a0f503",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-03-11T04:16:38Z",
+      "side": 1,
+      "message": "It seems this doesn\u0027t update firmware with factory mode? Same for `\"Update firmware with factory mode by servo (without DUT access)`",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "69367784_852c4e96",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Update firmware by servo (need DUT accesss)\",\n\t\t\t\t\"Update firmware by host\",\n\t\t\t\t\"Update firmware by servo (without DUT access)\",\n\t\t\t\t\"Update firmware from host OS\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Update firmware by servo (need DUT accesss)\": {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+              "range": {
+                "startLine": 164,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Update firmware by servo (without DUT access)\": {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 189,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Update firmware by host\": {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Update firmware from host OS\": {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4d40a94a3a8213835b051c0e7cf20f75efdd9477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93cad819_7cb7bbf7",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3610,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-03-11T04:16:38Z",
+      "side": 1,
+      "message": "The action name is a bit weird and seems not correct grammarly.\n\nIf you intend to phrase this as a question, probably `does recovery-version not have firmware image path`?\n\nOr we can say something like `pass only when missing firmware image path in recovery-version` make it more straightforward",
+      "range": {
+        "startLine": 3610,
+        "startChar": 3,
+        "endLine": 3610,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5ed488fe_fad797e9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 3610,
+                "startChar": 0,
+                "endLine": 3611,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Recovery-version does not have firmware image path\": {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 3838,
+                "startChar": 0,
+                "endLine": 3839,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Recovery-version does not have firmware image path\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4d40a94a3a8213835b051c0e7cf20f75efdd9477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
