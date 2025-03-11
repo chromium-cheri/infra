@@ -16,6 +16,29 @@
       "message": "I\u0027m not familiar with this code. Perhaps someone from this [OWNERS](http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/recovery/OWNERS) file would be a better reviewer.",
       "revId": "8ba0b84612b4914f2772edb953f12ba577dfe4e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d13be3_5f20630d",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-11T21:33:16Z",
+      "side": 1,
+      "message": "i think the action need to be run only based on condition or repeate after some times. for example if we have 2 repair with diff of 3 minutes -do we still want to restart?",
+      "range": {
+        "startLine": 439,
+        "startChar": 3,
+        "endLine": 439,
+        "endChar": 41
+      },
+      "revId": "8ba0b84612b4914f2772edb953f12ba577dfe4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
