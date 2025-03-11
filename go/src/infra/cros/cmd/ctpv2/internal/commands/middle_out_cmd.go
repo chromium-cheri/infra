@@ -339,6 +339,8 @@ func middleOut(ctx context.Context, resp *api.InternalTestplan, cfg distroCfg) (
 	solverData.cfg = cfg
 	for _, tc := range resp.GetTestCases() {
 		tcUUID := getName(tc)
+		logging.Infof(ctx, fmt.Sprintf("For TC: %s UUID is %s", tc, tcUUID))
+
 		// Drop all of the HW fluff in the TC for memory sakes.
 		tcForMap := &api.CTPTestCase{
 			Name:     tc.GetName(),
@@ -396,6 +398,16 @@ func middleOut(ctx context.Context, resp *api.InternalTestplan, cfg distroCfg) (
 	}
 
 	return createTrRequests(greedyDistro(ctx, solverData), solverData)
+}
+
+func pp(ctx context.Context, msg string, obj any) {
+	jsonBytes, err := json.MarshalIndent(obj, "", "  ")
+	if err != nil {
+		logging.Infof(ctx, "%s: %q", fmt.Sprintf("Marshalling %q failed:", msg), err.Error())
+		return
+	}
+
+	logging.Infof(ctx, "%s: %q", msg, string(jsonBytes))
 }
 
 // createTrRequests translates a final {hw:[[shard], [shard]]} map into a flat list of TrRequests.
@@ -463,9 +475,11 @@ func greedyDistro(ctx context.Context, solverData *middleOutData) map[uint64][][
 			if len(shardedtc) > 0 {
 				harness = getHarness(shardedtc[0])
 			}
-			logging.Infof(ctx, "looking for dut")
+			logging.Infof(ctx, fmt.Sprintf("Looking for Tcs: %s", shardedtc))
+
 			selectedDevice, expandCurrentShard := getDevices(solverData, len(shardedtc), hwHash, harness)
 			logging.Infof(ctx, "Selected: %s Expand : %s", selectedDevice, expandCurrentShard)
+			logging.Infof(ctx, "selected expanded: ", solverData.hwUUIDMap[selectedDevice])
 			assignHardware(solverData, selectedDevice, expandCurrentShard, shardedtc)
 
 		}
@@ -1239,15 +1253,29 @@ func bestChoice(solverData *middleOutData, devices []uint64) (selectedDevice uin
 	// Otherwise, lets just get the one with the most in the Lab.
 	// This will be a self-balancing function as if CTPs build a queue on the more deployed devices
 	// the less deployed devices will start to free up, then other CTPs will grab them in the upper loop.
+	selectedDevice = uint64(0)
+	maxAvalibleFound = math.MinInt32
+	for _, device := range devices {
+		if solverData.flatHWUUIDMap[device].labLoading.totalDevicesUnAssigned > maxAvalibleFound {
+			if solverData.flatHWUUIDMap[device].labLoading.staticBotCount == 0 {
+				continue
+			}
+			maxAvalibleFound = solverData.flatHWUUIDMap[device].labLoading.totalDevicesUnAssigned
+			selectedDevice = device
+		}
+	}
 
-	maxAvalibleFound = 0
+	if selectedDevice != uint64(0) {
+		return selectedDevice
+
+	}
+	maxAvalibleFound = math.MinInt32
 	for _, device := range devices {
 		if solverData.flatHWUUIDMap[device].labLoading.totalDevicesUnAssigned > maxAvalibleFound {
 			maxAvalibleFound = solverData.flatHWUUIDMap[device].labLoading.totalDevicesUnAssigned
 			selectedDevice = device
 		}
 	}
-
 	return selectedDevice
 }
 
