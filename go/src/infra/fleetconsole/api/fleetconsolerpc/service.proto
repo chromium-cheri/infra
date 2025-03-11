@@ -236,15 +236,18 @@ message ResourceRequest {
   // The details of the resource request.
   string resource_details = 3;
 
+  // Expected ETA for the resource request.
+  DateOnly expected_eta = 4;
+
   // The procurement end date of the resource request.
-  DateOnly procurement_end_date = 4;
+  DateOnly procurement_end_date = 5;
 
   // The build end date of the resource request.
-  DateOnly build_end_date = 5;
+  DateOnly build_end_date = 6;
 
   // The QA end date of the resource request.
-  DateOnly qa_end_date = 6;
+  DateOnly qa_end_date = 7;
 
   // The config end date of the resource request.
-  DateOnly config_end_date = 7;
+  DateOnly config_end_date = 8;
 }
