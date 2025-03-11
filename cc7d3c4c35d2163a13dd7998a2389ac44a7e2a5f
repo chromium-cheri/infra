@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9134b2ee_c719aa82",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_resource_requests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-03-11T17:54:08Z",
+      "side": 1,
+      "message": "Can we remove the fleet_console prefix from the table and call it resource_delivery",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "933f4e9c_7e7ae558",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/list_resource_requests.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "\tResourceRequestTableName \u003d \"resource_delivery\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc7d3c4c35d2163a13dd7998a2389ac44a7e2a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56843499_dc5707f6",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_resource_requests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-03-11T17:54:08Z",
+      "side": 1,
+      "message": "The TPMs changed the naming of these fileds again from `end_date` to `delivery_date`, for example `build_target_delivery_date` instead of `build_target_end_date`. We don\u0027t need to change the naming of the columns but we might have to change the display name of the column in the UI. I will leave the decision to you.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d096c692_98506b14",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/list_resource_requests.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\tProcurementDateColumn    \u003d \"material_sourcing_target_delivery_date\"\n\tBuildEndDateColumn       \u003d \"build_target_delivery_date\"\n\tQAEndDateColumn          \u003d \"qa_target_delivery_date\"\n\tConfigEndDateColumn      \u003d \"config_target_delivery_date\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc7d3c4c35d2163a13dd7998a2389ac44a7e2a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
