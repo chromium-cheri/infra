@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35394eca_393034ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-03-11T06:43:34Z",
+      "side": 1,
+      "message": "BTW protobuf-cpp is used by nsjail - although we pinned a different version for them because of https://github.com/google/nsjail/issues/225\n\nAnyway they may eventually update their dependencies so I will keep it for now since I already fixed it.",
+      "revId": "cd7db01c787517e5441cf00f9a39e96b7bd08f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
