@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24bd7daf_6d0522f3",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-03-11T22:25:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12c11c27_a5eb9433",
+      "range": {
+        "startLine": 423,
+        "startChar": 5,
+        "endLine": 423,
+        "endChar": 33
+      },
+      "revId": "db551804f22af24160578e87e97091621c6a3538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f3a2ac4_49ee49c8",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-11T20:38:44Z",
       "side": 1,
       "message": "nit, make it a method `extract3DPublbishKeys` (if practical)",
+      "range": {
+        "startLine": 433,
+        "startChar": 2,
+        "endLine": 446,
+        "endChar": 4
+      },
+      "revId": "db551804f22af24160578e87e97091621c6a3538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23b83e6_d7326ec8",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-03-11T22:25:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f3a2ac4_49ee49c8",
       "range": {
         "startLine": 433,
         "startChar": 2,
