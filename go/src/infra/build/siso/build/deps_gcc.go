@@ -56,7 +56,7 @@ func (gcc depsGCC) fixCmdInputs(ctx context.Context, b *Builder, cmd *execute.Cm
 	for i := range params.Sysroots {
 		params.Sysroots[i] = b.path.MaybeFromWD(ctx, params.Sysroots[i])
 	}
-	var inputs []string
+	inputs := cmd.Inputs
 	// include files detected by command line. i.e. sanitaizer ignore lists.
 	// These would not be in depsfile, different from Sources.
 	inputs = append(inputs, params.Files...)
