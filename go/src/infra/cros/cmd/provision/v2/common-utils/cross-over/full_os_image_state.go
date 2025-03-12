@@ -118,6 +118,10 @@ func (s FullOSImageState) Execute(ctx context.Context, log *log.Logger) (*anypb.
 
 	installCommand := ""
 	targetImgPath := s.params.TargetImagePath.GetPath()
+
+	if err := resetTPM(client, log); err != nil {
+		log.Println("TPM reset failed: ", err)
+	}
 	if strings.Contains(targetImgPath, androidBuild) {
 		fwBuildPath := ""
 		if partnerGCSBucket := s.params.PartnerMetadata.GetPartnerGcsBucket(); partnerGCSBucket != "" {
@@ -215,6 +219,21 @@ func installCommandWithRetry(client *ssh.Client, installCommand string, log *log
 		log.Println("Got error " + networkErrMsg + " while running install command. Will Retry...")
 	}
 	return fmt.Errorf("Failed to run installCommand")
+}
+
+func resetTPM(client *ssh.Client, log *log.Logger) error {
+	command := "crossystem clear_tpm_owner_request=1"
+	log.Println("Start reset TPM by ", command)
+	session, err := client.NewSession()
+	if err != nil {
+		return fmt.Errorf("failed to create session: %s", err)
+	}
+	output, err := session.CombinedOutput(command)
+	if err != nil {
+		return fmt.Errorf("failed to reset TPM: %s", err)
+	}
+	log.Println("TPM reset output:" + string(output))
+	return nil
 }
 
 // sshFailWait return nil, if the device cannot be sshed within 40 seconds.
