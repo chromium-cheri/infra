@@ -22,6 +22,30 @@
       },
       "revId": "2a30be3dbb2b72a50059939d99375d6e942e1d09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b449323d_05a3a08e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-12T21:27:10Z",
+      "side": 1,
+      "message": "yes, but that is different interface inplementation, so i wouud need to implement a new one. i try to avoid it as even the code is not formated properly.",
+      "parentUuid": "00085ec5_a8c2528e",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "2a30be3dbb2b72a50059939d99375d6e942e1d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
