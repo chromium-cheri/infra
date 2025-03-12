@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3624387_d1cc11ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-12T08:11:26Z",
+      "side": 1,
+      "message": "\u003e doesn\u0027t it add unnecessary inputs to the action?\n\u003e \n\nWe can remove such inputs if there is such inputs.\n\n\u003e and can we make sure action\u0027s inputs as biuld step\u0027s direct inputs?\n\u003e IIRC, I saw somethings such dependencies via *.inputdeps.\n\nYes. See ninja file in the bug.",
+      "parentUuid": "03bd3741_bcf01899",
+      "revId": "beba44b196349621acea10319b97080c73d13a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "040c2b2b_64e7ce8a",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "beba44b196349621acea10319b97080c73d13a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e07b779_9eebc848",
+        "filename": "go/src/infra/build/siso/build/deps_gcc_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-12T08:11:26Z",
+      "side": 1,
+      "message": "Ah, I see. I changed the path of this file.",
+      "parentUuid": "040c2b2b_64e7ce8a",
       "revId": "beba44b196349621acea10319b97080c73d13a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
