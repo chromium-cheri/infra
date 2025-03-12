@@ -68,6 +68,24 @@
       "parentUuid": "6ba868ea_097c207c",
       "revId": "b477b69d7e68e066e0645dd1a0a1d386590fae1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3829b124_19d45bfc",
+        "filename": "src/go.chromium.org/chromiumos/test/provision/lib/servoadapter/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-03-12T01:04:35Z",
+      "side": 1,
+      "message": "Derek can reviewed it tomorrow.",
+      "parentUuid": "864be14a_781fc83c",
+      "revId": "b477b69d7e68e066e0645dd1a0a1d386590fae1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
