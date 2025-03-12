@@ -13,6 +13,7 @@ import (
 	"io"
 	"path"
 	"strings"
+	"sync"
 	"time"
 
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
@@ -104,6 +105,7 @@ type Client struct {
 
 	capabilities           *rpb.ServerCapabilities
 	bytestreamSingleflight singleflight.Group
+	presentBlobs           sync.Map
 
 	m *iometrics.IOMetrics
 }

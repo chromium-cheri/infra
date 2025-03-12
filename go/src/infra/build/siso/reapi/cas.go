@@ -200,25 +200,96 @@ func (c *Client) getWithByteStream(ctx context.Context, d digest.Digest, name st
 }
 
 // Missing returns digests of missing blobs.
-func (c *Client) Missing(ctx context.Context, blobs []digest.Digest) ([]digest.Digest, error) {
-	blobspb := make([]*rpb.Digest, 0, len(blobs))
+func (c *Client) Missing(ctx context.Context, blobs []digest.Digest) (missing []digest.Digest, err error) {
+	checkBlobs := make([]*rpb.Digest, 0, len(blobs))
+	waitingBlobs := make(map[digest.Digest]*sync.RWMutex)
 	for _, b := range blobs {
-		blobspb = append(blobspb, b.Proto())
+		m := &sync.RWMutex{}
+		m.Lock()
+		defer func() {
+			// We unlock mutexes below as soon as we know whether a blob is missing or
+			// not. However, in case we exit before that with an error, we need to
+			// ensure that we clean the entry in presentBlobs (so a new call to Missing
+			// with that digest will correctly retry) and unblock everyone waiting for
+			// our mutexes.
+			if c.presentBlobs.CompareAndDelete(b.Hash, m) {
+				m.Unlock()
+			}
+		}()
+
+		r, loaded := c.presentBlobs.LoadOrStore(b.Hash, m)
+		if !loaded {
+			// We're the first to check whether this blob is missing or not, so we'll
+			// add it to our FindMissingBlobs request.
+			checkBlobs = append(checkBlobs, b.Proto())
+		} else if present, ok := r.(bool); ok {
+			// A bool in the map means that we already know whether the blob is missing
+			// or present, so we can just use that result.
+			if !present {
+				missing = append(missing, b)
+			}
+		} else if v := r.(*sync.RWMutex); ok {
+			// If we get an RWMutex back, it means that another call to FindMissingBlobs
+			// is currently handling this digest. We'll wait for these blobs below.
+			waitingBlobs[b] = v
+		}
 	}
-	cas := rpb.NewContentAddressableStorageClient(c.conn)
-	resp, err := cas.FindMissingBlobs(ctx, &rpb.FindMissingBlobsRequest{
-		InstanceName: c.opt.Instance,
-		BlobDigests:  blobspb,
-	})
-	c.m.OpsDone(err)
-	if err != nil {
-		return nil, err
+
+	if len(checkBlobs) > 0 {
+		cas := rpb.NewContentAddressableStorageClient(c.conn)
+		resp, err := cas.FindMissingBlobs(ctx, &rpb.FindMissingBlobsRequest{
+			InstanceName: c.opt.Instance,
+			BlobDigests:  checkBlobs,
+		})
+		c.m.OpsDone(err)
+		if err != nil {
+			return nil, err
+		}
+
+		missing = make([]digest.Digest, 0, len(resp.GetMissingBlobDigests()))
+		missingMap := make(map[string]bool, len(resp.GetMissingBlobDigests()))
+		for _, b := range resp.GetMissingBlobDigests() {
+			d := digest.FromProto(b)
+			missing = append(missing, d)
+			missingMap[d.Hash] = true
+			// If a blob is missing, we'll assume that it stays missing until we upload
+			// it. The caller of Missing is likely going to trigger an upload of it
+			// immediately afterwards anyway, so the result will not become stale in
+			// practice. In the meantime this avoids other threads uselessly querying
+			// for them.
+			if m, ok := c.presentBlobs.Swap(b.Hash, false); ok {
+				m.(*sync.RWMutex).Unlock()
+			}
+		}
+
+		// The blobs that were not reported as missing in the response can be assumed to be
+		// available in the CAS for the duration of the build. We'll memoize the result
+		// in our map to avoid asking for their digests in future calls to FindMissingBlobs.
+		for _, b := range checkBlobs {
+			if !missingMap[b.Hash] {
+				if m, ok := c.presentBlobs.Swap(b.Hash, true); ok {
+					m.(*sync.RWMutex).Unlock()
+				}
+			}
+		}
 	}
-	ret := make([]digest.Digest, 0, len(resp.GetMissingBlobDigests()))
-	for _, b := range resp.GetMissingBlobDigests() {
-		ret = append(ret, digest.FromProto(b))
+
+	// Wait for any blobs that are being uploaded by other threads, and recheck their status
+	// afterwards.
+	if len(waitingBlobs) > 0 {
+		waitingDigests := make([]digest.Digest, 0, len(waitingBlobs))
+		for d, m := range waitingBlobs {
+			waitingDigests = append(waitingDigests, d)
+			m.RLock()
+		}
+		r, err := c.Missing(ctx, waitingDigests)
+		if err != nil {
+			return nil, err
+		}
+		missing = append(missing, r...)
 	}
-	return ret, nil
+
+	return missing, nil
 }
 
 // UploadAll uploads all blobs specified in ds that are still missing in the CAS.
@@ -393,6 +464,7 @@ func (c *Client) uploadWithBatchUpdateBlobs(ctx context.Context, digests []diges
 					})
 					c.m.WriteDone(int(res.Digest.SizeBytes), err)
 				} else {
+					c.presentBlobs.CompareAndSwap(blob.Hash, false, true)
 					clog.Infof(ctx, "uploaded in batch: %s", data)
 					c.m.WriteDone(int(res.Digest.SizeBytes), nil)
 				}
@@ -569,6 +641,7 @@ func (c *Client) uploadWithByteStream(ctx context.Context, digests []digest.Dige
 			})
 			continue
 		} else {
+			c.presentBlobs.CompareAndSwap(d.Hash, false, true)
 			clog.Infof(ctx, "uploaded streaming %s shared=%t err=%v", data, shared, err)
 		}
 	}
