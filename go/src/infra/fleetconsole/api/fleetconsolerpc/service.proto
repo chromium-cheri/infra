@@ -236,6 +236,9 @@ message ResourceRequest {
   // The details of the resource request.
   string resource_details = 3;
 
+  // Expected ETA for the resource request.
+  DateOnly expected_eta = 8;
+
   // The procurement end date of the resource request.
   DateOnly procurement_end_date = 4;
 
