@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f401cd3e_e040b56c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-12T17:41:09Z",
+      "side": 1,
+      "message": "Presubmit is expected to fail because the newly imported TSE code is not yet formatted.\n\nThis change is manual, so I can\u0027t include it in \n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/6345806\n\nbut this is an important first step.\n\nProceeding to chump.",
+      "revId": "c844d8320c4018f27ccd2884390567f7f9d738d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
