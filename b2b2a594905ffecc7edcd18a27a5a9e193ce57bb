@@ -80,6 +80,30 @@
       ],
       "revId": "b2b2a594905ffecc7edcd18a27a5a9e193ce57bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d0b4b4f_0b3e69a7",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-12T12:28:06Z",
+      "side": 1,
+      "message": "Thank you for the suggestion! This proto is still WIP, even the names are changing, so I think it\u0027s expected to break until we have a stable contract. I would prioritize having some sensible order here so that it doesn\u0027t become a mess if we add every new field at the end",
+      "parentUuid": "8e13aff1_ba729cb2",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 31
+      },
+      "revId": "b2b2a594905ffecc7edcd18a27a5a9e193ce57bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
