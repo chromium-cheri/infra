@@ -39,6 +39,30 @@
       },
       "revId": "8ba0b84612b4914f2772edb953f12ba577dfe4e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "893bcb86_0e813900",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-03-12T20:20:33Z",
+      "side": 1,
+      "message": "I\u0027ve change a logic a bit and move that action to a recovery action if fetch failed, I think it should help with current problem.",
+      "parentUuid": "70d13be3_5f20630d",
+      "range": {
+        "startLine": 439,
+        "startChar": 3,
+        "endLine": 439,
+        "endChar": 41
+      },
+      "revId": "8ba0b84612b4914f2772edb953f12ba577dfe4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
