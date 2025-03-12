@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810dba53_580a852a",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-12T03:27:39Z",
+      "side": 1,
+      "message": "Better to use coefficient instead of inverse?",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0920a372_f791017d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "const updateDirStatSmoothingFactor \u003d 1.0 / 50\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 1662,
+                "startChar": 0,
+                "endLine": 1663,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tupdateDirStatEstDur +\u003d (time.Since(started) - updateDirStatEstDur) * updateDirStatSmoothingFactor\n"
+            }
+          ]
+        }
+      ],
+      "revId": "61faa39873d8d34322a4f45ed174f13e02bed0e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
