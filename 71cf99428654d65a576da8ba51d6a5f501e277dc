@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70cae26d_5fa2f580",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-12T21:46:59Z",
+      "side": 1,
+      "message": "LGTM % comments.\n\nthanks, also found that devices will be rebooted by \"Device has been rebooted recently\" which seem happening time to time.",
+      "revId": "71cf99428654d65a576da8ba51d6a5f501e277dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d77cb7b_ebe8a7b3",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-12T21:46:59Z",
+      "side": 1,
+      "message": "is there reason for once? (please remove)",
+      "range": {
+        "startLine": 446,
+        "startChar": 4,
+        "endLine": 446,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7de57a5e_6d3c7dc9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_btpeer.go",
+              "range": {
+                "startLine": 446,
+                "startChar": 0,
+                "endLine": 447,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "71cf99428654d65a576da8ba51d6a5f501e277dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f999e369_1ceee873",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-12T21:46:59Z",
+      "side": 1,
+      "message": "can be simplified to be inline \nplease add logs to tell that device is rebooted (when err is nil).",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 183,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bce0a47c_c2d1b05f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "\tif _, err :\u003d sshRunner.Run(ctx, time.Minute, \"service networking restart\"); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "71cf99428654d65a576da8ba51d6a5f501e277dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
