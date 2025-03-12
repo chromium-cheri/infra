@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b66cf8_bc8f2e9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-03-12T04:59:12Z",
+      "side": 1,
+      "message": "SGTM % nit",
+      "revId": "31e93d7a94352fe1780cc7396b23471c817e9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4101fa63_6e898b98",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-03-12T04:59:12Z",
+      "side": 1,
+      "message": "Assuming you means `fwmp override of WP is not found`?",
+      "range": {
+        "startLine": 163,
+        "startChar": 17,
+        "endLine": 163,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "76dfa2d4_0a723269",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Infof(ctx, \"fwmp override of WP is not found! It is under the control of GSC.\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "31e93d7a94352fe1780cc7396b23471c817e9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
