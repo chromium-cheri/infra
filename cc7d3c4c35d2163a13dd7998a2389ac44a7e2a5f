@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "346477f8_56ae0b0e",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_resource_requests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-12T10:43:35Z",
+      "side": 1,
+      "message": "I\u0027ll take care of it in a separate CL",
+      "parentUuid": "9134b2ee_c719aa82",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 43
+      },
+      "revId": "cc7d3c4c35d2163a13dd7998a2389ac44a7e2a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56843499_dc5707f6",
@@ -96,6 +120,30 @@
           ]
         }
       ],
+      "revId": "cc7d3c4c35d2163a13dd7998a2389ac44a7e2a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b7217c_bc7e52cd",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_resource_requests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-12T10:43:35Z",
+      "side": 1,
+      "message": "I\u0027ll take care of it in a separate CL",
+      "parentUuid": "56843499_dc5707f6",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 52
+      },
       "revId": "cc7d3c4c35d2163a13dd7998a2389ac44a7e2a5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
