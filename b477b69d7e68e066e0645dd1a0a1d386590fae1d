@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f95c09_4eecd625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-03-12T00:51:18Z",
+      "side": 1,
+      "message": "I am not the owner of cros-provision. Also, I am will OOO for two days. Please add an appropriate owner to the reviewer list. Thanks.",
+      "revId": "b477b69d7e68e066e0645dd1a0a1d386590fae1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a2065d_e5a81a5f",
+        "filename": "src/go.chromium.org/chromiumos/test/provision/lib/servo_lib/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-03-12T00:51:18Z",
+      "side": 1,
+      "message": "I think sergey has transerred to a different group. I think we can remove this file.",
+      "revId": "b477b69d7e68e066e0645dd1a0a1d386590fae1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ba868ea_097c207c",
+        "filename": "src/go.chromium.org/chromiumos/test/provision/lib/servoadapter/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-03-12T00:51:18Z",
+      "side": 1,
+      "message": "I think we can remove this file.",
+      "revId": "b477b69d7e68e066e0645dd1a0a1d386590fae1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
