@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de1d0ccc_fe5ec27a",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-03-12T16:47:42Z",
+      "side": 1,
+      "message": "question...\n\nDoes this change the created TR request at all? The name here is kinda breaks my head, as the TR request is already \"sharded\"\n\nAnd on L421, your using this list directly?\n\nI guess im kinda nitting here, but should the name (on both the variable and the method) be different? maybe just \"TCs\"?",
+      "range": {
+        "startLine": 411,
+        "startChar": 1,
+        "endLine": 411,
+        "endChar": 11
+      },
+      "revId": "db0d8bc18d1043fd767d6d73ff1f42000758e50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e8b9412_3fc108ce",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-03-12T16:47:42Z",
+      "side": 1,
+      "message": "do we run the risk of a panic here if hwHash doesn\u0027t resolve?",
+      "range": {
+        "startLine": 437,
+        "startChar": 26,
+        "endLine": 437,
+        "endChar": 39
+      },
+      "revId": "db0d8bc18d1043fd767d6d73ff1f42000758e50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e808cde8_33cee66e",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2025-03-12T16:47:42Z",
+      "side": 1,
+      "message": "this will not show in logs. You have to pass ctx, and use logging.info (I think)\n\nSee other examples in this file\n\nAlso, do we want this to be fatal and stop the full execution? Or just a logged line?",
+      "range": {
+        "startLine": 473,
+        "startChar": 6,
+        "endLine": 473,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6de33e99_f6c299eb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 473,
+                "startChar": 0,
+                "endLine": 474,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tpanic(fmt.Sprintf(\"Error marshaling JSON: %s\", err))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "db0d8bc18d1043fd767d6d73ff1f42000758e50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
