@@ -313,16 +313,19 @@ func GetConfigs() []*UprevConfig {
 				PartnerRepository,
 			},
 		},
-		// {
-		// 	Name: "tradefed",
-		// 	CIPDPackages: []*CIPDPackage{
-		// 		NewCIPDPackage("chromiumos/infra/cft/execution/cros-test/${platform}"),
-		// 	},
-		// 	Repositories: []*Repository{
-		// 		DefaultRepository,
-		// 	},
-		// 	Prepper: preppers.InternalTF,
-		// },
+		{
+			Name: "tradefed",
+			CIPDPackages: []*CIPDPackage{
+				NewCIPDPackage("chromiumos/infra/cft/execution/cros-test/${platform}"),
+			},
+			Repositories: []*Repository{
+				DefaultRepository,
+			},
+			Resources: []string{
+				"tradefed_runner.sh",
+			},
+			Prepper: preppers.InternalTF,
+		},
 	}
 
 	return CleanConfigs(configs)

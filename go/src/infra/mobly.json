@@ -1,0 +1,1598 @@
+{
+  "buildbucket": {
+    "bbagent_args": {
+      "build": {
+        "builder": {
+          "project": "chromeos",
+          "bucket": "test_runner.shadow",
+          "builder": "test_runner-staging"
+        },
+        "input": {
+          "properties": {
+              "$chromeos/cros_build_api": {
+                    "capture_stdout_stderr": true,
+                    "publish_emerge_stats_to_bq": true
+                  },
+              "$chromeos/cros_test_runner": {
+                    "version": {
+                          "cipd_label": "staging"
+                        }
+                  },
+              "$chromeos/cros_tool_runner": {
+                    "version": {
+                          "cipd_label": "staging"
+                        }
+                  },
+              "$chromeos/cts_results_archive": {
+                    "cts_apfe_gsurl": "gs://chromeos-cts-staging",
+                    "cts_results_gsurl": "gs://chromeos-cts-staging"
+                  },
+              "$chromeos/phosphorus": {
+                    "config": {
+                          "admin_service": "chromeos-skylab-bot-fleet.appspot.com",
+                          "autotest_dir": "/usr/local/autotest",
+                          "cros_inventory_service": "cros-lab-inventory.appspot.com",
+                          "cros_ufs_service": "ufs.api.cr.dev"
+                        },
+                    "version": {
+                          "cipd_label": "staging"
+                        }
+                  },
+              "$chromeos/remoteexec": {
+                    "enable_logs_upload": true,
+                    "reproxy_cfg_file": "reproxy.cfg"
+                  },
+              "$recipe_engine/led": {
+                    "shadowed_bucket": "test_runner"
+                  },
+              "$recipe_engine/resultdb/test_presentation": {
+                    "column_keys": [
+                          "v.build_target"
+                        ],
+                    "grouping_keys": [
+                          "v.build_target"
+                        ]
+                  },
+              "cft_is_enabled": true,
+              "common_config": {
+                    "cros_firmware_update_config": {
+                          "block_list": {
+                                "boards": [
+                                      "fizz-labstation",
+                                      "guado_labstation",
+                                      "brask-labstation",
+                                      "reven"
+                                    ],
+                                "models": [
+                                      "gothrax"
+                                    ]
+                              },
+                          "enabled": true
+                        },
+                    "enable_ile_de_france_config": {
+                          "enabled": true,
+                          "ile_de_france_selector": {
+                                "allow_list": {
+                                      "models": [
+                                            "eve"
+                                          ]
+                                    }
+                              }
+                        },
+                    "enable_trv2_config": {
+                          "allowed_boards": [
+                              ],
+                          "allowed_build_types": [
+                              ],
+                          "allowed_suites": [
+                              ]
+                        },
+                    "xts_archive_config": {
+                          "apfe_gcs_prefix": "gs://chromeos-cts-staging",
+                          "results_gcs_prefix": "gs://chromeos-cts-staging"
+                        }
+                  },
+              "config": {
+                    "fetch_crashes_step": {
+                          "crash_server_report_url": "https://clients2.google.com/cr/staging_report",
+                          "crash_server_view_url": "https://crash-staging.corp.google.com"
+                        },
+                    "harness": {
+                          "autotest_dir": "/usr/local/autotest",
+                          "prejob_deadline_seconds": 3600
+                        },
+                    "output": {
+                          "log_data_gs_root": "gs://chromeos-test-logs/test-runner/staging"
+                        },
+                    "prejob_step": {
+                          "provision_dut_experiment": {
+                                "cros_version_allow_list": {
+                                      "prefixes": [
+                                            ""
+                                          ]
+                                    },
+                                "enabled": true
+                              }
+                        },
+                    "result_flow_pubsub": {
+                          "project": "chromeos-test-platform-data",
+                          "topic": "result_flow_topic_test_runner-staging"
+                        }
+                  },
+              "cros_test_runner_dynamic_request": {
+                    "build": {
+                          "parentBuildId": "8723176667892018033",
+                          "parentRequestUid": "TestPlanRuns/8723176667892018033/al.mobly_pasit_poc"
+                        },
+                    "orderedTasks": [
+                          {
+                                "orderedContainerRequests": [
+                                      {
+                                            "container": {
+                                                  "generic": {
+                                                        "additionalVolumes": [
+                                                              "/creds:/creds"
+                                                            ],
+                                                        "binaryArgs": [
+                                                              "server",
+                                                              "-server_port",
+                                                              "0"
+                                                            ],
+                                                        "binaryName": "cros-servod",
+                                                        "dockerArtifactDir": "/tmp/servod"
+                                                      }
+                                                },
+                                            "containerImageKey": "servo-nexus",
+                                            "containerImagePath": "us-docker.pkg.dev/cros-registry/test-services/servo-nexus@sha256:19ed92e366264750faca79dd9ca301e8509c2c3ef5505dea0990fab95c502a29",
+                                            "dynamicIdentifier": "servo-nexus_primary",
+                                            "network": "adb-network"
+                                          },
+                                      {
+                                            "container": {
+                                                  "generic": {
+                                                        "additionalVolumes": [
+                                                              "/creds:/creds"
+                                                            ],
+                                                        "binaryArgs": [
+                                                              "server",
+                                                              "-port",
+                                                              "0"
+                                                            ],
+                                                        "binaryName": "foil-provision",
+                                                        "dockerArtifactDir": "/tmp/provisionservice"
+                                                      }
+                                                },
+                                            "containerImageKey": "cros-provision",
+                                            "containerImagePath": "us-docker.pkg.dev/cros-registry/test-services/foil-provision@sha256:48583ede2c3b2a557c27c72fc454b7fb6db589fb1a9583a6820fc6fbbd4b076b",
+                                            "dynamicIdentifier": "cros-provision_primary",
+                                            "network": "adb-network"
+                                          }
+                                    ],
+                                "provision": {
+                                      "dynamicDeps": [
+                                            {
+                                                  "key": "serviceAddress",
+                                                  "value": "cros-provision_primary"
+                                                },
+                                            {
+                                                  "key": "startupRequest.dut",
+                                                  "value": "device_primary.dut"
+                                                },
+                                            {
+                                                  "key": "startupRequest.dutServer",
+                                                  "value": "crosDutServer_primary"
+                                                },
+                                            {
+                                                  "key": "startupRequest.servoNexusAddr",
+                                                  "value": "servo-nexus_primary"
+                                                },
+                                            {
+                                                  "key": "installRequest.partnerMetadata.accountId",
+                                                  "value": "account-id"
+                                                },
+                                            {
+                                                  "key": "installRequest.partnerMetadata.partnerGcsBucket",
+                                                  "value": "partner-gcs-bucket"
+                                                }
+                                          ],
+                                      "dynamicIdentifier": "cros-provision_primary",
+                                      "installRequest": {
+                                            "imagePath": {
+                                                  "hostType": "GS",
+                                                  "path": "android-build/build_explorer/artifacts_list/13048963/brya-trunk_staging-userdebug/brya-ota-13048963.zip"
+                                                },
+                                            "metadata": {
+                                                  "@type": "type.googleapis.com/chromiumos.test.api.CrOSProvisionMetadata"
+                                                },
+                                            "partnerMetadata": {
+                                                }
+                                          },
+                                      "serviceAddress": {
+                                          },
+                                      "startupRequest": {
+                                          },
+                                      "target": "primary"
+                                    }
+                              },
+                          {
+                                "orderedContainerRequests": [
+                                      {
+                                            "container": {
+                                                  "generic": {
+                                                        "additionalVolumes": [
+                                                              "/dev:/dev",
+                                                              "/creds:/creds"
+                                                            ],
+                                                        "binaryArgs": [
+                                                              "-port",
+                                                              "0"
+                                                            ],
+                                                        "binaryName": "cros-passport",
+                                                        "dockerArtifactDir": "/tmp/cros-passport"
+                                                      }
+                                                },
+                                            "containerImageKey": "cros-passport",
+                                            "containerImagePath": "us-docker.pkg.dev/cros-registry/test-services/cros-passport@sha256:e7e653566343948c063c1abcf49533cf209cea91d63e2eaaf7de3f916a643d6a",
+                                            "dynamicIdentifier": "cros-passport",
+                                            "network": "adb-network"
+                                          }
+                                    ],
+                                "preTest": {
+                                      "dynamicDeps": [
+                                            {
+                                                  "key": "serviceAddress",
+                                                  "value": "cros-passport"
+                                                }
+                                          ],
+                                      "dynamicIdentifier": "cros-passport",
+                                      "serviceAddress": {
+                                          }
+                                    },
+                                "required": true
+                              },
+                          {
+                                "orderedContainerRequests": [
+                                      {
+                                            "container": {
+                                                  "crosTest": {
+                                                      }
+                                                },
+                                            "containerImageKey": "cros-test",
+                                            "containerImagePath": "us-docker.pkg.dev/cros-registry/test-services/tradefed@sha256:9d27490c06db48dbfddbec954294ea2db5a9bf2deea72505f15211fbec759613",
+                                            "dynamicIdentifier": "cros-test",
+                                            "network": "adb-network"
+                                          }
+                                    ],
+                                "test": {
+                                      "dynamicDeps": [
+                                            {
+                                                  "key": "serviceAddress",
+                                                  "value": "cros-test"
+                                                },
+                                            {
+                                                  "key": "testRequest.testSuites",
+                                                  "value": "req.params.testSuites"
+                                                },
+                                            {
+                                                  "key": "testRequest.primary",
+                                                  "value": "device_primary"
+                                                },
+                                            {
+                                                  "key": "testRequest.companions",
+                                                  "value": "device_companion_all"
+                                                },
+                                            {
+                                                  "key": "testRequest.primary.dutServer",
+                                                  "value": "crosDutServer_primary"
+                                                },
+                                            {
+                                                  "key": "testRequest.testSuites.0.executionMetadata.args",
+                                                  "value": "JSON={\"flag\":\"extra-test-params_cros-passport\",\"value\":\"passport_switch_service_host:${cros-passport.address},passport_switch_service_port:${cros-passport.port}\"}"
+                                                }
+                                          ],
+                                      "dynamicIdentifier": "cros-test",
+                                      "serviceAddress": {
+                                          },
+                                      "testRequest": {
+                                          }
+                                    }
+                              },
+                          {
+                                "orderedContainerRequests": [
+                                      {
+                                            "container": {
+                                                  "crosPublish": {
+                                                        "publishType": "PUBLISH_RDB"
+                                                      }
+                                                },
+                                            "containerImageKey": "cros-publish",
+                                            "containerImagePath": "us-docker.pkg.dev/cros-registry/test-services/rdb-publish@sha256:5421ee9e0a8bada7e60f1f72342290eb7613bf1f971ce30c086188f26ad3dd1b",
+                                            "dynamicDeps": [
+                                                  {
+                                                        "key": "crosPublish.publishSrcDir",
+                                                        "value": "env-TEMPDIR"
+                                                      }
+                                                ],
+                                            "dynamicIdentifier": "rdb-publish"
+                                          }
+                                    ],
+                                "publish": {
+                                      "dynamicDeps": [
+                                            {
+                                                  "key": "serviceAddress",
+                                                  "value": "rdb-publish"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.currentInvocationId",
+                                                  "value": "invocation-id"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.testhausUrl",
+                                                  "value": "testhaus-url"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.testResult",
+                                                  "value": "cros-test_rdbTestResult"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.postProcessResponses",
+                                                  "value": "post-process_runActivities"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.firmwareProvisionResponse",
+                                                  "value": "cros-fw-provision_primary_install.metadata"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.testResult.testInvocation.primaryExecutionInfo.buildInfo.name",
+                                                  "value": "FMT=brya-trunk_staging-userdebug/13048963"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.sources",
+                                                  "value": "NIL"
+                                                }
+                                          ],
+                                      "dynamicIdentifier": "rdb-publish",
+                                      "publishRequest": {
+                                            "artifactDirPath": {
+                                                  "hostType": "LOCAL",
+                                                  "path": "/tmp/rdb-publish-test-artifacts/"
+                                                },
+                                            "metadata": {
+                                                  "@type": "type.googleapis.com/chromiumos.test.api.metadata.PublishRdbMetadata",
+                                                  "baseVariant": {
+                                                        "board": "brya",
+                                                        "build_target": "brya",
+                                                        "model": "redrix"
+                                                      },
+                                                  "firmwareProvisionResponse": {
+                                                      },
+                                                  "postProcessResponses": {
+                                                      },
+                                                  "sources": {
+                                                        "gsPath": "android-build/build_explorer/artifacts_list/13048963/brya-trunk_staging-userdebug/brya-ota-13048963.zip/metadata/sources.jsonpb"
+                                                      },
+                                                  "testResult": {
+                                                      }
+                                                }
+                                          },
+                                      "serviceAddress": {
+                                          }
+                                    },
+                                "required": true
+                              },
+                          {
+                                "orderedContainerRequests": [
+                                      {
+                                            "container": {
+                                                  "generic": {
+                                                        "additionalVolumes": [
+                                                              "/creds:/creds"
+                                                            ],
+                                                        "binaryArgs": [
+                                                              "server",
+                                                              "-port",
+                                                              "0"
+                                                            ],
+                                                        "binaryName": "ants-publish",
+                                                        "dockerArtifactDir": "/tmp/ants-publish",
+                                                        "env": [
+                                                              "to_be_replaced"
+                                                            ]
+                                                      }
+                                                },
+                                            "containerImagePath": "us-docker.pkg.dev/cros-registry/test-services/ants-publish@sha256:f6f708ba1627d54e517b41c4c2294b22ee3ce9c486071e2dfd77300c7118c87e",
+                                            "dynamicDeps": [
+                                                  {
+                                                        "key": "generic.additionalVolumes",
+                                                        "value": "FMT=${env-TEMPDIR}:/tmp/artifacts"
+                                                      },
+                                                  {
+                                                        "key": "generic.env.0",
+                                                        "value": "FMT=GCE_METADATA_HOST=${env-GCE_METADATA_HOST}"
+                                                      },
+                                                  {
+                                                        "key": "generic.env",
+                                                        "value": "FMT=GCE_METADATA_IP=${env-GCE_METADATA_IP}"
+                                                      },
+                                                  {
+                                                        "key": "generic.env",
+                                                        "value": "FMT=GCE_METADATA_ROOT=${env-GCE_METADATA_ROOT}"
+                                                      }
+                                                ],
+                                            "dynamicIdentifier": "ants-publish"
+                                          }
+                                    ],
+                                "publish": {
+                                      "dynamicDeps": [
+                                            {
+                                                  "key": "serviceAddress",
+                                                  "value": "ants-publish"
+                                                },
+                                            {
+                                                  "key": "publishRequest.testResponse",
+                                                  "value": "cros-test_runTests"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.accountId",
+                                                  "value": "account-id"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.luciInvocationId",
+                                                  "value": "invocation-id"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.primaryExecutionInfo.dutInfo.dut",
+                                                  "value": "device_primary.dut"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.primaryExecutionInfo.skylabInfo.buildbucketInfo.ancestorIds.0",
+                                                  "value": "parentBBID"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.antsInvocationId",
+                                                  "value": "ants_invocation_id"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.parentWorkUnitId",
+                                                  "value": "parent_work_unit_id"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.atpEnvironment",
+                                                  "value": "env"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.schedulingMetadata.schedulingArgs",
+                                                  "value": "schedulingMetadata.schedulingArgs"
+                                                }
+                                          ],
+                                      "dynamicIdentifier": "ants-publish",
+                                      "publishRequest": {
+                                            "metadata": {
+                                                  "@type": "type.googleapis.com/chromiumos.test.api.metadata.PublishAntsMetadata",
+                                                  "primaryExecutionInfo": {
+                                                        "dutInfo": {
+                                                              "dut": {
+                                                                  }
+                                                            },
+                                                        "skylabInfo": {
+                                                              "buildbucketInfo": {
+                                                                    "ancestorIds": [
+                                                                          "0"
+                                                                        ]
+                                                                  }
+                                                            }
+                                                      },
+                                                  "schedulingMetadata": {
+                                                      }
+                                                }
+                                          },
+                                      "serviceAddress": {
+                                          }
+                                    },
+                                "required": true
+                              },
+                          {
+                                "orderedContainerRequests": [
+                                      {
+                                            "container": {
+                                                  "crosPublish": {
+                                                        "publishType": "PUBLISH_GCS"
+                                                      }
+                                                },
+                                            "containerImageKey": "cros-publish",
+                                            "containerImagePath": "us-docker.pkg.dev/cros-registry/test-services/gcs-publish@sha256:451b92de09f2964a4558a2aef555dd0146acea4939e467b909bdf28842ed457e",
+                                            "dynamicDeps": [
+                                                  {
+                                                        "key": "crosPublish.publishSrcDir",
+                                                        "value": "env-TEMPDIR"
+                                                      }
+                                                ],
+                                            "dynamicIdentifier": "gcs-publish"
+                                          }
+                                    ],
+                                "publish": {
+                                      "dynamicDeps": [
+                                            {
+                                                  "key": "serviceAddress",
+                                                  "value": "gcs-publish"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.gcsPath.path",
+                                                  "value": "gcs-url"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.xtsArchiverMetadata.resultsGcsPrefix",
+                                                  "value": "xts-archiver-results-gcs"
+                                                },
+                                            {
+                                                  "key": "publishRequest.metadata.xtsArchiverMetadata.apfeGcsPrefix",
+                                                  "value": "xts-archiver-apfe-gcs"
+                                                }
+                                          ],
+                                      "dynamicIdentifier": "gcs-publish",
+                                      "publishRequest": {
+                                            "artifactDirPath": {
+                                                  "hostType": "LOCAL",
+                                                  "path": "/tmp/gcs-publish-test-artifacts/"
+                                                },
+                                            "metadata": {
+                                                  "@type": "type.googleapis.com/chromiumos.test.api.PublishGcsMetadata",
+                                                  "gcsPath": {
+                                                        "hostType": "GS"
+                                                      },
+                                                  "xtsArchiverMetadata": {
+                                                        "alRun": true,
+                                                        "build": "brya-release/R135-16189.0.0",
+                                                        "parentSwarmingTaskId": "6f10d0a1c76b3e11",
+                                                        "product": "brya.redrix"
+                                                      }
+                                                }
+                                          },
+                                      "serviceAddress": {
+                                          }
+                                    },
+                                "required": true
+                              }
+                        ],
+                    "params": {
+                          "containerMetadataKey": "brya",
+                          "keyvals": {
+                                "build": "brya-release/R135-16189.0.0",
+                                "build_target": "brya",
+                                "label": "brya-release/R135-16189.0.0/al.mobly_pasit_poc/al.mobly_pasit_poc-shard-0",
+                                "label-pool": "satlab-mobly-al-bld",
+                                "parent_job_id": "6f10d0a1c76b3e11",
+                                "suite": "al.mobly_pasit_poc"
+                              },
+                          "primaryDut": {
+                                "buildTarget": "brya",
+                                "modelName": "redrix"
+                              },
+                          "testSuites": [
+                                {
+                                      "executionMetadata": {
+                                            "args": [
+                                                  {
+                                                        "flag": "is_partner_run",
+                                                        "value": "false"
+                                                      },
+                                                  {
+                                                        "flag": "test-params",
+                                                        "value": "passport_switch_id:2001903"
+                                                      },
+                                                  {
+                                                        "flag": "is_al_run",
+                                                        "value": "true"
+                                                      },
+                                                  {
+                                                        "flag": "skip_ants_upload",
+                                                        "value": "true"
+                                                      }
+                                                ]
+                                          },
+                                      "name": "al.mobly_pasit_poc",
+                                      "testCaseIds": {
+                                            "testCaseIds": [
+                                                  {
+                                                        "value": "test_write"
+                                                      }
+                                                ]
+                                          }
+                                    }
+                              ]
+                        }
+                  },
+              "device_manager_lease_id": "53534574-4805-4dc1-a6ac-c5745d4f2afb",
+              "is_al_run": true,
+              "recipe": "test_platform/test_runner"
+            },
+          "experimental": true,
+          "experiments": [
+            "chromeos.cros_infra_config.use_result_publishing_limit",
+            "luci.buildbucket.agent.cipd_installation",
+            "luci.buildbucket.agent.start_build",
+            "luci.buildbucket.backend_alt",
+            "luci.buildbucket.backend_go",
+            "luci.buildbucket.bbagent_getbuild",
+            "luci.buildbucket.bq_exporter_go",
+            "luci.buildbucket.parent_tracking",
+            "luci.buildbucket.use_bbagent",
+            "luci.non_production",
+            "luci.recipes.use_python3"
+          ]
+        },
+        "infra": {
+          "buildbucket": {
+            "requested_properties": {
+                "$chromeos/cros_build_api": {
+                      "capture_stdout_stderr": true,
+                      "publish_emerge_stats_to_bq": true
+                    },
+                "$chromeos/cros_test_runner": {
+                      "version": {
+                            "cipd_label": "staging"
+                          }
+                    },
+                "$chromeos/cros_tool_runner": {
+                      "version": {
+                            "cipd_label": "staging"
+                          }
+                    },
+                "$chromeos/cts_results_archive": {
+                      "cts_apfe_gsurl": "gs://chromeos-cts-staging",
+                      "cts_results_gsurl": "gs://chromeos-cts-staging"
+                    },
+                "$chromeos/phosphorus": {
+                      "config": {
+                            "admin_service": "chromeos-skylab-bot-fleet.appspot.com",
+                            "autotest_dir": "/usr/local/autotest",
+                            "cros_inventory_service": "cros-lab-inventory.appspot.com",
+                            "cros_ufs_service": "ufs.api.cr.dev"
+                          },
+                      "version": {
+                            "cipd_label": "staging"
+                          }
+                    },
+                "$chromeos/remoteexec": {
+                      "enable_logs_upload": true,
+                      "reproxy_cfg_file": "reproxy.cfg"
+                    },
+                "$recipe_engine/resultdb/test_presentation": {
+                      "column_keys": [
+                            "v.build_target"
+                          ],
+                      "grouping_keys": [
+                            "v.build_target"
+                          ]
+                    },
+                "cft_is_enabled": true,
+                "common_config": {
+                      "cros_firmware_update_config": {
+                            "block_list": {
+                                  "boards": [
+                                        "fizz-labstation",
+                                        "guado_labstation",
+                                        "brask-labstation",
+                                        "reven"
+                                      ],
+                                  "models": [
+                                        "gothrax"
+                                      ]
+                                },
+                            "enabled": true
+                          },
+                      "enable_ile_de_france_config": {
+                            "enabled": true,
+                            "ile_de_france_selector": {
+                                  "allow_list": {
+                                        "models": [
+                                              "eve"
+                                            ]
+                                      }
+                                }
+                          },
+                      "enable_trv2_config": {
+                            "allowed_boards": [
+                                ],
+                            "allowed_build_types": [
+                                ],
+                            "allowed_suites": [
+                                ]
+                          },
+                      "xts_archive_config": {
+                            "apfe_gcs_prefix": "gs://chromeos-cts-staging",
+                            "results_gcs_prefix": "gs://chromeos-cts-staging"
+                          }
+                    },
+                "config": {
+                      "fetch_crashes_step": {
+                            "crash_server_report_url": "https://clients2.google.com/cr/staging_report",
+                            "crash_server_view_url": "https://crash-staging.corp.google.com"
+                          },
+                      "harness": {
+                            "autotest_dir": "/usr/local/autotest",
+                            "prejob_deadline_seconds": 3600
+                          },
+                      "output": {
+                            "log_data_gs_root": "gs://chromeos-test-logs/test-runner/staging"
+                          },
+                      "prejob_step": {
+                            "provision_dut_experiment": {
+                                  "cros_version_allow_list": {
+                                        "prefixes": [
+                                              ""
+                                            ]
+                                      },
+                                  "enabled": true
+                                }
+                          },
+                      "result_flow_pubsub": {
+                            "project": "chromeos-test-platform-data",
+                            "topic": "result_flow_topic_test_runner-staging"
+                          }
+                    },
+                "cros_test_runner_dynamic_request": {
+                      "build": {
+                            "parentBuildId": "8723176667892018033",
+                            "parentRequestUid": "TestPlanRuns/8723176667892018033/al.mobly_pasit_poc"
+                          },
+                      "orderedTasks": [
+                            {
+                                  "orderedContainerRequests": [
+                                        {
+                                              "container": {
+                                                    "generic": {
+                                                          "additionalVolumes": [
+                                                                "/creds:/creds"
+                                                              ],
+                                                          "binaryArgs": [
+                                                                "server",
+                                                                "-server_port",
+                                                                "0"
+                                                              ],
+                                                          "binaryName": "cros-servod",
+                                                          "dockerArtifactDir": "/tmp/servod"
+                                                        }
+                                                  },
+                                              "containerImageKey": "servo-nexus",
+                                              "containerImagePath": "us-docker.pkg.dev/cros-registry/test-services/servo-nexus@sha256:19ed92e366264750faca79dd9ca301e8509c2c3ef5505dea0990fab95c502a29",
+                                              "dynamicIdentifier": "servo-nexus_primary",
+                                              "network": "adb-network"
+                                            },
+                                        {
+                                              "container": {
+                                                    "generic": {
+                                                          "additionalVolumes": [
+                                                                "/creds:/creds"
+                                                              ],
+                                                          "binaryArgs": [
+                                                                "server",
+                                                                "-port",
+                                                                "0"
+                                                              ],
+                                                          "binaryName": "foil-provision",
+                                                          "dockerArtifactDir": "/tmp/provisionservice"
+                                                        }
+                                                  },
+                                              "containerImageKey": "cros-provision",
+                                              "containerImagePath": "us-docker.pkg.dev/cros-registry/test-services/foil-provision@sha256:48583ede2c3b2a557c27c72fc454b7fb6db589fb1a9583a6820fc6fbbd4b076b",
+                                              "dynamicIdentifier": "cros-provision_primary",
+                                              "network": "adb-network"
+                                            }
+                                      ],
+                                  "provision": {
+                                        "dynamicDeps": [
+                                              {
+                                                    "key": "serviceAddress",
+                                                    "value": "cros-provision_primary"
+                                                  },
+                                              {
+                                                    "key": "startupRequest.dut",
+                                                    "value": "device_primary.dut"
+                                                  },
+                                              {
+                                                    "key": "startupRequest.dutServer",
+                                                    "value": "crosDutServer_primary"
+                                                  },
+                                              {
+                                                    "key": "startupRequest.servoNexusAddr",
+                                                    "value": "servo-nexus_primary"
+                                                  },
+                                              {
+                                                    "key": "installRequest.partnerMetadata.accountId",
+                                                    "value": "account-id"
+                                                  },
+                                              {
+                                                    "key": "installRequest.partnerMetadata.partnerGcsBucket",
+                                                    "value": "partner-gcs-bucket"
+                                                  }
+                                            ],
+                                        "dynamicIdentifier": "cros-provision_primary",
+                                        "installRequest": {
+                                              "imagePath": {
+                                                    "hostType": "GS",
+                                                    "path": "android-build/build_explorer/artifacts_list/13048963/brya-trunk_staging-userdebug/brya-ota-13048963.zip"
+                                                  },
+                                              "metadata": {
+                                                    "@type": "type.googleapis.com/chromiumos.test.api.CrOSProvisionMetadata"
+                                                  },
+                                              "partnerMetadata": {
+                                                  }
+                                            },
+                                        "serviceAddress": {
+                                            },
+                                        "startupRequest": {
+                                            },
+                                        "target": "primary"
+                                      }
+                                },
+                            {
+                                  "orderedContainerRequests": [
+                                        {
+                                              "container": {
+                                                    "generic": {
+                                                          "additionalVolumes": [
+                                                                "/dev:/dev",
+                                                                "/creds:/creds"
+                                                              ],
+                                                          "binaryArgs": [
+                                                                "-port",
+                                                                "0"
+                                                              ],
+                                                          "binaryName": "cros-passport",
+                                                          "dockerArtifactDir": "/tmp/cros-passport"
+                                                        }
+                                                  },
+                                              "containerImageKey": "cros-passport",
+                                              "containerImagePath": "us-docker.pkg.dev/cros-registry/test-services/cros-passport@sha256:e7e653566343948c063c1abcf49533cf209cea91d63e2eaaf7de3f916a643d6a",
+                                              "dynamicIdentifier": "cros-passport",
+                                              "network": "adb-network"
+                                            }
+                                      ],
+                                  "preTest": {
+                                        "dynamicDeps": [
+                                              {
+                                                    "key": "serviceAddress",
+                                                    "value": "cros-passport"
+                                                  }
+                                            ],
+                                        "dynamicIdentifier": "cros-passport",
+                                        "serviceAddress": {
+                                            }
+                                      },
+                                  "required": true
+                                },
+                            {
+                                  "orderedContainerRequests": [
+                                        {
+                                              "container": {
+                                                    "crosTest": {
+                                                        }
+                                                  },
+                                              "containerImageKey": "cros-test",
+                                              "containerImagePath": "us-docker.pkg.dev/cros-registry/test-services/foil-test@sha256:0ab8cfba7a9ac324daebfe1a7f30072a35d412f2195da0395a2277075e6a8109",
+                                              "dynamicIdentifier": "cros-test",
+                                              "network": "adb-network"
+                                            }
+                                      ],
+                                  "test": {
+                                        "dynamicDeps": [
+                                              {
+                                                    "key": "serviceAddress",
+                                                    "value": "cros-test"
+                                                  },
+                                              {
+                                                    "key": "testRequest.testSuites",
+                                                    "value": "req.params.testSuites"
+                                                  },
+                                              {
+                                                    "key": "testRequest.primary",
+                                                    "value": "device_primary"
+                                                  },
+                                              {
+                                                    "key": "testRequest.companions",
+                                                    "value": "device_companion_all"
+                                                  },
+                                              {
+                                                    "key": "testRequest.primary.dutServer",
+                                                    "value": "crosDutServer_primary"
+                                                  },
+                                              {
+                                                    "key": "testRequest.testSuites.0.executionMetadata.args",
+                                                    "value": "JSON={\"flag\":\"extra-test-params_cros-passport\",\"value\":\"passport_switch_service_host:${cros-passport.address},passport_switch_service_port:${cros-passport.port}\"}"
+                                                  }
+                                            ],
+                                        "dynamicIdentifier": "cros-test",
+                                        "serviceAddress": {
+                                            },
+                                        "testRequest": {
+                                            }
+                                      }
+                                },
+                            {
+                                  "orderedContainerRequests": [
+                                        {
+                                              "container": {
+                                                    "crosPublish": {
+                                                          "publishType": "PUBLISH_RDB"
+                                                        }
+                                                  },
+                                              "containerImageKey": "cros-publish",
+                                              "containerImagePath": "us-docker.pkg.dev/cros-registry/test-services/rdb-publish@sha256:5421ee9e0a8bada7e60f1f72342290eb7613bf1f971ce30c086188f26ad3dd1b",
+                                              "dynamicDeps": [
+                                                    {
+                                                          "key": "crosPublish.publishSrcDir",
+                                                          "value": "env-TEMPDIR"
+                                                        }
+                                                  ],
+                                              "dynamicIdentifier": "rdb-publish"
+                                            }
+                                      ],
+                                  "publish": {
+                                        "dynamicDeps": [
+                                              {
+                                                    "key": "serviceAddress",
+                                                    "value": "rdb-publish"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.currentInvocationId",
+                                                    "value": "invocation-id"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.testhausUrl",
+                                                    "value": "testhaus-url"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.testResult",
+                                                    "value": "cros-test_rdbTestResult"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.postProcessResponses",
+                                                    "value": "post-process_runActivities"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.firmwareProvisionResponse",
+                                                    "value": "cros-fw-provision_primary_install.metadata"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.testResult.testInvocation.primaryExecutionInfo.buildInfo.name",
+                                                    "value": "FMT=brya-trunk_staging-userdebug/13048963"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.sources",
+                                                    "value": "NIL"
+                                                  }
+                                            ],
+                                        "dynamicIdentifier": "rdb-publish",
+                                        "publishRequest": {
+                                              "artifactDirPath": {
+                                                    "hostType": "LOCAL",
+                                                    "path": "/tmp/rdb-publish-test-artifacts/"
+                                                  },
+                                              "metadata": {
+                                                    "@type": "type.googleapis.com/chromiumos.test.api.metadata.PublishRdbMetadata",
+                                                    "baseVariant": {
+                                                          "board": "brya",
+                                                          "build_target": "brya",
+                                                          "model": "redrix"
+                                                        },
+                                                    "firmwareProvisionResponse": {
+                                                        },
+                                                    "postProcessResponses": {
+                                                        },
+                                                    "sources": {
+                                                          "gsPath": "android-build/build_explorer/artifacts_list/13048963/brya-trunk_staging-userdebug/brya-ota-13048963.zip/metadata/sources.jsonpb"
+                                                        },
+                                                    "testResult": {
+                                                        }
+                                                  }
+                                            },
+                                        "serviceAddress": {
+                                            }
+                                      },
+                                  "required": true
+                                },
+                            {
+                                  "orderedContainerRequests": [
+                                        {
+                                              "container": {
+                                                    "generic": {
+                                                          "additionalVolumes": [
+                                                                "/creds:/creds"
+                                                              ],
+                                                          "binaryArgs": [
+                                                                "server",
+                                                                "-port",
+                                                                "0"
+                                                              ],
+                                                          "binaryName": "ants-publish",
+                                                          "dockerArtifactDir": "/tmp/ants-publish",
+                                                          "env": [
+                                                                "to_be_replaced"
+                                                              ]
+                                                        }
+                                                  },
+                                              "containerImagePath": "us-docker.pkg.dev/cros-registry/test-services/ants-publish@sha256:f6f708ba1627d54e517b41c4c2294b22ee3ce9c486071e2dfd77300c7118c87e",
+                                              "dynamicDeps": [
+                                                    {
+                                                          "key": "generic.additionalVolumes",
+                                                          "value": "FMT=${env-TEMPDIR}:/tmp/artifacts"
+                                                        },
+                                                    {
+                                                          "key": "generic.env.0",
+                                                          "value": "FMT=GCE_METADATA_HOST=${env-GCE_METADATA_HOST}"
+                                                        },
+                                                    {
+                                                          "key": "generic.env",
+                                                          "value": "FMT=GCE_METADATA_IP=${env-GCE_METADATA_IP}"
+                                                        },
+                                                    {
+                                                          "key": "generic.env",
+                                                          "value": "FMT=GCE_METADATA_ROOT=${env-GCE_METADATA_ROOT}"
+                                                        }
+                                                  ],
+                                              "dynamicIdentifier": "ants-publish"
+                                            }
+                                      ],
+                                  "publish": {
+                                        "dynamicDeps": [
+                                              {
+                                                    "key": "serviceAddress",
+                                                    "value": "ants-publish"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.testResponse",
+                                                    "value": "cros-test_runTests"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.accountId",
+                                                    "value": "account-id"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.luciInvocationId",
+                                                    "value": "invocation-id"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.primaryExecutionInfo.dutInfo.dut",
+                                                    "value": "device_primary.dut"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.primaryExecutionInfo.skylabInfo.buildbucketInfo.ancestorIds.0",
+                                                    "value": "parentBBID"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.antsInvocationId",
+                                                    "value": "ants_invocation_id"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.parentWorkUnitId",
+                                                    "value": "parent_work_unit_id"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.atpEnvironment",
+                                                    "value": "env"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.schedulingMetadata.schedulingArgs",
+                                                    "value": "schedulingMetadata.schedulingArgs"
+                                                  }
+                                            ],
+                                        "dynamicIdentifier": "ants-publish",
+                                        "publishRequest": {
+                                              "metadata": {
+                                                    "@type": "type.googleapis.com/chromiumos.test.api.metadata.PublishAntsMetadata",
+                                                    "primaryExecutionInfo": {
+                                                          "dutInfo": {
+                                                                "dut": {
+                                                                    }
+                                                              },
+                                                          "skylabInfo": {
+                                                                "buildbucketInfo": {
+                                                                      "ancestorIds": [
+                                                                            "0"
+                                                                          ]
+                                                                    }
+                                                              }
+                                                        },
+                                                    "schedulingMetadata": {
+                                                        }
+                                                  }
+                                            },
+                                        "serviceAddress": {
+                                            }
+                                      },
+                                  "required": true
+                                },
+                            {
+                                  "orderedContainerRequests": [
+                                        {
+                                              "container": {
+                                                    "crosPublish": {
+                                                          "publishType": "PUBLISH_GCS"
+                                                        }
+                                                  },
+                                              "containerImageKey": "cros-publish",
+                                              "containerImagePath": "us-docker.pkg.dev/cros-registry/test-services/gcs-publish@sha256:451b92de09f2964a4558a2aef555dd0146acea4939e467b909bdf28842ed457e",
+                                              "dynamicDeps": [
+                                                    {
+                                                          "key": "crosPublish.publishSrcDir",
+                                                          "value": "env-TEMPDIR"
+                                                        }
+                                                  ],
+                                              "dynamicIdentifier": "gcs-publish"
+                                            }
+                                      ],
+                                  "publish": {
+                                        "dynamicDeps": [
+                                              {
+                                                    "key": "serviceAddress",
+                                                    "value": "gcs-publish"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.gcsPath.path",
+                                                    "value": "gcs-url"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.xtsArchiverMetadata.resultsGcsPrefix",
+                                                    "value": "xts-archiver-results-gcs"
+                                                  },
+                                              {
+                                                    "key": "publishRequest.metadata.xtsArchiverMetadata.apfeGcsPrefix",
+                                                    "value": "xts-archiver-apfe-gcs"
+                                                  }
+                                            ],
+                                        "dynamicIdentifier": "gcs-publish",
+                                        "publishRequest": {
+                                              "artifactDirPath": {
+                                                    "hostType": "LOCAL",
+                                                    "path": "/tmp/gcs-publish-test-artifacts/"
+                                                  },
+                                              "metadata": {
+                                                    "@type": "type.googleapis.com/chromiumos.test.api.PublishGcsMetadata",
+                                                    "gcsPath": {
+                                                          "hostType": "GS"
+                                                        },
+                                                    "xtsArchiverMetadata": {
+                                                          "alRun": true,
+                                                          "build": "brya-release/R135-16189.0.0",
+                                                          "parentSwarmingTaskId": "6f10d0a1c76b3e11",
+                                                          "product": "brya.redrix"
+                                                        }
+                                                  }
+                                            },
+                                        "serviceAddress": {
+                                            }
+                                      },
+                                  "required": true
+                                }
+                          ],
+                      "params": {
+                            "containerMetadataKey": "brya",
+                            "deadline": "2025-02-12T20:34:21.932761545Z",
+                            "keyvals": {
+                                  "build": "brya-release/R135-16189.0.0",
+                                  "build_target": "brya",
+                                  "label": "brya-release/R135-16189.0.0/al.mobly_pasit_poc/al.mobly_pasit_poc-shard-0",
+                                  "label-pool": "satlab-mobly-al-bld",
+                                  "parent_job_id": "6f10d0a1c76b3e11",
+                                  "suite": "al.mobly_pasit_poc"
+                                },
+                            "primaryDut": {
+                                  "buildTarget": "brya",
+                                  "modelName": "redrix"
+                                },
+                            "testSuites": [
+                                  {
+                                        "executionMetadata": {
+                                              "args": [
+                                                    {
+                                                          "flag": "is_partner_run",
+                                                          "value": "false"
+                                                        },
+                                                    {
+                                                          "flag": "test-params",
+                                                          "value": "passport_switch_id:2001903"
+                                                        },
+                                                    {
+                                                          "flag": "is_al_run",
+                                                          "value": "true"
+                                                        },
+                                                    {
+                                                          "flag": "skip_ants_upload",
+                                                          "value": "true"
+                                                        }
+                                                  ]
+                                            },
+                                        "name": "al.mobly_pasit_poc",
+                                        "testCaseIds": {
+                                              "testCaseIds": [
+                                                    {
+                                                          "value": "test_write"
+                                                        }
+                                                  ]
+                                            }
+                                      }
+                                ]
+                          }
+                    },
+                "device_manager_lease_id": "53534574-4805-4dc1-a6ac-c5745d4f2afb",
+                "is_al_run": true,
+                "recipe": "test_platform/test_runner"
+              },
+            "requested_dimensions": [
+              {
+                "key": "dut_id",
+                "value": "C223686"
+              }
+            ],
+            "hostname": "cr-buildbucket.appspot.com",
+            "experiment_reasons": {
+              "chromeos.cros_infra_config.use_result_publishing_limit": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "chromeos.cros_infra_config.use_test_execution_limit": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "luci.best_effort_platform": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.agent.cipd_installation": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.agent.start_build": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.backend_alt": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "luci.buildbucket.backend_go": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.bbagent_getbuild": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.bq_exporter_go": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.canary_software": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.parent_tracking": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.buildbucket.use_bbagent": "EXPERIMENT_REASON_BUILDER_CONFIG",
+              "luci.buildbucket.use_bbagent_race": "EXPERIMENT_REASON_GLOBAL_DEFAULT",
+              "luci.non_production": "EXPERIMENT_REASON_REQUESTED",
+              "luci.recipes.use_python3": "EXPERIMENT_REASON_BUILDER_CONFIG"
+            },
+            "agent": {
+              "input": {
+                "data": {
+                  "bbagent_utility_packages": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/tools/luci/cas/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "bbagent_utility_packages",
+                      "bbagent_utility_packages/bin"
+                    ]
+                  },
+                  "cipd_bin_packages": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/3pp/tools/git/${platform}",
+                          "version": "version:2@2.42.0.chromium.11"
+                        },
+                        {
+                          "package": "infra/tools/git/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/luci/git-credential-luci/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/luci/docker-credential-luci/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/luci/vpython3/${platform}",
+                          "version": "git_revision:ad0c4b622c7d4cee870f57eed8170c059ca42ed3"
+                        },
+                        {
+                          "package": "infra/tools/luci/lucicfg/${platform}",
+                          "version": "git_revision:edacaa9ffe572276dd37ce20ae76ab388e77a032"
+                        },
+                        {
+                          "package": "infra/tools/luci-auth/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/bb/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/cloudtail/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/prpc/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        },
+                        {
+                          "package": "infra/tools/rdb/${platform}",
+                          "version": "git_revision:512d796f8d52ad0c7e3c6a1aa58e8f8969a68b58"
+                        },
+                        {
+                          "package": "infra/tools/luci/led/${platform}",
+                          "version": "git_revision:811f963c20b777889aa015f74352126ab3dfe06b"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "cipd_bin_packages",
+                      "cipd_bin_packages/bin"
+                    ]
+                  },
+                  "cipd_bin_packages/cpython3": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/3pp/tools/cpython3/${platform}",
+                          "version": "version:3@3.11.9.chromium.36"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "cipd_bin_packages/cpython3",
+                      "cipd_bin_packages/cpython3/bin"
+                    ]
+                  },
+                  "kitchen-checkout": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/recipe_bundles/chromium.googlesource.com/chromiumos/infra/recipes",
+                          "version": "ctp-staging"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "cipd_source": {
+                  "cipd": {
+                    "cipd": {
+                      "server": "chrome-infra-packages.appspot.com",
+                      "specs": [
+                        {
+                          "package": "infra/tools/cipd/${platform}",
+                          "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c"
+                        }
+                      ]
+                    },
+                    "on_path": [
+                      "cipd",
+                      "cipd/bin"
+                    ]
+                  }
+                }
+              },
+              "source": {
+                "cipd": {
+                  "package": "infra/tools/luci/bbagent/${platform}",
+                  "version": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c",
+                  "server": "chrome-infra-packages.appspot.com"
+                }
+              },
+              "purposes": {
+                "bbagent_utility_packages": "PURPOSE_BBAGENT_UTILITY",
+                "kitchen-checkout": "PURPOSE_EXE_PAYLOAD"
+              },
+              "cipd_client_cache": {
+                "name": "cipd_client_ae1b8ee0e9ffa113d2a2a3b083abdc0f7515307d4bce335cc1e8008d23ed4f89",
+                "path": "cipd_client"
+              },
+              "cipd_packages_cache": {
+                "name": "cipd_cache_0023a13a9cb218b891f49b64e636c17f4f3021e6ff019d74669e7c41fe1b9e85",
+                "path": "cipd_cache"
+              }
+            },
+            "known_public_gerrit_hosts": [
+              "android.googlesource.com",
+              "aomedia.googlesource.com",
+              "boringssl.googlesource.com",
+              "chromium.googlesource.com",
+              "dart.googlesource.com",
+              "dawn.googlesource.com",
+              "fuchsia.googlesource.com",
+              "gn.googlesource.com",
+              "go.googlesource.com",
+              "llvm.googlesource.com",
+              "pdfium.googlesource.com",
+              "quiche.googlesource.com",
+              "skia.googlesource.com",
+              "swiftshader.googlesource.com",
+              "webrtc.googlesource.com"
+            ]
+          },
+          "logdog": {
+            "hostname": "logs.chromium.org",
+            "project": "chromeos"
+          },
+          "resultdb": {
+            "hostname": "results.api.cr.dev",
+            "enable": true,
+            "bq_exports": [
+              {
+                "project": "cros-test-analytics",
+                "dataset": "resultdb",
+                "table": "detached_test_results",
+                "test_results": {
+
+                }
+              },
+              {
+                "project": "cros-test-analytics",
+                "dataset": "resultdb",
+                "table": "detached_test_results_hourly_partitions",
+                "test_results": {
+
+                }
+              }
+            ]
+          },
+          "bbagent": {
+            "payload_path": "kitchen-checkout",
+            "cache_dir": "cache"
+          },
+          "backend": {
+            "config": {
+                "agent_binary_cipd_filename": "bbagent${EXECUTABLE_SUFFIX}",
+                "agent_binary_cipd_pkg": "infra/tools/luci/bbagent/${platform}",
+                "agent_binary_cipd_server": "https://chrome-infra-packages.appspot.com",
+                "agent_binary_cipd_vers": "git_revision:d290e92048ea30ad4f74232430604cbf7053557c",
+                "priority": 40,
+                "service_account": "chromeos-test-infra-dev@chromeos-bot.iam.gserviceaccount.com",
+                "wait_for_capacity": true
+              },
+            "task": {
+              "id": {
+                "target": "swarming://chromeos-swarming"
+              }
+            },
+            "caches": [
+              {
+                "name": "builder",
+                "path": "cache/builder"
+              },
+              {
+                "name": "git",
+                "path": "cache/git"
+              },
+              {
+                "name": "vpython",
+                "path": "cache/vpython",
+                "env_var": "VPYTHON_VIRTUALENV_ROOT"
+              }
+            ],
+            "task_dimensions": [
+              {
+                "key": "dut_id",
+                "value": "C223686"
+              },
+              {
+                "key": "pool",
+                "value": "ChromeOSSkylab"
+              }
+            ],
+            "hostname": "chromeos-swarming.appspot.com"
+          },
+          "led": {
+            "shadowed_bucket": "test_runner"
+          }
+        },
+        "tags": [
+          {
+            "key": "analytics_name",
+            "value": "TSEStagingAL.Mobly_PASIT_G3"
+          },
+          {
+            "key": "ants_invocation_id",
+            "value": "I04900000136550729"
+          },
+          {
+            "key": "atp_work_unit_id",
+            "value": "WU76900000202365233"
+          },
+          {
+            "key": "attempt_wu_id",
+            "value": "WU40800000202367151"
+          },
+          {
+            "key": "build",
+            "value": "brya-release/R135-16189.0.0"
+          },
+          {
+            "key": "builder",
+            "value": "test_runner-staging"
+          },
+          {
+            "key": "ctp-fwd-task-name",
+            "value": "TSEStagingAL.Mobly_PASIT_G3"
+          },
+          {
+            "key": "display_name",
+            "value": "brya-release/R135-16189.0.0/al.mobly_pasit_poc-shard-0"
+          },
+          {
+            "key": "label-board",
+            "value": "brya"
+          },
+          {
+            "key": "label-model",
+            "value": "redrix"
+          },
+          {
+            "key": "label-pool",
+            "value": "satlab-mobly-al-bld"
+          },
+          {
+            "key": "label-suite",
+            "value": "al.mobly_pasit_poc"
+          },
+          {
+            "key": "led-job-name",
+            "value": "get-build 8723174944211944081"
+          },
+          {
+            "key": "luci_project",
+            "value": "chromeos"
+          },
+          {
+            "key": "os_type",
+            "value": "al"
+          },
+          {
+            "key": "parent_buildbucket_id",
+            "value": "8723176667892018033"
+          },
+          {
+            "key": "parent_created_by",
+            "value": "user:chromeos-test-infra-prod@chromeos-bot.iam.gserviceaccount.com"
+          },
+          {
+            "key": "parent_task_id",
+            "value": "6f10d0a1c76b3e11"
+          },
+          {
+            "key": "primary_board",
+            "value": "brya"
+          },
+          {
+            "key": "primary_model",
+            "value": "redrix"
+          },
+          {
+            "key": "qs_account",
+            "value": "unmanaged_p2"
+          },
+          {
+            "key": "scheduler",
+            "value": "SCHEDUKE"
+          },
+          {
+            "key": "suite",
+            "value": "al.mobly_pasit_poc"
+          },
+          {
+            "key": "user_agent",
+            "value": "led"
+          }
+        ],
+        "exe": {
+          "cipd_package": "infra/recipe_bundles/chromium.googlesource.com/chromiumos/infra/recipes",
+          "cipd_version": "ctp-staging",
+          "cmd": [
+            "luciexe"
+          ]
+        },
+        "scheduling_timeout": "3600s",
+        "execution_timeout": "57600s",
+        "grace_period": "30s",
+        "wait_for_capacity": true,
+        "retriable": "YES"
+      }
+    },
+    "name": "get-build 8723174944211944081",
+    "final_build_proto_path": "build.proto.json",
+    "real_build": true
+  }
+}
