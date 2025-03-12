@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07973167_31616927",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-12T02:14:05Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "2c726f9e4045d3caac3690ccf0fefa99f4f46aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e8e2bbf_f35da805",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_by_servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-12T02:14:05Z",
+      "side": 1,
+      "message": "that is override, maybe rename to reflect it?",
+      "fixSuggestions": [
+        {
+          "fixId": "38b96fc4_302302cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/firmware_by_servo_execs.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "\t\tEcChipType:                  am.AsString(ctx, \"ec_chip_type\", info.GetChromeos().GetEcChipType()),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2c726f9e4045d3caac3690ccf0fefa99f4f46aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
