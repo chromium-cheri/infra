@@ -157,7 +157,7 @@ func makeAwakeAlwaysExec(ctx context.Context, info *execs.ExecInfo) error {
 	argsMap := info.GetActionArgs(ctx)
 	timeout := argsMap.AsDuration(ctx, "timeout", 10, time.Second)
 	run := info.NewRunner(info.GetDut().Name)
-	_, err := run(ctx, timeout, "settings", "put", "global", "stay_on_while_plugged_in", "3")
+	_, err := run(ctx, timeout, "settings", "put", "global", "stay_on_while_plugged_in", "7")
 	return errors.Annotate(err, "make awake always").Err()
 }
 
