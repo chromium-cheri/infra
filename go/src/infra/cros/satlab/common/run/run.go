@@ -323,10 +323,10 @@ func (c *Run) userDefinedFilters() []*api.CTPFilter {
 // These filters handle partner-specific logic, such as staging and cros-test-finder integration.
 func (c *Run) partnerFilters() []*api.CTPFilter {
 	var partnerFilters []*api.CTPFilter
-	partnerFilters = append(partnerFilters, c.partnerCrosTestFinderFilter())
 	if !c.Desktop {
 		partnerFilters = append(partnerFilters, c.partnerStagingFilter())
 	}
+	partnerFilters = append(partnerFilters, c.partnerCrosTestFinderFilter())
 	return partnerFilters
 }
 
