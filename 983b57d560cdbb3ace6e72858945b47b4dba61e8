@@ -16,6 +16,23 @@
       "message": "tikuta@ fyi for stamping gitlink change",
       "revId": "983b57d560cdbb3ace6e72858945b47b4dba61e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1d9de8_68111a7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-12T21:32:10Z",
+      "side": 1,
+      "message": "(note - if this fails in pkgbuild again I\u0027m going to chump because this is currently blocking the roller)",
+      "revId": "983b57d560cdbb3ace6e72858945b47b4dba61e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
