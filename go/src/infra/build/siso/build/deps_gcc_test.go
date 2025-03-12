@@ -103,6 +103,7 @@ func TestDepsGCCFixCmdInputs_ios(t *testing.T) {
 	setupFile("base/base.cc")
 	setupFile("third_party/llvm-build/Release+Asserts/bin/clang")
 	setupFile("third_party/llvm-build/Release+Asserts/bin/clang++")
+	setupFile("third_party/llvm-build/Release+Asserts/include/module.modulemap")
 	setupFile("buildtools/third_party/libc++/trunk/include/stdout.h")
 	setupFile("build/mac_files/xcode_binaries/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/somefile")
 	setupSymlink("build/mac_files/xcode_binaries/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX13.3.sdk", "MacOSX.sdk")
@@ -142,7 +143,8 @@ func TestDepsGCCFixCmdInputs_ios(t *testing.T) {
 			"-o",
 			"obj/base/base.o",
 		},
-		Dir: "out/siso",
+		Dir:    "out/siso",
+		Inputs: []string{"third_party/llvm-build/Release+Asserts/include/module.modulemap"},
 	}
 
 	gcc := depsGCC{
@@ -168,6 +170,7 @@ func TestDepsGCCFixCmdInputs_ios(t *testing.T) {
 		"out/siso",
 		"out/siso/gen",
 		"third_party/llvm-build/Release+Asserts",
+		"third_party/llvm-build/Release+Asserts/include/module.modulemap",
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("gcc.fixCmdInputs(ctx, b, cmd): diff -want +got:\n%s", diff)
