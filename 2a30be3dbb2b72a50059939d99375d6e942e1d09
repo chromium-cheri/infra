@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00085ec5_a8c2528e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-03-12T20:08:55Z",
+      "side": 1,
+      "message": "Instead you could invoke: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/dev/src/go.chromium.org/chromiumos/test/provision/v2/cros-provision/state-machine/commands/clear_tpm_command.go?q\u003dclear_tpm_owner_request\u0026ss\u003dchromiumos%2Fchromiumos%2Fcodesearch\u0026start\u003d11 ?",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "2a30be3dbb2b72a50059939d99375d6e942e1d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
