@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03bd3741_bcf01899",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-12T07:50:52Z",
+      "side": 1,
+      "message": "doesn\u0027t it add unnecessary inputs to the action?\n\nand can we make sure action\u0027s inputs as biuld step\u0027s direct inputs?\nIIRC, I saw somethings such dependencies via *.inputdeps.",
+      "revId": "beba44b196349621acea10319b97080c73d13a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040c2b2b_64e7ce8a",
+        "filename": "go/src/infra/build/siso/build/deps_gcc_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-12T07:50:52Z",
+      "side": 1,
+      "message": "it will be ignored when creating merkletree\nbecause wantTrees has \"third_party/llvm-build/Release+Asserts\"",
+      "fixSuggestions": [
+        {
+          "fixId": "84f45a86_adb2b906",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc_test.go",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "beba44b196349621acea10319b97080c73d13a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
