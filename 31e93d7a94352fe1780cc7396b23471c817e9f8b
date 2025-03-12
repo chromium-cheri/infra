@@ -20,6 +20,113 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ab14452_e02dd31d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5195,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2025-03-12T15:32:02Z",
+      "side": 1,
+      "message": "This won\u0027t work if FWMP is overriding WP. Does \"FWMP is not overriding WP\" need to be a condition? Repair should check if \"fwmp\" is not in the WP output\u003e",
+      "range": {
+        "startLine": 5195,
+        "startChar": 3,
+        "endLine": 5195,
+        "endChar": 13
+      },
+      "revId": "31e93d7a94352fe1780cc7396b23471c817e9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b8c973_98a3684c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2025-03-12T15:32:02Z",
+      "side": 1,
+      "message": "This is just one good example. Anything without \"fwmp\" is fine. follow_batt_pres, force enable, force disable etc. The point is servo can control wp if the FWMP isn\u0027t controling it.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0b975426_ec27cba6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": "// isFWMPOverrideWPExec check if FWMP is override WP. Check if fwmp shows up in the gsctool -aw output.\n//\n// Bad examples:\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "// Good examples:\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "//\tFlash WP: follow_batt_pres\n//\t at boot: follow_batt_pres\n"
+            }
+          ]
+        }
+      ],
+      "revId": "31e93d7a94352fe1780cc7396b23471c817e9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19563a4c_707d5812",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2025-03-12T15:32:02Z",
+      "side": 1,
+      "message": "failed to read gsc wp state",
+      "range": {
+        "startLine": 156,
+        "startChar": 31,
+        "endLine": 156,
+        "endChar": 50
+      },
+      "revId": "31e93d7a94352fe1780cc7396b23471c817e9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4101fa63_6e898b98",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
         "patchSetId": 2
@@ -55,6 +162,30 @@
           ]
         }
       ],
+      "revId": "31e93d7a94352fe1780cc7396b23471c817e9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac00521_85765b10",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2025-03-12T15:32:02Z",
+      "side": 1,
+      "message": "Maybe \"fwmp not found in wp output. GSC can change it.\"",
+      "parentUuid": "4101fa63_6e898b98",
+      "range": {
+        "startLine": 163,
+        "startChar": 17,
+        "endLine": 163,
+        "endChar": 52
+      },
       "revId": "31e93d7a94352fe1780cc7396b23471c817e9f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
