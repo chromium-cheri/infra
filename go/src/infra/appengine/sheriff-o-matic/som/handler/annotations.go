@@ -265,6 +265,8 @@ func (ah *AnnotationHandler) PostAnnotationsHandler(ctx *router.Context) {
 		return
 	}
 
+	// Also put into bq table for chrome-dev-infra monitoring
+
 	var m []*MonorailBugData
 	annotationResp := makeAnnotationResponse(annotation, m)
 
