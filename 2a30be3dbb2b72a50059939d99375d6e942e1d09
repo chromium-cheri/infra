@@ -46,6 +46,122 @@
       },
       "revId": "2a30be3dbb2b72a50059939d99375d6e942e1d09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "139e0944_fe194563",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-03-12T22:36:00Z",
+      "side": 1,
+      "message": "You should be able to pull it and leverage it iiuc\n\nThere is no actual \"interface\" difference",
+      "parentUuid": "b449323d_05a3a08e",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "2a30be3dbb2b72a50059939d99375d6e942e1d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80c70935_cc0cb8e7",
+        "filename": "go/src/infra/cros/cmd/provision/v2/common-utils/cross-over/full_os_image_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-03-12T22:36:00Z",
+      "side": 1,
+      "message": "We don\u0027t need to output the response.",
+      "range": {
+        "startLine": 235,
+        "startChar": 42,
+        "endLine": 235,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "529512f9_f0eaab8c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/provision/v2/common-utils/cross-over/full_os_image_state.go",
+              "range": {
+                "startLine": 231,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "\tif _, err :\u003d session.CombinedOutput(command); err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/provision/v2/common-utils/cross-over/full_os_image_state.go",
+              "range": {
+                "startLine": 235,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2a30be3dbb2b72a50059939d99375d6e942e1d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cee3492_d941d185",
+        "filename": "go/src/infra/cros/cmd/provision/v2/common-utils/cross-over/full_os_image_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-03-12T22:36:00Z",
+      "side": 1,
+      "message": "```suggestion\n\tlog.Println(\"TPM reset output: \" + string(output))\n```\n\n\nmissing space separator",
+      "range": {
+        "startLine": 235,
+        "startChar": 30,
+        "endLine": 235,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "825c0155_9aa8cdef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/provision/v2/common-utils/cross-over/full_os_image_state.go",
+              "range": {
+                "startLine": 235,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Println(\"TPM reset output: \" + string(output))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2a30be3dbb2b72a50059939d99375d6e942e1d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
