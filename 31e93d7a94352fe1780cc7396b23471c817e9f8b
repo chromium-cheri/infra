@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "985a8c2c_1ab253d2",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5195,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-12T19:41:29Z",
+      "side": 1,
+      "message": "yes, that is to avoid flex devices.",
+      "parentUuid": "2ab14452_e02dd31d",
+      "range": {
+        "startLine": 5195,
+        "startChar": 3,
+        "endLine": 5195,
+        "endChar": 13
+      },
+      "revId": "31e93d7a94352fe1780cc7396b23471c817e9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8b8c973_98a3684c",
@@ -116,6 +140,30 @@
       "side": 1,
       "message": "Ignore the AI suggested fix it\u0027s wrong. I just think we need to convey there\u0027s more than one good example. Any output other than the bad example is fine.",
       "parentUuid": "b8b8c973_98a3684c",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 16
+      },
+      "revId": "31e93d7a94352fe1780cc7396b23471c817e9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4472ce_c3d97024",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-12T19:41:29Z",
+      "side": 1,
+      "message": "i will remove good examples and just keep a bad one. the description tell that we check for fwmp.",
+      "parentUuid": "bd3b4007_8da86093",
       "range": {
         "startLine": 148,
         "startChar": 0,
@@ -228,6 +276,30 @@
       "side": 1,
       "message": "Maybe \"fwmp not found in wp output. GSC can change it.\"",
       "parentUuid": "4101fa63_6e898b98",
+      "range": {
+        "startLine": 163,
+        "startChar": 17,
+        "endLine": 163,
+        "endChar": 52
+      },
+      "revId": "31e93d7a94352fe1780cc7396b23471c817e9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "114bd824_39e3dcec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-12T19:41:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dac00521_85765b10",
       "range": {
         "startLine": 163,
         "startChar": 17,
