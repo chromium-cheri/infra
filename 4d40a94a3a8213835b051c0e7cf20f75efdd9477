@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7512b5f_43f1c72a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-12T00:35:09Z",
+      "side": 1,
+      "message": "updated and dropped dependency to HWID as we collect target by `\"Collect firmware target\"`",
+      "parentUuid": "577a60bf_89a0f503",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 65
+      },
+      "revId": "4d40a94a3a8213835b051c0e7cf20f75efdd9477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93cad819_7cb7bbf7",
@@ -129,6 +153,30 @@
           ]
         }
       ],
+      "revId": "4d40a94a3a8213835b051c0e7cf20f75efdd9477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d12472_c1800ce1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3610,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-12T00:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93cad819_7cb7bbf7",
+      "range": {
+        "startLine": 3610,
+        "startChar": 3,
+        "endLine": 3610,
+        "endChar": 57
+      },
       "revId": "4d40a94a3a8213835b051c0e7cf20f75efdd9477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
