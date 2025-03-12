@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82dd35cf_f189ea50",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-12T05:19:38Z",
+      "side": 1,
+      "message": "IIUC, the `out` won\u0027t be flushed at L1078. So, does it need to be removed from the disk rather than `continue`?",
+      "range": {
+        "startLine": 1054,
+        "startChar": 0,
+        "endLine": 1054,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "97cf1a45_815b33c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/builder.go",
+              "range": {
+                "startLine": 1052,
+                "startChar": 0,
+                "endLine": 1053,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t// out is not set in hashfs, so don\u0027t flush.\n\t\t\t\t// but, we need to remove it from localOutputs,\n\t\t\t\t// so that it won\u0027t be flushed at L1078.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1442904e99356929e9ba5f454e1dc70684431601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
