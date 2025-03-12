@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce60014_307d3091",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-03-12T21:41:08Z",
+      "side": 1,
+      "message": "nit: a comment to explain this magic value.",
+      "range": {
+        "startLine": 160,
+        "startChar": 88,
+        "endLine": 160,
+        "endChar": 89
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "16b10495_318c0406",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/ctr/adb_execs.go",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "\t// 7 means keep awake always.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "827935095758260429cf984f11d4def1812e87a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
