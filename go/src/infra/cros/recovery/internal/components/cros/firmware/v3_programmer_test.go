@@ -47,7 +47,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 			log:    logger,
 		}
 
-		err := p.programEC(ctx, fwBoard, imagePath)
+		err := p.programEC(ctx, fwBoard, imagePath, "")
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
@@ -73,7 +73,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 			log:    logger,
 		}
 
-		err := p.programEC(ctx, fwBoard, imagePath)
+		err := p.programEC(ctx, fwBoard, imagePath, "")
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
@@ -99,7 +99,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 			log:    logger,
 		}
 
-		err := p.programEC(ctx, fwBoard, imagePath)
+		err := p.programEC(ctx, fwBoard, imagePath, "")
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
@@ -125,7 +125,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 			log:    logger,
 		}
 
-		err := p.programEC(ctx, fwBoard, imagePath)
+		err := p.programEC(ctx, fwBoard, imagePath, "")
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
@@ -151,7 +151,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 			log:    logger,
 		}
 
-		err := p.programEC(ctx, fwBoard, imagePath)
+		err := p.programEC(ctx, fwBoard, imagePath, "")
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
@@ -178,7 +178,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 			log:    logger,
 		}
 
-		err := p.programEC(ctx, fwBoard, imagePath)
+		err := p.programEC(ctx, fwBoard, imagePath, "")
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
@@ -204,7 +204,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 			log:    logger,
 		}
 
-		err := p.programEC(ctx, fwBoard, imagePath)
+		err := p.programEC(ctx, fwBoard, imagePath, "")
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
@@ -232,7 +232,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 			log:    logger,
 		}
 
-		err := p.programEC(ctx, fwBoard, imagePath)
+		err := p.programEC(ctx, fwBoard, imagePath, "")
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
