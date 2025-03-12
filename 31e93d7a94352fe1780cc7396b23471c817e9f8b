@@ -104,6 +104,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd3b4007_8da86093",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2025-03-12T15:33:23Z",
+      "side": 1,
+      "message": "Ignore the AI suggested fix it\u0027s wrong. I just think we need to convey there\u0027s more than one good example. Any output other than the bad example is fine.",
+      "parentUuid": "b8b8c973_98a3684c",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 16
+      },
+      "revId": "31e93d7a94352fe1780cc7396b23471c817e9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19563a4c_707d5812",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
         "patchSetId": 2
