@@ -29,6 +29,7 @@ func TestDescMSVCDepsAfterRun(t *testing.T) {
 		"base/foo.h",
 		"base/bar.h",
 		"v1/foo.h",
+		"module.modulemap",
 	} {
 		err = hfs.WriteFile(ctx, dir, in, nil, false, time.Now(), nil)
 		if err != nil {
@@ -53,6 +54,7 @@ func TestDescMSVCDepsAfterRun(t *testing.T) {
 				"base/foo.h",
 				"base/bar.h",
 				"v1/foo.h",
+				"module.modulemap",
 			},
 			Deps: "msvc",
 		},
