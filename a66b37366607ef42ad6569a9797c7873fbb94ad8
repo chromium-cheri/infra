@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2639327_56d1648b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-12T22:23:28Z",
+      "side": 1,
+      "message": "qemu is known broken - will fix separately, but landing this will unblock roller, etc.",
+      "revId": "a66b37366607ef42ad6569a9797c7873fbb94ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
