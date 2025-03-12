@@ -47,6 +47,13 @@ var ForgetMissingsSemaphore = semaphore.New("fs-forget", runtimex.NumCPU()*2)
 // FlushSemaphore is a semaphore to control concurrent flushes.
 var FlushSemaphore = semaphore.New("fs-flush", runtimex.NumCPU()*2)
 
+var (
+	updateDirStatMu     sync.Mutex
+	updateDirStatEstDur time.Duration
+)
+
+const updateDirStatSmoothingFactorInverse = 50
+
 func isExecutable(fi fs.FileInfo, fname string, m map[string]bool) bool {
 	if fi.Mode()&0111 != 0 {
 		return true
@@ -1640,15 +1647,40 @@ func (e *entry) updateDir(ctx context.Context, hfs *HashFS, dname string) []stri
 		if hfs.opt.Ignore(ctx, filepath.Join(dname, name)) {
 			continue
 		}
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		updateDirStatMu.Lock()
+		d := updateDirStatEstDur
+		updateDirStatMu.Unlock()
+		updateStat := func() {
+			started := time.Now()
 			// update entry in e.directory.
-			_, err = hfs.Stat(ctx, dname, name)
+			_, err := hfs.Stat(ctx, dname, name)
 			if err != nil {
 				clog.Warningf(ctx, "updateDir stat %s: %v", name, err)
 			}
-		}()
+			updateDirStatMu.Lock()
+			// calculate exponential smoothing/exponential moving average
+			updateDirStatEstDur += (time.Since(started) - updateDirStatEstDur) / updateDirStatSmoothingFactorInverse
+			d2 := updateDirStatEstDur
+			updateDirStatMu.Unlock()
+			if d < 10*time.Millisecond && d2 >= 10*time.Millisecond {
+				clog.Warningf(ctx, "updateDirStat becomes slow %s->%s", d, d2)
+			} else if d >= 10*time.Millisecond && d2 < 10*time.Millisecond {
+				clog.Warningf(ctx, "updateDirStat becomes fast %s->%s", d, d2)
+			}
+		}
+
+		if d < 10*time.Millisecond {
+			// if stat is fast enough, better to run
+			// serialize to reduce contention
+			updateStat()
+		} else {
+			// if stat is too slow, run concurrently.
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				updateStat()
+			}()
+		}
 	}
 	wg.Wait()
 	clog.Infof(ctx, "updateDir mtime %s %d %s -> %s", dname, len(names), e.mtime, fi.ModTime())
