@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "139d6c18_72476e8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-03-13T16:54:07Z",
+      "side": 1,
+      "message": "This is fine but does not solve the panic. Also, recommend using http://b/403270328 instead as the attached bug is for a different issue.",
+      "revId": "5125abbac545c4dc4be255a4a301495edc026279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
