@@ -134,6 +134,30 @@
       },
       "revId": "656f09a466184cc592b7e2f1cfb25426eef0b7a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517ac95a_b5d380f4",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-13T14:53:13Z",
+      "side": 1,
+      "message": "It\u0027s true we are giving up some granularity but if the objective is to just allow all googlers I don\u0027t think we need it. I think directly coding \"googlers\" makes more clear who has access.\nWe can always go back to the group if for some reason we need more restricted access in the future",
+      "parentUuid": "465025ff_0ff90bad",
+      "range": {
+        "startLine": 51,
+        "startChar": 53,
+        "endLine": 51,
+        "endChar": 61
+      },
+      "revId": "656f09a466184cc592b7e2f1cfb25426eef0b7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
