@@ -69,6 +69,24 @@
       "parentUuid": "c0d56f05_9e2bf6e3",
       "revId": "258dbc20da5b842ad90c33870a8422cc7a6bd846",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7948a87d_f2d108b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-13T16:52:41Z",
+      "side": 1,
+      "message": "i assume that is for scheduling only, if so here is the place where we generate dims (https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/libs/fleet/device/dut/dut_dimensions.go;l\u003d18) and servo component generated https://chromium.googlesource.com/infra/infra/go/src/infra/+/dc0012df6e51/libs/skylab/inventory/swarming/peripherals.go#173",
+      "parentUuid": "d0e9aef6_28fcf0b1",
+      "revId": "258dbc20da5b842ad90c33870a8422cc7a6bd846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
