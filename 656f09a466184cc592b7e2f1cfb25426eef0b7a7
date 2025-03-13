@@ -158,6 +158,30 @@
       },
       "revId": "656f09a466184cc592b7e2f1cfb25426eef0b7a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0522b52f_8a2d3bcd",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-13T15:02:25Z",
+      "side": 1,
+      "message": "Note that adding all Googlers to our MDB group would likely make the MDB group failto export. \n\nIf we wanted to use Konrad\u0027s suggestion, it might be possible to configure our LUCI Auth group to allow all Googlers instead. The main advantage woukd be that it\u0027s easy to rollback / update this change without a deployment if needed. \n\nBut I also think it\u0027s optional - Happy for the final call here to be yours Pietro.",
+      "parentUuid": "517ac95a_b5d380f4",
+      "range": {
+        "startLine": 51,
+        "startChar": 53,
+        "endLine": 51,
+        "endChar": 61
+      },
+      "revId": "656f09a466184cc592b7e2f1cfb25426eef0b7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
