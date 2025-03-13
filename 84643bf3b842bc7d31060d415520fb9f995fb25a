@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c0cc933_d29268fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-13T05:09:09Z",
+      "side": 1,
+      "message": "The change looks good. \nDo you think we can have usueful tests to make sure `presentBlobs` doesn\u0027t behave unexpectedly? or do the existing tests cover it?",
+      "revId": "84643bf3b842bc7d31060d415520fb9f995fb25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5f36322_6e63e29a",
         "filename": "go/src/infra/build/siso/reapi/cas.go",
         "patchSetId": 1
