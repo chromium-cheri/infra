@@ -101,6 +101,7 @@ func TestDepsGCCFixCmdInputs_ios(t *testing.T) {
 	setupDir("out/siso/gen")
 	setupDir("out/siso/obj/base")
 	setupFile("base/base.cc")
+	setupFile("base/module.modulemap")
 	setupFile("third_party/llvm-build/Release+Asserts/bin/clang")
 	setupFile("third_party/llvm-build/Release+Asserts/bin/clang++")
 	setupFile("buildtools/third_party/libc++/trunk/include/stdout.h")
@@ -142,7 +143,8 @@ func TestDepsGCCFixCmdInputs_ios(t *testing.T) {
 			"-o",
 			"obj/base/base.o",
 		},
-		Dir: "out/siso",
+		Dir:    "out/siso",
+		Inputs: []string{"base/module.modulemap"},
 	}
 
 	gcc := depsGCC{
@@ -163,6 +165,7 @@ func TestDepsGCCFixCmdInputs_ios(t *testing.T) {
 	}
 	want := []string{
 		".",
+		"base/module.modulemap",
 		"build/mac_files/xcode_binaries/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX13.3.sdk",
 		"buildtools/third_party/libc++/trunk/include",
 		"out/siso",
