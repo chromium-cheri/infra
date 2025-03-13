@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74fd9f3e_7afcf8a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-13T01:56:56Z",
+      "side": 1,
+      "message": "seens no concurrent stat on desktop machine?\n\n```\n+ SISO_PATH\u003d                            \n+ siso version\nsiso v1.1.19                                                                    \n                    \nCIPD package name: infra/build/siso/linux-amd64                                \nCIPD instance ID:  Pm-9qv9CEhyUNqp5FxgceC-Z56SeSTaK-3ZzMwk77TMC\nCIPD URL: https://chrome-infra-packages.appspot.com/p/infra/build/siso/linux-amd\n64/+/Pm-9qv9CEhyUNqp5FxgceC-Z56SeSTaK-3ZzMwk77TMC\nhttps://chromium.googlesource.com/infra/infra/+/572259d5546af5d8c3858169c774639e\n48033e44\n572259d554 siso: rebuild step if deps log is stale                               2025-03-06T07:53:00Z by ukai@google.com                                        + echo                                                                          \n                    \n+ SISO_PATH\u003d/tmp/siso.tip                                                       + siso version\ndepot_tools/siso.py: Using Siso binary from SISO_PATH: /tmp/siso.tip.\nsiso v1.1.20\ngo      go1.25-20250216-RC00 cl/727547642 +d524e1eccd X:fieldtrack,boringcrypto\nbuild   vcs.revision\u003d7a7dcb9acdafc37c7d0bdcc3be314eb390086760                   build   vcs.time\u003d2025-03-12T23:40:55Z\nbuild   vcs.modified\u003dfalse                                                      \n+ echo\n                    \n+ SISO_PATH\u003d/tmp/siso.new                                                       + siso version\ndepot_tools/siso.py: Using Siso binary from SISO_PATH: /tmp/siso.new.\nsiso v1.1.20\ngo      go1.25-20250216-RC00 cl/727547642 +d524e1eccd X:fieldtrack,boringcrypto\nbuild   vcs.revision\u003d8bc82fa1ea7b0573d9b51dca2bebd1e77436d62c\nbuild   vcs.time\u003d2025-03-13T00:03:22Z                                           \nbuild   vcs.modified\u003dfalse           \n+ echo  \n+ hyperfine --warmup 1 --prepare \u0027gn clean out/x\u0027 -n base \u0027SISO_PATH\u003d siso ninja -C out/x build.ninja\u0027 -n tip \u0027SISO_PATH\u003d/tmp/siso.tip siso ninja -C out/x build.ninja\u0027 -n patched \u0027SISO_PATH\u003d/tmp/siso.new siso ninja -C out/x build.ninja\u0027\nBenchmark 1: base\n  Time (mean ± σ):     15.310 s ±  0.147 s    [User: 121.889 s, System: 77.890 s]\n  Range (min … max):   15.093 s … 15.581 s    10 runs\n \nBenchmark 2: tip\n  Time (mean ± σ):     17.515 s ±  0.142 s    [User: 158.139 s, System: 118.131 s]\n  Range (min … max):   17.330 s … 17.788 s    10 runs\n \nBenchmark 3: patched\n  Time (mean ± σ):     16.079 s ±  0.108 s    [User: 124.041 s, System: 103.680 s]\n  Range (min … max):   15.892 s … 16.228 s    10 runs\n \nSummary\n  base ran\n    1.05 ± 0.01 times faster than patched\n    1.14 ± 0.01 times faster than tip\n```",
+      "parentUuid": "f54de73c_eb909fa9",
+      "revId": "61faa39873d8d34322a4f45ed174f13e02bed0e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "810dba53_580a852a",
