@@ -1,0 +1,115 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47283488_240d5cb3",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-13T14:19:07Z",
+      "side": 1,
+      "message": "are we sure we want to do it in the code?\n\nadding googlers as a member of fleet-console-access would give us more granular control, with possibility to restrict or add other members without modifying the code. This also includes OTAs",
+      "range": {
+        "startLine": 51,
+        "startChar": 53,
+        "endLine": 51,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0f2beb7d_0da28e79",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/server/secrets/secretmanager\"\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "// Options returns the server options for the fleet console.\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "\t\tsecrets.NewModuleFromFlags(secretmanager.NewModuleFromFlags()),\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "\t\"/fleetconsole.FleetConsole/CleanExit\":            \"mdb/fleet-console-eng\",\n\t\"/fleetconsole.FleetConsole/CountDevices\":         \"mdb/fleet-console-eng\",\n\t\"/fleetconsole.FleetConsole/GetDeviceDimensions\":  \"mdb/fleet-console-eng\",\n\t\"/fleetconsole.FleetConsole/ListDevices\":          \"mdb/fleet-console-eng\",\n\t\"/fleetconsole.FleetConsole/ListResourceRequests\": \"mdb/fleet-console-eng\",\n\t\"/fleetconsole.FleetConsole/Ping\":                 \"mdb/fleet-console-eng\",\n\t\"/fleetconsole.FleetConsole/PingDB\":               \"mdb/fleet-console-eng\",\n\t\"/fleetconsole.FleetConsole/PingBigQuery\":         \"mdb/fleet-console-eng\",\n\t\"/fleetconsole.FleetConsole/PingDeviceManager\":    \"mdb/fleet-console-eng\",\n\t\"/fleetconsole.FleetConsole/PingUfs\":              \"mdb/fleet-console-eng\",\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "// ServerMain is the main function for the fleet console server.\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "// ConfigureCORS configures the CORS policy for the fleet console server.\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "// GetDeviceManagerClient returns a new device manager client.\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "// GetUfsClient returns a new UFS client.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "656f09a466184cc592b7e2f1cfb25426eef0b7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
