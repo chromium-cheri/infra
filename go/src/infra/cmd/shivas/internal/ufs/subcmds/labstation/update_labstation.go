@@ -25,6 +25,7 @@ import (
 	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/infra/cmdsupport/cmdlib"
 	"go.chromium.org/infra/libs/fleet/device/schedulingunit"
+	"go.chromium.org/infra/libs/skylab/buildbucket"
 	"go.chromium.org/infra/libs/skylab/common/heuristics"
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	chromeosLab "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab"
@@ -198,27 +199,44 @@ func (c *updateLabstation) innerRun(a subcommands.Application, args []string, en
 			// Check if deploy task is required or force deploy is set.
 			if c.forceDeploy || c.isDeployTaskRequired(req) {
 				host := req.MachineLSE.GetHostname()
-				sc, err := utils.SchedukeClient(ctx, ic, authOpts, host)
+				realBuilderName := buildbucket.GetBuilderName(utils.DeploymentBuilderName, "")
+				sc, contextNamespace, adminService, err := utils.PrepareAdminParams(ctx, host, realBuilderName, e.AdminService, ic, authOpts)
 				if err != nil {
 					return errors.Annotate(err, "creating Scheduke client").Err()
 				}
-				deployParams := utils.DeployTaskParams{
-					Client:           bbClient,
-					SchedulingClient: sc,
-					Env:              e,
-					Unit:             host,
-					SessionTag:       sessionTag,
-					UseLatestVersion: c.latestVersion,
-					BBProject:        c.deployBBProject,
-					BBBucket:         c.deployBBBucket,
-					BBBuilderName:    ufsUtil.GetDeployBBBuilderName(req.MachineLSE.GetHostname(), ""),
-				}
 
-				err = utils.ScheduleDeployTask(ctx, deployParams)
+				_, _, err = buildbucket.CreateTask(
+					ctx,
+					bbClient,
+					sc,
+					buildbucket.GetCipdVersion(c.latestVersion),
+					&buildbucket.Params{
+						UnitName:       host,
+						TaskName:       string(buildbucket.Deploy),
+						BuilderName:    realBuilderName,
+						BuilderBucket:  c.deployBBBucket,
+						BuilderProject: c.deployBBProject,
+						EnableRecovery: true,
+						AdminService:   adminService,
+						// NOTE: We use the UFS service, not the Inventory service here.
+						InventoryService:   e.UnifiedFleetService,
+						InventoryNamespace: contextNamespace,
+						UpdateInventory:    true,
+						ExtraTags: []string{
+							sessionTag,
+							"task:deploy",
+							utils.ShivasClientTag,
+							fmt.Sprintf("inventory_namespace:%s", contextNamespace),
+							fmt.Sprintf("version:%s", buildbucket.GetCipdVersion(c.latestVersion)),
+						},
+					},
+					"shivas",
+				)
+
 				if err != nil {
-					c.verbosePrint("Unable to deploy task for %s: %s\n", req.MachineLSE.GetHostname(), err.Error())
+					c.verbosePrint("Unable to deploy task for %s: %s\n", host, err.Error())
 				}
-				resTable.RecordResult(swarmingOp, req.MachineLSE.GetHostname(), err)
+				resTable.RecordResult(swarmingOp, host, err)
 			} else {
 				resTable.RecordSkip(swarmingOp, req.MachineLSE.GetHostname(), "Deploy task not required")
 			}
