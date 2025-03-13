@@ -202,6 +202,48 @@
       ],
       "revId": "8dd97d38e9004567aaa2ede43fab1b0b4c20d0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ba5343_5223cb13",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-13T05:48:13Z",
+      "side": 1,
+      "message": "I think it is redundant to have additional mechanism to extract this kind of inputs from other than ninja build file if dependencies are already written there.",
+      "parentUuid": "4265a7a2_96ebd23b",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "8dd97d38e9004567aaa2ede43fab1b0b4c20d0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "120150e0_a378aa4c",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-13T05:48:13Z",
+      "side": 1,
+      "message": "Hmm, it is better to expand phony targets if those are given as dependencies in ninja file then?",
+      "parentUuid": "9ceed588_0ecbdeab",
+      "revId": "8dd97d38e9004567aaa2ede43fab1b0b4c20d0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

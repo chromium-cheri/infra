@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82a89ec_0e6afdc2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-13T05:48:13Z",
+      "side": 1,
+      "message": "GN currently uses *.inputs for phony and siso handles such aliases correctly?\nhttps://source.chromium.org/search?q\u003dbuild.*%5C.input%5B%5E%2F%5D%20f:ninja$\u0026sq\u003d\u0026ss\u003dchromium%2Fchromium%2Fsrc:out%2F",
+      "parentUuid": "3b918ca6_0915d8b7",
+      "revId": "beba44b196349621acea10319b97080c73d13a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "040c2b2b_64e7ce8a",
