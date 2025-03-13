@@ -1640,15 +1640,23 @@ func (e *entry) updateDir(ctx context.Context, hfs *HashFS, dname string) []stri
 		if hfs.opt.Ignore(ctx, filepath.Join(dname, name)) {
 			continue
 		}
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		if hfs.OnCog() {
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				// update entry in e.directory.
+				_, err = hfs.Stat(ctx, dname, name)
+				if err != nil {
+					clog.Warningf(ctx, "updateDir stat %s: %v", name, err)
+				}
+			}()
+		} else {
 			// update entry in e.directory.
 			_, err = hfs.Stat(ctx, dname, name)
 			if err != nil {
 				clog.Warningf(ctx, "updateDir stat %s: %v", name, err)
 			}
-		}()
+		}
 	}
 	wg.Wait()
 	clog.Infof(ctx, "updateDir mtime %s %d %s -> %s", dname, len(names), e.mtime, fi.ModTime())
