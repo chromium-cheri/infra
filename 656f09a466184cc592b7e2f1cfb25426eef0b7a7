@@ -110,6 +110,30 @@
       ],
       "revId": "656f09a466184cc592b7e2f1cfb25426eef0b7a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "465025ff_0ff90bad",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-13T14:20:26Z",
+      "side": 1,
+      "message": "please ignore the AI fix, I added it by accident",
+      "parentUuid": "47283488_240d5cb3",
+      "range": {
+        "startLine": 51,
+        "startChar": 53,
+        "endLine": 51,
+        "endChar": 61
+      },
+      "revId": "656f09a466184cc592b7e2f1cfb25426eef0b7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
