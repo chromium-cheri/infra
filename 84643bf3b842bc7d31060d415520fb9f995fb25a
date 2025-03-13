@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f36322_6e63e29a",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-13T00:49:46Z",
+      "side": 1,
+      "message": "is it worth to wait for in-flight check?\nallow some concurrent check would reduce latency?",
+      "fixSuggestions": [
+        {
+          "fixId": "73e0cb6a_32971634",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/reapi/cas.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/reapi/cas.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\tFileSemaphore \u003d make(chan struct{}, runtimex.NumCPU())\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/reapi/cas.go",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 209,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/reapi/cas.go",
+              "range": {
+                "startLine": 216,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tif m !\u003d nil {\n\t\t\t\t\tm.Unlock()\n\t\t\t\t}\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/reapi/cas.go",
+              "range": {
+                "startLine": 261,
+                "startChar": 0,
+                "endLine": 262,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tif m !\u003d nil {\n\t\t\t\t\tm.(*sync.RWMutex).Unlock()\n\t\t\t\t}\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/reapi/cas.go",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tif m !\u003d nil {\n\t\t\t\t\t\tm.(*sync.RWMutex).Unlock()\n\t\t\t\t\t}\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/reapi/cas.go",
+              "range": {
+                "startLine": 283,
+                "startChar": 0,
+                "endLine": 284,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif m !\u003d nil {\n\t\t\t\tm.RLock()\n\t\t\t}\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/reapi/cas.go",
+              "range": {
+                "startLine": 496,
+                "startChar": 0,
+                "endLine": 501,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tFileSemaphore \u003c- struct{}{}\n\t\t\tb, err \u003d readAll(ctx, data)\n\t\t\t\u003c-FileSemaphore\n"
+            }
+          ]
+        }
+      ],
+      "revId": "84643bf3b842bc7d31060d415520fb9f995fb25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
