@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45043217_a6ed9d71",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-13T10:31:36Z",
+      "side": 1,
+      "message": "I think that if you are going to make this number 8 you should put it at the end of the proto definition so they stay in order",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c8cc5a91_2795ca99",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 242,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 253,
+                "endChar": 0
+              },
+              "replacement": "\n  // Expected ETA for the resource request.\n  DateOnly expected_eta \u003d 8;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "430aeae4683b3527b3dd258b0109d487374749f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
