@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5bd913e_3259fb97",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-03-13T09:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d77cb7b_ebe8a7b3",
+      "range": {
+        "startLine": 446,
+        "startChar": 4,
+        "endLine": 446,
+        "endChar": 36
+      },
+      "revId": "71cf99428654d65a576da8ba51d6a5f501e277dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f999e369_1ceee873",
@@ -96,6 +120,30 @@
           ]
         }
       ],
+      "revId": "71cf99428654d65a576da8ba51d6a5f501e277dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "262e4566_59bde9fb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-03-13T09:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f999e369_1ceee873",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 183,
+        "endChar": 11
+      },
       "revId": "71cf99428654d65a576da8ba51d6a5f501e277dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
