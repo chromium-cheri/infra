@@ -5,7 +5,6 @@
 package tasks
 
 import (
-	"context"
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
@@ -22,7 +21,6 @@ import (
 	"go.chromium.org/infra/cmd/shivas/site"
 	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/infra/cros/recovery/config"
-	schedulingapi "go.chromium.org/infra/libs/fleet/scheduling/api"
 	"go.chromium.org/infra/libs/skylab/buildbucket"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 )
@@ -92,7 +90,7 @@ func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env sub
 	if err != nil {
 		return err
 	}
-	uc := ufsAPI.NewFleetPRPCClient(&prpc.Client{
+	ic := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.UnifiedFleetService,
 		Options: site.DefaultPRPCOptions(c.envFlags),
@@ -106,12 +104,48 @@ func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env sub
 	}
 	c.session = fmt.Sprintf("admin-session:%s", c.session)
 	for _, host := range args {
-		sc, err := utils.SchedukeClient(ctx, uc, authOpts, host)
+		hive := utils.GetHive(ctx, ic, host)
+		realBuilderName := buildbucket.GetBuilderName(utils.ReserveBuilderName, hive)
+		sc, contextNamespace, adminService, err := utils.PrepareAdminParams(ctx, host, realBuilderName, e.AdminService, ic, authOpts)
 		if err != nil {
 			fmt.Fprintf(a.GetErr(), "%s: failed to create Scheduke client %s\n", host, err)
 			continue
 		}
-		if url, _, err := c.scheduleReserveBuilder(ctx, bc, sc, e, host, ns); err != nil {
+
+		tags := []string{
+			c.session,
+			"task:reserve",
+			utils.ShivasClientTag,
+			fmt.Sprintf("version:%s", buildbucket.CIPDProd),
+			fmt.Sprintf("comment:%s", c.comment),
+			"qs_account:unmanaged_p0",
+		}
+		if user, err := user.Current(); err == nil && user != nil && user.Username != "" {
+			tags = append(tags, fmt.Sprintf("user:%s", user.Username))
+		}
+
+		url, _, err := buildbucket.CreateTask(
+			ctx,
+			bc,
+			sc,
+			buildbucket.CIPDProd,
+			&buildbucket.Params{
+				UnitName:           host,
+				TaskName:           string(buildbucket.Custom),
+				BuilderName:        realBuilderName,
+				AdminService:       adminService,
+				InventoryService:   e.UnifiedFleetService,
+				InventoryNamespace: contextNamespace,
+				NoStepper:          false,
+				NoMetrics:          false,
+				UpdateInventory:    true,
+				Configuration:      c.config,
+				ExtraTags:          tags,
+			},
+			"shivas",
+		)
+
+		if err != nil {
 			fmt.Fprintf(a.GetErr(), "%s: fail with %s\n", host, err)
 		} else {
 			fmt.Fprintf(a.GetErr(), "%s: %s\n", host, url)
@@ -119,39 +153,6 @@ func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env sub
 	}
 	utils.PrintTasksBatchLink(a.GetErr(), e.SwarmingService, c.session)
 	return nil
-}
-
-// scheduleReserveBuilder schedules a labpack Buildbucket builder/recipe with the necessary arguments to run reserve.
-func (c *reserveDuts) scheduleReserveBuilder(ctx context.Context, bc buildbucket.Client, sc schedulingapi.TaskSchedulingAPI, e site.Environment, host, namespace string) (string, int64, error) {
-	// TODO(b/229896419): refactor to hide labpack.Params struct.
-	v := buildbucket.CIPDProd
-	tags := []string{
-		c.session,
-		"task:reserve",
-		parisClientTag,
-		fmt.Sprintf("version:%s", v),
-		fmt.Sprintf("comment:%s", c.comment),
-		"qs_account:unmanaged_p0",
-	}
-	if user, err := user.Current(); err == nil && user != nil && user.Username != "" {
-		tags = append(tags, fmt.Sprintf("user:%s", user.Username))
-	}
-	p := &buildbucket.Params{
-		UnitName:     host,
-		TaskName:     string(buildbucket.Custom),
-		BuilderName:  "reserve",
-		AdminService: e.AdminService,
-		// NOTE: We use the UFS service, not the Inventory service here.
-		InventoryService:   e.UnifiedFleetService,
-		InventoryNamespace: namespace,
-		NoStepper:          false,
-		NoMetrics:          false,
-		UpdateInventory:    true,
-		Configuration:      c.config,
-		ExtraTags:          tags,
-	}
-	url, taskID, err := buildbucket.CreateTask(ctx, bc, sc, v, p, "shivas")
-	return url, taskID, errors.Annotate(err, "scheduleReserveBuilder").Err()
 }
 
 // initConfig initializes config used for scheduling reserve tasks.

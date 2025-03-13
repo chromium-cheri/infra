@@ -192,29 +192,44 @@ func (c *addLabstation) innerRun(a subcommands.Application, args []string, env s
 		}
 		err := c.addLabstationToUFS(ctx, ic, params)
 		resTable.RecordResult(ufsOp, params.Labstation.GetHostname(), err)
+
+		// Trigger Deployment Job
 		host := params.Labstation.GetHostname()
-		sc, err := utils.SchedukeClient(ctx, ic, authOpts, host)
+		realBuilderName := buildbucket.GetBuilderName(utils.DeploymentBuilderName, "")
+		sc, contextNamespace, adminService, err := utils.PrepareAdminParams(ctx, host, realBuilderName, e.AdminService, ic, authOpts)
 		if err != nil {
-			return errors.Annotate(err, "creating Scheduke client").Err()
-		}
-		if err == nil {
-			scheduleDeployParams := utils.DeployTaskParams{
-				Client:           bbClient,
-				SchedulingClient: sc,
-				Env:              e,
-				Unit:             host,
-				SessionTag:       sessionTag,
-				UseLatestVersion: c.latestVersion,
-				BBProject:        c.deployBBProject,
-				BBBucket:         c.deployBBBucket,
-				BBBuilderName:    ufsUtil.GetDeployBBBuilderName(params.Labstation.GetHostname(), ""),
-			}
-			dErr := utils.ScheduleDeployTask(ctx, scheduleDeployParams)
-			resTable.RecordResult(swarmingOp, params.Labstation.GetHostname(), dErr)
-		} else {
-			// Record deploy task skip.
 			resTable.RecordSkip(swarmingOp, params.Labstation.GetHostname(), "")
+			continue
 		}
+
+		_, _, dErr := buildbucket.CreateTask(
+			ctx,
+			bbClient,
+			sc,
+			buildbucket.GetCipdVersion(c.latestVersion),
+			&buildbucket.Params{
+				UnitName:       host,
+				TaskName:       string(buildbucket.Deploy),
+				BuilderName:    realBuilderName,
+				BuilderBucket:  c.deployBBBucket,
+				BuilderProject: c.deployBBProject,
+				EnableRecovery: true,
+				AdminService:   adminService,
+				// NOTE: We use the UFS service, not the Inventory service here.
+				InventoryService:   e.UnifiedFleetService,
+				InventoryNamespace: contextNamespace,
+				UpdateInventory:    true,
+				ExtraTags: []string{
+					sessionTag,
+					"task:deploy",
+					utils.ShivasClientTag,
+					fmt.Sprintf("inventory_namespace:%s", contextNamespace),
+					fmt.Sprintf("version:%s", buildbucket.GetCipdVersion(c.latestVersion)),
+				},
+			},
+			"shivas",
+		)
+		resTable.RecordResult(swarmingOp, params.Labstation.GetHostname(), dErr)
 	}
 	// Print session URL if atleast one of the tasks was deployed.
 	if resTable.IsSuccessForAny(swarmingOp) {
