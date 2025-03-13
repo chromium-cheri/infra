@@ -11,8 +11,8 @@ import (
 )
 
 const (
-	DevInstance  = ""
-	ProdInstance = ""
+	DevInstance  = "staging.ufs.api.cr.dev"
+	ProdInstance = "ufs.api.cr.dev"
 )
 
 // Driver defines the interface for data drivers.

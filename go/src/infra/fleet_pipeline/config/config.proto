@@ -1,0 +1,76 @@
+syntax = "proto3";
+
+package fleetpipeline.config;
+
+option go_package = "infra/fleet_pipeline/config";
+
+message UFS{
+  string server = 1;
+  string namespace = 2;
+}
+
+message Bigquery {
+  string project_id = 1;
+  string query = 2;
+}
+
+message Swarming {
+  string server = 1;
+  string rpc = 2; // e.g. swarming.v2.Bots.ListBots
+}
+
+message FileSource {
+  string path = 1; // local path or GCS path
+  string content_type = 2;
+}
+
+message DataSource {
+  repeated string select = 1;
+  oneof from {
+    Bigquery big_query = 2;
+    Swarming swarming = 3;
+    UFS ufs = 4;
+    FileSource file = 5;
+  }
+  Filter where = 6;
+}
+
+message LogicalExpression {}
+
+message Filter {
+  map<string, string> simple = 1; // simple key value pairs will be 'And'
+  LogicalExpression advanced = 2;
+}
+
+message GroupBy {}
+
+message Transformer {
+  oneof transformer{
+    GroupBy group_by = 1;
+    int64 limit = 2;
+  }
+}
+
+message Destination {
+  oneof destination {
+    UFS ufs = 1;
+  }
+}
+
+message Definition {
+  DataSource from = 1;
+  repeated Transformer transformers = 2;
+  repeated Destination drivers = 3;
+}
+
+message Pipeline {
+  Definition definition = 1;
+
+  oneof trigger {
+    string cron_schedule = 2; // Trigger based on a cron schedule.
+  }
+
+  string name = 3;
+  string description = 4;
+  repeated string owner = 5;
+}

@@ -5,55 +5,113 @@ import (
 	"flag"
 	"fmt"
 	"log"
-	"strings"
+	"os"
+	"path/filepath"
+	"sync"
 
-	"go.chromium.org/infra/fleet_pipeline/internal/fetcher"
+	"google.golang.org/protobuf/encoding/protojson"
+
+	"go.chromium.org/infra/fleet_pipeline/config"
 	"go.chromium.org/infra/fleet_pipeline/internal/driver"
+	"go.chromium.org/infra/fleet_pipeline/internal/fetcher"
+	"go.chromium.org/infra/fleet_pipeline/internal/pipelinedata"
 )
 
 func main() {
-	ctx := context.Background()
-	filePath := flag.String("file", "", "Path to the file (local or GCS object path)")
+	configDir := flag.String("config-dir", ".", "Directory containing .cfg files")
 	flag.Parse()
 
-	if *filePath == "" {
-		log.Fatal("Please provide the file path using the -file flag.")
-	}
+	ctx := context.Background()
+	processConfigs(ctx, *configDir)
+}
 
-	var source fetcher.FileSource
-	if strings.HasPrefix(*filePath, "gs://") {
-		// GCS file path: gs://bucket/object
-		parts := strings.SplitN(strings.TrimPrefix(*filePath, "gs://"), "/", 2)
-		if len(parts) != 2 {
-			log.Fatalf("Invalid GCS path: %s", *filePath)
-		}
-		source = &fetcher.GCSFile{BucketName: parts[0], ObjectName: parts[1]}
-	} else {
-		// Local file path
-		source = &fetcher.LocalFile{FilePath: *filePath}
-	}
-
-	var parser fetcher.FileParser
-	if strings.HasSuffix(*filePath, ".json") {
-		parser = fetcher.JSONParser
-	} else if strings.HasSuffix(*filePath, ".csv") {
-		parser = fetcher.CSVParser
-	} else {
-		log.Fatalf("Unsupported file type: %s", *filePath)
-	}
-
-	fileFetcher := fetcher.NewFileFetcher(source, parser)
-	table, err := fileFetcher.Fetch(ctx)
+func processConfigs(ctx context.Context, configDir string) {
+	files, err := os.ReadDir(configDir)
 	if err != nil {
-		log.Fatalf("Failed to fetch data: %v", err)
+		log.Fatalf("Error reading directory: %v", err)
 	}
 
-	// Print the table (or use it as needed)
-	fmt.Printf("Columns: %v\n", table.Columns)
-	fmt.Printf("Rows: %v\n", table.Rows)
+	var wg sync.WaitGroup
 
-	driver := driver.NewUFS(driver.DevInstance, map[string]string {"name": "dut_name", "state": "new_state"})
-	if err:= driver.Drive(ctx, table); err!=nil{
-		fmt.Printf("exec: %s", err)
+	for _, file := range files {
+		if !file.IsDir() && filepath.Ext(file.Name()) == ".cfg" {
+			filePath := filepath.Join(configDir, file.Name())
+			cfg := loadConfigFile(filePath)
+			if cfg != nil {
+				wg.Add(1)
+				go func() {
+					defer wg.Done()
+					createPipeline(ctx, cfg)
+				}()
+			}
+		}
 	}
+
+	wg.Wait()
+	fmt.Println("All configurations processed.")
+}
+
+func loadConfigFile(filePath string) *config.Pipeline {
+	data, err := os.ReadFile(filePath)
+	if err != nil {
+		log.Printf("Error reading config file %s: %v", filePath, err)
+		return nil
+	}
+
+	cfg := &config.Pipeline{}
+	err = protojson.Unmarshal(data, cfg)
+	if err != nil {
+		log.Printf("Error unmarshalling config file %s: %v", filePath, err)
+		return nil
+	}
+
+	return cfg
+}
+
+func createPipeline(ctx context.Context, cfg *config.Pipeline) {
+	fmt.Printf("Starting goroutine for pipeline: %s\n", cfg.GetName())
+
+	fetcherObj , err:= createFetcher(cfg.GetName(), cfg.GetDefinition().GetFrom())
+	if err!=nil{
+		log.Printf("Failed to creeate fetcher: %s", err)
+		return
+	}
+	if fetcherObj == nil {
+		return
+	}
+
+	table, err := fetcherObj.Fetch(ctx)
+	if err != nil {
+		log.Printf("Error during fetch for pipeline: %s, error: %v", cfg.GetName(), err)
+		return
+	}
+
+	processDrivers(ctx, cfg.GetName(), cfg.GetDefinition(), table)
+
+	fmt.Printf("Finished goroutine for pipeline: %s\n", cfg.GetName())
+}
+
+func createFetcher(name string, source *config.DataSource) (fetcher.Fetcher, error) {
+	if source.GetFile() != nil {
+		return fetcher.NewFileFetcherFromPath(source.GetFile().GetPath())
+	}
+	if s:=source.GetBigQuery() ; s!= nil {
+		return fetcher.NewBigquery(s.GetProjectId(), s.GetQuery()), nil
+	}
+
+	return nil, fmt.Errorf("Error creating fetcher for pipeline: %s, unknown source type",name) 
+}
+
+func processDrivers(ctx context.Context, name string, dest *config.Definition, table *pipelinedata.Table) {
+	for _, driver := range dest.GetDrivers() {
+		driverObj := createDriver(name, driver)
+
+		if err := driverObj.Drive(ctx, table); err != nil { // Pass context and table to driver
+			log.Printf("Error during drive for pipeline: %s, error: %v", name, err)
+		}
+	}
+}
+
+func createDriver(name string, driver *config.Destination) driver.Driver {
+	return nil
 }

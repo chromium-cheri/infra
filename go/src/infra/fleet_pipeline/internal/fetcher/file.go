@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/csv"
 	"encoding/json"
+	"strings"
 	"fmt"
 	"io"
 	"os"
@@ -66,6 +67,36 @@ func NewFileFetcher(source FileSource, parser FileParser) *FileFetcher {
 	return &FileFetcher{Source: source, Parser: parser}
 }
 
+func NewFileFetcherFromPath(filePath string)( *FileFetcher, error) {
+	if filePath == "" {
+		return nil, fmt.Errorf("empty filepath")
+	}
+
+	var source FileSource
+	if strings.HasPrefix(filePath, "gs://") {
+		// GCS file path: gs://bucket/object
+		parts := strings.SplitN(strings.TrimPrefix(filePath, "gs://"), "/", 2)
+		if len(parts) != 2 {
+			return nil, fmt.Errorf("Invalid GCS path: %s", filePath)
+		}
+		source = &GCSFile{BucketName: parts[0], ObjectName: parts[1]}
+	} else {
+		// Local file path
+		source = &LocalFile{FilePath: filePath}
+	}
+
+	var parser FileParser
+	if strings.HasSuffix(filePath, ".json") {
+		parser = JSONParser
+	} else if strings.HasSuffix(filePath, ".csv") {
+		parser = CSVParser
+	} else {
+		return nil, fmt.Errorf("Unsupported file type: %s", filePath)
+	}
+
+	return NewFileFetcher(source, parser), nil
+
+}
 // Fetch fetches data from the FileSource using the FileParser and returns a *pipelinedata.Table.
 func (f *FileFetcher) Fetch(ctx context.Context) (*pipelinedata.Table, error) {
 	reader, err := f.Source.Open(ctx)
