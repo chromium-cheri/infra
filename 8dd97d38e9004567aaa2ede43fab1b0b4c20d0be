@@ -167,6 +167,41 @@
       ],
       "revId": "8dd97d38e9004567aaa2ede43fab1b0b4c20d0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ceed588_0ecbdeab",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-13T03:17:02Z",
+      "side": 1,
+      "message": "would want to exclude phony ?\n(or might want to filter phony in *StepDef.Input?)",
+      "fixSuggestions": [
+        {
+          "fixId": "cddbba02_0f38f0f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "\tinputs :\u003d cmd.Inputs[:0]\n\tfor _, input :\u003d range cmd.Inputs {\n\t\tif !step.def.Binding(\"phony\").Contains(input) {\n\t\t\tinputs \u003d append(inputs, input)\n\t\t}\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8dd97d38e9004567aaa2ede43fab1b0b4c20d0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
