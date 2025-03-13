@@ -1,0 +1,269 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae38e32_8890c8b7",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-13T17:52:45Z",
+      "side": 1,
+      "message": "why didn\u0027t we have it for labstations? as clank also will have them.",
+      "range": {
+        "startLine": 313,
+        "startChar": 23,
+        "endLine": 313,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "77a1708c_0f5c90b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "\t\tc.Flags.StringVar(\u0026c.hive, \"hive\", \"\", \"Hive that the DUT belongs to. Example: satlab-abc123. If not provided, it will be inferred from the hostname.\")\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+              "range": {
+                "startLine": 313,
+                "startChar": 0,
+                "endLine": 314,
+                "endChar": 0
+              },
+              "replacement": "\t\tdeployBuilderHive :\u003d ufsUtil.GetHiveForDut(unitName, c.hive, c.hostname)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "30d44ec76b04274a84c883f332eac74b2a1f741d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a308916e_20f21657",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-13T17:52:45Z",
+      "side": 1,
+      "message": "based on other cases expected to return error as fail to determine critical data.\n\nif we keep skip then we need fix it in other placed and provide reason for the skip record.",
+      "range": {
+        "startLine": 201,
+        "startChar": 3,
+        "endLine": 202,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cce054e8_48630b2f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 202,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tresTable.RecordResult(swarmingOp, params.Labstation.GetHostname(), err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "30d44ec76b04274a84c883f332eac74b2a1f741d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36476ce9_ce957097",
+        "filename": "go/src/infra/cmd/shivas/utils/admin_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-13T17:52:45Z",
+      "side": 1,
+      "message": "lpease add names for return params to undertand what is expected to be return. i would use new type with fields which can be used later for simplicity.",
+      "range": {
+        "startLine": 31,
+        "startChar": 169,
+        "endLine": 31,
+        "endChar": 196
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d61182de_b8e43135",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/utils/admin_task.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "\n// AdminParams contains params for buildbucket to trigger admin tasks\ntype AdminParams struct {\n\tSchedukeClient schedulingapi.TaskSchedulingAPI\n\tContextNamespace string\n\tAdminService string\n}\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/utils/admin_task.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "func PrepareAdminParams(ctx context.Context, unitName, realBuilderName, adminService string, ufsC ufsAPI.FleetClient, authOpts auth.Options) (*AdminParams, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/utils/admin_task.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \u0026AdminParams{\n\t\t\tSchedukeClient: nil,\n\t\t\tContextNamespace: contextNamespace,\n\t\t\tAdminService: adminService,\n\t\t}, nil\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/utils/admin_task.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, errors.Annotate(err, \"creating Scheduke client\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/utils/admin_task.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\treturn \u0026AdminParams{\n\t\tSchedukeClient: sc,\n\t\tContextNamespace: contextNamespace,\n\t\tAdminService: adminService,\n\t}, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "30d44ec76b04274a84c883f332eac74b2a1f741d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca8a1da4_2aff834a",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-13T17:52:45Z",
+      "side": 1,
+      "message": "get is not recommended verb for method. i would use `ModifyBuilderPerHive`",
+      "range": {
+        "startLine": 191,
+        "startChar": 5,
+        "endLine": 191,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "69095eaf_94cd2dc8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "// BuilderName returns builder name based on hive\n"
+            },
+            {
+              "path": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "func BuilderName(builderName, hive string) string {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "30d44ec76b04274a84c883f332eac74b2a1f741d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af4c676d_0a6f62b2",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-13T17:52:45Z",
+      "side": 1,
+      "message": "remove Get also based on golang recomendations.",
+      "range": {
+        "startLine": 199,
+        "startChar": 5,
+        "endLine": 199,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "606c53c2_f5422eae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+              "range": {
+                "startLine": 198,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "// CipdVersion returns cipd version to use\nfunc CipdVersion(useLatest bool) CIPDVersion {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "30d44ec76b04274a84c883f332eac74b2a1f741d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
