@@ -16,6 +16,157 @@
       "message": "ping?",
       "revId": "8dd97d38e9004567aaa2ede43fab1b0b4c20d0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4265a7a2_96ebd23b",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-13T02:48:23Z",
+      "side": 1,
+      "message": "Should we have a similar mechanism for modulemaps?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "45683722_3348d2e0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "var (\n\terrScandeps \u003d errors.New(\"scandeps\")\n)\n\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "func (gcc depsGCC) fixScandepsParams(ctx context.Context, b *Builder, params *scandeps.Params) {\n\tfor i :\u003d range params.Sources {\n\t\tparams.Sources[i] \u003d b.path.MaybeFromWD(ctx, params.Sources[i])\n\t}\n\tfor i :\u003d range params.Includes {\n\t\tparams.Includes[i] \u003d b.path.MaybeFromWD(ctx, params.Includes[i])\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "}\n\nfunc (gcc depsGCC) fixCmdInputs(ctx context.Context, b *Builder, cmd *execute.Cmd) ([]string, error) {\n\tparams :\u003d gccutil.ExtractScanDepsParams(ctx, cmd.Args, cmd.Env)\n\tgcc.fixScandepsParams(ctx, b, params)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "\t\tif strings.HasSuffix(out, \".o\") {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d checkDeps(ctx, b, step, deps); err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "\tdepsIns, err :\u003d gcc.scandeps(ctx, b, step)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "\t\tgcc.fixScandepsParams(ctx, b, params)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 221,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": "\t\tins, err :\u003d b.scanDeps.Scan(ctx, b.path.ExecRoot, req)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 231,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn fmt.Errorf(\"%w: %w\", errScandeps, err)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 236,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "\t\tif !errors.Is(err, errScandeps) {\n\t\t\tstep.metrics.ScandepsErr \u003d true\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8dd97d38e9004567aaa2ede43fab1b0b4c20d0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d019dd1_ad5ef228",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-13T02:48:23Z",
+      "side": 1,
+      "message": "This change itself looks good to me. \nDo we have a concreate example of how this CL would change the inputs? I also wonder if extracting from command line params is also an option.",
+      "parentUuid": "e3624387_d1cc11ab",
+      "revId": "beba44b196349621acea10319b97080c73d13a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "040c2b2b_64e7ce8a",
