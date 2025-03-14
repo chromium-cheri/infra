@@ -172,6 +172,16 @@ func TestSuiteFromTestplan(req *api.InternalTestplan) ([]*api.TestSuite, error) 
 
 }
 
+func BuildIDFromTestplan(req *api.InternalTestplan) (string, error) {
+	args := req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata().GetArgs()
+	for _, arg := range args {
+		if arg.GetFlag() == "build_id" {
+			return arg.GetValue(), nil
+		}
+	}
+	return "", fmt.Errorf("no build_id present in suite metadata")
+}
+
 // append the magical `FlexibleTF` key on the suiteArgs to be processed by cros-test.
 func AddFlexibleTFFlag(tp *api.InternalTestplan) {
 	existingMD := tp.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata()
