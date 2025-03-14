@@ -41,4 +41,14 @@ export LIBRARY_PATH="${DEPS_PREFIX}/lib"
 
 ./autogen.sh
 ./configure "${_CONFIG_ARGS[@]}" || cat config.log
+
+
+echo "pwd=${PWD}"
+echo "ls -l"
+ls -l
+
+echo "cat Makefile"
+cat Makefile
+echo "end of cat Makefile"
+
 make -j $(nproc) install
