@@ -18420,7 +18420,7 @@ plans:
             - name: Internal storage is responsive
               exec_name: cros_is_file_system_writable
               exec_args:
-                - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                - paths:/mnt/stateful_partition,/var/tmp
               docs:
                 - Verify that internal storage is responsive
               dependencies:
@@ -19980,7 +19980,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -20027,7 +20027,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -22006,7 +22006,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -22053,7 +22053,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -22513,7 +22513,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -22560,7 +22560,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -23021,7 +23021,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -23068,7 +23068,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -23492,7 +23492,7 @@ plans:
             - name: Stateful partition (encrypted) has enough free space
               exec_name: cros_has_enough_storage_space
               exec_args:
-                - /mnt/stateful_partition/encrypted:0.1
+                - /var/tmp:0.1
               docs:
                 - Check the encrypted stateful partition have enough disk space.
                 - Expected to have free 0.1GB storage unit.
@@ -23529,7 +23529,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -23576,7 +23576,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -25599,7 +25599,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -26095,7 +26095,7 @@ plans:
                 - name: Internal storage is responsive
                   exec_name: cros_is_file_system_writable
                   exec_args:
-                    - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                    - paths:/mnt/stateful_partition,/var/tmp
                   docs:
                     - Verify that internal storage is responsive
                   dependencies:
@@ -27655,7 +27655,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -27702,7 +27702,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -28945,7 +28945,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -30240,7 +30240,7 @@ plans:
                 - name: Internal storage is responsive
                   exec_name: cros_is_file_system_writable
                   exec_args:
-                    - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                    - paths:/mnt/stateful_partition,/var/tmp
                   docs:
                     - Verify that internal storage is responsive
                   dependencies:
@@ -31800,7 +31800,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -31847,7 +31847,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -32301,7 +32301,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -33625,7 +33625,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -33672,7 +33672,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -34181,7 +34181,7 @@ plans:
                 - name: Internal storage is responsive
                   exec_name: cros_is_file_system_writable
                   exec_args:
-                    - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                    - paths:/mnt/stateful_partition,/var/tmp
                   docs:
                     - Verify that internal storage is responsive
                   dependencies:
@@ -35741,7 +35741,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -35788,7 +35788,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -36242,7 +36242,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -36655,7 +36655,7 @@ plans:
                 - name: Internal storage is responsive
                   exec_name: cros_is_file_system_writable
                   exec_args:
-                    - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                    - paths:/mnt/stateful_partition,/var/tmp
                   docs:
                     - Verify that internal storage is responsive
                   dependencies:
@@ -38215,7 +38215,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -38262,7 +38262,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -38849,7 +38849,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -39514,7 +39514,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -39991,7 +39991,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -40038,7 +40038,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -40503,7 +40503,7 @@ plans:
                 - name: Internal storage is responsive
                   exec_name: cros_is_file_system_writable
                   exec_args:
-                    - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                    - paths:/mnt/stateful_partition,/var/tmp
                   docs:
                     - Verify that internal storage is responsive
                   dependencies:
@@ -42063,7 +42063,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -42110,7 +42110,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -42564,7 +42564,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -42998,7 +42998,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -43056,7 +43056,7 @@ plans:
                 - name: Internal storage is responsive
                   exec_name: cros_is_file_system_writable
                   exec_args:
-                    - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                    - paths:/mnt/stateful_partition,/var/tmp
                   docs:
                     - Verify that internal storage is responsive
                   dependencies:
@@ -44616,7 +44616,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -44663,7 +44663,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -45530,7 +45530,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -45577,7 +45577,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -46025,7 +46025,7 @@ plans:
                 - name: Internal storage is responsive
                   exec_name: cros_is_file_system_writable
                   exec_args:
-                    - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                    - paths:/mnt/stateful_partition,/var/tmp
                   docs:
                     - Verify that internal storage is responsive
                   dependencies:
@@ -70629,7 +70629,7 @@ plans:
                 - name: Internal storage is responsive
                   exec_name: cros_is_file_system_writable
                   exec_args:
-                    - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                    - paths:/mnt/stateful_partition,/var/tmp
                   docs:
                     - Verify that internal storage is responsive
                   dependencies:
@@ -72189,7 +72189,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -72236,7 +72236,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -72998,7 +72998,7 @@ plans:
                 - name: Internal storage is responsive
                   exec_name: cros_is_file_system_writable
                   exec_args:
-                    - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                    - paths:/mnt/stateful_partition,/var/tmp
                   docs:
                     - Verify that internal storage is responsive
                   dependencies:
@@ -74558,7 +74558,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -74605,7 +74605,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -75603,7 +75603,7 @@ plans:
                 - name: Internal storage is responsive
                   exec_name: cros_is_file_system_writable
                   exec_args:
-                    - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                    - paths:/mnt/stateful_partition,/var/tmp
                   docs:
                     - Verify that internal storage is responsive
                   dependencies:
@@ -77163,7 +77163,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -77210,7 +77210,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -77736,7 +77736,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -77783,7 +77783,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -78338,7 +78338,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -78385,7 +78385,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -80256,7 +80256,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -81816,7 +81816,7 @@ plans:
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
-                                - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                                - paths:/mnt/stateful_partition,/var/tmp
                               docs:
                                 - Verify that internal storage is responsive
                               dependencies:
@@ -81863,7 +81863,7 @@ plans:
                             - name: Internal storage is responsive
                               exec_name: cros_is_file_system_writable
                               exec_args:
-                                - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                                - paths:/mnt/stateful_partition,/var/tmp
                               docs:
                                 - Verify that internal storage is responsive
                               dependencies:
@@ -82325,7 +82325,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -82739,7 +82739,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -83085,7 +83085,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -84868,7 +84868,7 @@ plans:
                         - name: Internal storage is responsive
                           exec_name: cros_is_file_system_writable
                           exec_args:
-                            - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                            - paths:/mnt/stateful_partition,/var/tmp
                           docs:
                             - Verify that internal storage is responsive
                           dependencies:
@@ -84971,7 +84971,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -86698,7 +86698,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -94314,7 +94314,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -97365,7 +97365,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -98981,7 +98981,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:
@@ -99327,7 +99327,7 @@ plans:
                     - name: Internal storage is responsive
                       exec_name: cros_is_file_system_writable
                       exec_args:
-                        - paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted
+                        - paths:/mnt/stateful_partition,/var/tmp
                       docs:
                         - Verify that internal storage is responsive
                       dependencies:

@@ -2308,7 +2308,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "cros_is_file_system_writable",
 			ExecExtraArgs: []string{
-				"paths:/mnt/stateful_partition,/var/tmp,/mnt/stateful_partition/encrypted",
+				"paths:/mnt/stateful_partition,/var/tmp",
 			},
 			RecoveryActions: []string{
 				"Cold reset by servo and wait for ping",
@@ -2373,7 +2373,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "cros_has_enough_storage_space",
 			ExecExtraArgs: []string{
-				"/mnt/stateful_partition/encrypted:0.1",
+				"/var/tmp:0.1",
 			},
 			RecoveryActions: []string{
 				"Quick provision OS",
