@@ -1,0 +1,74 @@
+{
+    "suiteInfo": {
+      "suiteMetadata": {
+        "pool": "satlab-0wgtfqin1850811f",
+        "executionMetadata": {
+          "args": [
+            {
+              "flag": "is_partner_run",
+              "value": "true"
+            },
+            {
+              "flag": "dummy",
+              "value": "crbug/984103"
+            },
+            {
+              "flag": "firmware.firmwarePath",
+              "value": "gs://chromeos-distributed-fleet-s4p/nami-firmware/R72-1308.0.0/firmware_from_source.tar.bz2"
+            },
+            {
+              "flag": "is_al_run",
+              "value": "false"
+            }
+          ]
+        },
+        "schedulerInfo": {
+          "scheduler": "QSCHEDULER"
+        },
+        "schedulingUnits": [
+          {
+            "primaryTarget": {
+              "swarmingDef": {
+                "dutInfo": {
+                  "chromeos": {
+                    "dutModel": {
+                      "buildTarget": "nami",
+                      "modelName": "akali"
+                    }
+                  }
+                }
+              },
+              "swReq": {
+                "build": "release",
+                "gcsPath": "gs://chromeos-distributed-fleet-s4p/nami-release/R136-16220.0.0",
+                "keyValues": [
+                  {
+                    "key": "chromeos_build_gcs_bucket",
+                    "value": "chromeos-distributed-fleet-s4p"
+                  },
+                  {
+                    "key": "chromeos_build",
+                    "value": "nami-release/R136-16220.0.0"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "suiteRequest": {
+        "testSuite": {
+          "name": "adhoc",
+          "testCaseIds": {
+            "testCaseIds": [
+              {
+                "value": "tast.labqual.SerialNumber"
+              }
+            ]
+          }
+        },
+        "maximumDuration": "21600s",
+        "testArgs": "dummy=crbug/984103 firmware.firmwarePath=gs://chromeos-distributed-fleet-s4p/nami-firmware/R72-1308.0.0/firmware_from_source.tar.bz2"
+      }
+    }
+}
