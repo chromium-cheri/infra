@@ -75,7 +75,7 @@ func TestReviewCleanCherryPick(t *testing.T) {
 				}, nil)
 				gerritMock.EXPECT().ListFiles(gomock.Any(), proto.MatcherEqual(&gerritpb.ListFilesRequest{
 					Number:     tsk.Number,
-					RevisionId: tsk.Revision,
+					RevisionId: "2",
 					Base:       "1",
 				})).Return(&gerritpb.ListFilesResponse{
 					Files: map[string]*gerritpb.FileInfo{
@@ -121,7 +121,7 @@ func TestReviewCleanCherryPick(t *testing.T) {
 				}, nil)
 				gerritMock.EXPECT().ListFiles(gomock.Any(), proto.MatcherEqual(&gerritpb.ListFilesRequest{
 					Number:     tsk.Number,
-					RevisionId: tsk.Revision,
+					RevisionId: "2",
 					Base:       "1",
 				})).Return(&gerritpb.ListFilesResponse{
 					Files: map[string]*gerritpb.FileInfo{
@@ -146,7 +146,7 @@ func TestReviewCleanCherryPick(t *testing.T) {
 			tsk.RevisionsCount = 2
 			gerritMock.EXPECT().ListFiles(gomock.Any(), proto.MatcherEqual(&gerritpb.ListFilesRequest{
 				Number:     tsk.Number,
-				RevisionId: tsk.Revision,
+				RevisionId: "2",
 				Base:       "1",
 			})).Return(&gerritpb.ListFilesResponse{
 				Files: map[string]*gerritpb.FileInfo{
