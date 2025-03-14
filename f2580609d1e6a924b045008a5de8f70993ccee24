@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1f8e7b_b7e9e7d5",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-03-14T18:15:41Z",
+      "side": 1,
+      "message": "I don\u0027t use email notifications from Gerrit myself so I could be mistaken, but I thought they were the reason we kept this despite it being redundant in every other context. Looking at an email now, I see that the build is mentioned and linked along with the builder name.\n\nLet\u0027s try dropping it then. I think it should lead to net increase in signal:noise, but if we learn otherwise we can re-add this with a justifying comment. Done.",
+      "parentUuid": "4f3434b3_87dc8d88",
+      "range": {
+        "startLine": 241,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 96
+      },
+      "revId": "f2580609d1e6a924b045008a5de8f70993ccee24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "519bbc44_a957002d",
@@ -60,6 +84,30 @@
       "writtenOn": "2025-03-14T17:52:35Z",
       "side": 1,
       "message": "hrm, I\u0027m not sure how I feel about this accumulating more text.\n\n`gomote repro` also has benefit of containing logic to figure out how to run the test that actually failed, though TBH that logic should probably just live in golangbuild (at which point we could emit that information here). perhaps a new log like \"commands to reproduce tests\" or something and maybe \"Run `gomote repro \u003cid\u003e` to recreate this build environment.\"",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 128
+      },
+      "revId": "f2580609d1e6a924b045008a5de8f70993ccee24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89486f9_26e59ad8",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-03-14T18:15:41Z",
+      "side": 1,
+      "message": "Copying the relevant motivation from the commit message for context:\n\n\u003e In addition to suggesting gomote repro to reproduce remotely (which not\neveryone has access to), also suggest the local way of \u0027go test -run\u003d…\u0027.\nIt\u0027d be good to make the suggestion more complete (e.g., include flags\nlike -race, the package names and tests that failed), but that\u0027s future\nwork. Just hint that \u0027gomote repro\u0027 isn\u0027t the only way to reproduce.\n\nRight now `gomote repro` always does the reproduction remotely (which not everyone has access to). Do you think `gomote repro` should or can (eventually) take on doing local reproduction as part of its scope? I\u0027m not sure it\u0027s a good fit given its name, but maybe. (We don\u0027t need to decide now.)\n\nSo, I agree with your point that we shouldn\u0027t let this grow too long: if there are multiple paths for reproducing locally (e.g., `go test -run\u003d…` and also some wrapper around it like `gomote repro -local` or whatever we want to suggest, then it\u0027d make sense to link to some wiki page that enumerates them. But I think the two high-level directions (1 for local, 1 for remote) should be okay long term. With that context, what do you think?",
+      "parentUuid": "519bbc44_a957002d",
       "range": {
         "startLine": 242,
         "startChar": 4,
