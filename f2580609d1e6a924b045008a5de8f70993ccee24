@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cf6fef_d056317f",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-03-14T17:52:35Z",
+      "side": 1,
+      "message": "nice, I like the idea to condense it down to 1 line.",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 27
+      },
+      "revId": "f2580609d1e6a924b045008a5de8f70993ccee24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3434b3_87dc8d88",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-03-14T17:52:35Z",
+      "side": 1,
+      "message": "I don\u0027t remember if we actually planned on keeping this line. it\u0027s a bit redundant if everyone sets their default page to the test results page, right?",
+      "range": {
+        "startLine": 241,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 96
+      },
+      "revId": "f2580609d1e6a924b045008a5de8f70993ccee24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519bbc44_a957002d",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-03-14T17:52:35Z",
+      "side": 1,
+      "message": "hrm, I\u0027m not sure how I feel about this accumulating more text.\n\n`gomote repro` also has benefit of containing logic to figure out how to run the test that actually failed, though TBH that logic should probably just live in golangbuild (at which point we could emit that information here). perhaps a new log like \"commands to reproduce tests\" or something and maybe \"Run `gomote repro \u003cid\u003e` to recreate this build environment.\"",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 128
+      },
+      "revId": "f2580609d1e6a924b045008a5de8f70993ccee24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
