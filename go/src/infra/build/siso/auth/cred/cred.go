@@ -7,7 +7,6 @@ package cred
 
 import (
 	"context"
-	"crypto/tls"
 	"errors"
 	"fmt"
 	"os/exec"
@@ -16,6 +15,7 @@ import (
 	"google.golang.org/api/option"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
+	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/credentials/oauth"
 
 	"go.chromium.org/luci/auth"
@@ -119,28 +119,19 @@ func New(ctx context.Context, opts Options) (Cred, error) {
 		return Cred{}, err
 	}
 
-	rpcCredentials, err := authenticator.PerRPCCredentials()
-	if err != nil {
-		return Cred{}, err
-	}
-
 	clog.Infof(ctx, "use luci-auth email: %s", email)
 	return Cred{
 		Type:           t,
 		Email:          email,
-		rpcCredentials: rpcCredentials,
+		rpcCredentials: nil,
 		tokenSource:    tokenSource,
 	}, nil
 }
 
 // GRPCDialOptions returns grpc's dial options to use the credential.
 func (c Cred) GRPCDialOptions() []grpc.DialOption {
-	if c.rpcCredentials == nil {
-		return nil
-	}
 	return []grpc.DialOption{
-		grpc.WithPerRPCCredentials(c.rpcCredentials),
-		grpc.WithTransportCredentials(credentials.NewTLS(&tls.Config{})),
+		grpc.WithTransportCredentials(insecure.NewCredentials()),
 	}
 }
 

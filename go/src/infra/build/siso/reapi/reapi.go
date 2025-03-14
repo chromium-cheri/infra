@@ -11,7 +11,6 @@ import (
 	"flag"
 	"fmt"
 	"io"
-	"path"
 	"strings"
 	"time"
 
@@ -74,15 +73,8 @@ func (o *Option) RegisterFlags(fs *flag.FlagSet, envs map[string]string) {
 
 // UpdateProjectID updates the Option for projID and returns cloud project ID to use.
 func (o *Option) UpdateProjectID(projID string) string {
-	if projID != "" && !strings.HasPrefix(o.Instance, "projects/") {
-		o.Instance = path.Join("projects", projID, "instances", o.Instance)
-	}
 	if projID == "" && strings.HasPrefix(o.Instance, "projects/") {
 		projID = strings.Split(o.Instance, "/")[1]
-	}
-	if projID == "" && !strings.HasPrefix(o.Instance, "projects/") {
-		// make Option invalid.
-		o.Instance = ""
 	}
 	return projID
 }
@@ -184,8 +176,10 @@ func New(ctx context.Context, cred cred.Cred, opt Option) (*Client, error) {
 	copts := []option.ClientOption{
 		option.WithEndpoint(opt.Address),
 		option.WithGRPCConnectionPool(25),
+		option.WithGRPCDialOption(grpc.WithInsecure()),
+		option.WithoutAuthentication(),
 	}
-	copts = append(copts, cred.ClientOptions()...)
+	// copts = append(copts, cred.ClientOptions()...)
 	dopts := dialOptions(opt.KeepAliveParams)
 	for _, dopt := range dopts {
 		copts = append(copts, option.WithGRPCDialOption(dopt))
