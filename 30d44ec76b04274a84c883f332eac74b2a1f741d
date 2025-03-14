@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "570c4b0f_983384f8",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-03-14T23:20:28Z",
+      "side": 1,
+      "message": "add continue",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 66
+      },
+      "revId": "30d44ec76b04274a84c883f332eac74b2a1f741d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acc27b88_1fe561b5",
         "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts.go",
         "patchSetId": 4
