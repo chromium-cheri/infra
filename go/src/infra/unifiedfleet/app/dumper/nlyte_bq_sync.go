@@ -11,8 +11,6 @@ import (
 
 	"cloud.google.com/go/bigquery"
 	"google.golang.org/api/iterator"
-	"google.golang.org/genproto/protobuf/field_mask"
-	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -202,35 +200,15 @@ func fetchNlyteBigQueryData(ctx context.Context) (rErr error) {
 	})
 }
 
-// TODO(b/378926955): Remove nlyte prefix once prod data is ready
-// Create a new "nlyte-" prefix asset if one does not exist, and then update the prefix asset with info from the given asset
+// Create a new nlyte asset Kind if one does not exist, otherwise update an existing nlyte asset Kind.
 func nlyteUpcertAsset(ctx context.Context, nlyteAsset *ufspb.Asset) error {
-	// Attempt to pull existing asset data (if any)
-	baseAsset, err := controller.GetAsset(ctx, nlyteAsset.Name)
-	if util.IsNotFoundError(err) {
-		logging.Debugf(ctx, "No existing asset %s found in Datastore", nlyteAsset.Name)
-		baseAsset = &ufspb.Asset{}
-		proto.Merge(baseAsset, nlyteAsset)
-	} else if err != nil {
-		return err
+	_, err := controller.GetNlyteAsset(ctx, nlyteAsset.Name)
+	if err == nil {
+		logging.Debugf(ctx, "Nlyte kind asset %s found, updating", nlyteAsset.Name)
+		_, err = controller.UpdateNlyteAsset(ctx, nlyteAsset, nil)
+	} else if util.IsNotFoundError(err) {
+		logging.Debugf(ctx, "Unable to find nlye kind asset %s, creating", nlyteAsset.Name)
+		_, err = controller.NlyteAssetRegistration(ctx, nlyteAsset)
 	}
-
-	nlyteAsset.Name = "nlyte-" + nlyteAsset.Name
-	baseAsset.Name = "nlyte-" + baseAsset.Name
-	_, err = controller.GetAsset(ctx, baseAsset.Name)
-	if util.IsNotFoundError(err) {
-		// Create new "nlyte-" asset
-		logging.Debugf(ctx, "Creating asset %s", baseAsset.Name)
-		_, err = controller.AssetRegistration(ctx, baseAsset)
-		if err != nil {
-			return err
-		}
-	} else if err != nil {
-		return err
-	}
-	// Update existing "nlyte-" asset
-	logging.Debugf(ctx, "Updating asset %s", baseAsset.Name)
-	_, err = controller.UpdateAsset(ctx, nlyteAsset, &field_mask.FieldMask{Paths: []string{"location.zone", "location.row", "location.rack", "location.position", "info.build_target", "model"}})
-
 	return err
 }
