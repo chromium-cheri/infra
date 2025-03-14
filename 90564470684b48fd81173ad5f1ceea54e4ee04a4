@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42284635_39a8fb82",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-14T19:50:03Z",
+      "side": 1,
+      "message": "nits: maybe refactor as not need to try to find alias for the item which already in the collection.\n```\nif components[v] {\n     continue\n}\ncomponents[v] \u003d true\nappendDim(dims, \"label-servo_component\", v)\nif alias, ok :\u003d servoComponentAliases[v]; ok \u0026\u0026 !components[alias] {\n\tcomponents[alias] \u003d true\n\tappendDim(dims, \"label-servo_component\", alias)\n}\n```",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 194,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9a3daabf_18ec0573",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": "\t\tif components[v] {\n\t\t\tcontinue\n"
+            },
+            {
+              "path": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "\t\tcomponents[v] \u003d true\n\t\tappendDim(dims, \"label-servo_component\", v)\n\n\t\tif alias, ok :\u003d servoComponentAliases[v]; ok {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "90564470684b48fd81173ad5f1ceea54e4ee04a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98135e1e_0d52c6e4",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-14T19:50:03Z",
+      "side": 1,
+      "message": "i think we need convert nonRevertableServoComponents to map[string]bool\nand then refactor this part. in this case we do not need extra pointer.",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "372f6381_72401da3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "var nonRevertableServoComponents \u003d map[string]bool{\n\t\"debug\":    true,\n\t\"servo_pd\": true,\n"
+            },
+            {
+              "path": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+              "range": {
+                "startLine": 406,
+                "startChar": 0,
+                "endLine": 407,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+              "range": {
+                "startLine": 408,
+                "startChar": 0,
+                "endLine": 412,
+                "endChar": 0
+              },
+              "replacement": "\t\tif !nonRevertableServoComponents[v] {\n\t\t\tp.ServoComponent \u003d append(p.ServoComponent, v)\n"
+            },
+            {
+              "path": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+              "range": {
+                "startLine": 413,
+                "startChar": 0,
+                "endLine": 414,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "90564470684b48fd81173ad5f1ceea54e4ee04a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
