@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e9d0db0_a9d878ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-14T06:50:18Z",
+      "side": 1,
+      "message": "note for myself: I\u0027m investgating proto file deps in compile actions.\n\ncontext: https://chat.google.com/room/AAAAdCRMx0w/h1X5axvzJC4/h1X5axvzJC4?cls\u003d10",
+      "parentUuid": "e82a89ec_0e6afdc2",
+      "revId": "beba44b196349621acea10319b97080c73d13a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "040c2b2b_64e7ce8a",
         "filename": "go/src/infra/build/siso/build/deps_gcc_test.go",
         "patchSetId": 4
