@@ -80,10 +80,20 @@ message Destination {
   }
 }
 
+message Fork {
+  repeated Transformer transformers = 1;
+  repeated Destination drivers = 2;
+  repeated Fork forks = 3;
+}
+
 message Definition {
   DataSource from = 1;
   repeated Transformer transformers = 2;
   repeated Destination drivers = 3;
+
+  // Allow the pipeline to route the data to different destination using
+  // different transformers.
+  repeated Fork forks = 4;
 }
 
 message Pipeline {
