@@ -51,7 +51,7 @@ enum JoinType {
   INNER = 0;
   LEFT = 1;
   RIGHT = 2;
-  CROSS = 4;
+  CROSS = 3;
 }
 
 message Join {
@@ -61,11 +61,13 @@ message Join {
   string right_key = 4;
 }
 
+
 message Transformer {
   oneof transformer{
     GroupBy group_by = 1;
     int64 limit = 2;
     Join join = 3;
+    Filter filter = 4;
   }
 }
 

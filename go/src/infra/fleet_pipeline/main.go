@@ -86,8 +86,15 @@ func createPipeline(ctx context.Context, cfg *config.Pipeline) {
 		return
 	}
 
-	processDrivers(ctx, cfg.GetName(), cfg.GetDefinition(), table)
+	t2, err:=processTransformers(ctx, cfg.GetName(), cfg.Definition.GetTransformers(), table)
+	if err!=nil{
+		log.Printf("process transfomer: %s", err)
+		return
+	}
+	processDrivers(ctx, cfg.GetName(), cfg.GetDefinition().GetDrivers(), t2)
 
+	// processForks(ctx)
+	//
 	fmt.Printf("Finished goroutine for pipeline: %s\n", cfg.GetName())
 }
 
@@ -110,8 +117,8 @@ func createFetcher(name string, source *config.DataSource) (fetcher.Fetcher, err
 	return nil, fmt.Errorf("Error creating fetcher for pipeline: %s, unknown source type", name)
 }
 
-func processDrivers(ctx context.Context, name string, dest *config.Definition, table *pipelinedata.Table) {
-	for _, driver := range dest.GetDrivers() {
+func processDrivers(ctx context.Context, name string, drivers []*config.Destination, table *pipelinedata.Table) {
+	for _, driver := range drivers {
 		driverObj := createDriver(name, driver)
 
 		if err := driverObj.Drive(ctx, table); err != nil { // Pass context and table to driver
