@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a54fd94_ad0549e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-03-15T04:08:23Z",
+      "side": 1,
+      "message": "Can you please add information about how this was tested? For example, did you run make dev; make dev-dumper? Was this tested in your namespace etc? Attaching a screenshot of the created datastore kind will also be helpful.",
+      "revId": "7a1eb9f6089183f5a42e492389a2a8cf3081f401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
