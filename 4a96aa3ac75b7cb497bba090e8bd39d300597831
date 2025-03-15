@@ -52,6 +52,24 @@
       "parentUuid": "383c21b1_3654c86a",
       "revId": "4a96aa3ac75b7cb497bba090e8bd39d300597831",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8146541b_d62391e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-03-15T04:05:10Z",
+      "side": 1,
+      "message": "Agree it doesn\u0027t matter and is noise really with the license.\n\nSo to ignore that, a match of `Chromium[OS]` seems logical thing to do.\n\nOtherwise, we got work to do now: https://source.chromium.org/search?q\u003d%22The%20ChromiumOS%20Authors%22\u0026ss\u003dchromium%2Finfra%2Finfra_superproject\n\nbtw, these files are forks from ChromiumOS\n\n---\n\nWe should enforce something though.",
+      "parentUuid": "e50c4b3b_6eccba10",
+      "revId": "4a96aa3ac75b7cb497bba090e8bd39d300597831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
