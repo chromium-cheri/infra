@@ -22,14 +22,14 @@ type Driver interface {
 
 // UFS implements the Driver interface for the Unified Fleet System.
 type UFS struct {
-	server    string
+	dev       bool
 	columnMap map[string]string
 }
 
 // NewUFS creates a new UFS driver.
-func NewUFS(server string, columnMap map[string]string) *UFS {
+func NewUFS(dev bool, columnMap map[string]string) *UFS {
 	return &UFS{
-		server:    server,
+		dev:       dev,
 		columnMap: columnMap,
 	}
 }
@@ -40,7 +40,11 @@ func (u *UFS) Drive(ctx context.Context, table *pipelinedata.Table) error {
 	for _, row := range table.Rows {
 		fmt.Printf("Processing row: %v\n", row)
 
-		cmdArgs := []string{"/bin/echo", "shivas", "update", "dut"}
+		cmdArgs := []string{"/bin/echo", "shivas"}
+		if u.dev {
+			cmdArgs = append(cmdArgs, "-dev")
+		}
+		cmdArgs = append(cmdArgs, []string{"update", "dut"}...)
 
 		for key, colName := range u.columnMap {
 			val, err := row.GetValue(colName)

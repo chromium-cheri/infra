@@ -4,10 +4,10 @@ import (
 	"context"
 	"encoding/csv"
 	"encoding/json"
-	"strings"
 	"fmt"
 	"io"
 	"os"
+	"strings"
 
 	"cloud.google.com/go/storage"
 	"go.chromium.org/infra/fleet_pipeline/internal/pipelinedata"
@@ -62,12 +62,26 @@ func (l *LocalFile) Open(ctx context.Context) (io.ReadCloser, error) {
 	return reader, nil
 }
 
+type MemFile struct {
+	Content string
+}
+
+func (f *MemFile) Open(ctx context.Context) (io.ReadCloser, error) {
+	return io.NopCloser(strings.NewReader(f.Content)), nil
+
+}
+
 // NewFileFetcher creates a new FileFetcher with the given FileSource and FileParser.
 func NewFileFetcher(source FileSource, parser FileParser) *FileFetcher {
 	return &FileFetcher{Source: source, Parser: parser}
 }
 
-func NewFileFetcherFromPath(filePath string)( *FileFetcher, error) {
+func NewFileFetcherFromContent(content string) *FileFetcher {
+	source := &MemFile{Content: content}
+	return NewFileFetcher(source, CSVParser)
+}
+
+func NewFileFetcherFromPath(filePath string) (*FileFetcher, error) {
 	if filePath == "" {
 		return nil, fmt.Errorf("empty filepath")
 	}
@@ -97,6 +111,7 @@ func NewFileFetcherFromPath(filePath string)( *FileFetcher, error) {
 	return NewFileFetcher(source, parser), nil
 
 }
+
 // Fetch fetches data from the FileSource using the FileParser and returns a *pipelinedata.Table.
 func (f *FileFetcher) Fetch(ctx context.Context) (*pipelinedata.Table, error) {
 	reader, err := f.Source.Open(ctx)

@@ -71,8 +71,8 @@ func loadConfigFile(filePath string) *config.Pipeline {
 func createPipeline(ctx context.Context, cfg *config.Pipeline) {
 	fmt.Printf("Starting goroutine for pipeline: %s\n", cfg.GetName())
 
-	fetcherObj , err:= createFetcher(cfg.GetName(), cfg.GetDefinition().GetFrom())
-	if err!=nil{
+	fetcherObj, err := createFetcher(cfg.GetName(), cfg.GetDefinition().GetFrom())
+	if err != nil {
 		log.Printf("Failed to creeate fetcher: %s", err)
 		return
 	}
@@ -92,14 +92,22 @@ func createPipeline(ctx context.Context, cfg *config.Pipeline) {
 }
 
 func createFetcher(name string, source *config.DataSource) (fetcher.Fetcher, error) {
-	if source.GetFile() != nil {
-		return fetcher.NewFileFetcherFromPath(source.GetFile().GetPath())
+	if f := source.GetFile(); f != nil {
+		if f.GetPath() != "" {
+			return fetcher.NewFileFetcherFromPath(f.GetPath())
+		}
+		if c := f.GetContent(); c != "" {
+			return fetcher.NewFileFetcherFromContent(c), nil
+		}
 	}
-	if s:=source.GetBigQuery() ; s!= nil {
+	if s := source.GetBigQuery(); s != nil {
 		return fetcher.NewBigquery(s.GetProjectId(), s.GetQuery()), nil
 	}
+	if s := source.GetSwarming(); s != nil {
+		return fetcher.NewSwarming(s.GetServer(), source.GetWhere().GetSimple(), source.GetSelect(), nil), nil
+	}
 
-	return nil, fmt.Errorf("Error creating fetcher for pipeline: %s, unknown source type",name) 
+	return nil, fmt.Errorf("Error creating fetcher for pipeline: %s, unknown source type", name)
 }
 
 func processDrivers(ctx context.Context, name string, dest *config.Definition, table *pipelinedata.Table) {
@@ -112,6 +120,9 @@ func processDrivers(ctx context.Context, name string, dest *config.Definition, t
 	}
 }
 
-func createDriver(name string, driver *config.Destination) driver.Driver {
+func createDriver(name string, dest *config.Destination) driver.Driver {
+	if d := dest.GetUfs(); d != nil {
+		return driver.NewUFS(d.GetInstance().GetDev(), d.GetColumnMap())
+	}
 	return nil
 }
