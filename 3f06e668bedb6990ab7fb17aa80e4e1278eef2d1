@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51961857_c1c9b54c",
+        "filename": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2025-03-16T23:26:40Z",
+      "side": 1,
+      "message": "Should the error be nil?",
+      "fixSuggestions": [
+        {
+          "fixId": "c34d43b7_ec4322fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/rubber-stamper/internal/reviewer/clean_cherry_pick_cl.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn fmt.Sprintf(\"Change has too many patchsets (%d), skipping clean cherry-pick detection.\", t.RevisionsCount), fmt.Errorf(\"change has too many patchsets\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3f06e668bedb6990ab7fb17aa80e4e1278eef2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
