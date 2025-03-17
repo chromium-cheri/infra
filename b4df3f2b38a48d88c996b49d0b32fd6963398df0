@@ -16,6 +16,24 @@
       "message": "printing things in an ad hoc format is fine, but please check for the JSON flag.\n\nIt is okay if for now we just fail with not implemented, but printing non-JSON when the JSON flag is given would not be ideal.",
       "revId": "b4df3f2b38a48d88c996b49d0b32fd6963398df0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a6e79a_55f68349",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/pasit_host.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-03-17T22:58:14Z",
+      "side": 1,
+      "message": "SG, added support for `c.outputFlags.JSON()`",
+      "parentUuid": "1db39ec7_ade6e766",
+      "revId": "b4df3f2b38a48d88c996b49d0b32fd6963398df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
