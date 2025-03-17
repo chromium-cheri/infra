@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c50a0e_33fca2bc",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/pasit_host.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-17T23:03:53Z",
+      "side": 1,
+      "message": "Please replace `false /* emitUnpopulated */` with `!utils.NoEmitMode(false)`.\n\nI worded my comment very carefully, the AI suggestion should do it.",
+      "fixSuggestions": [
+        {
+          "fixId": "be351154_d89a87f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/pasit_host.go",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tutils.PrintProtoJSON(peripherals.PasitHost2, !utils.NoEmitMode(false))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a423742eeffff82189f2c422942df1ea1273847d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
