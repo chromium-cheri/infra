@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f74128_d23bd794",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-17T01:36:57Z",
+      "side": 1,
+      "message": "Why not `luci-auth --scopes-context`?\n\nDo we recommend `gcloud auth login` in any case?",
+      "range": {
+        "startLine": 96,
+        "startChar": 60,
+        "endLine": 96,
+        "endChar": 96
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "57bee62c_52144256",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/auth/cred/cred.go",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\treturn Cred{}, fmt.Errorf(\"need to run `siso login`, or install `gcloud` and `gcloud auth application-default login`: %w\", err)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/auth/cred/cred.go",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn Cred{}, fmt.Errorf(\"need to run `siso login`, or `gcloud auth application-default login`: %w\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f9f080f9713f26e95257b52f8e3b5faf9d91d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
