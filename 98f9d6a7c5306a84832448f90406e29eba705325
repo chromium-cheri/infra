@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da3ea01_2bf00225",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-03-17T18:35:49Z",
+      "side": 1,
+      "message": "actually, thinking about it more. this might make the pos line and pos+1 line a single line. I\u0027d change it to startline \u003d endLine \u003d pos, startChar \u003d 0 and endChar \u003d len(line).",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2cc31918_6246b2ff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tricium/functions/spacey/spacey.go",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tStartLine:   int32(pos + 1),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "98f9d6a7c5306a84832448f90406e29eba705325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
