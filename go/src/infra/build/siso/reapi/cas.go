@@ -53,6 +53,34 @@ const (
 	bytestreamSlowThroughputPerSec = 1 * 1024 * 1024
 )
 
+type uploadingDigest struct {
+	ch  chan struct{}
+	err error
+}
+
+func newUploadingDigest() *uploadingDigest {
+	return &uploadingDigest{
+		ch:  make(chan struct{}),
+		err: errUploadNotFinished,
+	}
+}
+
+func (u *uploadingDigest) done(err error) {
+	u.err = err
+	close(u.ch)
+}
+
+func (u *uploadingDigest) wait(ctx context.Context) error {
+	select {
+	case <-ctx.Done():
+		return context.Cause(ctx)
+	case <-u.ch:
+		return u.err
+	}
+}
+
+var errUploadNotFinished = errors.New("upload not finished")
+
 func contextWithTimeoutForBytestream(ctx context.Context, d digest.Digest) (context.Context, context.CancelFunc) {
 	timeout := max(time.Duration(d.SizeBytes/bytestreamSlowThroughputPerSec)*time.Second, 10*time.Minute)
 	if timeout > 10*time.Minute {
@@ -230,6 +258,70 @@ func (c *Client) UploadAll(ctx context.Context, ds *digest.Store) (int, error) {
 	defer span.Close(nil)
 	blobs := ds.List()
 	span.SetAttr("blobs", len(blobs))
+	needs := make(map[digest.Digest]*uploadingDigest)
+	waits := make(map[digest.Digest]*uploadingDigest)
+	var nknown int
+	for _, d := range blobs {
+		mv, loaded := c.knownDigests.LoadOrStore(d, newUploadingDigest())
+		if loaded {
+			switch v := mv.(type) {
+			case *uploadingDigest:
+				// other currently check missing and upload
+				waits[d] = v
+			case bool:
+				// already checked the digest exists in RBE-CAS.
+				nknown++
+			}
+			continue
+		}
+		// *uploadingDigest is stored.
+		// need to check missing and upload if missed
+		needs[d] = mv.(*uploadingDigest)
+	}
+	nneeds := len(needs)
+	span.SetAttr("needs", nneeds)
+	span.SetAttr("waits", len(waits))
+	span.SetAttr("known", nknown)
+	clog.Infof(ctx, "upload all: needs=%d waits=%d known=%d", nneeds, len(waits), nknown)
+	defer func() {
+		for k, v := range needs {
+			switch v.err {
+			case nil:
+				c.knownDigests.CompareAndSwap(k, v, true)
+			case errUploadNotFinished:
+				close(v.ch)
+			default:
+				clog.Infof(ctx, "upload %s: failed: %v", k, v.err)
+				c.knownDigests.CompareAndDelete(k, v)
+			}
+		}
+	}()
+	t0 := time.Now()
+	n, err := c.uploadAll(ctx, ds, needs)
+	if err != nil {
+		return n, err
+	}
+	nfounds := nneeds - len(needs)
+	span.SetAttr("founds", nfounds)
+	span.SetAttr("uploaded", n)
+	t1 := time.Now()
+	for d, w := range waits {
+		err := w.wait(ctx)
+		if err != nil {
+			return n, fmt.Errorf("digest=%s: %w", d, err)
+		}
+	}
+	clog.Infof(ctx, "upload all: needs=%d founds=%d uploads=%d %s, waits=%d %s, known=%d", nneeds, nfounds, n, t1.Sub(t0), len(waits), time.Since(t1), nknown)
+	return n, err
+}
+
+func (c *Client) uploadAll(ctx context.Context, ds *digest.Store, needs map[digest.Digest]*uploadingDigest) (int, error) {
+	var blobs []digest.Digest
+	founds := make(map[digest.Digest]bool)
+	for k := range needs {
+		blobs = append(blobs, k)
+		founds[k] = true
+	}
 	var missings []digest.Digest
 	// TODO(b/328332495): grpc should retry by service config?
 	err := retry.Do(ctx, func() error {
@@ -241,15 +333,26 @@ func (c *Client) UploadAll(ctx context.Context, ds *digest.Store) (int, error) {
 		return nil
 	})
 	if err != nil {
+		for _, v := range needs {
+			v.done(err)
+		}
 		return 0, err
 	}
+	for _, d := range missings {
+		delete(founds, d)
+	}
+	for d := range founds {
+		// other client already uploaded to RBE-CAS.
+		needs[d].done(nil)
+		delete(needs, d)
+		c.knownDigests.CompareAndSwap(d, needs[d], true)
+	}
 	clog.Infof(ctx, "upload %d -> missing %d", len(blobs), len(missings))
-	span.SetAttr("missings", len(missings))
 	var nuploads int
 	// TODO(b/328332495): grpc should retry by service config?
 	err = retry.Do(ctx, func() error {
 		var err error
-		nuploads, err = c.Upload(ctx, ds, missings)
+		nuploads, err = c.upload(ctx, ds, missings, needs)
 		if err != nil {
 			return fmt.Errorf("upload: %w", err)
 		}
@@ -280,7 +383,14 @@ func (c *Client) Upload(ctx context.Context, ds *digest.Store, blobs []digest.Di
 	if len(blobs) == 0 {
 		return 0, nil
 	}
+	uploadBlobs := make(map[digest.Digest]*uploadingDigest)
+	for _, d := range blobs {
+		uploadBlobs[d] = newUploadingDigest()
+	}
+	return c.upload(ctx, ds, blobs, uploadBlobs)
+}
 
+func (c *Client) upload(ctx context.Context, ds *digest.Store, blobs []digest.Digest, uploads map[digest.Digest]*uploadingDigest) (int, error) {
 	ctx, span := trace.NewSpan(ctx, "upload")
 	defer span.Close(nil)
 
@@ -296,14 +406,14 @@ func (c *Client) Upload(ctx context.Context, ds *digest.Store, blobs []digest.Di
 	span.SetAttr("large", len(larges))
 
 	// Upload small blobs with BatchUpdateBlobs rpc.
-	missingBlobs, err := c.uploadWithBatchUpdateBlobs(ctx, smalls, ds, byteLimit)
+	missingBlobs, err := c.uploadWithBatchUpdateBlobs(ctx, smalls, uploads, ds, byteLimit)
 	if err != nil {
 		return 0, fmt.Errorf("upload batch: %w", err)
 	}
 	missing := missingError{Blobs: missingBlobs}
 
 	// Upload large blobs with ByteStream API.
-	missingBlobs = c.uploadWithByteStream(ctx, larges, ds)
+	missingBlobs = c.uploadWithByteStream(ctx, larges, uploads, ds)
 	missing.Blobs = append(missing.Blobs, missingBlobs...)
 
 	if len(missing.Blobs) > 0 {
@@ -351,7 +461,7 @@ func separateBlobs(instance string, blobs []digest.Digest, byteLimit int64) (sma
 
 // uploadWithBatchUpdateBlobs uploads blobs using BatchUpdateBlobs RPC.
 // The blobs will be bundled into multiple batches that fit in the size limit.
-func (c *Client) uploadWithBatchUpdateBlobs(ctx context.Context, digests []digest.Digest, ds *digest.Store, byteLimit int64) ([]missingBlob, error) {
+func (c *Client) uploadWithBatchUpdateBlobs(ctx context.Context, digests []digest.Digest, uploads map[digest.Digest]*uploadingDigest, ds *digest.Store, byteLimit int64) ([]missingBlob, error) {
 	blobReqs, missingBlobs := lookupBlobsInStore(ctx, digests, ds)
 
 	// Bundle the blobs to multiple batch requests.
@@ -395,6 +505,7 @@ func (c *Client) uploadWithBatchUpdateBlobs(ctx context.Context, digests []diges
 				} else {
 					clog.Infof(ctx, "uploaded in batch: %s", data)
 					c.m.WriteDone(int(res.Digest.SizeBytes), nil)
+					uploads[blob].done(nil)
 				}
 			}
 			uploaded = true
@@ -505,7 +616,7 @@ func readAll(ctx context.Context, data digest.Data) ([]byte, error) {
 	return buf, nil
 }
 
-func (c *Client) uploadWithByteStream(ctx context.Context, digests []digest.Digest, ds *digest.Store) []missingBlob {
+func (c *Client) uploadWithByteStream(ctx context.Context, digests []digest.Digest, uploads map[digest.Digest]*uploadingDigest, ds *digest.Store) []missingBlob {
 	clog.Infof(ctx, "upload by streaming %d", len(digests))
 
 	var missingBlobs []missingBlob
@@ -560,6 +671,7 @@ func (c *Client) uploadWithByteStream(ctx context.Context, digests []digest.Dige
 		})
 		if !shared {
 			c.m.WriteDone(int(d.SizeBytes), err)
+			uploads[d].done(nil)
 		}
 		if err != nil {
 			clog.Warningf(ctx, "Failed to stream %s: %v", data, err)
