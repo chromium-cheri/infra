@@ -219,9 +219,9 @@ func checkTrailingSpace(path, line string, pos int) *tricium.Data_Comment {
 			Message:   "Found trailing space",
 			Path:      path,
 			StartLine: int32(pos),
-			EndLine:   int32(pos),
+			EndLine:   int32(pos + 1),
 			StartChar: int32(start + 1),
-			EndChar:   int32(end),
+			EndChar:   int32(1),
 		}
 
 		comment.Suggestions = []*tricium.Data_Suggestion{

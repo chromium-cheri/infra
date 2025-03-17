@@ -201,9 +201,9 @@ func TestCheckTrailingSpace(t *testing.T) {
 			Category:  "spacey_trailing_space",
 			Message:   "Found trailing space",
 			StartLine: 1,
-			EndLine:   1,
+			EndLine:   2,
 			StartChar: 4,
-			EndChar:   4,
+			EndChar:   1,
 			Suggestions: []*tricium.Data_Suggestion{
 				{
 					Replacements: []*tricium.Data_Replacement{
@@ -228,9 +228,9 @@ func TestCheckTrailingSpace(t *testing.T) {
 			Category:  "spacey_trailing_space",
 			Message:   "Found trailing space",
 			StartLine: 1,
-			EndLine:   1,
+			EndLine:   2,
 			StartChar: 4,
-			EndChar:   5,
+			EndChar:   1,
 			Suggestions: []*tricium.Data_Suggestion{
 				{
 					Replacements: []*tricium.Data_Replacement{
