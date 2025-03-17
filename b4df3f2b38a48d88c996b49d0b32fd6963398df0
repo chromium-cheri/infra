@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1db39ec7_ade6e766",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/pasit_host.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-17T22:34:56Z",
+      "side": 1,
+      "message": "printing things in an ad hoc format is fine, but please check for the JSON flag.\n\nIt is okay if for now we just fail with not implemented, but printing non-JSON when the JSON flag is given would not be ideal.",
+      "revId": "b4df3f2b38a48d88c996b49d0b32fd6963398df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
