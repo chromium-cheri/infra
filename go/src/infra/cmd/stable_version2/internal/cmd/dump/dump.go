@@ -7,6 +7,7 @@ package dump
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/maruel/subcommands"
 
@@ -17,7 +18,6 @@ import (
 	"go.chromium.org/infra/cmd/stable_version2/internal/cmd"
 	"go.chromium.org/infra/cmd/stable_version2/internal/site"
 	svlib "go.chromium.org/infra/cros/stableversion"
-	filter "go.chromium.org/infra/cros/stableversion/filter"
 	vc "go.chromium.org/infra/cros/stableversion/validateconfig"
 	"go.chromium.org/infra/libs/git"
 )
@@ -97,5 +97,16 @@ func filterByModel(contents []byte, model string) (*labPlatform.StableVersions, 
 	if err != nil {
 		return nil, err
 	}
-	return filter.WithModel(parsed, model), nil
+	if model == "" {
+		return parsed, nil
+	}
+	var versions []*labPlatform.StableVersion
+	for _, v := range parsed.GetVersions() {
+		if strings.EqualFold(v.GetTarget().GetModel(), model) {
+			versions = append(versions, v)
+		}
+	}
+	return &labPlatform.StableVersions{
+		Versions: versions,
+	}, nil
 }
