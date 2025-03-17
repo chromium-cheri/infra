@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4677f44_bd9902a9",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-03-17T17:04:48Z",
+      "side": 1,
+      "message": "I think the correct fix should be `EndChar: int32(end+1)` or `EndChar: len(line)`. The EndChar in the comment is exclusive. Therefore, to represent the end of the line, it should be `len(line)`. Here, what you to highlight is from StartChar to end of the line. Therefore, `EndChar: len(line)` is better suited here. I also think the EndChar in the replacement should be fixed to or set to 0 to indicate that the whole line needs to be replaced.",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "12accf62_eb68ca95",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tricium/functions/spacey/spacey.go",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 225,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tEndChar:   int32(end + 1),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70f8dbc2ebe6ec7a1b2e1bc53a1868593a2f7065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
