@@ -13,6 +13,7 @@ import (
 	"io"
 	"path"
 	"strings"
+	"sync"
 	"time"
 
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
@@ -103,6 +104,7 @@ type Client struct {
 	conn grpcClientConn
 
 	capabilities           *rpb.ServerCapabilities
+	knownDigests           sync.Map // key:digest.Digest, value: *uploadingDigest or true
 	bytestreamSingleflight singleflight.Group
 
 	m *iometrics.IOMetrics
@@ -217,12 +219,14 @@ func NewFromConn(ctx context.Context, opt Option, conn grpcClientConn) (*Client,
 			opt.CompressedBlob = 0
 		}
 	}
-	return &Client{
+	c := &Client{
 		opt:          opt,
 		conn:         conn,
 		capabilities: capa,
 		m:            iometrics.New("reapi"),
-	}, nil
+	}
+	c.knownDigests.Store(digest.Empty, true)
+	return c, nil
 }
 
 // Close closes the client.
