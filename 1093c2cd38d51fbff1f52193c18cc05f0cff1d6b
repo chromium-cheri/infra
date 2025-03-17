@@ -175,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc96544_94b2d4b6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-03-17T19:05:11Z",
+      "side": 1,
+      "message": "ah, for printing. ok I will merge this and let\u0027s see if printing hive is needed later in debugging.",
+      "parentUuid": "8ddba6d5_3684a300",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 6
+      },
+      "revId": "1093c2cd38d51fbff1f52193c18cc05f0cff1d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49fb4834_6e605ace",
