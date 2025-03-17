@@ -40,6 +40,30 @@
       ],
       "revId": "98f9d6a7c5306a84832448f90406e29eba705325",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8efa3a15_3e200449",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 3478981
+      },
+      "writtenOn": "2025-03-17T18:43:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9da3ea01_2bf00225",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 34
+      },
+      "revId": "98f9d6a7c5306a84832448f90406e29eba705325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
