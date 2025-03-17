@@ -51,6 +51,24 @@
       ],
       "revId": "a423742eeffff82189f2c422942df1ea1273847d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b18837_819cf8c9",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/pasit_host.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-03-17T23:12:06Z",
+      "side": 1,
+      "message": "Worked, thanks!",
+      "parentUuid": "f7c50a0e_33fca2bc",
+      "revId": "a423742eeffff82189f2c422942df1ea1273847d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
