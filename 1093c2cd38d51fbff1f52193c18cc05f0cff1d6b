@@ -81,6 +81,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "979ec819_e232bb58",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-03-17T17:32:05Z",
+      "side": 1,
+      "message": "what does it mean by \"store hide\", hive? dut.hive already does that.",
+      "parentUuid": "9c07bdd8_dcfdba05",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 6
+      },
+      "revId": "1093c2cd38d51fbff1f52193c18cc05f0cff1d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49fb4834_6e605ace",
         "filename": "go/src/infra/cros/recovery/recovery.go",
         "patchSetId": 1
@@ -92,6 +116,30 @@
       "writtenOn": "2025-03-17T07:43:45Z",
       "side": 1,
       "message": "this seems not necessary?",
+      "range": {
+        "startLine": 250,
+        "startChar": 36,
+        "endLine": 250,
+        "endChar": 69
+      },
+      "revId": "1093c2cd38d51fbff1f52193c18cc05f0cff1d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a190dba1_51b628c9",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-03-17T17:32:05Z",
+      "side": 1,
+      "message": "necessary, otherwise I cannot use mallet to run MH recovery plan..",
+      "parentUuid": "49fb4834_6e605ace",
       "range": {
         "startLine": 250,
         "startChar": 36,
