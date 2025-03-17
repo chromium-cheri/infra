@@ -16,6 +16,95 @@
       "message": "Leave it to CFT team to review first",
       "revId": "f845dfff7b66e5291eea1aa442bf3567170114a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c42ed16_33f220f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-03-17T23:29:31Z",
+      "side": 1,
+      "message": "It is a big CL. I just took a quick look. I will look into more and have more comments later. Sorry for the delay.",
+      "revId": "f845dfff7b66e5291eea1aa442bf3567170114a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeab83bb_1b70470c",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/GNUmakefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-03-17T23:29:31Z",
+      "side": 1,
+      "message": "Fix space.",
+      "revId": "f845dfff7b66e5291eea1aa442bf3567170114a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d2f696_fea82453",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/version/version.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-03-17T23:29:31Z",
+      "side": 1,
+      "message": "I think it will be hard to maintain the version number. Is there a better way to do so? I think it is better to leave version out until we figure a way to set version number.",
+      "fixSuggestions": [
+        {
+          "fixId": "6adea96f_b3042755",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/lsnexus/internal/version/version.go",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 10,
+                "endChar": 0
+              },
+              "replacement": "\t\"fmt\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/lsnexus/internal/version/version.go",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/lsnexus/internal/version/version.go",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Printf(\"Version: %s\\n\", fmt.Sprintf(\"%d\", build.CL()))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f845dfff7b66e5291eea1aa442bf3567170114a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
