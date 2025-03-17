@@ -122,6 +122,30 @@
       },
       "revId": "4f9f080f9713f26e95257b52f8e3b5faf9d91d6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c017c819_6026f479",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-17T02:26:24Z",
+      "side": 1,
+      "message": "I guess we might want to keep gcloud as long as reclient is used?",
+      "parentUuid": "4b23b151_d85e75b0",
+      "range": {
+        "startLine": 96,
+        "startChar": 60,
+        "endLine": 96,
+        "endChar": 96
+      },
+      "revId": "4f9f080f9713f26e95257b52f8e3b5faf9d91d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
