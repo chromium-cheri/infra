@@ -279,6 +279,7 @@ type distroCfg struct {
 	unitTestDevices       int
 	maxInShard            int
 	durationBasedSharding bool
+	numDevsPerEqc         int
 }
 
 type middleOutData struct {
@@ -529,19 +530,23 @@ func greedyDistro(ctx context.Context, solverData *middleOutData) map[uint64][][
 		} else {
 			shards = shard(tcs, solverData.cfg.maxInShard)
 		}
-
 		for _, shardedtc := range shards {
-
+			hwCache := map[uint64]bool{0: true}
 			harness := ""
 			if len(shardedtc) > 0 {
 				harness = getHarness(shardedtc[0])
 			}
-			logging.Infof(ctx, fmt.Sprintf("Looking for Tcs: %s", shardedtc))
-
-			selectedDevice, expandCurrentShard := getDevices(solverData, len(shardedtc), hwHash, harness)
-			logging.Infof(ctx, "Selected: %s Expand : %s", selectedDevice, expandCurrentShard)
-			logging.Infof(ctx, "selected expanded: ", solverData.hwUUIDMap[selectedDevice])
-			assignHardware(solverData, selectedDevice, expandCurrentShard, shardedtc, hwHash)
+			for _ = range solverData.cfg.numDevsPerEqc {
+				logging.Infof(ctx, fmt.Sprintf("Looking for Tcs: %s", shardedtc))
+				selectedDevice, expandCurrentShard := getDevices(solverData, len(shardedtc), hwHash, harness, hwCache)
+				// Handle a device not found case
+				if selectedDevice != 0 {
+					logging.Infof(ctx, "Selected: %s Expand : %s", selectedDevice, expandCurrentShard)
+					logging.Infof(ctx, "selected expanded: ", solverData.hwUUIDMap[selectedDevice])
+					assignHardware(solverData, selectedDevice, expandCurrentShard, shardedtc, hwHash)
+					hwCache[selectedDevice] = true
+				}
+			}
 		}
 	}
 	return solverData.finalAssignments
@@ -1277,7 +1282,7 @@ func requiresNewShard(currentPodHarness, currentTestHarness string) bool {
 // getDevices finds a device from the devicepool + hwEquivalenceMap to satsify the need for the test
 // It will first look for a matching device with a non-full shard that fits,
 // otherwise it will look for a device with the most availability in the lab.
-func getDevices(solverData *middleOutData, numTests int, hwHash uint64, harness string) (selectedDevice uint64, append bool) {
+func getDevices(solverData *middleOutData, numTests int, hwHash uint64, harness string, hwCache map[uint64]bool) (selectedDevice uint64, append bool) {
 	// This is a pretty expensive approach to sharding:
 	// We will always check all devices to see if they have room in a non-empty shard.
 	// So even when we fully fill a device, or it hasn't been touched, we still check it.
@@ -1301,14 +1306,16 @@ func getDevices(solverData *middleOutData, numTests int, hwHash uint64, harness 
 			// But in these examples, its viewed as an "open shard", so we toss other tests with overlapping eq classes
 			// into the shard; resulting in those tests being skipped.
 			if solverData.flatHWUUIDMap[device].numInCurrentShard+numTests <= solverData.cfg.maxInShard {
-				selectedDevice = device
-				return selectedDevice, true
+				if _, ok := hwCache[device]; !ok {
+					selectedDevice = device
+					return selectedDevice, true
+				}
 			}
 		}
 	}
 
 	// If that cannot be done, then just pick the device with the most available.
-	selectedDevice = bestChoice(solverData, devices)
+	selectedDevice = bestChoice(solverData, devices, hwCache)
 	return selectedDevice, false
 }
 
@@ -1316,14 +1323,16 @@ func getDevices(solverData *middleOutData, numTests int, hwHash uint64, harness 
 // Grab a the most free device
 // If none are free, grab the one which has the most amount of un-assigned work to it in the queue.
 // Its good to note that freeDevices is never expected to go negative, but `totalDevicesUnAssigned` can.
-func bestChoice(solverData *middleOutData, devices []uint64) (selectedDevice uint64) {
+func bestChoice(solverData *middleOutData, devices []uint64, hwCache map[uint64]bool) (selectedDevice uint64) {
 	maxAvailableFound := math.MinInt32
 
 	// Look through the un-allocated devices for a free one.
 	for _, device := range devices {
 		if solverData.flatHWUUIDMap[device].labLoading.freeDevices > maxAvailableFound {
-			maxAvailableFound = solverData.flatHWUUIDMap[device].labLoading.freeDevices
-			selectedDevice = device
+			if _, ok := hwCache[device]; !ok {
+				maxAvailableFound = solverData.flatHWUUIDMap[device].labLoading.freeDevices
+				selectedDevice = device
+			}
 		}
 	}
 
@@ -1344,8 +1353,10 @@ func bestChoice(solverData *middleOutData, devices []uint64) (selectedDevice uin
 			if solverData.flatHWUUIDMap[device].labLoading.staticBotCount == 0 {
 				continue
 			}
-			maxAvailableFound = solverData.flatHWUUIDMap[device].labLoading.totalDevicesUnAssigned
-			selectedDevice = device
+			if _, ok := hwCache[device]; !ok {
+				maxAvailableFound = solverData.flatHWUUIDMap[device].labLoading.totalDevicesUnAssigned
+				selectedDevice = device
+			}
 		}
 	}
 
