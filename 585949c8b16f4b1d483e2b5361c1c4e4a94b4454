@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7529cf0c_105dcb91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-03-18T19:55:27Z",
+      "side": 1,
+      "message": "Hi Vadim, I am not sure if you have concerns to the new modules added in this CL. But use docker-compose does privdes us a very good way to test the service as a black box end to end. Without docker-compose, it can be very complicated to set up all services (app service, databse \u0026 schema initializer, pubsub, etc.) using go code. Hopefully it\u0027s ok for you.",
+      "revId": "585949c8b16f4b1d483e2b5361c1c4e4a94b4454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
