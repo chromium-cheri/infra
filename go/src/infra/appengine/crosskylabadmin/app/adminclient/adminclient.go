@@ -17,7 +17,7 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/logging/gologger"
 
-	"go.chromium.org/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds"
+	"go.chromium.org/infra/appengine/crosskylabadmin/app/adminclient/cmds"
 	"go.chromium.org/infra/appengine/crosskylabadmin/site"
 )
 
