@@ -16,6 +16,24 @@
       "message": "The top level \"Mark as ChromeOS base\" and \"Reset provisioned info\" make sense. Assuming it is tested.",
       "revId": "13e492c36e40cc17e094c23ea20659ab0574fe44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85159d59_bfb6ec2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-18T17:26:22Z",
+      "side": 1,
+      "message": "yes, run custom build go/bbid/8720100444014776641",
+      "parentUuid": "3aeda114_62a1a35c",
+      "revId": "13e492c36e40cc17e094c23ea20659ab0574fe44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
