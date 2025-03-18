@@ -16,6 +16,24 @@
       "message": "LGTM % is it safe to run schema creation? wonder if the flow has something like tierdown old schema before creating a new one.",
       "revId": "2c1caf1a37d59ffbdcf1f2538af5701141f48842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "944d32a2_90ed8c61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-03-18T17:22:26Z",
+      "side": 1,
+      "message": "Good question. docker-compose is only used for local dev environment, in which the DB is always empty when we restart docker-compose. That\u0027s why I want to integrate almebic to the docker-compose.\n\nAdditionally, Alembic is smart enough to compare the DB schema version vs target version. It\u0027s no-op if the version is the same.",
+      "parentUuid": "69f4a53e_6204bae4",
+      "revId": "2c1caf1a37d59ffbdcf1f2538af5701141f48842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
