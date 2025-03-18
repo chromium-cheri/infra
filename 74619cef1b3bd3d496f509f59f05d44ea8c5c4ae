@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f978de0_87b6155f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-03-18T22:57:28Z",
+      "side": 1,
+      "message": "should we wait for x seconds to retry? not sure.",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 33
+      },
+      "revId": "74619cef1b3bd3d496f509f59f05d44ea8c5c4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
