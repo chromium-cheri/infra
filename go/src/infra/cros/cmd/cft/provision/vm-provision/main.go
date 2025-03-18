@@ -15,6 +15,7 @@ import (
 	"time"
 
 	common_utils "go.chromium.org/chromiumos/test/provision/v2/common-utils"
+
 	"go.chromium.org/chromiumos/test/util/portdiscovery"
 )
 
@@ -85,7 +86,6 @@ func startServer(d []string) int {
 }
 
 func mainInternal(ctx context.Context) int {
-
 	return startServer(os.Args[1:])
 }
 
