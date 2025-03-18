@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7634d698_6de220c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-18T03:29:31Z",
+      "side": 1,
+      "message": "LGTM with some nits",
+      "revId": "d91c8cf5fbe3d4b639367c163b52f00ba1fb00ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b761f83_074cf285",
+        "filename": "go/src/infra/cros/stableversion/validateconfig/validateconfig.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-18T03:29:31Z",
+      "side": 1,
+      "message": "Nit: miss match -\u003e mismatch",
+      "range": {
+        "startLine": 125,
+        "startChar": 46,
+        "endLine": 125,
+        "endChar": 56
+      },
+      "revId": "d91c8cf5fbe3d4b639367c163b52f00ba1fb00ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c6d4ad_6192c8bb",
+        "filename": "go/src/infra/cros/stableversion/validateconfig/validateconfig_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-18T03:29:31Z",
+      "side": 1,
+      "message": "Nit: missmatch -\u003e mismatch",
+      "range": {
+        "startLine": 150,
+        "startChar": 12,
+        "endLine": 150,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11deafe3_84f34a2a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/stableversion/validateconfig/validateconfig_test.go",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"firmware mismatch\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d91c8cf5fbe3d4b639367c163b52f00ba1fb00ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
