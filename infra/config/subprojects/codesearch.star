@@ -240,6 +240,7 @@ builder(
     execution_timeout = 5 * time.hour,
     category = "gen|init",
     schedule = "0 */4 * * *",
+    machine_type = "n1-standard-8|n2-standard-8",
 )
 
 chromium_genfiles(
@@ -280,6 +281,7 @@ chromium_genfiles(
         "corpus": "chromium.googlesource.com/codesearch/chromium/src//main",
         "build_config": "cronet",
     },
+    machine_type = "n1-standard-8|n2-standard-8",
 )
 
 chromium_genfiles(
@@ -295,6 +297,7 @@ chromium_genfiles(
         "corpus": "chromium.googlesource.com/codesearch/chromium/src//main",
         "build_config": "webview",
     },
+    machine_type = "n1-standard-8|n2-standard-8",
 )
 
 chromium_genfiles(
@@ -343,6 +346,7 @@ chromium_genfiles(
         "corpus": "chromium.googlesource.com/codesearch/chromium/src//main",
         "build_config": "chromeos",
     },
+    machine_type = "n1-standard-8|n2-standard-8",
 )
 
 chromium_genfiles(
@@ -358,6 +362,7 @@ chromium_genfiles(
         "corpus": "chromium.googlesource.com/codesearch/chromium/src//main",
         "build_config": "fuchsia",
     },
+    machine_type = "n1-standard-8|n2-standard-8",
 )
 
 chromium_genfiles(
