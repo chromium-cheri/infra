@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"os"
 
-	provcli "go.chromium.org/infra/cros/cmd/provision/v2/cros-fw-provision/cli"
+	provcli "go.chromium.org/infra/cros/cmd/provision/cros-fw-provision/cli"
 )
 
 func main() {
