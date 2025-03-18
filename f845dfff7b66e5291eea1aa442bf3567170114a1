@@ -88,6 +88,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bdd36bac_f37662d3",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-03-18T16:07:26Z",
+      "side": 1,
+      "message": "Not needed",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "862a1e69_60a4b025",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/common.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f845dfff7b66e5291eea1aa442bf3567170114a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd41e379_6c19a757",
         "filename": "go/src/infra/cros/cmd/cft/bols_satlab/GNUmakefile",
         "patchSetId": 4
@@ -105,6 +146,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cb98d77_5fab6d20",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/GNUmakefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-03-18T16:07:26Z",
+      "side": 1,
+      "message": "Fix space.",
+      "revId": "f845dfff7b66e5291eea1aa442bf3567170114a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ffe1c68_cfe8e631",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/OWNERS",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-03-18T16:07:26Z",
+      "side": 1,
+      "message": "I think Terry and I should be in the owner list, too.",
+      "revId": "f845dfff7b66e5291eea1aa442bf3567170114a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f77fccd_60c4e5ae",
         "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/parser/parser.go",
         "patchSetId": 4
@@ -116,6 +191,47 @@
       "writtenOn": "2025-03-18T00:06:37Z",
       "side": 1,
       "message": "go/go-style/decisions#getters",
+      "revId": "f845dfff7b66e5291eea1aa442bf3567170114a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c01664_da0e7851",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-03-18T16:07:26Z",
+      "side": 1,
+      "message": "Not needed.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cfc2b864_1a22054c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/common.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
       "revId": "f845dfff7b66e5291eea1aa442bf3567170114a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +287,29 @@
           ]
         }
       ],
+      "revId": "f845dfff7b66e5291eea1aa442bf3567170114a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f6b4e2_ae050412",
+        "filename": "go/src/infra/cros/lib/bols/bols.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-03-18T16:07:26Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"implementaion\" is a possible misspelling of \"implementation\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"implementaion\" is a possible misspelling of \"implementation\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 5,
+        "startChar": 32,
+        "endLine": 5,
+        "endChar": 45
+      },
       "revId": "f845dfff7b66e5291eea1aa442bf3567170114a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
