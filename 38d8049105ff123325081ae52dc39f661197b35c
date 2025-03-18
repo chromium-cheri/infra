@@ -64,6 +64,30 @@
       },
       "revId": "38d8049105ff123325081ae52dc39f661197b35c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5082d510_bcfd500f",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2025-03-18T20:47:12Z",
+      "side": 1,
+      "message": "Added comments explaining how they were determined. The cache sizes are large enough to include every template, hotlist, and custom field mapping. For the issue cache size, I ran a local test to determine roughly how much memory each entry takes and compared it with the available memory in the instance. We don\u0027t want infinitely large caches, because the project names are passed in directly from user input, so there could be an arbitrary number of invalid entries.",
+      "parentUuid": "0fd166e7_41934b02",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "38d8049105ff123325081ae52dc39f661197b35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
