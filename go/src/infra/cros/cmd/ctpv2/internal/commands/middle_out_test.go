@@ -585,8 +585,10 @@ func TestSharedDeviceLabLoadingDifferentProvision3(t *testing.T) {
 
 	populateLabAvalability(makeCtx(), solverData)
 
+	hwCache := map[uint64]bool{}
+
 	// The goal of this check is to ensure the first test goes into a new shard.
-	selectedDevice, expandCurrentShard := getDevices(solverData, 2, HwHash1, "tast")
+	selectedDevice, expandCurrentShard := getDevices(solverData, 2, HwHash1, "tast", hwCache)
 	if expandCurrentShard {
 		t.Fatalf("First test should go into new shard and did not")
 	}
@@ -594,7 +596,7 @@ func TestSharedDeviceLabLoadingDifferentProvision3(t *testing.T) {
 	// Set the # of tests currently in the shard to 1
 	flatUUIDLoadingMap[selectedDevice].numInCurrentShard = 1
 	// Adding another test should result in the shard being expanded; and the same device being selected.
-	selectedDevice2, expandCurrentShard := getDevices(solverData, 1, HwHash1, "tast")
+	selectedDevice2, expandCurrentShard := getDevices(solverData, 1, HwHash1, "tast", hwCache)
 
 	if selectedDevice != selectedDevice2 {
 		t.Fatalf("Shard was not filled when it should have been")
@@ -1186,15 +1188,15 @@ func TestGetDevices(t *testing.T) {
 	for _, device := range devices {
 		solverData.flatHWUUIDMap[device].shardHarness = "tast"
 	}
+	hwCache := map[uint64]bool{}
 
-	selectedDevice, expandCurrentShard := getDevices(solverData, 1, vars.HwHash1, "tast")
+	selectedDevice, expandCurrentShard := getDevices(solverData, 1, vars.HwHash1, "tast", hwCache)
 
 	flatUUIDLoadingMap[selectedDevice].numInCurrentShard = 1
 	if expandCurrentShard {
 		t.Fatalf("First test should go into new shard and did not")
 	}
-
-	selectedDevice2, _ := getDevices(solverData, 1, vars.HwHash1, "tast")
+	selectedDevice2, _ := getDevices(solverData, 1, vars.HwHash1, "tast", hwCache)
 
 	if selectedDevice != selectedDevice2 {
 		t.Fatalf("Shard was not filled when it should have been")
@@ -1203,7 +1205,7 @@ func TestGetDevices(t *testing.T) {
 	// Shard is full, so reset it and remove 1 from lab loading.
 	flatUUIDLoadingMap[selectedDevice].labLoading.freeDevices--
 
-	selectedDevice3, expandCurrentShard := getDevices(solverData, 1, vars.HwHash1, "tauto")
+	selectedDevice3, expandCurrentShard := getDevices(solverData, 1, vars.HwHash1, "tauto", hwCache)
 
 	if selectedDevice == selectedDevice3 || expandCurrentShard {
 		// fmt.Print(selectedDevice3)
@@ -1214,7 +1216,7 @@ func TestGetDevices(t *testing.T) {
 	flatUUIDLoadingMap[selectedDevice].numInCurrentShard = 0
 	flatUUIDLoadingMap[selectedDevice].labLoading.freeDevices--
 
-	selectedDevice4, expandCurrentShard := getDevices(solverData, 1, vars.HwHash1, "tast")
+	selectedDevice4, expandCurrentShard := getDevices(solverData, 1, vars.HwHash1, "tast", hwCache)
 	if selectedDevice4 == selectedDevice2 {
 		t.Fatalf("New shard should be on different device for balancing")
 	}
