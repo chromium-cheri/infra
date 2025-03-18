@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aeda114_62a1a35c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-03-18T17:23:04Z",
+      "side": 1,
+      "message": "The top level \"Mark as ChromeOS base\" and \"Reset provisioned info\" make sense. Assuming it is tested.",
+      "revId": "13e492c36e40cc17e094c23ea20659ab0574fe44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
