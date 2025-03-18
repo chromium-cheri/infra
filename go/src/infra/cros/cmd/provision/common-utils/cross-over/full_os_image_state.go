@@ -25,16 +25,17 @@ import (
 const (
 	// sshMsgIgnore is the SSH global message sent to ping the host.
 	// See RFC 4253 11.2, "Ignored Data Message".
-	sshMsgIgnore    = "SSH_MSG_IGNORE"
-	pingTimeout     = time.Second
-	pingRetryDelay  = 2 * time.Second
-	pingRetryCount  = 20
-	networkWaitTime = 1 * time.Minute
-	powerResetDelay = 10 * time.Second
-	networkErrMsg   = "Network is unreachable"
-	cpuUartCapture  = "cpu_uart_capture"
-	engImg          = "-eng"
-	androidBuild    = "android-build"
+	sshMsgIgnore       = "SSH_MSG_IGNORE"
+	pingTimeout        = time.Second
+	pingRetryDelay     = 2 * time.Second
+	pingRetryCount     = 20
+	networkWaitTime    = 1 * time.Minute
+	powerResetDelay    = 10 * time.Second
+	networkErrMsg      = "Network is unreachable"
+	cpuUartCapture     = "cpu_uart_capture"
+	engImg             = "-eng"
+	androidBuild       = "android-build"
+	checkSSHRetryCount = 3
 )
 
 var launchTargetPatterns = []*regexp.Regexp{
@@ -60,10 +61,20 @@ func (s FullOSImageState) Execute(ctx context.Context, log *log.Logger) (*anypb.
 	log.Println("Executing " + s.Name())
 	dutAddress := fmt.Sprintf("%s:%v", s.params.Dut.GetChromeos().GetSsh().GetAddress(), s.params.Dut.GetChromeos().GetSsh().GetPort())
 	var client *ssh.Client
-	if client = checkSSH(log, dutAddress, bootWaitRetryCount, bootWaitRetryInterval); client == nil {
+
+	// call checkSSH in a retry loop.
+	f := func() error {
+		if client = checkSSH(log, dutAddress, bootWaitRetryCount, bootWaitRetryInterval); client == nil {
+			setPDRole(ctx, log, "src", s.params)
+			return fmt.Errorf("cannot SSH onto DUT booted from USB common provision image")
+		}
+
+		return nil
+	}
+	if err := common_utils.Retry(log, checkSSHRetryCount, "checkSSH", f); err != nil {
 		setPDRole(ctx, log, "src", s.params)
-		errMsg := "cannot SSH onto DUT booted from USB common provision image"
-		return common_utils.WrapStringInAny(s.errStatus(errMsg)), api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, errors.New(errMsg)
+		return common_utils.WrapStringInAny(s.errStatus(err.Error())), api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, errors.New(err.Error())
+
 	}
 	defer client.Close()
 	setPDRole(ctx, log, "src", s.params)
