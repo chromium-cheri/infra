@@ -20,7 +20,7 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/test/util/portdiscovery"
 
-	common_utils "go.chromium.org/infra/cros/cmd/provision/v2/common-utils"
+	common_utils "go.chromium.org/infra/cros/cmd/provision/common-utils"
 )
 
 const (
