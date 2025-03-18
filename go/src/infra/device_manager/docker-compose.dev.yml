@@ -26,8 +26,10 @@ services:
       "-db-max-idle-conns", "50",
       "-db-max-open-conns", "50",
       "-token-cache-dir", "/tokens"]
-    user: ${CURRENT_UID}
+    user: "${UID}:${GID}"
     environment:
+      UID: ${UID}
+      GID: ${GID}
       DB_USER: postgres
       DB_HOST: device_manager_db
       DB_PORT: 5432
@@ -63,8 +65,10 @@ services:
       "-update-batch-size", "1000",
       "-max-update-wait", "100",
       "-token-cache-dir", "/tokens"]
-    user: ${CURRENT_UID}
+    user: "${UID}:${GID}"
     environment:
+      UID: ${UID}
+      GID: ${GID}
       DB_USER: postgres
       DB_HOST: device_manager_db
       DB_PORT: 5432
@@ -94,8 +98,10 @@ services:
       "-db-max-open-conns", "50",
       "-expiration-workers", "50",
       "-token-cache-dir", "/tokens"]
-    user: ${CURRENT_UID}
+    user: "${UID}:${GID}"
     environment:
+      UID: ${UID}
+      GID: ${GID}
       DB_USER: postgres
       DB_HOST: device_manager_db
       DB_PORT: 5432
