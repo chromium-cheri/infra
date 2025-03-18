@@ -8,37 +8,8 @@ projdir := $(patsubst %/,%,$(dir $(mkfile_path)))
 build:
 	go vet   $(projdir)/...
 	go test  $(projdir)/...
-	go build -o $(projdir)/gaev2/crosadm/crosadm $(projdir)/gaev2/crosadm
-	go build -o $(projdir)/gaev2/adminclient/adminclient $(projdir)/gaev2/adminclient
-
-dev:
-	gae.py devserver -A dev --app-dir $(projdir)/internal/app/appengine -- --host 0.0.0.0 --port 8082 --admin_port 7999 --log_level debug
-
-up-prod:
-	gae.py upload -A chromeos-skylab-bot-fleet --app-dir $(projdir)/internal/app/appengine
-
-switch-prod:
-	gae.py switch -A chromeos-skylab-bot-fleet --app-dir $(projdir)/internal/app/appengine
-
-versions-cleanup-prod:
-	gae.py cleanup -A chromeos-skylab-bot-fleet --app-dir $(projdir)/internal/app/appengine
-
-up-staging:
-	gae.py upload -A skylab-staging-bot-fleet --app-dir $(projdir)/internal/app/appengine
-
-switch-staging:
-	gae.py switch -A skylab-staging-bot-fleet --app-dir $(projdir)/internal/app/appengine
-
-versions-cleanup-staging:
-	gae.py cleanup -A skylab-staging-bot-fleet --app-dir $(projdir)/internal/app/appengine
-
-test:
-	go test ./...
-	go test ../../cros/stableversion/...
-	go test ../../libs/skylab/autotest/hostinfo/...
-	go test ../../cmd/shivas/...
-	go test ../../cmd/mallet/...
-	go test ../../cros/satlab/satlab/...
+	go build -o=$(projdir)/crosadm $(projdir)/app/crosadm
+	go build -o=$(projdir)/adminclient $(projdir)/app/adminclient
 
 gen:
 	go generate ./...

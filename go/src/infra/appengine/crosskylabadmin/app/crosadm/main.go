@@ -10,8 +10,8 @@ import (
 	"google.golang.org/grpc"
 
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 
@@ -23,7 +23,7 @@ import (
 func main() {
 	modules := []module.Module{
 		gaeemulation.NewModuleFromFlags(),
-		cfgmodule.NewModuleFromFlags(),
+		cron.NewModuleFromFlags(),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {
