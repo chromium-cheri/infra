@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04ab228f_feee89c2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-18T23:06:00Z",
+      "side": 1,
+      "message": "can we hide it in config?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "74619cef1b3bd3d496f509f59f05d44ea8c5c4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f978de0_87b6155f",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
         "patchSetId": 1
@@ -20,6 +43,71 @@
         "endLine": 185,
         "endChar": 33
       },
+      "revId": "74619cef1b3bd3d496f509f59f05d44ea8c5c4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15776cd7_fe0f13d4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-18T23:06:00Z",
+      "side": 1,
+      "message": "+1 for 1 second wait.",
+      "parentUuid": "2f978de0_87b6155f",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 33
+      },
+      "revId": "74619cef1b3bd3d496f509f59f05d44ea8c5c4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe38808_7eb43562",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-18T23:06:00Z",
+      "side": 1,
+      "message": "please print erro for visability and add infor which attept it is.",
+      "range": {
+        "startLine": 188,
+        "startChar": 7,
+        "endLine": 188,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e10d06ba_96ccf772",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Errorf(ctx, \"error when creating scheduke task: %s\", err)\n"
+            }
+          ]
+        }
+      ],
       "revId": "74619cef1b3bd3d496f509f59f05d44ea8c5c4ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
