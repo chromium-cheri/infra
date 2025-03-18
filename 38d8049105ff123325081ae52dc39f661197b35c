@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41ec37e6_7deafe13",
+        "filename": "appengine/monorail/redirect/redirectissue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2025-03-18T19:43:14Z",
+      "side": 1,
+      "message": "Are these maxsize values for each functools cache arbitrary? I could not immediately tell why this cache is bigger than the one in redirect_project_template. To clarify, I don\u0027t mind if they are arbitrary but think we should leave a comment somewhere about how the maxsize values were determined in case we ever have to adjust this",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2682ab55_aab20374",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "appengine/monorail/redirect/redirectissue.py",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": "@functools.lru_cache(maxsize\u003d100000)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38d8049105ff123325081ae52dc39f661197b35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
