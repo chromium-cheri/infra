@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7ef6c09_cffe5041",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-18T20:32:29Z",
+      "side": 1,
+      "message": "This is a lot of new indirect dependencies. Each one adds a tiny bit of maintenance overhead. For example, there\u0027s an automated security scanner that notices outdated vulnerable dependencies and files bugs to fix them. There are also occasional issues running \"go mod tidy\" due to dependencies being stale or doing something weird).\n\nI\u0027m ok with that change (I have no power to reject it really) if you agree that all maintanance bugs related to added dependencies (if any) will be routed to you and you\u0027ll promptly work on fixing them.",
+      "revId": "6587bcaed875826f210e6db5ad1b43401f52c7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
