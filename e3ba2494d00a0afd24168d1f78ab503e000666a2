@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ebd73c28_b166f5e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-18T23:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc4fb18f_905336c8",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "e3ba2494d00a0afd24168d1f78ab503e000666a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b982e8bc_c988b16a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -82,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ff5ee8_a13bc6bd",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_reboot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-18T23:09:13Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ebeaa928_e024f89d",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "e3ba2494d00a0afd24168d1f78ab503e000666a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93c559d0_764a4c53",
@@ -113,6 +161,24 @@
           ]
         }
       ],
+      "revId": "e3ba2494d00a0afd24168d1f78ab503e000666a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00fd0c1c_3fbf1723",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_reboot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-18T23:09:13Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "93c559d0_764a4c53",
       "revId": "e3ba2494d00a0afd24168d1f78ab503e000666a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
