@@ -72,7 +72,7 @@ dev: build
 .PHONY: build-docker-compose
 build-docker-compose: build
 	CURRENT_UID=$(CURRENT_UID) \
-	$(DOCKER_COMPOSE) -f docker-compose.dev.yml build --no-cache
+	$(DOCKER_COMPOSE) -f docker-compose.dev.yml build
 
 
 # Run Docker service locally using Docker Compose
