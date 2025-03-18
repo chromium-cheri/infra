@@ -51,6 +51,23 @@
       "message": "git fetch https://chromium.googlesource.com/infra/infra refs/changes/55/6365855/3 \u0026\u0026 git checkout FETCH_HEAD",
       "revId": "6b74ad7341c85ce3cf77dcd108026b3f7e0d540b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7690021a_86980361",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3951176
+      },
+      "writtenOn": "2025-03-18T05:48:46Z",
+      "side": 1,
+      "message": "6b74ad7341c85ce3cf77dcd108026b3f7e0d540b",
+      "revId": "6b74ad7341c85ce3cf77dcd108026b3f7e0d540b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
