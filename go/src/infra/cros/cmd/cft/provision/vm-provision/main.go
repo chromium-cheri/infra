@@ -18,8 +18,9 @@ import (
 	"google.golang.org/grpc/credentials"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
-	common_utils "go.chromium.org/chromiumos/test/provision/v2/common-utils"
 	"go.chromium.org/chromiumos/test/util/portdiscovery"
+
+	common_utils "go.chromium.org/infra/cros/cmd/provision/v2/common-utils"
 )
 
 const (
@@ -99,7 +100,6 @@ func startServer(d []string) int {
 }
 
 func mainInternal(ctx context.Context) int {
-
 	return startServer(os.Args[1:])
 }
 
