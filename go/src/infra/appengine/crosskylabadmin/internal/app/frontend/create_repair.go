@@ -28,6 +28,10 @@ import (
 	"go.chromium.org/infra/libs/skylab/common/heuristics"
 )
 
+// schedukeRetries is the number of times to retry calling scheduke.
+// For context see b/398915101.
+const schedukeRetries = 2
+
 // UFSErrorPolicy controls how UFS errors are handled.
 type ufsErrorPolicy string
 
@@ -177,7 +181,15 @@ func CreateRepairTask(ctx context.Context, dutName string, expectedState string,
 		sc = nil
 		// return "", errors.Annotate(err, "create repair task").Err()
 	}
-	url, err := createBuildbucketTask(ctx, sc, r)
+	url := ""
+	for i := range schedukeRetries {
+		attemptNumber := i + 1
+		logging.Infof(ctx, "trying scheduke attempt %d/%d", attemptNumber, schedukeRetries)
+		url, err = createBuildbucketTask(ctx, sc, r)
+		if err == nil {
+			return url, nil
+		}
+	}
 	return url, errors.Annotate(err, "create repair task").Err()
 }
 
