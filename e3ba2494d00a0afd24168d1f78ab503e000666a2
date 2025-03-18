@@ -1,0 +1,120 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4fb18f_905336c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-03-18T21:55:05Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"enviroment\" is a possible misspelling of \"environment\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"enviroment\" is a possible misspelling of \"environment\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "e3ba2494d00a0afd24168d1f78ab503e000666a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b982e8bc_c988b16a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-03-18T21:55:05Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "e3ba2494d00a0afd24168d1f78ab503e000666a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebeaa928_e024f89d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_reboot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-03-18T21:55:05Z",
+      "side": 1,
+      "message": "Nit: Typo `until`",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3eca8cc7_343e80f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cros_reboot.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "\t}, \"wait until device is up\"); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e3ba2494d00a0afd24168d1f78ab503e000666a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c559d0_764a4c53",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_reboot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-03-18T21:55:05Z",
+      "side": 1,
+      "message": "Nit: It may be useful to say that \"Device successfully rebooted, it is up and pingable\"",
+      "fixSuggestions": [
+        {
+          "fixId": "54db8dc8_fdfa2e18",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/cros_reboot.go",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "\tlog.Infof(ctx, \"Device successfully rebooted, it is up and pingable.\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e3ba2494d00a0afd24168d1f78ab503e000666a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
