@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af1cec08_d76064cd",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-03-18T23:22:09Z",
+      "side": 1,
+      "message": "Just annotating my change to help with code review...\n\nThis function is essentially unchanged. I updated the function to take an individual `*api.SchedulingUnit` instead of a slice, removed the guard clause (L152–155 in HEAD^), and un-indented everything in the for-loop. This also required me to replace a few `continue` statements with `return` statements (L162 and L179 on HEAD^, or L169 and L186 in my patch).",
+      "revId": "4fbe9fec7f9907eec295bc7ff4bc1852852fcd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
