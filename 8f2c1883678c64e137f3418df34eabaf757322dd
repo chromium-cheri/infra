@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52bee844_fae42a12",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-03-19T21:19:01Z",
+      "side": 1,
+      "message": "Would this `updateInstallPathForKernelTest` not get overridden by the `updateSchedulingUnit` function which also writes to `installPath`?",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 153,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "27752cd5_7b44b67a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f2c1883678c64e137f3418df34eabaf757322dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
