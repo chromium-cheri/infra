@@ -1,0 +1,431 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3971a801_e1c3b361",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-19T02:39:59Z",
+      "side": 1,
+      "message": "nit: `isLogDirDefault`? to indicate the boolean value.",
+      "range": {
+        "startLine": 485,
+        "startChar": 1,
+        "endLine": 485,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "99b28729_ffceb69f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 485,
+                "startChar": 0,
+                "endLine": 486,
+                "endChar": 0
+              },
+              "replacement": "\tisLogDirDefault :\u003d c.logDir \u003d\u003d \".\"\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 490,
+                "startChar": 0,
+                "endLine": 491,
+                "endChar": 0
+              },
+              "replacement": "\tclog.Infof(ctx, \"siso log dir\u003d%s default\u003d%t\", c.logDir, isLogDirDefault)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 854,
+                "startChar": 0,
+                "endLine": 855,
+                "endChar": 0
+              },
+              "replacement": "\tif !c.clobber \u0026\u0026 !c.batch \u0026\u0026 !c.dryRun \u0026\u0026 !c.debugMode.Explain \u0026\u0026 c.subtool !\u003d \"cleandead\" \u0026\u0026 isLogDirDefault \u0026\u0026 sameTargets \u0026\u0026 hashFSErr \u003d\u003d nil \u0026\u0026 hashFS.IsClean() \u0026\u0026 !lastFailed {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7e8904e3fe39f6ef5a96cb7057ab506f746a889f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66326d49_35d4ba5a",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-19T02:39:59Z",
+      "side": 1,
+      "message": "Is there any reason to have the two files? One file can have two information (last targets and failed targets), now?",
+      "range": {
+        "startLine": 667,
+        "startChar": 0,
+        "endLine": 669,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "65d6de3b_88c8f0c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\t\"sync\"\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/infra/build/siso/build/statusz\"\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "\t\"golang.org/x/sync/errgroup\"\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "\tcleandead  cleandeadMode\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 177,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "\n\tstatuszMu sync.Mutex\n\tstatusz    *statusz.Server\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 399,
+                "startChar": 0,
+                "endLine": 400,
+                "endChar": 0
+              },
+              "replacement": "\t\tc.cleandead \u003d cleandeadMode(c.cleandead)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 436,
+                "startChar": 0,
+                "endLine": 436,
+                "endChar": 0
+              },
+              "replacement": "\tc.statusz \u003d statusz.New(execRoot, c.dir)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 666,
+                "startChar": 0,
+                "endLine": 666,
+                "endChar": 0
+              },
+              "replacement": "\tdefer c.statusz.Close()\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 673,
+                "startChar": 0,
+                "endLine": 674,
+                "endChar": 0
+              },
+              "replacement": "\tvar localDepsLog *ninjautil.DepsLog // nil if not needed\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 937,
+                "startChar": 0,
+                "endLine": 938,
+                "endChar": 0
+              },
+              "replacement": "\treturn c.runNinja(ctx, c.fname, graph, bopts, targets, runNinjaOpts{\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 941,
+                "startChar": 0,
+                "endLine": 942,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 950,
+                "startChar": 0,
+                "endLine": 951,
+                "endChar": 0
+              },
+              "replacement": "\tcleandead cleandeadMode\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 955,
+                "startChar": 0,
+                "endLine": 958,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 960,
+                "startChar": 0,
+                "endLine": 961,
+                "endChar": 0
+              },
+              "replacement": "func (c *ninjaCmdRun) runNinja(ctx context.Context, fname string, graph *ninjabuild.Graph, bopts build.Options, targets []string, nopts runNinjaOpts) (build.Stats, error) {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 970,
+                "startChar": 0,
+                "endLine": 971,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tstats, err \u003d c.doBuild(ctx, graph, bopts, nopts, failedTargets...)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 1006,
+                "startChar": 0,
+                "endLine": 1007,
+                "endChar": 0
+              },
+              "replacement": "\t\tstats, err :\u003d c.doBuild(ctx, graph, bopts, nopts, targets...)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 1125,
+                "startChar": 0,
+                "endLine": 1126,
+                "endChar": 0
+              },
+              "replacement": "\tc.Flags.Var(\u0026c.cleandead, \"cleandead\", \"clean built files that are no longer produced by the manifest (use \u0027-cleandead list\u0027 to list modes)\")\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 1612,
+                "startChar": 0,
+                "endLine": 1613,
+                "endChar": 0
+              },
+              "replacement": "func (c *ninjaCmdRun) doBuild(ctx context.Context, graph *ninjabuild.Graph, bopts build.Options, nopts runNinjaOpts, args ...string) (stats build.Stats, err error) {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 1635,
+                "startChar": 0,
+                "endLine": 1636,
+                "endChar": 0
+              },
+              "replacement": "\tif !bopts.DryRun \u0026\u0026 nopts.cleandead !\u003d cleandeadMode(0) {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 1638,
+                "startChar": 0,
+                "endLine": 1639,
+                "endChar": 0
+              },
+              "replacement": "\t\tn, total, err :\u003d graph.CleanDead(ctx, nopts.cleandead)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 1654,
+                "startChar": 0,
+                "endLine": 1664,
+                "endChar": 0
+              },
+              "replacement": "\tc.statuszMu.Lock()\n\tc.statusz.AddBuild(b)\n\tc.statuszMu.Unlock()\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 1671,
+                "startChar": 0,
+                "endLine": 1672,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 1673,
+                "startChar": 0,
+                "endLine": 1674,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 2133,
+                "startChar": 0,
+                "endLine": 2133,
+                "endChar": 0
+              },
+              "replacement": "\ntype cleandeadMode int\n\nfunc (c cleandeadMode) String() string {\n\tswitch c {\n\tcase 0:\n\t\treturn \"none\"\n\tcase 1:\n\t\treturn \"all\"\n\tcase 2:\n\t\treturn \"failed\"\n\tdefault:\n\t\treturn fmt.Sprintf(\"unknown cleandead mode: %d\", c)\n\t}\n}\n\nfunc (c cleandeadMode) Get() any {\n\treturn c\n}\n\nfunc (c *cleandeadMode) Set(s string) error {\n\tswitch s {\n\tcase \"none\":\n\t\t*c \u003d 0\n\tcase \"all\":\n\t\t*c \u003d 1\n\tcase \"failed\":\n\t\t*c \u003d 2\n\tdefault:\n\t\treturn fmt.Errorf(\"unknown cleandead mode: %q\", s)\n\t}\n\treturn nil\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7e8904e3fe39f6ef5a96cb7057ab506f746a889f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421f3602_fb222105",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-19T02:39:59Z",
+      "side": 1,
+      "message": "Please leave a comment about the issue with non defaulit logdir.",
+      "fixSuggestions": [
+        {
+          "fixId": "5148861c_69a819c0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+              "range": {
+                "startLine": 855,
+                "startChar": 0,
+                "endLine": 855,
+                "endChar": 0
+              },
+              "replacement": "\t\t// don\u0027t check lastFailed when logDir is not default.\n\t\t// b/335295396 Compile step hitting write requests quota\n\t\t// rather than build fails, fallback to glog.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7e8904e3fe39f6ef5a96cb7057ab506f746a889f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
