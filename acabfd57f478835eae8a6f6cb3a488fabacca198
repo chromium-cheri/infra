@@ -187,6 +187,24 @@
       "parentUuid": "af46b18f_73340249",
       "revId": "acabfd57f478835eae8a6f6cb3a488fabacca198",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e185d22_d84ac7d1",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-03-19T05:47:53Z",
+      "side": 1,
+      "message": "I\u0027m only using `?` because BigQuery doesn\u0027t allow `$1`. It\u0027s either `@identifier` or `?`. That\u0027s why it\u0027s a language-specific approach. Unless I\u0027m wrong!",
+      "parentUuid": "25b864e6_ea59c535",
+      "revId": "acabfd57f478835eae8a6f6cb3a488fabacca198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
