@@ -29,7 +29,9 @@ var (
 // GenerateDynamicProvisionUpdates generates and updates the provision components of the request
 func GenerateDynamicProvisionUpdates(req *api.InternalTestplan, updater *ALProvisionRequestUpdater, log *log.Logger) error {
 	modifyProvisionRequest(req, updater, log)
-	updateProvisionInstallPath(req, updater, log)
+	if err := updateProvisionInstallPath(req, updater, log); err != nil {
+		return err
+	}
 	return nil
 }
 
@@ -127,8 +129,14 @@ func modifyProvisionRequest(req *api.InternalTestplan, updater *ALProvisionReque
 	}
 }
 
-func updateProvisionInstallPath(req *api.InternalTestplan, updater *ALProvisionRequestUpdater, log *log.Logger) {
+func updateProvisionInstallPath(req *api.InternalTestplan, updater *ALProvisionRequestUpdater, log *log.Logger) error {
 	log.Printf("Updating provision install path...")
+
+	if getTestType(req) == common.KernelTestType {
+		if err := updateInstallPathForKernelTest(req); err != nil {
+			return fmt.Errorf("Failed to update install path for kernel test: %+v", err)
+		}
+	}
 
 	suiteInfo := req.GetSuiteInfo()
 	if suiteInfo == nil {
@@ -138,60 +146,83 @@ func updateProvisionInstallPath(req *api.InternalTestplan, updater *ALProvisionR
 	if suiteMetadata == nil {
 		log.Printf("suite Metadata found nil")
 	}
-	schedulingUnits := suiteMetadata.GetSchedulingUnits()
-	updateSchedulingUnits(schedulingUnits, updater, log)
 
-	// handle schedulingOptions as well
-	for _, option := range suiteMetadata.GetSchedulingUnitOptions() {
-		schedUnits := option.GetSchedulingUnits()
-		updateSchedulingUnits(schedUnits, updater, log)
+	for _, schedulingUnit := range getAllSchedulingUnitsFromSuiteMetadata(suiteMetadata) {
+		updateSchedulingUnit(schedulingUnit, updater, log)
 	}
+	return nil
 }
 
-func updateSchedulingUnits(schedulingUnits []*api.SchedulingUnit, updater *ALProvisionRequestUpdater, log *log.Logger) {
-	if schedulingUnits == nil || len(schedulingUnits) == 0 {
-		log.Printf("scheduling Units found nil or empty")
-		return
+// getAllSchedulingUnitsFromSuiteMetadata returns a list of all the SchedulingUnits in the SuiteMetadata, including those found in suiteMetadata.SchedulingUnits and in suiteMetadata.SchedulingUnitOptions.
+func getAllSchedulingUnitsFromSuiteMetadata(metadata *api.SuiteMetadata) []*api.SchedulingUnit {
+	combined := []*api.SchedulingUnit{}
+	if units := metadata.GetSchedulingUnits(); units != nil {
+		combined = append(combined, units...)
 	}
-	for _, su := range schedulingUnits {
-		gcsPath := su.GetPrimaryTarget().GetSwReq().GetGcsPath()
-		if strings.HasPrefix(gcsPath, "android-build") {
-			buildId, _ := applyBuildInfoFromInstallPathToTarget(su.GetPrimaryTarget(), gcsPath)
-			su.DynamicUpdateLookupTable["buildNumber"] = buildId
-			su.DynamicUpdateLookupTable["installPath"] = gcsPath
-			continue
-		}
-		// Look up latest for board as not provided in gcs path.
-		if su.GetDynamicUpdateLookupTable() == nil {
-			log.Printf("dynamic lookup table is nil")
-		}
-		board, ok := su.GetDynamicUpdateLookupTable()["board"]
-		if !ok {
-			log.Printf("board not found")
-		}
-		branch := getBranch(su, log)
-		var latestGreenBuild int
-		var err error
-		if latestGreenBuild, ok = updater.LatestBuildsByBoard[board]; !ok {
-			latestGreenBuild, err = androidapi.GetLatestGreenBuildNumber(androidapi.ContainerGce, buildGetReq(board, branch))
-			if err != nil {
-				log.Printf("Error getting latest green build number: %v", err)
-				continue
+	if options := metadata.GetSchedulingUnitOptions(); options != nil {
+		for _, option := range options {
+			if units := option.GetSchedulingUnits(); units != nil {
+				combined = append(combined, units...)
 			}
 		}
-		su.DynamicUpdateLookupTable["buildNumber"] = fmt.Sprint(latestGreenBuild)
-		log.Printf("Latest green build number: %d\n", latestGreenBuild)
-
-		log.Println("Setting build target and latest green build number")
-		boardTarget := board + "-trunk_staging-userdebug"
-		installPath := fmt.Sprintf(
-			common.AndroidBuildPrefix+"%s/%s/%s-ota-%s.zip",
-			strconv.Itoa(latestGreenBuild), boardTarget, board, strconv.Itoa(latestGreenBuild))
-		log.Printf("InstallPath value: %s", installPath)
-		su.DynamicUpdateLookupTable["installPath"] = installPath
-		su.GetPrimaryTarget().GetSwReq().GcsPath = installPath
-		applyBuildInfoFromInstallPathToTarget(su.GetPrimaryTarget(), installPath)
 	}
+	return combined
+}
+
+// getAllSchedulingUnitsFromInternalTestplan returns a list of all SchedulingUnits in the InternalTestplan, including those found in req.SuiteInfo.SuiteMetadata and in req.TestCases.
+func getAllSchedulingUnitsFromInternalTestplan(req *api.InternalTestplan) []*api.SchedulingUnit {
+	combined := []*api.SchedulingUnit{}
+	if units := getAllSchedulingUnitsFromSuiteMetadata(req.GetSuiteInfo().GetSuiteMetadata()); units != nil {
+		combined = append(combined, units...)
+	}
+	for _, testCase := range req.GetTestCases() {
+		for _, option := range testCase.SchedulingUnitOptions {
+			if units := option.GetSchedulingUnits(); units != nil {
+				combined = append(combined, units...)
+			}
+		}
+	}
+	return combined
+}
+
+func updateSchedulingUnit(su *api.SchedulingUnit, updater *ALProvisionRequestUpdater, log *log.Logger) {
+	gcsPath := su.GetPrimaryTarget().GetSwReq().GetGcsPath()
+	if strings.HasPrefix(gcsPath, "android-build") {
+		buildId, _ := applyBuildInfoFromInstallPathToTarget(su.GetPrimaryTarget(), gcsPath)
+		su.DynamicUpdateLookupTable["buildNumber"] = buildId
+		su.DynamicUpdateLookupTable["installPath"] = gcsPath
+		return
+	}
+	// Look up latest for board as not provided in gcs path.
+	if su.GetDynamicUpdateLookupTable() == nil {
+		log.Printf("dynamic lookup table is nil")
+	}
+	board, ok := su.GetDynamicUpdateLookupTable()["board"]
+	if !ok {
+		log.Printf("board not found")
+	}
+	branch := getBranch(su, log)
+	var latestGreenBuild int
+	var err error
+	if latestGreenBuild, ok = updater.LatestBuildsByBoard[board]; !ok {
+		latestGreenBuild, err = androidapi.GetLatestGreenBuildNumber(androidapi.ContainerGce, buildGetReq(board, branch))
+		if err != nil {
+			log.Printf("Error getting latest green build number: %v", err)
+			return
+		}
+	}
+	su.DynamicUpdateLookupTable["buildNumber"] = fmt.Sprint(latestGreenBuild)
+	log.Printf("Latest green build number: %d\n", latestGreenBuild)
+
+	log.Println("Setting build target and latest green build number")
+	boardTarget := board + "-trunk_staging-userdebug"
+	installPath := fmt.Sprintf(
+		common.AndroidBuildPrefix+"%s/%s/%s-ota-%s.zip",
+		strconv.Itoa(latestGreenBuild), boardTarget, board, strconv.Itoa(latestGreenBuild))
+	log.Printf("InstallPath value: %s", installPath)
+	su.DynamicUpdateLookupTable["installPath"] = installPath
+	su.GetPrimaryTarget().GetSwReq().GcsPath = installPath
+	applyBuildInfoFromInstallPathToTarget(su.GetPrimaryTarget(), installPath)
 }
 
 // applyBuildInfoFromInstallPathToTarget extracts the buildId and buildTarget
@@ -268,4 +299,59 @@ func getTestType(req *api.InternalTestplan) common.TestType {
 	}
 	log.Printf("No test-type argument found in args: %+v. Defaulting to %s.", args, defaultTestType)
 	return defaultTestType
+}
+
+// updateInstallPathForKernelTest updates the provisioning image path if the test plan is for kernel tests.
+// This step is necessary because for most AL tests, the primary build is the AL OS build, so the standard provision filter sets the image path with artifacts from the primary build.
+// But in kernel tests, the primary build is the kernel build, so the image path needs to be updated.
+func updateInstallPathForKernelTest(req *api.InternalTestplan) error {
+	// Fetch necessary info from the executionMetadata args.
+	kernelBuildID, kernelBuildTarget, osBuildID, osBuildTarget := "", "", "", ""
+	if args := req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata().GetArgs(); args == nil {
+		return fmt.Errorf("Testplan for kernel tests contained no args: %+v", req)
+	} else {
+		for _, arg := range args {
+			switch arg.GetFlag() {
+			case "kernel_build":
+				kernelBuildID = arg.GetValue()
+			case "kernel_target":
+				kernelBuildTarget = arg.GetValue()
+			case "build_id":
+				osBuildID = arg.GetValue()
+			case "build_target":
+				osBuildTarget = arg.GetValue()
+			}
+		}
+		if kernelBuildID == "" || kernelBuildTarget == "" || osBuildID == "" || osBuildTarget == "" {
+			return fmt.Errorf("Testplan args did not contain all required info for kernel tests: kernel_build_id=%s, kernel_target=%s, build_id=%s, build_target=%s, args=%+v", kernelBuildID, kernelBuildTarget, osBuildID, osBuildTarget, args)
+		}
+	}
+
+	for _, su := range getAllSchedulingUnitsFromInternalTestplan(req) {
+		if installPath := su.GetPrimaryTarget().GetSwReq().GetGcsPath(); installPath != "" {
+			su.GetPrimaryTarget().GetSwReq().GcsPath = getFixedInstallPathForKernelTest(installPath, kernelBuildID, kernelBuildTarget, osBuildID, osBuildTarget)
+		}
+		if installPath := su.GetDynamicUpdateLookupTable()["installPath"]; installPath != "" {
+			su.GetDynamicUpdateLookupTable()["installPath"] = getFixedInstallPathForKernelTest(installPath, kernelBuildID, kernelBuildTarget, osBuildID, osBuildTarget)
+		}
+		for _, provisionInfo := range su.GetPrimaryTarget().GetSwarmingDef().GetProvisionInfo() {
+			if installPath := provisionInfo.GetInstallRequest().GetImagePath().GetPath(); installPath != "" {
+				provisionInfo.GetInstallRequest().GetImagePath().Path = getFixedInstallPathForKernelTest(installPath, kernelBuildID, kernelBuildTarget, osBuildID, osBuildTarget)
+			}
+			installPath := provisionInfo.GetInstallRequest().GetImagePath().GetPath()
+			installPath = strings.ReplaceAll(installPath, kernelBuildID, osBuildID)
+			installPath = strings.ReplaceAll(installPath, kernelBuildTarget, osBuildTarget)
+			provisionInfo.GetInstallRequest().GetImagePath().Path = installPath
+		}
+	}
+	return nil
+}
+
+// getFixedInstallPathForKernelTest updates installPath by replacing the kernel build ID and build target with the OS build IDs and build target.
+// When kernel tests come into the al-provision-filter, their installPath references the kernel build's ID and target, which is not suitable for an OS artifact.
+// Example incoming installPath: "android-build/build_explorer/artifacts_list/13196763/brya_device_x86_64/brya-ota-13196763.zip".
+func getFixedInstallPathForKernelTest(installPath, kernelBuildID, kernelBuildTarget, osBuildID, osBuildTarget string) string {
+	installPath = strings.ReplaceAll(installPath, kernelBuildID, osBuildID)
+	installPath = strings.ReplaceAll(installPath, kernelBuildTarget, osBuildTarget)
+	return installPath
 }
