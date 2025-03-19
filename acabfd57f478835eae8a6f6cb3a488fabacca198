@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f8c7a4_bc866caf",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_resource_requests.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-03-19T04:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3e56c15_6d80a0ce",
+      "range": {
+        "startLine": 112,
+        "startChar": 24,
+        "endLine": 112,
+        "endChar": 30
+      },
+      "revId": "acabfd57f478835eae8a6f6cb3a488fabacca198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09375c7e_85bd3079",
@@ -76,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65036a94_9994c1d6",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-03-19T04:55:21Z",
+      "side": 1,
+      "message": "Ack. Happy to do that later as well in a different CL.",
+      "parentUuid": "09375c7e_85bd3079",
+      "revId": "acabfd57f478835eae8a6f6cb3a488fabacca198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adaf0de3_2d39980a",
@@ -89,6 +131,24 @@
       "writtenOn": "2025-03-19T03:44:32Z",
       "side": 1,
       "message": "For the querybuilder specifically, I like the ability to choose whether to instantiate parameters as placeholders or as some type of data constant, but I think these should be different methods rather than setting the choice of language, which indirectly influences whether placeholders are used or not.",
+      "revId": "acabfd57f478835eae8a6f6cb3a488fabacca198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583200bc_8b0beb54",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2025-03-19T04:55:21Z",
+      "side": 1,
+      "message": "This makes sense. You\u0027re proposing to change this now or just starting discussion?\n\nI believe you can only use either `?` or some variant of `$1, $2, ...` at a time. Maybe we need a way to support that later as well?\n\nAlso, how do you want to approach BQ positional queries using `@` and requiring non-numeric variable name starts? `@1` is invalid but `@one` or `@one1` is valid.",
+      "parentUuid": "adaf0de3_2d39980a",
       "revId": "acabfd57f478835eae8a6f6cb3a488fabacca198",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
