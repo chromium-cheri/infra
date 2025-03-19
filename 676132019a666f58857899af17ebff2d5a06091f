@@ -16,6 +16,58 @@
       "message": "This does not fix the underlying issue, but it prevents problematic devices from being displayed immediately, while still allowing users to search for them.\nUp to you if you think this is good or if it is better to know that there is a problem in the first place",
       "revId": "676132019a666f58857899af17ebff2d5a06091f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05832e25_9ddf02b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-19T16:10:28Z",
+      "side": 1,
+      "message": "I\u0027m okay with this as a quick fix for the problem - but with one nit to document it in the code with context~",
+      "revId": "676132019a666f58857899af17ebff2d5a06091f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4cd093a_698afabc",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-19T16:10:28Z",
+      "side": 1,
+      "message": "Nit: Maybe add a TODO with a link to a bug to re-evaluate whether we want to keep this behavior in the future, so that folks have context on why we added this in case we run into futue use cases where this behavior doesn\u0027t work well.",
+      "fixSuggestions": [
+        {
+          "fixId": "8a8f0f02_8477c094",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/list_devices.go",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO(crbug.com/1512034): Re-evaluate whether we want to keep this behavior in the future.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "676132019a666f58857899af17ebff2d5a06091f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
