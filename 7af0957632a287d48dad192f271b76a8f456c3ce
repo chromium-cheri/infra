@@ -16,6 +16,24 @@
       "message": "I wish there were a more common library that could add this functionality\n\nThat all containers could utilize in the future",
       "revId": "7af0957632a287d48dad192f271b76a8f456c3ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0721db5b_c056bc5f",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/utils.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-03-19T15:57:39Z",
+      "side": 0,
+      "message": "In infra/infra we do have common_lib for functions like this. I\u0027ll consider tossing it in there. Right now it\u0027s just used for ctpv2/trv2 but maybe it\u0027s worth expanding. Otherwise, I\u0027m sure there\u0027s plenty of tools we\u0027ve built which could be generalized and tossed in a new utils functions that all of cros infra/infra can utilize regardless of project.",
+      "parentUuid": "d48d930b_3f601060",
+      "revId": "7af0957632a287d48dad192f271b76a8f456c3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
