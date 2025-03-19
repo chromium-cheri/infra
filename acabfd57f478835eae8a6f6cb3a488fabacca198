@@ -205,6 +205,24 @@
       "parentUuid": "25b864e6_ea59c535",
       "revId": "acabfd57f478835eae8a6f6cb3a488fabacca198",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "414f9483_9402696c",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-19T20:01:34Z",
+      "side": 1,
+      "message": "You aren\u0027t wrong. Let\u0027s proceed.",
+      "parentUuid": "1e185d22_d84ac7d1",
+      "revId": "acabfd57f478835eae8a6f6cb3a488fabacca198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
