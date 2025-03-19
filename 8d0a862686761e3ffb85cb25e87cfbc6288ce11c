@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8555f10_970db3af",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-19T06:46:37Z",
+      "side": 1,
+      "message": "no. we distinguish nil and []string{}",
+      "parentUuid": "6b18c56c_52e1a893",
+      "range": {
+        "startLine": 243,
+        "startChar": 21,
+        "endLine": 243,
+        "endChar": 24
+      },
+      "revId": "8d0a862686761e3ffb85cb25e87cfbc6288ce11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7384d3be_bbaa06e1",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "8d0a862686761e3ffb85cb25e87cfbc6288ce11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa2bf3f1_d8d8b418",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-19T06:46:37Z",
+      "side": 1,
+      "message": "we even need to set nil when failed?",
+      "parentUuid": "7384d3be_bbaa06e1",
+      "range": {
+        "startLine": 831,
+        "startChar": 0,
+        "endLine": 831,
+        "endChar": 96
+      },
       "revId": "8d0a862686761e3ffb85cb25e87cfbc6288ce11c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
