@@ -116,6 +116,30 @@
       },
       "revId": "f2580609d1e6a924b045008a5de8f70993ccee24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2083fe38_9131140e",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-03-19T17:08:41Z",
+      "side": 1,
+      "message": "yeah, I was thinking one day `gomote repro` might take on local reproduction, but I do think golangbuild should be responsible for generating the instructions, since it\u0027s what\u0027s generating the commands.\n\nmy main reason I\u0027m not sold on adding the local reproduction suggestion of \"go test -run\u003d…\" is that\n1. it might be misleading because it is missing a lot of the nuance (-race, weird test configurations where the logic lives in `go tool dist test`, etc.).\n2. it feels a little self-evident to try this first (but I acknowledge that I may have a blind spot here).\n\noverall, I feel like making the suggestion isn\u0027t really adding enough to be worth the space when it\u0027s not properly telling you how to reproduce a runtime:mayMoreStack test, or disabling networking for the test, for example. however, a link to precice instructions, like those emitted by `gomote repro` (imperfect, of course, but still a little better) would be extremely valuable, I think.\n\nI do not feel too strongly about this overall, though. if you have a good feeling that it\u0027ll make a difference, then feel free to ack this thread and submit.",
+      "parentUuid": "c89486f9_26e59ad8",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 128
+      },
+      "revId": "f2580609d1e6a924b045008a5de8f70993ccee24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
