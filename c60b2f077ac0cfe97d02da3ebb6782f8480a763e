@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34af6610_941282bb",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-03-19T22:50:34Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"identidy\" is a possible misspelling of \"identify\" or \"identity\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"identidy\" is a possible misspelling of \"identify\" or \"identity\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 1145,
+        "startChar": 43,
+        "endLine": 1145,
+        "endChar": 51
+      },
+      "revId": "c60b2f077ac0cfe97d02da3ebb6782f8480a763e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4851b4ec_1cd66390",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-03-19T22:50:34Z",
+      "side": 1,
+      "message": "nit: can\u0027t this be one single string?",
+      "range": {
+        "startLine": 1146,
+        "startChar": 21,
+        "endLine": 1146,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ae8216e2_611395e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+              "range": {
+                "startLine": 1146,
+                "startChar": 0,
+                "endLine": 1147,
+                "endChar": 0
+              },
+              "replacement": "\ttags \u003d append(tags, \"auto_vm_run:false\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c60b2f077ac0cfe97d02da3ebb6782f8480a763e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
