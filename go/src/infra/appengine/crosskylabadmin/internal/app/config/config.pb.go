@@ -846,6 +846,68 @@ func (x *SmartSchedulingConfig) GetMaximumDevices() int32 {
 	return 0
 }
 
+type SchedukeConfig struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Enabled bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	// scheduke_retries is the number of times to retry calling scheduke for repair tasks.
+	SchedukeRetries int32 `protobuf:"varint,2,opt,name=scheduke_retries,json=schedukeRetries,proto3" json:"scheduke_retries,omitempty"`
+	// scheduke_retry_delay_seconds is the number of seconds to wait after a single failed scheduke test before retrying.
+	SchedukeRetryDelaySeconds int32 `protobuf:"varint,3,opt,name=scheduke_retry_delay_seconds,json=schedukeRetryDelaySeconds,proto3" json:"scheduke_retry_delay_seconds,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
+}
+
+func (x *SchedukeConfig) Reset() {
+	*x = SchedukeConfig{}
+	mi := &file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SchedukeConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SchedukeConfig) ProtoMessage() {}
+
+func (x *SchedukeConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SchedukeConfig.ProtoReflect.Descriptor instead.
+func (*SchedukeConfig) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *SchedukeConfig) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *SchedukeConfig) GetSchedukeRetries() int32 {
+	if x != nil {
+		return x.SchedukeRetries
+	}
+	return 0
+}
+
+func (x *SchedukeConfig) GetSchedukeRetryDelaySeconds() int32 {
+	if x != nil {
+		return x.SchedukeRetryDelaySeconds
+	}
+	return 0
+}
+
 type Swarming_PoolCfg struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The pool containing the skylab bots
@@ -869,7 +931,7 @@ type Swarming_PoolCfg struct {
 
 func (x *Swarming_PoolCfg) Reset() {
 	*x = Swarming_PoolCfg{}
-	mi := &file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[10]
+	mi := &file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -881,7 +943,7 @@ func (x *Swarming_PoolCfg) String() string {
 func (*Swarming_PoolCfg) ProtoMessage() {}
 
 func (x *Swarming_PoolCfg) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[10]
+	mi := &file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -958,7 +1020,7 @@ type RolloutConfig_Pattern struct {
 
 func (x *RolloutConfig_Pattern) Reset() {
 	*x = RolloutConfig_Pattern{}
-	mi := &file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[11]
+	mi := &file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -970,7 +1032,7 @@ func (x *RolloutConfig_Pattern) String() string {
 func (*RolloutConfig_Pattern) ProtoMessage() {}
 
 func (x *RolloutConfig_Pattern) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[11]
+	mi := &file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1233,12 +1295,22 @@ var file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_con
 	0x20, 0x01, 0x28, 0x05, 0x52, 0x0f, 0x72, 0x6f, 0x6c, 0x6c, 0x6f, 0x75, 0x74, 0x50, 0x65, 0x72,
 	0x6d, 0x69, 0x6c, 0x6c, 0x65, 0x12, 0x27, 0x0a, 0x0f, 0x6d, 0x61, 0x78, 0x69, 0x6d, 0x75, 0x6d,
 	0x5f, 0x64, 0x65, 0x76, 0x69, 0x63, 0x65, 0x73, 0x18, 0x03, 0x20, 0x01, 0x28, 0x05, 0x52, 0x0e,
-	0x6d, 0x61, 0x78, 0x69, 0x6d, 0x75, 0x6d, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x73, 0x42, 0x45,
-	0x5a, 0x43, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72,
-	0x67, 0x2f, 0x69, 0x6e, 0x66, 0x72, 0x61, 0x2f, 0x61, 0x70, 0x70, 0x65, 0x6e, 0x67, 0x69, 0x6e,
-	0x65, 0x2f, 0x63, 0x72, 0x6f, 0x73, 0x73, 0x6b, 0x79, 0x6c, 0x61, 0x62, 0x61, 0x64, 0x6d, 0x69,
-	0x6e, 0x2f, 0x69, 0x6e, 0x74, 0x65, 0x72, 0x6e, 0x61, 0x6c, 0x2f, 0x61, 0x70, 0x70, 0x2f, 0x63,
-	0x6f, 0x6e, 0x66, 0x69, 0x67, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x6d, 0x61, 0x78, 0x69, 0x6d, 0x75, 0x6d, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x73, 0x22, 0x96,
+	0x01, 0x0a, 0x0e, 0x53, 0x63, 0x68, 0x65, 0x64, 0x75, 0x6b, 0x65, 0x43, 0x6f, 0x6e, 0x66, 0x69,
+	0x67, 0x12, 0x18, 0x0a, 0x07, 0x65, 0x6e, 0x61, 0x62, 0x6c, 0x65, 0x64, 0x18, 0x01, 0x20, 0x01,
+	0x28, 0x08, 0x52, 0x07, 0x65, 0x6e, 0x61, 0x62, 0x6c, 0x65, 0x64, 0x12, 0x29, 0x0a, 0x10, 0x73,
+	0x63, 0x68, 0x65, 0x64, 0x75, 0x6b, 0x65, 0x5f, 0x72, 0x65, 0x74, 0x72, 0x69, 0x65, 0x73, 0x18,
+	0x02, 0x20, 0x01, 0x28, 0x05, 0x52, 0x0f, 0x73, 0x63, 0x68, 0x65, 0x64, 0x75, 0x6b, 0x65, 0x52,
+	0x65, 0x74, 0x72, 0x69, 0x65, 0x73, 0x12, 0x3f, 0x0a, 0x1c, 0x73, 0x63, 0x68, 0x65, 0x64, 0x75,
+	0x6b, 0x65, 0x5f, 0x72, 0x65, 0x74, 0x72, 0x79, 0x5f, 0x64, 0x65, 0x6c, 0x61, 0x79, 0x5f, 0x73,
+	0x65, 0x63, 0x6f, 0x6e, 0x64, 0x73, 0x18, 0x03, 0x20, 0x01, 0x28, 0x05, 0x52, 0x19, 0x73, 0x63,
+	0x68, 0x65, 0x64, 0x75, 0x6b, 0x65, 0x52, 0x65, 0x74, 0x72, 0x79, 0x44, 0x65, 0x6c, 0x61, 0x79,
+	0x53, 0x65, 0x63, 0x6f, 0x6e, 0x64, 0x73, 0x42, 0x45, 0x5a, 0x43, 0x67, 0x6f, 0x2e, 0x63, 0x68,
+	0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x69, 0x6e, 0x66, 0x72, 0x61,
+	0x2f, 0x61, 0x70, 0x70, 0x65, 0x6e, 0x67, 0x69, 0x6e, 0x65, 0x2f, 0x63, 0x72, 0x6f, 0x73, 0x73,
+	0x6b, 0x79, 0x6c, 0x61, 0x62, 0x61, 0x64, 0x6d, 0x69, 0x6e, 0x2f, 0x69, 0x6e, 0x74, 0x65, 0x72,
+	0x6e, 0x61, 0x6c, 0x2f, 0x61, 0x70, 0x70, 0x2f, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x62, 0x06,
+	0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 })
 
 var (
@@ -1253,7 +1325,7 @@ func file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_co
 	return file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_rawDescData
 }
 
-var file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_goTypes = []any{
 	(*Config)(nil),                // 0: crosskylabadmin.config.Config
 	(*Swarming)(nil),              // 1: crosskylabadmin.config.Swarming
@@ -1265,8 +1337,9 @@ var file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_con
 	(*UFSConfig)(nil),             // 7: crosskylabadmin.config.UFSConfig
 	(*KarteConfig)(nil),           // 8: crosskylabadmin.config.KarteConfig
 	(*SmartSchedulingConfig)(nil), // 9: crosskylabadmin.config.SmartSchedulingConfig
-	(*Swarming_PoolCfg)(nil),      // 10: crosskylabadmin.config.Swarming.PoolCfg
-	(*RolloutConfig_Pattern)(nil), // 11: crosskylabadmin.config.RolloutConfig.Pattern
+	(*SchedukeConfig)(nil),        // 10: crosskylabadmin.config.SchedukeConfig
+	(*Swarming_PoolCfg)(nil),      // 11: crosskylabadmin.config.Swarming.PoolCfg
+	(*RolloutConfig_Pattern)(nil), // 12: crosskylabadmin.config.RolloutConfig.Pattern
 }
 var file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_depIdxs = []int32{
 	1,  // 0: crosskylabadmin.config.Config.swarming:type_name -> crosskylabadmin.config.Swarming
@@ -1276,7 +1349,7 @@ var file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_con
 	5,  // 4: crosskylabadmin.config.Config.paris:type_name -> crosskylabadmin.config.Paris
 	7,  // 5: crosskylabadmin.config.Config.UFS:type_name -> crosskylabadmin.config.UFSConfig
 	8,  // 6: crosskylabadmin.config.Config.karte:type_name -> crosskylabadmin.config.KarteConfig
-	10, // 7: crosskylabadmin.config.Swarming.pool_cfgs:type_name -> crosskylabadmin.config.Swarming.PoolCfg
+	11, // 7: crosskylabadmin.config.Swarming.pool_cfgs:type_name -> crosskylabadmin.config.Swarming.PoolCfg
 	6,  // 8: crosskylabadmin.config.Paris.dut_repair:type_name -> crosskylabadmin.config.RolloutConfig
 	6,  // 9: crosskylabadmin.config.Paris.dut_repair_on_repair_failed:type_name -> crosskylabadmin.config.RolloutConfig
 	6,  // 10: crosskylabadmin.config.Paris.dut_repair_on_needs_manual_repair:type_name -> crosskylabadmin.config.RolloutConfig
@@ -1285,7 +1358,7 @@ var file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_con
 	6,  // 13: crosskylabadmin.config.Paris.audit_usb:type_name -> crosskylabadmin.config.RolloutConfig
 	6,  // 14: crosskylabadmin.config.Paris.dut_verify:type_name -> crosskylabadmin.config.RolloutConfig
 	6,  // 15: crosskylabadmin.config.Paris.labstation_repair:type_name -> crosskylabadmin.config.RolloutConfig
-	11, // 16: crosskylabadmin.config.RolloutConfig.pattern:type_name -> crosskylabadmin.config.RolloutConfig.Pattern
+	12, // 16: crosskylabadmin.config.RolloutConfig.pattern:type_name -> crosskylabadmin.config.RolloutConfig.Pattern
 	17, // [17:17] is the sub-list for method output_type
 	17, // [17:17] is the sub-list for method input_type
 	17, // [17:17] is the sub-list for extension type_name
@@ -1306,7 +1379,7 @@ func file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_co
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_rawDesc), len(file_go_chromium_org_infra_appengine_crosskylabadmin_internal_app_config_config_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
