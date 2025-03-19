@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e1e5eb_1ea033a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390217
+      },
+      "writtenOn": "2025-03-19T22:31:21Z",
+      "side": 1,
+      "message": "My similar fix (https://chromium-review.googlesource.com/c/chromiumos/platform/dev-util/+/6290086) is being merged to infra repo right now. Let\u0027s wait for Chris to finish syncing the code - it should apprear automatically.",
+      "revId": "f8f1faa25380045960adb209cfc92ec9ad39009c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
