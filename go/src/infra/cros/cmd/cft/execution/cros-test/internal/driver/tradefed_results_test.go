@@ -5,6 +5,7 @@
 package driver
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"log"
@@ -28,6 +29,7 @@ var (
 	TradefedTestResultFileModulesNoTest = filepath.Join("tradefed_test_data/test_result_modules_no_test.xml")
 	TradefedTestResultModuleError       = filepath.Join("tradefed_test_data/test_result_module_error.xml")
 	TradefedLuciTestResultFile          = filepath.Join("tradefed_test_data/LUCIResult_.json")
+	TFPassedTestsFile                   = filepath.Join(tfStageLogsPath, "pizza", "cheese", "passed_tests_5778914404072978005.txt")
 
 	FileSelectFileByPattern1 = filepath.Join("/tmp/test-SelectFileByPattern-file1.txt")
 	FileSelectFileByPattern2 = filepath.Join("/tmp/test-SelectFileByPattern-file2.txt")
@@ -42,6 +44,10 @@ type filePathAndTime struct {
 }
 
 func createFileWithModTime(t *testing.T, filePath string, mod time.Time) {
+	t.Helper()
+	if err := os.MkdirAll(filepath.Dir(filePath), 0755); err != nil {
+		t.Errorf("Can't create temp test directory: %s, error: %v", filepath.Dir(filePath), err)
+	}
 	if _, err := os.Create(filePath); err != nil {
 		t.Errorf("Can't create temp test file: %s, error: %v", filePath, err)
 		return
@@ -49,6 +55,51 @@ func createFileWithModTime(t *testing.T, filePath string, mod time.Time) {
 	if err := os.Chtimes(filePath, mod, mod); err != nil {
 		t.Errorf("Can't modify temp test file: %s, error: %v", filePath, err)
 	}
+}
+
+func TestParseLUCIJSONResults(t *testing.T) {
+	localonly.Because(t, "b/397939428")
+	baseTime := time.Now()
+	ftt.Run("Select TF generated logs by pattern", t, func(t *ftt.Test) {
+		resFile := filepath.Join("/tmp", TradefedLuciTestResultFile)
+		files := []string{TFPassedTestsFile, resFile}
+		for _, file := range files {
+			createFileWithModTime(t.T, file, baseTime)
+			defer os.Remove(file)
+		}
+
+		res := LuciJSONResult{
+			Tr: []struct {
+				TestID        string  "json:\"testId\""
+				Name          string  "json:\"result_name\""
+				Status        string  "json:\"status\""
+				Expected      bool    "json:\"expected\""
+				FailureReason string  "json:\"failureReason\""
+				Duration      float32 "json:\"duration\""
+				Tags          []struct {
+					Key   string "json:\"key\""
+					Value string "json:\"value\""
+				} "json:\"tags\""
+			}{
+				{
+					TestID: "test123#abc",
+					Name:   "x86 foo##2006-01-02T15:04:05.999999999Z",
+					Status: "PASSED",
+				},
+			},
+		}
+		content, err := json.Marshal(res)
+		assert.Loosely(t, err, should.BeNil)
+		err = os.WriteFile(resFile, content, 0644)
+		assert.Loosely(t, err, should.BeNil)
+
+		logger := log.New(io.Discard, "", 0)
+		req := &api.CrosTestRequest{}
+		_, _, arts, err := parseLuciJSONResults(logger, "general", req)
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, len(arts), should.Equal(2))
+		assert.Loosely(t, arts, should.Contain(filepath.Join(filepath.Dir(TFPassedTestsFile), "*")))
+	})
 }
 
 func TestSelectFileByPattern(t *testing.T) {

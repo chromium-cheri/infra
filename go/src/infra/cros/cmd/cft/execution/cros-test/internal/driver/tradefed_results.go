@@ -15,6 +15,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -31,6 +32,7 @@ const (
 	tfAospResultPattern  = "android-%s/results/latest/test_result.xml"
 	tfLuciResultPattern  = "LUCIResult_*.json"
 	incompleteError      = "Module is missing from results or skipped by exclude filter"
+	tfPassedTestsPattern = "passed_tests_*.txt"
 
 	RawStatusKeyName = "raw_status"
 )
@@ -213,12 +215,12 @@ func parseCompatibilityXMLResults(logger *log.Logger, testType string, req *api.
 	logsDir = append(logsDir, filepath.Join(filepath.Dir(xmlResultFile), "*"))
 
 	logger.Println("Parsing results from: ", xmlResultFile)
-	R := Result{}
-	if err = parseResultFile(logger, xmlResultFile, &R); err != nil {
+	res := Result{}
+	if err = parseResultFile(logger, xmlResultFile, &res); err != nil {
 		return allTestCases, nil, logsDir, err
 	}
-	allTestCases, givenTestCases := generateTestCaseResult(logger, testType, R, req)
 
+	allTestCases, givenTestCases := generateTestCaseResult(logger, testType, res, req)
 	return allTestCases, givenTestCases, logsDir, nil
 }
 
@@ -371,20 +373,28 @@ func parseLuciJSONResults(logger *log.Logger, testType string, req *api.CrosTest
 	}
 
 	logsDir = append(logsDir, filepath.Join(filepath.Dir(jsonResultFile), "*"))
-
 	logger.Println("Parsing JSON results from: ", jsonResultFile)
-	TR := LuciJSONResult{}
-	if err = parseResultFile(logger, jsonResultFile, &TR); err != nil {
+	res := LuciJSONResult{}
+	if err = parseResultFile(logger, jsonResultFile, &res); err != nil {
 		return allTestCases, nil, logsDir, err
 	}
 
-	R, err := convertToResult(logger, TR)
+	r, err := convertToResult(logger, res)
 	if err != nil {
 		return allTestCases, nil, logsDir, err
 	}
 
-	allTestCases, givenTestCases := generateTestCaseResult(logger, testType, R, req)
+	allTestCases, givenTestCases := generateTestCaseResult(logger, testType, r, req)
 
+	// Get all the TF generated artifacts like logcat, host_log, etc.
+	passedFilesPath := filepath.Join(tfStageLogsPath, "*", "*", tfPassedTestsPattern)
+	passedPathFile, err := selectFileByPattern(passedFilesPath)
+	if err != nil {
+		logger.Printf("Could not capture any logs for pattern: %s due to: %v", passedFilesPath, err)
+		return allTestCases, givenTestCases, logsDir, err
+	}
+
+	logsDir = append(logsDir, filepath.Join(filepath.Dir(passedPathFile), "*"))
 	return allTestCases, givenTestCases, logsDir, nil
 }
 
@@ -513,7 +523,7 @@ func buildTradefedResult(logger *log.Logger, testType string, req *api.CrosTestR
 	f := &api.CrosTestResponse{}
 
 	var err error
-	if isNonXtsTest(testType) {
+	if slices.Contains(nonXtsSuites, testType) {
 		f.TestCaseResults, f.GivenTestResults, logsToSave, err = parseLuciJSONResults(logger, testType, req)
 	} else {
 		f.TestCaseResults, f.GivenTestResults, logsToSave, err = parseCompatibilityXMLResults(logger, testType, req)

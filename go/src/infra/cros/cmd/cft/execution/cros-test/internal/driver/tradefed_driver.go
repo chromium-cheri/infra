@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -81,15 +82,6 @@ func isTestTypeSupported(test string) bool {
 	return false
 }
 
-func isNonXtsTest(testType string) bool {
-	for _, suite := range nonXtsSuites {
-		if testType == suite {
-			return true
-		}
-	}
-	return false
-}
-
 func detectTestType(tests []*api.TestCaseMetadata) string {
 	for _, test := range tests {
 		testName := test.GetTestCase().GetName()
@@ -110,8 +102,8 @@ func detectTestType(tests []*api.TestCaseMetadata) string {
 	return "cts"
 }
 
-func runTradefedTest(ctx context.Context, logger *log.Logger, tests []*api.TestCaseMetadata,
-	serials []string, resultsPath string, metadata *api.ExecutionMetadata, board string, args map[string]string,
+func runTradefedTest(logger *log.Logger, tests []*api.TestCaseMetadata,
+	serials []string, metadata *api.ExecutionMetadata, board string, args map[string]string,
 	model string, servo *labapi.Servo) error {
 
 	for _, s := range serials {
@@ -163,7 +155,7 @@ func runTradefedTest(ctx context.Context, logger *log.Logger, tests []*api.TestC
 
 	// Using Google TradeFed console for CTS and DTS tests.
 	baseArgs := []string{"run", "commandAndExit"}
-	if isNonXtsTest(testType) {
+	if slices.Contains(nonXtsSuites, testType) {
 		baseArgs = append(baseArgs, BuildNonXtsTestCommand(logger, testType, tests,
 			serials, metadata, board, args, model, servo)...)
 	} else {
@@ -197,13 +189,13 @@ func (td *TradefedDriver) RunTests(ctx context.Context, resultsDir string, req *
 	if len(req.GetTestSuites()) > 0 {
 		executionMD = req.GetTestSuites()[0].GetExecutionMetadata()
 	}
-	args := getArgs(req)
 
-	_ = runTradefedTest(ctx, td.logger, tests, serials, resultsDir, executionMD,
-		req.GetPrimary().GetDut().GetChromeos().GetDutModel().GetBuildTarget(),
-		args,
-		req.GetPrimary().GetDut().GetChromeos().GetDutModel().GetModelName(),
-		req.GetPrimary().GetDut().GetChromeos().GetServo())
+	dut := req.GetPrimary().GetDut().GetChromeos()
+	_ = runTradefedTest(td.logger, tests, serials, executionMD,
+		dut.GetDutModel().GetBuildTarget(),
+		getArgs(req),
+		dut.GetDutModel().GetModelName(),
+		dut.GetServo())
 	// TODO determine what we want to do with an error _and_ possibly having results
 	// In general I'd say just spit out the results.
 	// One difference between Tast/Autotest and this is that the test case given will likely result in many
