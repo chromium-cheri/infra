@@ -441,6 +441,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7a1ba2_692b8ecf",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-19T03:07:58Z",
+      "side": 1,
+      "message": "It looks like they can be merged. Let\u0027s discss in another CL.",
+      "parentUuid": "f05ecaa1_63e5dc5b",
+      "range": {
+        "startLine": 667,
+        "startChar": 0,
+        "endLine": 669,
+        "endChar": 0
+      },
+      "revId": "7e8904e3fe39f6ef5a96cb7057ab506f746a889f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "421f3602_fb222105",
