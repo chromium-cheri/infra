@@ -665,9 +665,8 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 	}
 
 	lastTargetsFilename := c.logFilename(lastTargetsFile, "")
-	failedTargetsFilename := c.logFilename(failedTargetsFile, "")
 
-	_, sameTargets := checkTargets(ctx, lastTargetsFilename, targets)
+	lastFailedTargets, sameTargets := checkTargets(ctx, lastTargetsFilename, targets)
 
 	var eg errgroup.Group
 	var localDepsLog *ninjautil.DepsLog
@@ -819,7 +818,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 			// store failed targets only when build steps failed.
 			// i.e., don't store with error like context canceled, etc.
 			clog.Infof(ctx, "record failed targets: %q", stepError.Target)
-			serr := saveTargets(ctx, failedTargetsFilename, targets, []string{stepError.Target})
+			serr := saveTargets(ctx, lastTargetsFilename, targets, []string{stepError.Target})
 			if serr != nil {
 				clog.Warningf(ctx, "failed to save failed targets: %v", serr)
 				return
@@ -848,8 +847,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 		fmt.Fprintln(os.Stderr, ui.SGR(ui.BackgroundRed, fmt.Sprintf("unable to do incremental build as fs state is corrupted: %v", hashFSErr)))
 	}
 
-	_, err = os.Stat(failedTargetsFilename)
-	lastFailed := err == nil
+	lastFailed := len(lastFailedTargets) != 0
 	clog.Infof(ctx, "sameTargets: %t hashfs loaderr: %v clean: %t last failed: %t", sameTargets, hashFSErr, hashFS.IsClean(), lastFailed)
 	// if not using non-default log_dir, it would see different
 	// .siso_last_targets, which won't match with .siso_fs_state.
@@ -930,16 +928,12 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 
 	graph := ninjabuild.NewGraph(ctx, c.fname, nstate, config, buildPath, hashFS, stepConfig, localDepsLog)
 
-	var lastFailedTargets []string
+	var checkFailedTargets []string
 	if !c.batch && !c.clobber {
-		lastFailedTargets, _ = checkTargets(ctx, failedTargetsFilename, targets)
-	}
-	err = os.Remove(failedTargetsFilename)
-	if err != nil && !errors.Is(err, fs.ErrNotExist) {
-		clog.Warningf(ctx, "failed to remove %s: %v", failedTargetsFilename, err)
+		checkFailedTargets = lastFailedTargets
 	}
 	return runNinja(ctx, c.fname, graph, bopts, targets, runNinjaOpts{
-		checkFailedTargets: lastFailedTargets,
+		checkFailedTargets: checkFailedTargets,
 		cleandead:          c.cleandead,
 		subtool:            c.subtool,
 		enableStatusz:      true,
