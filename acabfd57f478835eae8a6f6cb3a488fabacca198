@@ -151,6 +151,24 @@
       "parentUuid": "adaf0de3_2d39980a",
       "revId": "acabfd57f478835eae8a6f6cb3a488fabacca198",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af46b18f_73340249",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-19T05:14:21Z",
+      "side": 1,
+      "message": "For right now I am proposing that we change the name of the knob that controls how SQL parameters are expressed to something like `q.PositionalParameter` rather than making the knob named after the SQL dialect.\n\n-------------------------------------------------\n\nFor the long-term though, I wonder if we can adopt a named-parameters-only approach.\n\nI did a little bit of digging and it looks like pgx within the past few years or so added support for emulating named parameters.\n\nhttps://github.com/jackc/pgx/issues/387",
+      "parentUuid": "583200bc_8b0beb54",
+      "revId": "acabfd57f478835eae8a6f6cb3a488fabacca198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
