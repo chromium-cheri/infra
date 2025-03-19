@@ -40,6 +40,30 @@
       ],
       "revId": "8f2c1883678c64e137f3418df34eabaf757322dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c19159_c9da3c51",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-03-19T23:15:17Z",
+      "side": 1,
+      "message": "You\u0027re right. I\u0027m a little confused trying to understand what\u0027s happening here... it looks like `updateSchedulingUnit` is what sets the installPath to `android-build/build_explorer/artifacts_list/13101900/brya_device_x86_64/brya-ota-13101900.zip` in the first place, but I also see that that value is already set in the request object. See for example http://ci.chromium.org/b/8721995291409486289/infra, in the `filter request` log.\n\nMaybe that\u0027s actually a bug. The container updates the request object in-place, so I wonder if LUCI is presenting the modified request instead of the original request. Wdyt?\n\nIf that\u0027s the case, then it seems like I should actually be changing `updateInstallPath`, instead of this whole new method. Does that seem right to you?\n\nFinally -- if you agree that I should be modifying `updateInstallPath`, could you help me understand what `updateSchedulingUnit` does? It seems like it should be using the build number and build target from the test request, but for some reason it\u0027s fetching the latest green build instead.",
+      "parentUuid": "52bee844_fae42a12",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 153,
+        "endChar": 11
+      },
+      "revId": "8f2c1883678c64e137f3418df34eabaf757322dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
