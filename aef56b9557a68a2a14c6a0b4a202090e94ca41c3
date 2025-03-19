@@ -16,6 +16,23 @@
       "message": "WDYT?",
       "revId": "aef56b9557a68a2a14c6a0b4a202090e94ca41c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3fc0199_bacf63de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-19T05:29:58Z",
+      "side": 1,
+      "message": "well, I think we need to store .siso_last_targets tightly coupled with .siso_fs_state, but no need for .siso_failed_targets\n\ne.g.\n1. siso ninja -C out/Default $targets\n2. siso ninja -C out/Default --prepare --log_dir $log_dir $ide_query_target\n3. siso ninja -C out/Default $targets\n\nat step 3, .siso_fs_state is \"everything is up-to-date\" for $ide_query_target, not for $targets, but ok to build failed target of step 1 at step 3.\n\nI\u0027m considering to store last target for .siso_last_targets in .siso_fs_state...",
+      "revId": "aef56b9557a68a2a14c6a0b4a202090e94ca41c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
