@@ -70,6 +70,24 @@
       "parentUuid": "e50c4b3b_6eccba10",
       "revId": "4a96aa3ac75b7cb497bba090e8bd39d300597831",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "806ebc3a_0a036653",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-03-19T20:12:01Z",
+      "side": 1,
+      "message": "if we\u0027re duplicating source trees, that sounds like the \"real\" problem here.  where is the SoT if not this repo ?  if it is this repo, then following this repo\u0027s practices sounds correct to me.  if it isn\u0027t this repo, then we should be pulling in the project via gitsubmodules instead of copying \u0026 pasting stale content.",
+      "parentUuid": "8146541b_d62391e4",
+      "revId": "4a96aa3ac75b7cb497bba090e8bd39d300597831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
