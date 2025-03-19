@@ -16,6 +16,24 @@
       "message": "This is a lot of new indirect dependencies. Each one adds a tiny bit of maintenance overhead. For example, there\u0027s an automated security scanner that notices outdated vulnerable dependencies and files bugs to fix them. There are also occasional issues running \"go mod tidy\" due to dependencies being stale or doing something weird).\n\nI\u0027m ok with that change (I have no power to reject it really) if you agree that all maintanance bugs related to added dependencies (if any) will be routed to you and you\u0027ll promptly work on fixing them.",
       "revId": "6587bcaed875826f210e6db5ad1b43401f52c7e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "232fa72b_dd63a6fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-03-19T07:02:12Z",
+      "side": 1,
+      "message": "Thanks for the feedback. I need to understand the protocol for handling potential security issues. Could you please clarify the typical priority levels for security issues, and how quickly I\u0027m expected to fix them? Since I don\u0027t have much background on these dependencies, I can only realistically update them to the latest versions or revert the CL to remove them. I assume the docker-compose package added here will only be used for debugging, local testing, or non-critical infrastructure like a service I will work on to run e2e tests for CL post-submit verification, so reverting the CL/removing the package won\u0027t break any existing critical infra. Thus my thoughts is, I will try to fix all problems caused by this, and revert the change in the worst case. If you are OK w/ this plan, then I can agree to receive all related bugs.",
+      "parentUuid": "b7ef6c09_cffe5041",
+      "revId": "6587bcaed875826f210e6db5ad1b43401f52c7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
