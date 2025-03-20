@@ -88,7 +88,7 @@ func runTests(ctx context.Context, logger *log.Logger, resultRootDir, tlwAddr st
 
 	}
 
-	matchedMdList, err := finder.MatchedTestsForSuites(metadataList.Values, req.TestSuites)
+	matchedMdList, err := finder.MatchedTestsForSuites(md, req.TestSuites)
 	if err != nil {
 		return nil, statuserrors.NewStatusError(statuserrors.InvalidArgument,
 			fmt.Errorf("failed to match test metadata: %w", err))
