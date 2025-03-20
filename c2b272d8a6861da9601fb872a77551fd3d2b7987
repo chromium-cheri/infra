@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1990b34_e878890f",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/setup_usb_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-03-20T20:49:22Z",
+      "side": 1,
+      "message": "@Jae and Julio, Please let or add myself(prasadv) or jacek(klimkowicz@google.com) to CL whenever you plan to change the provision image version. This impacts Partner execution. We\u0027ve to manually copy provision image to partner bucket before this CL get submitted, otherwise provision step complains 404 for image on Partner satlabs https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8719846964711148801/+/u/cros_test_runner/u/step/15/log/2",
+      "range": {
+        "startLine": 61,
+        "startChar": 34,
+        "endLine": 61,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a668de12_088da358",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/provision/common-utils/cross-over/setup_usb_state.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO: Add prasadv@ and kimjae@ to CL whenever you plan to change the provision image version.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c2b272d8a6861da9601fb872a77551fd3d2b7987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
