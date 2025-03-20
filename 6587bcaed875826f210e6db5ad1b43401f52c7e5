@@ -52,6 +52,24 @@
       "parentUuid": "232fa72b_dd63a6fb",
       "revId": "6587bcaed875826f210e6db5ad1b43401f52c7e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3346552b_2e60038f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-03-20T18:09:45Z",
+      "side": 1,
+      "message": "For these dependencies actual security aspect is not critical. But the security autoscanner (and associated process) doesn\u0027t differentiate between dependencies. If it notices a dependency on a vulerable package:\n1. It will auto-file a buganizer bug. Sometimes in a component triaged by Chrome Security team.\n2. Chrome Security oncall will triage it to someone in infra (often me).\n3. By being a bug in Chrome Security component, it will have tight response SLO.\n4. There\u0027s also some ceremony after fixing it (need to specify Chrome Milestone where it was fixed or something like that, otherwise it gets reopened by some automation).\n5. If I remember correctly, this bug will be auto-nagged by some automation until fixed.\n\nFor most dependencies it is just a whole bunch of busy work.",
+      "parentUuid": "ca872ab5_5dab7aee",
+      "revId": "6587bcaed875826f210e6db5ad1b43401f52c7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
