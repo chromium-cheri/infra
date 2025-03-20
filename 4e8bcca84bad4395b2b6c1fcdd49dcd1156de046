@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c064c40_53b20f42",
+        "filename": "3pp/postgres/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-20T17:23:55Z",
+      "side": 1,
+      "message": "Needs to be statically linked.",
+      "revId": "4e8bcca84bad4395b2b6c1fcdd49dcd1156de046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
