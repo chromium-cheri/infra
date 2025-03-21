@@ -140,6 +140,30 @@
       },
       "revId": "f2580609d1e6a924b045008a5de8f70993ccee24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef8024c_9e56e24d",
+        "filename": "go/src/infra/experimental/golangbuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-03-21T22:37:17Z",
+      "side": 1,
+      "message": "Thanks for elaborating.\n\n\u003e it feels a little self-evident to try this first (but I acknowledge that I may have a blind spot here)\n\nThis change was at least partially motivated by some instances of possible confusion, and I agree the value from the nudge to try \u0027go test\u0027 locally in this limited form will be negatively correlated to contributor experience (i.e., experienced contributors will simply not pay attention to it). That said, I don\u0027t think I\u0027ve observed many instances of confusion recently, maybe [issue 69003](https://go.dev/issue/69003) some time ago and not much more, so I think all this can wait.\n\nYou have a good point there\u0027s risk of _new_ confusion caused from suggesting `go test -run` with incomplete environment and flags.\n\nOffline we discussed taking this in the direction of \"Try to reproduce [locally](link to more details for how to repro locally) or [remotely](link to more details for how to repro remotely).\"\n\nI\u0027ll move all this out into a separate CL; reverted here.",
+      "parentUuid": "2083fe38_9131140e",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 128
+      },
+      "revId": "f2580609d1e6a924b045008a5de8f70993ccee24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
