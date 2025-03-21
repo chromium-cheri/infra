@@ -16,6 +16,23 @@
       "message": "General comment: I see a lot of boiler plate code repeated. You should get those out in a parent directory so that everyone can use them + extend them if necessary. Maintaing this boilerplate codes later will cause a lot of maintainence headache.",
       "revId": "a5ce9eba95270c80548c140d6c99e0e2b3b778e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4526c247_f1b7e07f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-03-21T15:59:19Z",
+      "side": 1,
+      "message": "I don\u0027t think we shoud have the binary file go/src/infra/cros/cmd/cft/dd/dd to be checked in the repository.",
+      "revId": "a5ce9eba95270c80548c140d6c99e0e2b3b778e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
