@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c400706_ab1e5121",
+        "filename": "go/src/infra/fleetconsole/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-21T14:31:39Z",
+      "side": 1,
+      "message": "Nit: I think this is a bit out of place, especially if you are not running inside a cloudtop it might be confusing.\n\n```suggestion\nIt also runs pgadmin so if you want to connect to the db via pgadmin visit `localhost:5050` (no login should be required).\nIf you are running this on a remote machine remember to forward the port 5050\n```sh\nssh -L 5050:localhost:5050 \u003cldap\u003e.c.googlers.com\n```\n```",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "40813135_0ba871a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/README.md",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "It also runs pgadmin so if you want to connect to the db via pgadmin visit\n`localhost:5050` (no login should be required).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7630a413b1ac7aecf33e905e91d838e17adbb818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5fdb87d_079a1cd7",
+        "filename": "go/src/infra/fleetconsole/docker-compose.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-21T14:31:39Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "7630a413b1ac7aecf33e905e91d838e17adbb818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
