@@ -33,6 +33,42 @@
       "message": "I don\u0027t think we shoud have the binary file go/src/infra/cros/cmd/cft/dd/dd to be checked in the repository.",
       "revId": "a5ce9eba95270c80548c140d6c99e0e2b3b778e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca03158_9394fcf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-21T17:51:43Z",
+      "side": 1,
+      "message": "thanks for point it out. seems some test pulled it and i added it by mistake. removed from the cl.",
+      "parentUuid": "4526c247_f1b7e07f",
+      "revId": "a5ce9eba95270c80548c140d6c99e0e2b3b778e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb49c4e8_0c53d6a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-21T17:51:43Z",
+      "side": 1,
+      "message": "While the aim to start coding i am leaning to fall back to have only main.go and OWNERS to expedite the merge (so i can pick reviewer from Fleet to expedite reviews). I acknowledge the code duplication, but I\u0027m treating this as a CFT requiremenst and a first iteration. I\u0027d love to use github.com/maruel/subcommands  if the CTP team agrees. My initial CFT CLI experience led me copy the code due to change requirements and complexity to extract to the common place. Later i plan to prioritize simplicity and environment-specific adjustments fro CLIs. \n\nCould you advise on the preferred direction?\n- reduce scope of 2 files per cli\n- use github.com/maruel/subcommands\n- ack that duplicatetion is ok as it give flaxibility in future. \n\n\nbtw: i created bols lib to reduce dublicity in buisness logic.",
+      "parentUuid": "0300a2af_37bd65b6",
+      "revId": "a5ce9eba95270c80548c140d6c99e0e2b3b778e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
