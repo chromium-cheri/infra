@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f4b703a_dbac96ec",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/tpm/fwmp_owner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-03-21T23:38:34Z",
+      "side": 1,
+      "message": "this is a bit harder to understand. synced offline will fix.",
+      "range": {
+        "startLine": 41,
+        "startChar": 35,
+        "endLine": 41,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b46f3b1e_edb1b03b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/tpm/fwmp_owner.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/tpm/fwmp_owner.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "\tif _, err :\u003d ha.Run(ctx, timeout, fmt.Sprintf(\"test -f %s\", client)); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "446ae5bb443c705442063bd8c9c562f08c125d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
