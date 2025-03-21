@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b17f942_10f9ae17",
+        "filename": "go/src/infra/fleetconsole/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-21T14:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c400706_ab1e5121",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "7630a413b1ac7aecf33e905e91d838e17adbb818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5fdb87d_079a1cd7",
@@ -55,6 +79,30 @@
       "writtenOn": "2025-03-21T14:31:39Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "7630a413b1ac7aecf33e905e91d838e17adbb818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bad2580_c3cf58b9",
+        "filename": "go/src/infra/fleetconsole/docker-compose.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-21T14:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5fdb87d_079a1cd7",
       "range": {
         "startLine": 18,
         "startChar": 0,
