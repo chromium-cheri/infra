@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b448f5_8cf71276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-21T06:07:50Z",
+      "side": 1,
+      "message": "Should be fixed by https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6380313",
+      "revId": "5b68fa2c532685fc86d5b5b0dd15effa9527c8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
