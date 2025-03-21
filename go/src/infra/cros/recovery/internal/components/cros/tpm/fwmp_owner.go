@@ -28,6 +28,7 @@ type fwmpCleaner struct {
 }
 
 const (
+	isFilePresent              = "test -f %s"
 	fwmpNewClient              = "/usr/sbin/device_management_client"
 	fwmpOldClient              = "/usr/sbin/cryptohome"
 	fwmpClientGetActionGlob    = "%s --action=get_firmware_management_parameters | grep flags="
@@ -37,7 +38,7 @@ const (
 // NewFWMPCleaner creates a new FWMP cleaner.
 func NewFWMPCleaner(ctx context.Context, ha components.HostAccess, timeout time.Duration) *fwmpCleaner {
 	client := fwmpNewClient
-	if _, err := ha.Run(ctx, timeout, client); err != nil {
+	if _, err := ha.Run(ctx, timeout, fmt.Sprintf(isFilePresent, client)); err != nil {
 		client = fwmpOldClient
 	}
 	log.Debugf(ctx, "Use %q client for FWMP!", client)
