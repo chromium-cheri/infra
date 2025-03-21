@@ -50,6 +50,30 @@
       ],
       "revId": "446ae5bb443c705442063bd8c9c562f08c125d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06480d66_606d4bfb",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/tpm/fwmp_owner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-03-21T23:39:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f4b703a_dbac96ec",
+      "range": {
+        "startLine": 41,
+        "startChar": 35,
+        "endLine": 41,
+        "endChar": 69
+      },
+      "revId": "446ae5bb443c705442063bd8c9c562f08c125d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
