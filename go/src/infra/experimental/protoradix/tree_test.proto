@@ -1,0 +1,12 @@
+edition = "2023";
+
+import "google/protobuf/go_features.proto";
+
+package go.chromium.org.infra.experimental.protoradix;
+option go_package = "go.chromium.org/infra/experimental/protoradix;protoradix";
+option features.(pb.go).api_level = API_OPAQUE;
+
+message TestValue {
+  uint64 ival = 1;
+  string extra = 2;
+}
