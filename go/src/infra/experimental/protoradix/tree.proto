@@ -1,0 +1,28 @@
+edition = "2023";
+
+import "google/protobuf/go_features.proto";
+
+package go.chromium.org.infra.experimental.protoradix;
+option go_package = "go.chromium.org/infra/experimental/protoradix;protoradix";
+option features.(pb.go).api_level = API_OPAQUE;
+
+message Node {
+  string prefix = 1;
+
+  // if present, this Node has a value in EncodedTree.values[leaf.value_idx]
+  //
+  // The 0 value always points at an empty value.
+  uint64 value_idx = 2;
+
+  // These are always kept sorted by prefix
+  repeated Node children = 3;
+}
+
+message EncodedTree {
+  Node root = 1;
+
+  // This is a space-efficient form of the Any message; the type_url is set
+  // exactly once, and `values` are the encoded values.
+  string type_url = 2;
+  repeated bytes values = 3;
+}
