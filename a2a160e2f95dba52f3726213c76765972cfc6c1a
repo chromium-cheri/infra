@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23e8dcc2_9bf7fd2c",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-24T07:29:09Z",
+      "side": 1,
+      "message": "stripped?",
+      "range": {
+        "startLine": 121,
+        "startChar": 79,
+        "endLine": 121,
+        "endChar": 88
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "710dffb6_5892abf3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/eval.go",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t// whitespace at the beginning of a line after a line continuation is also stripped.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a2a160e2f95dba52f3726213c76765972cfc6c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
