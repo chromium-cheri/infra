@@ -34,6 +34,24 @@
       "parentUuid": "b061e4ef_9c74311b",
       "revId": "57af249fd7047a3a2bd23f1ff17ec43cfc6e3a8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3992d12b_b92e9622",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-03-24T21:50:43Z",
+      "side": 1,
+      "message": "FWIW I don\u0027t think a fail case is necessary, but I don\u0027t oppose it either.",
+      "parentUuid": "eb75c979_14365e13",
+      "revId": "57af249fd7047a3a2bd23f1ff17ec43cfc6e3a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
