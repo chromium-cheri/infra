@@ -24,6 +24,7 @@ require (
 	cloud.google.com/go/monitoring v1.23.0
 	cloud.google.com/go/profiler v0.4.2
 	cloud.google.com/go/pubsub v1.45.3
+	cloud.google.com/go/scheduler v1.11.3
 	cloud.google.com/go/secretmanager v1.14.3
 	cloud.google.com/go/storage v1.50.0
 	cloud.google.com/go/trace v1.11.3
