@@ -38,10 +38,11 @@ var (
 // All sub services share the same client, so the caller needs to initialize it
 // when the service is first used.
 type Service struct {
-	WorkUnitService      WorkUnitService
-	InvocationService    InvocationService
-	TestResultService    TestResultService
-	TestArtifactsService TestArtifactsService
+	WorkUnitService       WorkUnitService
+	InvocationService     InvocationService
+	TestResultService     TestResultService
+	TestArtifactsService  TestArtifactsService
+	BuildArtifactsService BuildArtifactsService
 }
 
 // AndroidBuildAPIOptions represents the common request options
@@ -135,5 +136,6 @@ func NewAndroidBuildService(ctx context.Context, rt RunType, env common.Environm
 	service.InvocationService = &InvocationServiceImpl{client.Invocation}
 	service.TestResultService = &TestResultServiceImpl{client.Testresult}
 	service.TestArtifactsService = &TestArtifactsServiceImpl{client.Testartifact}
+	service.BuildArtifactsService = &BuildArtifactsServiceImpl{client.Buildartifact}
 	return service, nil
 }
