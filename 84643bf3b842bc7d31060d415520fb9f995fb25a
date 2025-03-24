@@ -156,6 +156,24 @@
       "parentUuid": "b5f36322_6e63e29a",
       "revId": "84643bf3b842bc7d31060d415520fb9f995fb25a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c599f1_5aaadd42",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-03-24T08:40:02Z",
+      "side": 1,
+      "message": "Thank you for the review and advice! I\u0027ll look into it tomorrow and update the CL :)\n\nPasting some early benchmark result of a clobber build of base_unittests here:\n\n```\n$ SISO_LIMITS\u003d\"fastlocal\u003d0\" hyperfine --show-output --runs\u003d5 \"SISO_PATH\u003d$HOME/siso-philwo siso ninja -C out/debug -clobber base_unittests\" \"SISO_PATH\u003d$HOME/siso-ukai siso ninja -C out/debug -clobber base_unittests\" \n\nBenchmark 1: SISO_PATH\u003d$HOME/siso-philwo siso ninja -C out/debug -clobber base_unittests\n\n38.69s Build Succeeded: 4121 steps - 106.52/s\n33.00s Build Succeeded: 4121 steps - 124.89/s\n33.33s Build Succeeded: 4121 steps - 123.63/s\n47.54s Build Succeeded: 4121 steps - 86.68/s\n32.95s Build Succeeded: 4121 steps - 125.08/s\n\n  Time (mean ± σ):     37.255 s ±  6.331 s    [User: 188.407 s, System: 115.866 s]\n  Range (min … max):   33.071 s … 47.671 s    5 runs\n\nBenchmark 2: SISO_PATH\u003d$HOME/siso-ukai siso ninja -C out/debug -clobber base_unittests\n\n32.48s Build Succeeded: 4121 steps - 126.88/s\n33.71s Build Succeeded: 4121 steps - 122.24/s\n33.89s Build Succeeded: 4121 steps - 121.61/s\n34.40s Build Succeeded: 4121 steps - 119.80/s\n34.23s Build Succeeded: 4121 steps - 120.40/s\n\n  Time (mean ± σ):     33.878 s ±  0.732 s    [User: 196.773 s, System: 120.929 s]\n  Range (min … max):   32.660 s … 34.523 s    5 runs\n\nSummary\n  siso-ukai ran\n    1.10 ± 0.19 times faster than siso-philwo\n```\n\nThe upload and download traffic of both versions across 5 runs was almost exactly the same:\n\n- siso-ukai: 44.9 MB up, 66.3 MB down\n- siso-philwo: 45.0 MB up, 66.3 MB down",
+      "parentUuid": "e1707c3a_37469c33",
+      "revId": "84643bf3b842bc7d31060d415520fb9f995fb25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
