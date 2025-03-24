@@ -242,13 +242,20 @@ func (r *GTestResults) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, erro
 			Expected: true,
 			Status:   pb.TestStatus_SKIP,
 			Tags: pbutil.StringPairs(
-				// Store the original Gtest test name.
-				// Tag value size is limited to 256 bytes.
-				"test_name", truncateString(name, 256),
 				"disabled_test", "true",
 			),
 			TestMetadata: &pb.TestMetadata{Name: name},
 		}
+
+		// Store the original Gtest test name.
+		// Tag value size is limited to 256 bytes.
+		// If the test name exceeds this limit, the test_name tag is omitted entirely to avoid communicating a lossy signal to downstream consumers.
+		if len(name) <= 256 {
+			tr.Tags = append(tr.Tags, pbutil.StringPair("test_name", name))
+		} else {
+			tr.Tags = append(tr.Tags, pbutil.StringPair("test_name_omitted_for_brevity", "true"))
+		}
+
 		tr.Tags = append(tr.Tags, globalTags...)
 
 		ret = append(ret, tr)
@@ -533,9 +540,6 @@ func (r *GTestResults) convertTestResult(ctx context.Context, buf *bytes.Buffer,
 		Expected: expected,
 		Status:   status,
 		Tags: pbutil.StringPairs(
-			// Store the original Gtest test name.
-			// Tag value size is limited to 256 bytes.
-			"test_name", truncateString(name, 256),
 			// Store the original GTest status.
 			"gtest_status", result.Status,
 			// Store the correct output snippet.
@@ -543,6 +547,15 @@ func (r *GTestResults) convertTestResult(ctx context.Context, buf *bytes.Buffer,
 		),
 		TestMetadata:  &pb.TestMetadata{Name: name},
 		FailureReason: extractFailureReasonFromResultParts(ctx, result.ResultParts),
+	}
+
+	// Store the original Gtest test name.
+	// Tag value size is limited to 256 bytes.
+	// If the test name exceeds this limit, the test_name tag is omitted entirely to avoid communicating a lossy signal to downstream consumers.
+	if len(name) <= 256 {
+		tr.Tags = append(tr.Tags, pbutil.StringPair("test_name", name))
+	} else {
+		tr.Tags = append(tr.Tags, pbutil.StringPair("test_name_omitted_for_brevity", "true"))
 	}
 
 	// Do not set duration if it is unknown.
