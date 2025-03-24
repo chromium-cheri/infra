@@ -16,6 +16,23 @@
       "message": "any context for its use case?",
       "revId": "3caf4141171c59c7233195aa2785989d9b38de61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4da4a0b7_14eebe6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-03-24T05:52:31Z",
+      "side": 1,
+      "message": "ok benchmark is down to 100ns/op with ~97% of the cpu time spent in the garbage collector now",
+      "revId": "3caf4141171c59c7233195aa2785989d9b38de61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
