@@ -7,10 +7,12 @@ package commands
 import (
 	"context"
 	"fmt"
+	"log"
 	"reflect"
 	"testing"
 
 	hashstructure "github.com/mitchellh/hashstructure/v2"
+	"google.golang.org/protobuf/encoding/protojson"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	dut_api "go.chromium.org/chromiumos/config/go/test/lab/api"
@@ -585,8 +587,11 @@ func TestSharedDeviceLabLoadingDifferentProvision3(t *testing.T) {
 
 	populateLabAvalability(makeCtx(), solverData)
 
+	hwCache := map[uint64]bool{}
+	mapCache := map[string]bool{}
+
 	// The goal of this check is to ensure the first test goes into a new shard.
-	selectedDevice, expandCurrentShard := getDevices(solverData, 2, HwHash1, "tast")
+	selectedDevice, expandCurrentShard := getDevices(solverData, 2, HwHash1, "tast", hwCache, mapCache, false)
 	if expandCurrentShard {
 		t.Fatalf("First test should go into new shard and did not")
 	}
@@ -594,7 +599,7 @@ func TestSharedDeviceLabLoadingDifferentProvision3(t *testing.T) {
 	// Set the # of tests currently in the shard to 1
 	flatUUIDLoadingMap[selectedDevice].numInCurrentShard = 1
 	// Adding another test should result in the shard being expanded; and the same device being selected.
-	selectedDevice2, expandCurrentShard := getDevices(solverData, 1, HwHash1, "tast")
+	selectedDevice2, expandCurrentShard := getDevices(solverData, 1, HwHash1, "tast", hwCache, mapCache, false)
 
 	if selectedDevice != selectedDevice2 {
 		t.Fatalf("Shard was not filled when it should have been")
@@ -1186,15 +1191,16 @@ func TestGetDevices(t *testing.T) {
 	for _, device := range devices {
 		solverData.flatHWUUIDMap[device].shardHarness = "tast"
 	}
+	hwCache := map[uint64]bool{}
+	modelCache := map[string]bool{}
 
-	selectedDevice, expandCurrentShard := getDevices(solverData, 1, vars.HwHash1, "tast")
+	selectedDevice, expandCurrentShard := getDevices(solverData, 1, vars.HwHash1, "tast", hwCache, modelCache, false)
 
 	flatUUIDLoadingMap[selectedDevice].numInCurrentShard = 1
 	if expandCurrentShard {
 		t.Fatalf("First test should go into new shard and did not")
 	}
-
-	selectedDevice2, _ := getDevices(solverData, 1, vars.HwHash1, "tast")
+	selectedDevice2, _ := getDevices(solverData, 1, vars.HwHash1, "tast", hwCache, modelCache, false)
 
 	if selectedDevice != selectedDevice2 {
 		t.Fatalf("Shard was not filled when it should have been")
@@ -1203,7 +1209,7 @@ func TestGetDevices(t *testing.T) {
 	// Shard is full, so reset it and remove 1 from lab loading.
 	flatUUIDLoadingMap[selectedDevice].labLoading.freeDevices--
 
-	selectedDevice3, expandCurrentShard := getDevices(solverData, 1, vars.HwHash1, "tauto")
+	selectedDevice3, expandCurrentShard := getDevices(solverData, 1, vars.HwHash1, "tauto", hwCache, modelCache, false)
 
 	if selectedDevice == selectedDevice3 || expandCurrentShard {
 		// fmt.Print(selectedDevice3)
@@ -1214,7 +1220,7 @@ func TestGetDevices(t *testing.T) {
 	flatUUIDLoadingMap[selectedDevice].numInCurrentShard = 0
 	flatUUIDLoadingMap[selectedDevice].labLoading.freeDevices--
 
-	selectedDevice4, expandCurrentShard := getDevices(solverData, 1, vars.HwHash1, "tast")
+	selectedDevice4, expandCurrentShard := getDevices(solverData, 1, vars.HwHash1, "tast", hwCache, modelCache, false)
 	if selectedDevice4 == selectedDevice2 {
 		t.Fatalf("New shard should be on different device for balancing")
 	}
@@ -1417,19 +1423,19 @@ type allowedAssignment struct {
 	nwHw *api.SchedulingUnitOptions
 }
 
-//// Intentionally commented out. This is a helpful method for debugging e2e flow.
-//func parseTestPlan(source string) *api.InternalTestplan {
-//	unmarshalOptions := protojson.UnmarshalOptions{
-//		AllowPartial:   false,
-//		DiscardUnknown: false,
-//	}
-//	testPlan := api.InternalTestplan{}
-//	err := unmarshalOptions.Unmarshal([]byte(source), &testPlan)
-//	if err != nil {
-//		log.Fatal(err)
-//	}
-//	return &testPlan
-//}
+// Intentionally commented out. This is a helpful method for debugging e2e flow.
+func parseTestPlan(source string) *api.InternalTestplan {
+	unmarshalOptions := protojson.UnmarshalOptions{
+		AllowPartial:   false,
+		DiscardUnknown: false,
+	}
+	testPlan := api.InternalTestplan{}
+	err := unmarshalOptions.Unmarshal([]byte(source), &testPlan)
+	if err != nil {
+		log.Fatal(err)
+	}
+	return &testPlan
+}
 
 //// Intentionally commented out. This is a helpful method for debugging e2e flow.
 //func TestExecute(t *testing.T) {
@@ -1447,6 +1453,8 @@ type allowedAssignment struct {
 //		pool:            "wificell",
 //		isUnitTest:      true,
 //		unitTestDevices: 1,
+//		numDevsPerEqc:   2,
+//		modelPref:       true,
 //	}
 //
 //	out, err := middleOut(makeCtx(), testPlan, cfg)
