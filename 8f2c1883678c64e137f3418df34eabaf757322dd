@@ -88,6 +88,30 @@
       },
       "revId": "8f2c1883678c64e137f3418df34eabaf757322dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeddeafa_87195402",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-03-24T23:08:22Z",
+      "side": 1,
+      "message": "The value isn\u0027t guaranteed to already be set, for instance, when coming from Kron where it does not have the necessary Android Build information. I would be inclined to agree that modifying updateInstallPath would be more accurate.\n\nFor `updateSchedulingUnit`, if the android build is already provided by the request (from ATP), then it will update the dynamic lookup table to reflect those values. Else, it will grab the latest green build for the provided board (as the request wouldn\u0027t already have the build number)",
+      "parentUuid": "84f73aa3_7fe36dae",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 153,
+        "endChar": 11
+      },
+      "revId": "8f2c1883678c64e137f3418df34eabaf757322dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
