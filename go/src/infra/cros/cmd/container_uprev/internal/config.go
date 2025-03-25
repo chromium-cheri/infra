@@ -346,6 +346,16 @@ func GetConfigs() []*UprevConfig {
 			},
 			Prepper: preppers.PrepFoilTestInternal,
 		},
+		{
+			Name: "adb-logcat",
+			CIPDPackages: []*CIPDPackage{
+				NewCIPDPackage("chromiumos/infra/cft/provision/adb-logcat/${platform}"),
+			},
+			Repositories: []*Repository{
+				DefaultRepository,
+				PartnerRepository,
+			},
+		},
 	}
 
 	return CleanConfigs(configs)
