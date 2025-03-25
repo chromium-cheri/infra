@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8969cb25_19ccdf05",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-03-25T17:32:51Z",
+      "side": 1,
+      "message": "@dbeckett@chromium.org Do you think these should be updated to \u0027iterations\u0027 to match the proposed proto changes?",
+      "fixSuggestions": [
+        {
+          "fixId": "2b2b264c_a5de0f99",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "\tminIterations   \u003d 1\n\tmaxIterations   \u003d 10\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "\t\trequestsPerIteration: validateIterationsCfg(ctx, 1),\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 204,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "\t\tmultiIterationByModel: true,\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 249,
+                "startChar": 0,
+                "endLine": 250,
+                "endChar": 0
+              },
+              "replacement": "\t// Count of total devices, including busy. Used to balance iteration distro once all free devices have been used\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 290,
+                "endChar": 0
+              },
+              "replacement": "\trequestsPerIteration  int\n\tmultiIterationByModel bool\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 351,
+                "startChar": 0,
+                "endLine": 356,
+                "endChar": 0
+              },
+              "replacement": "func validateIterationsCfg(ctx context.Context, numIterations int) int {\n\t// Lower limit for requested scheduled devices per iteration\n\tif numIterations \u003c minIterations {\n\t\tlogging.Infof(ctx, fmt.Sprintf(\"Requested # of scheduled targets per iteration is below MIN limit of %d. Setting config to MIN limit.\", minIterations))\n\t\treturn minIterations\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 357,
+                "startChar": 0,
+                "endLine": 361,
+                "endChar": 0
+              },
+              "replacement": "\t// Upper limit for requested scheduled devices per iteration\n\tif numIterations \u003e maxIterations {\n\t\tlogging.Infof(ctx, fmt.Sprintf(\"Requested # of scheduled targets per iteration is above MAX limit of %d. Setting config to MAX limit.\", maxIterations))\n\t\treturn maxIterations\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 362,
+                "startChar": 0,
+                "endLine": 363,
+                "endChar": 0
+              },
+              "replacement": "\treturn numIterations\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 464,
+                "startChar": 0,
+                "endLine": 466,
+                "endChar": 0
+              },
+              "replacement": "\t// from that group to 3D/iteration data (if applicable) via a iteration hash map.\n\titerationToPkTcs :\u003d map[string]*pkTestCaseData{}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 478,
+                "startChar": 0,
+                "endLine": 479,
+                "endChar": 0
+              },
+              "replacement": "\t\t// and update the iteration-To-PublishKeysTestData map with key iterationHash\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 481,
+                "startChar": 0,
+                "endLine": 483,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\titerationHash :\u003d pk.KeyValues[\"iterationHash\"]\n\t\t\t\titerationData, exists :\u003d iterationToPkTcs[iterationHash]\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 484,
+                "startChar": 0,
+                "endLine": 485,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\titerationData.testCases \u003d append(iterationData.testCases, testCase)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 486,
+                "startChar": 0,
+                "endLine": 487,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\titerationData \u003d \u0026pkTestCaseData{\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 491,
+                "startChar": 0,
+                "endLine": 492,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\titerationToPkTcs[iterationHash] \u003d iterationData\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 495,
+                "startChar": 0,
+                "endLine": 496,
+                "endChar": 0
+              },
+              "replacement": "\treturn iterationToPkTcs, nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 504,
+                "startChar": 0,
+                "endLine": 505,
+                "endChar": 0
+              },
+              "replacement": "\titerationToPkTcs, err :\u003d TestCasesGroupByPublishKeys(testCases, solverData, hwOptionHash)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 509,
+                "startChar": 0,
+                "endLine": 510,
+                "endChar": 0
+              },
+              "replacement": "\tfor _, value :\u003d range iterationToPkTcs {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 521,
+                "startChar": 0,
+                "endLine": 522,
+                "endChar": 0
+              },
+              "replacement": "\t\tnewPk.KeyValues[\"iterationTests\"] \u003d string(testCases)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 533,
+                "startChar": 0,
+                "endLine": 534,
+                "endChar": 0
+              },
+              "replacement": "\t// Starting with the HW classes with the least amount of  equivalent iterations\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 555,
+                "startChar": 0,
+                "endLine": 556,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// Keep track of the hw and models that are selected to support multi device selection within iteration\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 563,
+                "startChar": 0,
+                "endLine": 565,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// Will attempt to select # of devices of a hwHash (iteration) by iterating\n\t\t\t// through the iteration device selection (getDevices) and try to assign\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 566,
+                "startChar": 0,
+                "endLine": 567,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// size of the iteration devices \u003c the requested # (requestsPerIteration), then\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 569,
+                "startChar": 0,
+                "endLine": 570,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tfor _ \u003d range solverData.cfg.requestsPerIteration {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 571,
+                "startChar": 0,
+                "endLine": 572,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tselectedDevice, expandCurrentShard :\u003d getDevices(solverData, len(shardedtc), hwHash, harness, hwCache, modelCache, solverData.cfg.multiIterationByModel)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 585,
+                "startChar": 0,
+                "endLine": 586,
+                "endChar": 0
+              },
+              "replacement": "// allBoardsSameInIteration is used to determine if an iteration class is comprised of 1 board, or several.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 587,
+                "startChar": 0,
+                "endLine": 588,
+                "endChar": 0
+              },
+              "replacement": "// func allBoardsSameInIteration(hwHash uint64, solverData *middleOutData) (bool, string) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 800,
+                "startChar": 0,
+                "endLine": 801,
+                "endChar": 0
+              },
+              "replacement": "\tIterationClassList :\u003d []*helper{}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 810,
+                "startChar": 0,
+                "endLine": 811,
+                "endChar": 0
+              },
+              "replacement": "\t\tIterationClassList \u003d append(IterationClassList, h)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 821,
+                "startChar": 0,
+                "endLine": 822,
+                "endChar": 0
+              },
+              "replacement": "\t\tip :\u003d isParentofAtleastOne(foundHW, IterationClassList)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 948,
+                "startChar": 0,
+                "endLine": 949,
+                "endChar": 0
+              },
+              "replacement": "\t\t// If the entire iteration has the same board, lets limit the query on the board or speed/accuracy.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 1037,
+                "startChar": 0,
+                "endLine": 1038,
+                "endChar": 0
+              },
+              "replacement": "\t\t// want to point them both to the same pointer such that when one of the iteration\u0027s pulls a device\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 1466,
+                "startChar": 0,
+                "endLine": 1467,
+                "endChar": 0
+              },
+              "replacement": "// hwSearchOrdering: given the flatUUIDLoadingMap, return the order of least common to most common boards/iterations.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a342378e60a190e61488fca6fde5d5544ecaeb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
