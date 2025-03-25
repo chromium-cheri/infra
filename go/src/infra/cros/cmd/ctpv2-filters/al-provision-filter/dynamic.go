@@ -127,6 +127,7 @@ func modifyProvisionRequest(req *api.InternalTestplan, updater *ALProvisionReque
 	}
 }
 
+// updateProvisionInstallPath sets the install path that will be used for provisioning.
 func updateProvisionInstallPath(req *api.InternalTestplan, updater *ALProvisionRequestUpdater, log *log.Logger) {
 	log.Printf("Updating provision install path...")
 
@@ -144,7 +145,7 @@ func updateProvisionInstallPath(req *api.InternalTestplan, updater *ALProvisionR
 	}
 }
 
-// getAllSchedulingUnits returns a list of all the SchedulingUnits, including those found in suiteMetadata.schedulingUnits and the ones found in suiteMetadata.schedulingUnitOptions.schedulingUnits.
+// getAllSchedulingUnits returns a list of all the SchedulingUnits in the SuiteMetadata, including those found in SchedulingUnits and in SchedulingUnitOptions.
 func getAllSchedulingUnits(metadata *api.SuiteMetadata) []*api.SchedulingUnit {
 	combined := []*api.SchedulingUnit{}
 	if units := metadata.GetSchedulingUnits(); units != nil {
@@ -160,50 +161,60 @@ func getAllSchedulingUnits(metadata *api.SuiteMetadata) []*api.SchedulingUnit {
 	return combined
 }
 
+// updateSchedulingUnit sets the schedulingUnit's install path and associated metadata.
 func updateSchedulingUnit(su *api.SchedulingUnit, updater *ALProvisionRequestUpdater, log *log.Logger) {
+	var buildId, buildTarget, installPath string
+
 	gcsPath := su.GetPrimaryTarget().GetSwReq().GetGcsPath()
 	if strings.HasPrefix(gcsPath, "android-build") {
-		buildId, _ := applyBuildInfoFromInstallPathToTarget(su.GetPrimaryTarget(), gcsPath)
-		su.DynamicUpdateLookupTable["buildNumber"] = buildId
-		su.DynamicUpdateLookupTable["installPath"] = gcsPath
-		return
-	}
-	// Look up latest for board as not provided in gcs path.
-	if su.GetDynamicUpdateLookupTable() == nil {
-		log.Printf("dynamic lookup table is nil")
-	}
-	board, ok := su.GetDynamicUpdateLookupTable()["board"]
-	if !ok {
-		log.Printf("board not found")
-	}
-	branch := getBranch(su, log)
-	var latestGreenBuild int
-	var err error
-	if latestGreenBuild, ok = updater.LatestBuildsByBoard[board]; !ok {
-		latestGreenBuild, err = androidapi.GetLatestGreenBuildNumber(androidapi.ContainerGce, buildGetReq(board, branch))
-		if err != nil {
-			log.Printf("Error getting latest green build number: %v", err)
-			return
+		buildId, buildTarget = extractBuildInfoFromInstallPath(gcsPath)
+		installPath = gcsPath
+	} else {
+		// Look up latest for board as not provided in gcs path.
+		if su.GetDynamicUpdateLookupTable() == nil {
+			log.Printf("dynamic lookup table is nil")
 		}
-	}
-	su.DynamicUpdateLookupTable["buildNumber"] = fmt.Sprint(latestGreenBuild)
-	log.Printf("Latest green build number: %d\n", latestGreenBuild)
+		board, ok := su.GetDynamicUpdateLookupTable()["board"]
+		if !ok {
+			log.Printf("board not found")
+		}
 
-	log.Println("Setting build target and latest green build number")
-	boardTarget := board + "-trunk_staging-userdebug"
-	installPath := fmt.Sprintf(
-		common.AndroidBuildPrefix+"%s/%s/%s-ota-%s.zip",
-		strconv.Itoa(latestGreenBuild), boardTarget, board, strconv.Itoa(latestGreenBuild))
-	log.Printf("InstallPath value: %s", installPath)
-	su.DynamicUpdateLookupTable["installPath"] = installPath
-	su.GetPrimaryTarget().GetSwReq().GcsPath = installPath
-	applyBuildInfoFromInstallPathToTarget(su.GetPrimaryTarget(), installPath)
+		branch := getBranch(su, log)
+		var latestGreenBuild int
+		var err error
+		if latestGreenBuild, ok = updater.LatestBuildsByBoard[board]; !ok {
+			latestGreenBuild, err = androidapi.GetLatestGreenBuildNumber(androidapi.ContainerGce, buildGetReq(board, branch))
+			if err != nil {
+				log.Printf("Error getting latest green build number: %v", err)
+				return
+			}
+		}
+		log.Printf("Latest green build number: %d\n", latestGreenBuild)
+		buildId = strconv.Itoa(latestGreenBuild)
+
+		log.Println("Setting build target and latest green build number")
+		buildTarget := board + "-trunk_staging-userdebug"
+		installPath = getOTAPath(buildId, board, buildTarget)
+		log.Printf("InstallPath value: %s", installPath)
+		su.GetPrimaryTarget().GetSwReq().GcsPath = installPath
+	}
+	su.DynamicUpdateLookupTable["buildNumber"] = buildId
+	su.DynamicUpdateLookupTable["installPath"] = gcsPath
+	applyBuildInfoToTarget(buildId, buildTarget, su.GetPrimaryTarget())
 }
 
-// applyBuildInfoFromInstallPathToTarget extracts the buildId and buildTarget
-// from the provided installPath and applies their values into the target's
-// software request key values.
-func applyBuildInfoFromInstallPathToTarget(target *api.Target, installPath string) (buildId, buildTarget string) {
+// getOTAPath returns the full Android Build path to the `*-ota-*.zip` artifact.
+// board is usually a short name like "brya", whereas buildTarget is the full
+// build target in Android Build like "brya-trunk_staging-userdebug".
+func getOTAPath(buildId, board, buildTarget string) string {
+	return fmt.Sprintf(
+		common.AndroidBuildPrefix+"%s/%s/%s-ota-%s.zip",
+		buildId, buildTarget, board, buildId)
+}
+
+// extractBuildInfoFromInstallPath extracts the buildId and buildTarget from the
+// provided installPath.
+func extractBuildInfoFromInstallPath(installPath string) (buildId, buildTarget string) {
 	trimmedPath := strings.TrimPrefix(installPath, common.AndroidBuildPrefix)
 	splitPath := strings.Split(trimmedPath, "/")
 	if len(splitPath) < 2 {
@@ -212,6 +223,12 @@ func applyBuildInfoFromInstallPathToTarget(target *api.Target, installPath strin
 	}
 	// Indexes 0 and 1 correspond to buildId and buildTarget.
 	buildId, buildTarget = splitPath[0], splitPath[1]
+	return
+}
+
+// applyBuildInfoToTarget applies the provided buildId and buildTarget into the
+// target's software request key values.
+func applyBuildInfoToTarget(buildId, buildTarget string, target *api.Target) {
 	target.GetSwReq().KeyValues = append(target.GetSwReq().KeyValues, []*api.KeyValue{
 		{
 			Key:   "al_build_id",
@@ -222,7 +239,6 @@ func applyBuildInfoFromInstallPathToTarget(target *api.Target, installPath strin
 			Value: buildTarget,
 		},
 	}...)
-	return
 }
 
 func buildGetReq(board string, branch string) androidapi.BuildGetRequest {

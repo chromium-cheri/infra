@@ -154,3 +154,15 @@ func TestGetAllSchedulingUnits_SchedulingUnitOptionsIsNil(t *testing.T) {
 		t.Errorf("getAllSchedulingUnits(%+v) = %+v, want %+v", metadata, got, expected)
 	}
 }
+
+func TestGetOTAPath(t *testing.T) {
+	const (
+		buildId = "123456789"
+		board = "brya"
+		buildTarget = "brya-trunk_staging-userdebug"
+		expected = "android-build/build_explorer/artifacts_list/123456789/brya-trunk_staging-userdebug/brya-ota-123456789.zip"
+	)
+	if got := getOTAPath(buildId, board, buildTarget); got != expected{
+		t.Errorf("getOTAPath(%s, %s, %s) = %s, want %s", buildId, board, buildTarget, got, expected)
+	}
+}
