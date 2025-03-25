@@ -16,6 +16,47 @@
       "message": "This is the same CL as http://crrev.com/c/6381992, but in infra repo. Please review this one.",
       "revId": "31ca05483b892dcec75b22a9a1e3109b8ac2acc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df5bdad2_ef2d0d62",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_custom_command_builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-03-25T08:14:22Z",
+      "side": 1,
+      "message": "iiuc, we are expecting at least two data here inside executionMetadata:\n1. Command\n2. command-params - where will this be parsed from? not seeing it getting fetched from ExecMetadata\n\nNote: I have not looked at ATP side yet, but I am pretty certain that ATP creates the whole TF command including the \u0027command\u0027. If that is the case, may be we can just look for a single var inside execMetadata (i.e. \"tf_command\") and when that is present, this custom flow is executed.\n\nMoving forward with this CL sgtm but we may need to come back and make slight modifications after ATP side is done.",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6bca2978_6c6760e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_custom_command_builder.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "// BuildCustomTestCommand builds a command to execute a custom Tradefed test.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "31ca05483b892dcec75b22a9a1e3109b8ac2acc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
