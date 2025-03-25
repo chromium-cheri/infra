@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ca8607_f45bc838",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-25T04:33:08Z",
+      "side": 1,
+      "message": "No, we can find actions causing local fallbacks from existing logs.",
+      "parentUuid": "c59825c6_8095c2b2",
+      "revId": "898d1250d89f93d82a2d9facdbf4252c8d38f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02b4215b_3f358adb",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "yeah.\nfallback and httpStatus to see final success or failure.",
       "parentUuid": "02b4215b_3f358adb",
+      "range": {
+        "startLine": 926,
+        "startChar": 19,
+        "endLine": 926,
+        "endChar": 37
+      },
+      "revId": "898d1250d89f93d82a2d9facdbf4252c8d38f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac06249_9980975e",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-25T04:33:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f6a85c02_c93d253b",
       "range": {
         "startLine": 926,
         "startChar": 19,
