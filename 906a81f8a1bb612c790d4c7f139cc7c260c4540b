@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85db2f66_ddad9717",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-03-25T11:45:37Z",
+      "side": 1,
+      "message": "I think the case that an uploadOp is still running when UploadAll exits should never happen. If it does, it\u0027s some kind of logic bug and I think the code wouldn\u0027t behave correctly anymore during the build. So I think exiting in that case would be the right thing to do. Any thoughts?",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 49
+      },
+      "revId": "906a81f8a1bb612c790d4c7f139cc7c260c4540b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
