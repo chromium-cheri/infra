@@ -57,6 +57,30 @@
       ],
       "revId": "31ca05483b892dcec75b22a9a1e3109b8ac2acc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b50f9052_a4467e42",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_custom_command_builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1390217
+      },
+      "writtenOn": "2025-03-25T20:38:00Z",
+      "side": 1,
+      "message": "As an example, here\u0027s the request.json that I used to run a custom test using this CL: https://paste.googleplex.com/6230460701868032. It has both \"command\" and \"command-params\" flags in the execution metadata.",
+      "parentUuid": "df5bdad2_ef2d0d62",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "31ca05483b892dcec75b22a9a1e3109b8ac2acc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
