@@ -174,6 +174,24 @@
       "parentUuid": "e1707c3a_37469c33",
       "revId": "84643bf3b842bc7d31060d415520fb9f995fb25a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2f8a46_a7851f0c",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-03-25T11:38:04Z",
+      "side": 1,
+      "message": "Thank you very much for the advice! I\u0027ve updated the CL to follow your version, so we\u0027re deduplicating inside UploadAll now, instead of in Missing.\n\nI moved the retry logic for upload and missing down into the functions that actually make the gRPC call. I also removed the bytestreamSingleFlight mechanism, because I think it\u0027s no longer needed with this change.\n\nBenchmark with the latest version shows same good performance to the previous two iterations:\n\n```\n$ SISO_LIMITS\u003d\"fastlocal\u003d0\" SISO_PATH\u003d$HOME/siso-philwo2 hyperfine --show-output --runs\u003d5 \"siso ninja -C out/debug -clobber base_unittests\"\n\nBenchmark 1: siso ninja -C out/debug -clobber base_unittests\n\n37.52s Build Succeeded: 4122 steps - 109.85/s\n33.26s Build Succeeded: 4122 steps - 123.95/s\n33.76s Build Succeeded: 4122 steps - 122.08/s\n35.07s Build Succeeded: 4122 steps - 117.55/s\n34.36s Build Succeeded: 4122 steps - 119.96/s\n\n  Time (mean ± σ):     34.930 s ±  1.670 s    [User: 198.083 s, System: 119.959 s]\n  Range (min … max):   33.393 s … 37.664 s    5 runs\n```\n\nThe total traffic over 5 runs was 44.8 MB up, 66.1 MB down, similar to the previous versions.\n\nThese repeated builds don\u0027t actually upload any new files, because all of them are already present in RBE\u0027s CAS by now, of course. In order to exercise the uploading code, I also tried a build where I modified all *.cc and *.h files by appending a random comment. That one also worked without issues.",
+      "parentUuid": "14c599f1_5aaadd42",
+      "revId": "84643bf3b842bc7d31060d415520fb9f995fb25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
