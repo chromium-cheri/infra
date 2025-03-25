@@ -1,0 +1,48 @@
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package unifiedfleet.api.v1.models;
+
+option go_package = "go.chromium.org/infra/unifiedfleet/api/v1/models;ufspb";
+
+// ExpectedDeployment tracks the expected number of devices for the given
+// combination of dimensions (eg. pool + ExpectedChromeOSData.board +
+// ExpectedChromeOSData.model)
+//
+// Next Tag: 8
+message ExpectedDeployment {
+  string team_id = 1; // Moma team id
+  string pool = 2;
+  // In this context, DeviceData refers to domain-specific device data
+  oneof DeviceData {
+    ExpectedChromeOSData chromeos_data = 3;
+    ExpectedChromeBrowserData browser_data = 4;
+    ExpectedAndroidData android_data = 5;
+  }
+  int32 currentCount = 6;
+  int32 plannedCount = 7;
+}
+
+// ExpectedChromeOSData tracks dimensions specific to ChromeOS
+//
+// Next Tag: 3
+message ExpectedChromeOSData {
+  string board = 1;
+  string model = 2;
+}
+
+// ExpectedChromeBrowserData tracks dimensions specific to Browser
+//
+// Next Tag: 3
+message ExpectedChromeBrowserData {
+  string builder = 1;
+  string os_version = 2;
+}
+
+// ExpectedAndroidData tracks dimensions specific to Android
+message ExpectedAndroidData {
+  // TODO: Android is not yet tracked in UFS
+}
