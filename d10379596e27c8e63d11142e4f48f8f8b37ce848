@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0cd6118_26e22538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-03-25T17:38:45Z",
+      "side": 1,
+      "message": "LGTM, % timeout details needed.",
+      "revId": "d10379596e27c8e63d11142e4f48f8f8b37ce848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd257192_17fc84a9",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 5205,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-03-25T17:38:45Z",
+      "side": 1,
+      "message": "Can you please add the timeout for AMT responding to pings? Looking at the CL chain I think it is 30s, is that correct?",
+      "fixSuggestions": [
+        {
+          "fixId": "3106dc3d_477b946e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 5205,
+                "startChar": 0,
+                "endLine": 5206,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Ping the AMT interface until it responds to pings (timeout: 30s).\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d10379596e27c8e63d11142e4f48f8f8b37ce848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
