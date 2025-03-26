@@ -22,6 +22,30 @@
       },
       "revId": "906a81f8a1bb612c790d4c7f139cc7c260c4540b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580617fe_4d18dd6b",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-03-26T09:54:12Z",
+      "side": 1,
+      "message": "I could find a case where it would happen (when uploads were canceled), and it seemed to be the easiest to just implement it like ukai@ suggested with the errUploadNotFinished error as marker, so I changed it to that. 😊",
+      "parentUuid": "85db2f66_ddad9717",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 49
+      },
+      "revId": "906a81f8a1bb612c790d4c7f139cc7c260c4540b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
