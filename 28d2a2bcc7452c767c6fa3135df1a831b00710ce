@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ffc00bf_e5a1094f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527232
+      },
+      "writtenOn": "2025-03-26T17:30:45Z",
+      "side": 1,
+      "message": "⭐️",
+      "parentUuid": "cc67b6a0_e5ece25f",
+      "revId": "28d2a2bcc7452c767c6fa3135df1a831b00710ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3acac0e_207ad2d7",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "28d2a2bcc7452c767c6fa3135df1a831b00710ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fde8c2f_ff946e09",
+        "filename": "go/src/infra/cros/cmd/try/try/create_accessory_keys.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1527232
+      },
+      "writtenOn": "2025-03-26T17:30:45Z",
+      "side": 1,
+      "message": "Yes, MP if isPreMp is not explicitly set. Added some more clarity to the text",
+      "parentUuid": "f3acac0e_207ad2d7",
       "revId": "28d2a2bcc7452c767c6fa3135df1a831b00710ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
