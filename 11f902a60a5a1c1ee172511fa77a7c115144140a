@@ -219,6 +219,30 @@
       },
       "revId": "11f902a60a5a1c1ee172511fa77a7c115144140a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b91f3d_29e3b305",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-26T12:20:44Z",
+      "side": 1,
+      "message": "Ahhh ok got it, so the column in the db is called `column.Name`, the api uses `column.ExternalName` that is equal to `column.Name` and the frontend displays to the user `colum.DisplayName` nice.",
+      "parentUuid": "2b2a1294_0cfa8bf5",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "11f902a60a5a1c1ee172511fa77a7c115144140a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
