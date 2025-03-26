@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3acac0e_207ad2d7",
+        "filename": "go/src/infra/cros/cmd/try/try/create_accessory_keys.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2025-03-26T17:06:08Z",
+      "side": 1,
+      "message": "would this be mp keys if not specified?",
+      "fixSuggestions": [
+        {
+          "fixId": "129e9595_655a53e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/try/try/create_accessory_keys.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tc.Flags.BoolVar(\u0026c.isPreMp, \"is_pre_mp\", false, \"Whether to create PreMP accessory key. If not specified, it will create MP accessory key.\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "28d2a2bcc7452c767c6fa3135df1a831b00710ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
