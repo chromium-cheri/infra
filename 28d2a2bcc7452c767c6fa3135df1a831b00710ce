@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc67b6a0_e5ece25f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2025-03-26T17:06:41Z",
+      "side": 1,
+      "message": "(You may know, but it\u0027s handy to be able to also test with, e.g. `go run . create_accessory_keys --build_target foo --accessory bar --bug 123 --dryrun`)",
+      "revId": "28d2a2bcc7452c767c6fa3135df1a831b00710ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3acac0e_207ad2d7",
