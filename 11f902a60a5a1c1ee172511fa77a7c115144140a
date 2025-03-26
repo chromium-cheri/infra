@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff19b85_2ac63777",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-26T11:32:50Z",
+      "side": 1,
+      "message": "Nit: `errors.Annotate`",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c90874e_53e58017",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": "\t\"errors\"\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn \"\", errors.Annotate(err, \"ListDevices\")\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn \"\", errors.Annotate(err, \"ExportCSV\")\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", errors.Annotate(err, \"ListDevices\")\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", errors.Annotate(err, \"ListDevices\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "11f902a60a5a1c1ee172511fa77a7c115144140a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f228d89c_d5c08fd6",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-03-26T11:32:50Z",
+      "side": 1,
+      "message": "I think they are the same at the moment but shouldn\u0027t this be `*Column.Name` ?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cc07d7f5_50246193",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcase IdColumn.Name:\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcase DutIdColumn.Name:\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcase HostColumn.Name:\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcase PortColumn.Name:\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcase TypeColumn.Name:\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcase StateColumn.Name:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "11f902a60a5a1c1ee172511fa77a7c115144140a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
