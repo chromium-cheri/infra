@@ -16,6 +16,24 @@
       "message": "Thanks Struan.\n\nDo you mind changing this to the more generic oncall_rotations name?  Gardener is very specific to one particular rotation in Chromium.\n\nThe main reason we have not updated this is that we want to eventually move it from an undocumented tag to an actual field in the proto, and probably in the ResultDB invocation proto rather than the build bucket proto.  Nevertheless, this works for now, thanks!",
       "revId": "00dacb7921524adf45a34ce74d0bcfb0a527bb6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee1606a4_b5fb7643",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-03-26T17:45:07Z",
+      "side": 1,
+      "message": "I\u0027m looking into what depends on the gardener_rotations name and it looks like there\u0027s a few places that are referencing gardener_rotations. Flakiness dashboard I think would be easy enough to change but it also looks like luci analysis has some ingestion that might reference it too. If we can land this as is I can open a bug (or reference one if you\u0027re aware of an existing bug) and include it when I remove sheriff_rotations from infra/config",
+      "parentUuid": "eb8b563e_afb2d8ef",
+      "revId": "00dacb7921524adf45a34ce74d0bcfb0a527bb6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
