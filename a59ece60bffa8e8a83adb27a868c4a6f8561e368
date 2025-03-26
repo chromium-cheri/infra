@@ -16,6 +16,24 @@
       "message": "Thanks for implementing this - I have a few comments on this CL that I think might make sense to address as post-submit followups: \n\n1. I see there there are no tests for this CL even though there is quite a lot of logic added here - could we add tests for this new RPC to make sure it won\u0027t break in the future? \n2. More of a general thought - but one side effect of choosing to generate CSV data on the backend rather than the frontend is that we now have duplicate logic between the frontend and the backend for handling how columns are displayed. ie: One example of this is that we\u0027re trimming the prefix for DEVICE_LEASE_STATE on both the frontend and the backend now - do we have a plan for making sure our display logic stays in sync for both places as we make changes between the frontend and backend? \n3. For DEVICE_LEASE_STATE specifically, I think we should specifically consider changing how this text is displayed on the backend (ie: we conrol the proto for this), so we\u0027re not implementing logic all over the Fleet Console to rewrite the names.",
       "revId": "a59ece60bffa8e8a83adb27a868c4a6f8561e368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d60b107_ab7caa67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-03-26T17:29:47Z",
+      "side": 1,
+      "message": "I want to drop my 2c here, as I have experience with these specific problems\n\nIn terms of the way we display things in the CSV - the problem might actually happen more for other things - think special icons, indicators, colored cells, buttons, progress bars, checkboxes etc. in the grid. Display of these things needs to be handled explicitely too. It may lead to having additional / changed columns in the CSV / excel files. So the question is - how much do we care about each divergence between the file and the ui?\n\nIn terms of names, I like the idea with keeping the display values on the backend\n\nRe 1. I agree, maybe we could look into (snapshot testing)[https://www.youtube.com/watch?v\u003dJG4zt9CnIl4], it\u0027s great for file tests",
+      "parentUuid": "a78f4d5a_08aa29af",
+      "revId": "a59ece60bffa8e8a83adb27a868c4a6f8561e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
