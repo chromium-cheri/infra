@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfad9755_57d5b76a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2025-03-26T00:29:33Z",
+      "side": 1,
+      "message": "Will do. Do you have a good command line for `exec.CommandContext` that works for both Linux or Win, or how to check the OS system to serve a different command line?",
+      "parentUuid": "42314300_ffbadc2f",
+      "revId": "c189aedd18fe5f155cbc5123b07e4db9bfbf9825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fb08386_0c5a64b1",
         "filename": "go/src/infra/tools/result_adapter/baserun.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-26T00:25:20Z",
       "side": 1,
       "message": "Why not use bytes.Buffer?",
+      "revId": "c189aedd18fe5f155cbc5123b07e4db9bfbf9825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d3cab46_f26dfb50",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2025-03-26T00:29:33Z",
+      "side": 1,
+      "message": "The test could generate a large amount of output; while the size limit for exceptiondb is 20kb, storing all of the outputs is useless and costly in terms of memory.",
+      "parentUuid": "5fb08386_0c5a64b1",
       "revId": "c189aedd18fe5f155cbc5123b07e4db9bfbf9825",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
