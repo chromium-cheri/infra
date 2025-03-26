@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4955a47_7b97bfea",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1539157
+      },
+      "writtenOn": "2025-03-26T22:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "966319f8_df0ee853",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 3
+      },
+      "revId": "f80b37247b41f8d246dc637b97c3f791f62ecc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6200fed5_67bb99b9",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-03-26T21:40:14Z",
       "side": 1,
       "message": "nit: you could also do:\n```\ntags :\u003d []*pb.StringPair{pbutil.StringPair(\"disabled_test\", \"true\")}\n// append the test_name/test_name_omitted_for_brevity tag to tags\n```\n\nsame below",
+      "revId": "f80b37247b41f8d246dc637b97c3f791f62ecc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d84cef1_d1d9f853",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1539157
+      },
+      "writtenOn": "2025-03-26T22:08:18Z",
+      "side": 1,
+      "message": "N/A; re-inlined all tags after adding helper function",
+      "parentUuid": "6200fed5_67bb99b9",
       "revId": "f80b37247b41f8d246dc637b97c3f791f62ecc67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
