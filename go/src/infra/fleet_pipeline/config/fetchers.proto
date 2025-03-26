@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package fleetpipeline.config;
+
+import "config/base_services.proto";
+option go_package = "infra/fleet_pipeline/config";
+
+message Bigquery {
+  string project_id = 1;
+  string query = 2;
+}
+
+message Swarming {
+  string server = 1;
+  string rpc = 2; // e.g. swarming.v2.Bots.ListBots
+}
+message UFSFetcher{
+  UFS instance = 1;
+  string ufs_resource = 2;
+  repeated string fields = 3;
+}
+
+message File{
+  oneof input {
+    string path = 1;
+    string content = 2;
+  }
+  string content_type = 3;
+}
+

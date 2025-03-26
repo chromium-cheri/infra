@@ -1,0 +1,10 @@
+---
+name: fleet-pipeline/server
+extends: ../../base.yaml
+
+dockerfile: ../../../../go/src/infra/fleet_pipeline/Dockerfile
+deterministic: true
+
+build:
+  - go_binary: go.chromium.org/infra/fleet_pipeline
+    dest: ${contextdir}/fleet_pipeline
