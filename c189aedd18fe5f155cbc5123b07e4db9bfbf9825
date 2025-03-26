@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3e0e1bb_f9714f2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-26T00:49:09Z",
+      "side": 1,
+      "message": "You can check runtime.GOOS whether the OS is Windows or not.\nhttps://pkg.go.dev/runtime#pkg-constants\n\nAnd I think you can run command like `cmd /c echo ...` in Windows.",
+      "parentUuid": "dfad9755_57d5b76a",
+      "revId": "c189aedd18fe5f155cbc5123b07e4db9bfbf9825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fb08386_0c5a64b1",
         "filename": "go/src/infra/tools/result_adapter/baserun.go",
         "patchSetId": 2
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "The test could generate a large amount of output; while the size limit for exceptiondb is 20kb, storing all of the outputs is useless and costly in terms of memory.",
       "parentUuid": "5fb08386_0c5a64b1",
+      "revId": "c189aedd18fe5f155cbc5123b07e4db9bfbf9825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95fe548_1dca8083",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-26T00:49:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1d3cab46_f26dfb50",
       "revId": "c189aedd18fe5f155cbc5123b07e4db9bfbf9825",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
