@@ -1864,3 +1864,17 @@ func (s *SatlabRpcServiceServer) IsAuth(ctx context.Context, _ *pb.IsAuthRequest
 
 	return &pb.IsAuthResponse{IsAuth: false}, nil
 }
+
+func (s *SatlabRpcServiceServer) IsUpdateAvailable(ctx context.Context, _ *pb.IsUpdateAvailableRequest) (*pb.IsUpdateAvailableResponse, error) {
+	res, err := s.commandExecutor.CombinedOutput(exec.CommandContext(ctx, constants.IsUpdateAvailableCommand))
+	if err != nil {
+		logging.Errorf(ctx, "%s", err.Error())
+		return nil, fmt.Errorf("can't get the update status")
+	}
+
+	isUpdateAvailable := strings.TrimSpace(string(res)) == "true"
+
+	return &pb.IsUpdateAvailableResponse{
+		IsUpdateAvailable: isUpdateAvailable,
+	}, nil
+}

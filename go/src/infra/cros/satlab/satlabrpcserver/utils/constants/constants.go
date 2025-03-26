@@ -41,6 +41,9 @@ const VPDKeyEthernetMAC = "ethernet_mac"
 // GetPeripheralInfoCommand the command of get peripheral information
 const GetPeripheralInfoCommand = "fwupdmgr get-devices --json"
 
+// IsUpdateAvailableCommand the command of checking is there any new version of Satlab
+const IsUpdateAvailableCommand = "is_update_available"
+
 // LogDirectory the path of log directory
 const LogDirectory = "/var/log/satlab"
 
