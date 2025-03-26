@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42314300_ffbadc2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-26T00:25:20Z",
+      "side": 1,
+      "message": "Fix CQ?",
+      "revId": "c189aedd18fe5f155cbc5123b07e4db9bfbf9825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb08386_0c5a64b1",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-26T00:25:20Z",
+      "side": 1,
+      "message": "Why not use bytes.Buffer?",
+      "revId": "c189aedd18fe5f155cbc5123b07e4db9bfbf9825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
