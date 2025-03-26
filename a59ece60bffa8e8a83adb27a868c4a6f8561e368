@@ -34,6 +34,24 @@
       "parentUuid": "a78f4d5a_08aa29af",
       "revId": "a59ece60bffa8e8a83adb27a868c4a6f8561e368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74471e34_756e7ac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-26T17:41:10Z",
+      "side": 1,
+      "message": "Thank you both for sharing your ideas around this:\n1. Agree with that. Will try to do it in a separate CL (also need to figure out how to mock the postgresql).\nFor the 2,3 overall I also agree to keep this kind of logic on the backend side (e.g. row level data manipulations). To prevent the duplicate code I change the \"Export this page\" functionality to the backend as well as it doesn\u0027t take to long for just one page. What do you think ?",
+      "parentUuid": "a78f4d5a_08aa29af",
+      "revId": "a59ece60bffa8e8a83adb27a868c4a6f8561e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
