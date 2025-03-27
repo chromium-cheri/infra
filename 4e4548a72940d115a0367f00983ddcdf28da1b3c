@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33bb7e8_19d0f3a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-03-27T18:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a933b14a_1d62e388",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "4e4548a72940d115a0367f00983ddcdf28da1b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c91b2c7_1a7260bf",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-26T05:28:54Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Spellchecker: \"assers\" is a possible misspelling of \"asserts\" or \"assert\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"assers\" is a possible misspelling of \"asserts\" or \"assert\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 32,
+        "startChar": 62,
+        "endLine": 32,
+        "endChar": 68
+      },
+      "revId": "4e4548a72940d115a0367f00983ddcdf28da1b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25856928_2ea505e8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nlyte_asset.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-03-27T18:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c91b2c7_1a7260bf",
       "range": {
         "startLine": 32,
         "startChar": 62,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c1457e_64efe7b6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nlyte_asset.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-03-27T18:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2007afcb_aeb8df75",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "4e4548a72940d115a0367f00983ddcdf28da1b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0183a9cf_78642d35",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-03-26T05:28:54Z",
       "side": 1,
       "message": "Same as above, create a new CL to log Nlyte asset changes properly",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 33
+      },
+      "revId": "4e4548a72940d115a0367f00983ddcdf28da1b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1585b820_c9d11441",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nlyte_asset.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-03-27T18:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0183a9cf_78642d35",
       "range": {
         "startLine": 97,
         "startChar": 2,
