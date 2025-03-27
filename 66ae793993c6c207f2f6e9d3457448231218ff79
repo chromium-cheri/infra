@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f20865f_734fd5e4",
+        "filename": "go/src/infra/build/runmc/machine_type.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-27T07:51:29Z",
+      "side": 1,
+      "message": "Sorry, I rather asked what is the meaning/format of returned value from this function.",
+      "parentUuid": "2fd16123_a62488b0",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 40
+      },
+      "revId": "66ae793993c6c207f2f6e9d3457448231218ff79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4ec9cd9_4634ba6c",
         "filename": "go/src/infra/build/runmc/main.go",
         "patchSetId": 2

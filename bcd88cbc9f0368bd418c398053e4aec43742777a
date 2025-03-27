@@ -1,0 +1,110 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c1ea393_9432a6b0",
+        "filename": "go/src/infra/build/runmc/disk.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-27T07:51:29Z",
+      "side": 1,
+      "message": "What is this comment for?",
+      "fixSuggestions": [
+        {
+          "fixId": "97a5c463_ff022b35",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/runmc/disk.go",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "// DiskType describes the performance characteristics of a disk.\n"
+            },
+            {
+              "path": "go/src/infra/build/runmc/disk.go",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "// https://cloud.google.com/compute/docs/disks/performance\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bcd88cbc9f0368bd418c398053e4aec43742777a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474f5115_b2977268",
+        "filename": "go/src/infra/build/runmc/disk.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-27T07:51:29Z",
+      "side": 1,
+      "message": "Add explanation comments for each field?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ac7b1004_25a23326",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/runmc/disk.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "// DiskType describes the performance characteristics of a disk type.\n"
+            },
+            {
+              "path": "go/src/infra/build/runmc/disk.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "\t// IOPSBaseline is the baseline IOPS for the disk type.\n\tIOPSBaseline int\n\t// IOPSReadPerGiB is the IOPS per GiB for read operations.\n\tIOPSReadPerGiB float64\n\t// IOPSWritePerGiB is the IOPS per GiB for write operations.\n"
+            },
+            {
+              "path": "go/src/infra/build/runmc/disk.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "\t// MiBPSBaseline is the baseline MiBPS for the disk type.\n\tMiBPSBaseline int\n\t// MiBPSPerGiB is the MiBPS per GiB for read operations.\n\tMiBPSPerGiB float64\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bcd88cbc9f0368bd418c398053e4aec43742777a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
