@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "826df560_270995a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-03-27T02:19:03Z",
+      "side": 1,
+      "message": "I benchmarked this on a P620 and on Cloudtop with a fully cached incremental build that runs ~33k steps, just to make sure that there is no wall or CPU time impact. The results show that there is zero impact on either.",
+      "revId": "c175a787a14e4b9a4e4b3715bb82dfe8a1f30a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
