@@ -46,6 +46,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "338366f3_a95a91fb",
+        "filename": "go/src/infra/build/runmc/disk.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-27T09:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c1ea393_9432a6b0",
+      "revId": "bcd88cbc9f0368bd418c398053e4aec43742777a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "474f5115_b2977268",
@@ -103,6 +121,30 @@
           ]
         }
       ],
+      "revId": "bcd88cbc9f0368bd418c398053e4aec43742777a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7838fa_a22f1097",
+        "filename": "go/src/infra/build/runmc/disk.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-27T09:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "474f5115_b2977268",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 24
+      },
       "revId": "bcd88cbc9f0368bd418c398053e4aec43742777a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
