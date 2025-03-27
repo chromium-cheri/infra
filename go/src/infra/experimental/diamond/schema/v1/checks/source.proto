@@ -1,0 +1,87 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+edition = "2023";
+
+option go_package = "go.chromium.org/infra/experimental/diamond/schema/v1/checks;checks";
+
+package go.chromium.org.infra.experimental.diamond.schema.v1.checks;
+
+import "go.chromium.org/infra/experimental/diamond/schema/v1/extensions.proto";
+
+message Source {
+  message Descriptor {
+    // General product namespace? Analogous to a luci project namespace?
+    //
+    // e.g. chromium
+    string project = 1;
+
+    // Gerrit repo where this build artifact is defined.
+    //
+    // e.g. chromium/chromium/src
+    string repo = 2;
+
+    // probably more
+
+    // project specific identifiers which don't fit above.
+    extensions 16 to 1000 [verification = DECLARATION];
+  }
+
+  Descriptor descriptor = 1 [(cci).check.immutable = PLANNING];
+  // I don't think we need descriptor_dynamic for sources?
+
+  message Git {
+    // git_url should be the canonical representation of a git repo which
+    // may be cloned with `git clone <git_url>`.
+    //
+    // This does not imply that actual checkouts will use these protocols, for
+    // example, googlesource.com hosts may be checked out via sso:// or other
+    // protocols.
+    //
+    //   * https://<host>.googlesource.com/<repo>
+    //   * https://github.com/<username>/<repo>
+    string git_url = 1;
+
+    // ref is always the full ref name which contains `commit`.
+    //   * refs/heads/main
+    //   * refs/changes/XXXXX
+    string ref = 2;
+
+    // The git commit id reachable from `ref`
+    string commit = 3;
+
+    message GerritCL {
+      // Where this CL would land, e.g. refs/heads/main
+      string target_ref = 1;
+    }
+    // Review is information for this git commit's review.
+    //
+    // Omitted for landed CLs.
+    oneof review {
+      GerritCL gerrit_cl = 4;
+
+      // stuff for github PRs would go here, but no current 1p case for this.
+    }
+  }
+
+  oneof kind {
+    option (cci_oneof).check.immutable = PLANNING;
+
+    Git git = 2 [(cci).check.immutable = PLANNING];
+    // Piper CL?
+  }
+
+  // extension messages???
+  // extensions 16 to 1000 [verification = DECLARATION];
+}

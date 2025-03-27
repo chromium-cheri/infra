@@ -1,0 +1,164 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+edition = "2023";
+
+package go.chromium.org.infra.experimental.diamond.schema.v1;
+
+option go_package = "go.chromium.org/infra/experimental/diamond/schema/v1;schema";
+
+import "go.chromium.org/infra/experimental/protoradix/tree.proto";
+
+// A Result is associated with the stage that generated it.
+//
+// Result objects are mutable exclusively by the Stage that generated it, and
+// only during the period of time that the Orchestrator is aware that the Stage
+// is running.
+message Result {
+  // The ID of the stage that generated this Result.
+  string stage_id = 1;
+
+  // If comprehensive is true, it means that this Result was generated from
+  // a 'full awareness' Stage, e.g. an actual builder with the checkout in-hand,
+  // or an actual tester with the test binary in-hand.
+  //
+  // By default, only one comprehensive Result is allowed per Check.
+  bool comprehensive = 2;
+
+  // ResultValue is included here for documentation purposes.
+  //
+  // `sub_results` field is mapping string test IDs to this ResultValue message.
+  //
+  // Note that this is the slimmest amount of information necessary to
+  // facilitate workflow authoring, NOT a comprehensive description of how/what
+  // the ID produced (see Result.ref for that).
+  //
+  // Recall that a given ID may actually have multiple attempts within a stage;
+  // `any_execution`, `any_success`, `any_failure` simply indicate that ONE of
+  // those attempts started/succeeded/failed.
+  message ResultValue {
+    message Excluded {
+      // TODO: allow extensions here?
+    }
+
+    message Included {
+      // Indicates that the ID was executed in some fashion (e.g. the actual test
+      // case started execution, the building the target was actually attempted).
+      bool any_execution = 1;
+
+      // Indicates that the ID had any successful completion.
+      //
+      // If this is `true` it also implies that `included` and `any_execution` are
+      // also `true` (and the Orchestrato.
+      bool any_success = 2;
+
+      // Indicates that the ID had any distinctly failed completion.
+      //
+      // If this is `true` it also implies that `included` and `any_execution` are
+      // also `true`.
+      //
+      // Note that any_execution can be true with both `any_success` and `any_failure`
+      // both being false.
+      bool any_failure = 3;
+
+      // TODO: allow extensions here?
+    }
+
+    oneof kind {
+      // Specifically indicates that the set SHOULD exclude this ID (and any IDs
+      // subordinate to it, unless subordinate IDs are explicitly Included).
+      Excluded excluded = 1;
+
+      // Specifically indicates that the set SHOULD include this ID (even if
+      // a parent was Excluded).
+      //
+      // If the Included message has content, it indicates that this Stage
+      // actually executed
+      Included included = 2;
+    }
+
+    // TODO: allow extensions here?
+  }
+  // sub_results is a Tree[ResultValue].
+  //
+  // This field can be used in the following ways:
+  //   * For cache/skip stages which want to populate a partial Result. This
+  //   tree can be used to effectively mark some sub-results as 'exclude'.
+  //   * For the 'real' fulfilment stages to directly communicate which
+  //   sub-results have been executed (in order to satisfy Dependencies on this
+  //   Check early).
+  //
+  // Notably, sub-results which aren't in any above category should be omitted,
+  // in order to make sure that ResultDB takes the 'full brunt' of test result
+  // traffic.
+  protoradix.EncodedTree sub_results = 3;
+
+  message Ref {
+    oneof kind {
+      // RDB InvocationID which contains the check's result(s).
+      //
+      // I'm not sure if this needs to contain a 'selector' since a given Stage
+      // is likely to produce MANY test results, only some of which are associated
+      // with a single specific Check.
+      //
+      // If it contains a selector on results, that selector's syntax and semantics
+      // should be shared with CheckExpression in some meaningful way.
+      //
+      // NOTE: ResultDB is currently geared around test results, but I've
+      // discussed with folks about this and so we should seriously consider
+      // putting in the additional work delta to make it a general result store
+      // (i.e. build results (gcs, cipd, AR), logs, etc.). There is a long-running
+      // (yearslong) thread to integrate logdog (LUCI's per-step log streaming
+      // service... similar to internal logging sinks but finer grained (1000s of
+      // automatically timestamped log streams per build, ~one per process) and
+      // available everywhere) into ResultDB, which I see as an additional logical
+      // piece here to making ResultDB canonical shared storage.
+      string resultdb_invocation = 1;
+
+      // These probably need more data, like identifiers for what kind-of-thing is
+      // at the destination url.
+      //
+      // The idea behind an inline result is mostly to support legacy workflows and
+      // maybe (?) continued usage for ad-hoc result storage... but *hopefully* it's
+      // easy enough to interact with resultdb that this is not necessary in the
+      // long run.
+
+      // GCS url
+      // CIPD package
+      // Git commit?
+      // Gerrit CL?
+      // Gerrit Votes, Message(s)?
+      // etc.
+
+      // TODO: allow extensions here?
+    }
+  }
+  // The ref indicates where the content of the result is stored.
+  //
+  // For now I am kind of assuming that ResultDB should just be 'it', but I'm
+  // not yet fully convinced that we won't need alternate avenues at least for
+  // legacy/transitional workloads.
+  //
+  // The more possible values this Ref can have, the more complicated consumers
+  // of this Result potentially need to be (or the Orchestrator needs to provide
+  // a unified API over all ref kinds that clients can use... I would like to
+  // avoid this, though).
+  Ref ref = 4;
+
+  // Complete will be false while the stage that created this Result is running,
+  // and will be changed to `true` by the Orchestrator when the stage that
+  // created this Result completes, or when the Stage explicitly indicates that
+  // this Result is complete (whichever happens first).
+  bool complete = 5;
+}

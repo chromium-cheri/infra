@@ -1,0 +1,72 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+edition = "2023";
+
+package go.chromium.org.infra.experimental.diamond.schema.v1;
+option go_package = "go.chromium.org/infra/experimental/diamond/schema/v1;schema";
+
+enum CheckState {
+  // PLANNING indicates that the workflow is still editing this Check.
+  //
+  // Checks are added to the graph in the PLANNING state.
+  //
+  // While in the PLANNING state, all mutable fields and deps can be edited.
+  PLANNING = 0;
+
+  // READY indicates that the workflow is done modifying the inputs for this
+  // Check.
+  //
+  // In this state, kind.parameters cannot be adjusted, but
+  // kind.live_parameters can still be; however kind.live_parameters are not
+  // guaranteed to take effect by stage(s) which may currently be resolving
+  // this Check (it will be up to the stage(s) to re-check the
+  // live_parameters, and possibly have some sort of push signal from the
+  // Orchestrator to a stage to indicate that the live_parameters of some
+  // checks were altered).
+  READY = 1;
+
+  // UNBLOCKED indicates that the workflow is done modifying the inputs for this
+  // Check, and that all dependencies of the Check are satisfied.
+  UNBLOCKED = 2;
+
+  // RESOLVING indicates that the Check has a CheckResult which is
+  // partially filled (i.e. some Stage is currently processing this Check).
+  //
+  // In this state, kind.parameters cannot be adjusted, but
+  // kind.live_parameters can still be; however kind.live_parameters are not
+  // guaranteed to take effect by Stage(s) which may currently be resolving
+  // this Check (it will be up to the stage(s) to re-check the
+  // live_parameters).
+  RESOLVING = 3;
+
+  // RESOLVED indicates that this Check has one or more CheckResults which are
+  // finalized.
+  //
+  // Checks in the RESOLVED state may not have any modifications done to
+  // them, apart from adding more CheckResults.
+  //
+  // When a check is RESOLVED, all Dependencies which point at this Check are
+  // considered satisfied, regardless of any conditions attached to those
+  // dependencies.
+  RESOLVED = 4;
+
+  // FINAL indicates that this Check is fully immutable.
+  //
+  // The workflow can explicitly set a Check to this state if it wants to
+  // guarantee no further results can be added to the Check.
+  //
+  // When a workflow completes, all of its Checks are FINAL.
+  FINAL = 5;
+}

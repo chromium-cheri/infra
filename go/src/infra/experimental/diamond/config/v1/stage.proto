@@ -1,0 +1,54 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+edition = "2023";
+
+package go.chromium.org.infra.experimental.diamond.config.v1;
+option go_package = "go.chromium.org/infra/experimental/diamond/config/v1;config";
+
+message StageRunner {
+  message GRPC {
+
+  }
+
+  message InOrchestrator {
+    // I suspect these built-in ones will not actually show up in config?
+  }
+
+  string name = 1;
+
+  // Stages is the list of pre-declared Stages that this runner supports.
+  //
+  // NOTE: There COULD be a discovery process where the orchestrator can
+  // discover the stage names within the registered namespace as well as the
+  // types of those stages.
+  //
+  // However, the rate of addition of new stages is likely low, and we're
+  // willing to pre-declare all proto changes, so we can probably also live with
+  // pre-declaration of stages and their types.
+  message Stage {
+    string name = 1;
+
+    // The type string of a google.protobuf.Any of the arguments that this stage
+    // accepts.
+    string argument_type = 2;
+  }
+  repeated Stage stages = 2;
+
+  oneof kind {
+    // internal
+    GRPC grpc = 3;
+    InOrchestrator in_orchestrator = 4;
+  }
+}

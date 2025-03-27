@@ -1,0 +1,100 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+edition = "2023";
+
+option go_package = "go.chromium.org/infra/experimental/diamond/schema/v1/checks;checks";
+
+package go.chromium.org.infra.experimental.diamond.schema.v1.checks;
+
+import "go.chromium.org/infra/experimental/diamond/schema/v1/extensions.proto";
+
+message Build {
+  message Descriptor {
+    // General product namespace? Analogous to a luci project namespace?
+    //
+    // e.g. chromium
+    string project = 1;
+
+    // Gerrit repo where this build artifact is defined.
+    //
+    // e.g. chromium/chromium/src
+    string repo = 2;
+
+    // e.g. base_unittests
+    string build_target = 3;
+
+    // (optional) platform OS that the built artifact needs to run on.
+    //
+    // e.g. windows
+    string os = 4;
+
+    // (optional) Platform CPU architecture that the built artifact needs to run on.
+    //
+    // e.g. amd64
+    string arch = 5;
+
+    // This is where the build ID gets fuzzy and we will probably need a build-id
+    // battle royale between products to see how we can converge here.
+
+    // project specific identifiers which don't fit above.
+    extensions 16 to 1000 [verification = DECLARATION];
+  }
+
+  // descriptor and descriptor_dynamic will both be queryably in CEL as
+  // `descriptor` so that dependencies/queryants do not need to be coupled to
+  // this split.
+  Descriptor descriptor = 1 [(cci).check.immutable = PLANNING];
+  Descriptor descriptor_dynamic = 2 [(cci).check.immutable = READY];
+
+  // TODO: Need to do a deep dive on some common form of classifier for build
+  // targets. The below comment is laughably unsophisticated.
+  //
+  // Probably some of this should be pulled into a common message shared by both
+  // Build and Test checks.
+  //
+  // Needs to cover:
+  //   * stable identifier (maybe something like product / sub-product / build-target)
+  //     - needs to be able to be as granular as this, but also allow just
+  //       product / sub-product or probably just product.
+  //     - probably some arbitrarially nested string?
+  //       - strings are probably not efficient for storage, so probably needs
+  //         optimization.
+  //     - can it match resultdb identifiers?
+  //   * target os/device
+  //   * host os? other host dimensions?
+  //
+  // Need to carefully distinguish between the 'identity' of a build and the
+  // 'parameters' of a build. For example, if someone adds an underspecified
+  // Build check 'browser unit_tests', and then the workflow adds the
+  // 'asan=True' flag to it... does that change the intent of the check or not?
+  //
+  // Maybe the only thing that needs to stay stable is the identifier? But then
+  // when querying checks, you would also have to look into the parameters to
+  // distinguish between the asan/non-asan varaint of a build.
+
+  message Parameters {
+    // retry behavior(s)
+    // timeout behavior(s)
+    // build modifiers? (flags)
+  }
+  Parameters parameters = 3;
+
+  // Once the Check is READY, parameter modifications are set here.
+  //
+  // Respect for live_parameters is best-effort by stages resolving checks.
+  Parameters live_parameters = 4;
+
+  extensions 16 to 1000 [verification = DECLARATION];
+}
