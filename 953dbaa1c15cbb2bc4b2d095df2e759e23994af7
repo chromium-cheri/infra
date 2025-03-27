@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0a8337_532944c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-27T21:55:11Z",
+      "side": 1,
+      "message": "LGTM with one nit",
+      "revId": "953dbaa1c15cbb2bc4b2d095df2e759e23994af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0484b80f_afb3cdb1",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-27T21:55:11Z",
+      "side": 1,
+      "message": "Nit: I found it slightly confusing at first whenI saw an allRows constant set to -1. Could we add a comment explaining what this is and why passing -1 gets us the result we want?",
+      "fixSuggestions": [
+        {
+          "fixId": "fe041035_4b6238c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "// allRows is used to indicate that all rows should be returned.\n// The buildListDevicesQuery function uses -1 to indicate that all rows should be returned.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "953dbaa1c15cbb2bc4b2d095df2e759e23994af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac23a2b9_a6d92e3b",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-27T21:55:11Z",
+      "side": 1,
+      "message": "Thanks for adding a test!",
+      "fixSuggestions": [
+        {
+          "fixId": "ed632683_dc6844d1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/queryutils/query_test.go",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\t\tt.Run(\"query for specific ids and with empty realms\", func(t *ftt.Test) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "953dbaa1c15cbb2bc4b2d095df2e759e23994af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
