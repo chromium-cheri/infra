@@ -192,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "226e2336_f18a67bf",
+        "filename": "go/src/infra/build/runmc/machine_type.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-27T09:47:44Z",
+      "side": 1,
+      "message": "Could you add explanation comment for that?",
+      "parentUuid": "8d5bfda3_0c25f4a3",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 40
+      },
+      "revId": "66ae793993c6c207f2f6e9d3457448231218ff79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4ec9cd9_4634ba6c",
         "filename": "go/src/infra/build/runmc/main.go",
         "patchSetId": 2
