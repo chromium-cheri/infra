@@ -46,6 +46,30 @@
       },
       "revId": "648ccd646e393d5815f2fecf18fd6acf1058a35e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d100ed_88d65034",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/buildbucket_completed_builds_prod.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2025-03-27T18:54:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "33f40271_c14cd50a",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 77
+      },
+      "revId": "648ccd646e393d5815f2fecf18fd6acf1058a35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
