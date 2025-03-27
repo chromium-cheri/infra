@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de71dc47_3d4a27c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-03-27T01:22:16Z",
+      "side": 1,
+      "message": "Mhm.. the current test suite successfully found a bug in an earlier version of this CL, where I didn\u0027t handle the case of cancelled builds correctly. I think the current e2e tests are pretty good. We might want to come up with a way how to test certain error cases better, but this would probably require adding an error simulation feature to Kajiya.\n\nI tested this quite thoroughly by running multiple builds of Chromium that exercise all the code paths a lot, also with the `go build -race` detector enabled and it seems to be working correctly. WDYT?",
+      "parentUuid": "5c0cc933_d29268fb",
+      "revId": "84643bf3b842bc7d31060d415520fb9f995fb25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5f36322_6e63e29a",
