@@ -1,0 +1,48 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+edition = "2023";
+
+option go_package = "go.chromium.org/infra/experimental/diamond/schema/v1/checks;checks";
+
+package go.chromium.org.infra.experimental.diamond.schema.v1.checks;
+
+import "go.chromium.org/infra/experimental/diamond/schema/v1/extensions.proto";
+import "go.chromium.org/infra/experimental/diamond/schema/v1/filter.proto";
+
+import "go.chromium.org/infra/experimental/diamond/schema/v1/checks/build.proto";
+import "go.chromium.org/infra/experimental/diamond/schema/v1/checks/test.proto";
+
+message Amalgamated {
+  message Build {
+    checks.Build.Descriptor descriptor = 1 [(cci).check.immutable = PLANNING];
+    checks.Build.Descriptor descriptor_dynamic = 2 [(cci).check.immutable = READY];
+  }
+  message Test {
+    checks.Test.Descriptor descriptor = 1 [(cci).check.immutable = PLANNING];
+    checks.Test.Descriptor descriptor_dynamic = 2 [(cci).check.immutable = READY];
+  }
+
+  oneof kind {
+    option (cci_oneof).check.immutable = PLANNING;
+
+    // Source?
+
+    Build build = 1;
+    Test test = 2;
+  }
+
+  // Filter is the set of sub-results to include/exclude from this Check's deps.
+  Filter filter = 3 [(cci).check.immutable = READY];
+}

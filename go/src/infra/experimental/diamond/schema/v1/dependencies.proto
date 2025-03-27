@@ -1,0 +1,107 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+edition = "2023";
+
+package go.chromium.org.infra.experimental.diamond.schema.v1;
+
+option go_package = "go.chromium.org/infra/experimental/diamond/schema/v1;schema";
+
+import "go.chromium.org/infra/experimental/diamond/schema/v1/node_ref.proto";
+
+
+// Dependency represents a dependency on another Node.
+message Dependency {
+  // Target node.
+  NodeRef target = 1;
+
+  // Condition is an expression over the target of the Dependency written as
+  // a [CEL] expression, intended as a way to optimize the workflow by
+  // satisfing the Dependency prior to the completion of the target.
+  //
+  // When the condition is true, this Dependency is satisfied.
+  //
+  // If the target Stage enters the COMPLETE state, this dependency is satisfied
+  // (even if the condition is not).
+  //
+  // This is intended to allow graceful expression of sub-dependencies of stages
+  // (e.g. emitted as Check edits in common stages) without requiring all test
+  // executors to support fine-grained DependencyExpression calculation.
+  //
+  // Examples include:
+  //   * target.state > PARTIALLY_RESOLVED
+  //   * "sub/test/id" in target.facts.result_names
+  //   * target.build.facts.chrome.special_flag
+  //
+  // This expression does not include interaction with any other Dependency,
+  // Stage or Check nodes. The target of the dependency is the 'target' object
+  // available to the expression. The Orchestrator has all extension protos
+  // registered, which means you can reference them here in the expression as
+  // well.
+  //
+  // This expression will be parsed and checked when the Dependency is added,
+  // and stored as AST. All indicated fields, and any values used in comparison
+  // with those fields, will be collected and made available to the Stage as
+  // a Checklist which is processing this Check. All indicated field/value pairs
+  // can only be resolved once (so, you cannot have a boolean go
+  // `unset -> false -> true`, just `unset -> true` or `unset -> false`).
+  //
+  // Note that this condition may become true far before the Check is in the
+  // RESOLVED state. If the target of this Dependency enters a terminal state,
+  // the condition is treated as void (that is - the Dependency will be
+  // considered satisfied at this point, even if the condition is not yet
+  // `true`).
+  //
+  // This will allow the Orchestrator to unblock work prior to the completion of
+  // long-running stages which satisfy checks incrementally during their execution.
+  //
+  // CEL: https://github.com/google/cel-spec/tree/master
+  string condition = 2;
+}
+
+// DependencyGroup indicates a set of `dep`s which must be satisfied,
+// plus 0 or more DependencyAlternates which must be satisfied.
+message DependencyGroup {
+  repeated Dependency dep = 1;
+  repeated DependencyAlternates dep_alts = 2;
+}
+
+// DependencyAlternates indicates a set of `dep`s and a set of
+// DependencyGroup, ANY of which may be satisfied to satisfy this
+// DependencyAlternates.
+//
+// If `additional` is given, this indicates a number of additional Dependency
+// and/or DependencyGroup which must be satisfied in order to unblock
+// this DependencyAlternates. So, if dep is [a, b, c], and all is [SET1, SET2,
+// SET3], and additional is 1, then any of the following satisfy this
+// DependencyAlternates:
+//
+//   * [a, b]
+//   * [a, c]
+//   * [a, SET1]
+//   * [a, SET2]
+//   * [a, SET3]
+//   * [b, c]
+//   * [b, SET1]
+//   * [b, SET2]
+//   * [b, SET3]
+//   * [c, SET1]
+//   * [c, SET2]
+//   * [c, SET3]
+message DependencyAlternates {
+  repeated Dependency dep = 1;
+  repeated DependencyGroup dep_groups = 2;
+
+  uint64 additional = 3;
+}
