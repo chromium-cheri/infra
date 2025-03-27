@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39cda6be_7258ea70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-27T07:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46cfd5af_dead2fac",
+      "range": {
+        "startLine": 10,
+        "startChar": 11,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "66ae793993c6c207f2f6e9d3457448231218ff79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49d8d0f3_04f3a3a9",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3159924a_a2d3604a",
+        "filename": "go/src/infra/build/runmc/machine_type.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-27T07:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49d8d0f3_04f3a3a9",
+      "range": {
+        "startLine": 38,
+        "startChar": 21,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "66ae793993c6c207f2f6e9d3457448231218ff79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5947e2e9_e268cbda",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-03-27T07:36:32Z",
       "side": 1,
       "message": "Why not \"8\"?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 40
+      },
+      "revId": "66ae793993c6c207f2f6e9d3457448231218ff79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fd16123_a62488b0",
+        "filename": "go/src/infra/build/runmc/machine_type.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-27T07:41:54Z",
+      "side": 1,
+      "message": "pick balanced from 4 NUMA nodes (chiplets) ?\n@philwo",
+      "parentUuid": "5947e2e9_e268cbda",
       "range": {
         "startLine": 58,
         "startChar": 0,
@@ -111,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc60db3_e37f2bad",
+        "filename": "go/src/infra/build/runmc/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-27T07:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4ec9cd9_4634ba6c",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 6
+      },
+      "revId": "66ae793993c6c207f2f6e9d3457448231218ff79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f95c041_49bdf18d",
@@ -152,6 +248,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "099b434d_c6367e73",
+        "filename": "go/src/infra/build/runmc/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-27T07:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f95c041_49bdf18d",
+      "range": {
+        "startLine": 60,
+        "startChar": 56,
+        "endLine": 60,
+        "endChar": 84
+      },
+      "revId": "66ae793993c6c207f2f6e9d3457448231218ff79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89578e0a_c65b744b",
@@ -189,6 +309,30 @@
           ]
         }
       ],
+      "revId": "66ae793993c6c207f2f6e9d3457448231218ff79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f496cf99_9a71a9f6",
+        "filename": "go/src/infra/build/runmc/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-27T07:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89578e0a_c65b744b",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 11
+      },
       "revId": "66ae793993c6c207f2f6e9d3457448231218ff79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
