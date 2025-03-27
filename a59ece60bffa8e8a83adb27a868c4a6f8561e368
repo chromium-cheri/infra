@@ -70,6 +70,24 @@
       "parentUuid": "74471e34_756e7ac0",
       "revId": "a59ece60bffa8e8a83adb27a868c4a6f8561e368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b0bac5e_30ca7371",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-27T08:59:36Z",
+      "side": 1,
+      "message": "I was also thinking about leaving the \"Export this page\" on the frontend to not do a backend call on that occassion. But after this discussion now I am more inclined to keep the logic of exporting in one place, to prevent inconsistencies. So yeah I will go with that.",
+      "parentUuid": "1373e517_a9859480",
+      "revId": "a59ece60bffa8e8a83adb27a868c4a6f8561e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
