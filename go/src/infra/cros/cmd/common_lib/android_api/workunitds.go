@@ -202,9 +202,10 @@ func (w *WorkUnitNode) FetchAttemptLayer() ([][]*WorkUnitNode, error) {
 // inserts it into the local Work Unit tree.
 func NewWorkUnitNode(ctx context.Context, parentWUId, invocationID string, nodeType WULayer, parent *WorkUnitNode, env common.Environment) (*WorkUnitNode, error) {
 	// TODO: Pass this in rather than create a new one each time
+
 	service, err := NewAndroidBuildService(ctx, ServiceAccount, env)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("NewAndroidBuildService: %w", err)
 	}
 
 	// Create the node that will represent the work unit in the cached tree.
@@ -224,7 +225,7 @@ func NewWorkUnitNode(ctx context.Context, parentWUId, invocationID string, nodeT
 	// NOTE: This will only be used by a TEST_JOB type node.
 	if parent != nil {
 		if err := parent.AddChild(newWU); err != nil {
-			return nil, err
+			return nil, fmt.Errorf("parent.AddChild: %w", err)
 		}
 	}
 
@@ -256,7 +257,7 @@ func NewWorkUnitNode(ctx context.Context, parentWUId, invocationID string, nodeT
 	workUnit := NewWorkUnit(parentWUId, invocationID, name, childRunNumber, childShardNumber, childAttemptNumber)
 	workUnit, err = service.WorkUnitService.Insert(ctx, workUnit)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("service.WorkUnitService.Insert: %w", err)
 	}
 
 	// Place the registered WU inside the node structure.

@@ -30,6 +30,8 @@ const (
 )
 
 func addAntsPublish(isPartnerRun string, log *log.Logger) bool {
+	return true
+
 	if isPartnerRun == "" {
 		log.Println("Empty value found for partner run")
 		return true
