@@ -162,8 +162,9 @@ func getAllSchedulingUnits(metadata *api.SuiteMetadata) []*api.SchedulingUnit {
 
 func updateSchedulingUnit(su *api.SchedulingUnit, updater *ALProvisionRequestUpdater, log *log.Logger) {
 	gcsPath := su.GetPrimaryTarget().GetSwReq().GetGcsPath()
+	board, ok := su.GetDynamicUpdateLookupTable()["board"]
 	if strings.HasPrefix(gcsPath, "android-build") {
-		buildId, _ := applyBuildInfoFromInstallPathToTarget(su.GetPrimaryTarget(), gcsPath)
+		buildId, _ := applyBuildInfoFromInstallPathToTarget(su.GetPrimaryTarget(), gcsPath, board)
 		su.DynamicUpdateLookupTable["buildNumber"] = buildId
 		su.DynamicUpdateLookupTable["installPath"] = gcsPath
 		return
@@ -172,7 +173,8 @@ func updateSchedulingUnit(su *api.SchedulingUnit, updater *ALProvisionRequestUpd
 	if su.GetDynamicUpdateLookupTable() == nil {
 		log.Printf("dynamic lookup table is nil")
 	}
-	board, ok := su.GetDynamicUpdateLookupTable()["board"]
+
+	// board, ok := su.GetDynamicUpdateLookupTable()["board"]
 	if !ok {
 		log.Printf("board not found")
 	}
@@ -180,7 +182,7 @@ func updateSchedulingUnit(su *api.SchedulingUnit, updater *ALProvisionRequestUpd
 	var latestGreenBuild int
 	var err error
 	if latestGreenBuild, ok = updater.LatestBuildsByBoard[board]; !ok {
-		latestGreenBuild, err = androidapi.GetLatestGreenBuildNumber(androidapi.ContainerGce, buildGetReq(board, branch))
+		latestGreenBuild, err = androidapi.GetLatestGreenBuildNumber(androidapi.ContainerGce, buildGetReq(board, branch, ""))
 		if err != nil {
 			log.Printf("Error getting latest green build number: %v", err)
 			return
@@ -197,13 +199,13 @@ func updateSchedulingUnit(su *api.SchedulingUnit, updater *ALProvisionRequestUpd
 	log.Printf("InstallPath value: %s", installPath)
 	su.DynamicUpdateLookupTable["installPath"] = installPath
 	su.GetPrimaryTarget().GetSwReq().GcsPath = installPath
-	applyBuildInfoFromInstallPathToTarget(su.GetPrimaryTarget(), installPath)
+	applyBuildInfoFromInstallPathToTarget(su.GetPrimaryTarget(), installPath, board)
 }
 
 // applyBuildInfoFromInstallPathToTarget extracts the buildId and buildTarget
 // from the provided installPath and applies their values into the target's
 // software request key values.
-func applyBuildInfoFromInstallPathToTarget(target *api.Target, installPath string) (buildId, buildTarget string) {
+func applyBuildInfoFromInstallPathToTarget(target *api.Target, installPath string, board string) (buildId, buildTarget string) {
 	trimmedPath := strings.TrimPrefix(installPath, common.AndroidBuildPrefix)
 	splitPath := strings.Split(trimmedPath, "/")
 	if len(splitPath) < 2 {
@@ -212,6 +214,12 @@ func applyBuildInfoFromInstallPathToTarget(target *api.Target, installPath strin
 	}
 	// Indexes 0 and 1 correspond to buildId and buildTarget.
 	buildId, buildTarget = splitPath[0], splitPath[1]
+	log.Printf("Calling androidapi.GetBranchFromBuildID")
+	buildBranch, err := androidapi.GetBranchFromBuildID(androidapi.ContainerGce, buildGetReq(board, "", buildId))
+	if err != nil {
+		log.Printf("Error getting branch for build number %s: target: %s %v", buildId, buildTarget, err)
+	}
+
 	target.GetSwReq().KeyValues = append(target.GetSwReq().KeyValues, []*api.KeyValue{
 		{
 			Key:   "al_build_id",
@@ -221,12 +229,17 @@ func applyBuildInfoFromInstallPathToTarget(target *api.Target, installPath strin
 			Key:   "al_build_target",
 			Value: buildTarget,
 		},
+		{
+			Key:   "al_build_branch",
+			Value: buildBranch,
+		},
 	}...)
 	return
 }
 
-func buildGetReq(board string, branch string) androidapi.BuildGetRequest {
+func buildGetReq(board string, branch string, buildID string) androidapi.BuildGetRequest {
 	return androidapi.BuildGetRequest{
+		BuildID:            buildID,
 		BuildType:          "submitted",
 		Board:              board,
 		MaxResults:         "1",
