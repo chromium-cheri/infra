@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f88717_68e9f332",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-27T02:35:09Z",
+      "side": 1,
+      "message": "nits:\nIIUC, it is not guaranteed the bytes sent to stdout will be valid UTF-8, which is required for the structpb to be a valid proto.\n\nI think we should validate the sequence before uploading (e.g. utf8.ValidString(...)) or sanitise the sequence (you could throw it through a utf8 decoder and drop any non-printables other than \u0027\\n\u0027).\n\nOne subtle issue that could introduce invalid UTF-8 even if the application output is valid UTF-8 is if the first byte or two of a multi-byte rune is erased due to the ring buffer truncating on a byte boundary, leaving an invalid starting character.",
+      "range": {
+        "startLine": 152,
+        "startChar": 29,
+        "endLine": 152,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d6bdd16f_6da38e65",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": "\t\"strconv\"\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "func (r *baseRun) reportException(ctx context.Context, reportErr error, out []byte) error {\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "\tstackTrace :\u003d strings.Split(strconv.Quote(string(out))+\"\\n\"+errors.RenderStack(reportErr), \"\\n\")\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"failed to construct exceptions report\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"failed to convert exceptions as jsonpb\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 178,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"failed to construct exceptions struct\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 195,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"failed to report converter exceptions\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "\treturn nil\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 215,
+                "startChar": 0,
+                "endLine": 216,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err :\u003d r.reportException(ctx, err, out); err !\u003d nil {\n\t\t\tlogging.Warningf(ctx, \"Warning: failed to report converter exceptions: %v\", err)\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af990a8c814d213c6bb2fdbaae6a5c06435096a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7380df61_6eecac28",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-27T02:35:09Z",
+      "side": 1,
+      "message": "Not this CL: I saw in ResultDB prod we are failing requests with errors like:\n```\nbad request: invocation: extended_properties: [\"exception_occurrences\"]: the size of properties (88075) exceeds the maximum size of 40960 bytes\n```\nThis could be from ResultSink or recipes, I\u0027m not sure.\n\n1) Can/should we implement some truncation on the uploaded error so that we don\u0027t blow through the length limits? \n2) Once we verify the errors are no longer occuring, can we change the logic here to bubble up an error (i.e. return an error code from result_adapter) so we can detect regressions?",
+      "fixSuggestions": [
+        {
+          "fixId": "299169f2_6172ebc8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": "\t\"sort\"\n"
+            },
+            {
+              "path": "go/src/infra/tools/result_adapter/baserun.go",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "\t// Sort the stacktrace to make it easier to compare exceptions.\n\tsort.Strings(stackTrace)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af990a8c814d213c6bb2fdbaae6a5c06435096a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
