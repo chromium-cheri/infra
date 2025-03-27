@@ -1,0 +1,173 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d8d0f3_04f3a3a9",
+        "filename": "go/src/infra/build/runmc/machine_type.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-27T07:36:32Z",
+      "side": 1,
+      "message": "Could you write explanation or references for each property used in this function?",
+      "range": {
+        "startLine": 38,
+        "startChar": 21,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "66ae793993c6c207f2f6e9d3457448231218ff79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5947e2e9_e268cbda",
+        "filename": "go/src/infra/build/runmc/machine_type.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-27T07:36:32Z",
+      "side": 1,
+      "message": "Why not \"8\"?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 40
+      },
+      "revId": "66ae793993c6c207f2f6e9d3457448231218ff79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ec9cd9_4634ba6c",
+        "filename": "go/src/infra/build/runmc/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-27T07:36:32Z",
+      "side": 1,
+      "message": "space after colong?",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "22d0cde6_ee4fa8d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/runmc/main.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "Usage: %s [flags] \u003ccommand line\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "66ae793993c6c207f2f6e9d3457448231218ff79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f95c041_49bdf18d",
+        "filename": "go/src/infra/build/runmc/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-27T07:36:32Z",
+      "side": 1,
+      "message": "Is it possible to use URLs for the documentation?",
+      "range": {
+        "startLine": 60,
+        "startChar": 56,
+        "endLine": 60,
+        "endChar": 84
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0e5e1260_970275af",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/runmc/main.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "\tflag.Var(\u0026properties, \"p\", \"additional properties. see https://www.freedesktop.org/software/systemd/man/systemd.resource-control.html\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "66ae793993c6c207f2f6e9d3457448231218ff79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89578e0a_c65b744b",
+        "filename": "go/src/infra/build/runmc/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-03-27T07:36:32Z",
+      "side": 1,
+      "message": "This could be one line?",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "df75de0e_cfadc3de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/runmc/main.go",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "\treturn cmd.Run()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "66ae793993c6c207f2f6e9d3457448231218ff79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
