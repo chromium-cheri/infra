@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a95ebc01_62c49a00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-03-27T15:54:20Z",
+      "side": 1,
+      "message": "Our LUCI builders that test the golang.org/x/text module have started to fail, and it looks like this change is relevant.\n\nIf you look at the output of any of the failed builds at https://ci.chromium.org/p/golang/g/x-text-gotip-by-go/console, for example, https://ci.chromium.org/b/8719286533555065217, its [test golang.org/x/text module output](https://logs.chromium.org/logs/golang/buildbucket/cr-buildbucket/8719286533555065217/+/u/step/18/log/2#L87_0) contains:\n\n```\nTest result for \":golang.org/x/text/message#TestSprintf/%x/��\\\\x0f�\" is invalid: test_id_structured: case_name: unicode replacement character (U+FFFD) at byte index 15\nprpc: responding with InvalidArgument error (HTTP 400): test_results[19513]: test_id_structured: case_name: unicode replacement character (U+FFFD) at byte index 15\nRPC failed permanently: rpc error: code \u003d InvalidArgument desc \u003d test_results[19513]: test_id_structured: case_name: unicode replacement character (U+FFFD) at byte index 15 {\"host\":\"localhost:38423\", \"method\":\"ReportTestResults\", \"service\":\"luci.resultsink.v1.Sink\"}\nresult_adapter: rpc error: code \u003d InvalidArgument desc \u003d test_results[19513]: test_id_structured: case_name: unicode replacement character (U+FFFD) at byte index 15\nrdb-stream: test process exited with error: exit status 123\n```\n\nThe [golang.org/x/text](https://golang.org/x/text) contains packages that work with text and Unicode, and so it tends to have tests and test names that deal with various Unicode edge cases.",
+      "revId": "e01ed254edb00e5561891aa6cd9b6471b6499013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
