@@ -1,0 +1,55 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+edition = "2023";
+
+option go_package = "go.chromium.org/infra/experimental/diamond/schema/v1;schema";
+
+package go.chromium.org.infra.experimental.diamond.schema.v1;
+
+import "go.chromium.org/infra/experimental/protoradix/tree.proto";
+
+import "go.chromium.org/infra/experimental/diamond/schema/v1/extensions.proto";
+
+
+// Filter represents a standard way to explicitly indicate that we want/do not
+// want some sub-results within a Check.
+//
+// When trying to make a determiniation if some sub-result is included or
+// excluded:
+//
+//   1) Find all Values which apply to this sub-result. Walk from the root of
+//      the tree down to the highest branch which still includes the sub-result.
+//   2) Walk back up this stack (from leaf to root), finding the first Value
+//      that matches. A Value matches the sub-result if it has a matching regex
+//      (an empty regex always matches). Accept the `action` of the first
+//      matching Value.
+//
+// When merging two filters, conflicting Values (i.e. Values at the same key)
+// will always take the latter Value in whole.
+message Filter {
+  message Value {
+    enum Action {
+      None = 0;
+      Include = 1;
+      Exclude = 2;
+    }
+    Action action = 1;
+
+    // If set, this action applies to all sub-results under this path in the
+    // tree.
+    string regex = 2;
+  }
+  protoradix.EncodedTree filter = 3 [(cci).check.immutable = READY];
+}

@@ -1,0 +1,175 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+edition = "2023";
+
+package go.chromium.org.infra.experimental.diamond.service.checks.v1;
+option go_package = "go.chromium.org/infra/experimental/diamond/service/checks/v1;checks";
+
+import "google/protobuf/duration.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/field_mask.proto";
+
+import "go.chromium.org/infra/experimental/diamond/schema/v1/checks.proto";
+import "go.chromium.org/infra/experimental/diamond/schema/v1/filter.proto";
+
+service ChecksService {
+  // TODO - assume all write operations have client-provided idempotency keys.
+
+  rpc Query(QueryRequest) returns (ChecksQueryResponse);
+
+  rpc Create(CreateRequest) returns (CreateResponse);
+
+  rpc Update(UpdateRequest) returns (google.protobuf.Empty);
+
+  rpc Transact(TransactRequest) returns (TransactResponse);
+  rpc Commit(CommitRequest) returns (google.protobuf.Empty);
+}
+
+message QueryRequest {
+  message Query {
+    // expression is a CEL expression over a Check.
+    string expression = 1;
+
+    // a mask over which parts of the matching Checks you want to see.
+    google.protobuf.FieldMask mask = 2;
+
+    // up is a query which starts from each check matching `expression` and
+    // going up through the graph (i.e. following dependencies backwards).
+    repeated Query up = 3;
+
+    // down is a query which starts from each check matching `expression` and
+    // going down through the graph (i.e. other checks which depend on the
+    // matched one).
+    repeated Query down = 4;
+
+    // If true, the response will include a Filter of result names which are
+    // indicated as blockers for Dependencies on this Check.
+    bool include_blocking_results = 5;
+  }
+
+  // Token provided by the orchestrator to the stage, signed by the
+  // orchestrator.
+  //
+  // Required - indicates which stage it is that is performing this operation.
+  string stage_token = 1;
+
+  string transaction_id = 2;
+
+  // Queries is a sequence of one or more queries to match Checks.
+  //
+  // No matter how many times a given Check is matched in the given queries, it
+  // will only appear in the response once.
+  //
+  // If multiple queries match the same Check, and both queries specify
+  // a FieldMask, the returned Check will have the fields indicated by the union
+  // of the masks.
+  repeated Query queries = 3;
+}
+
+message ChecksQueryResponse {
+  message AugmentedCheck  {
+    schema.v1.Check check = 1;
+
+    // If include_blocking_results was indicated for this Check, this filter
+    // will have an Include for each result which some downstream Dependency is
+    // looking for.
+    schema.v1.Filter blocking_results = 2;
+  }
+
+  repeated AugmentedCheck checks = 1;
+}
+
+message CreateRequest {
+  // Token provided by the orchestrator to the stage, signed by the
+  // orchestrator.
+  //
+  // Required - indicates which stage it is that is performing this operation.
+  string stage_token = 1;
+
+  string transaction_id = 2;
+
+  // Checks here must all be non-existant in the graph.
+  //
+  // The `id` field of each check will be calculated by the server and should be
+  // unset here.
+  repeated schema.v1.Check checks = 3;
+}
+
+message CreateResponse {
+  // The computed ids of all the checks added.
+  repeated string checks = 1;
+}
+
+
+// Updates can fail on conflicts if the last-observed-version of the check is
+// too old.
+message UpdateRequest {
+  // Token provided by the orchestrator to the stage, signed by the
+  // orchestrator.
+  //
+  // Required - indicates which stage it is that is performing this operation.
+  string stage_token = 1;
+
+  string transaction_id = 2;
+
+  message Update {
+    // The check must have the `id` field set, and this Check must already be in
+    // the graph.
+    //
+    // Additionally, the Stage performing this Update operation must have
+    // already observed this Check via Add or Query before it can Update it.
+    schema.v1.Check check = 1;
+
+    // update_mask is a mask over `check` of which fields to SET.
+    google.protobuf.FieldMask set_mask = 2;
+
+    // update_mask is a mask over `check` of which fields to MERGE.
+    google.protobuf.FieldMask merge_mask = 3;
+  }
+
+  // Checks here must all be non-existant in the graph.
+  //
+  // The `id` field of each check will be calculated by the server and should be
+  // unset here.
+  repeated Update updates = 3;
+}
+
+message TransactRequest {
+  // Token provided by the orchestrator to the stage, signed by the
+  // orchestrator.
+  //
+  // Required - indicates which stage it is that is performing this operation.
+  string stage_token = 1;
+
+  // Lifetime indicates how long this transaction can be valid for.
+  //
+  // Defaults to 30s.
+  // Maximum of 2m.
+  google.protobuf.Duration lifetime = 2;
+}
+
+message TransactResponse {
+  string transaction_id = 1;
+}
+
+message CommitRequest {
+  // Token provided by the orchestrator to the stage, signed by the
+  // orchestrator.
+  //
+  // Required - indicates which stage it is that is performing this operation.
+  string stage_token = 1;
+
+  string transaction_id = 2;
+}

@@ -1,0 +1,180 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+edition = "2023";
+
+package go.chromium.org.infra.experimental.diamond.schema.v1;
+option go_package = "go.chromium.org/infra/experimental/diamond/schema/v1;schema";
+
+import "google/protobuf/timestamp.proto";
+
+import "go.chromium.org/infra/experimental/diamond/schema/v1/check_state.proto";
+import "go.chromium.org/infra/experimental/diamond/schema/v1/dependencies.proto";
+import "go.chromium.org/infra/experimental/diamond/schema/v1/extensions.proto";
+import "go.chromium.org/infra/experimental/diamond/schema/v1/result.proto";
+
+import "go.chromium.org/infra/experimental/diamond/schema/v1/checks/amalgamated.proto";
+import "go.chromium.org/infra/experimental/diamond/schema/v1/checks/build.proto";
+import "go.chromium.org/infra/experimental/diamond/schema/v1/checks/source.proto";
+import "go.chromium.org/infra/experimental/diamond/schema/v1/checks/test.proto";
+
+
+// Check represents a single input node in the workflow.
+//
+// A Check represents:
+//   * A target that we want to produce a result for (e.g. Build, Test) at some
+//   level of granularity appropriate for the workflow (e.g. a whole test
+//   binary). This is specified by an immutable set of data 'identifying' this
+//   target (the full content of which is up to the workflow via annotated
+//   fields in the extended check).
+//   * Temporarially mutable options for how this target should be done. The
+//   duration of this mutability is up to the workflow.
+//   * (for some checks like Build and Test) Results from stages generating
+//   outputs for this Check.
+message Check {
+  uint64 version = 1;
+
+  // The ID of this Check in the workflow.
+  //
+  // The ID of a Check is calculated as a deterministic hash over all fields in
+  // the Check (including extensions) which are marked as:
+  //
+  //   (cci).check.immutable = PLANNING
+  //
+  // The Orchestrator will reject the double-insertion of Checks with the same
+  // ID. If workflows need 'multiple Checks which are the same' they need to
+  // distinguish these somehow (perhaps by the addition of some field to
+  // distinguish them arbitrarially (e.g. a numeric "nth_copy" field)).
+  // Hopefully workflows which require 'duplicate' checks can provide semantic
+  // justification on this deduplication field directly.
+  //
+  // The Orchestrator and other systems interacting with it will similarly be
+  // able to extract from a Check the sparse 'identity' message (by preparing
+  // a Check message where only the PLANNING-immutable fields are present).
+  string id = 2 [(cci).check.immutable = PLANNING];
+
+  // All deps must be satisfied before this check is unblocked.
+  //
+  // The deps may not point to STAGE nodes.
+  DependencyGroup deps = 3 [(cci).check.immutable = READY];
+
+  // State is the current state of this check.
+  CheckState state = 4 [(cci).check.immutable = FINAL];
+
+  // TODO: Have a reciprocal field for Stage.check.targets?
+
+  // If true, indicates that the workflow will permit multiple 'comprehensive'
+  // resolutions of this Check.
+  //
+  // By default, the first Stage to emit a comprehensive Result for a Check will
+  // be the only one permitted to add a comprehensive Result for it, unless that
+  // Stage modifies Result.comprehensive to false (e.g. in the event that it
+  // encountered an error).
+  //
+  // See also Stage.check.claim.
+  bool allow_multiple_comprehensive = 5 [(cci).check.immutable = PLANNING];
+
+  // All Results appended to this check.
+  //
+  // Results are always associated with a single Stage.
+  //
+  // When a Stage processes this Check, it SHOULD take into account all
+  // `results` previous appended to this Check (e.g. looking at previous results
+  // which Excluded sub-results).
+  repeated Result results = 6 [(cci).check.immutable = FINAL];
+
+  // The kind must be filled in when the Check is created, and is immutable
+  // after that point.
+  oneof kind {
+    option (cci_oneof).check.immutable = PLANNING;
+
+    // Source indicates the impetus for some workflow in the form of a commit in
+    // an SCM.
+    checks.Source source = 7;
+
+    // Build is the transformation of Source(s) to artifacts (typically
+    // binaries, but processing sources to output some analysis metrics
+    // like compile translation unit sizes could qualify as well).
+    //
+    // At the orchestration level we want to model the outer container of 'all
+    // targets which could be built from the sources', rather than each
+    // individual compile target. However, see checks.Build for ways to
+    // select/skip certain build targets.
+    checks.Build build = 8;
+
+    // Test is the execution of Build artifacts (e.g. binaries, plus supporting
+    // test data) in a specific environment (e.g. on some device type) to see if
+    // the binaries complete successfully.
+    //
+    // Typically a Test check will encompass many different individual test
+    // cases - At the orchestration level we want to model the outer container
+    // of tests, rather than individual test cases. However, see checks.Test for
+    // ways to select/skip test cases.
+    checks.Test test = 9;
+
+    // Amalgamated is a special type of Check where the results are
+    // automatically derived from the results in this Check's `deps`.
+    //
+    // This is intended to be used like:
+    //
+    //   Check(id=UNDERSPECIFIED, Amalgamated) ->
+    //     Check(id=SPECIFIC-A, Test)
+    //     Check(id=SPECIFIC-B, Test)
+    //
+    // So that bits of the workflow can block on the UNDERSPECIFIED check (in
+    // whole or part), even if later a fully-specified check (or checks) will be
+    // generated to actually do this implied work.
+    //
+    // An Amalgamated check will merge all the Results from all its dependencies
+    // as they are updated, so that a conditional dependency on an Amalgamated
+    // check can transparently turn into a conditional dependency on any of the
+    // real checks.
+    checks.Amalgamated amalgamated = 10;
+
+    // DISCUSSION: Should we have some high level divergence between test types?
+    // Maybe "HostTest", "DeviceTest"? Or is that too perscriptive... how would
+    // multi-device tests be represented? Is some host implied by a DeviceTest?
+    // etc.
+
+    // DISCUSSION: Is Analysis a type of Test? Or a type of Build? Or it's own
+    // Check type?
+    //
+    // How should code coverage be modeled? As part of a Test? Or as a separate
+    // Check? Frequently (e.g. in go) it is collected as a side-effect of
+    // executing tests... and this also actually affects the build phase as well
+    // (assuming the build is separate from the test), not something we can just
+    // turn on later.
+    //
+    // checks.Analysis analysis = ?;
+  }
+}
+
+message CheckEdit {
+  // StageID indicates which Stage made this edit.
+  string stage_id = 1;
+
+  // BaseVersion indicates what base version of the Check the Stage last
+  // observed when emitting this edit.
+  uint64 base_version = 2;
+
+  // The sparsely populated Check message with the edit content.
+  //
+  // TODO: How to represent "append to field" vs "replace repeated field"? Maybe
+  // editing repeated fields is replacement and can only be done with an actual
+  // transaction?
+  Check edit = 3;
+
+  // When was this edit made?
+  google.protobuf.Timestamp ts = 4;
+}
