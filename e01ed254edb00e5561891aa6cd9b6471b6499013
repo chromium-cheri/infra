@@ -16,6 +16,24 @@
       "message": "Our LUCI builders that test the golang.org/x/text module have started to fail, and it looks like this change is relevant.\n\nIf you look at the output of any of the failed builds at https://ci.chromium.org/p/golang/g/x-text-gotip-by-go/console, for example, https://ci.chromium.org/b/8719286533555065217, its [test golang.org/x/text module output](https://logs.chromium.org/logs/golang/buildbucket/cr-buildbucket/8719286533555065217/+/u/step/18/log/2#L87_0) contains:\n\n```\nTest result for \":golang.org/x/text/message#TestSprintf/%x/��\\\\x0f�\" is invalid: test_id_structured: case_name: unicode replacement character (U+FFFD) at byte index 15\nprpc: responding with InvalidArgument error (HTTP 400): test_results[19513]: test_id_structured: case_name: unicode replacement character (U+FFFD) at byte index 15\nRPC failed permanently: rpc error: code \u003d InvalidArgument desc \u003d test_results[19513]: test_id_structured: case_name: unicode replacement character (U+FFFD) at byte index 15 {\"host\":\"localhost:38423\", \"method\":\"ReportTestResults\", \"service\":\"luci.resultsink.v1.Sink\"}\nresult_adapter: rpc error: code \u003d InvalidArgument desc \u003d test_results[19513]: test_id_structured: case_name: unicode replacement character (U+FFFD) at byte index 15\nrdb-stream: test process exited with error: exit status 123\n```\n\nThe [golang.org/x/text](https://golang.org/x/text) contains packages that work with text and Unicode, and so it tends to have tests and test names that deal with various Unicode edge cases.",
       "revId": "e01ed254edb00e5561891aa6cd9b6471b6499013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41454fa9_493567d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-03-28T18:21:40Z",
+      "side": 1,
+      "message": "I filed [go.dev/issue/73086](https://go.dev/issue/73086) to track the breakage on the x/text side.\n\nAs a workaround, we can change the x/text tests to stop including the Unicode replacement character in subtest names (e.g., [go.dev/cl/661495](https://go.dev/cl/661495)). However, it\u0027s not yet clear to me whether the character should be producing this error, given this used to work for many years and U+FFFD is a printable (albeit unusual) rune: https://go.dev/play/p/unQcgsua0J3.\n\n(If it shouldn\u0027t work or should be escaped, perhaps it\u0027d be better to consider doing that at the \u0027go test\u0027 level.)",
+      "parentUuid": "a95ebc01_62c49a00",
+      "revId": "e01ed254edb00e5561891aa6cd9b6471b6499013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
