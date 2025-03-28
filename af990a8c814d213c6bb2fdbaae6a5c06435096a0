@@ -122,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "141df762_51b6283a",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2025-03-28T19:06:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83f88717_68e9f332",
+      "range": {
+        "startLine": 152,
+        "startChar": 29,
+        "endLine": 152,
+        "endChar": 40
+      },
+      "revId": "af990a8c814d213c6bb2fdbaae6a5c06435096a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7380df61_6eecac28",
@@ -163,6 +187,24 @@
           ]
         }
       ],
+      "revId": "af990a8c814d213c6bb2fdbaae6a5c06435096a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e0612d_8a4ce8f1",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2025-03-28T19:06:51Z",
+      "side": 1,
+      "message": "1. Yes, we should. However exception_occurrences was reported from multiple sources, that we need to add that logic from everywhere.\n2. Sorry, not sure you do you mean. Bubble up the error from result_adapter? To where?",
+      "parentUuid": "7380df61_6eecac28",
       "revId": "af990a8c814d213c6bb2fdbaae6a5c06435096a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
