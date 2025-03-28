@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea23e2a5_0a1de9bc",
+        "filename": "go/src/infra/build/runmc/disk.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-28T02:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e31767b_db6a5b1f",
+      "range": {
+        "startLine": 29,
+        "startChar": 41,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "bfedb87c8a6baa11575f9d70c3d6d48461424e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33ec23f2_1383765e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-27T09:47:44Z",
       "side": 1,
       "message": "standard-pd has a different throughput limits between read and write?\nhttps://cloud.google.com/compute/docs/disks/performance#throughput_limits_zonal_pd",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 79
+      },
+      "revId": "bfedb87c8a6baa11575f9d70c3d6d48461424e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa2955e_378305ef",
+        "filename": "go/src/infra/build/runmc/disk.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-03-28T02:02:26Z",
+      "side": 1,
+      "message": "it\u0027s limit per instance, but I think we don\u0027t use so big disk to reach the limit?",
+      "parentUuid": "33ec23f2_1383765e",
       "range": {
         "startLine": 69,
         "startChar": 0,
