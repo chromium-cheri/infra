@@ -73,6 +73,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0476397c_24ef5440",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/export_csv.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-03-28T07:56:29Z",
+      "side": 1,
+      "message": "Got it. Done!",
+      "parentUuid": "0ea6d6a9_ebca532c",
+      "revId": "953dbaa1c15cbb2bc4b2d095df2e759e23994af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ac23a2b9_a6d92e3b",
         "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query_test.go",
         "patchSetId": 3
