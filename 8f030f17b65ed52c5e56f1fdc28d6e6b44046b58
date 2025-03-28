@@ -16,6 +16,139 @@
       "message": "Since this chane depends on the other CL which creates Nlyte Asset kind, we should wait till that gets submitted. Other option would be to make this a dependent CL",
       "revId": "8f030f17b65ed52c5e56f1fdc28d6e6b44046b58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa3f981_2bb313a1",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/bigquery/setup_bigquery.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-03-28T20:52:59Z",
+      "side": 1,
+      "message": "should be ufs.nlyte_assets",
+      "range": {
+        "startLine": 959,
+        "startChar": 25,
+        "endLine": 959,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bd3070b6_4090dce4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/bigquery/setup_bigquery.sh",
+              "range": {
+                "startLine": 919,
+                "startChar": 0,
+                "endLine": 920,
+                "endChar": 0
+              },
+              "replacement": "  echo \"  bq rm ${APPID}:ufs.nlyte_assets\"\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/bigquery/setup_bigquery.sh",
+              "range": {
+                "startLine": 959,
+                "startChar": 0,
+                "endLine": 960,
+                "endChar": 0
+              },
+              "replacement": "  echo \"  bq rm ${APPID}:ufs.nlyte_assets_hourly\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f030f17b65ed52c5e56f1fdc28d6e6b44046b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "241d36d2_c0d3f45f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/bigquery/setup_bigquery.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-03-28T20:52:59Z",
+      "side": 1,
+      "message": "should be ufs.nlyte_assets_hourly",
+      "range": {
+        "startLine": 979,
+        "startChar": 25,
+        "endLine": 979,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9b86bd0e_805c27f0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/bigquery/setup_bigquery.sh",
+              "range": {
+                "startLine": 919,
+                "startChar": 0,
+                "endLine": 920,
+                "endChar": 0
+              },
+              "replacement": "  echo \"  bq rm ${APPID}:ufs.nlyte_assets_hourly\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f030f17b65ed52c5e56f1fdc28d6e6b44046b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f119e6d6_18445fdd",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/nlyte_asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-03-28T20:52:59Z",
+      "side": 1,
+      "message": "Should be NlyteAssetEntity",
+      "range": {
+        "startLine": 178,
+        "startChar": 39,
+        "endLine": 178,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "69fc2204_0f8bc18b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/model/registration/nlyte_asset.go",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "\terr \u003d datastore.Run(ctx, q, func(ent *NlyteAssetEntity, cb datastore.CursorCB) error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f030f17b65ed52c5e56f1fdc28d6e6b44046b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
