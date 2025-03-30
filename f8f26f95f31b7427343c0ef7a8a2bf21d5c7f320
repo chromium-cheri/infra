@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57020870_c38978c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-30T23:55:33Z",
+      "side": 1,
+      "message": "This was my first time running PARIS and making a change to it, so I\u0027d love a careful review to make sure what I\u0027m doing looks correct. \n\nFYI, I tried to run this locally but ran into some errors: https://paste.googleplex.com/6276407070818304",
+      "revId": "f8f26f95f31b7427343c0ef7a8a2bf21d5c7f320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af3a5092_0abebacf",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-03-30T23:55:33Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure if this should be a top level CriticalAction or if it should be nested under another existing action. Would defiitely love any guidance.",
+      "fixSuggestions": [
+        {
+          "fixId": "9bd3e1c9_e069fb34",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Reboot if bluetooth is bad\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f8f26f95f31b7427343c0ef7a8a2bf21d5c7f320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
