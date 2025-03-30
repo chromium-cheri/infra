@@ -207,6 +207,24 @@
       "parentUuid": "7380df61_6eecac28",
       "revId": "af990a8c814d213c6bb2fdbaae6a5c06435096a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47e45ff_97c68306",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-30T23:34:23Z",
+      "side": 1,
+      "message": "1. Agreed.\n2. result_adapter is called from the recipe/swarming task, so we could bubble up the error to there (e.g. by returning non-zero return code).",
+      "parentUuid": "a5e0612d_8a4ce8f1",
+      "revId": "af990a8c814d213c6bb2fdbaae6a5c06435096a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
