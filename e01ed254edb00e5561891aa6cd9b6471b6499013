@@ -34,6 +34,24 @@
       "parentUuid": "a95ebc01_62c49a00",
       "revId": "e01ed254edb00e5561891aa6cd9b6471b6499013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3053df96_d44bc949",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-30T23:14:52Z",
+      "side": 1,
+      "message": "Ah yes, I made the validation on test_id_structured stricter than test_id as U+FFFD (error rune) also gets inserted when a Unicode decoder encounters invalid unicode and it seemed better that Test IDs not come from invalid byte sequences or appear to come from such sequences.\n\nWhen I backtested the validation, I remember finding these go test texts (I think they were the only ones in violation of this rule), but that was some weeks ago and I forgot about it.\n\nDo you have a preferred solution here? We can do escaping in ResultSink or upstream, or both.",
+      "parentUuid": "41454fa9_493567d5",
+      "revId": "e01ed254edb00e5561891aa6cd9b6471b6499013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
