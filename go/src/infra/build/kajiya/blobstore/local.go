@@ -25,21 +25,26 @@ type ContentAddressableStorage struct {
 
 	// Synchronization mechanism to prevent concurrent puts of the same blob.
 	putSyncer singleflight.Group
+
+	// Caches for REAPI objects.
+	// actionCache    *lru.Cache[digest.Digest, *repb.Action]
+	// commandCache   *lru.Cache[digest.Digest, *repb.Command]
+	// directoryCache *lru.Cache[digest.Digest, *repb.Directory]
 }
 
 // New creates a new local CAS. The data directory is created if it does not exist.
-func New(dataDir string) (*ContentAddressableStorage, error) {
+func New(dataDir string) (cas *ContentAddressableStorage, err error) {
 	if dataDir == "" {
 		return nil, fmt.Errorf("data directory must be specified")
 	}
 
-	if err := os.MkdirAll(dataDir, 0755); err != nil {
+	if err = os.MkdirAll(dataDir, 0755); err != nil {
 		return nil, err
 	}
 
 	// Create subdirectories {00, 01, ..., ff} for sharding by hash prefix.
 	for i := range 256 {
-		err := os.Mkdir(filepath.Join(dataDir, fmt.Sprintf("%02x", i)), 0755)
+		err = os.Mkdir(filepath.Join(dataDir, fmt.Sprintf("%02x", i)), 0755)
 		if err != nil {
 			if errors.Is(err, fs.ErrExist) {
 				continue
@@ -48,9 +53,21 @@ func New(dataDir string) (*ContentAddressableStorage, error) {
 		}
 	}
 
-	cas := &ContentAddressableStorage{
+	cas = &ContentAddressableStorage{
 		dataDir: dataDir,
 	}
+	// cas.actionCache, err = lru.New[digest.Digest, *repb.Action](1000)
+	// if err != nil {
+	// 	return nil, err
+	// }
+	// cas.commandCache, err = lru.New[digest.Digest, *repb.Command](1000)
+	// if err != nil {
+	// 	return nil, err
+	// }
+	// cas.directoryCache, err = lru.New[digest.Digest, *repb.Directory](1000)
+	// if err != nil {
+	// 	return nil, err
+	// }
 
 	// Ensure that we have the "empty blob" present in the CAS.
 	// Clients will usually not upload it, but just assume that it's always available.
