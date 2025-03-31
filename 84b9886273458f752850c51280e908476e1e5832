@@ -118,6 +118,30 @@
       },
       "revId": "84b9886273458f752850c51280e908476e1e5832",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e74702_4a575833",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/full_os_image_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-03-31T18:56:01Z",
+      "side": 1,
+      "message": "I think I\u0027m agree with Jae that the term `PRE_PROVISION_USB_BOOT_FAILURE` in here, given that a USB boot failure can be result of many factors(e.g. DUT firmware) and not just BROKEN_USB.\n\nThe workflow we have agreed upon still apply, when you have `PRE_PROVISION_USB_BOOT_FAILURE`, set the `servo_usb_state` to `HARDWARE_UNKNOWN` so we can prevent from more test been scheduled against the DUT until auto-repair validate and update the state.",
+      "parentUuid": "46f86318_c1b62b6c",
+      "range": {
+        "startLine": 102,
+        "startChar": 92,
+        "endLine": 102,
+        "endChar": 102
+      },
+      "revId": "84b9886273458f752850c51280e908476e1e5832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
