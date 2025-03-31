@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce8a9553_78d4f2a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-03-31T10:14:39Z",
+      "side": 1,
+      "message": "Hi Hidenori and Garry,\n\nThis CL tries to use the command `media_v4l2_test --list_usbcam` to find out the USB camera device file (like `/dev/video32`) in order to correctly capture frames correctly to prevent error in the audit plan. For more details check b/407462591#comment2\n\nBest,\nEugene.",
+      "revId": "9d476c5bc84bc8437d2e35695cd20b2bf61add92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
