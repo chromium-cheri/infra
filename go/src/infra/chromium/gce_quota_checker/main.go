@@ -47,7 +47,9 @@ Hints:
 - zone == "us-east1-d"
 - family == "n1", "n2", "e2", etc
 
-NOTE: need to run 'gcloud auth application-default login' locally first.
+NOTE: need to run 'gcloud auth application-default login' locally first. Also,
+authenticating on cloudtop (GCE) may be difficult. Should still work on non-GCE
+platforms (eg gMac).
 `
 
 type quotaVals struct {
@@ -235,6 +237,13 @@ func getRegionQuotas(ctx context.Context, project string) (map[string]*regionQuo
 				quotas.remoteSSDQuota = quotaVals{max: int64(*quota.Limit), desc: "Remote SSDs in " + region}
 			default:
 				if strings.HasSuffix(*quota.Metric, "_CPUS") {
+					// In late 2024 / early 2025, GCE started reporting quotas for *every* CPU family.
+					// Most of these quotas have "0" usage despite CPUs of the family being deployed.
+					// In such a case, we assume those CPUs are deducted from the generic CPU quota.
+					if *quota.Usage == 0 {
+						log.Println("Ignoring quota for ", *quota.Metric, "since it has a val of 0.")
+						continue
+					}
 					cpuFamily := strings.ToLower(strings.TrimSuffix(*quota.Metric, "_CPUS"))
 					quotas.cpusPerFamilyQuota[cpuFamily] = &quotaVals{max: int64(*quota.Limit), desc: cpuFamily + " CPUs in " + region}
 				}
