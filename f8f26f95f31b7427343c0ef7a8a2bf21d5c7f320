@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8fe7814_4220c39a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-03-31T20:16:35Z",
+      "side": 1,
+      "message": "Thanks for make contribution in auto-repair! It looks good, I just put some comments that may help to simplify it a bit to make it more align with common auto-repair workflow.",
+      "revId": "f8f26f95f31b7427343c0ef7a8a2bf21d5c7f320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "af3a5092_0abebacf",
@@ -55,6 +72,197 @@
                 "endChar": 0
               },
               "replacement": "\t\t\t\t\"Reboot if bluetooth is bad\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f8f26f95f31b7427343c0ef7a8a2bf21d5c7f320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc9e094_504c7675",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-03-31T20:16:35Z",
+      "side": 1,
+      "message": "I\u0027d put it into \"Chrome OS checks\" as a dependency given this is classic CrOS specific, order wise I\u0027d put it around actions doing similar OS level CLI check, e.g. after `FPMCU is working`.",
+      "parentUuid": "af3a5092_0abebacf",
+      "revId": "f8f26f95f31b7427343c0ef7a8a2bf21d5c7f320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1251970c_459c626e",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-03-31T20:16:35Z",
+      "side": 1,
+      "message": "* Consider name it more specific to something like `Check btclient adapter output`, reason is \"bluetooth is working\" is too broad concept and may lead confusion with our other actions like `Audit bluetooth`.\n* I\u0027d add `Is ChromeOS based?` in `Conditions` here since the command applies to classic OS only.\n* Add `Device is SSHable` in it\u0027s `Dependencies` given we depends ssh access to run the command.",
+      "fixSuggestions": [
+        {
+          "fixId": "9ebcfa8f_1a6a46b5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 499,
+                "startChar": 0,
+                "endLine": 500,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tConditions: []string{\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 503,
+                "startChar": 0,
+                "endLine": 503,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t},\n\t\t\tDependencies: []string{\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 1654,
+                "startChar": 0,
+                "endLine": 1654,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tConditions: []string{\n\t\t\t\t\"Is ChromeOS based?\",\n\t\t\t},\n\t\t\tDependencies: []string{\n\t\t\t\t\"Device is SSHable\",\n\t\t\t},\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 2798,
+                "startChar": 0,
+                "endLine": 2799,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// No recovery actions as that is a helper action.\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 2809,
+                "startChar": 0,
+                "endLine": 2810,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// No recovery actions as that is a helper action.\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 2820,
+                "startChar": 0,
+                "endLine": 2821,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// No recovery actions as that is a helper action.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f8f26f95f31b7427343c0ef7a8a2bf21d5c7f320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874954d8_1b0744c1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-03-31T20:16:35Z",
+      "side": 1,
+      "message": "Can remove this since we want this metrics to be collect to see how this action work in fleet.",
+      "revId": "f8f26f95f31b7427343c0ef7a8a2bf21d5c7f320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd62c7d_5db8e7ee",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-03-31T20:16:35Z",
+      "side": 1,
+      "message": "Your current way to organize it will work, though I think it can be more clear to make above `Bluetooth is working` as a critical action add to main tree, while `Repair by Reboot` is a `RecoveryActions` of it, so you don\u0027t need additional action of `Bluetooth is not working` and `Reboot if bluetooth is bad`.\n\n```\nCurrent workflow:\nI want to reboot if X doesn\u0027t work --\u003e check X doesn\u0027t work --\u003e if X doesn\u0027t work -\u003e reboot.\n\nProposed workflow:\nI want X work --\u003e check X works --\u003e if X doesn\u0027t work --\u003e reboot(and potentially more things).\n```\n\n\nAn example(the commend in below code is only explain reasons in context of this review session, not necessary to put it in code):\n```\n\"Bluetooth is working\": {\n    Docs: []string{\n        \"Docs string goes here....\"\n    },\n    Conditions: []string{\n        // So it skips if the DUT is not in classic OS.\n        \"Is ChromeOS based?\",\n        // So it skips if the DUT doesn\u0027t have any bluetooth peer peripherals.\n        \"Has Bluetooth peers\",\n    },\n    Dependencies: []string{\n        \"Device is SSHable\",\n    },\n    ExecExtraArgs: []string{\n        \"args goes here...\",\n    },\n    // Give it a bit more time just in case it stuck and causes flakiness.\n    ExecTimeout: \u0026durationpb.Duration{\n        Seconds: 30,\n    },\n    ExecName: \"cros_run_command\",\n    RunControl:    RunControl_ALWAYS_RUN,\n    RecoveryActions: []string{\n        \"Repair by Reboot\",\n        // In case normal reboot doesn\u0027t work, do a bigger hammer.\n        \"Cold reset by servo and wait for ping\",\n    },\n    // This means we forgive if this check still fail after all recovery actions been attempts so this action alone won\u0027t result a DUT into repair_failed state, the reason to use it here is we don\u0027t know the recover action effect yet so be conservative at first, and we can remove it after analysis metrics later.\n    AllowFailAfterRecovery: true,\n}\n```",
+      "range": {
+        "startLine": 1663,
+        "startChar": 0,
+        "endLine": 1683,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f8e13fa_6b093bc5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 1662,
+                "startChar": 0,
+                "endLine": 1662,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tRecoveryActions: []string{\n\t\t\t\t\"Repair by Reboot\",\n\t\t\t},\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 1670,
+                "startChar": 0,
+                "endLine": 1684,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 2125,
+                "startChar": 0,
+                "endLine": 2126,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Set default boot as internal storage\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 2749,
+                "startChar": 0,
+                "endLine": 2749,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Set default boot as internal storage\": {\n\t\t\tDocs: []string{\n\t\t\t\t\"This action sets the GBB flags to boot from internal storage.\",\n\t\t\t},\n\t\t\tDependencies: []string{\n\t\t\t\t\"Disable software-controlled write-protect for \u0027internal\u0027\",\n\t\t\t\t\"Disable software-controlled write-protect for \u0027ec\u0027\",\n\t\t\t},\n\t\t\tExecName: \"cros_set_gbb_flags\",\n\t\t\tExecExtraArgs: []string{\n\t\t\t\tfmt.Sprintf(\"gbb_flags:0x%x\", gbb.DefaultFlags | gbb.BootFromDisk),\n\t\t\t},\n\t\t\tExecTimeout:            \u0026durationpb.Duration{Seconds: 180},\n\t\t\tRunControl:             RunControl_ALWAYS_RUN,\n\t\t\tAllowFailAfterRecovery: true,\n\t\t},\n"
             }
           ]
         }
