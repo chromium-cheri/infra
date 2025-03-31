@@ -12,6 +12,10 @@ create {
       # the tag list to released versions, so the builder does not get stuck on
       # a prereleased one.
       tag_filter_re: "v[0-9.]*$"
+      version_restriction {
+        op: LT
+        val: "4.0"
+      }
     }
     patch_dir: "patches"
     cpe_base_address: "cpe:/a:cmake_project:cmake"
@@ -37,6 +41,10 @@ create {
     tool: "build_support/ninja-1_11_1"
     dep: "static_libs/openssl"
   }
+  pkg_name_override: "cmake"
 }
 
-upload { pkg_prefix: "tools" }
+upload {
+  pkg_prefix: "tools"
+  pkg_name_override: "cmake"
+}
