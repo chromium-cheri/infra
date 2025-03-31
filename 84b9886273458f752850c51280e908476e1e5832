@@ -22,6 +22,30 @@
       },
       "revId": "84b9886273458f752850c51280e908476e1e5832",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4825f63e_2d907100",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/full_os_image_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-03-31T17:21:57Z",
+      "side": 1,
+      "message": "The plan basically here is to start marking the duts as having bad USBs when we encounter this issue in provisioning. From here we\u0027ll avoid scheduling tasks on DUTs that don\u0027t have a working USB. \n\nI agree that long term bad USB detection shouldn\u0027t be in provisioning but this is the plan we\u0027ve agreed to with the repair folks to start recognizing patterns.",
+      "parentUuid": "f4947ac3_8698b049",
+      "range": {
+        "startLine": 102,
+        "startChar": 92,
+        "endLine": 102,
+        "endChar": 102
+      },
+      "revId": "84b9886273458f752850c51280e908476e1e5832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
