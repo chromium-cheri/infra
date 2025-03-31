@@ -142,6 +142,30 @@
       },
       "revId": "84b9886273458f752850c51280e908476e1e5832",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "793d1f14_0170fe21",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/full_os_image_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-03-31T19:13:13Z",
+      "side": 1,
+      "message": "Ack, I\u0027ll update the proto to reflect this new value. I\u0027ll mark this CL as WIP while i wait for that to merge and propagate to infra/infra",
+      "parentUuid": "e4e74702_4a575833",
+      "range": {
+        "startLine": 102,
+        "startChar": 92,
+        "endLine": 102,
+        "endChar": 102
+      },
+      "revId": "84b9886273458f752850c51280e908476e1e5832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
