@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c6e107_e86672f9",
+        "filename": "crdx/chopsui-npm/elements/chops-signin-aware/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1561572
+      },
+      "writtenOn": "2025-03-31T23:29:30Z",
+      "side": 1,
+      "message": "Is this ok to do declare prior to publishing `0.3.7` of `chops-signin`? Ditto for a couple other files",
+      "range": {
+        "startLine": 14,
+        "startChar": 35,
+        "endLine": 14,
+        "endChar": 36
+      },
+      "revId": "e1fc9b5bffd82115d9b9a901f98d81eacfc3a612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
