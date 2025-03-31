@@ -22,6 +22,30 @@
       },
       "revId": "b7d90d4063803a4efaf43d65674be847cc3803b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "700cc2a6_754cd89c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-03-31T16:16:22Z",
+      "side": 1,
+      "message": "192.0.2.1 is in `TEST-NET-1`, which is documented here:\n\nhttps://www.rfc-editor.org/rfc/rfc5735\n\nI already have a comment but can add a link to the RFC.",
+      "parentUuid": "e66492ce_19413078",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 68
+      },
+      "revId": "b7d90d4063803a4efaf43d65674be847cc3803b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
