@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6398c3c7_3f7960dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-03-31T04:06:48Z",
+      "side": 1,
+      "message": "This CL itself looks good to me, but you will need to update the ingestion logic in rdb publish first to make the E2E flow works as expected.",
+      "revId": "e7cab95b2cd5ca05fa79b261f0e0d562463ddfde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
