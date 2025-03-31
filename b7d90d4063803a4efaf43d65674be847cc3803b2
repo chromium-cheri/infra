@@ -46,6 +46,30 @@
       },
       "revId": "b7d90d4063803a4efaf43d65674be847cc3803b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6ceecc_dc650657",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-03-31T16:25:00Z",
+      "side": 1,
+      "message": "Thanks for teaching me something new!!",
+      "parentUuid": "700cc2a6_754cd89c",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 68
+      },
+      "revId": "b7d90d4063803a4efaf43d65674be847cc3803b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
