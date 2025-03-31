@@ -16,6 +16,69 @@
       "message": "Looks like I may need to patch out some of the tests...",
       "revId": "f404aa1c353e9a94e012cb76519d1749f83e6438",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11fe3d7_8a63695b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-03-31T22:20:20Z",
+      "side": 1,
+      "message": "maybe cmake3 + cmake instead? it will prefer using latest cmake. wdyt?",
+      "parentUuid": "d5155f0a_839c89c6",
+      "revId": "f404aa1c353e9a94e012cb76519d1749f83e6438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ed94b6_a6e8d5af",
+        "filename": "3pp/cmake/3pp.pb",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-03-31T22:20:20Z",
+      "side": 1,
+      "message": "this should be in the cmake4 I guess?",
+      "fixSuggestions": [
+        {
+          "fixId": "658ee3ce_93fc540a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "3pp/cmake/3pp.pb",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "    pkg_name_override: \"cmake\"\n"
+            },
+            {
+              "path": "3pp/cmake/3pp.pb",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f404aa1c353e9a94e012cb76519d1749f83e6438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
