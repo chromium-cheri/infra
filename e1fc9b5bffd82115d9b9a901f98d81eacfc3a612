@@ -22,6 +22,30 @@
       },
       "revId": "e1fc9b5bffd82115d9b9a901f98d81eacfc3a612",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8792a3b_9357d875",
+        "filename": "crdx/chopsui-npm/elements/chops-signin-aware/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-03-31T23:43:39Z",
+      "side": 1,
+      "message": "yes it\u0027s fine here as lerna is able to build things with local dependencies.",
+      "parentUuid": "60c6e107_e86672f9",
+      "range": {
+        "startLine": 14,
+        "startChar": 35,
+        "endLine": 14,
+        "endChar": 36
+      },
+      "revId": "e1fc9b5bffd82115d9b9a901f98d81eacfc3a612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
