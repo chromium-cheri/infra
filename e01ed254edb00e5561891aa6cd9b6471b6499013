@@ -52,6 +52,24 @@
       "parentUuid": "41454fa9_493567d5",
       "revId": "e01ed254edb00e5561891aa6cd9b6471b6499013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c8ec081_c769a637",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-03-31T04:41:41Z",
+      "side": 1,
+      "message": "Added CL to add escaping in ResultAdapter (sorry meant to write ResultAdapter, not ResultSink):\nhttps://chromium-review.googlesource.com/c/infra/infra/+/6414930",
+      "parentUuid": "3053df96_d44bc949",
+      "revId": "e01ed254edb00e5561891aa6cd9b6471b6499013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
