@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4947ac3_8698b049",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/full_os_image_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-03-31T17:18:52Z",
+      "side": 1,
+      "message": "This should be along the lines of `PRE_PROVISION_USB_BOOT_FAILURE`.\n\nBad USB detection should be part of repair / later tasks to handle / indicate.\n\nNot provisioning as it doesn\u0027t do the necessary checks to indicate/detect an actual bad USB.",
+      "range": {
+        "startLine": 102,
+        "startChar": 92,
+        "endLine": 102,
+        "endChar": 102
+      },
+      "revId": "84b9886273458f752850c51280e908476e1e5832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
