@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26744b6_8822524d",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1390217
+      },
+      "writtenOn": "2025-04-01T20:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de454253_af005d47",
+      "range": {
+        "startLine": 361,
+        "startChar": 25,
+        "endLine": 361,
+        "endChar": 26
+      },
+      "revId": "5ee0bd399f302ca87b32ffb883ca43f327c627ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adf78d77_f3b5e7a0",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-01T15:16:50Z",
       "side": 1,
       "message": "Will be using the same binary, so this suffix should be removed.",
+      "range": {
+        "startLine": 363,
+        "startChar": 60,
+        "endLine": 363,
+        "endChar": 65
+      },
+      "revId": "5ee0bd399f302ca87b32ffb883ca43f327c627ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d746b6_97683e10",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1390217
+      },
+      "writtenOn": "2025-04-01T20:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adf78d77_f3b5e7a0",
       "range": {
         "startLine": 363,
         "startChar": 60,
