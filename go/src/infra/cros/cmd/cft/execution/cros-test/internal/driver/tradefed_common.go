@@ -126,7 +126,7 @@ func formatTestName(fqTestName string) string {
 	}
 
 	// We do not need to strip any other info as we force the naming schema via test-finder.
-	return testName
+	return fmt.Sprintf("\"%s\"", testName)
 }
 
 func extractMetadataFlag(metadata *api.ExecutionMetadata, flagName string) (string, error) {
