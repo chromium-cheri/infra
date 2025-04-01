@@ -133,6 +133,24 @@
       "parentUuid": "973a140e_1112947e",
       "revId": "f404aa1c353e9a94e012cb76519d1749f83e6438",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e540ab5_2dca995c",
+        "filename": "3pp/cmake/3pp.pb",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-01T06:32:49Z",
+      "side": 1,
+      "message": "Oh I did put the pkg_name_override in both cmake and cmake4, to make it consistent. I could drop from cmake I guess. Need to rename cmake -\u003e cmake3 tho",
+      "parentUuid": "1f706aff_aa71edd0",
+      "revId": "f404aa1c353e9a94e012cb76519d1749f83e6438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
