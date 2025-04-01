@@ -17,6 +17,7 @@ package scheduler
 import (
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/kylelemons/godebug/pretty"
 
 	"go.chromium.org/infra/qscheduler/qslib/protos"
@@ -55,7 +56,7 @@ func TestAccountAdvanceWithNoOverflow(t *testing.T) {
 	before := Balance{}
 	actual := nextBalance(before, config, 2, []int{1, 1, 1})
 
-	if diff := pretty.Compare(actual, expect); diff != "" {
+	if diff := cmp.Diff(expect, actual); diff != "" {
 		t.Errorf("Unexpected diff (-got +want): %s", diff)
 	}
 }
