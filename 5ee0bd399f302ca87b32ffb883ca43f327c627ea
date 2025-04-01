@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de454253_af005d47",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-04-01T15:16:50Z",
+      "side": 1,
+      "message": "Lets set the firestoreName to `foil-test` so that internally the call for foil-test is only changed by the pointing to the partner firestore registry, and not also by name. The field is new and from this CL: https://crrev.com/c/6420306",
+      "range": {
+        "startLine": 361,
+        "startChar": 25,
+        "endLine": 361,
+        "endChar": 26
+      },
+      "revId": "5ee0bd399f302ca87b32ffb883ca43f327c627ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf78d77_f3b5e7a0",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-04-01T15:16:50Z",
+      "side": 1,
+      "message": "Will be using the same binary, so this suffix should be removed.",
+      "range": {
+        "startLine": 363,
+        "startChar": 60,
+        "endLine": 363,
+        "endChar": 65
+      },
+      "revId": "5ee0bd399f302ca87b32ffb883ca43f327c627ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
