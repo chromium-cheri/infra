@@ -98,6 +98,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d791b7_98f48d30",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-01T21:31:22Z",
+      "side": 1,
+      "message": "Done, thank you!",
+      "parentUuid": "3cc9e094_504c7675",
+      "revId": "f8f26f95f31b7427343c0ef7a8a2bf21d5c7f320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1251970c_459c626e",
@@ -183,6 +201,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eecdc9f_37a4d2cf",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-01T21:31:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1251970c_459c626e",
+      "revId": "f8f26f95f31b7427343c0ef7a8a2bf21d5c7f320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "874954d8_1b0744c1",
@@ -196,6 +232,24 @@
       "writtenOn": "2025-03-31T20:16:35Z",
       "side": 1,
       "message": "Can remove this since we want this metrics to be collect to see how this action work in fleet.",
+      "revId": "f8f26f95f31b7427343c0ef7a8a2bf21d5c7f320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95694a4_2db67819",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-01T21:31:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "874954d8_1b0744c1",
       "revId": "f8f26f95f31b7427343c0ef7a8a2bf21d5c7f320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -267,6 +321,30 @@
           ]
         }
       ],
+      "revId": "f8f26f95f31b7427343c0ef7a8a2bf21d5c7f320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed809c3_c909df47",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-01T21:31:22Z",
+      "side": 1,
+      "message": "Thank you! I refactored this based on your advice - let me know your thoughts",
+      "parentUuid": "4dd62c7d_5db8e7ee",
+      "range": {
+        "startLine": 1663,
+        "startChar": 0,
+        "endLine": 1683,
+        "endChar": 4
+      },
       "revId": "f8f26f95f31b7427343c0ef7a8a2bf21d5c7f320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
