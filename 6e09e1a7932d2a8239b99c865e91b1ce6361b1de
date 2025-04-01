@@ -40,6 +40,30 @@
       ],
       "revId": "6e09e1a7932d2a8239b99c865e91b1ce6361b1de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3460d29_21df3c4f",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/data/hwtest_statekeeper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2025-04-01T23:02:22Z",
+      "side": 1,
+      "message": "Have few more cl on same work stream. Will address it if the behavior stays same.",
+      "parentUuid": "514c3da7_de10592f",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 63
+      },
+      "revId": "6e09e1a7932d2a8239b99c865e91b1ce6361b1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
