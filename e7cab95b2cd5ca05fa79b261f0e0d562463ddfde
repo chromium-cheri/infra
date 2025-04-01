@@ -16,6 +16,41 @@
       "message": "This CL itself looks good to me, but you will need to update the ingestion logic in rdb publish first to make the E2E flow works as expected.",
       "revId": "e7cab95b2cd5ca05fa79b261f0e0d562463ddfde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4460c9ba_a71e64da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3681646
+      },
+      "writtenOn": "2025-04-01T06:12:37Z",
+      "side": 1,
+      "message": "Thanks, would\u0027ve missed that. I\u0027ve raised a CL for this now: https://chromium-review.googlesource.com/c/chromiumos/platform/dev-util/+/6418894",
+      "parentUuid": "6398c3c7_3f7960dd",
+      "revId": "e7cab95b2cd5ca05fa79b261f0e0d562463ddfde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40411086_20985662",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3681646
+      },
+      "writtenOn": "2025-04-01T06:12:37Z",
+      "side": 1,
+      "message": "n",
+      "revId": "e7cab95b2cd5ca05fa79b261f0e0d562463ddfde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
