@@ -16,10 +16,9 @@ package scheduler
 
 import (
 	"context"
+	"reflect"
 	"testing"
 	"time"
-
-	"github.com/kylelemons/godebug/pretty"
 
 	"go.chromium.org/luci/common/data/stringset"
 	. "go.chromium.org/luci/common/testing/truth/convey/facade"
@@ -51,8 +50,8 @@ func TestClone(t *testing.T) {
 				}
 			}
 
-			diff := pretty.Compare(s.state, sClone)
-			So(t, diff, ShouldBeBlank)
+			// Using reflect.DeepEqual is not ideal, but it lets us drop a dependency.
+			So(t, reflect.DeepEqual(sClone, s.state), ShouldBeTrue)
 		})
 	})
 }

@@ -21,8 +21,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kylelemons/godebug/pretty"
-
+	"github.com/google/go-cmp/cmp"
 	"go.chromium.org/luci/common/data/stringset"
 	. "go.chromium.org/luci/common/testing/truth/convey/facade"
 
@@ -32,7 +31,7 @@ import (
 func assertAssignments(t *testing.T, description string,
 	got []Assignment, want []Assignment) {
 	t.Helper()
-	if diff := pretty.Compare(got, want); diff != "" {
+	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("%s got unexpected assignment diff (-got +want): %s", description, diff)
 	}
 }
