@@ -79,6 +79,24 @@
       ],
       "revId": "f404aa1c353e9a94e012cb76519d1749f83e6438",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "973a140e_1112947e",
+        "filename": "3pp/cmake/3pp.pb",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-01T01:08:31Z",
+      "side": 1,
+      "message": "lol at AI suggestion.\n\nYeah I meant to, it must have disappeared. Looks like there is an error running the tests for cmake 4 on mac - should I patch them out? It\u0027s saying there is no vm_stat command, but AFAIK this is a standard command :/",
+      "parentUuid": "f7ed94b6_a6e8d5af",
+      "revId": "f404aa1c353e9a94e012cb76519d1749f83e6438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
