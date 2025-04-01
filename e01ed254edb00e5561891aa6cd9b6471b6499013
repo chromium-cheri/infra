@@ -70,6 +70,24 @@
       "parentUuid": "3053df96_d44bc949",
       "revId": "e01ed254edb00e5561891aa6cd9b6471b6499013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "570fd2e1_9a3a2f5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-04-01T00:57:09Z",
+      "side": 1,
+      "message": "Given that \u0027go test\u0027 today permits such subtest names, doing the escaping in ResultAdapter seems appropriate. (Doing the escaping in x/text tests helps only that repo, but wouldn\u0027t help if another repo happens to run into this.)\n\nChanging \u0027go test\u0027 to disallow (or rename) these characters in subtest names can be considered for a future release, it\u0027d need to go through the [go.dev/s/proposal](https://go.dev/s/proposal) process. It might make sense to consider it alongside other similar proposals, like deciding between NFC or NFKC normalization forms ([proposal 27896](https://go.dev/issue/27896)) and so on. I don\u0027t have a complete proposal, but I filed a small tracking issue ([go.dev/issue/73116](https://go.dev/issue/73116)) so it\u0027s not lost.\n\nClosed [go.dev/issue/73086](https://go.dev/issue/73086). Thanks for the quick fix.",
+      "parentUuid": "0c8ec081_c769a637",
+      "revId": "e01ed254edb00e5561891aa6cd9b6471b6499013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
