@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "514c3da7_de10592f",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/data/hwtest_statekeeper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-04-01T20:37:45Z",
+      "side": 1,
+      "message": "if all SKs are going to have the same implementation, then the implementation can be done in a base class.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d6c6c0fb_f24983b5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cros_test_runner/data/hwtest_statekeeper.go",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "// AppendToAIExecutionContext exposes an api to easily append to AIExecutionContext.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6e09e1a7932d2a8239b99c865e91b1ce6361b1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
