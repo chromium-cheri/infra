@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "837fc156_563f87df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2025-04-01T01:47:10Z",
+      "side": 1,
+      "message": "Is there a way to actually test this on the DUT that has confused the current script before submit?",
+      "revId": "f20a320d971c201b5552013a61623fc846fdabbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6ac0b0_7eb8918a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2025-04-01T01:47:10Z",
+      "side": 1,
+      "message": "This message is confusing to me. It\u0027s not \"detected\", is it?",
+      "revId": "f20a320d971c201b5552013a61623fc846fdabbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
