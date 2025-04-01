@@ -97,6 +97,24 @@
       "parentUuid": "f7ed94b6_a6e8d5af",
       "revId": "f404aa1c353e9a94e012cb76519d1749f83e6438",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f706aff_aa71edd0",
+        "filename": "3pp/cmake/3pp.pb",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-04-01T03:11:19Z",
+      "side": 1,
+      "message": "you can import vm_stat (or other new things required) https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/tools/pkgbuild/pkg/stdenv/darwin.go;l\u003d62 I know these really should be in a 3pp package instead of hard coding...\n\ntry-job will be able to test it with the 3pp spec change in the same CL.",
+      "parentUuid": "973a140e_1112947e",
+      "revId": "f404aa1c353e9a94e012cb76519d1749f83e6438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
