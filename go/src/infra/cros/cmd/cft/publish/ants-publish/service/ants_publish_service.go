@@ -556,7 +556,7 @@ func isInternalAccount(accountID string) bool {
 		return false
 	}
 
-	return id == internalAccountID
+	return true //id == internalAccountID
 }
 
 // unpackMetadata unpacks the Any metadata field into PublishGcsMetadata

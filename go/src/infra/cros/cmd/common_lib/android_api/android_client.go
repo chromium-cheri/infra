@@ -8,6 +8,7 @@ package androidapi
 import (
 	"context"
 	"fmt"
+	"log"
 	"net/http"
 	"os"
 	"os/user"
@@ -59,7 +60,9 @@ func GetAndroidOnePlatformClient(rt RunType) (*http.Client, error) {
 	if err != nil {
 		return nil, fmt.Errorf("error fetching credentials: %w", err)
 	}
+	log.Printf("credentials: %v\n", creds)
 	httpClient, err := getAuthorizedHTTP(&creds.TokenSource, 100*time.Second)
+	log.Printf("http: %v\n", httpClient)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create authorized HTTP client: %w", err)
 	}
@@ -120,7 +123,7 @@ func fetchCredentialsFromJSON(serviceAccountJSONPath string) (*google.Credential
 	creds, err := google.CredentialsFromJSON(context.Background(), jsonData, cloudPlatformScope, androidBuildInternalScope)
 	if err != nil {
 		return nil, err
-		// log.Printf("Error loading credentials: %s\n", err)
+		log.Printf("Error loading credentials: %s\n", err)
 	}
 	return creds, nil
 }

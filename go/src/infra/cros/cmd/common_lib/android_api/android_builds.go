@@ -21,6 +21,7 @@ const (
 
 // BuildGetRequest defines get request params for builds endpoint
 type BuildGetRequest struct {
+	BuildID            string
 	BuildType          string
 	Branch             string
 	MaxResults         string
@@ -40,13 +41,20 @@ func formURLForBuildAPI(req BuildGetRequest) (string, error) {
 	query := parsedURL.Query()
 
 	queryParams := map[string]string{
+		// "branch":             req.Branch,
+		// "buildId":            req.BuildID,
 		"buildType":          req.BuildType,
-		"branch":             req.Branch,
 		"maxResults":         req.MaxResults,
 		"sortingType":        req.SortingType,
 		"successful":         req.Successful,
 		"target":             req.Board + targetType,
 		"buildAttemptStatus": req.BuildAttemptStatus,
+	}
+	if req.BuildID != "" {
+		queryParams["buildId"] = req.BuildID
+	}
+	if req.Branch != "" {
+		queryParams["branch"] = req.Branch
 	}
 
 	// Add query params
@@ -61,6 +69,8 @@ func formURLForBuildAPI(req BuildGetRequest) (string, error) {
 
 // getResponseFromAndroidBuildAPI makes a GET call to the Android API endpoint.
 func getResponseFromAndroidBuildAPI(buildsReq BuildGetRequest, client *http.Client, rt RunType) (string, error) {
+
+	log.Printf("BuildReq: %v", buildsReq)
 	requestURL, err := formURLForBuildAPI(buildsReq)
 	if err != nil {
 		return "", fmt.Errorf("error forming URL: %w", err)
@@ -70,6 +80,7 @@ func getResponseFromAndroidBuildAPI(buildsReq BuildGetRequest, client *http.Clie
 	if err != nil {
 		return "", fmt.Errorf("error creating GET request: %w", err)
 	}
+	log.Printf("Request req: %v", req)
 	// required for local run only
 	if rt == Local {
 		req.Header.Set("x-goog-user-project", "chromeos-bot")
@@ -131,6 +142,39 @@ func extractBuildNumberFromResponse(resp string) (int, error) {
 	return buildID, nil
 }
 
+// extractBuildBranchFromResponse extracts the build number from the JSON response.
+func extractBuildBranchFromResponse(resp string) (string, error) {
+	var result map[string]interface{}
+
+	// Parse the JSON string into the map
+	err := json.Unmarshal([]byte(resp), &result)
+	if err != nil {
+		return "", fmt.Errorf("error parsing JSON: %w", err)
+	}
+
+	// Check if the "builds" field exists and is an array
+	builds, ok := result["builds"].([]interface{})
+	if !ok || len(builds) == 0 {
+		return "", fmt.Errorf("'builds' field is missing or empty")
+	}
+
+	// Fetch the first build and cast it to a map
+	buildInfo, ok := builds[0].(map[string]interface{})
+	if !ok {
+		return "", fmt.Errorf("unable to parse build information")
+	}
+
+	// Extract the build number and assert it as a float64
+	branchStr, ok := buildInfo["branch"].(string)
+	if !ok || branchStr == "" {
+		return "", fmt.Errorf("unable to find or parse 'branch' is empty")
+	}
+
+	log.Printf("branchStr: %s", branchStr)
+	// Return the buildId as an int
+	return branchStr, nil
+}
+
 // GetLatestGreenBuildNumber calls the android one platform api to get latest build version
 func GetLatestGreenBuildNumber(rt RunType, buildsReq BuildGetRequest) (int, error) {
 	httpClient, err := GetAndroidOnePlatformClient(rt)
@@ -147,4 +191,25 @@ func GetLatestGreenBuildNumber(rt RunType, buildsReq BuildGetRequest) (int, erro
 	}
 	return buildNumber, nil
 
+}
+
+// GetBranchFromBuildID calls the android one platform api to get latest build version
+func GetBranchFromBuildID(rt RunType, buildsReq BuildGetRequest) (string, error) {
+	// return "partner-brya-temp-main-al-dev-fs", nil
+	log.Printf("GetBuildBrach: buildsReq %v", buildsReq)
+	httpClient, err := GetAndroidOnePlatformClient(rt)
+
+	if err != nil {
+		return "", fmt.Errorf("GetBuildBrach: failed to create HTTP client: %w", err)
+	}
+	resp, err := getResponseFromAndroidBuildAPI(buildsReq, httpClient, rt)
+	if err != nil {
+		return "", fmt.Errorf("GetBuildBrach: failed to get response from api: %w", err)
+	}
+	log.Printf("GetBuildBrach: resp %v", resp)
+	branch, err := extractBuildBranchFromResponse(resp)
+	if err != nil {
+		return "", fmt.Errorf("GetBuildBrach: failed to extract branch from response: %w", err)
+	}
+	return branch, nil
 }
