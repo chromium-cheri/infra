@@ -208,11 +208,13 @@ func executeCtpv2Reqs(ctx context.Context,
 	keyRequestMap map[string]*api.CTPRequest, config *config.Config, buildState *build.State, ctr *crostoolrunner.CrosToolRunner, BQClient *bigquery.Client, ctpVersion string, top *androidapi.WorkUnitNode, isPartnerRun, generateInvocation, workUnitsOnly bool) map[string][]*data.TestResults {
 	resultsMap := map[string][]*data.TestResults{}
 	var err error
+	var aiSummary string
 	step, ctx := build.StartStep(ctx, "Suite Executions (async)")
 
 	defer func() { step.End(err) }()
 
 	resultsChan := make(chan map[string][]*data.TestResults)
+	suiteExecutionSummaryChan := make(chan map[string]string)
 	wg := &sync.WaitGroup{}
 	contInfoMap := data.NewContainerInfoMap()
 	suiteCounter := map[string]int{}
@@ -232,11 +234,12 @@ func executeCtpv2Reqs(ctx context.Context,
 			suiteDisplayName = fmt.Sprintf("%s_%d", suiteName, suiteNum)
 		}
 		wg.Add(1)
-		go executeFiltersInLuciBuild(ctx, ctpReq, config, buildState, wg, ctr, contInfoMap, resultsChan, suiteDisplayName, BQClient, key, ctpVersion, top, isPartnerRun, generateInvocation, workUnitsOnly)
+		go executeFiltersInLuciBuild(ctx, ctpReq, config, buildState, wg, ctr, contInfoMap, resultsChan, suiteDisplayName, BQClient, key, ctpVersion, top, isPartnerRun, generateInvocation, workUnitsOnly, suiteExecutionSummaryChan)
 	}
 	go func() {
 		wg.Wait()
 		close(resultsChan) // Close the channel when all workers are done
+		close(suiteExecutionSummaryChan)
 
 		// Flush the SL metrics results.
 		suitelimits.CloseMetricChan()
@@ -252,6 +255,12 @@ func executeCtpv2Reqs(ctx context.Context,
 		}
 	}
 	common.WriteAnyObjectToStepLog(ctx, step, resultsMap, "consolidated suite results")
+	for suiteExecutionSummary := range suiteExecutionSummaryChan {
+		for k, v := range suiteExecutionSummary {
+			aiSummary = aiSummary + k + ": " + v + "\n"
+		}
+	}
+	common.WriteAnyObjectToStepLog(ctx, step, aiSummary, "AI suites summary")
 	return resultsMap
 }
 
@@ -271,7 +280,8 @@ func executeFiltersInLuciBuild(
 	top *androidapi.WorkUnitNode,
 	isPartnerRun,
 	generateInvocation,
-	workUnitsOnly bool) {
+	workUnitsOnly bool,
+	suiteExecutionSummary chan<- map[string]string) {
 	defer wg.Done()
 	var err error
 	step, ctx := build.StartStep(ctx, suiteDisplayName)
@@ -281,6 +291,7 @@ func executeFiltersInLuciBuild(
 	if err != nil {
 		err = fmt.Errorf("unable to locate dockerKeyFile during initialization: %w", err)
 		logging.Errorf(ctx, "executeFiltersInLuciBuild: %w", err)
+		suiteExecutionSummary <- map[string]string{suiteDisplayName: "unable to locate dockerKeyFile during initialization"}
 		return
 	}
 
@@ -319,6 +330,7 @@ func executeFiltersInLuciBuild(
 		if err != nil {
 			err = fmt.Errorf("failed to create client for %s: %w", common.ATPSwitcherProjectIDProd, err)
 			logging.Errorf(ctx, "executeFiltersInLuciBuild: %w", err)
+			suiteExecutionSummary <- map[string]string{suiteDisplayName: "AL flow - unable to create pubsub client"}
 			return
 		}
 		defer client.Close()
@@ -382,32 +394,56 @@ func executeFiltersInLuciBuild(
 	if err != nil {
 		logging.Errorf(ctx, "executeFiltersInLuciBuild: %w", err)
 	}
-	AISummarizeSuiteExecution(ctx, sk, step, err)
+	// Send the result via channel
+	suiteExecutionSummary <- map[string]string{suiteDisplayName: AISummarizeSuiteExecution(ctx, sk, step, err)}
 }
 
-func AISummarizeSuiteExecution(ctx context.Context, sk *data.FilterStateKeeper, step *build.Step, err error) {
+func AISummarizeSuiteExecution(ctx context.Context, sk *data.FilterStateKeeper, step *build.Step, err error) string {
 	configsLog := step.Log("AI failure Summary")
 	logging.Infof(ctx, sk.ExecutionAIContext)
 	apiKey, keyErr := fetchGeminiAPIKey(ctx)
+	var aiSummary string
 	if keyErr != nil {
 		logging.Infof(ctx, "error during fetching Gemini API key: %s", keyErr)
-		return
+		return "error during fetching Gemini API key"
 	}
 	if err != nil {
 		aiSummary, aiErr := common.AISummarize(ctx, sk.ExecutionAIContext, common.SuiteFailureSummaryPrompt, apiKey)
 		if aiErr != nil {
 			logging.Infof(ctx, "error during AI failure summarization: %s", aiErr)
+			return "error during AI failure summarization"
 		}
+		aiSummary = format(aiSummary)
 		_, logErr := configsLog.Write([]byte(aiSummary))
 		if logErr != nil {
 			logging.Infof(ctx, "error during writing aiSummary: %s", logErr)
 		}
 	} else {
-		_, logErr := configsLog.Write([]byte("No Infra failures detected."))
+		aiSummary = "No Infra failures detected."
+		_, logErr := configsLog.Write([]byte(aiSummary))
 		if logErr != nil {
 			logging.Infof(ctx, "error during writing aiSummary: %s", logErr)
 		}
 	}
+	return aiSummary
+}
+
+func format(aiSummary string) string {
+	words := strings.Fields(aiSummary)
+	var result strings.Builder
+	wordCount := 0
+
+	for i, word := range words {
+		result.WriteString(word)
+		wordCount++
+
+		if wordCount%30 == 0 && i < len(words)-1 {
+			result.WriteString("\n")
+		} else if i < len(words)-1 {
+			result.WriteString(" ")
+		}
+	}
+	return result.String()
 }
 
 func fetchGeminiAPIKey(ctx context.Context) (string, error) {
