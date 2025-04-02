@@ -33,6 +33,24 @@
       "message": "I couldn\u0027t find pixel4a in perf_data_generator where is this one coming from?\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:tools/perf/core/perf_data_generator.py",
       "revId": "3b5e2c1e19d72f788b1cf54683d462ba94c9b3f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c863ba_ebb3650b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1373330
+      },
+      "writtenOn": "2025-04-02T17:02:36Z",
+      "side": 1,
+      "message": "Good catch. It should have been retired. I was still seeing it in new-job-fab.html and thus updated the targets. It should be removed.\n\nI removed those of nexus, android go and weblayer as well.",
+      "parentUuid": "1970fa49_1cf8fbd3",
+      "revId": "3b5e2c1e19d72f788b1cf54683d462ba94c9b3f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
