@@ -9,6 +9,7 @@ import (
 	"log"
 	"strings"
 
+	conf "go.chromium.org/chromiumos/config/go"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/test/ctpv2/common/dynamic_updates"
 	dynamic_builders "go.chromium.org/chromiumos/test/ctpv2/common/dynamic_updates/builders"
@@ -93,9 +94,32 @@ func modifyProvisionRequest(req *api.InternalTestplan, updater *ALProvisionReque
 
 	// Add kernel artifacts to the install request.
 	if getTestType(req) == common.KernelTestType {
+		kernelBuildId, kernelTarget, err := getKernelBuildInfo(req)
+		if err != nil {
+			return fmt.Errorf("fetching kernel build: %+v", err)
+		}
 		if err := generator.AddModification(
-			// TODO: b/392692756 - Populate kernel artifact paths.
-			&api.KernelPrebuilts{},
+			&api.KernelPrebuilts{
+				PartitionImages: []*api.KernelPrebuilts_PartitionImage{
+					{
+						PartitionName: "boot_a",
+						ImagePath:     getABStoragePath(kernelBuildId, kernelTarget, "boot.img"),
+					},
+					{
+						PartitionName: "system_dlkm_a",
+						ImagePath:     getABStoragePath(kernelBuildId, kernelTarget, "system_dlkm.img"),
+					},
+					{
+						PartitionName: "vendor_dlkm_a",
+						ImagePath:     getABStoragePath(kernelBuildId, kernelTarget, "vendor_dlkm.img"),
+					},
+					{
+						PartitionName: "vendor_boot_a",
+						RamdiskName:   "dlkm",
+						ImagePath:     getABStoragePath(kernelBuildId, kernelTarget, "initramfs.img"),
+					},
+				},
+			},
 			map[string]string{
 				"provision.installRequest.kernelPrebuilts": "",
 			},
@@ -294,14 +318,31 @@ func applyBuildInfoToTarget(buildId, buildTarget string, target *api.Target) {
 	return
 }
 
+// getABArtifactPath returns the path to the named artifact from Android Build.
+func getABArtifactPath(buildId, buildTarget, artifactName string) string {
+	return fmt.Sprintf(
+		common.AndroidBuildPrefix+"%s/%s/%s",
+		buildId, buildTarget, artifactName)
+}
+
 // getOTAPath returns the Android Build path to the *-ota-*.zip artifact.
 // buildTarget is the full target name in Android Build, such as
 // brya-trunk_staging-userdebug, whereas board is the short name of the board,
 // such as brya.
 func getOTAPath(buildId, buildTarget, board string) string {
-	return fmt.Sprintf(
-		common.AndroidBuildPrefix+"%s/%s/%s-ota-%s.zip",
-		buildId, buildTarget, board, buildId)
+	return getABArtifactPath(
+		buildId,
+		buildTarget,
+		fmt.Sprintf("%s-ota-%s.zip", board, buildId),
+	)
+}
+
+// getABStoragePath returns the path to the named artifact from Android Build, wrapped a StoragePath object.
+func getABStoragePath(buildId, buildTarget, artifactName string) *conf.StoragePath {
+	return &conf.StoragePath{
+		HostType: conf.StoragePath_ANDROID_BUILD,
+		Path:     getABArtifactPath(buildId, buildTarget, artifactName),
+	}
 }
 
 // buildGetReq constructs a BuildGetRequest for the board.
@@ -356,4 +397,27 @@ func getTestType(req *api.InternalTestplan) common.TestType {
 	}
 	log.Printf("No test-type argument found in args: %+v. Defaulting to %s.", args, defaultTestType)
 	return defaultTestType
+}
+
+// getKernelBuildInfo returns the kernel build ID and build target used for a kernel test.
+func getKernelBuildInfo(req *api.InternalTestplan) (kernelBuildId, kernelTarget string, err error) {
+	args := req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata().GetArgs()
+	if args == nil {
+		return "", "", fmt.Errorf("InternalTestplan for kernel test did not contain args: %+v", req)
+	}
+	for _, arg := range args {
+		switch arg.GetFlag() {
+		case "kernel_build":
+			kernelBuildId = arg.GetValue()
+		case "kernel_target":
+			kernelTarget = arg.GetValue()
+		}
+	}
+	if kernelBuildId == "" {
+		return "", "", fmt.Errorf("ExecutionMetadata.Args for kernel test did not contain kernel_build: %+v", args)
+	}
+	if kernelTarget == "" {
+		return "", "", fmt.Errorf("ExecutionMetadata.Args for kernel test did not contain kernel_target: %+v", args)
+	}
+	return
 }
