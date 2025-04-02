@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0f98fa5_7ca6db68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-02T21:43:17Z",
+      "side": 1,
+      "message": "Does this help? https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/cmd/paris",
+      "parentUuid": "b032d900_5464bfa2",
+      "revId": "f20a320d971c201b5552013a61623fc846fdabbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e6ac0b0_7eb8918a",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
         "patchSetId": 2
