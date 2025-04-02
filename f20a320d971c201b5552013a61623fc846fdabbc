@@ -69,6 +69,24 @@
       "parentUuid": "6e6ac0b0_7eb8918a",
       "revId": "f20a320d971c201b5552013a61623fc846fdabbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6bbfe84_70078f3c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-04-02T07:48:44Z",
+      "side": 1,
+      "message": "Please check [2..3](https://chromium-review.googlesource.com/c/infra/infra/+/6414650/2..3)",
+      "parentUuid": "237d7b29_89bf8541",
+      "revId": "f20a320d971c201b5552013a61623fc846fdabbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
