@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69775a58_adab2a0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-02T02:17:07Z",
+      "side": 1,
+      "message": "I think the recovery repo is covered, but it\u0027s possible I did something wrong. Here\u0027s my test output: https://paste.googleplex.com/6262993518854144",
+      "parentUuid": "d3afc710_2cea4525",
+      "revId": "f44adc767e2c68a310effeebc9ec00ad7e612682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8486cf14_66b99786",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 4
