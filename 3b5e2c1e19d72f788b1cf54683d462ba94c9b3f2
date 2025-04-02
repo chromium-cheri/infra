@@ -51,6 +51,24 @@
       "parentUuid": "1970fa49_1cf8fbd3",
       "revId": "3b5e2c1e19d72f788b1cf54683d462ba94c9b3f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "905af8c3_1c53beca",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1521022
+      },
+      "writtenOn": "2025-04-02T17:24:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "18c863ba_ebb3650b",
+      "revId": "3b5e2c1e19d72f788b1cf54683d462ba94c9b3f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
