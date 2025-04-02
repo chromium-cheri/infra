@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "050373a9_439395e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-02T01:16:26Z",
+      "side": 1,
+      "message": "Going to chump this one too - we know this version restriction mechanism works and the tryjob redness will take a while to clear up due to external service dependencies.",
+      "revId": "b99a464202084edd7d1f2b1389022eafb5d3282f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
