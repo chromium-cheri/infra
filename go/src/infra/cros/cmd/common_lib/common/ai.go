@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"strings"
 
 	"github.com/google/generative-ai-go/genai"
 	"google.golang.org/api/option"
@@ -28,7 +29,7 @@ const (
 )
 
 // AISummarize takes a context text and a prompt and returns a generative ai summary.
-func AISummarize(ctx context.Context, context string, prompt string, apiKey string) (string, error) {
+func AISummarize(ctx context.Context, context string, prompt string, apiKey string, prettyFormat bool) (string, error) {
 	// TODO: generate API_KEY for TSE project and store in Secrets Manager
 	client, err := genai.NewClient(ctx, option.WithAPIKey(apiKey))
 	if err != nil {
@@ -54,6 +55,27 @@ func AISummarize(ctx context.Context, context string, prompt string, apiKey stri
 			}
 		}
 	}
+	if prettyFormat {
+		response = format(response)
+	}
 	return response, nil
 
+}
+
+func format(aiSummary string) string {
+	words := strings.Fields(aiSummary)
+	var result strings.Builder
+	wordCount := 0
+
+	for i, word := range words {
+		result.WriteString(word)
+		wordCount++
+
+		if wordCount%30 == 0 && i < len(words)-1 {
+			result.WriteString("\n")
+		} else if i < len(words)-1 {
+			result.WriteString(" ")
+		}
+	}
+	return result.String()
 }
