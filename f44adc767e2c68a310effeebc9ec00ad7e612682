@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7701fe77_a9805634",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-02T19:52:00Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m not seeing any new config_trees generated:\n\n```\nzhangtiff-mac:recovery zhangtiff$ make trees\n# Generate config tree files\nRECOVERY_GENERATE_CONFIG_TREE\u003dON go test -run TestConfigTreeChanges\ntesting: warning: no tests to run\nPASS\nok      go.chromium.org/infra/cros/recovery     1.775s\nzhangtiff-mac:recovery zhangtiff$ git status\nOn branch bluetooth\nnothing to commit, working tree clean\n```",
+      "parentUuid": "c808ebcd_84155030",
+      "revId": "f44adc767e2c68a310effeebc9ec00ad7e612682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8486cf14_66b99786",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 4
