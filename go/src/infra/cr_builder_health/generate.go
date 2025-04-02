@@ -133,7 +133,7 @@ func getMetrics(buildCtx context.Context, bqClient *bigquery.Client, input *heal
 	step, ctx := build.StartStep(buildCtx, "Get metrics")
 	defer func() { step.End(err) }()
 
-	q := bqClient.Query(`
+	var query_string = `
 	SELECT
 	  DATE(b.create_time) as date,
 	  b.builder.project,
@@ -162,7 +162,9 @@ func getMetrics(buildCtx context.Context, bqClient *bigquery.Client, input *heal
 	  rotation,
 	  LOWER(builder) ASC,
 	  date DESC
-	`)
+	`
+
+	q := bqClient.Query(query_string)
 	q.Parameters = []bigquery.QueryParameter{
 		{
 			Name:  "input_date",
@@ -191,7 +193,7 @@ func getMetrics(buildCtx context.Context, bqClient *bigquery.Client, input *heal
 		rows = append(rows, row)
 	}
 
-	step.SetSummaryMarkdown(fmt.Sprintf("Queried %d builders", len(rows)))
+	step.SetSummaryMarkdown(fmt.Sprintf("Queried %d builders with query %s", len(rows), query_string))
 
 	return rows, nil
 }
