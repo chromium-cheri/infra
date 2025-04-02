@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"os"
 	"path"
+	"strings"
 
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
@@ -59,6 +60,15 @@ func WriteAnyObjectToStepLog(ctx context.Context, step *build.Step, obj any, log
 		logging.Infof(ctx, "%s: %q", fmt.Sprintf("Writing %q failed:", logText), err.Error())
 		return
 	}
+}
+
+// MapToString fomats a map[string][string] as a string key:value /n format
+func MapToString(data map[string]string) string {
+	var sb strings.Builder
+	for key, value := range data {
+		sb.WriteString(fmt.Sprintf("%s:%s\n", key, value))
+	}
+	return sb.String()
 }
 
 // WriteStringToStepLog writes provided string to build step.
