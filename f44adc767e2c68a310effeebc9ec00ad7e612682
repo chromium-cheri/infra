@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3afc710_2cea4525",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-02T02:11:31Z",
+      "side": 1,
+      "message": "Was the `make test` run covered recovery repo? Asking because looks like you\u0027re missing some generated config change via [make trees](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/README.md), which should caught by test.",
+      "revId": "f44adc767e2c68a310effeebc9ec00ad7e612682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8486cf14_66b99786",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-02T02:11:31Z",
+      "side": 1,
+      "message": "Use more specific name, e.g. \"Validate btclient adapter output\", reason is \"bluetooth is working\" is too broad concept and may lead confusion with our other actions like Audit bluetooth.",
+      "range": {
+        "startLine": 1650,
+        "startChar": 3,
+        "endLine": 1650,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "198366de_95c7d625",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 509,
+                "startChar": 0,
+                "endLine": 510,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 1650,
+                "startChar": 0,
+                "endLine": 1651,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Validate btclient adapter output\": {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 1666,
+                "startChar": 0,
+                "endLine": 1667,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"command:btclient -c \u0027adapter show\u0027\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 2308,
+                "startChar": 0,
+                "endLine": 2309,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 2323,
+                "startChar": 0,
+                "endLine": 2324,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 2338,
+                "startChar": 0,
+                "endLine": 2339,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f44adc767e2c68a310effeebc9ec00ad7e612682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
