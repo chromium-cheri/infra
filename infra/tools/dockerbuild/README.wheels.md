@@ -1,8 +1,8 @@
 # Adding a new wheel for vpython
 
-Adding a new vpython wheel is often just a single line of code, but
-in some cases may be more complicated. This doc provides a step-by-step
-flow for common and less-common situations.
+Adding a new vpython wheel is often just a single line of code, but in some
+cases may be more complicated. This doc provides a step-by-step flow for common
+and less-common situations.
 
 1. First, go to https://pypi.org/ and find the wheel at the version you will be adding.
    Click "Download files" to see how the wheel is distributed.
