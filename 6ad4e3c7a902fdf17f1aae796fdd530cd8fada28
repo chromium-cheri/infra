@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1eab04_75e8ce4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-04-03T01:25:05Z",
+      "side": 1,
+      "message": "I tried patching in this change, and it seems to run the tests with it~:\n\n```\n$ make trees\n# Generate config tree files\nRECOVERY_GENERATE_CONFIG_TREE\u003dON go test -run TestConfigTreeChanges\nPASS\nok      go.chromium.org/infra/cros/recovery     2.403s\n```",
+      "revId": "6ad4e3c7a902fdf17f1aae796fdd530cd8fada28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
