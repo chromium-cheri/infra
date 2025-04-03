@@ -22,6 +22,30 @@
       },
       "revId": "aa9c5172326c9a88954253ca7049883e4382e256",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ffe515_68ab7025",
+        "filename": "infra/config/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2025-04-03T20:04:39Z",
+      "side": 1,
+      "message": "Could you describe an example scenario where the swarming.taskTriggerer role is needed? I thought this permission wasn\u0027t necessary with the new shadow bucket led setup, but I could be wrong.",
+      "parentUuid": "737d8ab2_051b3e90",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 10
+      },
+      "revId": "aa9c5172326c9a88954253ca7049883e4382e256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
