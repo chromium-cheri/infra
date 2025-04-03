@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "737d8ab2_051b3e90",
+        "filename": "infra/config/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-04-03T18:49:12Z",
+      "side": 1,
+      "message": "@jsca@google.com any objections on these? We give \"project-infra-internal-led-breakglass\" trigger access on the infra-internal prod pool: http://shortn/_xWMFbF0yKU. So I imagine doing the same for the entire infra project is fine.\n\nAnd the \"poolOwner\" thing doesn\u0027t give much past what\u0027s listed [here](http://shortn/_5aeZKk8Yj5). Which I don\u0027t think includes any task \"triggering\" or code \"running\". ( @vadimsh@chromium.org to correct me if I\u0027m wrong tho.)",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 10
+      },
+      "revId": "aa9c5172326c9a88954253ca7049883e4382e256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
