@@ -24239,7 +24239,7 @@ plans:
                 - name: Call servod to download provision image to USB-key (ALWAYS_RUN) (time:'10m0s')
                   exec_name: servo_download_provision_image_to_usb
                   exec_args:
-                    - os_image_path:v4
+                    - image_version:v6.1.1
                   docs:
                     - This action calls servod to download provision image custom kernel to servo USB-key.
                 - name: Boot on USB-key and install AndroidOS (ALWAYS_RUN) (time:'2h46m40s')
@@ -24417,7 +24417,7 @@ plans:
                 - name: Call servod to download provision image to USB-key (ALWAYS_RUN) (time:'10m0s')
                   exec_name: servo_download_provision_image_to_usb
                   exec_args:
-                    - os_image_path:v4
+                    - image_version:v6.1.1
                   docs:
                     - This action calls servod to download provision image custom kernel to servo USB-key.
                 - name: Flash EC (FW) by servo (allowed failed) (Allow to fail) (time:'1h50m0s')
@@ -45006,7 +45006,7 @@ plans:
                     - name: Call servod to download provision image to USB-key (ALWAYS_RUN) (time:'10m0s')
                       exec_name: servo_download_provision_image_to_usb
                       exec_args:
-                        - os_image_path:v4
+                        - image_version:v6.1.1
                       docs:
                         - This action calls servod to download provision image custom kernel to servo USB-key.
                     - name: Boot on USB-key and install AndroidOS (ALWAYS_RUN) (time:'2h46m40s')
@@ -45184,7 +45184,7 @@ plans:
                     - name: Call servod to download provision image to USB-key (ALWAYS_RUN) (time:'10m0s')
                       exec_name: servo_download_provision_image_to_usb
                       exec_args:
-                        - os_image_path:v4
+                        - image_version:v6.1.1
                       docs:
                         - This action calls servod to download provision image custom kernel to servo USB-key.
                     - name: Flash EC (FW) by servo (allowed failed) (Allow to fail) (time:'1h50m0s')
@@ -102748,7 +102748,7 @@ plans:
                         - name: Call servod to download provision image to USB-key (ALWAYS_RUN) (time:'10m0s')
                           exec_name: servo_download_provision_image_to_usb
                           exec_args:
-                            - os_image_path:v4
+                            - image_version:v6.1.1
                           docs:
                             - This action calls servod to download provision image custom kernel to servo USB-key.
                         - name: Boot on USB-key and install AndroidOS (ALWAYS_RUN) (time:'2h46m40s')
@@ -103104,7 +103104,7 @@ plans:
                         - name: Call servod to download provision image to USB-key (ALWAYS_RUN) (time:'10m0s')
                           exec_name: servo_download_provision_image_to_usb
                           exec_args:
-                            - os_image_path:v4
+                            - image_version:v6.1.1
                           docs:
                             - This action calls servod to download provision image custom kernel to servo USB-key.
                         - name: Boot on USB-key and install AndroidOS (ALWAYS_RUN) (time:'2h46m40s')
@@ -115929,7 +115929,7 @@ plans:
                     - name: Call servod to download provision image to USB-key (ALWAYS_RUN) (time:'10m0s')
                       exec_name: servo_download_provision_image_to_usb
                       exec_args:
-                        - os_image_path:v4
+                        - image_version:v6.1.1
                       docs:
                         - This action calls servod to download provision image custom kernel to servo USB-key.
                     - name: Boot on USB-key and install AndroidOS (ALWAYS_RUN) (time:'2h46m40s')
@@ -116904,7 +116904,7 @@ plans:
                     - name: Call servod to download provision image to USB-key (ALWAYS_RUN) (time:'10m0s')
                       exec_name: servo_download_provision_image_to_usb
                       exec_args:
-                        - os_image_path:v4
+                        - image_version:v6.1.1
                       docs:
                         - This action calls servod to download provision image custom kernel to servo USB-key.
                     - name: Boot on USB-key and install AndroidOS (ALWAYS_RUN) (time:'2h46m40s')
@@ -117668,7 +117668,7 @@ plans:
                     - name: Call servod to download provision image to USB-key (ALWAYS_RUN) (time:'10m0s')
                       exec_name: servo_download_provision_image_to_usb
                       exec_args:
-                        - os_image_path:v4
+                        - image_version:v6.1.1
                       docs:
                         - This action calls servod to download provision image custom kernel to servo USB-key.
                     - name: Boot on USB-key and install AndroidOS (ALWAYS_RUN) (time:'2h46m40s')
@@ -117846,7 +117846,7 @@ plans:
                     - name: Call servod to download provision image to USB-key (ALWAYS_RUN) (time:'10m0s')
                       exec_name: servo_download_provision_image_to_usb
                       exec_args:
-                        - os_image_path:v4
+                        - image_version:v6.1.1
                       docs:
                         - This action calls servod to download provision image custom kernel to servo USB-key.
                     - name: Flash EC (FW) by servo (allowed failed) (Allow to fail) (time:'1h50m0s')
@@ -119990,7 +119990,7 @@ plans:
                     - name: Call servod to download provision image to USB-key (ALWAYS_RUN) (time:'10m0s')
                       exec_name: servo_download_provision_image_to_usb
                       exec_args:
-                        - os_image_path:v4
+                        - image_version:v6.1.1
                       docs:
                         - This action calls servod to download provision image custom kernel to servo USB-key.
                     - name: Boot on USB-key and install AndroidOS (ALWAYS_RUN) (time:'2h46m40s')
@@ -120346,7 +120346,7 @@ plans:
                     - name: Call servod to download provision image to USB-key (ALWAYS_RUN) (time:'10m0s')
                       exec_name: servo_download_provision_image_to_usb
                       exec_args:
-                        - os_image_path:v4
+                        - image_version:v6.1.1
                       docs:
                         - This action calls servod to download provision image custom kernel to servo USB-key.
                     - name: Boot on USB-key and install AndroidOS (ALWAYS_RUN) (time:'2h46m40s')
