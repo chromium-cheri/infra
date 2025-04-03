@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25f8a00_44c26962",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-04-03T15:14:19Z",
+      "side": 1,
+      "message": "Name here should stay as \"foil-test-aosp\", the new field of `FirestoreName` should be set to \"foil-test\"",
+      "range": {
+        "startLine": 361,
+        "startChar": 3,
+        "endLine": 361,
+        "endChar": 21
+      },
+      "revId": "cb19b022cbe16457a0de36ca4dc812a4829a9001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
