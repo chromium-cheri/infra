@@ -34,6 +34,47 @@
       ],
       "revId": "0c66d1e82af6a77fc9c0c75db8819fea196856a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a02054_d32cbcad",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2025-04-03T14:40:20Z",
+      "side": 1,
+      "message": "Prefix always ends in `/`?",
+      "range": {
+        "startLine": 319,
+        "startChar": 9,
+        "endLine": 319,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3ede5d45_ab965609",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 319,
+                "startChar": 0,
+                "endLine": 320,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"%s%s/%s/%s\",\n\t\tcommon.AndroidBuildPrefix,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0c66d1e82af6a77fc9c0c75db8819fea196856a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
