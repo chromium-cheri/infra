@@ -46,6 +46,30 @@
       },
       "revId": "aa9c5172326c9a88954253ca7049883e4382e256",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d74954b_f4929d81",
+        "filename": "infra/config/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-04-03T22:22:33Z",
+      "side": 1,
+      "message": "I was thinking of something like: a corrupted/broken cache on the machines is making mass amounts of builds fail. And we need to clobber it from the machines to unblock builds. Having trigger access lets someone send out a wave of cache-removing tasks as an emergency fix. (We\u0027ve done this a few times in chromium/chrome pools before.)\n\nYou could sorta use led-shadow builds to do that, but:\n- the api for led builds are recipes, which is pretty heavyweight/boilerplate-heavy if all you need is to run a \"rm -rf ...\" cmd\n- led-shadow builds can sometimes be restricted to running on other pools (eg a led run of a chromium/ci build runs in chromium/try pools for safety reasons), so led builds might only be able to reach a subset of machines while the bindings in this \"root@\" realm apply to everything in infra\n\nBut realistically we could just have fleet reimage the machines for us in the above example (it just might take a bit longer). So nbd if we don\u0027t want these ACLs included.",
+      "parentUuid": "d6ffe515_68ab7025",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 10
+      },
+      "revId": "aa9c5172326c9a88954253ca7049883e4382e256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
