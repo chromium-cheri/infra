@@ -46,6 +46,30 @@
       },
       "revId": "cb19b022cbe16457a0de36ca4dc812a4829a9001",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ef9e94_e6db55a5",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-04-03T21:18:40Z",
+      "side": 1,
+      "message": "Added as a new field in this CL: https://crrev.com/c/6420306\n\nWould be\n```\nName: \"foil-test-aosp\",\nFirestoreName: \"foil-test\",\n```",
+      "parentUuid": "66e0caa4_0153cfe1",
+      "range": {
+        "startLine": 361,
+        "startChar": 3,
+        "endLine": 361,
+        "endChar": 21
+      },
+      "revId": "cb19b022cbe16457a0de36ca4dc812a4829a9001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
