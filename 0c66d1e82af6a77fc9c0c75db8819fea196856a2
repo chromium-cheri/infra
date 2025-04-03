@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a3524a_142f1277",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2025-04-03T14:39:35Z",
+      "side": 1,
+      "message": "init_boot_a was discussed yesterday as requiring flashing. I assume it\u0027ll need to be here as well.\n\nAre we certain we\u0027ll always be flashing to A? I haven\u0027t thought deeply about that.",
+      "fixSuggestions": [
+        {
+          "fixId": "d9ca8833_a0a1bb03",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t{\n\t\t\t\t\t\tPartitionName: \"init_boot_a\",\n\t\t\t\t\t\tImagePath:     getABStoragePath(kernelBuildId, kernelTarget, \"init_boot.img\"),\n\t\t\t\t\t},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0c66d1e82af6a77fc9c0c75db8819fea196856a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
