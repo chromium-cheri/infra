@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55880014_e6172314",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-03T17:39:45Z",
+      "side": 1,
+      "message": "\u003e init_boot_a was discussed yesterday as requiring flashing. I assume it\u0027ll need to be here as well.\n\nUnless I\"m mistaken we never figured out what\u0027s going on here. Notably Pixel does _not_ flash `init_boot`, nor even produce it. For now, our kernel build doesn\u0027t even produce an `init_boot.img`, so that would be guaranteed to fail. I recommend we leave it out for a prototype, and add it if needed.\n\n\u003e Are we certain we\u0027ll always be flashing to A? I haven\u0027t thought deeply about that.\n\nI\u0027m not confident in this. go/al-fastboot-gsg recommends flashing to A, but go/p21-mainline-howto recommends just flashing to `boot`/etc. I\u0027ll follow up with Kimjae and Will.",
+      "parentUuid": "f4a3524a_142f1277",
+      "revId": "0c66d1e82af6a77fc9c0c75db8819fea196856a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1a02054_d32cbcad",
         "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
         "patchSetId": 1
@@ -73,6 +91,30 @@
           ]
         }
       ],
+      "revId": "0c66d1e82af6a77fc9c0c75db8819fea196856a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4fdcc64_460712de",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-03T17:39:45Z",
+      "side": 1,
+      "message": "Yes, prefix is a constant that ends in `/`. This seems to be the preexisting canonical way in CTP. (Ignoring irrelevant AI edit)",
+      "parentUuid": "b1a02054_d32cbcad",
+      "range": {
+        "startLine": 319,
+        "startChar": 9,
+        "endLine": 319,
+        "endChar": 27
+      },
       "revId": "0c66d1e82af6a77fc9c0c75db8819fea196856a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
