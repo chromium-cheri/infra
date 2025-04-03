@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc501c6c_1f0e7d6b",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2025-04-03T17:42:33Z",
+      "side": 1,
+      "message": "Actually, we got some resolution in this chat thread: https://chat.google.com/room/AAAAVu0FW48/LfqYMk4Gz6k\n\nShould be fine to leave out.",
+      "parentUuid": "55880014_e6172314",
+      "revId": "0c66d1e82af6a77fc9c0c75db8819fea196856a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1a02054_d32cbcad",
