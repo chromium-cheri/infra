@@ -16,6 +16,24 @@
       "message": "Just an FYI for anyone who needs it this will likely get rolled to prod today.",
       "revId": "27a87f6507a2f3a425da92d0e7d0813bfc897528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "018ddda8_a506af0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-03T17:22:57Z",
+      "side": 1,
+      "message": "Ack! @jacek I copied v7.0.0 provision image to CrosTest and Intel buckets for brya",
+      "parentUuid": "2ae60163_d04c6929",
+      "revId": "27a87f6507a2f3a425da92d0e7d0813bfc897528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
