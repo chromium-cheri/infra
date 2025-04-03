@@ -104,6 +104,18 @@ luci.project(
             roles = "role/analysis.editor",
             groups = "project-infra-committers",
         ),
+        luci.binding(
+            roles = "role/swarming.poolOwner",
+            groups = "mdb/chrome-troopers",
+        ),
+        luci.binding(
+            roles = "role/swarming.taskTriggerer",
+            groups = "project-infra-internal-led-breakglass",
+        ),
+        luci.binding(
+            roles = "role/buildbucket.triggerer",
+            groups = "project-infra-internal-led-breakglass",
+        ),
     ],
 )
 
@@ -199,14 +211,6 @@ luci.bucket(
 
 luci.bucket(
     name = "cron",
-    acls = [
-        acl.entry(
-            roles = acl.BUILDBUCKET_TRIGGERER,
-            groups = [
-                "mdb/chrome-troopers",
-            ],
-        ),
-    ],
 )
 
 # Shadow bucket of `cron`, for led builds.
