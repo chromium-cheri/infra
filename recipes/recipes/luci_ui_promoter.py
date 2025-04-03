@@ -82,7 +82,7 @@ def _try_promote_staging_to_prod(api, gae_dir):
   with api.nodejs(version), api.context(
       cwd=luci_ui_dir, env={'VITE_LOCAL_BASE_OUT_DIR': tarball_dist_dir}):
     api.step('npm ci', ['npm', 'ci'])
-    api.step('e2e', api.resultdb.wrap(['make', 'e2e']))
+    api.step('e2e', ['make', 'e2e'])
 
   # Promote the staging version to production
   res = api.step(
