@@ -16,6 +16,57 @@
       "message": "This is a no-op for production, can only invoke from mallet atm.",
       "revId": "ad6819c36a8a38aa5d87cbcac1703b52df96c81e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "468042f3_7e7161d8",
+        "filename": "go/src/infra/cros/recovery/config/custom_plans.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-04-04T17:21:10Z",
+      "side": 1,
+      "message": "Is this because power cycle by RPM do not remove the reboot request?  And \"Remove reboot requests\" is not called if any of the previous steps failed?",
+      "range": {
+        "startLine": 280,
+        "startChar": 6,
+        "endLine": 280,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7397e16f_6536e13d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/custom_plans.go",
+              "range": {
+                "startLine": 218,
+                "startChar": 0,
+                "endLine": 218,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\"Sleep 10 seconds\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/custom_plans.go",
+              "range": {
+                "startLine": 289,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\"Sleep 10 seconds\": {\n\t\t\t\t\t\tExecName: \"sample_sleep\",\n\t\t\t\t\t\tExecExtraArgs: []string{\n\t\t\t\t\t\t\t\"sleep:10\",\n\t\t\t\t\t\t},\n\t\t\t\t\t\tExecTimeout:            \u0026durationpb.Duration{Seconds: 11},\n\t\t\t\t\t\tRunControl:             RunControl_ALWAYS_RUN,\n\t\t\t\t\t\tAllowFailAfterRecovery: true,\n\t\t\t\t\t\tMetricsConfig:          \u0026MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},\n\t\t\t\t\t},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad6819c36a8a38aa5d87cbcac1703b52df96c81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
