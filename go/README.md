@@ -9,6 +9,11 @@ The steps for getting the code are:
 
  1. [Install depot_tools](https://www.chromium.org/developers/how-tos/install-depot-tools)
  1. Run `fetch infra`
+
+   ```bash
+   mkdir infra && cd infra
+   fetch infra
+   ```
  1. Run
 
     ```bash
