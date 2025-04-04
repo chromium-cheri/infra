@@ -16,6 +16,24 @@
       "message": "Why do you convert them to int64, and then to int32?",
       "revId": "b8cc39114219527e2944eb141da1dc7989bfa570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e26bdc13_94929eee",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_resource_requests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-04-04T11:28:28Z",
+      "side": 1,
+      "message": "int64 is actually a type assertion - that\u0027s because they are stored in BQ as int64. Then we convert from int64 to int32 because that\u0027s the type in our protos. Do you think we could improve it somehow?",
+      "parentUuid": "db057fbe_ad277553",
+      "revId": "b8cc39114219527e2944eb141da1dc7989bfa570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
