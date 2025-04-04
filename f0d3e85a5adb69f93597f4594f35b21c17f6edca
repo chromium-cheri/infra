@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69ae51a_38a0e405",
+        "filename": "go/src/infra/cmd/labtunnel/README.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1533173
+      },
+      "writtenOn": "2025-04-04T03:25:20Z",
+      "side": 1,
+      "message": "Is this crosfleet typo?",
+      "fixSuggestions": [
+        {
+          "fixId": "bc1fee41_53615b38",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/labtunnel/README.md",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "cd src/infra/cmd/labtunnel\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f0d3e85a5adb69f93597f4594f35b21c17f6edca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
