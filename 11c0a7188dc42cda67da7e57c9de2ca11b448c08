@@ -16,6 +16,24 @@
       "message": "need `api.resultdb.wrap` here ?",
       "revId": "11c0a7188dc42cda67da7e57c9de2ca11b448c08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7511343_69fe22d7",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-04-04T03:33:21Z",
+      "side": 1,
+      "message": "Should not need it, non-milo frontends do not seem to be integrated with ResultDB for test results.",
+      "parentUuid": "e27c5d4e_c3c16c54",
+      "revId": "11c0a7188dc42cda67da7e57c9de2ca11b448c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
