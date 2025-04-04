@@ -52,6 +52,24 @@
       "parentUuid": "e26bdc13_94929eee",
       "revId": "b8cc39114219527e2944eb141da1dc7989bfa570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e57a53_0ca28233",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_resource_requests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-04-04T13:56:17Z",
+      "side": 1,
+      "message": "yes, it does cause an error, sth like \"total is of type int64, not int32\"",
+      "parentUuid": "9a291512_37c49e35",
+      "revId": "b8cc39114219527e2944eb141da1dc7989bfa570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
