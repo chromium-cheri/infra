@@ -34,6 +34,24 @@
       ],
       "revId": "f0d3e85a5adb69f93597f4594f35b21c17f6edca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c45214_28fe0392",
+        "filename": "go/src/infra/cmd/labtunnel/README.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1533173
+      },
+      "writtenOn": "2025-04-04T03:41:26Z",
+      "side": 1,
+      "message": "FYI: fix the typo at https://crrev.com/c/6433446",
+      "parentUuid": "e69ae51a_38a0e405",
+      "revId": "f0d3e85a5adb69f93597f4594f35b21c17f6edca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
