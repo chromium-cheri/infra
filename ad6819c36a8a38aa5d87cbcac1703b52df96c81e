@@ -67,6 +67,30 @@
       ],
       "revId": "ad6819c36a8a38aa5d87cbcac1703b52df96c81e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b8778ce_ebc3ff3e",
+        "filename": "go/src/infra/cros/recovery/config/custom_plans.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-04T18:33:28Z",
+      "side": 1,
+      "message": "Yes, the RPM action used in here only call RPM service and won\u0027t touch labstation, while the \"reboot_request\" is a flag file on labstation. Correct, if any previous step failed that means the labstation may not been \"reset\" successfully.",
+      "parentUuid": "468042f3_7e7161d8",
+      "range": {
+        "startLine": 280,
+        "startChar": 6,
+        "endLine": 280,
+        "endChar": 28
+      },
+      "revId": "ad6819c36a8a38aa5d87cbcac1703b52df96c81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
