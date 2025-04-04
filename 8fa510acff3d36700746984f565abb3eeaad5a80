@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "345f4d74_cb304067",
+        "filename": "3pp/sqlite/install.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-04-04T04:37:42Z",
+      "side": 0,
+      "message": "IIUC these all enabled by default. Now only option available is disable-static. Same as other options being removed (except pic though I expect cflags works same)",
+      "revId": "8fa510acff3d36700746984f565abb3eeaad5a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
