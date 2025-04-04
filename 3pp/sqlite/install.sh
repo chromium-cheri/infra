@@ -11,13 +11,10 @@ PREFIX="$1"
 export CFLAGS="${CFLAGS} -fPIC"
 
 ./configure \
-  --prefix "$PREFIX" \
-  --host "$CROSS_TRIPLE" \
-  --enable-static \
+  --prefix="$PREFIX" \
+  --host="$CROSS_TRIPLE" \
   --disable-shared \
-  --with-pic \
-  --enable-fts5 \
-  --enable-json1 \
-  --enable-session
+  --fts5 \
+  --session
 
 make install -j $(nproc)
