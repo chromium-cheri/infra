@@ -1,0 +1,808 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a54a3b0_9a2f1fbd",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-04T21:20:51Z",
+      "side": 1,
+      "message": "remove as its not needed?",
+      "range": {
+        "startLine": 534,
+        "startChar": 5,
+        "endLine": 534,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "399a7874_d35018cf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 533,
+                "startChar": 0,
+                "endLine": 554,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b9e392_ce7b2f70",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-04T21:20:51Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "24dd689f_42188d7a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "\tbuildsEndpoint \u003d \"https://androidbuildinternal.googleapis.com/android/internal/build/v3/builds\"\n\ttargetType     \u003d \"-trunk_staging-userdebug\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d2d931_6365efed",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-04T21:20:51Z",
+      "side": 1,
+      "message": "please don\u0027t do this. See how we are using mockgen for invocations and testservice calls and use that instead. \n\nIf you really want to do this for some reason, create an interface and make these methods on it that can be mocked in unit tests",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cf2d7fe2_902621bd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "// AndroidBuilds is an interface for android builds API\ntype AndroidBuilds interface {\n\tGetLatestGreenBuildNumber(rt RunType, buildsReq BuildGetRequest) (int, error)\n\tGetBranchFromBuildID(rt RunType, buildsReq BuildGetRequest) (string, error)\n}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "// DefaultAndroidBuilds is a concrete implementation of AndroidBuilds\ntype DefaultAndroidBuilds struct{}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "// NewAndroidBuilds creates a new DefaultAndroidBuilds instance\nfunc NewAndroidBuilds() *DefaultAndroidBuilds {\n\treturn \u0026DefaultAndroidBuilds{}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "// GetLatestGreenBuildNumber calls the android one platform api to get latest build version\nfunc (a *DefaultAndroidBuilds) GetLatestGreenBuildNumber(rt RunType, buildsReq BuildGetRequest) (int, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 209,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "// GetBranchFromBuildID calls the android one platform api to get branch for given build Id.\nfunc (a *DefaultAndroidBuilds) GetBranchFromBuildID(rt RunType, buildsReq BuildGetRequest) (string, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 229,
+                "startChar": 0,
+                "endLine": 235,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c70aeb68_2996517a",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-04T21:20:51Z",
+      "side": 1,
+      "message": "rename to formBuildAPIURL instead?",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7b65d90b_cde9e04f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "// formBuildAPIURL forms a URL with the given base URL and query parameters\nfunc formBuildAPIURL(req BuildGetRequest) (string, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "\trequestURL, err :\u003d formBuildAPIURL(buildsReq)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "373d3552_7409437f",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-04T21:20:51Z",
+      "side": 1,
+      "message": "[optional] you seem to be creating a map and then iterating on it. Why cant we just create it once?",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2fa81cf6_8cc19b0a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "\tquery.Set(\"buildType\", req.BuildType)\n\tquery.Set(\"maxResults\", req.MaxResults)\n\tquery.Set(\"sortingType\", req.SortingType)\n\tquery.Set(\"successful\", req.Successful)\n\tquery.Set(\"target\", req.Board+targetType)\n\tquery.Set(\"buildAttemptStatus\", req.BuildAttemptStatus)\n\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "\t\tquery.Set(\"buildId\", req.BuildID)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "\t\tquery.Set(\"branch\", req.Branch)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996d4653_48d16cb7",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-04T21:20:51Z",
+      "side": 1,
+      "message": "This should be updated to use the android build API - http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/common_lib/android_api/invocations.go\n\nhttp://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/common_lib/ants/androidbuildinternal/v3/androidbuildinternal-gen.go?l\u003d13033\n\n\n\nAdd a TODO if you want to do this separately.",
+      "range": {
+        "startLine": 94,
+        "startChar": 18,
+        "endLine": 94,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "41a923f6_8bb1013d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "\n\t\"google.golang.org/api/googleapi\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "\treq, err :\u003d http.NewRequestWithContext(ctx, \"GET\", requestURL, nil)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "\tresp, err :\u003d client.Do(req)\t\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "\tif resp.StatusCode \u003c 200 || resp.StatusCode \u003e\u003d 300 {\n\t\tapiErr :\u003d \u0026googleapi.Error{\n\t\t\tCode:    resp.StatusCode,\n\t\t\tMessage: resp.Status,\n\t\t}\n\t\treturn \"\", apiErr\n\t}\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143d3ecf_c07d9153",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-04T21:20:51Z",
+      "side": 1,
+      "message": "[optional] Use any instead",
+      "range": {
+        "startLine": 132,
+        "startChar": 35,
+        "endLine": 132,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bde24246_51a969c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "func extractBuildInfoFromResponse(resp string) (map[string]any, error) {\n\tvar result map[string]any\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "\tbuilds, ok :\u003d result[\"builds\"].([]any)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "\tbuildInfo, ok :\u003d builds[0].(map[string]any)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f82528e_d9b88ecd",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-04T21:20:51Z",
+      "side": 1,
+      "message": "remove defaultGet prefix maybe `fetchLatestGreenBuildID`",
+      "range": {
+        "startLine": 195,
+        "startChar": 5,
+        "endLine": 195,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "656db352_92137a36",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "\tGetLatestGreenBuildNumberVar \u003d fetchLatestGreenBuildNumber\n\tGetBranchFromBuildIDVar \u003d fetchBranchFromBuildID\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "// fetchLatestGreenBuildNumber calls the android one platform api to get latest build version\nfunc fetchLatestGreenBuildNumber(rt RunType, buildsReq BuildGetRequest) (int, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 211,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "\t//Call the implementation defined in fetchLatestGreenBuildNumber\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 215,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "// fetchBranchFromBuildID calls the android one platform api to get branch for given build Id.\nfunc fetchBranchFromBuildID(rt RunType, buildsReq BuildGetRequest) (string, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "\t//Call the implementation defined in fetchBranchFromBuildID\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f97e46_a98e0031",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-04T21:20:51Z",
+      "side": 1,
+      "message": "remove defaultGet prefix maybe `fetchBranch`",
+      "range": {
+        "startLine": 216,
+        "startChar": 5,
+        "endLine": 216,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7a6193c9_1ac1b609",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "\tGetLatestGreenBuildNumberVar \u003d fetchLatestGreenBuildNumber\n\tGetBranchFromBuildIDVar \u003d fetchBranchFromBuildID\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "// fetchLatestGreenBuildNumber calls the android one platform api to get latest build version\nfunc fetchLatestGreenBuildNumber(rt RunType, buildsReq BuildGetRequest) (int, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 211,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "\t//Call the implementation defined in fetchLatestGreenBuildNumber\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 215,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "// fetchBranchFromBuildID calls the android one platform api to get branch for given build Id.\nfunc fetchBranchFromBuildID(rt RunType, buildsReq BuildGetRequest) (string, error) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "\t//Call the implementation defined in fetchBranchFromBuildID\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4a351d_44c33c63",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-04T21:20:51Z",
+      "side": 1,
+      "message": "recommend breaking this if",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1681ff18_0a0b1b9f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 190,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": "\tgcsPath :\u003d su.GetPrimaryTarget().GetSwReq().GetGcsPath()\n\tif strings.HasPrefix(gcsPath, \"android-build\") {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006507d4_ace88688",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-04T21:20:51Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 289,
+        "startChar": 1,
+        "endLine": 289,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f5f9f6c7_a4af9ab6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 289,
+                "startChar": 0,
+                "endLine": 290,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec4a670b_fc04dda6",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-04T21:20:51Z",
+      "side": 1,
+      "message": "remove since this is not used anymore?",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d7911cfd_2eb5b2d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3021a9d5_e6f09f6b",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-04T21:20:51Z",
+      "side": 1,
+      "message": "remove this arg now",
+      "range": {
+        "startLine": 84,
+        "startChar": 22,
+        "endLine": 84,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "88f6167c_d44f0e18",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic_test.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif tc.alRun {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b4e5d2_49c40dc7",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-04T21:20:51Z",
+      "side": 1,
+      "message": "[nit] move on next line",
+      "range": {
+        "startLine": 294,
+        "startChar": 26,
+        "endLine": 294,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "821913ce_1b920bbf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+              "range": {
+                "startLine": 294,
+                "startChar": 0,
+                "endLine": 295,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tBranch:      buildBranch,\n\t\t},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
