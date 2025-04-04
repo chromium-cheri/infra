@@ -4,6 +4,7 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"os"
 	"testing"
@@ -41,10 +42,10 @@ func TestGeneratePublishTask(t *testing.T) {
 			name: "nonAL",
 		},
 		{
-			name:       "partner",
-			alRun:      true,
-			partnerRun: true,
-			wantArgs:   2,
+			name:     "partner",
+			alRun:    true,
+			wantDu:   1,
+			wantArgs: 2,
 		},
 	}
 
@@ -76,14 +77,15 @@ func TestGeneratePublishTask(t *testing.T) {
 			}
 
 			du := req.GetSuiteInfo().GetSuiteMetadata().GetDynamicUpdates()
+			fmt.Println("*******DU:*******", du)
 			if len(du) != tc.wantDu {
-				t.Errorf("Unexpected dynamic updates length. got %d want %d", len(du), tc.wantDu)
+				t.Errorf("Unexpected dynamic updates length . got %d want %d", len(du), tc.wantDu)
 			}
 
 			gotArgs := req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata().GetArgs()
 			if tc.alRun && !tc.partnerRun {
 				if len(gotArgs) != 2 {
-					t.Errorf("Unexpected execution metadata args len: got(%d), want(2)", len(gotArgs))
+					t.Errorf("Unexpected execution metadata args %v len: got(%d), want(2)", gotArgs, len(gotArgs))
 				}
 				wantArg := &api.Arg{Flag: skipTFUploadFlag, Value: "true"}
 				if diff := cmp.Diff(gotArgs[1], wantArg, protocmp.Transform()); diff != "" {

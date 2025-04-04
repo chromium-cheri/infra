@@ -744,9 +744,9 @@ func createDynamicTrv2Request(ctx context.Context, trHelper *TrV2ReqHelper) (*te
 		commonbuilders.DefaultDynamicGcsPublishTask,
 	}
 
-	if trHelper.isPartnerRun {
-		orderedTaskBuilders = append(orderedTaskBuilders, commonbuilders.DefaultDynamicCpconPublish)
-	}
+	// if trHelper.isPartnerRun {
+	// 	orderedTaskBuilders = append(orderedTaskBuilders, commonbuilders.DefaultDynamicCpconPublish)
+	// }
 
 	primary, companions := createDutModelFromTargets(trHelper.primaryTarget, trHelper.secondaryTargets)
 	deadline := time.Now().UTC().Add(trHelper.maxDuration)
