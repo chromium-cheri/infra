@@ -39,6 +39,30 @@
       },
       "revId": "e91fb20cd7cb9bd56570b8923641641f723e270c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "753eb7cd_3c4cdb7a",
+        "filename": "infra/config/PACKAGE.lock",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-04T19:40:24Z",
+      "side": 1,
+      "message": "Oh, I already did that 😊",
+      "parentUuid": "3d4a6a74_3773910a",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "e91fb20cd7cb9bd56570b8923641641f723e270c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
