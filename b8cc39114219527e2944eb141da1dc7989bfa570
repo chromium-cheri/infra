@@ -34,6 +34,24 @@
       "parentUuid": "db057fbe_ad277553",
       "revId": "b8cc39114219527e2944eb141da1dc7989bfa570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a291512_37c49e35",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_resource_requests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-04-04T13:29:36Z",
+      "side": 1,
+      "message": "I don\u0027t know whether there is an error in the runtime, as I didn\u0027t run the code. But I didn\u0027t see any compile time error e.g. `total.(int32)`. So yeah if there is an error, just skip this comment ))",
+      "parentUuid": "e26bdc13_94929eee",
+      "revId": "b8cc39114219527e2944eb141da1dc7989bfa570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
