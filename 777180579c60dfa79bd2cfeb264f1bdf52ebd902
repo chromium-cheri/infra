@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a614886_6fedd745",
+        "filename": "go/src/infra/fleetconsole/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-04-04T10:34:30Z",
+      "side": 1,
+      "message": "Maybe add DB in the var name for consistency ?",
+      "fixSuggestions": [
+        {
+          "fixId": "e77a44bf_0bb762f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/Makefile",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": "RUN_EXEC_DB_CONNECTION_VALUE :\u003d pgx://postgres@localhost:$$(read -p \u0027PG PORT: \u0027 port; printf \u0027%s\u0027 \"$$port\")/postgres\nRUN_EXEC_DB_PASSWORD_VALUE :\u003d devsecret-text://$$(read -s -p \u0027PG PASS: \u0027 password; printf \u0027%s\u0027 \"$$password\")\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/Makefile",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "\t\t-sqldb-connection-url\u003d$(RUN_EXEC_DB_CONNECTION_VALUE) \\\n\t\t-sqldb-password-secret\u003d$(RUN_EXEC_DB_PASSWORD_VALUE)\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/Makefile",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "\t\t-sqldb-connection-url\u003d$(RUN_EXEC_DB_CONNECTION_VALUE) \\\n\t\t-sqldb-password-secret\u003d$(RUN_EXEC_DB_PASSWORD_VALUE)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "777180579c60dfa79bd2cfeb264f1bdf52ebd902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
