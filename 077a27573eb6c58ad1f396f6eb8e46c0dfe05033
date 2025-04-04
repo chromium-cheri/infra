@@ -1,0 +1,115 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aac31dc_70057903",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-04-04T20:27:44Z",
+      "side": 1,
+      "message": "consider moving these to common_lib",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8884eec9_ecd0781f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 12,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tImagePath:     common.GetABStoragePath(kernelBuildId, kernelTarget, \"boot.img\"),\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tImagePath:     common.GetABStoragePath(kernelBuildId, kernelTarget, \"system_dlkm.img\"),\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tImagePath:     common.GetABStoragePath(kernelBuildId, kernelTarget, \"vendor_dlkm.img\"),\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tImagePath:     common.GetABStoragePath(kernelBuildId, kernelTarget, \"initramfs.img\"),\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 320,
+                "startChar": 0,
+                "endLine": 327,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 333,
+                "startChar": 0,
+                "endLine": 334,
+                "endChar": 0
+              },
+              "replacement": "\treturn common.GetABArtifactPath(\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+              "range": {
+                "startLine": 339,
+                "startChar": 0,
+                "endLine": 347,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "077a27573eb6c58ad1f396f6eb8e46c0dfe05033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
