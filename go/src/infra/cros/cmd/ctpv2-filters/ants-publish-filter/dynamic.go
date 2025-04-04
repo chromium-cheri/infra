@@ -30,6 +30,7 @@ const (
 )
 
 func addAntsPublish(isPartnerRun string, log *log.Logger) bool {
+
 	if isPartnerRun == "" {
 		log.Println("Empty value found for partner run")
 		return true
@@ -69,7 +70,7 @@ func GeneratePublishTask(req *api.InternalTestplan, metadata *metadata.PublishAn
 		}
 	}
 
-	if alRun && addAntsPublish(suiteExecutionMetadataArgValue(req, partnerRunKey), log) {
+	if alRun {
 		log.Printf("AL run. Adding ants-publish step and skipping upload through TF plugin.")
 		skipTFUpload(req, log)
 	} else {

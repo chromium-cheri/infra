@@ -325,10 +325,6 @@ func (aps *AntsPublishService) removeModulePrefix(moduleName string) string {
 func (aps *AntsPublishService) UploadToAnts(ctx context.Context) error {
 	log.Printf("Uploading to AnTS: %+v", aps.results)
 
-	if !isInternalAccount(aps.metadata.GetAccountId()) {
-		return nil
-	}
-
 	if len(aps.results) == 0 {
 		log.Println("no given test results to upload. Skipping results upload")
 		return nil
@@ -413,9 +409,6 @@ func (aps *AntsPublishService) testProperties(result *api.TestCaseResult) ([]*at
 }
 
 func (aps *AntsPublishService) UploadArtifacts(ctx context.Context) error {
-	if !isInternalAccount(aps.metadata.GetAccountId()) {
-		return nil
-	}
 
 	if _, err := os.Stat(artifactsDir); err != nil {
 		log.Printf("%s does not exists. Skipping artifacts upload.", artifactsDir)
