@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05086d21_b506b111",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-04-04T20:15:03Z",
+      "side": 1,
+      "message": "I think this would make more sense as a log if you want to print the query. Printing the job id would be better though so you can go look it up in pantheon",
+      "revId": "044ffdd54fcb30c7c8f6dbdc960baa259362813d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
