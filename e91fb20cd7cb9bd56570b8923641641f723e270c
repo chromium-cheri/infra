@@ -16,6 +16,29 @@
       "message": "PTAL. Let\u0027s land this to be able to test remote imports for real.\nI\u0027ll also land similar CLs in a bunch of other repos, so we can also see how this stuff works when loading packages in parallel.",
       "revId": "e91fb20cd7cb9bd56570b8923641641f723e270c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4a6a74_3773910a",
+        "filename": "infra/config/PACKAGE.lock",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-04T19:36:47Z",
+      "side": 1,
+      "message": "I realized this will have the same problem that forced us to introduce `luci.lucicfg_ignore` protobuf field option (i.e. it will be changing when we roll lucicfg, even though nothing actually changes).\n\nActually, I think I can just slap the same option on this proto field as well, since the lockfile is just a proto anyway and it is processed by the same semantic diff machinery.",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "e91fb20cd7cb9bd56570b8923641641f723e270c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
