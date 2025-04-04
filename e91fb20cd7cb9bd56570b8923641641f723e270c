@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d3066e_5de2d2c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-04T19:23:08Z",
+      "side": 1,
+      "message": "PTAL. Let\u0027s land this to be able to test remote imports for real.\nI\u0027ll also land similar CLs in a bunch of other repos, so we can also see how this stuff works when loading packages in parallel.",
+      "revId": "e91fb20cd7cb9bd56570b8923641641f723e270c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
