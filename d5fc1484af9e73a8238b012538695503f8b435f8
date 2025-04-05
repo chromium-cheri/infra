@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c980d350_3ac5589f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-04-05T16:42:15Z",
+      "side": 1,
+      "message": "os.Stat() failure",
+      "range": {
+        "startLine": 10,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "d5fc1484af9e73a8238b012538695503f8b435f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b557055_c9e7b4c7",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-04-05T16:42:15Z",
+      "side": 1,
+      "message": "I\u0027d say use Error level logging",
+      "range": {
+        "startLine": 293,
+        "startChar": 12,
+        "endLine": 293,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "420bcf72_70e49c14",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/package_index/kzip.go",
+              "range": {
+                "startLine": 293,
+                "startChar": 0,
+                "endLine": 294,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tlogging.Errorf(ctx, \"os.Stat(%s): %s\", fname, err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d5fc1484af9e73a8238b012538695503f8b435f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
