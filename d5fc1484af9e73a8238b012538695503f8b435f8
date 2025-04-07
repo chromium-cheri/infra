@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4403f2dc_d8b97bf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-04-07T18:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c980d350_3ac5589f",
+      "range": {
+        "startLine": 10,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "d5fc1484af9e73a8238b012538695503f8b435f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b557055_c9e7b4c7",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "d5fc1484af9e73a8238b012538695503f8b435f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d12308_696b3eeb",
+        "filename": "go/src/infra/cmd/package_index/kzip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-04-07T18:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b557055_c9e7b4c7",
+      "range": {
+        "startLine": 293,
+        "startChar": 12,
+        "endLine": 293,
+        "endChar": 20
+      },
       "revId": "d5fc1484af9e73a8238b012538695503f8b435f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
