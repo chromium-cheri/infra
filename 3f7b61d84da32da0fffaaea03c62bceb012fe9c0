@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "344f4ede_aaec4725",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/extension_build_failure.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T07:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58db29ab_439dd8d6",
+      "revId": "3f7b61d84da32da0fffaaea03c62bceb012fe9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1775abbb_07c2ff05",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-07T03:20:18Z",
       "side": 1,
       "message": "this should probably be moved to the return after the second box or in the second box, this would preserve styling between loading and displaying.",
+      "revId": "3f7b61d84da32da0fffaaea03c62bceb012fe9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b740d297_c971745c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/extension_build_failure.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T07:29:03Z",
+      "side": 1,
+      "message": "It would have to be directly inside the enclosing box, everything in there depends on extension in one way or another.  I kept it here (but wrapped it in a box) for better readability.",
+      "parentUuid": "1775abbb_07c2ff05",
       "revId": "3f7b61d84da32da0fffaaea03c62bceb012fe9c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +119,24 @@
           ]
         }
       ],
+      "revId": "3f7b61d84da32da0fffaaea03c62bceb012fe9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d672e1e3_69e2bb42",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/rev_range.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2025-04-07T07:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6916f4a8_d199473d",
       "revId": "3f7b61d84da32da0fffaaea03c62bceb012fe9c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
