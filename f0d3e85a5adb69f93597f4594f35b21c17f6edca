@@ -52,6 +52,24 @@
       "parentUuid": "e69ae51a_38a0e405",
       "revId": "f0d3e85a5adb69f93597f4594f35b21c17f6edca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1b3360_71676200",
+        "filename": "go/src/infra/cmd/labtunnel/README.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-04-07T17:13:28Z",
+      "side": 1,
+      "message": "thx for fix",
+      "parentUuid": "44c45214_28fe0392",
+      "revId": "f0d3e85a5adb69f93597f4594f35b21c17f6edca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
