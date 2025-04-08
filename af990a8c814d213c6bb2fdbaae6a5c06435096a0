@@ -225,6 +225,24 @@
       "parentUuid": "a5e0612d_8a4ce8f1",
       "revId": "af990a8c814d213c6bb2fdbaae6a5c06435096a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a00cb043_7c88610f",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2025-04-08T18:51:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b47e45ff_97c68306",
+      "revId": "af990a8c814d213c6bb2fdbaae6a5c06435096a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
