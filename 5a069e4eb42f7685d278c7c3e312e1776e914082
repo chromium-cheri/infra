@@ -16,6 +16,157 @@
       "message": "Adding Chris as Derek is no longer on CrOS. \n\n@bbrotherton, should we wait until Jason is back before we land this? I think we can land it now.",
       "revId": "5a069e4eb42f7685d278c7c3e312e1776e914082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e338296_25849eea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2025-04-08T19:22:17Z",
+      "side": 1,
+      "message": "I have a few comments/nits, also Jason\u0027s led job only tested up to cros-test-finder from what I can tell and didn\u0027t execute.  So prefer to not land this until:\n\n- Either I can do some work on it (other things keep popping up first taking priority)\n- Or Jason is back and can fix nits\n\nEither way need a full E2E run.",
+      "parentUuid": "3ecd75a8_63466d55",
+      "revId": "5a069e4eb42f7685d278c7c3e312e1776e914082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb46e37b_928b1892",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/cli/testexecserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2025-04-08T19:22:17Z",
+      "side": 1,
+      "message": "@billyzhao@chromium.org I notice we use metadata from both g3/AOSP.\n\nprobably not a major issue but not sure how the suite tag gets set for the AOSP builds but from what I see it may be hardcoded to billy_demo meaning we could mess with your Wi-Fi tests that run under that name.",
+      "revId": "5a069e4eb42f7685d278c7c3e312e1776e914082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21e5dc0_ef25fd07",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/cli/testexecserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2025-04-08T19:22:17Z",
+      "side": 1,
+      "message": "nit: I wonder if this should be GetUniqueMoblyZipArtifacts to make it more readable also update some of the other variables here to indicate this is for Mobly not just any old android zip files.",
+      "range": {
+        "startLine": 123,
+        "startChar": 27,
+        "endLine": 123,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f2b85675_41d863cf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/execution/cros-test/cli/testexecserver.go",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "\tmoblyArtifacts, err :\u003d finders.GetUniqueMoblyZipArtifacts(matchedMdList)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/execution/cros-test/cli/testexecserver.go",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "\tif len(moblyArtifacts) \u003e 0 {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/execution/cros-test/cli/testexecserver.go",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err :\u003d finders.FetchAndInstallZipArtifacts(ctx, logger, androidBasePath, androidDir, moblyArtifacts); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5a069e4eb42f7685d278c7c3e312e1776e914082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2197cb8_f8188176",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/finders/android_build_mobly_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2025-04-08T19:22:17Z",
+      "side": 1,
+      "message": "nit: this should be uniqueZipFiles",
+      "fixSuggestions": [
+        {
+          "fixId": "2fc5dd78_4d668702",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/finders/android_build_mobly_utils.go",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "\tuniqueZipFiles :\u003d make([]string, 0, len(artifacts))\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/finders/android_build_mobly_utils.go",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "\t\tuniqueZipFiles \u003d append(uniqueZipFiles, parfile)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/finders/android_build_mobly_utils.go",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "\treturn uniqueZipFiles, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5a069e4eb42f7685d278c7c3e312e1776e914082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
