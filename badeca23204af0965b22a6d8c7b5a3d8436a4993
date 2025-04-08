@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f25c93_d4ff420d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-04-08T22:49:20Z",
+      "side": 1,
+      "message": "nit: put default at the top",
+      "range": {
+        "startLine": 351,
+        "startChar": 1,
+        "endLine": 351,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "22ff53ce_df5c8da0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+              "range": {
+                "startLine": 351,
+                "startChar": 0,
+                "endLine": 352,
+                "endChar": 0
+              },
+              "replacement": "\tvar numIterations int \u003d 1\n"
+            }
+          ]
+        }
+      ],
+      "revId": "badeca23204af0965b22a6d8c7b5a3d8436a4993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
