@@ -16,6 +16,24 @@
       "message": "why not use golangci-lint installed by infra repo\u0027s DEPS?",
       "revId": "e4cd353d0d94f1a94f0424a1f5ac9d0752489d7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "862f114f_39b8a16b",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-04-08T06:47:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3123f2e0_0bd0454c",
+      "revId": "e4cd353d0d94f1a94f0424a1f5ac9d0752489d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
