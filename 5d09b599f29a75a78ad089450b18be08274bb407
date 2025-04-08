@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2659c849_fba1d86c",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-04-08T04:24:08Z",
+      "side": 1,
+      "message": "Is this case expected? If not, should it have a log and a comment about this case?",
+      "range": {
+        "startLine": 1462,
+        "startChar": 0,
+        "endLine": 1465,
+        "endChar": 0
+      },
+      "revId": "5d09b599f29a75a78ad089450b18be08274bb407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
