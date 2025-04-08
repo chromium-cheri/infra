@@ -9,6 +9,8 @@ definitions.
 
 # Writing and testing new package definitions
 
+asdf
+
 To go along with the support_3pp documentation above, this section will
 give some higher-level advice on writing package definitions.
 
