@@ -34,6 +34,24 @@
       "parentUuid": "05086d21_b506b111",
       "revId": "044ffdd54fcb30c7c8f6dbdc960baa259362813d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce2ec7b4_3b1a2be9",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-04-08T22:03:21Z",
+      "side": 1,
+      "message": "@rgw@google.com fyi, [this](https://pkg.go.dev/cloud.google.com/go/bigquery#section-readme) is how you can get the job id\n```\njobID :\u003d job.ID()\nfmt.Printf(\"The job ID is %s\\n\", jobID)\n```",
+      "parentUuid": "beb220b5_171b72d6",
+      "revId": "044ffdd54fcb30c7c8f6dbdc960baa259362813d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
