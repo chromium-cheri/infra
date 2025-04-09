@@ -17,9 +17,9 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
-	common_utils "go.chromium.org/chromiumos/test/publish/cmd/common-utils"
 
 	"go.chromium.org/infra/cros/cmd/cft/publish/ants-publish/service"
+	"go.chromium.org/infra/cros/cmd/cft/publish/commonutils"
 )
 
 // CLICommand executes the publish as a CLI
@@ -64,7 +64,7 @@ func (cc *CLICommand) Init(args []string) error {
 		return err
 	}
 
-	cc.inputProto, err = common_utils.ParsePublishRequest(cc.inputFile)
+	cc.inputProto, err = commonutils.ParsePublishRequest(cc.inputFile)
 	if err != nil {
 		return fmt.Errorf("unable to parse PublishRequest proto: %w", err)
 	}
