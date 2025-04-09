@@ -40,6 +40,30 @@
       ],
       "revId": "badeca23204af0965b22a6d8c7b5a3d8436a4993",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c63731c_de5224aa",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-04-09T02:52:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99f25c93_d4ff420d",
+      "range": {
+        "startLine": 351,
+        "startChar": 1,
+        "endLine": 351,
+        "endChar": 19
+      },
+      "revId": "badeca23204af0965b22a6d8c7b5a3d8436a4993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
