@@ -83,13 +83,15 @@ func btpeerRepairPlan() *Plan {
 					"Checks the status of the chameleond service on the device to see if it is running.",
 					"Fails if the service is not running and attempts recovery by rebooting.",
 				},
+				Conditions: []string{
+					"Dut is not in WIFICELL_PROTO_AP pool",
+				},
 				ExecName: "btpeer_assert_chameleond_service_is_running",
 				RecoveryActions: []string{
 					"Reboot device and wait for SSH",
 				},
 				RunControl: RunControl_ALWAYS_RUN,
 			},
-
 			// Chameleond release process actions.
 			"Chameleond version is up to date": {
 				Docs: []string{
@@ -97,7 +99,6 @@ func btpeerRepairPlan() *Plan {
 				},
 				Conditions: []string{
 					"Btpeer release process should be chameleond-based",
-					"Btpeer should not have ignore file present",
 				},
 				Dependencies: []string{
 					"Fetch btpeer chameleond release config from GCS",
@@ -107,6 +108,15 @@ func btpeerRepairPlan() *Plan {
 				},
 				ExecName:      "sample_pass",
 				MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			},
+			"Dut is not in WIFICELL_PROTO_AP pool": {
+				Docs: []string{
+					"Verify that DUT is not in WIFICELL_PROTO_AP pool",
+				},
+				ExecName: "dut_not_in_pool",
+				ExecExtraArgs: []string{
+					"wificell_proto_ap",
+				},
 			},
 			"Fetch btpeer chameleond release config from GCS": {
 				Docs: []string{
@@ -188,14 +198,6 @@ func btpeerRepairPlan() *Plan {
 				ExecExtraArgs: []string{
 					"expected_release_process:image",
 				},
-				RunControl: RunControl_RUN_ONCE,
-			},
-			"Btpeer should not have ignore file present": {
-				Docs: []string{
-					"Passes if btpeer doesn't have ignore file (ignore_btpeer_update)",
-					"Btpeer update should be failed if file exists",
-				},
-				ExecName:   "btpeer_assert_ignore_file_present",
 				RunControl: RunControl_RUN_ONCE,
 			},
 			"Btpeer release process should be chameleond-based": {

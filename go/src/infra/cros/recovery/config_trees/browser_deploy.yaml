@@ -122342,11 +122342,6 @@ plans:
               docs:
                 - Passes if the release process this specific btpeer use is image-based.
                 - The btpeer will be chosen to use the chameleond-based process if it is not chosen to use the new image-based release process.
-            - name: Btpeer should not have ignore file present (RUN_ONCE)
-              exec_name: btpeer_assert_ignore_file_present
-              docs:
-                - Passes if btpeer doesn't have ignore file (ignore_btpeer_update)
-                - Btpeer update should be failed if file exists
           dependencies:
             - name: Fetch btpeer chameleond release config from GCS (RUN_ONCE)
               exec_name: btpeer_fetch_btpeer_chameleond_release_config
@@ -122402,6 +122397,13 @@ plans:
           docs:
             - Checks the status of the chameleond service on the device to see if it is running.
             - Fails if the service is not running and attempts recovery by rebooting.
+          conditions:
+            - name: Dut is not in WIFICELL_PROTO_AP pool
+              exec_name: dut_not_in_pool
+              exec_args:
+                - wificell_proto_ap
+              docs:
+                - Verify that DUT is not in WIFICELL_PROTO_AP pool
           recoveries:
             - name: Reboot device and wait for SSH (ALWAYS_RUN) (time:'5m0s')
               exec_name: btpeer_reboot
