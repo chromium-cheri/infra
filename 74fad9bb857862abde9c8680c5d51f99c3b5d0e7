@@ -34,6 +34,24 @@
       ],
       "revId": "74fad9bb857862abde9c8680c5d51f99c3b5d0e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96db60f0_5b1b874b",
+        "filename": "go/src/infra/build/siso/build/failures.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-04-09T04:16:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "214d9c95_cf88ec66",
+      "revId": "74fad9bb857862abde9c8680c5d51f99c3b5d0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
