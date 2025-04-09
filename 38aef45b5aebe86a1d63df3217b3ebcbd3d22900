@@ -16,6 +16,24 @@
       "message": "Around 4 hrs ago, which seems to align with submission of this CL, we\u0027ve started seeing instances where result_adapter fails to parse JSON events because they seem to be cut off. A few example builds where this happened:\n\n- https://ci.chromium.org/b/8718124074222564385\n  - `cannot parse row \"41985223Z\\\",\\\"Action\\\":\\\"pass\\\",\\\"Package\\\":\\\"golang.org/x/tools/gopls/internal/test/integration/misc\\\",\\\"Test\\\":\\\"TestPkgDocFileImports\\\",\\\"Elapsed\\\":0.6}\", invalid character \u0027Z\u0027 after top-level valu`\n  - Notably, that matches the row https://logs.chromium.org/logs/golang/buildbucket/cr-buildbucket/8718124074222564385/+/u/step/33/log/2#L7330_3 which should begin with `{\"Time\":\"2025-04-08T21:15:31.41985223Z\",\"Action\":\"pass\",[...]` if it\u0027s not cut off.\n- https://ci.chromium.org/b/8718122316782957553\n  - `cannot parse row \"04-08T21:39:19.700820441Z\\\",\\\"Action\\\":\\\"output\\\",\\\"Package\\\":\\\"cmd/vendor/golang.org/x/tools/go/analysis/passes/waitgroup\\\",\\\"Output\\\":\\\"?   \\\\tcmd/vendor/golang.org/x/tools/go/analysis/passes/waitgroup\\\\t[no test files]\\\\n\\\"}\", invalid character \u00274\u0027 after top-level value`\n  - Again, there is a complete matching row, but its `{\"Time\":\"2025-` prefix wasn\u0027t included in the row that was being parsed.",
       "revId": "38aef45b5aebe86a1d63df3217b3ebcbd3d22900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "288aed2f_dffdd9ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2025-04-09T00:41:41Z",
+      "side": 1,
+      "message": "result_adapter normally needs to be rolled into staging and prod to take effects. But I will take a look.",
+      "parentUuid": "b8972cee_d0150821",
+      "revId": "38aef45b5aebe86a1d63df3217b3ebcbd3d22900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
