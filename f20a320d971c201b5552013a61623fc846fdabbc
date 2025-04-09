@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "346feafc_dd3156e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-04-09T10:10:52Z",
+      "side": 1,
+      "message": "Hi @xianuowang@chromium.org, after removing some of the exec and DUT pinging, and manually running `./cros-tool-runner serve --port 35849` with your pointers, I am able to run the audit locally with local changes of the exec. Although I see that the audit passes, but I couldn\u0027t find the logs messages from the audit, do you know where I can see them? More details in b/407462591#comment6",
+      "parentUuid": "a0f98fa5_7ca6db68",
+      "revId": "f20a320d971c201b5552013a61623fc846fdabbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e6ac0b0_7eb8918a",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
         "patchSetId": 2
