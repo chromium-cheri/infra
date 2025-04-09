@@ -99,6 +99,10 @@ func TestIDEAnalysis(t *testing.T) {
 			mtime:     2 * time.Millisecond,
 			generated: true,
 		},
+		filepath.Join(topDir, "out/siso/obj/foo.inputdeps.stamp"): {
+			mtime:     1 * time.Millisecond,
+			generated: true,
+		},
 		filepath.Join(topDir, "out/siso/obj/protoc.o"): {
 			content:   "protoc obj",
 			mtime:     1 * time.Millisecond,
@@ -123,6 +127,7 @@ func TestIDEAnalysis(t *testing.T) {
 
 		c := &ideAnalysisRun{}
 		c.init()
+		c.execRoot = topDir
 		c.dir = "out/siso"
 
 		defer func() {
@@ -251,6 +256,7 @@ func TestIDEAnalysis(t *testing.T) {
 
 		c := &ideAnalysisRun{}
 		c.init()
+		c.execRoot = topDir
 		c.dir = "out/siso"
 
 		defer func() {
@@ -379,6 +385,7 @@ func TestIDEAnalysis(t *testing.T) {
 
 		c := &ideAnalysisRun{}
 		c.init()
+		c.execRoot = topDir
 		c.dir = "out/siso"
 
 		defer func() {
@@ -507,6 +514,7 @@ func TestIDEAnalysis(t *testing.T) {
 
 		c := &ideAnalysisRun{}
 		c.init()
+		c.execRoot = topDir
 		c.dir = "out/siso"
 
 		defer func() {
