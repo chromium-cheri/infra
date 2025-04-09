@@ -36286,7 +36286,6 @@ plans:
         - name: Chameleond version is up to date ('sample_pass')
           conditions:
             - name: Btpeer release process should be chameleond-based ('btpeer_assert_release_process_matches') (RUN_ONCE)
-            - name: Btpeer should not have ignore file present ('btpeer_assert_ignore_file_present') (RUN_ONCE)
           dependencies:
             - name: Fetch btpeer chameleond release config from GCS ('btpeer_fetch_btpeer_chameleond_release_config') (RUN_ONCE)
             - name: Identify expected chameleond release bundle ('btpeer_identify_expected_chameleond_release_bundle') (RUN_ONCE)
@@ -36303,6 +36302,8 @@ plans:
                     - name: Install expected chameleond release bundle ('btpeer_install_expected_chameleond_release_bundle') (time:'15m0s')
                     - name: Reboot device and wait for SSH ('btpeer_reboot') (ALWAYS_RUN) (time:'5m0s')
         - name: Chameleond service is running ('btpeer_assert_chameleond_service_is_running') (ALWAYS_RUN)
+          conditions:
+            - name: Dut is not in WIFICELL_PROTO_AP pool ('dut_not_in_pool')
           recoveries:
             - name: Reboot device and wait for SSH ('btpeer_reboot') (ALWAYS_RUN) (time:'5m0s')
         - name: Device has been rebooted recently ('btpeer_assert_uptime_is_less_than_duration')
