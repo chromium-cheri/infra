@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6675a2c_7b58b954",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-04-09T06:10:54Z",
+      "side": 1,
+      "message": "Is this a new config?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "6bc60b621e37c3670b60cb246f2c79f827b20c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdeb4dc4_338ab215",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-04-09T06:10:54Z",
+      "side": 1,
+      "message": "Is this a new config?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "6bc60b621e37c3670b60cb246f2c79f827b20c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
