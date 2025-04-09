@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "214d9c95_cf88ec66",
+        "filename": "go/src/infra/build/siso/build/failures.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-04-09T03:56:04Z",
+      "side": 1,
+      "message": "Can you add a brief comment about this struct?",
+      "fixSuggestions": [
+        {
+          "fixId": "d4fd70d9_8e383e7a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/failures.go",
+              "range": {
+                "startLine": 12,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": "// failures manages number of failures.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "74fad9bb857862abde9c8680c5d51f99c3b5d0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
