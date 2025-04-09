@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b24f973_07b14abe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2025-04-09T10:16:04Z",
+      "side": 1,
+      "message": "CR+1, on the condition that the on-going test proves that this CL can correctly report the camera status on previously failed models.",
+      "revId": "52f6dbd48d68e45cf8306d8950f0124e4dc92ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
