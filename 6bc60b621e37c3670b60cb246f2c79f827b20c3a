@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e530ebd_653009a7",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-04-09T06:23:02Z",
+      "side": 1,
+      "message": "This came from migrate command, maybe from\nhttps://github.com/golangci/golangci-lint/blob/06cc97c52b79176477558b6d1222ee504d25f02b/pkg/commands/internal/migrate/migrate_formatters.go#L21",
+      "parentUuid": "b6675a2c_7b58b954",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "6bc60b621e37c3670b60cb246f2c79f827b20c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdeb4dc4_338ab215",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-09T06:10:54Z",
       "side": 1,
       "message": "Is this a new config?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "6bc60b621e37c3670b60cb246f2c79f827b20c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e06059d_15d5cd1c",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-04-09T06:23:02Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "bdeb4dc4_338ab215",
       "range": {
         "startLine": 91,
         "startChar": 0,
