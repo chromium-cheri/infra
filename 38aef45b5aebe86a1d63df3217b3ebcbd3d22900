@@ -34,6 +34,24 @@
       "parentUuid": "b8972cee_d0150821",
       "revId": "38aef45b5aebe86a1d63df3217b3ebcbd3d22900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f3b09b_7c6a5fbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-04-09T00:46:46Z",
+      "side": 1,
+      "message": "It seems we\u0027re using result_adapter at the [latest](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/experimental/golangbuild/tools.go;l\u003d40;drc\u003dd158479cea677154e162ed205706717645e7b437) tag for Go\u0027s CI. I\u0027ll look into possibly changing that to something like `prod`, thanks.\n\nFWIW, to me the problem seems to be related to the `captureOutput` field. It\u0027s not documented, but it\u0027s set in [cmd_go.go](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/tools/result_adapter/cmd_go.go;l\u003d55;drc\u003da9f0ee99de7ad38d0d31495a00abe796d5962d6e) and its previous behavior was making `runTestCmd` return the (complete) output. It seems its value is unused now, and only the last 10 KB are returned from `runTestCmd`.",
+      "parentUuid": "288aed2f_dffdd9ed",
+      "revId": "38aef45b5aebe86a1d63df3217b3ebcbd3d22900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
