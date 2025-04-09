@@ -69,28 +69,49 @@ func FetchInstalledChameleondBundleCommit(ctx context.Context, sshRunner ssh.Run
 
 // InstallChameleondBundle installs chameleond on the btpeer using the bundle
 // archive at the provided path on the host.
-func InstallChameleondBundle(ctx context.Context, sshRunner ssh.Runner, pathToBundleOnHost string) error {
-	if _, err := sshRunner.Run(
-		ctx,
-		10*time.Minute,
+func InstallChameleondBundle(ctx context.Context, sshRunner ssh.Runner, pathToBundleOnHost string, installBluetoothGRPC bool) error {
+	if installBluetoothGRPC {
+		if _, err := sshRunner.Run(
+			ctx,
+			30*time.Minute,
 
-		// Enter install dir and extract bundle contents to it.
-		"cd", fmt.Sprintf("'%s'", installDir), "&&",
-		"tar", "zxf", fmt.Sprintf("'%s'", pathToBundleOnHost), "-C", ".", "&&",
+			// Enter install dir and extract bundle contents to it.
+			"cd", fmt.Sprintf("'%s'", installDir), "&&",
+			"tar", "zxf", fmt.Sprintf("'%s'", pathToBundleOnHost), "-C", ".", "&&",
 
-		// Enter extracted bundle folder.
-		"cd", "\"$(find -mindepth 1 -maxdepth 1 -type d)\"", "&&",
+			// Enter extracted bundle folder.
+			"cd", "\"$(find -mindepth 1 -maxdepth 1 -type d)\"", "&&",
 
-		// Install chameleond.
-		"make", "install",
-		"REMOTE_INSTALL=TRUE",
-		fmt.Sprintf("HOST_NOW=%q", time.Now().Format("2006-01-02 03:04:05")),
-		"BUNDLE_VERSION=9999",
-		"CHAMELEON_BOARD=fpga_tio",
-		"NEEDS_SYSTEM_UPDATE=TRUE",
-		"PY_VERSION=python3",
-	); err != nil {
-		return errors.Annotate(err, "failed to install chameleond bundle").Err()
+			// Install chameleond.
+			"make", "rpi-local-install",
+			"NEEDS_SYSTEM_UPDATE=TRUE",
+			"INSTALL_GRPC=TRUE",
+		); err != nil {
+			return errors.Annotate(err, "failed to install chameleond bundle").Err()
+		}
+	} else {
+		if _, err := sshRunner.Run(
+			ctx,
+			10*time.Minute,
+
+			// Enter install dir and extract bundle contents to it.
+			"cd", fmt.Sprintf("'%s'", installDir), "&&",
+			"tar", "zxf", fmt.Sprintf("'%s'", pathToBundleOnHost), "-C", ".", "&&",
+
+			// Enter extracted bundle folder.
+			"cd", "\"$(find -mindepth 1 -maxdepth 1 -type d)\"", "&&",
+
+			// Install chameleond.
+			"make", "install",
+			"REMOTE_INSTALL=TRUE",
+			fmt.Sprintf("HOST_NOW=%q", time.Now().Format("2006-01-02 03:04:05")),
+			"BUNDLE_VERSION=9999",
+			"CHAMELEON_BOARD=fpga_tio",
+			"NEEDS_SYSTEM_UPDATE=TRUE",
+			"PY_VERSION=python3",
+		); err != nil {
+			return errors.Annotate(err, "failed to install chameleond bundle").Err()
+		}
 	}
 	return nil
 }
