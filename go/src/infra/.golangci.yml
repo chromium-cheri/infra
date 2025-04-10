@@ -14,8 +14,6 @@ linters:
   disable:
     # There are also many unchecked errors.
     - errcheck
-    # Some projects are not ineffassign-clean yet.
-    - ineffassign
     # There are many, many unused functions.
     - unused
   settings:
@@ -51,6 +49,10 @@ linters:
       - path: (.+)\.go$
         # Exclude specific error checking patterns
         text: Error return value of .((os\.)?std(out|err)\..*|.*Close|.*Flush|os\.Remove(All)?|.*printf?|os\.(Un)?Setenv). is not checked
+      # TODO(b/398333401): Reduce this exlucde by cleaning up ineffective assignments.
+      - linters:
+        - ineffassign
+        path: ^(appengine|chromeperf|cmd|cr_builder_health|cros|experimental|fleetconsole|qscheduler|rts|tools|unifiedfleet)/
     paths:
       # Ignore files under third_party dir.
       - ^third_party/.*\.go$
