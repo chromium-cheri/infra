@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0064d0a7_429fa8b4",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/rri/datamodel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-04-10T09:56:34Z",
+      "side": 1,
+      "message": "nit: can be simplified",
+      "fixSuggestions": [
+        {
+          "fixId": "321e66c4_8075edf6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/rri/datamodel.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "\t\tstatus :\u003d fleetconsolerpc.ResourceRequest_NOT_STARTED\n\t\treturn \u0026status\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/rri/datamodel.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "\t\tstatus :\u003d fleetconsolerpc.ResourceRequest_IN_PROGRESS\n\t\treturn \u0026status\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/rri/datamodel.go",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "\t\tstatus :\u003d fleetconsolerpc.ResourceRequest_COMPLETED\n\t\treturn \u0026status\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/rri/datamodel.go",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fd9a3aa4a37ed79d8de7dd4b434794134ea86343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d69dfb_bce3c76d",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/orderby_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-04-10T09:56:34Z",
+      "side": 1,
+      "message": "nit: can be simplified.",
+      "fixSuggestions": [
+        {
+          "fixId": "934209fa_486919ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/queryutils/orderby_generator.go",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "\tif orderBy !\u003d \"\" {\n\t\tq.orderByClause \u003d \"ORDER BY \" + orderBy\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/queryutils/orderby_generator.go",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "fd9a3aa4a37ed79d8de7dd4b434794134ea86343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
