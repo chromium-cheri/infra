@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc172e18_bd89b451",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-04-10T22:49:40Z",
+      "side": 0,
+      "message": "Removing this is actually a breaking change for the AL test results which are uploaded via RDB and supported in Testhaus chromeos project.\n\nIMO, we should keep this for now until the downstream changes are ready in place.\n\nI created a tracking bug. Can you please add a TODO comment here and keep the existing code?\n\nFYI @abergman@google.com @jkusuma@google.com",
+      "range": {
+        "startLine": 466,
+        "startChar": 4,
+        "endLine": 469,
+        "endChar": 5
+      },
+      "revId": "f1de558ee181f71e63c1def1e54ecbb792bc94d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
