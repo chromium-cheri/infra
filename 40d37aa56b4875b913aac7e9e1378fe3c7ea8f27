@@ -16,6 +16,24 @@
       "message": "the golint tryjob(s) in my CL failed, and I wonder if it\u0027s possibly because of this patch.\nhttps://ci.chromium.org/ui/p/infra/builders/try/luci-go-lint/b8718044647481390545/overview",
       "revId": "40d37aa56b4875b913aac7e9e1378fe3c7ea8f27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4f9992_037b8bc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-04-10T03:09:15Z",
+      "side": 1,
+      "message": "Sorry, https://crrev.com/c/6440153 will fix that.",
+      "parentUuid": "b3800035_897c020f",
+      "revId": "40d37aa56b4875b913aac7e9e1378fe3c7ea8f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
