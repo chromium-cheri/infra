@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8794e0e_9b5a9faa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-10T18:08:28Z",
+      "side": 1,
+      "message": "If you want to see more PARIS run time logging, `-verbose` should do it, for log from DUT side collected during PARIS run I\u0027m not sure if we do that for local run, pulled otabek in the bug.",
+      "parentUuid": "346feafc_dd3156e0",
+      "revId": "f20a320d971c201b5552013a61623fc846fdabbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e6ac0b0_7eb8918a",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
         "patchSetId": 2
