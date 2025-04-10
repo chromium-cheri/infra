@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874c683b_f7e08107",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-10T19:54:21Z",
+      "side": 1,
+      "message": "what is difference with cros_has_enough_index_nodes?",
+      "range": {
+        "startLine": 215,
+        "startChar": 17,
+        "endLine": 215,
+        "endChar": 70
+      },
+      "revId": "f1de558ee181f71e63c1def1e54ecbb792bc94d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
