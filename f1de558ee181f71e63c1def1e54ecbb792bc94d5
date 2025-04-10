@@ -46,6 +46,30 @@
       },
       "revId": "f1de558ee181f71e63c1def1e54ecbb792bc94d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fffe2042_d2f220f5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-10T20:19:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7fd74464_b49216d6",
+      "range": {
+        "startLine": 215,
+        "startChar": 17,
+        "endLine": 215,
+        "endChar": 70
+      },
+      "revId": "f1de558ee181f71e63c1def1e54ecbb792bc94d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
