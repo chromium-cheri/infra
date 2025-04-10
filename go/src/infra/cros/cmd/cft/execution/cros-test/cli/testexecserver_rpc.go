@@ -19,7 +19,7 @@ import (
 	"go.chromium.org/chromiumos/lro"
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/cmd/cft/execution/cros-test/internal/common"
+	internalcommon "go.chromium.org/infra/cros/cmd/cft/execution/cros-test/internal/common"
 )
 
 // ExecutionServiceServer implementation of dut_service.proto
@@ -92,7 +92,7 @@ func (s *ExecutionServiceServer) RunTests(ctx context.Context, req *api.CrosTest
 }
 
 func (s *ExecutionServiceServer) loadResultsDir(req *api.CrosTestRequest) (string, error) {
-	_, resultsSubDir, err := common.UnpackMetadata(req)
+	_, resultsSubDir, err := internalcommon.UnpackMetadata(req)
 	if err != nil {
 		return "", err
 	}
@@ -107,6 +107,11 @@ func (s *ExecutionServiceServer) loadResultsDir(req *api.CrosTestRequest) (strin
 }
 
 func updateShadowConfig() error {
+	// If autotest directory does not exist, then the autotest program
+	// cannot be run and there is no need for the shadown_config.ini
+	if _, err := os.Stat("/usr/local/autotest"); os.IsNotExist(err) {
+		return nil
+	}
 	if imageStorageServer := os.Getenv("DRONE_AGENT_GCS_IMAGE_STORAGE_SERVER"); imageStorageServer != "" {
 		shadowConfig := "/usr/local/autotest/shadow_config.ini"
 		f, err := os.Create(shadowConfig)
