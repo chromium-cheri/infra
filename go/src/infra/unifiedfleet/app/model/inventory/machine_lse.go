@@ -620,12 +620,7 @@ func putMachineLSEMaintenanceConfig(ctx context.Context, id string, configName s
 		return machineLSE, err
 	}
 	machineLSE.MaintenanceConfigName = configName
-	machineLSE.UpdateTime = ptypes.TimestampNow()
-	pm, err := ufsds.Put(ctx, machineLSE, newMachineLSEEntity, update)
-	if err == nil {
-		return pm.(*ufspb.MachineLSE), err
-	}
-	return nil, err
+	return putMachineLSE(ctx, machineLSE, update)
 }
 
 // Redacts machineLSE ownership for updates by either changing the ownership to existing values or

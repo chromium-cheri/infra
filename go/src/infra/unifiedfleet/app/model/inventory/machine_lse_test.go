@@ -34,6 +34,12 @@ func mockMachineLSEWithOwnership(id string, ownership *ufspb.OwnershipData) *ufs
 	return machine
 }
 
+func mockMachineLSEWithMaintenanceConfig(id string, configName string) *ufspb.MachineLSE {
+	machine := mockMachineLSE(id)
+	machine.MaintenanceConfigName = configName
+	return machine
+}
+
 func mockMachineLSEWithRealm(id, realm string) *ufspb.MachineLSE {
 	return &ufspb.MachineLSE{
 		Name:  id,
@@ -165,6 +171,39 @@ func TestUpdateMachineOwnership(t *testing.T) {
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring(InternalError))
+		})
+	})
+}
+
+func TestUpdateMachineLSEMaintenanceConfig(t *testing.T) {
+	// Tests the ownership update scenarios for a machine
+	t.Parallel()
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	configName1 := "maintenance_config_1"
+	configName2 := "maintenance_config_1_updated"
+
+	machineLSE1 := mockMachineLSEWithMaintenanceConfig("machineLSE-1", configName1)
+	machineLSE2 := mockMachineLSEWithMaintenanceConfig("machineLSE-1", configName2)
+
+	ftt.Run("UpdateMachine", t, func(t *ftt.Test) {
+		t.Run("Update existing machine with maintenance config", func(t *ftt.Test) {
+			resp, err := CreateMachineLSE(ctx, machineLSE1)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, resp, should.Match(machineLSE1))
+
+			// Maintenance config name should be updated
+			resp, err = UpdateMachineLSEMaintenanceConfig(ctx, resp.Name, configName1)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, resp.GetMaintenanceConfigName(), should.Match(configName1))
+
+			// Maintenance config name should be updated
+			resp, err = UpdateMachineLSE(ctx, machineLSE2)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, resp.GetMaintenanceConfigName(), should.Match(configName2))
+
+			resp, err = GetMachineLSE(ctx, "machineLSE-1")
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, resp.GetMaintenanceConfigName(), should.Match(configName2))
 		})
 	})
 }
