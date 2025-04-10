@@ -8,11 +8,11 @@ import (
 	"context"
 	"fmt"
 
-	m "go.chromium.org/infra/tools/migrator"
-	"go.chromium.org/infra/tools/migrator/plugin"
-
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/logging"
+
+	m "go.chromium.org/infra/tools/migrator"
+	"go.chromium.org/infra/tools/migrator/plugin"
 )
 
 type impl struct{}
