@@ -40,6 +40,30 @@
       ],
       "revId": "958fe48e3e73084a67f0bc29f047961a60394c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "929114f1_4a715a67",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-04-10T15:57:21Z",
+      "side": 1,
+      "message": "lol, don\u0027t know how I wrote this without finishing the sentence",
+      "parentUuid": "dfcc8b67_72998b93",
+      "range": {
+        "startLine": 215,
+        "startChar": 17,
+        "endLine": 215,
+        "endChar": 50
+      },
+      "revId": "958fe48e3e73084a67f0bc29f047961a60394c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
