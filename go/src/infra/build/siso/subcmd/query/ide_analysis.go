@@ -41,11 +41,10 @@ import (
 type ideAnalysisRun struct {
 	subcommands.CommandRunBase
 
-	dir         string
-	fname       string
-	fsopt       *hashfs.Option
-	depsLogFile string
-	format      string
+	dir    string
+	fname  string
+	fsopt  *hashfs.Option
+	format string
 }
 
 const ideAnalysisUsage = `query ninja build graph for Cider-G.
