@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba8b8706_78304e71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-04-10T08:26:34Z",
+      "side": 1,
+      "message": "do we need to use different groups (infra, luci and other) for non-standard packages?\n\ngo/go-style/decisions#import-grouping",
+      "revId": "2024aa0dbf031ec07a22771f20dacc4c9a50bdda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
