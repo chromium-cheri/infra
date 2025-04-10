@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a70a10_f41ab06b",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-10T09:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a54a3b0_9a2f1fbd",
+      "range": {
+        "startLine": 534,
+        "startChar": 5,
+        "endLine": 534,
+        "endChar": 22
+      },
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20b9e392_ce7b2f70",
@@ -99,6 +123,30 @@
           ]
         }
       ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ebbd8e7_e2eb1d62",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-10T09:08:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "20b9e392_ce7b2f70",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 18
+      },
       "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -194,6 +242,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe0cf6a_7deb8ba3",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-10T09:08:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "07d2d931_6365efed",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 34
+      },
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c70aeb68_2996517a",
@@ -241,6 +313,30 @@
           ]
         }
       ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e8ea51_16726651",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-10T09:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c70aeb68_2996517a",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 10
+      },
       "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -302,6 +398,30 @@
           ]
         }
       ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5264575_1ff897cc",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-10T09:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "373d3552_7409437f",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 13
+      },
       "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -377,6 +497,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36877718_045165bb",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-10T09:08:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "996d4653_48d16cb7",
+      "range": {
+        "startLine": 94,
+        "startChar": 18,
+        "endLine": 94,
+        "endChar": 28
+      },
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "143d3ecf_c07d9153",
@@ -434,6 +578,30 @@
           ]
         }
       ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac8eb51_61412647",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-10T09:08:34Z",
+      "side": 1,
+      "message": "Acknowledged\nMay be in a separate CL",
+      "parentUuid": "143d3ecf_c07d9153",
+      "range": {
+        "startLine": 132,
+        "startChar": 35,
+        "endLine": 132,
+        "endChar": 46
+      },
       "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -519,6 +687,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68cafb88_20c1fa6f",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-10T09:08:34Z",
+      "side": 1,
+      "message": "Acknowledged,\nChanged the implementation, function no longer used",
+      "parentUuid": "2f82528e_d9b88ecd",
+      "range": {
+        "startLine": 195,
+        "startChar": 5,
+        "endLine": 195,
+        "endChar": 37
+      },
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74f97e46_a98e0031",
@@ -600,6 +792,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f049c11_6e2077df",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-10T09:08:34Z",
+      "side": 1,
+      "message": "Acknowledged\nChanged the implementation, function no longer used",
+      "parentUuid": "74f97e46_a98e0031",
+      "range": {
+        "startLine": 216,
+        "startChar": 5,
+        "endLine": 216,
+        "endChar": 32
+      },
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e4a351d_44c33c63",
@@ -637,6 +853,30 @@
           ]
         }
       ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a08b13_e56e07f9",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-10T09:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e4a351d_44c33c63",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 6
+      },
       "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -682,6 +922,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4895c46_48cce0c0",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-10T09:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "006507d4_ace88688",
+      "range": {
+        "startLine": 289,
+        "startChar": 1,
+        "endLine": 289,
+        "endChar": 7
+      },
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec4a670b_fc04dda6",
@@ -719,6 +983,30 @@
           ]
         }
       ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45aeb92c_a548ae4b",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-10T09:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec4a670b_fc04dda6",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 19
+      },
       "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -764,6 +1052,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3aa5ff_6a8e0ddd",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-10T09:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3021a9d5_e6f09f6b",
+      "range": {
+        "startLine": 84,
+        "startChar": 22,
+        "endLine": 84,
+        "endChar": 32
+      },
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6b4e5d2_49c40dc7",
@@ -801,6 +1113,30 @@
           ]
         }
       ],
+      "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32af2ef4_796d21fa",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-10T09:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6b4e5d2_49c40dc7",
+      "range": {
+        "startLine": 294,
+        "startChar": 26,
+        "endLine": 294,
+        "endChar": 29
+      },
       "revId": "ba245d1affa37bb624821907d23a11698ccb86ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
