@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f0182cf_8cafaf84",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-11T17:00:42Z",
+      "side": 1,
+      "message": "that will reduce changes in configs and size of the cl.",
+      "parentUuid": "105dab8b_28016267",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 6
+      },
+      "revId": "b5efed335eb93580544a48434067423564a8a815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18d55d3c_a388282f",
         "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/chameleond_execs.go",
         "patchSetId": 4
