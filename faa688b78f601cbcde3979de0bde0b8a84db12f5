@@ -63,6 +63,30 @@
       },
       "revId": "faa688b78f601cbcde3979de0bde0b8a84db12f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b68e7f_ff9216d7",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-04-11T02:35:32Z",
+      "side": 1,
+      "message": "Ah, I see. Does it make sense to print only resolved ones?",
+      "parentUuid": "7084445a_c6aa8997",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 86
+      },
+      "revId": "faa688b78f601cbcde3979de0bde0b8a84db12f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
