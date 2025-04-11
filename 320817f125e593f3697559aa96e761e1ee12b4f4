@@ -22,6 +22,30 @@
       },
       "revId": "320817f125e593f3697559aa96e761e1ee12b4f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc8e6512_39885b46",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1964,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-11T20:20:59Z",
+      "side": 0,
+      "message": "the recovery had dependency which set NO_SSH which override previous set CCD_TESTLAB_ISSUE state.\n\n`Device is SSHable` has dependency to set state NO_SSH. recovery should not had this dependency. i removed them before. seems i missed this one.",
+      "parentUuid": "75d5f2f2_93e78433",
+      "range": {
+        "startLine": 1964,
+        "startChar": 5,
+        "endLine": 1964,
+        "endChar": 23
+      },
+      "revId": "320817f125e593f3697559aa96e761e1ee12b4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
