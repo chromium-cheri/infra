@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105dab8b_28016267",
+        "filename": "go/src/infra/cros/recovery/config/config_btpeer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-11T17:00:03Z",
+      "side": 1,
+      "message": "i think that is temporarily? if yes, then just apply the same  isDUTInProtoAPPool call in the associated exec.",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 6
+      },
+      "revId": "b5efed335eb93580544a48434067423564a8a815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d55d3c_a388282f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/chameleond_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-11T17:00:03Z",
+      "side": 1,
+      "message": "if that is slow rollout for other pools then i would advice to extract it as param of exec to be able to provide a list of pools which can be affected.",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "revId": "b5efed335eb93580544a48434067423564a8a815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b19f7b19_906b4f47",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/chameleond_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-11T17:00:03Z",
+      "side": 1,
+      "message": "please set a bug which associate with a task to remove code. also please add to the isDUTInProtoAPPool function also.",
+      "range": {
+        "startLine": 95,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 18
+      },
+      "revId": "b5efed335eb93580544a48434067423564a8a815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
