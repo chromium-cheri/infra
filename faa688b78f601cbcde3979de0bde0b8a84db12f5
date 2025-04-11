@@ -16,6 +16,29 @@
       "message": "ping",
       "revId": "faa688b78f601cbcde3979de0bde0b8a84db12f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd9a4d8_7f3dc482",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-04-11T02:10:01Z",
+      "side": 1,
+      "message": "Hmm, I think it\u0027s not clear enough what it means. What about printing missing targets? (maybe at L212?)",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 86
+      },
+      "revId": "faa688b78f601cbcde3979de0bde0b8a84db12f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
