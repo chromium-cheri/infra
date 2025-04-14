@@ -34,6 +34,7 @@ func mhRepairPlan() *Plan {
 			"Read bootId",
 			"Device Uptime",
 			"Android: Has repair-request for re-provision",
+			"Clank: re-provision to stable version",
 			"Reset provisioned info",
 			"Verify that DUT is not in DEV mode",
 			"Verify that DUT has default GBB flags",
@@ -622,6 +623,31 @@ func crosRepairActions() map[string]*Action {
 				"Foil: Install Android OS from servo USB-drive",
 				"Update FW and install Android OS from servo USB-drive",
 			},
+		},
+		"Clank: re-provision to stable version": {
+			Docs: []string{
+				"re-provision to stable-version for clank devices.",
+			},
+			Conditions: []string{
+				"Is Android based?",
+				"Run only in clank pools",
+			},
+			ExecName: "android_is_on_os_stable_version",
+			RecoveryActions: []string{
+				"Install Android OS by booting from servo USB-drive",
+				"Foil: Install Android OS from servo USB-drive",
+				"Update FW and install Android OS from servo USB-drive",
+			},
+		},
+		"Run only in clank pools": {
+			Docs: []string{
+				"Verify device is in clank pools.",
+			},
+			ExecName: "dut_is_in_pool",
+			ExecExtraArgs: []string{
+				"chrome",
+			},
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Has repair-request for re-image USB-key": {
 			Docs: []string{

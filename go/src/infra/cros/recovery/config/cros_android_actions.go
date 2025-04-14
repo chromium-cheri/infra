@@ -262,6 +262,14 @@ func androidActions(actions map[string]*Action) {
 			ExecTimeout: &durationpb.Duration{Seconds: 10000},
 			RunControl:  RunControl_ALWAYS_RUN,
 		},
+		"Is Android OS on Stable Version": {
+			Docs: []string{
+				"Validate that OS on the DUT is the same as stable version",
+			},
+			ExecName:               "android_is_on_os_stable_version",
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
 	}
 	for k, v := range am {
 		if _, ok := actions[k]; ok {
