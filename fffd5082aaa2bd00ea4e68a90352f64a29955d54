@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2279a148_5e7e06a7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-04-14T21:27:47Z",
+      "side": 1,
+      "message": "I wonder if there is security concern by doing this? Can somebody create a fake derivative bot and gain the ownership of the hostmachine though it is not actually a derivative bot.",
+      "range": {
+        "startLine": 307,
+        "startChar": 3,
+        "endLine": 307,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c1a4004d_dbf3e38b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+              "range": {
+                "startLine": 307,
+                "startChar": 0,
+                "endLine": 307,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// TODO(b/279485664): Check if this is a valid derivative bot.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fffd5082aaa2bd00ea4e68a90352f64a29955d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a015d11c_0d056346",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-04-14T21:27:47Z",
+      "side": 1,
+      "message": "Curious why machines also need ownership. Are the metrics not on MachineLSEs level but machines level? Does the machines also have similar prefix or naming conventions?",
+      "range": {
+        "startLine": 308,
+        "startChar": 3,
+        "endLine": 308,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "63678a01_b0b171c6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "\t// they have the same ownership also. This is needed because some\n\t// machines are not directly used as bots, but they are used as\n\t// underlying machines for the bots.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fffd5082aaa2bd00ea4e68a90352f64a29955d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
