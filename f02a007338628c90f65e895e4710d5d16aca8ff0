@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce41b13_08dc3e98",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-04-14T23:32:46Z",
+      "side": 1,
+      "message": "move all actions to cros_android_actions.go",
+      "parentUuid": "585fd599_a7a5cf07",
+      "range": {
+        "startLine": 627,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 41
+      },
+      "revId": "f02a007338628c90f65e895e4710d5d16aca8ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25f9e233_130c6679",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-04-14T22:53:09Z",
       "side": 1,
       "message": "nits: i think better to merge the actions first and verify if that is working as expected before apply recovery actions.\n\nalso make action allowed to fail.\n\nnote this plan already running in ATE and we do not want just break anything.",
+      "revId": "f02a007338628c90f65e895e4710d5d16aca8ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb0df97_e25bd4aa",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-04-14T23:32:46Z",
+      "side": 1,
+      "message": "Can you check if the AllowFailAfterRecovery is properly set on the correct action.",
+      "parentUuid": "25f9e233_130c6679",
       "revId": "f02a007338628c90f65e895e4710d5d16aca8ff0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +130,30 @@
           ]
         }
       ],
+      "revId": "f02a007338628c90f65e895e4710d5d16aca8ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ab1144_9d9a5866",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-04-14T23:32:46Z",
+      "side": 1,
+      "message": "Updating to `Is in stable version required pools`",
+      "parentUuid": "29557d8f_0cbb325c",
+      "range": {
+        "startLine": 642,
+        "startChar": 2,
+        "endLine": 642,
+        "endChar": 27
+      },
       "revId": "f02a007338628c90f65e895e4710d5d16aca8ff0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
