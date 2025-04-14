@@ -6,6 +6,7 @@ MKFILE_PATH := $(abspath $(lastword $(MAKEFILE_LIST)))
 PROJECT_PATH := $(patsubst %/,%,$(dir $(MKFILE_PATH)))
 APP_PATH := $(PROJECT_PATH)
 GCP_PROJECT_DEV = unified-fleet-system-dev
+CURRENT_UID:="$(shell id -u):$(shell id -g)"
 
 define help_message
 Helpers for managing ufs project in $(PROJECT_PATH):
@@ -60,3 +61,17 @@ dev: build
 .PHONY: dev-dumper
 dev-dumper: build-dumper
 	./dumper --cloud-project="unified-fleet-system-dev" -http-addr="127.0.0.1:8800" -admin-addr="127.0.0.1:8889"
+
+.PHONY: build-shivas
+build-shivas:
+	go build -o shivas $(PROJECT_PATH)/../cmd/shivas
+
+.PHONY: compose
+compose: build-shivas build-dumper build
+	chmod o+x shivas dumper ufs-service
+	CURRENT_UID=$(CURRENT_UID) docker compose -f e2e/docker-compose.yml build
+	CURRENT_UID=$(CURRENT_UID) docker compose -f e2e/docker-compose.yml up
+
+.PHONY: compose-down
+compose-down:
+	CURRENT_UID=$(CURRENT_UID) docker compose -f e2e/docker-compose.yml down
