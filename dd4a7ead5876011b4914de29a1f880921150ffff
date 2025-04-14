@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f7f982_e03f2fe7",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-04-14T18:38:53Z",
+      "side": 1,
+      "message": "we need enforce prepending of \"AL.\" in the suite name for this case",
+      "range": {
+        "startLine": 443,
+        "startChar": 51,
+        "endLine": 443,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "415f63de_b492175d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+              "range": {
+                "startLine": 443,
+                "startChar": 0,
+                "endLine": 444,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif strings.HasPrefix(suite.GetName(), \"AL.\") {\n"
+            },
+            {
+              "path": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+              "range": {
+                "startLine": 475,
+                "startChar": 0,
+                "endLine": 475,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif l.cliFlags.desktop {\n\t\t\t\tdesktopProvisionFilter :\u003d \u0026api.CTPFilter{\n\t\t\t\t\tContainerInfo: \u0026api.ContainerInfo{\n\t\t\t\t\t\tContainer: \u0026buildapi.ContainerImageInfo{\n\t\t\t\t\t\t\tName: \"desktop-provision-filter\",\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t}\n\t\t\t\tfilters \u003d append(filters, desktopProvisionFilter)\n\t\t\t\tbreak\n\t\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dd4a7ead5876011b4914de29a1f880921150ffff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
