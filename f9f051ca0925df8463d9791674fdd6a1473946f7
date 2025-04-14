@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac0c504c_e8b47604",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/chameleond_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-04-14T15:08:35Z",
+      "side": 1,
+      "message": "For btpeer in the pool that runs AL Mobly test, isn\u0027t it use the ToT Chameleond version?  Is assigning version to 10000 the right method to get ToT Chameleond?",
+      "revId": "f9f051ca0925df8463d9791674fdd6a1473946f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15107ad9_33b6c8a6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/chameleond_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2025-04-14T15:08:35Z",
+      "side": 1,
+      "message": "Please check with johnlai@ to see how to quickly verify the chameleond is up and running in this case.",
+      "revId": "f9f051ca0925df8463d9791674fdd6a1473946f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
