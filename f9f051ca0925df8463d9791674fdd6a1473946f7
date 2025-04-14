@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "588ded8b_cc8ad2bc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/chameleond_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-04-14T15:33:47Z",
+      "side": 1,
+      "message": "Right now this job doesn\u0027t use actual version of ChromeOS or AL, and simply put 999999 in it, by lowering it to 10000, we can upload a new chameleond bundles for AL with bluetooth_grpc with minDutVersion \u003e 0 and \u003c 10 000 and repair job would pick up them instead of one that are used for ChromeOS devices( their version is higher like 17 000+ ) \nI discuss that with John and we agreed that it\u0027s a safest way to update an infra and keep same flow for bluetooth_grpc. \nAt some point I think we would change a cros and AL version to be correct and use those fields as expected",
+      "parentUuid": "ac0c504c_e8b47604",
+      "revId": "f9f051ca0925df8463d9791674fdd6a1473946f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15107ad9_33b6c8a6",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-14T15:08:35Z",
       "side": 1,
       "message": "Please check with johnlai@ to see how to quickly verify the chameleond is up and running in this case.",
+      "revId": "f9f051ca0925df8463d9791674fdd6a1473946f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20515989_bee1e2fa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/chameleond_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-04-14T15:33:47Z",
+      "side": 1,
+      "message": "I don\u0027t think right now in current phase we need to check that, I think we will need to revisit that check when we have 2 options (chameleond and bluetooth_grpc available across the labs) Right now it\u0027s just silent a problem that we already knew and it\u0027s ok, because then device would not come in BROKEN state.",
+      "parentUuid": "15107ad9_33b6c8a6",
       "revId": "f9f051ca0925df8463d9791674fdd6a1473946f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
