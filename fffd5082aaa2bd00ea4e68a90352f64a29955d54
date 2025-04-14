@@ -146,6 +146,30 @@
       },
       "revId": "fffd5082aaa2bd00ea4e68a90352f64a29955d54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde8fa16_82cb0816",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-04-14T22:01:55Z",
+      "side": 1,
+      "message": "Lets discuss this offline",
+      "parentUuid": "9a016dba_395c1809",
+      "range": {
+        "startLine": 308,
+        "startChar": 3,
+        "endLine": 308,
+        "endChar": 36
+      },
+      "revId": "fffd5082aaa2bd00ea4e68a90352f64a29955d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
