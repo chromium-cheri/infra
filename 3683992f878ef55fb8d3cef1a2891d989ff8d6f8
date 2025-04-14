@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fdecb41_f4832311",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-14T21:33:54Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "3683992f878ef55fb8d3cef1a2891d989ff8d6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95542451_9b667915",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-14T21:33:54Z",
+      "side": 1,
+      "message": "no need square brackets as they will printed for array",
+      "range": {
+        "startLine": 42,
+        "startChar": 84,
+        "endLine": 42,
+        "endChar": 88
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "51112341_8183bdab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\t\tc.Flags.StringVar(\u0026c.sort, \"sort\", \"desc\", fmt.Sprintf(\"sort order. Valid options %s\", strings.Join(sortOrderStrings, \", \")))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3683992f878ef55fb8d3cef1a2891d989ff8d6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6848b1a_e0a4e514",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-14T21:33:54Z",
+      "side": 1,
+      "message": "nits: all error messages should be in lower case.",
+      "range": {
+        "startLine": 96,
+        "startChar": 45,
+        "endLine": 96,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2ccb5486_5f441953",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn cmdlib.NewQuietUsageError(c.Flags, \"must specify a key for listing\")\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn cmdlib.NewQuietUsageError(c.Flags, \"missing sort order\")\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn cmdlib.NewQuietUsageError(c.Flags, \"invalid sort order value %s\", c.sort)\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, fmt.Errorf(\"failed to query BQ. %w\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3683992f878ef55fb8d3cef1a2891d989ff8d6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e47478cd_6d21db88",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-14T21:33:54Z",
+      "side": 1,
+      "message": "please add supported values.",
+      "range": {
+        "startLine": 101,
+        "startChar": 65,
+        "endLine": 101,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5b2c7462_d2eee171",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn cmdlib.NewQuietUsageError(c.Flags, \"Invalid sort order value %s. Valid options [%s]\", c.sort, strings.Join(sortOrderStrings, \", \"))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3683992f878ef55fb8d3cef1a2891d989ff8d6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
