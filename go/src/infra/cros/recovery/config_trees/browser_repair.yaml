@@ -6269,11 +6269,6 @@ plans:
               docs:
                 - Passes if the release process this specific btpeer use is image-based.
                 - The btpeer will be chosen to use the chameleond-based process if it is not chosen to use the new image-based release process.
-            - name: Btpeer should not have ignore file present (RUN_ONCE)
-              exec_name: btpeer_assert_ignore_file_present
-              docs:
-                - Passes if btpeer doesn't have ignore file (ignore_btpeer_update)
-                - Btpeer update should be failed if file exists
           dependencies:
             - name: Fetch btpeer chameleond release config from GCS (RUN_ONCE)
               exec_name: btpeer_fetch_btpeer_chameleond_release_config
@@ -6727,10 +6722,10 @@ plans:
                           exec_name: has_stable_version_service_path
                           docs:
                             - Verify if we have access to the service provided access to the stable version
-                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                   exec_name: sample_sleep
                   exec_args:
-                    - sleep:120
+                    - sleep:60
                 - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                   exec_name: cros_disable_software_write_protection_by_servo
                   docs:
@@ -7157,10 +7152,10 @@ plans:
                           exec_name: has_stable_version_service_path
                           docs:
                             - Verify if we have access to the service provided access to the stable version
-                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                   exec_name: sample_sleep
                   exec_args:
-                    - sleep:120
+                    - sleep:60
                 - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                   exec_name: cros_disable_software_write_protection_by_servo
                   docs:
@@ -8899,10 +8894,10 @@ plans:
                           exec_name: has_stable_version_service_path
                           docs:
                             - Verify if we have access to the service provided access to the stable version
-                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                - name: Sleep 10 seconds (Allow to fail) (ALWAYS_RUN) (time:'11s')
                   exec_name: sample_sleep
                   exec_args:
-                    - sleep:120
+                    - sleep:10
                 - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                   exec_name: cros_disable_software_write_protection_by_servo
                   docs:
@@ -8959,10 +8954,10 @@ plans:
                           exec_name: has_stable_version_service_path
                           docs:
                             - Verify if we have access to the service provided access to the stable version
-                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                - name: Sleep 10 seconds (Allow to fail) (ALWAYS_RUN) (time:'11s')
                   exec_name: sample_sleep
                   exec_args:
-                    - sleep:120
+                    - sleep:10
                 - name: Boot on USB-key and install AndroidOS (ALWAYS_RUN) (time:'2h46m40s')
                   exec_name: cros_provision_actions_from_recovery_mode
                   exec_args:
@@ -9149,10 +9144,10 @@ plans:
                           exec_name: has_stable_version_service_path
                           docs:
                             - Verify if we have access to the service provided access to the stable version
-                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                   exec_name: sample_sleep
                   exec_args:
-                    - sleep:120
+                    - sleep:60
                 - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                   exec_name: cros_disable_software_write_protection_by_servo
                   docs:
@@ -9675,10 +9670,10 @@ plans:
                           exec_name: has_stable_version_service_path
                           docs:
                             - Verify if we have access to the service provided access to the stable version
-                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                   exec_name: sample_sleep
                   exec_args:
-                    - sleep:120
+                    - sleep:60
                 - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                   exec_name: cros_disable_software_write_protection_by_servo
                   docs:
@@ -11371,10 +11366,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -12966,10 +12961,10 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                                - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                                   exec_name: sample_sleep
                                   exec_args:
-                                    - sleep:120
+                                    - sleep:60
                                 - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                                   exec_name: cros_disable_software_write_protection_by_servo
                                   docs:
@@ -14561,10 +14556,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -16156,10 +16151,10 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                                - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                                   exec_name: sample_sleep
                                   exec_args:
-                                    - sleep:120
+                                    - sleep:60
                                 - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                                   exec_name: cros_disable_software_write_protection_by_servo
                                   docs:
@@ -17848,10 +17843,10 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                    - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                       exec_name: sample_sleep
                       exec_args:
-                        - sleep:120
+                        - sleep:60
                     - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                       exec_name: cros_disable_software_write_protection_by_servo
                       docs:
@@ -19496,10 +19491,10 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                        - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                           exec_name: sample_sleep
                           exec_args:
-                            - sleep:120
+                            - sleep:60
                         - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                           exec_name: cros_disable_software_write_protection_by_servo
                           docs:
@@ -21638,10 +21633,10 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                        - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                           exec_name: sample_sleep
                           exec_args:
-                            - sleep:120
+                            - sleep:60
                         - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                           exec_name: cros_disable_software_write_protection_by_servo
                           docs:
@@ -25394,10 +25389,10 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                        - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                           exec_name: sample_sleep
                           exec_args:
-                            - sleep:120
+                            - sleep:60
                         - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                           exec_name: cros_disable_software_write_protection_by_servo
                           docs:
@@ -27519,10 +27514,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -29626,10 +29621,10 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                    - name: Sleep 10 seconds (Allow to fail) (ALWAYS_RUN) (time:'11s')
                       exec_name: sample_sleep
                       exec_args:
-                        - sleep:120
+                        - sleep:10
                     - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                       exec_name: cros_disable_software_write_protection_by_servo
                       docs:
@@ -29686,10 +29681,10 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                    - name: Sleep 10 seconds (Allow to fail) (ALWAYS_RUN) (time:'11s')
                       exec_name: sample_sleep
                       exec_args:
-                        - sleep:120
+                        - sleep:10
                     - name: Boot on USB-key and install AndroidOS (ALWAYS_RUN) (time:'2h46m40s')
                       exec_name: cros_provision_actions_from_recovery_mode
                       exec_args:
@@ -29876,10 +29871,10 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                    - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                       exec_name: sample_sleep
                       exec_args:
-                        - sleep:120
+                        - sleep:60
                     - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                       exec_name: cros_disable_software_write_protection_by_servo
                       docs:
@@ -30491,10 +30486,10 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                    - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                       exec_name: sample_sleep
                       exec_args:
-                        - sleep:120
+                        - sleep:60
                     - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                       exec_name: cros_disable_software_write_protection_by_servo
                       docs:
@@ -31906,10 +31901,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -34079,10 +34074,10 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                    - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                       exec_name: sample_sleep
                       exec_args:
-                        - sleep:120
+                        - sleep:60
                     - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                       exec_name: cros_disable_software_write_protection_by_servo
                       docs:
@@ -36079,10 +36074,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -38669,10 +38664,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -42634,10 +42629,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -45303,10 +45298,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -48451,10 +48446,10 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                        - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                           exec_name: sample_sleep
                           exec_args:
-                            - sleep:120
+                            - sleep:60
                         - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                           exec_name: cros_disable_software_write_protection_by_servo
                           docs:
@@ -50094,10 +50089,10 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                        - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                           exec_name: sample_sleep
                           exec_args:
-                            - sleep:120
+                            - sleep:60
                         - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                           exec_name: cros_disable_software_write_protection_by_servo
                           docs:
@@ -51738,10 +51733,10 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                        - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                           exec_name: sample_sleep
                           exec_args:
-                            - sleep:120
+                            - sleep:60
                         - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                           exec_name: cros_disable_software_write_protection_by_servo
                           docs:
@@ -53411,10 +53406,10 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                                - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                                   exec_name: sample_sleep
                                   exec_args:
-                                    - sleep:120
+                                    - sleep:60
                                 - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                                   exec_name: cros_disable_software_write_protection_by_servo
                                   docs:
@@ -55082,10 +55077,10 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                                - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                                   exec_name: sample_sleep
                                   exec_args:
-                                    - sleep:120
+                                    - sleep:60
                                 - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                                   exec_name: cros_disable_software_write_protection_by_servo
                                   docs:
@@ -56766,10 +56761,10 @@ plans:
                                               exec_name: has_stable_version_service_path
                                               docs:
                                                 - Verify if we have access to the service provided access to the stable version
-                                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                                    - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                                       exec_name: sample_sleep
                                       exec_args:
-                                        - sleep:120
+                                        - sleep:60
                                     - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                                       exec_name: cros_disable_software_write_protection_by_servo
                                       docs:
@@ -58439,10 +58434,10 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                                - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                                   exec_name: sample_sleep
                                   exec_args:
-                                    - sleep:120
+                                    - sleep:60
                                 - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                                   exec_name: cros_disable_software_write_protection_by_servo
                                   docs:
@@ -60108,10 +60103,10 @@ plans:
                                               exec_name: has_stable_version_service_path
                                               docs:
                                                 - Verify if we have access to the service provided access to the stable version
-                                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                                    - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                                       exec_name: sample_sleep
                                       exec_args:
-                                        - sleep:120
+                                        - sleep:60
                                     - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                                       exec_name: cros_disable_software_write_protection_by_servo
                                       docs:
@@ -61778,10 +61773,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -63385,10 +63380,10 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                                - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                                   exec_name: sample_sleep
                                   exec_args:
-                                    - sleep:120
+                                    - sleep:60
                                 - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                                   exec_name: cros_disable_software_write_protection_by_servo
                                   docs:
@@ -65041,10 +65036,10 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                                - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                                   exec_name: sample_sleep
                                   exec_args:
-                                    - sleep:120
+                                    - sleep:60
                                 - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                                   exec_name: cros_disable_software_write_protection_by_servo
                                   docs:
@@ -66648,10 +66643,10 @@ plans:
                                               exec_name: has_stable_version_service_path
                                               docs:
                                                 - Verify if we have access to the service provided access to the stable version
-                                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                                    - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                                       exec_name: sample_sleep
                                       exec_args:
-                                        - sleep:120
+                                        - sleep:60
                                     - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                                       exec_name: cros_disable_software_write_protection_by_servo
                                       docs:
@@ -68311,10 +68306,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -69941,10 +69936,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -71541,10 +71536,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -73151,10 +73146,10 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                        - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                           exec_name: sample_sleep
                           exec_args:
-                            - sleep:120
+                            - sleep:60
                         - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                           exec_name: cros_disable_software_write_protection_by_servo
                           docs:
@@ -74849,10 +74844,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -76815,10 +76810,10 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                    - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                       exec_name: sample_sleep
                       exec_args:
-                        - sleep:120
+                        - sleep:60
                     - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                       exec_name: cros_disable_software_write_protection_by_servo
                       docs:
@@ -77334,10 +77329,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -79300,10 +79295,10 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                    - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                       exec_name: sample_sleep
                       exec_args:
-                        - sleep:120
+                        - sleep:60
                     - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                       exec_name: cros_disable_software_write_protection_by_servo
                       docs:
@@ -80026,10 +80021,10 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                        - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                           exec_name: sample_sleep
                           exec_args:
-                            - sleep:120
+                            - sleep:60
                         - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                           exec_name: cros_disable_software_write_protection_by_servo
                           docs:
@@ -81728,10 +81723,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -84975,10 +84970,10 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                        - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                           exec_name: sample_sleep
                           exec_args:
-                            - sleep:120
+                            - sleep:60
                         - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                           exec_name: cros_disable_software_write_protection_by_servo
                           docs:
@@ -86613,10 +86608,10 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                                - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                                   exec_name: sample_sleep
                                   exec_args:
-                                    - sleep:120
+                                    - sleep:60
                                 - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                                   exec_name: cros_disable_software_write_protection_by_servo
                                   docs:
@@ -89802,10 +89797,10 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                        - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                           exec_name: sample_sleep
                           exec_args:
-                            - sleep:120
+                            - sleep:60
                         - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                           exec_name: cros_disable_software_write_protection_by_servo
                           docs:
@@ -91601,10 +91596,10 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                        - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                           exec_name: sample_sleep
                           exec_args:
-                            - sleep:120
+                            - sleep:60
                         - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                           exec_name: cros_disable_software_write_protection_by_servo
                           docs:
@@ -93573,10 +93568,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -95198,10 +95193,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -96793,10 +96788,10 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                                - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                                   exec_name: sample_sleep
                                   exec_args:
-                                    - sleep:120
+                                    - sleep:60
                                 - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                                   exec_name: cros_disable_software_write_protection_by_servo
                                   docs:
@@ -98388,10 +98383,10 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                            - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                               exec_name: sample_sleep
                               exec_args:
-                                - sleep:120
+                                - sleep:60
                             - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                               exec_name: cros_disable_software_write_protection_by_servo
                               docs:
@@ -99983,10 +99978,10 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                                - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                                   exec_name: sample_sleep
                                   exec_args:
-                                    - sleep:120
+                                    - sleep:60
                                 - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                                   exec_name: cros_disable_software_write_protection_by_servo
                                   docs:
@@ -102248,10 +102243,10 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                    - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                       exec_name: sample_sleep
                       exec_args:
-                        - sleep:120
+                        - sleep:60
                     - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                       exec_name: cros_disable_software_write_protection_by_servo
                       docs:
@@ -103070,10 +103065,10 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                    - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                       exec_name: sample_sleep
                       exec_args:
-                        - sleep:120
+                        - sleep:60
                     - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                       exec_name: cros_disable_software_write_protection_by_servo
                       docs:
@@ -103821,10 +103816,10 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                    - name: Sleep 10 seconds (Allow to fail) (ALWAYS_RUN) (time:'11s')
                       exec_name: sample_sleep
                       exec_args:
-                        - sleep:120
+                        - sleep:10
                     - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                       exec_name: cros_disable_software_write_protection_by_servo
                       docs:
@@ -103881,10 +103876,10 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                    - name: Sleep 10 seconds (Allow to fail) (ALWAYS_RUN) (time:'11s')
                       exec_name: sample_sleep
                       exec_args:
-                        - sleep:120
+                        - sleep:10
                     - name: Boot on USB-key and install AndroidOS (ALWAYS_RUN) (time:'2h46m40s')
                       exec_name: cros_provision_actions_from_recovery_mode
                       exec_args:
@@ -104071,10 +104066,10 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                    - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                       exec_name: sample_sleep
                       exec_args:
-                        - sleep:120
+                        - sleep:60
                     - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                       exec_name: cros_disable_software_write_protection_by_servo
                       docs:
@@ -104686,10 +104681,10 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
+                    - name: Sleep 60 seconds (Allow to fail) (ALWAYS_RUN) (time:'1m10s')
                       exec_name: sample_sleep
                       exec_args:
-                        - sleep:120
+                        - sleep:60
                     - name: Disable software write protection via servo (Allow to fail) (ALWAYS_RUN) (time:'1m0s')
                       exec_name: cros_disable_software_write_protection_by_servo
                       docs:
@@ -106657,11 +106652,6 @@ plans:
             - state:BROKEN
         - name: Intel AMT is working (time:'15s')
           exec_name: amt_manager_is_healthy
-          conditions:
-            - name: Intel AMT is available (ALWAYS_RUN) (time:'1m31s')
-              exec_name: amt_manager_amt_available
-              docs:
-                - Ping the AMT interface until it responds to pings.
         - name: Set AMT state to WORKING
           exec_name: amt_manager_set_state
           exec_args:
