@@ -81,6 +81,30 @@
       ],
       "revId": "fffd5082aaa2bd00ea4e68a90352f64a29955d54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a016dba_395c1809",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-04-14T21:30:17Z",
+      "side": 1,
+      "message": "I think all of MacineLSE, Machine and VM should have ownership. In this particular bug, it has nothing to do w/ machine. But for wonership itself, I think we need to set to Machines. Add Gowri in the review.",
+      "parentUuid": "a015d11c_0d056346",
+      "range": {
+        "startLine": 308,
+        "startChar": 3,
+        "endLine": 308,
+        "endChar": 36
+      },
+      "revId": "fffd5082aaa2bd00ea4e68a90352f64a29955d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
