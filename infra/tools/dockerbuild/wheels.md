@@ -7423,6 +7423,17 @@ wheel: <
 >
 ```
 
+* *universal*
+
+### 6.30.1
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/protobuf-py3"
+  version: "version:6.30.2"
+>
+```
+
 
 * *universal*
 
