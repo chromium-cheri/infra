@@ -8,6 +8,8 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"slices"
+	"strings"
 	"time"
 
 	"cloud.google.com/go/bigquery"
@@ -21,6 +23,7 @@ import (
 
 	"go.chromium.org/infra/cmd/shivas/site"
 	"go.chromium.org/infra/cmd/shivas/utils"
+	"go.chromium.org/infra/cmdsupport/cmdlib"
 )
 
 // ChangelogCmd lists the changes made to a particular entity
@@ -36,6 +39,7 @@ var ChangelogCmd = &subcommands.Command{
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.Flags.StringVar(&c.key, "key", "", "a key to query")
 		c.Flags.IntVar(&c.limit, "limit", 100, "limit the number of entries. 0 lists everything")
+		c.Flags.StringVar(&c.sort, "sort", "desc", fmt.Sprintf("sort order. Valid options [%s]", strings.Join(sortOrderStrings, ", ")))
 		return c
 	},
 }
@@ -46,7 +50,10 @@ type changelogRun struct {
 
 	key   string
 	limit int
+	sort  string
 }
+
+var sortOrderStrings = []string{"asc", "desc"}
 
 func (c *changelogRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
@@ -57,12 +64,11 @@ func (c *changelogRun) Run(a subcommands.Application, args []string, env subcomm
 }
 
 func (c *changelogRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) (err error) {
-	ctx := cli.GetContext(a, c, env)
-
-	if c.key == "" {
-		return fmt.Errorf("Must specify a key for listing")
+	if err := c.validateArgs(); err != nil {
+		return err
 	}
 
+	ctx := cli.GetContext(a, c, env)
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
 		return err
@@ -77,7 +83,7 @@ func (c *changelogRun) innerRun(a subcommands.Application, args []string, env su
 		return err
 	}
 
-	logs, err := queryChangelog(ctx, client, c.key, c.limit)
+	logs, err := queryChangelog(ctx, client, c.key, c.sort, c.limit)
 	if err != nil {
 		return err
 	}
@@ -85,17 +91,31 @@ func (c *changelogRun) innerRun(a subcommands.Application, args []string, env su
 	return nil
 }
 
+func (c *changelogRun) validateArgs() error {
+	if c.key == "" {
+		return cmdlib.NewQuietUsageError(c.Flags, "Must specify a key for listing")
+	}
+	if c.sort == "" {
+		return cmdlib.NewQuietUsageError(c.Flags, "Missing sort order")
+	} else if !slices.Contains(sortOrderStrings, c.sort) {
+		return cmdlib.NewQuietUsageError(c.Flags, "Invalid sort order value %s", c.sort)
+	}
+	return nil
+}
+
 // queryChangelog does a BQ query and returns the list of changelogs or error on any errors
-func queryChangelog(ctx context.Context, client *bigquery.Client, key string, limit int) ([]*changelog, error) {
+func queryChangelog(ctx context.Context, client *bigquery.Client, key string, sort string, limit int) ([]*changelog, error) {
 	query := `SELECT change_event.name AS Name, change_event.event_label AS Label,
 	change_event.new_value AS NewVal, change_event.old_value AS OldVal,
 	change_event.comment AS Comment, change_event.update_time AS Stamp,
 	change_event.user_email AS Email FROM ` + "`unified-fleet-system.ufs.change_events` " +
-		`WHERE change_event.name LIKE "%` + key + `%" ORDER BY change_event.update_time DESC`
+		`WHERE change_event.name LIKE "%` + key + `%"`
+	query = query + fmt.Sprintf("ORDER BY change_event.update_time %s", sort)
 	if limit != 0 {
 		// Add the correct limit
 		query = query + fmt.Sprintf(" LIMIT %d", limit)
 	}
+
 	q := client.Query(query)
 	it, err := q.Read(ctx)
 	if err != nil {
