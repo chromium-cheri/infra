@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ad03bbc_e1db1f6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-04-14T21:55:29Z",
+      "side": 1,
+      "message": "Are the derivative bots browser bots and do they have configs defined in the swarming starlark bot.cfg files? Also if there is a design doc can you please add me to it.",
+      "revId": "fffd5082aaa2bd00ea4e68a90352f64a29955d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2279a148_5e7e06a7",
         "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
         "patchSetId": 1
