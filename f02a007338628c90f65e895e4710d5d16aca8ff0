@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585fd599_a7a5cf07",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-14T22:53:09Z",
+      "side": 1,
+      "message": "please rename to `\"Is Android OS on Stable Version\"` and move to cros_android_actions.go",
+      "range": {
+        "startLine": 627,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 41
+      },
+      "revId": "f02a007338628c90f65e895e4710d5d16aca8ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f9e233_130c6679",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-14T22:53:09Z",
+      "side": 1,
+      "message": "nits: i think better to merge the actions first and verify if that is working as expected before apply recovery actions.\n\nalso make action allowed to fail.\n\nnote this plan already running in ATE and we do not want just break anything.",
+      "revId": "f02a007338628c90f65e895e4710d5d16aca8ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29557d8f_0cbb325c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-14T22:53:09Z",
+      "side": 1,
+      "message": "let make it more open and call it `Run only if pool need to be on stable-version`",
+      "range": {
+        "startLine": 642,
+        "startChar": 2,
+        "endLine": 642,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f2a210b2_f37ba264",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 633,
+                "startChar": 0,
+                "endLine": 634,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Run only if pool need to be on stable-version\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 642,
+                "startChar": 0,
+                "endLine": 643,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Run only if pool need to be on stable-version\": {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f02a007338628c90f65e895e4710d5d16aca8ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
