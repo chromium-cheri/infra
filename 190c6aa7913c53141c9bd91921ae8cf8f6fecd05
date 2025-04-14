@@ -16,6 +16,24 @@
       "message": "Thanks.\n\nI ran the command for staging, but removed the PII + deprecated fields completely. I want to submit https://chromium-review.googlesource.com/c/infra/infra/+/6450009 before doing the same for prod to ensure the code matches the production deployment.",
       "revId": "190c6aa7913c53141c9bd91921ae8cf8f6fecd05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5b1f5e_8b21fad0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-04-14T16:13:52Z",
+      "side": 1,
+      "message": "Sgtm, thanks!",
+      "parentUuid": "628e6169_c04c1246",
+      "revId": "190c6aa7913c53141c9bd91921ae8cf8f6fecd05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
