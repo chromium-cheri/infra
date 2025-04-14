@@ -3457,6 +3457,17 @@ wheel: <
 
 * *universal*
 
+### 2.30.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/google-cloud-bigquery-storage-py3"
+  version: "version:2.30.0"
+>
+```
+
+* *universal*
+
 ## **google-cloud-bigtable**
 
 ### 0.28.1
@@ -7420,6 +7431,17 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/protobuf-py3"
   version: "version:6.30.1"
+>
+```
+
+* *universal*
+
+### 6.30.1
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/protobuf-py3"
+  version: "version:6.30.2"
 >
 ```
 
