@@ -262,6 +262,40 @@ func androidActions(actions map[string]*Action) {
 			ExecTimeout: &durationpb.Duration{Seconds: 10000},
 			RunControl:  RunControl_ALWAYS_RUN,
 		},
+		"Is Android OS on Stable Version": {
+			Docs: []string{
+				"Validate that OS on the DUT is the same as stable version",
+			},
+			ExecName:               "android_is_on_os_stable_version",
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"Re-provision to stable version only if required": {
+			Docs: []string{
+				"re-provision to stable-version for stable-version required pools.",
+			},
+			Conditions: []string{
+				"Is Android based?",
+				"Is in stable version required pools",
+			},
+			ExecName: "android_is_on_os_stable_version",
+			RecoveryActions: []string{
+				"Install Android OS by booting from servo USB-drive",
+				"Foil: Install Android OS from servo USB-drive",
+				"Update FW and install Android OS from servo USB-drive",
+			},
+			AllowFailAfterRecovery: true,
+		},
+		"Is in stable version required pools": {
+			Docs: []string{
+				"Verify device is in pools which require to be on stable version.",
+			},
+			ExecName: "dut_is_in_pool",
+			ExecExtraArgs: []string{
+				"chrome",
+			},
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
 	}
 	for k, v := range am {
 		if _, ok := actions[k]; ok {
