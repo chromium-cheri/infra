@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92ecd780_47419535",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-04-14T17:32:31Z",
+      "side": 1,
+      "message": "New run post infra/infra migration: https://ci.chromium.org/b/8717595068903409553\n\nNote test fails trying to install snippet but otherwise everything runs.",
+      "parentUuid": "9e338296_25849eea",
+      "revId": "5a069e4eb42f7685d278c7c3e312e1776e914082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb46e37b_928b1892",
         "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/cli/testexecserver.go",
         "patchSetId": 1
@@ -49,6 +67,24 @@
       "writtenOn": "2025-04-08T19:22:17Z",
       "side": 1,
       "message": "@billyzhao@chromium.org I notice we use metadata from both g3/AOSP.\n\nprobably not a major issue but not sure how the suite tag gets set for the AOSP builds but from what I see it may be hardcoded to billy_demo meaning we could mess with your Wi-Fi tests that run under that name.",
+      "revId": "5a069e4eb42f7685d278c7c3e312e1776e914082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7029a0b9_8fe42d03",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/cli/testexecserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-04-14T17:32:31Z",
+      "side": 1,
+      "message": "Short term, suites are hard coded in a config file similar to G3 Mobly.\n\nLong term, I think we can switch to ATP which will also give us post-submit support. Before I left I looked into partial downloads directly from go/ab and was able to get it working.",
+      "parentUuid": "eb46e37b_928b1892",
       "revId": "5a069e4eb42f7685d278c7c3e312e1776e914082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -114,6 +150,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59108aa1_69be345c",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/cli/testexecserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-04-14T17:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e21e5dc0_ef25fd07",
+      "range": {
+        "startLine": 123,
+        "startChar": 27,
+        "endLine": 123,
+        "endChar": 48
+      },
+      "revId": "5a069e4eb42f7685d278c7c3e312e1776e914082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2197cb8_f8188176",
@@ -165,6 +225,24 @@
           ]
         }
       ],
+      "revId": "5a069e4eb42f7685d278c7c3e312e1776e914082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be450ff_d319da8f",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/finders/android_build_mobly_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-04-14T17:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2197cb8_f8188176",
       "revId": "5a069e4eb42f7685d278c7c3e312e1776e914082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
