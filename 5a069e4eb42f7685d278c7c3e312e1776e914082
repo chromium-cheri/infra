@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e425b1_99e23e12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2025-04-14T18:25:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "92ecd780_47419535",
+      "revId": "5a069e4eb42f7685d278c7c3e312e1776e914082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb46e37b_928b1892",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "Short term, suites are hard coded in a config file similar to G3 Mobly.\n\nLong term, I think we can switch to ATP which will also give us post-submit support. Before I left I looked into partial downloads directly from go/ab and was able to get it working.",
       "parentUuid": "eb46e37b_928b1892",
+      "revId": "5a069e4eb42f7685d278c7c3e312e1776e914082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56491963_0c186a77",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/cli/testexecserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2025-04-14T18:25:58Z",
+      "side": 1,
+      "message": "So that JSON has to be manually generated?",
+      "parentUuid": "7029a0b9_8fe42d03",
       "revId": "5a069e4eb42f7685d278c7c3e312e1776e914082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
