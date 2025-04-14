@@ -34,6 +34,7 @@ func mhRepairPlan() *Plan {
 			"Read bootId",
 			"Device Uptime",
 			"Android: Has repair-request for re-provision",
+			"Re-provision to stable version only if required",
 			"Reset provisioned info",
 			"Verify that DUT is not in DEV mode",
 			"Verify that DUT has default GBB flags",
@@ -623,6 +624,7 @@ func crosRepairActions() map[string]*Action {
 				"Update FW and install Android OS from servo USB-drive",
 			},
 		},
+
 		"Has repair-request for re-image USB-key": {
 			Docs: []string{
 				"Check if UPDATE_USBKEY_IMAGE repair-request is present.",
