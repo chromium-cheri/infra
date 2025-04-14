@@ -143,6 +143,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "101c9c66_b1de8099",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/cli/testexecserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2025-04-14T19:00:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7e0d4f1a_e7662db2",
+      "revId": "5a069e4eb42f7685d278c7c3e312e1776e914082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e21e5dc0_ef25fd07",
