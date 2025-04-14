@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc1fb74f_f5ca7de6",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-04-14T21:42:33Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "95542451_9b667915",
+      "range": {
+        "startLine": 42,
+        "startChar": 84,
+        "endLine": 42,
+        "endChar": 88
+      },
+      "revId": "3683992f878ef55fb8d3cef1a2891d989ff8d6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6848b1a_e0a4e514",
@@ -147,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0b267c_fbf8ab64",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-04-14T21:42:33Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "b6848b1a_e0a4e514",
+      "range": {
+        "startLine": 96,
+        "startChar": 45,
+        "endLine": 96,
+        "endChar": 49
+      },
+      "revId": "3683992f878ef55fb8d3cef1a2891d989ff8d6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e47478cd_6d21db88",
@@ -184,6 +232,30 @@
           ]
         }
       ],
+      "revId": "3683992f878ef55fb8d3cef1a2891d989ff8d6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aaaf18f_aba214f4",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/changelog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-04-14T21:42:33Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "e47478cd_6d21db88",
+      "range": {
+        "startLine": 101,
+        "startChar": 65,
+        "endLine": 101,
+        "endChar": 72
+      },
       "revId": "3683992f878ef55fb8d3cef1a2891d989ff8d6f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
