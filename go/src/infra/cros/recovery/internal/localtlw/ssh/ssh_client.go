@@ -163,6 +163,11 @@ func NewClient(ctx context.Context, addr, username string, config Config) (SSHCl
 	if username != "" {
 		sshConfig.User = username
 	}
+	// Use the ctx deadline as the ssh timeout value
+	deadline, ok := ctx.Deadline()
+	if ok {
+		sshConfig.Timeout = deadline.Sub(time.Now())
+	}
 	log.Debugf(ctx, "SSH config: %+v", *sshConfig)
 	if proxy := config.GetProxy(addr); proxy != nil && proxy.GetConfig() != nil {
 		return newProxyClient(ctx, sshConfig, proxy)
