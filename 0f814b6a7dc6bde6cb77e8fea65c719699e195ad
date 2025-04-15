@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de53188d_5767bcdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-04-15T17:33:28Z",
+      "side": 1,
+      "message": "Adding a template for publishes. Here are LEDs to verify same behavior:\nhttp://ci.chromium.org/b/8717506831644004321\nhttp://ci.chromium.org/b/8717506553082388481",
+      "revId": "0f814b6a7dc6bde6cb77e8fea65c719699e195ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
