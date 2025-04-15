@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79593a17_14e73766",
+        "filename": "go/src/infra/cros/recovery/config_trees/mh_deploy.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 6474,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-04-15T23:45:36Z",
+      "side": 1,
+      "message": "What does \"Allowed to fail as flags can applied but fail by some reason\" mean?",
+      "range": {
+        "startLine": 6474,
+        "startChar": 14,
+        "endLine": 6474,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "724bcc6d_adfe0c4d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config_trees/mh_deploy.yaml",
+              "range": {
+                "startLine": 6474,
+                "startChar": 0,
+                "endLine": 6475,
+                "endChar": 0
+              },
+              "replacement": "            - Allowed to fail as flags can be applied but the command may fail due to various reasons.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "935d01113c829f93137fdb1587d145d71bb9f7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
