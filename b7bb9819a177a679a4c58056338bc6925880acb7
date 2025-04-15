@@ -69,6 +69,24 @@
       "parentUuid": "6d7cc860_997677fc",
       "revId": "b7bb9819a177a679a4c58056338bc6925880acb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd85bf76_7f24a6f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-04-15T16:45:02Z",
+      "side": 1,
+      "message": "I dont think that reduces any amount of copying for the user. If we wrote this as a base class and required the user to provide override implementations of those methods, we would still want to provide them with a similar `template.go` file that they copy over to facilitate basic implementation style.\n\nAnd for more clarification, the current structure of the CL would only require the user to copy over the `template.go` file to use as their service\u0027s `main.go`. The other files would not be copied.",
+      "parentUuid": "4bc10f52_b3aea92b",
+      "revId": "b7bb9819a177a679a4c58056338bc6925880acb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
