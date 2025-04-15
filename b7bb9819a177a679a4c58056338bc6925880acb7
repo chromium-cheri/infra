@@ -33,6 +33,24 @@
       "message": "Just making sure I understand this correctly. The idea here would be to copy/paste this template and use it as a base for a generic service?",
       "revId": "b7bb9819a177a679a4c58056338bc6925880acb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7cc860_997677fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-04-15T16:20:08Z",
+      "side": 1,
+      "message": "Yes, so that you only have to worry about your service details and not setting up the server yourself",
+      "parentUuid": "f7e1d368_a7bf47d1",
+      "revId": "b7bb9819a177a679a4c58056338bc6925880acb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
