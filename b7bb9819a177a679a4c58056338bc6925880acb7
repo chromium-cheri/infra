@@ -51,6 +51,24 @@
       "parentUuid": "f7e1d368_a7bf47d1",
       "revId": "b7bb9819a177a679a4c58056338bc6925880acb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc10f52_b3aea92b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-15T16:26:47Z",
+      "side": 1,
+      "message": "Hmm ok, let me suggest a new idea. What if we turned all of these into structs then have the functions be struct methods. Then you can set a value in the struct as like `businessLogic func(\u003csome args\u003e) error` That way you don\u0027t need to copy and paste but rather just implement the work and this acts as boiler plate that you just need to instantiate and fill with your personal logic. Thoughts on this? @azrahman@google.com I\u0027m curious of you\u0027re thoughts on this as well since I know you did a lot default class stuff in CTPv2.",
+      "parentUuid": "6d7cc860_997677fc",
+      "revId": "b7bb9819a177a679a4c58056338bc6925880acb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
