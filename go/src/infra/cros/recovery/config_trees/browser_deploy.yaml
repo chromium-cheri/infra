@@ -6413,12 +6413,6 @@ plans:
             - state:WORKING
     - name: cros_deploy
       criticalactions:
-        - name: 'Set state: needs_deploy'
-          exec_name: dut_set_state
-          exec_args:
-            - state:needs_deploy
-          docs:
-            - The action set devices with request to be redeployed.
         - name: Check stable versions exist
           exec_name: sample_pass
           docs:

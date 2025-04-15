@@ -2198,7 +2198,6 @@ plans:
         - name: Set state:WORKING ('servo_set_servo_state') (ALWAYS_RUN)
     - name: cros_deploy
       criticalactions:
-        - name: 'Set state: needs_deploy (''dut_set_state'')'
         - name: Check stable versions exist ('sample_pass')
           conditions:
             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
