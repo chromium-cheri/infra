@@ -33,6 +33,23 @@
       "message": "Added publishes owners for their stamps of approval to use this template.\n\nAllen for rdb,\nFilipek for cpcon,\nSrinivas for Ants",
       "revId": "0f814b6a7dc6bde6cb77e8fea65c719699e195ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fded8bb_f83551f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-15T19:06:06Z",
+      "side": 1,
+      "message": "template LGTM, will let others review their respective containers.",
+      "revId": "0f814b6a7dc6bde6cb77e8fea65c719699e195ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
