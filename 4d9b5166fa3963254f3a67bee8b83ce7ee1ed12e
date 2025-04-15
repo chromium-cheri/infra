@@ -51,6 +51,24 @@
       "parentUuid": "d9cbfebc_53ed5641",
       "revId": "4d9b5166fa3963254f3a67bee8b83ce7ee1ed12e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a064dd_ffa983c6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-15T16:56:39Z",
+      "side": 1,
+      "message": "paris has retry package `recovery/internal/retry` \n\nthe example can be \n```\nfunc WaitUntilAccessible(ctx context.Context, waitTime, waitInterval time.Duration, run components.Runner, ping components.Pinger) error {\n\treturn retry.WithTimeout(ctx, waitInterval, waitTime, func() error {\n\t\tif err :\u003d IsPingable(ctx, DefaultPingCount, ping); err !\u003d nil {\n\t\t\treturn err\n\t\t}\n\t\treturn IsSSHable(ctx, run, DefaultSSHTimeout)\n\t}, \"wait until accessible\")\n}\n```",
+      "parentUuid": "a67a8e94_291b103d",
+      "revId": "4d9b5166fa3963254f3a67bee8b83ce7ee1ed12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
