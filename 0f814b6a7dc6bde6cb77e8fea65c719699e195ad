@@ -16,6 +16,23 @@
       "message": "Adding a template for publishes. Here are LEDs to verify same behavior:\nhttp://ci.chromium.org/b/8717506831644004321\nhttp://ci.chromium.org/b/8717506553082388481",
       "revId": "0f814b6a7dc6bde6cb77e8fea65c719699e195ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fdc0ac_04ec912e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-04-15T19:03:27Z",
+      "side": 1,
+      "message": "Added publishes owners for their stamps of approval to use this template.\n\nAllen for rdb,\nFilipek for cpcon,\nSrinivas for Ants",
+      "revId": "0f814b6a7dc6bde6cb77e8fea65c719699e195ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
