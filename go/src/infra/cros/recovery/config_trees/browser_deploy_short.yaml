@@ -2210,6 +2210,13 @@ plans:
               conditions:
                 - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+            - name: Check stable faft version exists ('has_stable_version_fw_image')
+              conditions:
+                - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                - name: Not Satlab device ('sample_fail')
+                  conditions:
+                    - name: Is Satlab device ('dut_regex_name_match')
+                - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
         - name: Download stable version OS image to servo usbkey if necessary ('sample_pass')
           conditions:
             - name: Setup has servo info ('dut_servo_host_present')

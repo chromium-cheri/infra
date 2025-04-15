@@ -6455,6 +6455,35 @@ plans:
                   exec_name: has_stable_version_service_path
                   docs:
                     - Verify if we have access to the service provided access to the stable version
+            - name: Check stable faft version exists
+              exec_name: has_stable_version_fw_image
+              docs:
+                - Check the DUT has model specific faft stable_version configured.
+                - Flex device are exampted from this check as they don't run cros firmware
+                - Satlab DUTs are exampted from this check given some early stage device don't have firmware branch GS bucket setup yet.
+              conditions:
+                - name: Is a Chromebook (RUN_ONCE)
+                  exec_name: dut_check_board
+                  exec_args:
+                    - string_values:aurora,reven
+                    - invert_result:true
+                  docs:
+                    - Check that DUT is a Chromebook by checking for non-Chromebook boards
+                - name: Not Satlab device
+                  exec_name: sample_fail
+                  docs:
+                    - Verify that DUT name is not belong Satlab.
+                  conditions:
+                    - name: Is Satlab device
+                      exec_name: dut_regex_name_match
+                      exec_args:
+                        - regex:^satlab
+                      docs:
+                        - Verify that DUT name is belong Satlab.
+                - name: Has a stable-version service (RUN_ONCE)
+                  exec_name: has_stable_version_service_path
+                  docs:
+                    - Verify if we have access to the service provided access to the stable version
         - name: Download stable version OS image to servo usbkey if necessary
           exec_name: sample_pass
           docs:
