@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bcd08c2_08395963",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-04-15T06:12:49Z",
+      "side": 1,
+      "message": "In my experience, iterating all MachineLSEs may take 1~2 min so far. I guess it\u0027s ok to keep the 10 min interval.",
+      "parentUuid": "1c661795_6aeb0e3b",
+      "revId": "75d1ba50fbf232a20edc274dec2e01d0805d186b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0676ae90_b2e2a262",
         "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
         "patchSetId": 2
@@ -73,6 +91,30 @@
           ]
         }
       ],
+      "revId": "75d1ba50fbf232a20edc274dec2e01d0805d186b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3b211a_4c21b70f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-04-15T06:12:49Z",
+      "side": 1,
+      "message": "\u003e  intermittently checks and adds that\n\nCan you clarify what \"that\" means here?\n\nThe reason why we couldn\u0027t use another cronjob to apply ownership to derivative machine LSEs is because the current job also cleans stale ownership for objects have ownership data, but their ids are not in \u0027botMap\u0027. The stale ownership cleaning up may conflict with other jobs to apply to Ownership.\n\nAdding the derived machine LSE id to botMap is the only way I can figure out so far to apply ownership and avoid cleaning up reliably.",
+      "parentUuid": "0676ae90_b2e2a262",
+      "range": {
+        "startLine": 292,
+        "startChar": 2,
+        "endLine": 292,
+        "endChar": 26
+      },
       "revId": "75d1ba50fbf232a20edc274dec2e01d0805d186b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
