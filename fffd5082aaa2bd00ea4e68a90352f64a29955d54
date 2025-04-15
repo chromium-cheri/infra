@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "164ab6b2_3be211ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-04-15T05:55:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ad03bbc_e1db1f6a",
+      "revId": "fffd5082aaa2bd00ea4e68a90352f64a29955d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2279a148_5e7e06a7",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "I think it\u0027s by design of the current ownership model. For example, as long as the machineLSE matches a prefix defined in config, it will have the ownership data associated with the prefix. It\u0027s a similar case w/ you mentioned.",
       "parentUuid": "2279a148_5e7e06a7",
+      "range": {
+        "startLine": 307,
+        "startChar": 3,
+        "endLine": 307,
+        "endChar": 28
+      },
+      "revId": "fffd5082aaa2bd00ea4e68a90352f64a29955d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "151467a9_8c4bc9e7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-04-15T05:55:07Z",
+      "side": 1,
+      "message": "Yes, it is similar to what we have currently. The ACLs for UFS and swarming configs should prevent this.",
+      "parentUuid": "e5e1d48c_421dc5f7",
       "range": {
         "startLine": 307,
         "startChar": 3,

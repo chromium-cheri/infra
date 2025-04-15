@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c661795_6aeb0e3b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-04-15T05:55:07Z",
+      "side": 1,
+      "message": "I wonder how long this operation takes as we need to loop through the entire list of machine lses. This dumper job runs every 10 minutes and takes about 2-3 mins per run. If this increases that significantly we can run into race conditions and may need to increase the time between runs. We will need to keep an eye on this when we push this to prod as testing in dev is not going to be a sufficient metric. \n\nWe can also preemptively increase the time to run this every 15 minutes to be safe.",
+      "fixSuggestions": [
+        {
+          "fixId": "67f962d2_f54ad15e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 288,
+                "endChar": 0
+              },
+              "replacement": "\t\t// TODO(b/265831857): This operation can take a long time.\n\t\t// Consider optimizing it.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "75d1ba50fbf232a20edc274dec2e01d0805d186b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0676ae90_b2e2a262",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-04-15T05:55:07Z",
+      "side": 1,
+      "message": "Perhaps we should add an indexed field to the machine lse entries to indicate that it is a derivative host and query only derivative hosts here. We can have a separate cron job that intermittently checks and adds that. This CL does not need to be blocked for that as long as we increase the time between runs but we should consider that to optimize the run time.",
+      "range": {
+        "startLine": 292,
+        "startChar": 2,
+        "endLine": 292,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "200cb4a5_0e7ab025",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+              "range": {
+                "startLine": 287,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO(b/265855297): Add an indexed field to the machine lse entries to\n\t// indicate that it is a derivative host and query only derivative hosts\n\t// here. We can have a separate cron job that intermittently checks for\n\t// derivative hosts.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "75d1ba50fbf232a20edc274dec2e01d0805d186b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
