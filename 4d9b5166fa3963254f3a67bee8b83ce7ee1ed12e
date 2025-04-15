@@ -33,6 +33,24 @@
       "message": "i think that is different type of timeouts https://cs.opensource.google/go/x/crypto/+/refs/tags/v0.37.0:ssh/client.go;l\u003d241\n\nis the change to try to establish connection when device is not present? In many this cases we just set retry to check the ping or ssh to the device before execute any commands.\n\nbased on the bug details we fail to check if devices is reachable and i think the best course of action is add retry which will try to check access for some period of time instead of a single connection request. Also i can be wrong as i did not went through the code to see what exactly we try to fix.",
       "revId": "4d9b5166fa3963254f3a67bee8b83ce7ee1ed12e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a67a8e94_291b103d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-04-15T16:54:06Z",
+      "side": 1,
+      "message": "@otabek@google.com can you please share an example on how we add retry? I would like to be consistent with what we already have",
+      "parentUuid": "d9cbfebc_53ed5641",
+      "revId": "4d9b5166fa3963254f3a67bee8b83ce7ee1ed12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
