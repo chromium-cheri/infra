@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "175d8243_8fcf6357",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-04-16T01:55:55Z",
+      "side": 1,
+      "message": "Nit: \"No fastlocal, no local fallback\". Should make it less ambiguous",
+      "fixSuggestions": [
+        {
+          "fixId": "20407c8d_65fc62ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/builder.go",
+              "range": {
+                "startLine": 285,
+                "startChar": 0,
+                "endLine": 286,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogger.Infof(\"strict remote.  no fastlocal, no local fallback\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f5f9fcc215fb4a6bfb642cf874c554c9e3be941a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
