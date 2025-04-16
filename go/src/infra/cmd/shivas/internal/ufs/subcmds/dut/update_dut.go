@@ -63,6 +63,7 @@ const (
 	poolsPath         = "dut.pools"
 	licensePath       = "dut.licenses"
 	hivePath          = "dut.hive"
+	ateHostPath       = "dut.ateHost"
 	subrailConfigPath = "dut.subrailConfig"
 
 	// ACS related UpdateMask paths.
@@ -143,6 +144,7 @@ var UpdateDUTCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.dolosRpmOutlet, "dolos-rpm-outlet", "", "")
 		c.Flags.StringVar(&c.dolosFirmwareVersion, "dolos-firmware-version", "", "")
 		c.Flags.StringVar(&c.hive, "hive", "", "Hive name for the DUT. "+cmdhelp.ClearFieldHelpText)
+		c.Flags.StringVar(&c.ateHost, "ate-host", "", "ATE host for the DUT. "+cmdhelp.ClearFieldHelpText)
 
 		c.Flags.BoolVar(&c.forceDeploy, "force-deploy", false, "forces a deploy task for all the updates.")
 		c.Flags.Var(utils.CSVString(&c.deployTags), "deploy-tags", "comma seperated tags for deployment task.")
@@ -209,6 +211,7 @@ type updateDUT struct {
 	dolosRpmOutlet           string
 	dolosFirmwareVersion     string
 	hive                     string
+	ateHost                  string
 
 	// Deploy task inputs.
 	forceDeploy bool
@@ -732,6 +735,16 @@ func (c *updateDUT) initializeLSEAndMask(recMap map[string]string) (*ufspb.Machi
 			lse.GetChromeosMachineLse().GetDeviceLse().GetDut().Hive = c.hive
 		} else {
 			lse.GetChromeosMachineLse().GetDeviceLse().GetDut().Hive = ""
+		}
+	}
+
+	// Check if ate-host field is being updated.
+	if c.ateHost != "" {
+		mask.Paths = append(mask.Paths, ateHostPath)
+		if c.ateHost != utils.ClearFieldValue {
+			lse.GetChromeosMachineLse().GetDeviceLse().GetDut().AteHost = c.ateHost
+		} else {
+			lse.GetChromeosMachineLse().GetDeviceLse().GetDut().AteHost = ""
 		}
 	}
 
