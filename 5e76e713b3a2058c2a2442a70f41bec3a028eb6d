@@ -57,6 +57,72 @@
       ],
       "revId": "5e76e713b3a2058c2a2442a70f41bec3a028eb6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ddec52d_2ee8b45f",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/hwid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-16T15:09:27Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3035951e_bf08ae8c",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b2b87e3a_e5f8f617",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/hwid.go",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "// HostHWID read HWID from the DUT.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5e76e713b3a2058c2a2442a70f41bec3a028eb6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a0b804_33db7b88",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/hwid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-16T15:09:27Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3035951e_bf08ae8c",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "5e76e713b3a2058c2a2442a70f41bec3a028eb6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
