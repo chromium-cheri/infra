@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce5c3386_5a7a8627",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-04-16T19:57:58Z",
+      "side": 1,
+      "message": "Will this get truncated? Some of the AL stack can get fairly large but useful to get the full context for debugging.",
+      "fixSuggestions": [
+        {
+          "fixId": "3c7970e2_8a94411c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t// TODO(b/251357069): Consider truncating the stack trace\n\t\t\t\t// separately to allow more of the error message to be\n\t\t\t\t// included.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7bfdfa0bf23deef1ba97a1dd8aa8dea0eed30bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
