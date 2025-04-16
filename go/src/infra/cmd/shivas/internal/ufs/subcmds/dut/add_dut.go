@@ -93,6 +93,10 @@ var AddDUTCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.description, "desc", "", "description for the machine.")
 		c.Flags.StringVar(&c.logicalZone, "logicalzone", "", "Logical zone. "+cmdhelp.LogicalZoneHelpText)
 
+		// OS restrictions
+		c.Flags.BoolVar(&c.allowAnyOS, "any-os", false, "Allow use device for any OS.")
+		c.Flags.BoolVar(&c.isAndroidOnly, "android-only", false, "Restrict OS to Adnroid only. To remove restriction use -any-os")
+
 		// ACS DUT fields
 		c.Flags.Var(utils.CSVString(&c.chameleons), "chameleons", cmdhelp.ChameleonTypeHelpText)
 		c.Flags.Var(utils.CSVString(&c.cameras), "cameras", cmdhelp.CameraTypeHelpText)
@@ -192,6 +196,10 @@ type addDUT struct {
 	// Machine specific fields
 	model string
 	board string
+
+	// OS restrictions
+	allowAnyOS    bool
+	isAndroidOnly bool
 
 	// Multi-peripherals
 	bluetoothPeersCount uint
@@ -678,6 +686,13 @@ func (c *addDUT) initializeLSEAndAsset(recMap map[string]string) (*dutDeployUFSP
 	lse.GetChromeosMachineLse().GetDeviceLse().GetDut().Hostname = name
 	lse.GetChromeosMachineLse().GetDeviceLse().GetDut().Hive = c.hive
 	lse.GetChromeosMachineLse().GetDeviceLse().GetDut().SubrailConfig = subrailConfig
+	// OS restriction
+	switch {
+	case c.allowAnyOS:
+		lse.GetChromeosMachineLse().GetDeviceLse().GetDut().OsRestriction = chromeosLab.DeviceUnderTest_OSR_ANY
+	case c.isAndroidOnly:
+		lse.GetChromeosMachineLse().GetDeviceLse().GetDut().OsRestriction = chromeosLab.DeviceUnderTest_OSR_ANDROID_ONLY
+	}
 	lse.Machines = machines
 
 	// Use the input params if available for all the options.
