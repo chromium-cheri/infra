@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "017cd151_001c5a15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-16T01:45:23Z",
+      "side": 1,
+      "message": "SGTM % comment.",
+      "revId": "740351c8e69ef6f7a2bc8792c267c8fff7850982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921d3ee3_f0297203",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-16T01:45:23Z",
+      "side": 1,
+      "message": "If we always compare version number then can remove this logging as it will be confusing.",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 113
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f8da4bb9_3c9eab79",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "740351c8e69ef6f7a2bc8792c267c8fff7850982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
