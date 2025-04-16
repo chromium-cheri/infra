@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "935968d2_8be16e6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-16T21:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25673a4b_1e5bf03e",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "7085b296c1b6c0e3397e3047753c34d53bc340c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5edff1c1_4f699362",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2d42cf_c12440e6",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-16T21:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5edff1c1_4f699362",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 124
+      },
+      "revId": "7085b296c1b6c0e3397e3047753c34d53bc340c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbeccc80_78a733f7",
@@ -136,6 +184,24 @@
           ]
         }
       ],
+      "revId": "7085b296c1b6c0e3397e3047753c34d53bc340c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce9b489_5e7b782e",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-16T21:06:54Z",
+      "side": 1,
+      "message": "ANY is default by UFS, no need to specify separatly.",
+      "parentUuid": "bbeccc80_78a733f7",
       "revId": "7085b296c1b6c0e3397e3047753c34d53bc340c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
