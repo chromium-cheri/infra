@@ -16,6 +16,24 @@
       "message": "would like some guidance on why the infra is failing - this says the commit cant be found?\n\nhttps://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8717456270765616865/+/u/gclient_sync/stdout",
       "revId": "e19c609ab9d719b63cd3096256d689be4ea17994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e89db87_694301cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-04-16T17:04:22Z",
+      "side": 1,
+      "message": "Very likely something wrong with how its recipe is trying to fetch \u0026 apply the CL. + fancl/vadimsh for that.",
+      "parentUuid": "f7ba9f07_cafb1ec3",
+      "revId": "e19c609ab9d719b63cd3096256d689be4ea17994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
