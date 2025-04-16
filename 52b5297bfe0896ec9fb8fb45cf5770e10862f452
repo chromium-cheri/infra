@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "806f2337_f2f9215f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-16T19:08:51Z",
+      "side": 1,
+      "message": "Same comment as another CL, I think we should use a single flag field instead of multiple boolean flags.",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 124
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "45f8d091_132965c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "\t\tc.Flags.StringVar(\u0026c.osRestriction, \"os-restriction\", \"\", cmdhelp.OsRestrictionHelpText)\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+              "range": {
+                "startLine": 219,
+                "startChar": 0,
+                "endLine": 221,
+                "endChar": 0
+              },
+              "replacement": "\tosRestriction string\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+              "range": {
+                "startLine": 756,
+                "startChar": 0,
+                "endLine": 757,
+                "endChar": 0
+              },
+              "replacement": "\tif c.osRestriction !\u003d \"\" {\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+              "range": {
+                "startLine": 758,
+                "startChar": 0,
+                "endLine": 760,
+                "endChar": 0
+              },
+              "replacement": "\t\tswitch c.osRestriction {\n\t\tcase \"any\":\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+              "range": {
+                "startLine": 761,
+                "startChar": 0,
+                "endLine": 762,
+                "endChar": 0
+              },
+              "replacement": "\t\tcase \"android\":\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+              "range": {
+                "startLine": 763,
+                "startChar": 0,
+                "endLine": 763,
+                "endChar": 0
+              },
+              "replacement": "\t\tdefault:\n\t\t\treturn nil, nil, cmdlib.NewQuietUsageError(c.Flags, \"Invalid value for os-restriction. Valid values are \u0027any\u0027 or \u0027android\u0027\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "52b5297bfe0896ec9fb8fb45cf5770e10862f452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
