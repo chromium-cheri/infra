@@ -1,0 +1,143 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25673a4b_1e5bf03e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-16T19:06:14Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"fiedl\" is a possible misspelling of \"field\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"fiedl\" is a possible misspelling of \"field\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "7085b296c1b6c0e3397e3047753c34d53bc340c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5edff1c1_4f699362",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-16T19:06:14Z",
+      "side": 1,
+      "message": "Why do we take two boolean option instead of a string option with a set of valid options?",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 124
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d2b2e9b3_795bd6c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "\t\tc.Flags.StringVar(\u0026c.osRestriction, \"os\", \"\", cmdhelp.OSRestrictionHelpText)\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "\tosRestriction string\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+              "range": {
+                "startLine": 691,
+                "startChar": 0,
+                "endLine": 692,
+                "endChar": 0
+              },
+              "replacement": "\tcase c.osRestriction \u003d\u003d \"any\":\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+              "range": {
+                "startLine": 693,
+                "startChar": 0,
+                "endLine": 694,
+                "endChar": 0
+              },
+              "replacement": "\tcase c.osRestriction \u003d\u003d \"android\":\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7085b296c1b6c0e3397e3047753c34d53bc340c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbeccc80_78a733f7",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-16T19:06:14Z",
+      "side": 1,
+      "message": "Should this be default? Right now I see both options are defaulted to false.",
+      "fixSuggestions": [
+        {
+          "fixId": "79b8ab5b_96125605",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+              "range": {
+                "startLine": 691,
+                "startChar": 0,
+                "endLine": 693,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+              "range": {
+                "startLine": 695,
+                "startChar": 0,
+                "endLine": 695,
+                "endChar": 0
+              },
+              "replacement": "\tcase c.allowAnyOS:\n\t\tlse.GetChromeosMachineLse().GetDeviceLse().GetDut().OsRestriction \u003d chromeosLab.DeviceUnderTest_OSR_ANY\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7085b296c1b6c0e3397e3047753c34d53bc340c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
