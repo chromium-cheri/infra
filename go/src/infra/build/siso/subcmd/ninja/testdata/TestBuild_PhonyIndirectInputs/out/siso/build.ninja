@@ -13,7 +13,9 @@ rule cp
 
 build foo.mojom-module: foo_mojom_parser | ../../mojom_parser.py phony/base_parser
 
-build phony/base_parser: phony gen/absl_status.mojom-module
+build phony/base_parser2: phony gen/absl_status.mojom-module
+
+build phony/base_parser: phony phony/base_parser2
 
 build gen/absl_status.mojom-module: absl_status_mojom_parser | ../../mojom_parser.py phony/base__build_metadata
 
@@ -24,5 +26,3 @@ build gen/base.build_metadata: cp ../../base.build_metadata
 build all: phony foo.mojom-module
 
 build build.ninja: phony
-
-
