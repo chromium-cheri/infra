@@ -64,6 +64,7 @@ const (
 	licensePath       = "dut.licenses"
 	hivePath          = "dut.hive"
 	subrailConfigPath = "dut.subrailConfig"
+	osRestrictionPath = "dut.os_restriction"
 
 	// ACS related UpdateMask paths.
 	chameleonsPath           = "dut.chameleon.type"
@@ -144,6 +145,10 @@ var UpdateDUTCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.dolosFirmwareVersion, "dolos-firmware-version", "", "")
 		c.Flags.StringVar(&c.hive, "hive", "", "Hive name for the DUT. "+cmdhelp.ClearFieldHelpText)
 
+		// OS restrictions
+		c.Flags.BoolVar(&c.allowAnyOS, "any-os", false, "Allow use device for any OS.")
+		c.Flags.BoolVar(&c.isAndroidOnly, "android-only", false, "Restrict OS to Adnroid only. To remove restriction use -any-os")
+
 		c.Flags.BoolVar(&c.forceDeploy, "force-deploy", false, "forces a deploy task for all the updates.")
 		c.Flags.Var(utils.CSVString(&c.deployTags), "deploy-tags", "comma seperated tags for deployment task.")
 
@@ -209,6 +214,10 @@ type updateDUT struct {
 	dolosRpmOutlet           string
 	dolosFirmwareVersion     string
 	hive                     string
+
+	// OS restrictions
+	allowAnyOS    bool
+	isAndroidOnly bool
 
 	// Deploy task inputs.
 	forceDeploy bool
@@ -741,6 +750,20 @@ func (c *updateDUT) initializeLSEAndMask(recMap map[string]string) (*ufspb.Machi
 			lse.GetChromeosMachineLse().GetDeviceLse().GetDut().SubrailConfig = c.subrailConfig
 		} else {
 			lse.GetChromeosMachineLse().GetDeviceLse().GetDut().SubrailConfig = ""
+		}
+	}
+
+	if c.allowAnyOS || c.isAndroidOnly {
+		oldRestriction := lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetOsRestriction()
+		switch {
+		case c.allowAnyOS:
+			oldRestriction = chromeosLab.DeviceUnderTest_OSR_ANY
+		case c.isAndroidOnly:
+			oldRestriction = chromeosLab.DeviceUnderTest_OSR_ANDROID_ONLY
+		}
+		if oldRestriction != lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetOsRestriction() {
+			mask.Paths = append(mask.Paths, osRestrictionPath)
+			lse.GetChromeosMachineLse().GetDeviceLse().GetDut().OsRestriction = oldRestriction
 		}
 	}
 
