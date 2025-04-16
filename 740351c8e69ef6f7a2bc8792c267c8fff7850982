@@ -57,6 +57,72 @@
       ],
       "revId": "740351c8e69ef6f7a2bc8792c267c8fff7850982",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b7e810f_95db1507",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-16T15:11:04Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "921d3ee3_f0297203",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 113
+      },
+      "revId": "740351c8e69ef6f7a2bc8792c267c8fff7850982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecde2a52_20fea128",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-16T15:11:04Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "921d3ee3_f0297203",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 113
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "65380c19_2be16514",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "740351c8e69ef6f7a2bc8792c267c8fff7850982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
