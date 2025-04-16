@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87aa4aed_3831010e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-16T00:26:42Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "30e7fff1779d90bad3c751fa3969a8407da531fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb21db9d_d41e6a9c",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-16T00:26:42Z",
+      "side": 1,
+      "message": "also need disable it for ate.",
+      "range": {
+        "startLine": 360,
+        "startChar": 1,
+        "endLine": 362,
+        "endChar": 2
+      },
+      "revId": "30e7fff1779d90bad3c751fa3969a8407da531fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
