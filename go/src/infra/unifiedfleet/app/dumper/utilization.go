@@ -116,62 +116,30 @@ func reportUFSInventoryCronHandler(ctx context.Context) (err error) {
 // reportUFSInventoryForNamespace push the ufs duts metrics to tsmon
 func reportUFSInventoryForNamespace(ctx context.Context, ns string) (c inventoryCounter, err error) {
 	logging.Infof(ctx, "Reporting UFS inventory DUT metrics for namespace %s", ns)
-
-	env := config.Get(ctx).SelfStorageBucket
-	// Get all the MachineLSEs
 	lses, err := getAllMachineLSEs(ctx, false)
 	if err != nil {
 		return nil, err
 	}
-	idTolseMap := make(map[string]*ufspb.MachineLSE, 0)
-	for _, lse := range lses {
-		idTolseMap[lse.GetName()] = lse
-	}
-	// Get all Machines
 	machines, err := getAllMachines(ctx, false)
 	if err != nil {
 		return nil, err
 	}
-	idTomachineMap := make(map[string]*ufspb.Machine, 0)
+	idToMachineMap := make(map[string]*ufspb.Machine, 0)
 	for _, machine := range machines {
-		idTomachineMap[machine.GetName()] = machine
+		idToMachineMap[machine.GetName()] = machine
 	}
 
-	// Scheduling Units are OS namespace only
-	var lseInSUnitMap map[string]bool
+	env := config.Get(ctx).SelfStorageBucket
 	c = make(inventoryCounter)
-	if ns == util.OSNamespace {
-		sUnits, err := getAllSchedulingUnits(ctx, false)
-		if err != nil {
-			return nil, err
-		}
-		// Map for MachineLSEs associated with SchedulingUnit for easy search.
-		lseInSUnitMap = make(map[string]bool)
-		for _, su := range sUnits {
-			if len(su.GetMachineLSEs()) > 0 {
-				suLses := make([]*ufspb.MachineLSE, len(su.GetMachineLSEs()))
-				for i, lseID := range su.GetMachineLSEs() {
-					suLses[i] = idTolseMap[lseID]
-				}
-
-				b, err := getBucketForSchedulingUnit(su, suLses, idTomachineMap, env)
-				if err != nil {
-					logging.Warningf(ctx, err.Error())
-					continue
-				}
-				c[*b]++
-				for _, lseName := range su.GetMachineLSEs() {
-					lseInSUnitMap[lseName] = true
-				}
-			}
-		}
+	ignored, err := initialCountAndIgnore(ctx, ns, c, lses, idToMachineMap, env)
+	if err != nil {
+		return nil, fmt.Errorf("report inventory for namespace %q: %w", ns, err)
 	}
 	for _, lse := range lses {
-		name := lse.GetName()
-		if ns == util.OSNamespace && lseInSUnitMap[name] {
+		if ignored[lse.GetName()] {
 			continue
 		}
-		machine, err := getMachineForLse(lse, idTomachineMap)
+		machine, err := getMachineForLse(lse, idToMachineMap)
 		if err != nil {
 			logging.Warningf(ctx, err.Error())
 			continue
@@ -181,6 +149,53 @@ func reportUFSInventoryForNamespace(ctx context.Context, ns string) (c inventory
 	}
 	logging.Infof(ctx, "report UFS inventory metrics for %d device buckets", len(c))
 	return c, nil
+}
+
+func initialCountAndIgnore(ctx context.Context, ns string, c inventoryCounter, lses []*ufspb.MachineLSE, idTomachineMap map[string]*ufspb.Machine, env string) (map[string]bool, error) {
+	switch ns {
+	case util.OSNamespace:
+		ignored, err := countSchedulingUnit(ctx, c, lses, idTomachineMap, env)
+		if err != nil {
+			return nil, fmt.Errorf("initial count for OS: %w", err)
+		}
+		return ignored, nil
+	}
+	return nil, fmt.Errorf("initial count: unknown namespace %q", ns)
+}
+
+// countSchedulingUnit counts the Scheduling Units which are OS namespace only.
+// We count the whole scheduling unit as one and ignore all composing machine
+// LSEs.
+func countSchedulingUnit(ctx context.Context, c inventoryCounter, lses []*ufspb.MachineLSE, idTomachineMap map[string]*ufspb.Machine, env string) (map[string]bool, error) {
+	idTolseMap := make(map[string]*ufspb.MachineLSE, 0)
+	for _, lse := range lses {
+		idTolseMap[lse.GetName()] = lse
+	}
+	sUnits, err := getAllSchedulingUnits(ctx, false)
+	if err != nil {
+		return nil, err
+	}
+	// Map for MachineLSEs associated with SchedulingUnit for easy search.
+	lseInSUnitMap := make(map[string]bool)
+	for _, su := range sUnits {
+		if len(su.GetMachineLSEs()) > 0 {
+			suLses := make([]*ufspb.MachineLSE, len(su.GetMachineLSEs()))
+			for i, lseID := range su.GetMachineLSEs() {
+				suLses[i] = idTolseMap[lseID]
+			}
+
+			b, err := getBucketForSchedulingUnit(su, suLses, idTomachineMap, env)
+			if err != nil {
+				logging.Warningf(ctx, err.Error())
+				continue
+			}
+			c[*b]++
+			for _, lseName := range su.GetMachineLSEs() {
+				lseInSUnitMap[lseName] = true
+			}
+		}
+	}
+	return lseInSUnitMap, nil
 }
 
 // getMachineForLse returns the Machine that's attached to the MachineLSE
