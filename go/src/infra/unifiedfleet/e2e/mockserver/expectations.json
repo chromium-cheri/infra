@@ -1,0 +1,39 @@
+[
+  {
+    "httpRequest": {
+      "path": "/a/infradata%2Fconfig/+log/refs%2Fheads%2Fmain"
+    },
+    "httpResponse": {
+      "body": {
+        "log": [
+          {
+            "commit": "b2da7b3a804a2aea55434aa1182805e8d7ac62be",
+            "tree": "",
+            "parents": [
+              ""
+            ],
+            "author": {
+              "name": "",
+              "email": "",
+              "time": "Thu Apr 24 23:09:00 2025"
+            },
+            "committer": {
+              "name": "",
+              "email": "",
+              "time": "Thu Apr 24 23:09:00 2025"
+            },
+            "message": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "path": "/a/infradata%2Fconfig/+/b2da7b3a804a2aea55434aa1182805e8d7ac62be/configs/unified-fleet-system/ufs_maintenance_config.cfg"
+    },
+    "httpResponse": {
+      "body": "bWFpbnRlbmFuY2VfY29uZmlnIHsKICBzd2FybWluZ19pbnN0YW5jZTogImNocm9taXVtLXN3YXJtIgogIG5hbWU6ICJjaHJvbWl1bS1zd2FybV9jaHJvbWl1bS50ZXN0cy5ncHVfMSIKICBvd25lcnM6ICJjaHJvbWUtZ3B1LWluZnJhQGdvb2dsZS5jb20iCiAgYm90X2lkOiAiYnVpbGR7MTE2LDExN30tbTEiCiAgZGltZW5zaW9uczogInBvb2w6Y2hyb21pdW0udGVzdHMuZ3B1IgogIHNlcnZpY2VfbGV2ZWwgewogICAgbWluX2F2YWlsYWJpbGl0eTogOTUKICB9Cn0K"
+    }
+  }
+]
