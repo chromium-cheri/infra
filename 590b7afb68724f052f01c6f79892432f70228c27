@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe71053_960af09a",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-04-17T21:13:46Z",
+      "side": 1,
+      "message": "rewrite better description.",
+      "range": {
+        "startLine": 193,
+        "startChar": 7,
+        "endLine": 193,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "46174b16_7e5f383d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+              "range": {
+                "startLine": 193,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t// Re-ping and reconnect as the device may have gone to sleep.\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+              "range": {
+                "startLine": 220,
+                "startChar": 0,
+                "endLine": 221,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t// Re-ping and reconnect as the device may have gone to sleep.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "590b7afb68724f052f01c6f79892432f70228c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c9069f4_c3299035",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-04-17T21:13:46Z",
+      "side": 1,
+      "message": "Assuming it is not used anymore, remove the function as well?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0d4dee06_3e7dd01c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "590b7afb68724f052f01c6f79892432f70228c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
