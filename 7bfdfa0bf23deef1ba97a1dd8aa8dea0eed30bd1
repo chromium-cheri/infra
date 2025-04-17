@@ -106,6 +106,24 @@
       "parentUuid": "8e867bc5_a3ccb0e5",
       "revId": "7bfdfa0bf23deef1ba97a1dd8aa8dea0eed30bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c397f701_f025b597",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-04-17T06:50:36Z",
+      "side": 1,
+      "message": "I think RDB needs to figure out how to support the full stack trace for the convergence since ants does store the stace trace. Let\u0027s discuss more in our next 1-1.",
+      "parentUuid": "c38f41cb_fe10a3fe",
+      "revId": "7bfdfa0bf23deef1ba97a1dd8aa8dea0eed30bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
