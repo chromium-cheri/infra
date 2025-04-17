@@ -72,7 +72,7 @@ dev-dumper: build-dumper
 	./dumper --cloud-project="unified-fleet-system-dev" -http-addr="127.0.0.1:8800" -admin-addr="127.0.0.1:8889"
 
 .PHONY: compose
-compose:
+compose: e2e/certs/ca-certificates.crt
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o ufs-service $(PROJECT_PATH)/cmd/ufs-service
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dumper $(PROJECT_PATH)/cmd/dumper
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o e2e/shivas $(PROJECT_PATH)/../cmd/shivas
@@ -85,9 +85,18 @@ compose-down:
 	CURRENT_UID=$(CURRENT_UID) $(DOCKER_COMPOSE) -f e2e/docker-compose.yml down
 
 .PHONY: e2e
-e2e:
+e2e: e2e/certs/ca-certificates.crt
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o ufs-service $(PROJECT_PATH)/cmd/ufs-service
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dumper $(PROJECT_PATH)/cmd/dumper
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o e2e/shivas $(PROJECT_PATH)/../cmd/shivas
 	chmod o+x e2e/shivas dumper ufs-service
 	go test -v -tags=e2e go.chromium.org/infra/unifiedfleet/e2e
+
+e2e/certs/mockserver-ca.crt:
+	curl -s https://raw.githubusercontent.com/mock-server/mockserver/refs/heads/master/mockserver-core/src/main/resources/org/mockserver/socket/CertificateAuthorityCertificate.pem -o $@
+
+e2e/certs/ca-certificates.crt: e2e/certs/mockserver-ca.crt
+	docker build -t ca-builder e2e/certs/ 
+	docker create --name temp_container ca-builder
+	docker cp temp_container:/etc/ssl/certs/ca-certificates.crt $@
+	docker rm temp_container

@@ -2,6 +2,8 @@ ufs-service
 dumper
 coverage.out
 e2e/shivas
+e2e/certs/ca-certificates.crt
+e2e/certs/mockserver-ca.crt
 !*/
 # ignore editor files
 .vscode

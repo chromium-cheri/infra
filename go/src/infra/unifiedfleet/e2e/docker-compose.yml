@@ -1,4 +1,18 @@
 services:
+  mock-gerrit:
+    image: mockserver/mockserver:5.15.0
+    environment:
+      MOCKSERVER_SERVER_PORT: 443
+      MOCKSERVER_SSL_CERTIFICATE_DOMAIN_NAME: "*.googlesource.com"
+      MOCKSERVER_INITIALIZATION_JSON_PATH: /var/mockserver/expectations.json
+    volumes:
+      - ./mockserver/expectations.json:/var/mockserver/expectations.json
+    ports: ["443"]
+    networks:
+      default:
+        aliases:
+          - "chrome-internal.googlesource.com"
+
   datastore-emulator:
     image: google/cloud-sdk:emulators
     command: >
@@ -41,10 +55,12 @@ services:
       DATASTORE_PROJECT_ID: test-project
     depends_on:
       - datastore-emulator
+      - mock-gerrit
     ports: ["8800", "8900"]
     volumes:
       - ~/.config/chrome_infra/auth:/app/.config/chrome_infra/auth
       - ../app/config/config.cfg:/app/config/config.cfg:ro
+      - ./certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt
 
   proxy_and_shivas:
     build:
