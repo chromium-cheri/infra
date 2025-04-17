@@ -16,6 +16,88 @@
       "message": "Testing in progress. But sharing this early if this looks right",
       "revId": "20a38ffbe449058a97808c4c32e768c6fdf21932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd1a33b_2f61ff4b",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-04-17T00:38:53Z",
+      "side": 1,
+      "message": "with latest CL in ctpv2, there won\u0027t be any space here",
+      "range": {
+        "startLine": 54,
+        "startChar": 63,
+        "endLine": 54,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "532d2e72_c3dceb53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_common.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "\tif retryFlag, err :\u003d extractMetadataFlag(metadata, \"driverArg:retry-strategy\"); err \u003d\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "20a38ffbe449058a97808c4c32e768c6fdf21932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "116320cb_d554f35c",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-04-17T00:38:53Z",
+      "side": 1,
+      "message": "no need for space",
+      "range": {
+        "startLine": 67,
+        "startChar": 49,
+        "endLine": 67,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1c6e48be_9be400a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_common.go",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tparts :\u003d strings.SplitN(arg.Flag, \"driverArg:\", 2)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "20a38ffbe449058a97808c4c32e768c6fdf21932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
