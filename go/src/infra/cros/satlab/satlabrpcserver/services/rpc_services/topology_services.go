@@ -1,0 +1,101 @@
+// Copyright 2023 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+package rpc_services
+
+import (
+	"context"
+	"github.com/google/uuid"
+	"os"
+	"path/filepath"
+
+	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
+	"google.golang.org/protobuf/encoding/prototext"
+
+	"go.chromium.org/infra/cros/satlab/common/satlabcommands"
+	"go.chromium.org/infra/cros/satlab/common/topology"
+)
+
+func (s *SatlabRpcServiceServer) GetTopology(ctx context.Context, in *pb.GetTopologyRequest) (*pb.GetTopologyResponse, error) {
+	satlabID, err := satlabcommands.GetDockerHostBoxIdentifier(ctx, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+
+	req := topology.GetTopology{
+		SatlabID: satlabID,
+		Hostname: in.GetHostname(),
+	}
+
+	resp, err := req.TriggerRun(ctx, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+
+	content := ""
+	if resp != nil {
+		content = prototext.Format(resp)
+	}
+
+	return &pb.GetTopologyResponse{PasitHost: content}, nil
+}
+
+func createTopologyFile(content string) (string, error) {
+	// use uuid as filename
+	id := uuid.New().String()
+
+	// Define the file path in the system's temp dir
+	// and use .textproto extension
+	tempDir := os.TempDir()
+	filePath := filepath.Join(tempDir, id+".textproto")
+	// Create and open the file
+	if _, err := os.Create(filePath); err != nil {
+		return "", err
+	}
+
+	return filePath, nil
+}
+
+func (s *SatlabRpcServiceServer) AddTopology(ctx context.Context, in *pb.AddTopologyRequest) (*pb.AddTopologyResponse, error) {
+	satlabID, err := satlabcommands.GetDockerHostBoxIdentifier(ctx, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+
+	filePath, err := createTopologyFile(in.GetContent())
+	if err != nil {
+		return nil, err
+	}
+
+	defer os.Remove(filePath)
+
+	req := topology.AddTopology{
+		SatlabID:     satlabID,
+		Hostname:     in.GetHostname(),
+		TopologyPath: filePath,
+	}
+
+	if err := req.TriggerRun(ctx, s.commandExecutor); err != nil {
+		return nil, err
+	}
+
+	return &pb.AddTopologyResponse{}, nil
+}
+
+func (s *SatlabRpcServiceServer) DeleteTopology(ctx context.Context, in *pb.DeleteTopologyRequest) (*pb.DeleteTopologyResponse, error) {
+	satlabID, err := satlabcommands.GetDockerHostBoxIdentifier(ctx, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+
+	req := topology.AddTopology{
+		SatlabID: satlabID,
+		Hostname: in.GetHostname(),
+	}
+
+	if err := req.TriggerRun(ctx, s.commandExecutor); err != nil {
+		return nil, err
+	}
+
+	return &pb.DeleteTopologyResponse{}, nil
+}
