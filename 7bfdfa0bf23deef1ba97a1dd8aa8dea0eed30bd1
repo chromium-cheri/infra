@@ -52,6 +52,24 @@
       "parentUuid": "ce5c3386_5a7a8627",
       "revId": "7bfdfa0bf23deef1ba97a1dd8aa8dea0eed30bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab558a0_276e9ead",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-04-17T02:33:29Z",
+      "side": 1,
+      "message": "Could you see if there\u0027s a way we can get the non-truncated data? This would help our ai triaging effort as well.",
+      "parentUuid": "341e0326_52544b86",
+      "revId": "7bfdfa0bf23deef1ba97a1dd8aa8dea0eed30bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
