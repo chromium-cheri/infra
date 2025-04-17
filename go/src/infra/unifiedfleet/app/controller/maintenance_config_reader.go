@@ -110,6 +110,7 @@ func mapConfigsToBots(ctx context.Context, maintenanceConfigs *ufspb.Maintenance
 
 		hosts := []string{}
 		for _, host := range cfg.BotId {
+			hosts = append(hosts, expandHostRange(host)...)
 			if strings.Contains(host, "{") {
 				// Parse the Host Range
 				hosts = append(hosts, parseBotIds(host)...)
@@ -131,6 +132,7 @@ func mapConfigsToBots(ctx context.Context, maintenanceConfigs *ufspb.Maintenance
 			botPrefixesMap[prefix] = pb
 		}
 	}
+	addDerivativeBots(ctx, botsMap)
 	return botsMap, botPrefixesMap
 }
 
