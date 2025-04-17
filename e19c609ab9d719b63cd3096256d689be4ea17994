@@ -34,6 +34,24 @@
       "parentUuid": "f7ba9f07_cafb1ec3",
       "revId": "e19c609ab9d719b63cd3096256d689be4ea17994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b059d9_19c75065",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-04-17T03:48:45Z",
+      "side": 1,
+      "message": "I suspect this is the cause: https://chromium-review.googlesource.com/c/chromium/tools/depot_tools/+/6441962\nCreated a revert CL",
+      "parentUuid": "8e89db87_694301cc",
+      "revId": "e19c609ab9d719b63cd3096256d689be4ea17994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
