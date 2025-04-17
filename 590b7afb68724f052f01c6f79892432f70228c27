@@ -52,6 +52,82 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de33f5db_3844e708",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-17T21:21:24Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ebe71053_960af09a",
+      "range": {
+        "startLine": 193,
+        "startChar": 7,
+        "endLine": 193,
+        "endChar": 51
+      },
+      "revId": "590b7afb68724f052f01c6f79892432f70228c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f137479_ea8e9893",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-17T21:21:24Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ebe71053_960af09a",
+      "range": {
+        "startLine": 193,
+        "startChar": 7,
+        "endLine": 193,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0752f83e_4928bb8a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+              "range": {
+                "startLine": 193,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t// Re-ping and reconnect as the device may have gone to sleep.\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+              "range": {
+                "startLine": 220,
+                "startChar": 0,
+                "endLine": 221,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t// Re-ping and reconnect as the device may have gone to sleep.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "590b7afb68724f052f01c6f79892432f70228c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c9069f4_c3299035",
@@ -89,6 +165,72 @@
           ]
         }
       ],
+      "revId": "590b7afb68724f052f01c6f79892432f70228c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3558469c_a7bc4dee",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-17T21:21:24Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "8c9069f4_c3299035",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "589638ae_39f84a82",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "590b7afb68724f052f01c6f79892432f70228c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87995b2a_c9d57fb7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-17T21:21:24Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "8c9069f4_c3299035",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
       "revId": "590b7afb68724f052f01c6f79892432f70228c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
