@@ -88,6 +88,24 @@
       "parentUuid": "3ab558a0_276e9ead",
       "revId": "7bfdfa0bf23deef1ba97a1dd8aa8dea0eed30bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c38f41cb_fe10a3fe",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-04-17T05:59:22Z",
+      "side": 1,
+      "message": "yes, aware of that and in a sense this is going against that guideline.\nIs there a way the full stack can flow to our bq (without log search) or having it not lost along the way?",
+      "parentUuid": "8e867bc5_a3ccb0e5",
+      "revId": "7bfdfa0bf23deef1ba97a1dd8aa8dea0eed30bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
