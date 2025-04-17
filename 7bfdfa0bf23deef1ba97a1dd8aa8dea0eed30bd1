@@ -70,6 +70,24 @@
       "parentUuid": "341e0326_52544b86",
       "revId": "7bfdfa0bf23deef1ba97a1dd8aa8dea0eed30bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e867bc5_a3ccb0e5",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-04-17T03:29:49Z",
+      "side": 1,
+      "message": "There is a size limitation on the RDB server side. Additionally, they indicate in the proto that the message fileld should only capture the error message without the stack trace.\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:recipes-py/recipe_proto/go.chromium.org/luci/resultdb/proto/v1/failure_reason.proto;l\u003d41-51",
+      "parentUuid": "3ab558a0_276e9ead",
+      "revId": "7bfdfa0bf23deef1ba97a1dd8aa8dea0eed30bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
