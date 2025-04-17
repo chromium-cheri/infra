@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "097bf614_bde9f856",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2025-04-17T06:36:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfd1a33b_2f61ff4b",
+      "range": {
+        "startLine": 54,
+        "startChar": 63,
+        "endLine": 54,
+        "endChar": 64
+      },
+      "revId": "20a38ffbe449058a97808c4c32e768c6fdf21932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "116320cb_d554f35c",
@@ -96,6 +120,30 @@
           ]
         }
       ],
+      "revId": "20a38ffbe449058a97808c4c32e768c6fdf21932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f805f588_4a61e3f3",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2025-04-17T06:36:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "116320cb_d554f35c",
+      "range": {
+        "startLine": 67,
+        "startChar": 49,
+        "endLine": 67,
+        "endChar": 50
+      },
       "revId": "20a38ffbe449058a97808c4c32e768c6fdf21932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
