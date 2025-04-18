@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02112878_ec4477e7",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-18T16:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62a3c1a0_54e4acca",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 65
+      },
+      "revId": "9e1d92458e00647480b87526aaa42ee72d2752c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b683fa2c_a614a241",
@@ -381,6 +405,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61358732_4c60b39d",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-18T16:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b683fa2c_a614a241",
+      "revId": "9e1d92458e00647480b87526aaa42ee72d2752c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8680c7b3_6834088b",
@@ -432,6 +474,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f00bd1b_47d04046",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-18T16:32:02Z",
+      "side": 1,
+      "message": "I think default is \"\" which is what GetPattern return if it is not specified.",
+      "parentUuid": "8680c7b3_6834088b",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 8
+      },
+      "revId": "9e1d92458e00647480b87526aaa42ee72d2752c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b10e188_14ea2003",
@@ -445,6 +511,24 @@
       "writtenOn": "2025-04-18T00:38:53Z",
       "side": 1,
       "message": "q: do we want to check if the directory is exist and the path is directory or file?",
+      "revId": "9e1d92458e00647480b87526aaa42ee72d2752c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f4c20c_6a46e409",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-18T16:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b10e188_14ea2003",
       "revId": "9e1d92458e00647480b87526aaa42ee72d2752c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -480,6 +564,24 @@
           ]
         }
       ],
+      "revId": "9e1d92458e00647480b87526aaa42ee72d2752c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951da218_95c85e24",
+        "filename": "go/src/infra/cros/lib/bols/bols.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-18T16:32:02Z",
+      "side": 1,
+      "message": "This is important. If we don\u0027t do it, we will encounter errors if the proto is updated but we don\u0027t have the latest implementation. Doing it this way. The client will get an error for APIs, but the server will still be compilable.",
+      "parentUuid": "0b1dde6d_a24fa1db",
       "revId": "9e1d92458e00647480b87526aaa42ee72d2752c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
