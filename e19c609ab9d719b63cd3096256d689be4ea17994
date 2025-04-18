@@ -52,6 +52,23 @@
       "parentUuid": "8e89db87_694301cc",
       "revId": "e19c609ab9d719b63cd3096256d689be4ea17994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "629807bd_b20ee575",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133190
+      },
+      "writtenOn": "2025-04-18T03:06:54Z",
+      "side": 1,
+      "message": "the cq is passing now - ptal - thanks!",
+      "revId": "e19c609ab9d719b63cd3096256d689be4ea17994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
