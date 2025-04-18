@@ -3039,3 +3039,7 @@ plans:
                 - ro_badblocks_timeout:3600
               docs:
                 - Use the badblocks command to audit the storage on the DUT
+            - name: Audit device storage comparing partition hash (Allow to fail) (time:'10m0s')
+              exec_name: cros_audit_storage_partition_hash
+              docs:
+                - Use dd to copy root partition and compare the hashes
