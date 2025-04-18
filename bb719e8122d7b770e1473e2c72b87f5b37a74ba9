@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd9e829_db0b0397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-18T22:14:05Z",
+      "side": 1,
+      "message": "oprobably better to split code changes from config changes as it will give option to try execs before merge them to the plan.\n\nthe code seems complex",
+      "revId": "bb719e8122d7b770e1473e2c72b87f5b37a74ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a042153f_002a59aa",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-18T22:14:05Z",
+      "side": 1,
+      "message": "that is effect active OS, wonder if we need reimage the DUT after that?",
+      "revId": "bb719e8122d7b770e1473e2c72b87f5b37a74ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b892701f_0eba8925",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-18T22:14:05Z",
+      "side": 1,
+      "message": "that seems the same like getKernelData function from kernel.go\n\nwe can move it to kernel or storage package.",
+      "revId": "bb719e8122d7b770e1473e2c72b87f5b37a74ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
