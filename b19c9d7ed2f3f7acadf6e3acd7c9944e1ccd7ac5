@@ -1,0 +1,384 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3729f5b5_48c424fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-18T05:31:35Z",
+      "side": 1,
+      "message": "SGTM % nit",
+      "revId": "b19c9d7ed2f3f7acadf6e3acd7c9944e1ccd7ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b5163a_78f6e249",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-18T05:31:35Z",
+      "side": 1,
+      "message": "nit: `idToMachineMap`",
+      "range": {
+        "startLine": 154,
+        "startChar": 105,
+        "endLine": 154,
+        "endChar": 119
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bfde545a_afef1f49",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "func initialCountAndIgnore(ctx context.Context, ns string, c inventoryCounter, lses []*ufspb.MachineLSE, idToMachineMap map[string]*ufspb.Machine, env string) (map[string]bool, error) {\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "\t\tignored, err :\u003d countSchedulingUnit(ctx, c, lses, idToMachineMap, env)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "func countSchedulingUnit(ctx context.Context, c inventoryCounter, lses []*ufspb.MachineLSE, idToMachineMap map[string]*ufspb.Machine, env string) (map[string]bool, error) {\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tb, err :\u003d getBucketForSchedulingUnit(su, suLses, idToMachineMap, env)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": "func getMachineForLse(lse *ufspb.MachineLSE, idToMachineMap map[string]*ufspb.Machine) (*ufspb.Machine, error) {\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 209,
+                "endChar": 0
+              },
+              "replacement": "\tmachine, ok :\u003d idToMachineMap[machines[0]]\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 265,
+                "startChar": 0,
+                "endLine": 266,
+                "endChar": 0
+              },
+              "replacement": "func getBucketForSchedulingUnit(su *ufspb.SchedulingUnit, lses []*ufspb.MachineLSE, idToMachineMap map[string]*ufspb.Machine, env string) (*bucket, error) {\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 282,
+                "startChar": 0,
+                "endLine": 283,
+                "endChar": 0
+              },
+              "replacement": "\t\tboard, err :\u003d schedulingUnitLabelForLses(lses, idToMachineMap, machineBoardValueFunc)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 286,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "\t\tmodel, err :\u003d schedulingUnitLabelForLses(lses, idToMachineMap, machineModelValueFunc)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 310,
+                "startChar": 0,
+                "endLine": 311,
+                "endChar": 0
+              },
+              "replacement": "\t\tmachine, err :\u003d getMachineForLse(primaryLse, idToMachineMap)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 332,
+                "startChar": 0,
+                "endLine": 333,
+                "endChar": 0
+              },
+              "replacement": "func schedulingUnitLabelForLses(lses []*ufspb.MachineLSE, idToMachineMap map[string]*ufspb.Machine, f machineFieldToValueFunc) (string, error) {\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 335,
+                "startChar": 0,
+                "endLine": 336,
+                "endChar": 0
+              },
+              "replacement": "\t\tmachine, err :\u003d getMachineForLse(lse, idToMachineMap)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b19c9d7ed2f3f7acadf6e3acd7c9944e1ccd7ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b8fecc_91058482",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-18T05:31:35Z",
+      "side": 1,
+      "message": "nit: `idToMachineMap`",
+      "range": {
+        "startLine": 169,
+        "startChar": 92,
+        "endLine": 169,
+        "endChar": 106
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8c355bec_2066e6d0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "func initialCountAndIgnore(ctx context.Context, ns string, c inventoryCounter, lses []*ufspb.MachineLSE, idToMachineMap map[string]*ufspb.Machine, env string) (map[string]bool, error) {\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "\t\tignored, err :\u003d countSchedulingUnit(ctx, c, lses, idToMachineMap, env)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "func countSchedulingUnit(ctx context.Context, c inventoryCounter, lses []*ufspb.MachineLSE, idToMachineMap map[string]*ufspb.Machine, env string) (map[string]bool, error) {\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tb, err :\u003d getBucketForSchedulingUnit(su, suLses, idToMachineMap, env)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": "func getMachineForLse(lse *ufspb.MachineLSE, idToMachineMap map[string]*ufspb.Machine) (*ufspb.Machine, error) {\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 209,
+                "endChar": 0
+              },
+              "replacement": "\tmachine, ok :\u003d idToMachineMap[machines[0]]\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 265,
+                "startChar": 0,
+                "endLine": 266,
+                "endChar": 0
+              },
+              "replacement": "func getBucketForSchedulingUnit(su *ufspb.SchedulingUnit, lses []*ufspb.MachineLSE, idToMachineMap map[string]*ufspb.Machine, env string) (*bucket, error) {\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 282,
+                "startChar": 0,
+                "endLine": 283,
+                "endChar": 0
+              },
+              "replacement": "\t\tboard, err :\u003d schedulingUnitLabelForLses(lses, idToMachineMap, machineBoardValueFunc)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 286,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "\t\tmodel, err :\u003d schedulingUnitLabelForLses(lses, idToMachineMap, machineModelValueFunc)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 310,
+                "startChar": 0,
+                "endLine": 311,
+                "endChar": 0
+              },
+              "replacement": "\t\tmachine, err :\u003d getMachineForLse(primaryLse, idToMachineMap)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 332,
+                "startChar": 0,
+                "endLine": 333,
+                "endChar": 0
+              },
+              "replacement": "func schedulingUnitLabelForLses(lses []*ufspb.MachineLSE, idToMachineMap map[string]*ufspb.Machine, f machineFieldToValueFunc) (string, error) {\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 335,
+                "startChar": 0,
+                "endLine": 336,
+                "endChar": 0
+              },
+              "replacement": "\t\tmachine, err :\u003d getMachineForLse(lse, idToMachineMap)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b19c9d7ed2f3f7acadf6e3acd7c9944e1ccd7ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5ca952_20200a50",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-18T05:31:35Z",
+      "side": 1,
+      "message": "nit: `idToLseMap`",
+      "range": {
+        "startLine": 170,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bee83701_1d55e364",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "\tidToLseMap :\u003d make(map[string]*ufspb.MachineLSE, 0)\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "\t\tidToLseMap[lse.GetName()] \u003d lse\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+              "range": {
+                "startLine": 184,
+                "startChar": 0,
+                "endLine": 185,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tsuLses[i] \u003d idToLseMap[lseID]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b19c9d7ed2f3f7acadf6e3acd7c9944e1ccd7ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
