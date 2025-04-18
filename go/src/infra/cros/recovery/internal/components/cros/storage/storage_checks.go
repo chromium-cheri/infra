@@ -647,3 +647,91 @@ func CheckBadblocks(ctx context.Context, bbArgs *BadBlocksArgs) error {
 	}
 	return nil
 }
+
+// ChromeOS devices have two kernels and separate root partitions to boot.
+const (
+	rootA = 3
+	rootB = 5
+)
+
+// kernelPriorityChangePattern is the leading 3 or 5 in the output of rootdev -s -d.
+var kernelPriorityChangePattern = regexp.MustCompile(`(\d)`)
+
+// getPartitionData reads the active partition from the DUT.
+// Based on getKernelData() in internal/components/cros/kernel.go.
+func getPartitionData(ctx context.Context, run components.Runner) (string, string, error) {
+	diskBlock, err := run(ctx, time.Minute, "rootdev -s -d")
+	if err != nil {
+		return "", "", errors.Annotate(err, "get kernel data").Err()
+	}
+	log.Debugf(ctx, "Booted disk block: %q.", diskBlock)
+	// Get the name of root partition on the resource.
+	diskRoot, err := run(ctx, time.Minute, "rootdev -s")
+	if err != nil {
+		return "", "", errors.Annotate(err, "get kernel data").Err()
+	}
+	log.Debugf(ctx, "Booted root disk: %q.", diskRoot)
+	diskSuffix := strings.TrimPrefix(diskRoot, diskBlock)
+	// Find first number. We expected number 3 or 5.
+	parts := kernelPriorityChangePattern.FindStringSubmatch(diskSuffix)
+	if len(parts) < 2 || parts[1] == "" {
+		return "", "", errors.Reason("get kernel data: fail to read value from %s", diskSuffix).Err()
+	}
+	activeRootPartitionNumber, err := strconv.ParseInt(parts[1], 10, 32)
+	if err != nil {
+		return "", "", errors.Annotate(err, "get kernel data: fail extract root partition number for %q", diskSuffix).Err()
+	}
+	log.Debugf(ctx, "Booted root partition %s number: %d.", parts[1], activeRootPartitionNumber)
+
+	var activeRootPartition, inactiveRootPartition string
+	if rootA == int(activeRootPartitionNumber) {
+		activeRootPartition = fmt.Sprintf("%sp%d", diskBlock, rootA)
+		inactiveRootPartition = fmt.Sprintf("%sp%d", diskBlock, rootB)
+	} else if rootB == int(activeRootPartitionNumber) {
+		activeRootPartition = fmt.Sprintf("%sp%d", diskBlock, rootB)
+		inactiveRootPartition = fmt.Sprintf("%sp%d", diskBlock, rootA)
+	} else {
+		return "", "", errors.Reason("get kernel data: fail found kernel for root partition %q", diskRoot).Err()
+	}
+	log.Debugf(ctx, "Active root parition %d.", activeRootPartition)
+	log.Debugf(ctx, "Inactive root partition %d.", inactiveRootPartition)
+	return activeRootPartition, inactiveRootPartition, nil
+}
+
+// CheckPartitionHash checks the storage by copying the root partition
+// to an inactive parition with /bin/dd, calculating a sha256 checksum
+// on the partitions, and comparing the hashes. If the test fails,
+// mark the DUT for repair/replacement.
+//
+// This is a helper function to encapsulate the logic and intended to be called
+// from the exec, as well as any other place where such a check is required.
+func CheckPartitionHash(ctx context.Context, r components.Runner, storage *tlw.Storage, dut *tlw.Dut) error {
+	activeParition, inactivePartition, err := getPartitionData(ctx, r)
+	if err != nil {
+		return errors.Annotate(err, "audit storage partition hash").Err()
+	}
+	_, err = r(ctx, time.Minute, fmt.Sprintf("/bin/dd if=%s of=%s bs=4M", activeParition, inactivePartition))
+	if err != nil {
+		return errors.Annotate(err, "audit storage partition hash").Err()
+	}
+	out, err := r(ctx, 2*time.Minute, fmt.Sprintf("/usr/bin/sha256sum %s", activeParition))
+	if err != nil {
+		return errors.Annotate(err, "audit storage partition hash").Err()
+	}
+	activeHash, _, _ := strings.Cut(out, " ")
+	out, err = r(ctx, 2*time.Minute, fmt.Sprintf("/usr/bin/sha256sum %s", inactivePartition))
+	if err != nil {
+		return errors.Annotate(err, "audit storage partition hash").Err()
+	}
+	inactiveHash, _, _ := strings.Cut(out, " ")
+	if activeHash != inactiveHash {
+		log.Debugf(ctx, "Partition hashes do not match. Detected issue with storage on the DUT")
+		storage.State = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
+		log.Debugf(ctx, "Setting the DUT state: %q", string(dutstate.NeedsReplacement))
+		dut.State = dutstate.NeedsReplacement
+		dut.DutStateReason = tlw.DutStateReasonInternalStorageFailureFromSMARTInfo
+		return errors.Reason("audit storage smart: hardware state need replacement").Err()
+	}
+	log.Debugf(ctx, "Partition hashes match. No action needed.")
+	return nil
+}
