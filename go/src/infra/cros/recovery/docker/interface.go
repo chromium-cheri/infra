@@ -39,6 +39,8 @@ type ContainerArgs struct {
 	Network      string
 	Privileged   bool
 	Exec         []string
+	// Skip pulling container before starting.
+	SkipPull bool
 }
 
 // StartResponse holds result data from starting the container.
@@ -54,6 +56,9 @@ type StartResponse struct {
 type ExecRequest struct {
 	Cmd     []string
 	Timeout time.Duration
+	// Execute command in detached mode.
+	// Does not block untill the process is finished.
+	Detach bool
 }
 
 // ExecResponse holds result of the execution.
