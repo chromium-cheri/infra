@@ -104,6 +104,24 @@
       "parentUuid": "b892701f_0eba8925",
       "revId": "bb719e8122d7b770e1473e2c72b87f5b37a74ba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3459422_43db9735",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-04-21T14:37:49Z",
+      "side": 1,
+      "message": "I moved `kernel.go` into a new package to avoid the circular dependency.",
+      "parentUuid": "e897fe51_19fa975c",
+      "revId": "bb719e8122d7b770e1473e2c72b87f5b37a74ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
