@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "420da3d2_e3f8da28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-21T17:21:04Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "66d0681f95298080141791c348ce1b08c3b3236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6456dfcb_16d64def",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-04-21T15:23:00Z",
       "side": 1,
       "message": "i think this was moved to another cl.",
+      "revId": "66d0681f95298080141791c348ce1b08c3b3236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "153a7446_eed0ac48",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-21T17:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6456dfcb_16d64def",
       "revId": "66d0681f95298080141791c348ce1b08c3b3236f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
