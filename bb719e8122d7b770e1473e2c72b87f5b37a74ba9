@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "816e4af6_f0ba9f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-04-21T14:17:18Z",
+      "side": 1,
+      "message": "Done: https://crrev.com/c/6475446",
+      "parentUuid": "0bd9e829_db0b0397",
+      "revId": "bb719e8122d7b770e1473e2c72b87f5b37a74ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a042153f_002a59aa",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e035b0aa_6b34719b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-04-21T14:17:18Z",
+      "side": 1,
+      "message": "Moved over to child CL: https://chromium-review.googlesource.com/c/infra/infra/+/6475446/comment/6f429471_6f413c29/",
+      "parentUuid": "a042153f_002a59aa",
+      "revId": "bb719e8122d7b770e1473e2c72b87f5b37a74ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b892701f_0eba8925",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-04-18T22:14:05Z",
       "side": 1,
       "message": "that seems the same like getKernelData function from kernel.go\n\nwe can move it to kernel or storage package.",
+      "revId": "bb719e8122d7b770e1473e2c72b87f5b37a74ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e897fe51_19fa975c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-04-21T14:17:18Z",
+      "side": 1,
+      "message": "I\u0027ll see what I can do.\n\nI originally wanted to reference the file in `cros/kernel.go`, but that would be a circular dependency. The associated types in `cros/kernel.go` is fairly specific to the kernel package, so I initially didn\u0027t want to move it into `cros/storage/storage_checks.go`.",
+      "parentUuid": "b892701f_0eba8925",
       "revId": "bb719e8122d7b770e1473e2c72b87f5b37a74ba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
