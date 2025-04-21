@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17852bb_ae02cf7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-04-21T10:03:18Z",
+      "side": 1,
+      "message": "Wow, the methods from `slices` and `maps` really help remove a lot of boilerplate from the code and make it easier to read. That\u0027s nice, thank you :)\n\nThe `fmt.Appendf` thing is a bit of an acquired taste, I guess. Once you\u0027ve seen it a couple of times and longer think that it looks like a \"clever hack\", I guess it\u0027s nice..",
+      "revId": "032c88a4bd3ff31810bc6d88f43cfd29b5e5eb29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421f00b8_67f0a2e2",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-04-21T10:03:18Z",
+      "side": 1,
+      "message": "It would be cleaner to just assign the result of CutPrefix directly to \"suffix\".",
+      "range": {
+        "startLine": 562,
+        "startChar": 0,
+        "endLine": 562,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6b32169f_34a321df",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+              "range": {
+                "startLine": 561,
+                "startChar": 0,
+                "endLine": 563,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif suffix, ok :\u003d strings.CutPrefix(e, \"*\"); ok {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "032c88a4bd3ff31810bc6d88f43cfd29b5e5eb29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
