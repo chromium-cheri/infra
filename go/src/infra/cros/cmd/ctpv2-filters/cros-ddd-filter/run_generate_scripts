@@ -1,0 +1,24 @@
+# Copyright 2025 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+#!/bin/bash
+# add python3.11 venv dependencies
+sudo apt install python3.11-venv
+
+python3 -m venv ddd-venv
+source ddd-venv/bin/activate
+
+pip install -r scripts/requirements.frozen
+
+mkdir -p chromite
+
+wget https://chromium.googlesource.com/chromiumos/chromite/+archive/refs/heads/main.tar.gz
+tar -xvzf main.tar.gz -C chromite/
+rm main.tar.gz
+
+python3 scripts/gen_dlm_devices.py
+python3 scripts/gen_build_metadata.py
+python3 scripts/generate_enums.py
+
+rm -rf chromite
