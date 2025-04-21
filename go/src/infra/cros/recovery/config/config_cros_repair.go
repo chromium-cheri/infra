@@ -133,7 +133,13 @@ func crosRepairActions() map[string]*Action {
 				"Verify RO_VPD sku_number",
 				"Verify RO_VPD dsm_calib",
 				"Verify RO_VPD data on DUT",
-				"Verify system info",
+				"Default boot set as internal storage",
+				"Verify that DUT is not in DEV mode",
+				"Verify that DUT has default GBB flags",
+				"Missing HWID",
+				"Missing serial-number",
+				"Match HWID",
+				"Match serial-number",
 				"Collect firmware target",
 				"Collect gpu_id",
 				"Collect fingerprint",
@@ -158,7 +164,7 @@ func crosRepairActions() map[string]*Action {
 				"Do not run on CloudBot",
 				// Always reset first.
 				"Mark as ChromeOS based",
-				"DUT is not SSHable (simple)",
+				"Device is not accessable (simple)",
 				"ADB Connect DUT",
 			},
 			ExecName: "cros_set_as_android_based",
@@ -331,7 +337,7 @@ func crosRepairActions() map[string]*Action {
 				UploadPolicy: MetricsConfig_DEFAULT_UPLOAD_POLICY,
 			},
 		},
-		"Device is SSHable (simple)": {
+		"Device is accessable (simple)": {
 			Docs: []string{
 				"Verify that device is reachable by SSH.",
 				"Limited to 15 seconds.",
@@ -340,12 +346,12 @@ func crosRepairActions() map[string]*Action {
 			ExecTimeout: &durationpb.Duration{Seconds: 15},
 			RunControl:  RunControl_ALWAYS_RUN,
 		},
-		"DUT is not SSHable (simple)": {
+		"Device is not accessable (simple)": {
 			Docs: []string{
 				"Verify that device is not reachable by SSH.",
 			},
 			Conditions: []string{
-				"Device is SSHable (simple)",
+				"Device is accessable (simple)",
 			},
 			ExecName:   "sample_fail",
 			RunControl: RunControl_ALWAYS_RUN,
@@ -445,7 +451,7 @@ func crosRepairActions() map[string]*Action {
 				"Is ChromeOS based?",
 			},
 			Dependencies: []string{
-				"Device is SSHable (simple)",
+				"Device is accessable (simple)",
 				// Just to be sure that audit executed on good OS version.
 				"DUT has correct cros image version",
 				"Audit storage (SMART only)",
@@ -476,22 +482,6 @@ func crosRepairActions() map[string]*Action {
 				"ro_badblocks_timeout:3600",
 			},
 			AllowFailAfterRecovery: true,
-		},
-		"Verify system info": {
-			Conditions: []string{
-				"Is a Chromebook",
-			},
-			Dependencies: []string{
-				"Default boot set as internal storage",
-				"Verify that DUT is not in DEV mode",
-				"Verify that DUT has default GBB flags",
-				"Missing HWID",
-				"Missing serial-number",
-				"Match HWID",
-				"Match serial-number",
-			},
-			ExecName:      "sample_pass",
-			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"Restore HWID from inventory": {
 			Docs: []string{
@@ -1571,7 +1561,7 @@ func crosRepairActions() map[string]*Action {
 				"DUT has Cr50 phase label",
 			},
 			Dependencies: []string{
-				"Device is SSHable (simple)",
+				"Device is accessable (simple)",
 			},
 			ExecName: "cros_run_shell_command",
 			ExecExtraArgs: []string{
@@ -1700,7 +1690,7 @@ func crosRepairActions() map[string]*Action {
 				"Is ChromeOS based?",
 			},
 			Dependencies: []string{
-				"Device is SSHable (simple)",
+				"Device is accessable (simple)",
 				"Servo state is working",
 				"Is servod running",
 				"Device NOT booted from USB-drive",
@@ -2216,7 +2206,6 @@ func crosRepairActions() map[string]*Action {
 			},
 			Conditions: []string{
 				"Is a Chromebook",
-				"Is ChromeOS based?",
 				"Run only in main lab",
 				"Is serial-number empty",
 			},
@@ -2231,7 +2220,6 @@ func crosRepairActions() map[string]*Action {
 			},
 			Conditions: []string{
 				"Is a Chromebook",
-				"Is ChromeOS based?",
 				"Is serial-number known",
 			},
 			ExecName: "cros_match_serial_number_inventory",
@@ -2243,6 +2231,10 @@ func crosRepairActions() map[string]*Action {
 		"Restore serial-number": {
 			Docs: []string{
 				"Restore serial number from inventory to the host",
+			},
+			Dependencies: []string{
+				"Is a Chromebook",
+				"Is ChromeOS based?",
 			},
 			ExecName: "cros_restore_serial_number",
 		},
@@ -2288,7 +2280,7 @@ func crosRepairActions() map[string]*Action {
 		},
 		"Run only in main lab": {
 			Docs: []string{
-				"Verify that DUT name is not belong Satlab.",
+				"Verify that DUT name is in main lab.",
 			},
 			Conditions: []string{
 				"Run only on Satlab",
@@ -2306,7 +2298,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
-		"Read storage type from DUT": {
+		"Collect storage type": {
 			Docs: []string{
 				"Read storage type from DUT.",
 			},
@@ -2317,14 +2309,14 @@ func crosRepairActions() map[string]*Action {
 			RunControl:             RunControl_ALWAYS_RUN,
 			AllowFailAfterRecovery: true,
 		},
-		"Read DUT serial-number from DUT": {
+		"Collect serial-number": {
 			Conditions: []string{
 				"Run only in main lab",
 			},
 			ExecName:   "cros_update_serial_number_inventory",
 			RunControl: RunControl_ALWAYS_RUN,
 		},
-		"Read DUT serial-number from DUT (Satlab)": {
+		"Collect serial-number (Satlab)": {
 			Conditions: []string{
 				"Run only on Satlab",
 			},
@@ -2441,13 +2433,13 @@ func crosRepairActions() map[string]*Action {
 				"Read special labels everytime as part of repair process.",
 			},
 			Dependencies: []string{
-				"Read device SKU",
+				"Collect SKU value",
 				"Read Cr50 PHASE",
 				"Read Cr50 key ID",
 				"Read if audio loopback present",
 				"Read dlm_sku_id",
 				"Update RO_VPD from DUT to Inventory",
-				"Read storage type from DUT",
+				"Collect storage type",
 			},
 			ExecName:      "sample_pass",
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
@@ -2497,7 +2489,7 @@ func crosRepairActions() map[string]*Action {
 				"The action working as condition. Please do not exclude based on labels.",
 			},
 			Dependencies: []string{
-				"Device is SSHable (simple)",
+				"Device is accessable (simple)",
 			},
 			ExecName: "cros_run_shell_command",
 			ExecExtraArgs: []string{
@@ -2510,25 +2502,15 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "dut_has_cr50",
 		},
-		"Read device SKU": {
+		"Collect SKU value": {
 			Docs: []string{
 				"Update the device_sku label from the device if not present in inventory data.",
 			},
 			Conditions: []string{
 				"Is a Chromebook",
-				"dut_does_not_have_device_sku",
 			},
 			ExecName:               "cros_update_device_sku",
 			AllowFailAfterRecovery: true,
-		},
-		"dut_does_not_have_device_sku": {
-			Docs: []string{
-				"Confirm that the DUT itself does not have device_sku label.",
-			},
-			Conditions: []string{
-				"dut_has_device_sku",
-			},
-			ExecName: "sample_fail",
 		},
 		"Read dlm_sku_id": {
 			Docs: []string{
@@ -3008,7 +2990,7 @@ func crosRepairActions() map[string]*Action {
 			RunControl:             RunControl_ALWAYS_RUN,
 			AllowFailAfterRecovery: true,
 		},
-		"Is not in audio box": {
+		"Do no run in audio box pool": {
 			Docs: []string{
 				"Verify that setup is not audio box",
 			},
@@ -4163,7 +4145,7 @@ func crosRepairActions() map[string]*Action {
 				"RPM config present",
 			},
 			Dependencies: []string{
-				"Device is SSHable (simple)",
+				"Device is accessable (simple)",
 				"Audit RPM config (with battery)",
 				"Audit RPM config (without battery)",
 			},
@@ -4257,7 +4239,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			AllowFailAfterRecovery: true,
 		},
-		"Read RO_VPD from DUT": {
+		"Collect RO_VPD from DUT": {
 			Docs: []string{
 				"Record data that is present in RO_VPD of DUT to inventory.",
 			},
@@ -5354,14 +5336,14 @@ func crosRepairActions() map[string]*Action {
 				"Mark as ChromeOS based",
 				"Detect CacheService address",
 				"Call servod to download provision image to USB-key",
-				"Boot on USB-key and install ChroemOS",
+				"Boot on USB-key and install ChromeOS",
 				"Wait to be accessable",
 				"Remove REIMAGE_BY_USBKEY repair-request",
 			},
 			ExecName:   "sample_pass",
 			RunControl: RunControl_ALWAYS_RUN,
 		},
-		"Boot on USB-key and install ChroemOS": {
+		"Boot on USB-key and install ChromeOS": {
 			Docs: []string{
 				"This action installs the test image on DUT utilizing ",
 				"the features of servo. DUT will be booted in recovery ",
