@@ -6180,12 +6180,12 @@ plans:
               exec_name: cros_set_as_chrome_based
               docs:
                 - Mark DUT as Chrome based.
-            - name: DUT is not SSHable (simple) (ALWAYS_RUN)
+            - name: Device is not accessable (simple) (ALWAYS_RUN)
               exec_name: sample_fail
               docs:
                 - Verify that device is not reachable by SSH.
               conditions:
-                - name: Device is SSHable (simple) (ALWAYS_RUN) (time:'15s')
+                - name: Device is accessable (simple) (ALWAYS_RUN) (time:'15s')
                   exec_name: cros_ssh
                   docs:
                     - Verify that device is reachable by SSH.
@@ -6222,7 +6222,7 @@ plans:
                 - Verifies that the RPM configuration provides some data for the hostname and outlet.
                 - This action does not verify the correctness of the data.
           dependencies:
-            - name: Device is SSHable (simple) (ALWAYS_RUN) (time:'15s')
+            - name: Device is accessable (simple) (ALWAYS_RUN) (time:'15s')
               exec_name: cros_ssh
               docs:
                 - Verify that device is reachable by SSH.

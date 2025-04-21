@@ -26,6 +26,8 @@ func androidActions(actions map[string]*Action) {
 				"Verify that DUT has default GBB flags",
 				"Missing HWID",
 				"Match HWID",
+				"Missing serial-number",
+				"Match serial-number",
 			},
 			ExecName:      "sample_pass",
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR},
@@ -264,6 +266,40 @@ func androidActions(actions map[string]*Action) {
 			ExecTimeout: &durationpb.Duration{Seconds: 10000},
 			RunControl:  RunControl_ALWAYS_RUN,
 		},
+		"Can boot in recovery mode from light provision image": {
+			Docs: []string{
+				"Devices deployed with servo in the pools required secure mode need to be able to be boot in recovery mode.",
+			},
+			Conditions: []string{
+				"Setup has servo info",
+			},
+			Dependencies: []string{
+				"Is servod running",
+				"Wait to be accessable",
+				"Is servo USB key detected",
+				"Recovery version has OS image path",
+			},
+			ExecName: "cros_provision_actions_from_recovery_mode",
+			ExecExtraArgs: []string{
+				"run_android_install:false",
+				"run_cros_install:false",
+				"reset_tpm:false",
+				"boot_timeout:150",
+				"boot_interval:10",
+				"boot_retry:2",
+				"ignore_reboot_failure:true",
+				"after_reboot_check:true",
+				// Increase from 150 to 240 see b/389769971#comment3
+				"after_reboot_timeout:240",
+				"after_reboot_allow_use_servo_reset:true",
+			},
+			ExecTimeout: &durationpb.Duration{Seconds: 1500},
+			RecoveryActions: []string{
+				"Cold reset DUT by servo and wait to boot",
+				// The other reason why it fail on good DUT is that USB-key has not good image.
+				"Download stable image to USB-key",
+			},
+		},
 		"Provision to stable-version if required": {
 			Docs: []string{
 				"Provision to stable-version for stable-version required pools.",
@@ -274,11 +310,20 @@ func androidActions(actions map[string]*Action) {
 			},
 			ExecName: "android_is_on_os_stable_version",
 			RecoveryActions: []string{
-				"Install Android OS by booting from servo USB-drive",
-				"Foil: Install Android OS from servo USB-drive",
-				"Update FW and install Android OS from servo USB-drive",
+				"Place PROVISION repair-requests",
 			},
-			AllowFailAfterRecovery: true,
+		},
+		"Android: Provision to stable-version OS": {
+			Docs: []string{
+				"Provision to stable-version for stable-version required pools.",
+			},
+			Conditions: []string{
+				"Is Android based?",
+			},
+			ExecName: "android_is_on_os_stable_version",
+			RecoveryActions: []string{
+				"Place PROVISION repair-requests",
+			},
 		},
 		"Is in stable version required pools": {
 			Docs: []string{
