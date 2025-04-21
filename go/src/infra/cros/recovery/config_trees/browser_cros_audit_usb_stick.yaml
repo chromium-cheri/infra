@@ -6180,12 +6180,12 @@ plans:
               exec_name: cros_set_as_chrome_based
               docs:
                 - Mark DUT as Chrome based.
-            - name: DUT is not SSHable (simple) (ALWAYS_RUN)
+            - name: Device is not accessible (simple) (ALWAYS_RUN)
               exec_name: sample_fail
               docs:
                 - Verify that device is not reachable by SSH.
               conditions:
-                - name: Device is SSHable (simple) (ALWAYS_RUN) (time:'15s')
+                - name: Device is accessible (simple) (ALWAYS_RUN) (time:'15s')
                   exec_name: cros_ssh
                   docs:
                     - Verify that device is reachable by SSH.
@@ -6212,7 +6212,7 @@ plans:
               docs:
                 - Check if device is marked as ChromeOS based
           dependencies:
-            - name: Device is SSHable (simple) (ALWAYS_RUN) (time:'15s')
+            - name: Device is accessible (simple) (ALWAYS_RUN) (time:'15s')
               exec_name: cros_ssh
               docs:
                 - Verify that device is reachable by SSH.
@@ -6316,7 +6316,7 @@ plans:
                       exec_name: has_stable_version_service_path
                       docs:
                         - Verify if we have access to the service provided access to the stable version
-                - name: Device is accessable (ALWAYS_RUN) (time:'15s')
+                - name: Device is accessible (ALWAYS_RUN) (time:'15s')
                   exec_name: cros_ssh
                   docs:
                     - Verify that device is reachable by SSH.
@@ -6332,7 +6332,7 @@ plans:
                       exec_name: cros_is_not_android_based
                       docs:
                         - Check if device is marked as ChromeOS based
-                    - name: Device is accessable (ALWAYS_RUN) (time:'15s')
+                    - name: Device is accessible (ALWAYS_RUN) (time:'15s')
                       exec_name: cros_ssh
                       docs:
                         - Verify that device is reachable by SSH.

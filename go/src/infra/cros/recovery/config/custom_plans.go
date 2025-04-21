@@ -80,7 +80,7 @@ func RestoreHWIDFromInventoryConfig() *Configuration {
 					"Set HWID of the DUT from inventory",
 					"Simple reboot",
 					"Sleep 1s",
-					"Wait to be accessable",
+					"Wait to be accessible",
 					"cros_match_hwid_to_inventory",
 				},
 				Actions: crosRepairActions(),
@@ -209,7 +209,7 @@ func LabstationRpmPowerCycleConfig(timeToWait int) *Configuration {
 		Plans: map[string]*Plan{
 			PlanCrOS: {
 				CriticalActions: []string{
-					"Device is accessable",
+					"Device is accessible",
 					"Power off by RPM",
 					"Wait",
 					"Power on by RPM",
@@ -217,7 +217,7 @@ func LabstationRpmPowerCycleConfig(timeToWait int) *Configuration {
 					"Remove reboot requests",
 				},
 				Actions: map[string]*Action{
-					"Device is accessable": {
+					"Device is accessible": {
 						Docs: []string{
 							"This verifier checks whether the host is accessible over ssh.",
 						},
