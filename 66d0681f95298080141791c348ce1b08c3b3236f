@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6456dfcb_16d64def",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-21T15:23:00Z",
+      "side": 1,
+      "message": "i think this was moved to another cl.",
+      "revId": "66d0681f95298080141791c348ce1b08c3b3236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54e01cb6_b1d422f2",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/kernel/kernel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-21T15:23:00Z",
+      "side": 1,
+      "message": "nits: that is probably a new file, if so then 2025.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2f0a6fe5_197e2a7a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/kernel/kernel.go",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright 2025 The Chromium Authors\n"
+            }
+          ]
+        }
+      ],
+      "revId": "66d0681f95298080141791c348ce1b08c3b3236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

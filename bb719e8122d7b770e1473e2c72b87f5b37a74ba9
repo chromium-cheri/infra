@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d5fe6b8_9a4604d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-21T15:23:00Z",
+      "side": 1,
+      "message": "seem the files are still here.",
+      "parentUuid": "816e4af6_f0ba9f6d",
+      "revId": "bb719e8122d7b770e1473e2c72b87f5b37a74ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a042153f_002a59aa",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 3
