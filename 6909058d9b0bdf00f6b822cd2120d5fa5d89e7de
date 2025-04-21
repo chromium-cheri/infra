@@ -1,0 +1,207 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c8ec8f8_70560cad",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-21T23:28:26Z",
+      "side": 1,
+      "message": "Not necessarily change in this CL, but I think we want to change name of this exec given it\u0027s scope increased.(not just ssh)",
+      "range": {
+        "startLine": 39,
+        "startChar": 17,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ba1c09d0_47b68c67",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// TODO(b/324948377): Rename the exec name to reflect the action.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6909058d9b0bdf00f6b822cd2120d5fa5d89e7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9afae3a_051a8844",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-21T23:28:26Z",
+      "side": 1,
+      "message": "Should this be `Android is accessible`?",
+      "range": {
+        "startLine": 278,
+        "startChar": 5,
+        "endLine": 278,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "90e3a9b4_9f33fd46",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Android is accessible\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6909058d9b0bdf00f6b822cd2120d5fa5d89e7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f67cbec_1fcd39b3",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-21T23:28:26Z",
+      "side": 1,
+      "message": "Do we need it here? My understanding is the action doesn\u0027t depends on full cros classic image.",
+      "fixSuggestions": [
+        {
+          "fixId": "f9372758_f4911faf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+              "range": {
+                "startLine": 280,
+                "startChar": 0,
+                "endLine": 281,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6909058d9b0bdf00f6b822cd2120d5fa5d89e7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a0e9279_b0245ad5",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-21T23:28:26Z",
+      "side": 1,
+      "message": "Should this be `Call servod to download provision image to USB-key`, we don\u0027t want to load a classic image in here right?",
+      "fixSuggestions": [
+        {
+          "fixId": "0cfd15d7_c69bf5e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+              "range": {
+                "startLine": 300,
+                "startChar": 0,
+                "endLine": 301,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Call servod to download provision image to USB-key\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6909058d9b0bdf00f6b822cd2120d5fa5d89e7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "330ecf9f_672badd6",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-21T23:28:26Z",
+      "side": 1,
+      "message": "Feel the current name is a bit confusing as it sounds like the action is installing stable_version OS to the DUT, while it\u0027s actually checking if the device is on stable_version. Consider something like `Android: device has stable-version OS installed` or `Android: device is on stable_version OS`",
+      "range": {
+        "startLine": 316,
+        "startChar": 3,
+        "endLine": 316,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7bb632a0_748011b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+              "range": {
+                "startLine": 316,
+                "startChar": 0,
+                "endLine": 317,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Android: Verify OS is on stable-version\": {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+              "range": {
+                "startLine": 318,
+                "startChar": 0,
+                "endLine": 319,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Verify that Android OS is on stable version.\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6909058d9b0bdf00f6b822cd2120d5fa5d89e7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b0aeaf_7412f9f8",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-21T23:28:26Z",
+      "side": 1,
+      "message": "This may have a risk a infinity loop? Also I think this is complicate the logic make it harder to understand by other auto-repair contributor and user who consume auto-repair logs.\n\nRight now:\nAction A failed -\u003e run actual recovery actions of A -\u003e re-verify...\n\nNew workflow:\nAction A failed -\u003e the recovery action will always success since it only place a request -\u003e the new request causes B action fail -\u003e triggers recovery action of B -\u003e .. hope recovery action from B fixed the action A ...",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0d8e6def_229c3b59",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+              "range": {
+                "startLine": 252,
+                "startChar": 0,
+                "endLine": 252,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Android: Provision to stable-version OS\": {\n\t\t\tDocs: []string{\n\t\t\t\t\"Provision device to stable version.\",\n\t\t\t},\n\t\t\tConditions: []string{\n\t\t\t\t\"Android: Has stable version\",\n\t\t\t},\n\t\t\tDependencies: []string{\n\t\t\t\t\"Android: Flash stable version\",\n\t\t\t},\n\t\t\tExecName: \"sample_pass\",\n\t\t},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a7d7b37365759da50b7a280b03da812ff3563388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
