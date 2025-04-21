@@ -20,6 +20,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"runtime/debug"
+	"slices"
 	"sort"
 	"strings"
 	"text/tabwriter"
@@ -1292,7 +1293,7 @@ func (c *ninjaCmdRun) initCloudTrace(ctx context.Context, projectID string, cred
 		ServiceName:   fmt.Sprintf("siso/%s/%s", c.version, runtime.GOOS),
 		StepThreshold: c.traceThreshold,
 		SpanThreshold: c.traceSpanThreshold,
-		ClientOptions: append([]option.ClientOption{}, credential.ClientOptions()...),
+		ClientOptions: slices.Clone(credential.ClientOptions()),
 	})
 	if err != nil {
 		clog.Errorf(ctx, "failed to start trace exporter: %v", err)
