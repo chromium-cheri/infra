@@ -57,6 +57,30 @@
       ],
       "revId": "032c88a4bd3ff31810bc6d88f43cfd29b5e5eb29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c153148_68171d44",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-04-21T10:28:00Z",
+      "side": 1,
+      "message": "Made https://crrev.com/c/6475168",
+      "parentUuid": "421f00b8_67f0a2e2",
+      "range": {
+        "startLine": 562,
+        "startChar": 0,
+        "endLine": 562,
+        "endChar": 19
+      },
+      "revId": "032c88a4bd3ff31810bc6d88f43cfd29b5e5eb29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
