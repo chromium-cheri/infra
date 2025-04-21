@@ -2057,15 +2057,15 @@ plans:
           conditions:
             - name: Do not run on CloudBot ('env_is_not_cloudbot') (RUN_ONCE)
             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
-            - name: DUT is not SSHable (simple) ('sample_fail') (ALWAYS_RUN)
+            - name: Device is not accessible (simple) ('sample_fail') (ALWAYS_RUN)
               conditions:
-                - name: Device is SSHable (simple) ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                - name: Device is accessible (simple) ('cros_ssh') (ALWAYS_RUN) (time:'15s')
             - name: ADB Connect DUT ('ctr_adb_connect') (ALWAYS_RUN)
         - name: Audit USB-drive from DUT ('audit_usb_from_dut_side') (time:'1h0m0s')
           conditions:
             - name: Is ChromeOS based? ('cros_is_not_android_based') (ALWAYS_RUN)
           dependencies:
-            - name: Device is SSHable (simple) ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+            - name: Device is accessible (simple) ('cros_ssh') (ALWAYS_RUN) (time:'15s')
             - name: Servo state is working ('servo_match_state')
             - name: Is servod running ('sample_pass') (ALWAYS_RUN)
               dependencies:
@@ -2093,11 +2093,11 @@ plans:
                 - name: Recovery version has OS image path ('has_stable_version_cros_image')
                   dependencies:
                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                - name: Device is accessable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                - name: Device is accessible ('cros_ssh') (ALWAYS_RUN) (time:'15s')
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:
                     - name: Is ChromeOS based? ('cros_is_not_android_based') (ALWAYS_RUN)
-                    - name: Device is accessable ('cros_ssh') (ALWAYS_RUN) (time:'15s')
+                    - name: Device is accessible ('cros_ssh') (ALWAYS_RUN) (time:'15s')
               dependencies:
                 - name: Call provision for DUT ('cros_provision') (ALWAYS_RUN) (time:'1h0m0s')
                 - name: Remove PROVISION repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
