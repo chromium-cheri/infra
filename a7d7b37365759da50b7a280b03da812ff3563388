@@ -50,6 +50,30 @@
       ],
       "revId": "a7d7b37365759da50b7a280b03da812ff3563388",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a051e57_0e9b7178",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-21T23:58:34Z",
+      "side": 1,
+      "message": "removed apply and use direct recovery actions.",
+      "parentUuid": "50b0aeaf_7412f9f8",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "revId": "a7d7b37365759da50b7a280b03da812ff3563388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

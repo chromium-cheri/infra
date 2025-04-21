@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47625034_61ec8f9d",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-21T23:58:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c8ec8f8_70560cad",
+      "range": {
+        "startLine": 39,
+        "startChar": 17,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "6909058d9b0bdf00f6b822cd2120d5fa5d89e7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9afae3a_051a8844",
@@ -83,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06be940_1909f67f",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-21T23:58:34Z",
+      "side": 1,
+      "message": "the action is shared between cros/android actions.",
+      "parentUuid": "c9afae3a_051a8844",
+      "range": {
+        "startLine": 278,
+        "startChar": 5,
+        "endLine": 278,
+        "endChar": 26
+      },
+      "revId": "6909058d9b0bdf00f6b822cd2120d5fa5d89e7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f67cbec_1fcd39b3",
@@ -118,6 +166,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78062cb0_bf8810ca",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-21T23:58:34Z",
+      "side": 1,
+      "message": "removed, it is ok to have but not critical at this point.",
+      "parentUuid": "8f67cbec_1fcd39b3",
+      "revId": "6909058d9b0bdf00f6b822cd2120d5fa5d89e7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a0e9279_b0245ad5",
@@ -149,6 +215,24 @@
           ]
         }
       ],
+      "revId": "6909058d9b0bdf00f6b822cd2120d5fa5d89e7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3849051_80a34ede",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-21T23:58:34Z",
+      "side": 1,
+      "message": "removed as image is downloaded always today as we do not have clear way to detect it properly.",
+      "parentUuid": "1a0e9279_b0245ad5",
       "revId": "6909058d9b0bdf00f6b822cd2120d5fa5d89e7de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -200,6 +284,30 @@
           ]
         }
       ],
+      "revId": "6909058d9b0bdf00f6b822cd2120d5fa5d89e7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "133587fb_f96d0bf7",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-21T23:58:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "330ecf9f_672badd6",
+      "range": {
+        "startLine": 316,
+        "startChar": 3,
+        "endLine": 316,
+        "endChar": 42
+      },
       "revId": "6909058d9b0bdf00f6b822cd2120d5fa5d89e7de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
