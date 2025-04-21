@@ -449,6 +449,7 @@ func crosRepairActions() map[string]*Action {
 				"DUT has correct cros image version",
 				"Audit storage (SMART only)",
 				"Audit device storage using badblocks",
+				"Audit device storage comparing partition hash",
 			},
 			ExecName: "sample_pass",
 		},
@@ -473,6 +474,16 @@ func crosRepairActions() map[string]*Action {
 				"badblocks_mode:auto",
 				"rw_badblocks_timeout:5400",
 				"ro_badblocks_timeout:3600",
+			},
+			AllowFailAfterRecovery: true,
+		},
+		"Audit device storage comparing partition hash": {
+			Docs: []string{
+				"Use dd to copy root partition and compare the hashes",
+			},
+			ExecName: "cros_audit_storage_partition_hash",
+			ExecTimeout: &durationpb.Duration{
+				Seconds: 600,
 			},
 			AllowFailAfterRecovery: true,
 		},
