@@ -255,6 +255,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f37f1d_1e23a481",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-22T15:56:01Z",
+      "side": 1,
+      "message": "good catch. added also cache as in MH we do not have cache detection.",
+      "parentUuid": "8813aabd_51489009",
+      "revId": "6909058d9b0bdf00f6b822cd2120d5fa5d89e7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "330ecf9f_672badd6",
