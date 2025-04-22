@@ -16,6 +16,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/infra/cros/recovery/internal/log"
+	"go.chromium.org/infra/cros/recovery/internal/retry"
 )
 
 // SSHClient provides base API to work with SSH client.
@@ -30,6 +31,7 @@ type SSHClient interface {
 const (
 	supportNetwork       = "tcp"
 	tlsConnectionTimeout = 3 * time.Second
+	sshConnectionTimeout = 10 * time.Second
 )
 
 // Implementation of SSHClient.
@@ -159,29 +161,47 @@ func newProxyClient(ctx context.Context, sshConfig *ssh.ClientConfig, proxy *pro
 
 // NewClient starts a client connection to the given SSH host.
 func NewClient(ctx context.Context, addr, username string, config Config) (SSHClient, error) {
-	sshConfig := config.GetSSHConfig(addr)
-	if username != "" {
-		sshConfig.User = username
-	}
-	log.Debugf(ctx, "SSH config: %+v", *sshConfig)
-	if proxy := config.GetProxy(addr); proxy != nil && proxy.GetConfig() != nil {
-		return newProxyClient(ctx, sshConfig, proxy)
-	}
-	var c *ssh.Client
+	var sshClient SSHClient
 	var err error
-	done := make(chan bool)
-	go func() {
-		c, err = ssh.Dial("tcp", addr, sshConfig)
-		done <- true
-	}()
-	select {
-	case <-ctx.Done():
-		return nil, errors.Annotate(ctx.Err(), "new SSH client").Err()
-	case <-done:
+	deadline, ok := ctx.Deadline()
+	timeout := sshConnectionTimeout
+	if ok {
+		timeout = deadline.Sub(time.Now())
 	}
-	if err != nil {
-		log.Errorf(ctx, "Error creating a new SSH client: %s", err)
-		return nil, errors.Annotate(err, "new SSH client").Err()
+	if err := retry.WithTimeout(ctx, time.Second, timeout, func() error {
+		sshConfig := config.GetSSHConfig(addr)
+		if username != "" {
+			sshConfig.User = username
+		}
+
+		log.Debugf(ctx, "SSH config: %+v", *sshConfig)
+		if proxy := config.GetProxy(addr); proxy != nil && proxy.GetConfig() != nil {
+			sshClient, err = newProxyClient(ctx, sshConfig, proxy)
+			if err != nil {
+				log.Errorf(ctx, "Error creating a new Proxy ssh client: %s", err)
+				return errors.Annotate(err, "new proxy client").Err()
+			}
+		}
+		var c *ssh.Client
+		var err error
+		done := make(chan bool)
+		go func() {
+			c, err = ssh.Dial("tcp", addr, sshConfig)
+			done <- true
+		}()
+		select {
+		case <-ctx.Done():
+			return errors.Annotate(ctx.Err(), "new SSH client").Err()
+		case <-done:
+		}
+		if err != nil {
+			log.Errorf(ctx, "Error creating a new SSH client: %s", err)
+			return errors.Annotate(err, "new SSH client").Err()
+		}
+		sshClient = &sshClientImpl{c}
+		return nil
+	}, "wait for ssh client connection"); err != nil {
+		return nil, errors.Annotate(err, "wait for ssh client connection").Err()
 	}
-	return &sshClientImpl{c}, nil
+	return sshClient, nil
 }
