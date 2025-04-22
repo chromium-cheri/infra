@@ -11,6 +11,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"github.com/golang/protobuf/proto"
@@ -177,6 +178,7 @@ func NewMoblyConfig(logger *log.Logger, serials []string, metadata []*api.Arg, d
 		logger.Println(arg.Flag, arg.Value)
 	}
 	configParams := ParseMetadata(logger, metadata)
+	configParams.TestParams = GenerateServoParams(logger, devices, configParams.TestParams)
 	logger.Println("After parsing")
 	for k, v := range configParams.TestParams {
 		logger.Println(k, v)
@@ -461,6 +463,29 @@ func GenerateAndroidDevices(serials []string, androidParams []deviceParams) []*A
 	}
 
 	return devices
+}
+
+func GenerateServoParams(logger *log.Logger, devices []*labapi.Dut, argMap paramMap) paramMap {
+	logger.Println("GenerateServoParams")
+	if argMap == nil {
+		argMap = paramMap{}
+	}
+	for _, dut := range devices {
+		if dut.GetChromeos() == nil {
+			continue
+		}
+		if dut.GetChromeos().GetServo() == nil {
+			continue
+		}
+		// No carrier -> Not a cellular DUT.
+		servoAddress := dut.GetChromeos().GetServo().GetServodAddress()
+		if servoAddress != nil {
+			argMap["servo_host"] = servoAddress.GetAddress()
+			argMap["servo_port"] = strconv.FormatInt(int64(servoAddress.GetPort()), 10)
+		}
+	}
+
+	return argMap
 }
 
 func ParseMetadata(logger *log.Logger, metadata []*api.Arg) *ConfigParams {
