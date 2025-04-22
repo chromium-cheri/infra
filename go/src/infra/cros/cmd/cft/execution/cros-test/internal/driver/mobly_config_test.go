@@ -233,6 +233,8 @@ var fullConfig = MoblyTestConfig{
 					"foo": "bar", "foo2": "bar2",
 					"passport_switch_service_host": "10.0.0.2",
 					"passport_switch_service_port": "12345",
+					"servo_host":                   "127.0.0.1",
+					"servo_port":                   "1234",
 				},
 			},
 		},
@@ -246,6 +248,8 @@ var fullConfigYaml = `TestBeds:
     foo2: bar2
     passport_switch_service_host: 10.0.0.2
     passport_switch_service_port: "12345"
+    servo_host: 127.0.0.1
+    servo_port: "1234"
   Controllers:
     OpenWrtDevice:
     - hostname: SERIAL_1-router
@@ -422,6 +426,13 @@ func TestGenerateConfigs(t *testing.T) {
 				{
 					DutType: &labapi.Dut_Chromeos{
 						Chromeos: &labapi.Dut_ChromeOS{
+							Servo: &labapi.Servo{
+								Present: true,
+								ServodAddress: &labapi.IpEndpoint{
+									Address: "127.0.0.1",
+									Port:    1234,
+								},
+							},
 							BluetoothPeers: []*labapi.BluetoothPeer{
 								{
 									Hostname: "SERIAL_1-btpeer1",
