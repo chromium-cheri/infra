@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecadda09_e91edf8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-22T23:33:42Z",
+      "side": 1,
+      "message": "ybe",
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65316d31_917e7487",
@@ -122,6 +139,115 @@
         "startChar": 1,
         "endLine": 261,
         "endChar": 48
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79135711_91e4ce53",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-22T23:33:42Z",
+      "side": 1,
+      "message": "maebe call GetServodStatus",
+      "range": {
+        "startLine": 296,
+        "startChar": 1,
+        "endLine": 300,
+        "endChar": 2
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43329aad_c95d1b06",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-22T23:33:42Z",
+      "side": 1,
+      "message": "i think below field are missed\n```\n// Specify if servod need to start in recovery_mode.\n  // This is a special startup for servod, please do not confuse with\n  // the boot mode of the connected device.\n  bool recovery_mode \u003d 4;\n\n  // Special configuration param used at servod start.\n  // The parameter specified by --CONFIG.\n  string config \u003d 5;\n  ```",
+      "range": {
+        "startLine": 309,
+        "startChar": 1,
+        "endLine": 311,
+        "endChar": 2
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041b4f26_ec3869f0",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-22T23:33:42Z",
+      "side": 1,
+      "message": "before break we need set hasPortParam as false. \n\nalso instead of check in loop we can check it in place.\n```\nif a \u003d\u003d \"--servo_port\" {\n   nextparam \u003d ...\n   check if params is correct.\n}\n```\n\nplease add note before the loop to tell that it is only for validate specified servod port.",
+      "range": {
+        "startLine": 387,
+        "startChar": 3,
+        "endLine": 387,
+        "endChar": 8
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d1a472_b607c2bf",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-22T23:33:42Z",
+      "side": 1,
+      "message": "add comment that the loop only to validate servod port.",
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd667665_f96bc0af",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-22T23:33:42Z",
+      "side": 1,
+      "message": "nits: i would change the method to receive the port and keep the path inside of the method as other operations over the touch file will be close to here.",
+      "range": {
+        "startLine": 477,
+        "startChar": 5,
+        "endLine": 477,
+        "endChar": 14
       },
       "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
