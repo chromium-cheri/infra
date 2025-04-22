@@ -19,6 +19,7 @@ import (
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/protobuf/encoding/protojson"
 
+	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	lab "go.chromium.org/chromiumos/infra/proto/go/lab"
 	luciauth "go.chromium.org/luci/auth"
 	"go.chromium.org/luci/buildbucket/protoutil"
@@ -88,6 +89,25 @@ func main() {
 			}
 			defer func() { lg.Close() }()
 
+			// Synchronously try to reach out to device manager
+			// to confirm that we still have a lease by extending it by zero seconds.
+			//
+			// If we have an invalid lease, then exit.
+			// If no lease was specified at all, do nothing.
+			//
+			// See b/398915101 for more information.
+			leaseID, err := getLeaseID(state)
+			if err != nil {
+				lg.Infof("%s\n", err)
+			}
+			pool, ok := getPool(state)
+			if !ok {
+				return errors.New("early check: couldn't find the device's label-pool dimension")
+			}
+			if err := checkLeaseAlreadyExpired(ctx, lg, leaseID, pool, nil); err != nil {
+				return errors.Annotate(err, "main run").Err()
+			}
+
 			ctx, cancel := context.WithCancel(ctx)
 			eg, ctx := errgroup.WithContext(ctx)
 			eg.Go(func() error {
@@ -95,7 +115,7 @@ func main() {
 				return mainRunInternal(ctx, logRoot, lg, ioProps.GetInput(ctx), state)
 			})
 			eg.Go(func() error {
-				return watchDMLease(ctx, lg, state)
+				return watchDMLease(ctx, lg, leaseID, pool)
 			})
 			err = eg.Wait()
 			return errors.Annotate(err, "main").Err()
@@ -203,22 +223,46 @@ func mainRunInternal(ctx context.Context, logRoot string, lg logger.Logger, inpu
 	return errors.Annotate(errors.MultiError(resultErrors), "run recovery").Err()
 }
 
+// getLeaseID gets the ID of the current lease from the build state.
+func getLeaseID(state *build.State) (string, error) {
+	leaseIDStructVal, ok := state.Build().GetInput().GetProperties().GetFields()["device_manager_lease_id"]
+	if !ok {
+		return "", errors.New("this build is not managed by a lease")
+	}
+	if out := leaseIDStructVal.GetStringValue(); out != "" {
+		return out, nil
+	}
+	return "", errors.New("build has lease struct but that struct has no lease ID")
+}
+
+// checkLeaseAlreadyExpired checks if the lease has already expired. It is synchronous and intended to be run
+// before doing any significant repair actions.
+//
+// Only set the overrideDMClient to override the default implementation during testing.
+func checkLeaseAlreadyExpired(ctx context.Context, lg logger.Logger, leaseID string, pool string, overrideDMClient testapi.DeviceLeaseServiceClient) error {
+	var dmc *dm.Client
+	switch {
+	case overrideDMClient != nil:
+		dmc = &dm.Client{PC: overrideDMClient}
+	default:
+		d, err := dm.NewClient(ctx, pool)
+		if err != nil {
+			err = errors.Annotate(err, "early check: connecting to Device Manager").Err()
+			lg.Infof(err.Error())
+			return err
+		}
+		dmc = d
+	}
+
+	_, err := dmc.Extend(ctx, leaseID, 0)
+	return errors.Annotate(err, "early check").Err()
+}
+
 // watchDMLease watches the Device Manager lease associated with this build for
 // the duration of the build (if a lease exists), and cancels it when the given
 // context is cancelled or an error is encountered.
-func watchDMLease(ctx context.Context, lg logger.Logger, state *build.State) error {
+func watchDMLease(ctx context.Context, lg logger.Logger, leaseID string, pool string) error {
 	// Only watch the DM lease if one has been created for this build.
-	leaseIDStructVal, ok := state.Build().GetInput().GetProperties().GetFields()["device_manager_lease_id"]
-	if !ok {
-		return nil
-	}
-	leaseID := leaseIDStructVal.GetStringValue()
-
-	// Initialize the DM client with the device's label-pool dimension.
-	pool, ok := getPool(state)
-	if !ok {
-		return errors.New("watching DM lease: couldn't find the device's label-pool dimension")
-	}
 	dmc, err := dm.NewClient(ctx, pool)
 	if err != nil {
 		err = errors.Annotate(err, "watching DM lease: connecting to Device Manager").Err()

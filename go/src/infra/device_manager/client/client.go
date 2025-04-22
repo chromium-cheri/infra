@@ -32,7 +32,7 @@ const (
 )
 
 type Client struct {
-	pc api.DeviceLeaseServiceClient
+	PC api.DeviceLeaseServiceClient
 }
 
 func NewClient(ctx context.Context, pool string) (*Client, error) {
@@ -57,7 +57,7 @@ func NewClient(ctx context.Context, pool string) (*Client, error) {
 	}
 	c := api.NewDeviceLeaseServiceClient(pc)
 	return &Client{
-		pc: c,
+		PC: c,
 	}, nil
 }
 
@@ -69,7 +69,7 @@ func (c *Client) Extend(ctx context.Context, leaseID string, dur time.Duration) 
 		ExtendDuration: durationpb.New(dur),
 		IdempotencyKey: uuid.New().String(),
 	}
-	res, err := c.pc.ExtendLease(ctx, req)
+	res, err := c.PC.ExtendLease(ctx, req)
 	if err != nil {
 		return time.Time{}, errors.Annotate(err, "making ExtendLease request to Device Manager").Err()
 	}
@@ -79,7 +79,7 @@ func (c *Client) Extend(ctx context.Context, leaseID string, dur time.Duration) 
 // Release releases the lease with the given ID.
 func (c *Client) Release(ctx context.Context, leaseID string) error {
 	req := &api.ReleaseDeviceRequest{LeaseId: leaseID}
-	_, err := c.pc.ReleaseDevice(ctx, req)
+	_, err := c.PC.ReleaseDevice(ctx, req)
 	if err != nil {
 		return errors.Annotate(err, "making ReleaseDevice request to Device Manager").Err()
 	}
