@@ -69,6 +69,24 @@
       "parentUuid": "a67a8e94_291b103d",
       "revId": "4d9b5166fa3963254f3a67bee8b83ce7ee1ed12e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bce90c3_fdb2f80c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-04-22T23:32:59Z",
+      "side": 1,
+      "message": "Ok, I changed the implementation to use a retry. @otabek@google.com ptal",
+      "parentUuid": "50a064dd_ffa983c6",
+      "revId": "4d9b5166fa3963254f3a67bee8b83ce7ee1ed12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
