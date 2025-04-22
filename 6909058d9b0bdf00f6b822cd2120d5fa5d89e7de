@@ -239,6 +239,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8813aabd_51489009",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-22T05:01:51Z",
+      "side": 1,
+      "message": "Then do we need to have `Call servod to download provision image to USB-key` as one of action in critical action list? My concern is we may have a corner case where a DUT already has AL firmware and image but don\u0027t have provision image loaded on its usb drive, so it pass all the way to deployment check and then fail in here.",
+      "parentUuid": "d3849051_80a34ede",
+      "revId": "6909058d9b0bdf00f6b822cd2120d5fa5d89e7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "330ecf9f_672badd6",
         "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
         "patchSetId": 3
