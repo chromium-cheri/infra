@@ -16,6 +16,24 @@
       "message": "Could you measure the performance impact of this change on two representative builds, 1) fully-cached Chromium and 2) uncached incremental, with hyperfine?",
       "revId": "a4bc9ea27cb2885f8cf4f9614c07b9735a5290fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f1e256_376aeeca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-04-22T07:14:07Z",
+      "side": 1,
+      "message": "```\nukai@ukai ...src/chromium/src % sh ../perf_check_clobber.sh\n+ rm -f /tmp/orig.log /tmp/patched.log\n+ SISO_PATH\u003d/tmp/siso.base\n+ siso version\ndepot_tools/siso.py: Using Siso binary from SISO_PATH: /tmp/siso.base.\nsiso v1.1.28\ngo      go1.23.8\n+ SISO_PATH\u003d/tmp/siso.patched\n+ siso version\ndepot_tools/siso.py: Using Siso binary from SISO_PATH: /tmp/siso.patched.\nsiso v1.1.29\ngo      go1.25-20250216-RC00 cl/727547642 +d524e1eccd X:fieldtrack,boringcrypto\nbuild   vcs.revision\u003ddf239ae28d9e4f47417fedf2e78151465bec6e97\nbuild   vcs.time\u003d2025-04-22T04:47:23Z\nbuild   vcs.modified\u003dfalse\n+ hyperfine --warmup 1 --prepare \u0027gn clean out/siso\u0027 -n base \u0027SISO_PATH\u003d/tmp/siso.base siso ninja -C out/siso \u003e\u003e /tmp/orig.log \u0027 -n patched \u0027SISO_PATH\u003d/tmp/siso.patched siso ninja -C out/siso \u003e\u003e /tmp/patched.log\u0027\nBenchmark 1: base\n  Time (mean ± σ):     251.795 s ± 10.582 s    [User: 11168.551 s, System: 2219.014 s]\n  Range (min … max):   235.978 s … 267.059 s    10 runs\n \nBenchmark 2: patched\n  Time (mean ± σ):     245.974 s ±  6.612 s    [User: 9863.674 s, System: 2074.513 s]\n  Range (min … max):   239.441 s … 262.280 s    10 runs\n \nSummary\n  patched ran\n    1.02 ± 0.05 times faster than base\n```\n\n```\nukai@ukai ...src/chromium/src % sh ../perf_check_uncachable_incremental.sh\n+ rm -f /tmp/orig.log /tmp/patched.log\n+ SISO_PATH\u003d/tmp/siso.base\n+ siso version\ndepot_tools/siso.py: Using Siso binary from SISO_PATH: /tmp/siso.base.\nsiso v1.1.28\ngo      go1.23.8\n+ SISO_PATH\u003d/tmp/siso.patched\n+ siso version\ndepot_tools/siso.py: Using Siso binary from SISO_PATH: /tmp/siso.patched.\nsiso v1.1.29\ngo      go1.25-20250216-RC00 cl/727547642 +d524e1eccd X:fieldtrack,boringcrypto\nbuild   vcs.revision\u003ddf239ae28d9e4f47417fedf2e78151465bec6e97\nbuild   vcs.time\u003d2025-04-22T04:47:23Z\nbuild   vcs.modified\u003dfalse\n+ hyperfine --runs\u003d3 \u0027--setup\u003dsiso ninja -C out/siso content_browsertests\u0027 \u0027--prepare\u003dsed -i \"s/serviceworker-internals/serviceworker-internals-$(shuf -en5 {a..z} | tr -d \u0027\\\u0027\u0027\\n\u0027\\\u0027\u0027)/\" content/browser/service_worker/service_worker_internals_ui_browsertest.cc\u0027 \u0027--conclude\u003dgit restore content/browser/service_worker/service_worker_internals_ui_browsertest.cc\u0027 -n base \u0027SISO_PATH\u003d/tmp/siso.base siso ninja -C out/debug -re_cache_enable_read\u003dfalse content_browsertests\u0027 -n patched \u0027SISO_PATH\u003d/tmp/siso.patched siso ninja -C out/debug -re_cache_enable_read\u003dfalse content_browsertests\u0027\nBenchmark 1: base\n  Time (mean ± σ):     36.636 s ±  0.242 s    [User: 123.394 s, System: 38.048 s]\n  Range (min … max):   36.379 s … 36.859 s    3 runs\n \nBenchmark 2: patched\n  Time (mean ± σ):     34.984 s ±  0.357 s    [User: 108.704 s, System: 118.959 s]\n  Range (min … max):   34.628 s … 35.342 s    3 runs\n \nSummary\n  patched ran\n    1.05 ± 0.01 times faster than base\n```",
+      "parentUuid": "4593ddf2_f2ebae05",
+      "revId": "a4bc9ea27cb2885f8cf4f9614c07b9735a5290fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
