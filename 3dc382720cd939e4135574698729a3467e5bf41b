@@ -16,6 +16,115 @@
       "message": "This CL add a few more implementation of BOLS on labstation. Please review. Thanks.",
       "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65316d31_917e7487",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-22T23:22:40Z",
+      "side": 1,
+      "message": "can we split the file by functionality as it will improve code reading. for example - file+dir functions\n- servo\n- dolos\n- futility\n- other commands",
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "229c15de_98b06558",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-22T23:22:40Z",
+      "side": 1,
+      "message": "i think the condition should be reverted.",
+      "range": {
+        "startLine": 221,
+        "startChar": 9,
+        "endLine": 221,
+        "endChar": 11
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c5dd787_ec05aa14",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-22T23:22:40Z",
+      "side": 1,
+      "message": "please do inline call as info is not used outside of if block.\n```\nif info :\u003d req.GetReqInfo(); info !\u003d nil {\n...\n```",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 18
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4146e687_ab9c123d",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-22T23:22:40Z",
+      "side": 1,
+      "message": "not sure which case we cover here. if we validate cases when file not created and we got data then probably creating a switch like \n```\nswitch{\ncase req.GetReqInfo() !\u003d nil;\n... logic to create a file and validate if it already created.\ncase req.GetData() !\u003d nil:\n... validate that stdin is initialized and open to write.",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 3
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0239e3bb_b82979a0",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-22T23:22:40Z",
+      "side": 1,
+      "message": "nits: probably only for internal tests.",
+      "range": {
+        "startLine": 261,
+        "startChar": 1,
+        "endLine": 261,
+        "endChar": 48
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
