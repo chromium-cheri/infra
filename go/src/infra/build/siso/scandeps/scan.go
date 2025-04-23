@@ -279,6 +279,7 @@ func (s *scanner) find(ctx context.Context, name string) (string, error) {
 		// TODO: lookup hmap appropriately.
 		s.ds = ds
 		for i, dir := range ds {
+			dir = path.Clean(dir)
 			if included[dir] {
 				continue
 			}
