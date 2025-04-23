@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91d4716_9bf98965",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T17:56:50Z",
+      "side": 1,
+      "message": "Hi Tomasz and Jacek: This is my initial implementation of the StartServod for BOLS. The implementation is based on the current satlabrpc implementation. I will come up with tests in future CLs. For now, I just make sure it compiles. Please review.\n\nThanks.\n\nSeewai",
+      "revId": "251b69f32240ef61b34c2935ccd197ea81511d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
