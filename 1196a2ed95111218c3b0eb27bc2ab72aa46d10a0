@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae97012_83ab3e4f",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-04-23T07:08:33Z",
+      "side": 1,
+      "message": "Does it need to compare the digests?",
+      "range": {
+        "startLine": 546,
+        "startChar": 19,
+        "endLine": 546,
+        "endChar": 83
+      },
+      "revId": "1196a2ed95111218c3b0eb27bc2ab72aa46d10a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
