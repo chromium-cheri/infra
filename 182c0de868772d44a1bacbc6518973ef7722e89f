@@ -371,6 +371,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfdf8b7a_4e59f06a",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-23T22:23:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "01d990af_365eaffa",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "182c0de868772d44a1bacbc6518973ef7722e89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c59d5eb_b5ad54ae",
@@ -1201,6 +1225,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b24a146_28ab0c8c",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-23T22:23:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cac3e53b_84f008d2",
+      "range": {
+        "startLine": 420,
+        "startChar": 12,
+        "endLine": 420,
+        "endChar": 32
+      },
+      "revId": "182c0de868772d44a1bacbc6518973ef7722e89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d34907b1_849fa800",
@@ -1376,6 +1424,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1feef205_b2c3cd01",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-23T22:23:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ae128796_d9f8b17a",
+      "range": {
+        "startLine": 425,
+        "startChar": 13,
+        "endLine": 425,
+        "endChar": 33
+      },
+      "revId": "182c0de868772d44a1bacbc6518973ef7722e89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0677ba71_8e070493",
@@ -1479,6 +1551,30 @@
       "side": 1,
       "message": "I did upload the patch, can you please check the diff.",
       "parentUuid": "77196749_b75a8628",
+      "range": {
+        "startLine": 515,
+        "startChar": 42,
+        "endLine": 515,
+        "endChar": 52
+      },
+      "revId": "182c0de868772d44a1bacbc6518973ef7722e89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec500be2_c4e1a09d",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-23T22:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c59e9ea_b96db213",
       "range": {
         "startLine": 515,
         "startChar": 42,

@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "909999a2_0c2a3a72",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-23T22:23:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "60c5dea7_efcb8557",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "80129f2861fc8ee8d251b4667427da1a8f8ca5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bdb7917_4f98a251",
