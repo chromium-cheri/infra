@@ -33,6 +33,24 @@
       "message": "I think it\u0027d be helpful to include the name of the check that this triggers in this comment. I can see by looking at crrev.com/c/6482549 that it is [SA5012](https://staticcheck.dev/docs/checks/#SA5012) in this case.\n\nFrom the staticcheck documentation at https://staticcheck.dev/docs/configuration/, the suggested format for the directive to ignore a specific check is `//lint:ignore Check1[,Check2,...,CheckN] reason`.\n\nWould the following work?\n\n```suggestion\n\t\tattachLinks(nil, \"name\") //lint:ignore SA5012 intentional test that odd links panics\n```\n\nIt works with staticcheck in my local testing:\n\n```\n$ staticcheck -version\nstaticcheck 2025.1.1 (0.6.1)\n\n$ staticcheck -checks\u003dSA5012\nsteps_test.go:35:20: variadic argument \"links\" is expected to have even number of elements, but has 1 elements (SA5012)\n$ # add //lint:ignore directive\n$ staticcheck -checks\u003dSA5012\n$ echo $?\n0\n```",
       "revId": "f65acf56c82240f2bce7af1a70dc0e7f486e639a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab9961f_21a265ac",
+        "filename": "go/src/infra/experimental/golangbuild/steps_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-04-23T14:14:22Z",
+      "side": 1,
+      "message": "Unfortunately, this comment is for golangci-lint and golangci-lint hasn\u0027t implemented the way to disable specific check in staticcheck yet.\nhttps://github.com/golangci/golangci-lint/issues/1165",
+      "parentUuid": "b82c1fe9_0c56da06",
+      "revId": "f65acf56c82240f2bce7af1a70dc0e7f486e639a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
