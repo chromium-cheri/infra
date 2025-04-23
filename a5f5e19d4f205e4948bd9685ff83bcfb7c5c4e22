@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf0a53d_1baca50c",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-04-23T06:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca32ab5c_62182cec",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 40
+      },
+      "revId": "a5f5e19d4f205e4948bd9685ff83bcfb7c5c4e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "885bd985_13cc466a",
@@ -109,6 +133,30 @@
           ]
         }
       ],
+      "revId": "a5f5e19d4f205e4948bd9685ff83bcfb7c5c4e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb556e1_64629d0d",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-04-23T06:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "885bd985_13cc466a",
+      "range": {
+        "startLine": 1552,
+        "startChar": 1,
+        "endLine": 1552,
+        "endChar": 4
+      },
       "revId": "a5f5e19d4f205e4948bd9685ff83bcfb7c5c4e22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +238,30 @@
           ]
         }
       ],
+      "revId": "a5f5e19d4f205e4948bd9685ff83bcfb7c5c4e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "967633b5_5be904fa",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-04-23T06:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92a1bcda_59584232",
+      "range": {
+        "startLine": 1624,
+        "startChar": 1,
+        "endLine": 1624,
+        "endChar": 9
+      },
       "revId": "a5f5e19d4f205e4948bd9685ff83bcfb7c5c4e22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
