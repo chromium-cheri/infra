@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca32ab5c_62182cec",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-04-23T06:33:07Z",
+      "side": 1,
+      "message": "Add more explanation comments here?",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "67d6cd2f_3638af8b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 538,
+                "startChar": 0,
+                "endLine": 538,
+                "endChar": 0
+              },
+              "replacement": "\t// check digest is already calculated or not.\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 542,
+                "startChar": 0,
+                "endLine": 542,
+                "endChar": 0
+              },
+              "replacement": "\t\t// digest is calculated.\n\t\t// check it is already flushed to disk or not.\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 551,
+                "startChar": 0,
+                "endLine": 552,
+                "endChar": 0
+              },
+              "replacement": "\t\t// already flushed. reading from local disk is faster.\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 568,
+                "startChar": 0,
+                "endLine": 568,
+                "endChar": 0
+              },
+              "replacement": "\t// async compute digest.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5f5e19d4f205e4948bd9685ff83bcfb7c5c4e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "885bd985_13cc466a",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-04-23T06:33:07Z",
+      "side": 1,
+      "message": "Explanation comment for this field?",
+      "range": {
+        "startLine": 1552,
+        "startChar": 1,
+        "endLine": 1552,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ac171e3b_3f938fdc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 1552,
+                "startChar": 0,
+                "endLine": 1553,
+                "endChar": 0
+              },
+              "replacement": "\tdch       chan struct{} // channel to notify digest is computed.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5f5e19d4f205e4948bd9685ff83bcfb7c5c4e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92a1bcda_59584232",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-04-23T06:33:07Z",
+      "side": 1,
+      "message": "What does these variable mean?",
+      "range": {
+        "startLine": 1624,
+        "startChar": 1,
+        "endLine": 1624,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "30d9b772_b9d9f8c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 1624,
+                "startChar": 0,
+                "endLine": 1625,
+                "endChar": 0
+              },
+              "replacement": "\tneedCompute, needNewCh, err :\u003d func() (bool, bool, error) {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 1636,
+                "startChar": 0,
+                "endLine": 1638,
+                "endChar": 0
+              },
+              "replacement": "\t\tneedNewCh :\u003d e.dch \u003d\u003d nil\n\t\tif needNewCh {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 1640,
+                "startChar": 0,
+                "endLine": 1641,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn true, needNewCh, nil\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 1642,
+                "startChar": 0,
+                "endLine": 1643,
+                "endChar": 0
+              },
+              "replacement": "\tif !needCompute {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 1645,
+                "startChar": 0,
+                "endLine": 1646,
+                "endChar": 0
+              },
+              "replacement": "\tif needNewCh {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5f5e19d4f205e4948bd9685ff83bcfb7c5c4e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
