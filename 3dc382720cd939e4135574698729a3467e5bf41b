@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46dea156_b33bd660",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T00:38:23Z",
+      "side": 1,
+      "message": "It will be a bit hard for this one.  I will keep it in mind for future CLs. Sorry about it.",
+      "parentUuid": "65316d31_917e7487",
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "229c15de_98b06558",
@@ -65,6 +83,30 @@
       "writtenOn": "2025-04-22T23:22:40Z",
       "side": 1,
       "message": "i think the condition should be reverted.",
+      "range": {
+        "startLine": 221,
+        "startChar": 9,
+        "endLine": 221,
+        "endChar": 11
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc20bf4c_08a5fb2e",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T00:38:23Z",
+      "side": 1,
+      "message": "Thanks for catching this.",
+      "parentUuid": "229c15de_98b06558",
       "range": {
         "startLine": 221,
         "startChar": 9,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50a02918_123fe013",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T00:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c5dd787_ec05aa14",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 18
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4146e687_ab9c123d",
@@ -111,6 +177,30 @@
       "writtenOn": "2025-04-22T23:22:40Z",
       "side": 1,
       "message": "not sure which case we cover here. if we validate cases when file not created and we got data then probably creating a switch like \n```\nswitch{\ncase req.GetReqInfo() !\u003d nil;\n... logic to create a file and validate if it already created.\ncase req.GetData() !\u003d nil:\n... validate that stdin is initialized and open to write.",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 3
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8d465b_37c3c848",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T00:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4146e687_ab9c123d",
       "range": {
         "startLine": 242,
         "startChar": 2,
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b40573f_6a4f6d4d",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T00:38:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0239e3bb_b82979a0",
+      "range": {
+        "startLine": 261,
+        "startChar": 1,
+        "endLine": 261,
+        "endChar": 48
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79135711_91e4ce53",
@@ -157,6 +271,30 @@
       "writtenOn": "2025-04-22T23:33:42Z",
       "side": 1,
       "message": "maebe call GetServodStatus",
+      "range": {
+        "startLine": 296,
+        "startChar": 1,
+        "endLine": 300,
+        "endChar": 2
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d12c18ef_56fccc91",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T00:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79135711_91e4ce53",
       "range": {
         "startLine": 296,
         "startChar": 1,
@@ -190,6 +328,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0221f87b_ffec9c66",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T00:38:23Z",
+      "side": 1,
+      "message": "Thanks for catching the bug.",
+      "parentUuid": "43329aad_c95d1b06",
+      "range": {
+        "startLine": 309,
+        "startChar": 1,
+        "endLine": 311,
+        "endChar": 2
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "041b4f26_ec3869f0",
@@ -203,6 +365,30 @@
       "writtenOn": "2025-04-22T23:33:42Z",
       "side": 1,
       "message": "before break we need set hasPortParam as false. \n\nalso instead of check in loop we can check it in place.\n```\nif a \u003d\u003d \"--servo_port\" {\n   nextparam \u003d ...\n   check if params is correct.\n}\n```\n\nplease add note before the loop to tell that it is only for validate specified servod port.",
+      "range": {
+        "startLine": 387,
+        "startChar": 3,
+        "endLine": 387,
+        "endChar": 8
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79049ae5_5231352a",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T00:38:23Z",
+      "side": 1,
+      "message": "We don\u0027t need reset hasPortParam because it is no longer used. I just added comments.",
+      "parentUuid": "041b4f26_ec3869f0",
       "range": {
         "startLine": 387,
         "startChar": 3,
@@ -230,6 +416,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9975aa80_3c0e69e6",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T00:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d1a472_b607c2bf",
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd667665_f96bc0af",
@@ -243,6 +447,30 @@
       "writtenOn": "2025-04-22T23:33:42Z",
       "side": 1,
       "message": "nits: i would change the method to receive the port and keep the path inside of the method as other operations over the touch file will be close to here.",
+      "range": {
+        "startLine": 477,
+        "startChar": 5,
+        "endLine": 477,
+        "endChar": 14
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba89231_a20a12ad",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T00:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd667665_f96bc0af",
       "range": {
         "startLine": 477,
         "startChar": 5,
