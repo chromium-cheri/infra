@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5daeb815_5b629346",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-23T17:40:50Z",
+      "side": 1,
+      "message": "Sorry for not being clear about this earlier.\n\nyou need to create an interface to talk to android API as we want to mock that in unit tests and not the actual Get calls(also don\u0027t use Get prefix). So, maybe this should only be fetchBuildInfo()?\n\n```\ntype AndroidClient interface {\n  FetchBuildInfo(rt RunType, req BuildGetRequest) (BuildGetResponse, error)\n}\n\ntype DefaultAndroidClient struct{}\n\ntype AndroidBuildClient struct {\n  rt RunType\n  req BuildGetRequest\n  client *AndroidClient\n}\n\nfunc (ac *DefaultAndroidClient) FetchBuildInfo(rt, req) (resp, err) {\n\thttpClient, err :\u003d GetAndroidOnePlatformClient(rt)\n\tif err !\u003d nil {\n\t\treturn \"\", fmt.Errorf(\"failed to create HTTP client: %w\", err)\n\t}\n\n\treturn getResponseFromAndroidBuildAPI(buildsReq, httpClient, rt)\n\n}\n\nfunc (abc *AndroidBuildClient) LatestGreenBuild() {\n  buiildInfo, err :\u003d client.FetchBuildInfo(abc.rt, abc.req)\n  ...\n\n}\n\n...\n```\n\n\nAnd in unit tests, we can do:\n\n```\n\ntype mockAndroidClient struct{\n\tresp *BuildGetResponse\n}\n\nfunc (m *mockAndroidClient) FetchBuildInfo(rt, req) (resp, err) {\n  return m.resp, nil\n}\n\nfunc TestLatestGreen(t *testing.T) {\n\tm :\u003d \u0026mockAndroidClient{resp: \u0026BuildGetResponse{Build: 1234}}\n\tabc :\u003d \u0026AndroidBuildClient{\n\t\tclient: m,\n\t\trt: RunType.PROD,\n\t\treq: \u0026BuildGetRequest{}\n\t}\n\t\n\tgotBuild, err :\u003d abc.LatestGreen()\n\t...\n\n}\n...\n```",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "80129f2861fc8ee8d251b4667427da1a8f8ca5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bdb7917_4f98a251",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-23T17:40:50Z",
+      "side": 1,
+      "message": "[nit] prefer to use Protos/structs than strings here. So, maybe use BuildGetResponse instead?\n\nFeel free to ignore if this is something already present.",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 35
+      },
+      "revId": "80129f2861fc8ee8d251b4667427da1a8f8ca5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

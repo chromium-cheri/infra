@@ -325,6 +325,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52774385_740613c0",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-23T17:40:50Z",
+      "side": 1,
+      "message": "If this is a unit test, other packages should not be writing them. Since we have an interface here, unit tests are expected to create mock structs that will return some output. \n\nIf its an actual caller in prod, they should use \u0026DefaultAndroidBuild{} directly as this is exported.",
+      "parentUuid": "2dbbdc3f_b1e1b0fe",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "182c0de868772d44a1bacbc6518973ef7722e89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c59d5eb_b5ad54ae",
         "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
         "patchSetId": 10
@@ -1040,6 +1064,248 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a854c931_40a97086",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-23T17:40:50Z",
+      "side": 1,
+      "message": "not needed. You are mocking the android build API here. So, both Get* methods are mocked and can return any value you want? Do not change the internals of the real implementation here",
+      "range": {
+        "startLine": 420,
+        "startChar": 12,
+        "endLine": 420,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e61bca37_f2f10374",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "\tmockandroidapi \"go.chromium.org/infra/cros/cmd/common_lib/android_api/mocks\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 418,
+                "startChar": 0,
+                "endLine": 429,
+                "endChar": 0
+              },
+              "replacement": "\tmockBuilds :\u003d mockandroidapi.NewMockAndroidBuilds(ctrl)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 436,
+                "startChar": 0,
+                "endLine": 437,
+                "endChar": 0
+              },
+              "replacement": "\t\tmockBuildsFunc func(*mockandroidapi.MockAndroidBuilds)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 463,
+                "startChar": 0,
+                "endLine": 464,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tmockBuildsFunc: func(mockBuilds *mockandroidapi.MockAndroidBuilds) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 492,
+                "startChar": 0,
+                "endLine": 493,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tmockBuildsFunc: func(mockBuilds *mockandroidapi.MockAndroidBuilds) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 503,
+                "startChar": 0,
+                "endLine": 504,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tupdater :\u003d \u0026ALProvisionRequestUpdater{\n\t\t\t\tAndroidBuilds: mockBuilds,\n\t\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "182c0de868772d44a1bacbc6518973ef7722e89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34907b1_849fa800",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-23T17:40:50Z",
+      "side": 1,
+      "message": "you are mocking the android API here. You don\u0027t need the factory or a mock interface at all.",
+      "range": {
+        "startLine": 425,
+        "startChar": 13,
+        "endLine": 425,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d85b4eb2_5e70dac2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 413,
+                "startChar": 0,
+                "endLine": 416,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 418,
+                "startChar": 0,
+                "endLine": 429,
+                "endChar": 0
+              },
+              "replacement": "\t// Stub the android api\n\tstubbedAndroidBuilds :\u003d \u0026stubAndroidBuilds{}\n\tandroidBuilds :\u003d androidapi.AndroidBuilds(stubbedAndroidBuilds)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 431,
+                "startChar": 0,
+                "endLine": 437,
+                "endChar": 0
+              },
+              "replacement": "\t\tname                string\n\t\tsu                  *api.SchedulingUnit\n\t\treq                 *api.InternalTestplan\n\t\twantErr             bool\n\t\twantSU              *api.SchedulingUnit\n\t\tstubbedBranch       string\n\t\tstubbedBranchErr    error\n\t\texpectedGetBranchId int\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 463,
+                "startChar": 0,
+                "endLine": 466,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tstubbedBranch:       DefaultBranch,\n\t\t\tstubbedBranchErr:    nil,\n\t\t\texpectedGetBranchId: 1,\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 492,
+                "startChar": 0,
+                "endLine": 495,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tstubbedBranch:       \"\",\n\t\t\tstubbedBranchErr:    fmt.Errorf(\"failed to get branch\"),\n\t\t\texpectedGetBranchId: 1,\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 500,
+                "startChar": 0,
+                "endLine": 500,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tstubbedAndroidBuilds.branch \u003d tt.stubbedBranch\n\t\t\tstubbedAndroidBuilds.err \u003d tt.stubbedBranchErr\n\t\t\tstubbedAndroidBuilds.getBranchFromBuildIDCalledCount \u003d 0\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 501,
+                "startChar": 0,
+                "endLine": 503,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 504,
+                "startChar": 0,
+                "endLine": 505,
+                "endChar": 0
+              },
+              "replacement": "\t\t\terr :\u003d updateSchedulingUnit(tt.su, tt.req, updater, logger, androidBuilds)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 527,
+                "startChar": 0,
+                "endLine": 527,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tif stubbedAndroidBuilds.getBranchFromBuildIDCalledCount !\u003d tt.expectedGetBranchId {\n\t\t\t\t\tt.Errorf(\"updateSchedulingUnit() GetBranchFromBuildID called count got \u003d %v, want %v\", stubbedAndroidBuilds.getBranchFromBuildIDCalledCount, tt.expectedGetBranchId)\n\t\t\t\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+              "range": {
+                "startLine": 531,
+                "startChar": 0,
+                "endLine": 531,
+                "endChar": 0
+              },
+              "replacement": "\ntype stubAndroidBuilds struct {\n\tbranch                          string\n\terr                             error\n\tgetBranchFromBuildIDCalledCount int\n}\n\nfunc (s *stubAndroidBuilds) GetBranchFromBuildID(buildId string, buildTarget string) (string, error) {\n\ts.getBranchFromBuildIDCalledCount++\n\treturn s.branch, s.err\n}\n\nfunc (s *stubAndroidBuilds) GetLatestGreenBuild(board string) (int, error) {\n\treturn 0, nil\n}\n\nfunc (s *stubAndroidBuilds) Close() error {\n\treturn nil\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "182c0de868772d44a1bacbc6518973ef7722e89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0677ba71_8e070493",
         "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
         "patchSetId": 10
@@ -1093,6 +1359,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "0677ba71_8e070493",
+      "range": {
+        "startLine": 515,
+        "startChar": 42,
+        "endLine": 515,
+        "endChar": 52
+      },
+      "revId": "182c0de868772d44a1bacbc6518973ef7722e89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77196749_b75a8628",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-04-23T17:40:50Z",
+      "side": 1,
+      "message": "did you forget to patch? cannot see the new var",
+      "parentUuid": "577e3ea4_b4eb9829",
       "range": {
         "startLine": 515,
         "startChar": 42,
