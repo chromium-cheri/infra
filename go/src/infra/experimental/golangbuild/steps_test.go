@@ -32,7 +32,7 @@ func TestErrLinks(t *testing.T) {
 				t.Fatal("expected panic")
 			}
 		}()
-		attachLinks(nil, "name")
+		attachLinks(nil, "name") //nolint:staticcheck // Intentional to test odd size args.
 	})
 	t.Run("tree", func(t *testing.T) {
 		want := []link{
