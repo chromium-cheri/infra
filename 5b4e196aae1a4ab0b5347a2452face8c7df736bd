@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24515137_4e73c949",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-04-23T18:22:30Z",
+      "side": 1,
+      "message": "recommend refactoring this if/else into standard `if err !\u003d nil` pattern",
+      "revId": "5b4e196aae1a4ab0b5347a2452face8c7df736bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
