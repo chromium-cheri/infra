@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701139cb_ce40b61f",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-04-23T07:52:39Z",
+      "side": 1,
+      "message": "Does it make sense to have comments about what the checks are?\n\ne.g.\n```\n        # Invalid regular expression.\n        # https://staticcheck.dev/docs/checks/#SA1000\n        - SA1000\n        # Invalid template.\n        # https://staticcheck.dev/docs/checks/#SA1001\n        - SA1001\n        # Invalid format in \u0027time.Parse\u0027.\n        # https://staticcheck.dev/docs/checks/#SA1002\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "890400e2675451898f0038df8ece6d0a7ba68aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
