@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"strconv"
 	"strings"
 	"time"
 
@@ -116,12 +117,18 @@ func (b *BuildServiceImpl) ListModels(ctx context.Context, board string) ([]stri
 	return res, nil
 }
 
-// ListAvailableMilestones returns all available milestones by given board and model.
+// ListAvailableMilestones returns all available (within 30 days) milestones by a given board and model.
 //
 // string board is the board name that we use it as a filter.
 // string model is the model name that we use it as a filter.
 func (b *BuildServiceImpl) ListAvailableMilestones(ctx context.Context, board, model string, filterType FilterType) ([]string, error) {
-	filter := toFilter(filterType)
+	var filters []string
+	filter := toFilterByType(filterType)
+	if filter != "" {
+		filters = append(filters, filter)
+	}
+	filter = toFilterByCreatedAt(-30)
+	filters = append(filters, filter)
 
 	fm := &field_mask.FieldMask{
 		Paths: []string{"milestone"},
@@ -132,7 +139,7 @@ func (b *BuildServiceImpl) ListAvailableMilestones(ctx context.Context, board, m
 		ReadMask: fm,
 		GroupBy:  fm,
 		PageSize: PageSize,
-		Filter:   filter,
+		Filter:   strings.Join(filters, "&"),
 	}
 
 	iter := b.client.ListBuilds(ctx, req)
@@ -232,7 +239,7 @@ func (b *BuildServiceImpl) FindMostStableBuildByBoardAndModel(ctx context.Contex
 
 }
 
-// ListBuildsForMilestone returns all build versions by given board, model, and milestone.
+// ListBuildsForMilestone returns all available build versions by a given board, model, and milestone.
 //
 // string board is the board name that we use it as a filter.
 // string model is the model name that we use it as a filter.
@@ -245,8 +252,9 @@ func (b *BuildServiceImpl) ListBuildsForMilestone(
 	filterType FilterType,
 ) ([]*BuildVersion, error) {
 	filter := fmt.Sprintf("milestone=milestones/%d", milestone)
-	f := toFilter(filterType)
+	f := toFilterByType(filterType)
 	filter = fmt.Sprintf("%s %s", filter, f)
+
 	req := &moblabapipb.ListBuildsRequest{
 		Parent:   ParseModelPath(board, model),
 		Filter:   filter,
@@ -297,7 +305,11 @@ func (b *BuildServiceImpl) CheckBuildStageStatus(
 	return res.IsBuildStaged, nil
 }
 
-func toFilter(filterType FilterType) string {
+// toFilterByType returns a filter that filters release builds or firmware builds.
+//
+// Usually, if we want to run a suite/test, we use release builds.
+// When running a Labqual, we need to get all firmware builds.
+func toFilterByType(filterType FilterType) string {
 	filter := ""
 	if filterType == Firmware {
 		filter = "type=firmware"
@@ -305,6 +317,12 @@ func toFilter(filterType FilterType) string {
 		filter = "type=release"
 	}
 	return filter
+}
+
+// toFilterByCreatedAt returns a filter that filters the builds after the given days.
+func toFilterByCreatedAt(days int) string {
+	t := time.Now().AddDate(0, 0, days)
+	return "created_at>=" + strconv.FormatInt(t.Unix()*1000, 10)
 }
 
 // StageBuild stage the build version in the bucket by given board, model, build version, and bucket name.
@@ -321,7 +339,7 @@ func (b *BuildServiceImpl) StageBuild(ctx context.Context,
 	filterType FilterType,
 ) (*moblabapipb.BuildArtifact, error) {
 	artifactName := ParseBuildArtifactPath(board, model, buildVersion, bucketName)
-	filter := toFilter(filterType)
+	filter := toFilterByType(filterType)
 	req := &moblabapipb.StageBuildRequest{
 		Name:   artifactName,
 		Filter: filter,
