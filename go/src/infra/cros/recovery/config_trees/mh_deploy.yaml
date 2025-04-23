@@ -6617,13 +6617,15 @@ plans:
                   exec_name: has_stable_version_service_path
                   docs:
                     - Verify if we have access to the service provided access to the stable version
-        - name: Set GBB flags to enable dev mode and boot from usb by servo (Allow to fail) (ALWAYS_RUN) (time:'5m0s')
-          exec_name: cros_set_gbb_by_servo
+        - name: Check if GBB set to deploy DUT with Servo (time:'10m0s')
+          exec_name: cros_read_gbb_by_servo
           exec_args:
-            - gbb_flags:0x80000018
+            - expected_gbb:0x80000018
           docs:
-            - Force to set GBB flags to boot in DEV mode and enable to boot from USB-drive.
-            - Allowed to fail as flags can be applied but the command may fail due to various reasons.
+            - Check if GBB 0x80000018 set to dev more.
+          conditions:
+            - name: Setup has servo info
+              exec_name: dut_servo_host_present
           dependencies:
             - name: Is servod running (ALWAYS_RUN)
               exec_name: sample_pass
@@ -6639,6 +6641,59 @@ plans:
                   dependencies:
                     - name: Setup has servo info
                       exec_name: dut_servo_host_present
+          recoveries:
+            - name: Update GBB by servo to deploy DUT
+              exec_name: sample_pass
+              docs:
+                - Update GBB flags and wait for device to be read for use.
+              dependencies:
+                - name: Set GBB flags to enable dev mode and boot from usb by servo (Allow to fail) (ALWAYS_RUN) (time:'5m0s')
+                  exec_name: cros_set_gbb_by_servo
+                  exec_args:
+                    - gbb_flags:0x80000018
+                  docs:
+                    - Force to set GBB flags to boot in DEV mode and enable to boot from USB-drive.
+                    - Allowed to fail as flags can be applied but the command may fail due to various reasons.
+                  dependencies:
+                    - name: Is servod running (ALWAYS_RUN)
+                      exec_name: sample_pass
+                      docs:
+                        - Verify that servo host specified in setup and servod is running.
+                      dependencies:
+                        - name: Setup has servo info
+                          exec_name: dut_servo_host_present
+                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                          exec_name: servod_echo
+                          exec_args:
+                            - ssh_check:false
+                          dependencies:
+                            - name: Setup has servo info
+                              exec_name: dut_servo_host_present
+                - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                  exec_name: cros_ping
+                  docs:
+                    - Wait DUT to be pingable after some action on it.
+                    - Waiting time 150 seconds.
+                - name: ADB reconnect (ALWAYS_RUN)
+                  exec_name: ctr_adb_connect
+                  exec_args:
+                    - retry_count:3
+                    - retry_interval:3
+                    - timeout:5
+                    - skip_when_connected:true
+                  docs:
+                    - Connect to DUT by ADB if not connected.
+                    - Only executed if DUT is Android based.
+                  conditions:
+                    - name: Is Android based on previous DUT OS
+                      exec_name: cros_is_previous_android_os_type
+                      docs:
+                        - Validate that OS on the DUT was provisioned with Android.
+                - name: Wait to be accessible (ALWAYS_RUN) (time:'2m30s')
+                  exec_name: cros_access
+                  docs:
+                    - Try to wait device to be acccesable (SSH or ADB).
+                    - Waiting time 150 seconds.
         - name: ADB Connect DUT (ALWAYS_RUN)
           exec_name: ctr_adb_connect
           exec_args:
