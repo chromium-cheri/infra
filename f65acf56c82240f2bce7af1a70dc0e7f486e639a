@@ -51,6 +51,24 @@
       "parentUuid": "b82c1fe9_0c56da06",
       "revId": "f65acf56c82240f2bce7af1a70dc0e7f486e639a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c532c49_2c6225eb",
+        "filename": "go/src/infra/experimental/golangbuild/steps_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-04-23T15:16:57Z",
+      "side": 1,
+      "message": "I updated comment a bit to make it more clear.",
+      "parentUuid": "dab9961f_21a265ac",
+      "revId": "f65acf56c82240f2bce7af1a70dc0e7f486e639a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
