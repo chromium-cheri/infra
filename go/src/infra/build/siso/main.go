@@ -234,3 +234,6 @@ Use "siso help -advanced" to display all commands.
 
 	return subcommands.Run(getApplication(authOpts), nil)
 }
+
+func unused() {
+}
