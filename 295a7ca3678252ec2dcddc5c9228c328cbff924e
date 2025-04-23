@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1a17e5_db9f85b9",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T20:37:43Z",
+      "side": 1,
+      "message": "Thanks for catching the missing recovery mode.  BTW, config has already taken care of on line 183.",
+      "parentUuid": "a37b8a27_a26e7c74",
+      "revId": "295a7ca3678252ec2dcddc5c9228c328cbff924e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d554e701_9f97fd76",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-04-23T18:35:08Z",
       "side": 1,
       "message": "that should be a serial name. i know that the code in other place say the container name but that is mislead name of variable as the value is serial.",
+      "range": {
+        "startLine": 190,
+        "startChar": 46,
+        "endLine": 190,
+        "endChar": 59
+      },
+      "revId": "295a7ca3678252ec2dcddc5c9228c328cbff924e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a54c431_f053c8fb",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T20:37:43Z",
+      "side": 1,
+      "message": "Thanks for pointing it out.",
+      "parentUuid": "d554e701_9f97fd76",
       "range": {
         "startLine": 190,
         "startChar": 46,
