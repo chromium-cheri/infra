@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f9a877c_b0196a11",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T06:17:45Z",
+      "side": 1,
+      "message": "let put it inside \n```\nvar pool string\nif leaseID !\u003d \"\" {\n   var poolIsFound bool\n   if p, ok :\u003d getPool(state);!ok {\n\treturn errors.New(\"early check: couldn\u0027t find the device\u0027s label-pool dimension\")\n   }else {\n     pool \u003d p\n   }\n   if err :\u003d checkLeaseAlreadyExpired(ctx, lg, leaseID, pool, nil); err !\u003d nil {\n\treturn errors.Annotate(err, \"main run\").Err()\n   }\n}\n```\n\noi think this will match to old logic.\n\nalso i thinng about cases when pool is not in dims or not provided somehow.",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 4
+      },
+      "revId": "3a06ba1fee1af7efa6f33b86647acfcdd4cf2922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83876c18_14b683e9",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T06:17:45Z",
+      "side": 1,
+      "message": "i think this code whould not be called if leaseid or pool is empty.\n```\nif leaseID !\u003d \"\" \u0026\u0026 pool!\u003d\"\"{\n     eg.Go(func() error {\n\treturn watchDMLease(ctx, lg, leaseID, pool)\n     })\n}\n```",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "3a06ba1fee1af7efa6f33b86647acfcdd4cf2922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1480ef0_74f95650",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T06:17:45Z",
+      "side": 1,
+      "message": "nits: just wonder when it can happened and how we handle the panic.",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 236,
+        "endChar": 153
+      },
+      "revId": "3a06ba1fee1af7efa6f33b86647acfcdd4cf2922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa97cab8_8c06b784",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T06:17:45Z",
+      "side": 1,
+      "message": "nits: i do not like this code but that is ok.\n- please extract as type for readability\n- the best if you extract it as interface as it can be used in better way.",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 81
+      },
+      "revId": "3a06ba1fee1af7efa6f33b86647acfcdd4cf2922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
