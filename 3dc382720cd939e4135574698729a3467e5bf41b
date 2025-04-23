@@ -423,6 +423,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeed7082_63975d6b",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T16:09:34Z",
+      "side": 1,
+      "message": "I just checked the help from futility. Not all subcommands require --servo_port.",
+      "parentUuid": "8cc467f8_ee8fc7a2",
+      "range": {
+        "startLine": 387,
+        "startChar": 3,
+        "endLine": 387,
+        "endChar": 8
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57d1a472_b607c2bf",

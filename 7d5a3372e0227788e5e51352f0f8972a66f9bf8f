@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc3868d_723cd959",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T16:09:34Z",
+      "side": 1,
+      "message": "Oh, I accidentally delete a block of code. Thanks for catching this.",
+      "parentUuid": "d18daf0d_286906b6",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 31
+      },
+      "revId": "7d5a3372e0227788e5e51352f0f8972a66f9bf8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "895390d6_a4a14827",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-04-23T00:57:57Z",
       "side": 1,
       "message": "nits: never was understand difference between WriteFileByBlock and PutFile API.",
+      "revId": "7d5a3372e0227788e5e51352f0f8972a66f9bf8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de2b3c3_93797ee9",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T16:09:34Z",
+      "side": 1,
+      "message": "WriteFileByBlock can overwrite one single block of file without affecting the rest of the content. PutFile always create or overwrite the whole file.",
+      "parentUuid": "895390d6_a4a14827",
       "revId": "7d5a3372e0227788e5e51352f0f8972a66f9bf8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f578dea0_ae369669",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T16:09:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1de718b9_3991ed49",
+      "range": {
+        "startLine": 239,
+        "startChar": 3,
+        "endLine": 239,
+        "endChar": 19
+      },
+      "revId": "7d5a3372e0227788e5e51352f0f8972a66f9bf8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b917bc40_6b5b0384",
@@ -136,6 +202,30 @@
           ]
         }
       ],
+      "revId": "7d5a3372e0227788e5e51352f0f8972a66f9bf8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce85fb41_85d8231e",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-23T16:09:34Z",
+      "side": 1,
+      "message": "It will be in the next CL. This CL already quite big.",
+      "parentUuid": "b917bc40_6b5b0384",
+      "range": {
+        "startLine": 327,
+        "startChar": 1,
+        "endLine": 327,
+        "endChar": 89
+      },
       "revId": "7d5a3372e0227788e5e51352f0f8972a66f9bf8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
