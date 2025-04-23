@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "834a43db_ae1072bb",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-23T01:11:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0bf25f5b_405fe017",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 4
+      },
+      "revId": "bb0644890b768fd6fdcab7b1f401c81b60d4aafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad748eae_a9802bd0",
@@ -396,6 +420,30 @@
       "side": 1,
       "message": "So, here I slightly disagree.\n\nThis code is sensitive because it isn\u0027t very well tested and it is consumed by both scheduke and some other stuff. That means we should avoid changing it in backwards incompatible ways or changing its implementation significantly (without a corresponding increase in testability).\n\nHowever, additive changes to it are not *immediately* bad ... and neither is opening up its internals.\n\nI would argue something like this is necessary if we want to provide a fake for testing against device_manager.\n\nProviding such a fake is necessary if we want to increase the test coverage for labpack, but it is a longer task than just one CL, so I\u0027m dropping the changes to this file for now.",
       "parentUuid": "044bb844_a71562a5",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "revId": "bb0644890b768fd6fdcab7b1f401c81b60d4aafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ac16f5_c61ff3ed",
+        "filename": "go/src/infra/device_manager/client/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-23T01:11:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5edc872d_23e03cd3",
       "range": {
         "startLine": 35,
         "startChar": 1,
