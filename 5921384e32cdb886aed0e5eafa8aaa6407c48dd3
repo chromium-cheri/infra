@@ -16,6 +16,24 @@
       "message": "otabek@\u0027s comment from parent CL:\n\u003e that is effect active OS, wonder if we need reimage the DUT after that?",
       "revId": "5921384e32cdb886aed0e5eafa8aaa6407c48dd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2009cc17_34a074b7",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-04-23T19:44:59Z",
+      "side": 1,
+      "message": "@otabek@google.com Done.",
+      "parentUuid": "6f429471_6f413c29",
+      "revId": "5921384e32cdb886aed0e5eafa8aaa6407c48dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
