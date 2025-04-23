@@ -1,0 +1,6 @@
+$description: Fix some warnings from golangci-lint
+
+This is to enable some staticcheck checks in
+https://crrev.com/c/6482549.
+
+Bug: 398333401
