@@ -16,6 +16,78 @@
       "message": "Hi Otabek,\n\nWould you mind to review this CL? In the new Generation of the HumanMotionRobot, we are no longer having Touchhost anymore.\n\nBest,\nEugene.",
       "revId": "4b57a3710f25e1aaea91019b7c0cb28f3b877452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4976f8f7_a33e38e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T17:07:12Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "4b57a3710f25e1aaea91019b7c0cb28f3b877452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47217ad7_8de28782",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/hmr.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T17:07:12Z",
+      "side": 1,
+      "message": "nits: i would make a map\u003cstring,interface{}\u003e and then convert them to string in the loop. that is more code but better reading.",
+      "fixSuggestions": [
+        {
+          "fixId": "d4e17d87_ccc916f0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/hmr.go",
+              "range": {
+                "startLine": 284,
+                "startChar": 0,
+                "endLine": 291,
+                "endChar": 0
+              },
+              "replacement": "\ts :\u003d make(map[string]string)\n\ts[\"dutName\"] \u003d c.dutName\n\ts[\"touchHostPi\"] \u003d c.touchHostPi\n\ts[\"hmrModel\"] \u003d c.hmrModel\n\ts[\"hmrPi\"] \u003d c.hmrPi\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/hmr.go",
+              "range": {
+                "startLine": 292,
+                "startChar": 0,
+                "endLine": 297,
+                "endChar": 0
+              },
+              "replacement": "\ts[\"hmrWalt\"] \u003d fmt.Sprintf(\"%t\", c.hmrWalt)\n\ts[\"hmrToolTypeStr\"] \u003d c.hmrToolTypeStr\n\ts[\"hmrToolType\"] \u003d fmt.Sprintf(\"%s\", c.hmrToolType)\n\ts[\"hmrGenStr\"] \u003d c.hmrGenStr\n\ts[\"hmrGen\"] \u003d fmt.Sprintf(\"%s\", c.hmrGen)\n\n\ts[\"rpmHostname\"] \u003d c.rpmHostname\n\ts[\"rpmOutlet\"] \u003d c.rpmOutlet\n"
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/hmr.go",
+              "range": {
+                "startLine": 298,
+                "startChar": 0,
+                "endLine": 305,
+                "endChar": 0
+              },
+              "replacement": "\tstr :\u003d \"manageHmrCmd {\\n\"\n\tfor k, v :\u003d range s {\n\t\tstr +\u003d fmt.Sprintf(\"\\t%s: \\\"%s\\\",\\n\", k, v)\n\t}\n\tstr +\u003d \"}\"\n\treturn str\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4b57a3710f25e1aaea91019b7c0cb28f3b877452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
