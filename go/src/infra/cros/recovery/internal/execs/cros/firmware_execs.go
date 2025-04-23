@@ -53,6 +53,7 @@ func isFirmwareInGoodState(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+<<<<<<< HEAD
 // isOnRWFirmwareStableVersionExec confirms that the current RW firmware on DUT is match with model specific stable version.
 func isOnRWFirmwareStableVersionExec(ctx context.Context, info *execs.ExecInfo) error {
 	err := isOnStableFirmwareVersion(ctx, info, "fwid")
@@ -67,6 +68,16 @@ func isOnROFirmwareStableVersionExec(ctx context.Context, info *execs.ExecInfo) 
 
 func isOnStableFirmwareVersion(ctx context.Context, info *execs.ExecInfo, crossystemControl string) error {
 	logger := info.NewLogger()
+=======
+// isOnStableFirmwareVersionExec confirms that the current firmware on DUT is match with model specific stable version.
+func isOnStableFirmwareVersionExec(ctx context.Context, info *execs.ExecInfo) error {
+	actionArgs := info.GetActionArgs(ctx)
+	// crosystem control provide data from the DUT
+	control := "fwid"
+	if actionArgs.AsString(ctx, "target", "rw") == "ro" {
+		control = "ro_fwid"
+	}
+>>>>>>> 740ed160fb (.golangci.yml: Enable more staticcheck checks)
 	sv, err := version.ByDut(ctx, info.GetDut())
 	if err != nil {
 		return errors.Annotate(err, "is on stable firmware version").Err()

@@ -10,6 +10,7 @@ import (
 	"log"
 	"os"
 	"strings"
+	"time"
 
 	"google.golang.org/grpc/codes"
 
@@ -184,6 +185,22 @@ func (s *ContainerServerImpl) StartContainer(ctx context.Context, request *api.S
 			return nil, utils.unimplemented("Exposing a range of ports are not supported")
 		}
 	}
+
+	// Before pulling image, check if re-authenication is needed.
+	if s.cachedLoginRegistryRequest != nil {
+		// If time since the last authentication is greater than
+		// the allowed amount, re-authenicate.
+		timeSinceAuth := time.Since(s.lastAuth)
+		if timeSinceAuth >= reauthTime {
+			log.Printf("Last authentication happened %s ago, re-authenticating", timeSinceAuth.String())
+			_, err := s.LoginRegistry(ctx, s.cachedLoginRegistryRequest)
+			if err != nil {
+				log.Printf("Warning: re-authentication returned an error: %s", err)
+				log.Println("Attempting despite authentication failure")
+			}
+		}
+	}
+
 	if pullErr := s.pullImage(ctx, request.ContainerImage); pullErr != nil {
 		log.Printf("warning: error when pulling image: %s", pullErr)
 	}
