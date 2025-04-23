@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c575410_0feb28c5",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-23T21:20:35Z",
+      "side": 1,
+      "message": "I think failing early if we don\u0027t have a pool is the right thing to do here.",
+      "parentUuid": "6f9a877c_b0196a11",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 4
+      },
+      "revId": "3a06ba1fee1af7efa6f33b86647acfcdd4cf2922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83876c18_14b683e9",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-23T06:17:45Z",
       "side": 1,
       "message": "i think this code whould not be called if leaseid or pool is empty.\n```\nif leaseID !\u003d \"\" \u0026\u0026 pool!\u003d\"\"{\n     eg.Go(func() error {\n\treturn watchDMLease(ctx, lg, leaseID, pool)\n     })\n}\n```",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "3a06ba1fee1af7efa6f33b86647acfcdd4cf2922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0842dec4_3b50e8aa",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-23T21:20:35Z",
+      "side": 1,
+      "message": "Done. Fixed by modifying watchdmlease.",
+      "parentUuid": "83876c18_14b683e9",
       "range": {
         "startLine": 115,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "644b67c2_ceea3038",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-23T21:20:35Z",
+      "side": 1,
+      "message": "It can happen when we have a malformed request. I am expecting this panic not to fire until well in the future during some kind of migration.\n\nDuring that migration, someone (perhaps you or me) will make a mistake calling labpack from some new piece of infrastructure and this panic will tell them what to do.",
+      "parentUuid": "d1480ef0_74f95650",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 236,
+        "endChar": 153
+      },
+      "revId": "3a06ba1fee1af7efa6f33b86647acfcdd4cf2922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa97cab8_8c06b784",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-04-23T06:17:45Z",
       "side": 1,
       "message": "nits: i do not like this code but that is ok.\n- please extract as type for readability\n- the best if you extract it as interface as it can be used in better way.",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 81
+      },
+      "revId": "3a06ba1fee1af7efa6f33b86647acfcdd4cf2922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20323054_c135ca22",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-23T21:20:35Z",
+      "side": 1,
+      "message": "So, I\u0027m not going to do that and here\u0027s why.\n\nMy first patchset https://chromium-review.googlesource.com/c/infra/infra/+/6481433/1/go/src/infra/cros/cmd/labpack/main.go actually did use an interface to provide the override for testing purposes, but that was unacceptable on the grounds that it made a field in the device_manager client helper public.\n\nThe only way I can think of to satisfy both constraints here would be to define a new interface that mimics part of the interface of the device_manager client helper library\u0027s client.\n\nCreating a new interface just to support this test isn\u0027t a good idea because the test scaffolding here will be relatively short-lived.\n\nThe right thing to do is to provide a fake for device manager and have that fake live in the device manager code and then instantiate that here.\n\nThat fake, though, is a larger feature and shouldn\u0027t block this CL.\n\nThat leaves us with opening up the existing client or using a function.",
+      "parentUuid": "fa97cab8_8c06b784",
       "range": {
         "startLine": 250,
         "startChar": 1,
