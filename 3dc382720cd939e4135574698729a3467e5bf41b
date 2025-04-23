@@ -401,6 +401,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cc467f8_ee8fc7a2",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T00:57:57Z",
+      "side": 1,
+      "message": "do we want to fail after loop if the hasPortParam still false, means no servo port specified?",
+      "parentUuid": "79049ae5_5231352a",
+      "range": {
+        "startLine": 387,
+        "startChar": 3,
+        "endLine": 387,
+        "endChar": 8
+      },
+      "revId": "3dc382720cd939e4135574698729a3467e5bf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57d1a472_b607c2bf",
         "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
         "patchSetId": 1

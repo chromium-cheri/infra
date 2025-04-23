@@ -16,6 +16,128 @@
       "message": "Thanks for reviews. Feedback has been addressed. Please take a look. Thanks.",
       "revId": "7d5a3372e0227788e5e51352f0f8972a66f9bf8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18daf0d_286906b6",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T00:57:57Z",
+      "side": 1,
+      "message": "not sure if switch here is extra or we are missing second case for GetData()?",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 31
+      },
+      "revId": "7d5a3372e0227788e5e51352f0f8972a66f9bf8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "895390d6_a4a14827",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T00:57:57Z",
+      "side": 1,
+      "message": "nits: never was understand difference between WriteFileByBlock and PutFile API.",
+      "revId": "7d5a3372e0227788e5e51352f0f8972a66f9bf8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de718b9_3991ed49",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T00:57:57Z",
+      "side": 1,
+      "message": "not needed due to line 234",
+      "range": {
+        "startLine": 239,
+        "startChar": 3,
+        "endLine": 239,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5d6ca8ee_78b01a61",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif _, err :\u003d io.Writer.Write(stdin, data); err !\u003d nil {\n\t\t\t\tstdin.Close()\n\t\t\t\treturn fmt.Errorf(\"failed to write data to file %s: %v\", fn, err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d5a3372e0227788e5e51352f0f8972a66f9bf8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b917bc40_6b5b0384",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T00:57:57Z",
+      "side": 1,
+      "message": "nits: seems the logic is ready for use. just call getServodStatus",
+      "range": {
+        "startLine": 327,
+        "startChar": 1,
+        "endLine": 327,
+        "endChar": 89
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d684592c_c54eb5a6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+              "range": {
+                "startLine": 326,
+                "startChar": 0,
+                "endLine": 328,
+                "endChar": 0
+              },
+              "replacement": "func (s *service) GetServodStatus(ctx context.Context, req *bols.GetServodStatusRequest) (*bols.GetServodStatusResponse, error) {\n\tport :\u003d req.GetStationId().GetServodPort()\n\tstatus :\u003d getServodStatus(ctx, port)\n\treturn \u0026bols.GetServodStatusResponse{\n\t\tStatus: status,\n\t}, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d5a3372e0227788e5e51352f0f8972a66f9bf8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
