@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5c88819_180cffd0",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T17:14:23Z",
+      "side": 1,
+      "message": "i think putfile can write to the file only data which provided first time. please correct me if mistaken",
+      "parentUuid": "3de2b3c3_93797ee9",
+      "revId": "7d5a3372e0227788e5e51352f0f8972a66f9bf8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1de718b9_3991ed49",
         "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
         "patchSetId": 4
