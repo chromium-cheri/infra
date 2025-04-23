@@ -8,9 +8,15 @@
 package main
 
 import (
+	// Delve is a go debugger. It is useful. Install it here as an end-user convenience.
+	_ "github.com/go-delve/delve/cmd/dlv"
 	_ "github.com/golang/mock/mockgen"
 	_ "github.com/golang/protobuf/protoc-gen-go"
 	_ "github.com/savaki/jq"
+	// Used exclusively to build a CIPD package out of it.
+	_ "go.skia.org/infra/gold-client/cmd/goldctl" // noinstall
+	// Used by mobile_env.py script.
+	_ "golang.org/x/mobile/cmd/gomobile"
 	_ "golang.org/x/tools/cmd/goimports"
 	_ "golang.org/x/tools/cmd/stringer"
 	_ "google.golang.org/grpc/cmd/protoc-gen-go-grpc"
@@ -22,13 +28,4 @@ import (
 	_ "go.chromium.org/luci/tools/cmd/assets"
 
 	_ "go.chromium.org/infra/cmd/bqexport"
-
-	// Used by mobile_env.py script.
-	_ "golang.org/x/mobile/cmd/gomobile"
-
-	// Used exclusively to build a CIPD package out of it.
-	_ "go.skia.org/infra/gold-client/cmd/goldctl" // noinstall
-
-	// Delve is a go debugger. It is useful. Install it here as an end-user convenience.
-	_ "github.com/go-delve/delve/cmd/dlv"
 )
