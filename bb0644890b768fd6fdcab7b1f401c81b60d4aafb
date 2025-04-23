@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "239c4f06_37ef70ba",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T00:42:21Z",
+      "side": 1,
+      "message": "please make `leaseID` and `pool` variables available outside if block and initialize inside and initialize in if block\n\nthe goal to avoid calling checkLeaseAlreadyExpired is some data is not available.",
+      "parentUuid": "a4700566_325d2c00",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 4
+      },
+      "revId": "bb0644890b768fd6fdcab7b1f401c81b60d4aafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad748eae_a9802bd0",
         "filename": "go/src/infra/cros/cmd/labpack/main.go",
         "patchSetId": 1
@@ -91,6 +115,179 @@
         "endLine": 231,
         "endChar": 2
       },
+      "revId": "bb0644890b768fd6fdcab7b1f401c81b60d4aafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1ee7eb_92859117",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T00:42:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ccc15b74_7cc2ae4f",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 231,
+        "endChar": 2
+      },
+      "revId": "bb0644890b768fd6fdcab7b1f401c81b60d4aafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13405d79_91d7239a",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T00:42:21Z",
+      "side": 1,
+      "message": "i think we need exit here if leaseid empty.",
+      "fixSuggestions": [
+        {
+          "fixId": "03e3a1e1_d28fc09d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/labpack/main.go",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 243,
+                "endChar": 0
+              },
+              "replacement": "\tif leaseID \u003d\u003d \"\" {\n\t\treturn nil\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/labpack/main.go",
+              "range": {
+                "startLine": 265,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": "\tif leaseID \u003d\u003d \"\" {\n\t\treturn nil\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/labpack/main.go",
+              "range": {
+                "startLine": 309,
+                "startChar": 0,
+                "endLine": 309,
+                "endChar": 0
+              },
+              "replacement": "\tif leaseID \u003d\u003d \"\" {\n\t\treturn nil\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bb0644890b768fd6fdcab7b1f401c81b60d4aafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c109f7b2_ff22a808",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T00:42:21Z",
+      "side": 1,
+      "message": "q: i assume that is for test only. why not just pass a ready client which works for some interface instead change the client and specific `DeviceLeaseServiceClient`\n\nproposed to create interface \n```\ntype DM interface{\n  Extend(...)\n  Release(...)\n}\n```",
+      "range": {
+        "startLine": 245,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 40
+      },
+      "revId": "bb0644890b768fd6fdcab7b1f401c81b60d4aafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "044bb844_a71562a5",
+        "filename": "go/src/infra/device_manager/client/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-23T00:42:21Z",
+      "side": 1,
+      "message": "wonder why client was private before why do we open it now? probably better to keep it private.\n\nalso can we give better name if we try to open it?",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ccd49a62_17a82dde",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/device_manager/client/client.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "\tdeviceLeaseClient api.DeviceLeaseServiceClient\n"
+            },
+            {
+              "path": "go/src/infra/device_manager/client/client.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "\t\tdeviceLeaseClient: c,\n"
+            },
+            {
+              "path": "go/src/infra/device_manager/client/client.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "\tres, err :\u003d c.deviceLeaseClient.ExtendLease(ctx, req)\n"
+            },
+            {
+              "path": "go/src/infra/device_manager/client/client.go",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "\t_, err :\u003d c.deviceLeaseClient.ReleaseDevice(ctx, req)\n"
+            }
+          ]
+        }
+      ],
       "revId": "bb0644890b768fd6fdcab7b1f401c81b60d4aafb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
