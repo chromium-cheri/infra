@@ -349,6 +349,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01d990af_365eaffa",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-23T19:38:04Z",
+      "side": 1,
+      "message": "Same here, if I don\u0027t define this here and override in unittest with mock, the actual function is called and failed with HHTP error.",
+      "parentUuid": "52774385_740613c0",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "182c0de868772d44a1bacbc6518973ef7722e89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c59d5eb_b5ad54ae",
         "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
         "patchSetId": 10
@@ -1155,6 +1179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cac3e53b_84f008d2",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-23T19:38:04Z",
+      "side": 1,
+      "message": "If I don\u0027t override that actual function is getting called.",
+      "parentUuid": "a854c931_40a97086",
+      "range": {
+        "startLine": 420,
+        "startChar": 12,
+        "endLine": 420,
+        "endChar": 32
+      },
+      "revId": "182c0de868772d44a1bacbc6518973ef7722e89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d34907b1_849fa800",
         "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
         "patchSetId": 10
@@ -1306,6 +1354,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae128796_d9f8b17a",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-23T19:38:04Z",
+      "side": 1,
+      "message": "Same reason, If I don\u0027t override that actual function is getting called.",
+      "parentUuid": "d34907b1_849fa800",
+      "range": {
+        "startLine": 425,
+        "startChar": 13,
+        "endLine": 425,
+        "endChar": 33
+      },
+      "revId": "182c0de868772d44a1bacbc6518973ef7722e89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0677ba71_8e070493",
         "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
         "patchSetId": 10
@@ -1383,6 +1455,30 @@
       "side": 1,
       "message": "did you forget to patch? cannot see the new var",
       "parentUuid": "577e3ea4_b4eb9829",
+      "range": {
+        "startLine": 515,
+        "startChar": 42,
+        "endLine": 515,
+        "endChar": 52
+      },
+      "revId": "182c0de868772d44a1bacbc6518973ef7722e89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c59e9ea_b96db213",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-04-23T19:38:04Z",
+      "side": 1,
+      "message": "I did upload the patch, can you please check the diff.",
+      "parentUuid": "77196749_b75a8628",
       "range": {
         "startLine": 515,
         "startChar": 42,
