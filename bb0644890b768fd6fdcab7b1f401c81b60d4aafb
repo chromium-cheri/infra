@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0bf25f5b_405fe017",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-23T01:11:03Z",
+      "side": 1,
+      "message": "I see. You mean that we should avoid calling `checkLeaseAlreadyExpired` if we do not, in fact, have a lease.\n\nI agree. That is a very good idea.\n\nI redid the API so that getLease returns either a leaseID or \"\". And in the \"\" case I added a check to make sure that we don\u0027t have a leaseID stanza ... and `panic` if we do have such a stanza in the build state.",
+      "parentUuid": "239c4f06_37ef70ba",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 4
+      },
+      "revId": "bb0644890b768fd6fdcab7b1f401c81b60d4aafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad748eae_a9802bd0",
         "filename": "go/src/infra/cros/cmd/labpack/main.go",
         "patchSetId": 1
@@ -143,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9836fa04_b5362c9f",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-23T01:11:03Z",
+      "side": 1,
+      "message": "I changed this anyway. Now we never return an error.",
+      "parentUuid": "ef1ee7eb_92859117",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 231,
+        "endChar": 2
+      },
+      "revId": "bb0644890b768fd6fdcab7b1f401c81b60d4aafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13405d79_91d7239a",
@@ -198,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "962c3932_3f3e35f7",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-23T01:11:03Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "13405d79_91d7239a",
+      "revId": "bb0644890b768fd6fdcab7b1f401c81b60d4aafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c109f7b2_ff22a808",
@@ -211,6 +277,30 @@
       "writtenOn": "2025-04-23T00:42:21Z",
       "side": 1,
       "message": "q: i assume that is for test only. why not just pass a ready client which works for some interface instead change the client and specific `DeviceLeaseServiceClient`\n\nproposed to create interface \n```\ntype DM interface{\n  Extend(...)\n  Release(...)\n}\n```",
+      "range": {
+        "startLine": 245,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 40
+      },
+      "revId": "bb0644890b768fd6fdcab7b1f401c81b60d4aafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1204c05c_4fc8c83f",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-23T01:11:03Z",
+      "side": 1,
+      "message": "I changed it so we just pass in an extend function.",
+      "parentUuid": "c109f7b2_ff22a808",
       "range": {
         "startLine": 245,
         "startChar": 1,
@@ -288,6 +378,30 @@
           ]
         }
       ],
+      "revId": "bb0644890b768fd6fdcab7b1f401c81b60d4aafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5edc872d_23e03cd3",
+        "filename": "go/src/infra/device_manager/client/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-23T01:11:03Z",
+      "side": 1,
+      "message": "So, here I slightly disagree.\n\nThis code is sensitive because it isn\u0027t very well tested and it is consumed by both scheduke and some other stuff. That means we should avoid changing it in backwards incompatible ways or changing its implementation significantly (without a corresponding increase in testability).\n\nHowever, additive changes to it are not *immediately* bad ... and neither is opening up its internals.\n\nI would argue something like this is necessary if we want to provide a fake for testing against device_manager.\n\nProviding such a fake is necessary if we want to increase the test coverage for labpack, but it is a longer task than just one CL, so I\u0027m dropping the changes to this file for now.",
+      "parentUuid": "044bb844_a71562a5",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 3
+      },
       "revId": "bb0644890b768fd6fdcab7b1f401c81b60d4aafb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
