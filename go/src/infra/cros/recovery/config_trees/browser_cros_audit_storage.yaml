@@ -3027,3 +3027,160 @@ plans:
                 - ro_badblocks_timeout:3600
               docs:
                 - Use the badblocks command to audit the storage on the DUT
+            - name: Audit device storage comparing partition hash and reimage
+              exec_name: sample_pass
+              docs:
+                - Use dd to copy root partition and compare the hashes
+                - Reimage the DUT afterwards
+              dependencies:
+                - name: Audit device storage comparing partition hash (Allow to fail) (time:'10m0s')
+                  exec_name: cros_audit_storage_partition_hash
+                  docs:
+                    - Use dd to copy root partition and compare the hashes
+                - name: Install OS in DEV mode by USB-drive (ALWAYS_RUN)
+                  exec_name: sample_pass
+                  docs:
+                    - This action installs the test image on DUT after booking the DUT in dev mode.
+                  conditions:
+                    - name: Can become ChromeOS-based (ALWAYS_RUN)
+                      exec_name: dut_is_chromeos_hw
+                      docs:
+                        - Check if DUT can be provisioned to ChromeOS.
+                        - Devices runngin under MH is not allowed.
+                      dependencies:
+                        - name: Do not run on Mobile Harness box (RUN_ONCE)
+                          exec_name: env_is_not_mh_box
+                          docs:
+                            - Check that the process is not running on Mobile Harness box.
+                    - name: Is a Chromebook (RUN_ONCE)
+                      exec_name: dut_check_board
+                      exec_args:
+                        - string_values:aurora,reven
+                        - invert_result:true
+                      docs:
+                        - Check that DUT is a Chromebook by checking for non-Chromebook boards
+                    - name: Recovery version has OS image path
+                      exec_name: has_stable_version_cros_image
+                      docs:
+                        - Verify that recovery version has OS image path.
+                      dependencies:
+                        - name: Has a stable-version service (RUN_ONCE)
+                          exec_name: has_stable_version_service_path
+                          docs:
+                            - Verify if we have access to the service provided access to the stable version
+                    - name: Is servod running (ALWAYS_RUN)
+                      exec_name: sample_pass
+                      docs:
+                        - Verify that servo host specified in setup and servod is running.
+                      dependencies:
+                        - name: Setup has servo info
+                          exec_name: dut_servo_host_present
+                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                          exec_name: servod_echo
+                          exec_args:
+                            - ssh_check:false
+                          dependencies:
+                            - name: Setup has servo info
+                              exec_name: dut_servo_host_present
+                    - name: Is servo USB key detected
+                      exec_name: servo_usbkey_is_detected
+                      exec_args:
+                        - file_check:true
+                      docs:
+                        - The action used as codiion.
+                        - The action verify that USB-key is detected and readable.
+                      dependencies:
+                        - name: Is servod running (ALWAYS_RUN)
+                          exec_name: sample_pass
+                          docs:
+                            - Verify that servo host specified in setup and servod is running.
+                          dependencies:
+                            - name: Setup has servo info
+                              exec_name: dut_servo_host_present
+                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                              exec_name: servod_echo
+                              exec_args:
+                                - ssh_check:false
+                              dependencies:
+                                - name: Setup has servo info
+                                  exec_name: dut_servo_host_present
+                  dependencies:
+                    - name: Boot DUT from USB in DEV mode (ALWAYS_RUN) (time:'10m50s')
+                      exec_name: cros_dev_mode_boot_from_servo_usb_drive
+                      exec_args:
+                        - boot_retry:2
+                        - boot_timeout:600
+                        - retry_interval:1
+                        - verify_usbkey_boot:true
+                      docs:
+                        - Restart and try to boot from USB-drive
+                        - First boot in dev mode can take time so set boot time to 10 minutes.
+                      dependencies:
+                        - name: Setup has servo info
+                          exec_name: dut_servo_host_present
+                    - name: Mark as ChromeOS based (ALWAYS_RUN)
+                      exec_name: cros_set_as_chrome_based
+                      docs:
+                        - Mark DUT as Chrome based.
+                    - name: Run install after boot from USB-drive (ALWAYS_RUN) (time:'20m0s')
+                      exec_name: cros_run_chromeos_install_command_after_boot_usbdrive
+                      docs:
+                        - Perform install process when device booted from USB-drive.
+                    - name: Cold reset DUT by servo and wait to boot (ALWAYS_RUN)
+                      exec_name: sample_pass
+                      docs:
+                        - Cold reset device by servo and wait for DUT to become ping-able.
+                      conditions:
+                        - name: Is servod running (ALWAYS_RUN)
+                          exec_name: sample_pass
+                          docs:
+                            - Verify that servo host specified in setup and servod is running.
+                          dependencies:
+                            - name: Setup has servo info
+                              exec_name: dut_servo_host_present
+                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                              exec_name: servod_echo
+                              exec_args:
+                                - ssh_check:false
+                              dependencies:
+                                - name: Setup has servo info
+                                  exec_name: dut_servo_host_present
+                      dependencies:
+                        - name: Cold reset DUT by servo (ALWAYS_RUN)
+                          exec_name: servo_power_state_reset
+                          exec_args:
+                            - timeout:30
+                            - more_logs:true
+                          docs:
+                            - Cold reset device by servo and do not wait.
+                          dependencies:
+                            - name: Is servod running (ALWAYS_RUN)
+                              exec_name: sample_pass
+                              docs:
+                                - Verify that servo host specified in setup and servod is running.
+                              dependencies:
+                                - name: Setup has servo info
+                                  exec_name: dut_servo_host_present
+                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                  exec_name: servod_echo
+                                  exec_args:
+                                    - ssh_check:false
+                                  dependencies:
+                                    - name: Setup has servo info
+                                      exec_name: dut_servo_host_present
+                        - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                          exec_name: cros_ping
+                          docs:
+                            - Wait DUT to be pingable after some action on it.
+                            - Waiting time 150 seconds.
+                    - name: Wait to be accessible (ALWAYS_RUN) (time:'2m30s')
+                      exec_name: cros_access
+                      docs:
+                        - Try to wait device to be acccesable (SSH or ADB).
+                        - Waiting time 150 seconds.
+                    - name: Remove REIMAGE_BY_USBKEY repair-request (ALWAYS_RUN)
+                      exec_name: dut_remove_repair_requests
+                      exec_args:
+                        - requests:PROVISION,REIMAGE_BY_USBKEY
+                      docs:
+                        - Remove REIMAGE_BY_USBKEY and PROVISION repair-requests.

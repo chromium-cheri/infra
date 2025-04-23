@@ -912,3 +912,55 @@ plans:
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: Audit storage (SMART only) (Allow to fail) ('cros_audit_storage_smart')
             - name: Audit device storage using badblocks (Allow to fail) ('cros_audit_storage_bad_blocks') (time:'1h40m0s')
+            - name: Audit device storage comparing partition hash and reimage ('sample_pass')
+              dependencies:
+                - name: Audit device storage comparing partition hash (Allow to fail) ('cros_audit_storage_partition_hash') (time:'10m0s')
+                - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
+                  conditions:
+                    - name: Can become ChromeOS-based ('dut_is_chromeos_hw') (ALWAYS_RUN)
+                      dependencies:
+                        - name: Do not run on Mobile Harness box ('env_is_not_mh_box') (RUN_ONCE)
+                    - name: Is a Chromebook ('dut_check_board') (RUN_ONCE)
+                    - name: Recovery version has OS image path ('has_stable_version_cros_image')
+                      dependencies:
+                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present')
+                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                    - name: Is servo USB key detected ('servo_usbkey_is_detected')
+                      dependencies:
+                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                  dependencies:
+                    - name: Boot DUT from USB in DEV mode ('cros_dev_mode_boot_from_servo_usb_drive') (ALWAYS_RUN) (time:'10m50s')
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present')
+                    - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                    - name: Run install after boot from USB-drive ('cros_run_chromeos_install_command_after_boot_usbdrive') (ALWAYS_RUN) (time:'20m0s')
+                    - name: Cold reset DUT by servo and wait to boot ('sample_pass') (ALWAYS_RUN)
+                      conditions:
+                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present')
+                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                      dependencies:
+                        - name: Cold reset DUT by servo ('servo_power_state_reset') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present')
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present')
+                        - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
