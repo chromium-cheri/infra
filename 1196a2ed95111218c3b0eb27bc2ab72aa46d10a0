@@ -22,6 +22,30 @@
       },
       "revId": "1196a2ed95111218c3b0eb27bc2ab72aa46d10a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1302d970_074dc565",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-04-23T07:15:59Z",
+      "side": 1,
+      "message": "maybe unnecessary?\nflush also just check mtime and size\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/build/siso/hashfs/fs.go#1798",
+      "parentUuid": "dae97012_83ab3e4f",
+      "range": {
+        "startLine": 546,
+        "startChar": 19,
+        "endLine": 546,
+        "endChar": 83
+      },
+      "revId": "1196a2ed95111218c3b0eb27bc2ab72aa46d10a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
