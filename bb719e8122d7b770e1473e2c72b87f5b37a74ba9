@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cea98315_631a6075",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-04-23T19:44:12Z",
+      "side": 1,
+      "message": "Resolving. Configs are split.",
+      "parentUuid": "5d5fe6b8_9a4604d1",
+      "revId": "bb719e8122d7b770e1473e2c72b87f5b37a74ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a042153f_002a59aa",
