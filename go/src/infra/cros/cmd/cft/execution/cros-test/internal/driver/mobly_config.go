@@ -6,12 +6,15 @@
 package driver
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"log"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
+	"time"
 
 	"github.com/golang/protobuf/proto"
 	"google.golang.org/protobuf/encoding/protojson"
@@ -20,6 +23,8 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
+
+	"go.chromium.org/infra/cros/servo"
 )
 
 type paramMap = map[string]string
@@ -177,6 +182,7 @@ func NewMoblyConfig(logger *log.Logger, serials []string, metadata []*api.Arg, d
 		logger.Println(arg.Flag, arg.Value)
 	}
 	configParams := ParseMetadata(logger, metadata)
+	configParams.TestParams = GenerateServoParams(logger, devices, configParams.TestParams)
 	logger.Println("After parsing")
 	for k, v := range configParams.TestParams {
 		logger.Println(k, v)
@@ -461,6 +467,42 @@ func GenerateAndroidDevices(serials []string, androidParams []deviceParams) []*A
 	}
 
 	return devices
+}
+
+func GenerateServoParams(logger *log.Logger, devices []*labapi.Dut, argMap paramMap) paramMap {
+	logger.Println("GenerateServoParams")
+	if argMap == nil {
+		argMap = paramMap{}
+	}
+	for _, dut := range devices {
+		if dut.GetChromeos() == nil {
+			continue
+		}
+		if dut.GetChromeos().GetServo() == nil {
+			continue
+		}
+		// No carrier -> Not a cellular DUT.
+		servodAddress := dut.GetChromeos().GetServo().GetServodAddress()
+		if servodAddress != nil {
+			servod_port := strconv.FormatInt(int64(servodAddress.GetPort()), 10)
+			servod_host := servodAddress.GetAddress()
+			if strings.HasSuffix(servodAddress.GetAddress(), "docker_servod") {
+				var err error
+				ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+				defer cancel()
+				servod_host, err = servo.ContainerNameToServodIP(ctx, servod_host)
+				if err != nil {
+					logger.Printf("error converting servod container name to IP: %s", err)
+					continue
+				}
+			}
+			argMap["servo_host"] = servod_host
+			argMap["servo_port"] = servod_port
+			break
+		}
+	}
+
+	return argMap
 }
 
 func ParseMetadata(logger *log.Logger, metadata []*api.Arg) *ConfigParams {
