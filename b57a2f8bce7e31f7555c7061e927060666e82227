@@ -16,6 +16,87 @@
       "message": "Hi Otabek: I just realized that I need an owner vote for this. Thanks.",
       "revId": "b57a2f8bce7e31f7555c7061e927060666e82227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b5905e_1c86f3d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-24T16:32:37Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "b57a2f8bce7e31f7555c7061e927060666e82227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39786a3d_792ad0d9",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-24T16:32:37Z",
+      "side": 1,
+      "message": "this need be based on servod-port value.",
+      "range": {
+        "startLine": 193,
+        "startChar": 38,
+        "endLine": 193,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bc3b0fb1_1f305bc7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 193,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "\t\tfmt.Sprintf(\"%s_log:/var/log/servod_%d/\", serial, port),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b57a2f8bce7e31f7555c7061e927060666e82227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff229d6e_96c8e3c8",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-24T16:32:37Z",
+      "side": 1,
+      "message": "please rename it to containerExecCmd or containerExecRun to focus that exec run associated with container.\n\nbtw i would advice return output as there is some cases when you need it.",
+      "range": {
+        "startLine": 232,
+        "startChar": 5,
+        "endLine": 232,
+        "endChar": 12
+      },
+      "revId": "b57a2f8bce7e31f7555c7061e927060666e82227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
