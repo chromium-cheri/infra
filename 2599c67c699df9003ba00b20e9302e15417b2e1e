@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed3ffbbf_a64311fd",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-04-24T08:33:50Z",
+      "side": 1,
+      "message": "if 4 is not provided by the backend, will the frontend treat it as undefined?",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 13
+      },
+      "revId": "2599c67c699df9003ba00b20e9302e15417b2e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
