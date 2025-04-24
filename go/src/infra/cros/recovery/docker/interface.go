@@ -16,7 +16,7 @@ import (
 // Client wraps interface to docker communication.
 type Client interface {
 	Pull(ctx context.Context, imageName string, timeout time.Duration) error
-	Start(ctx context.Context, containerName string, req *ContainerArgs, timeout time.Duration) (*StartResponse, error)
+	Start(ctx context.Context, containerName string, req *ContainerArgs, skipPull bool, timeout time.Duration) (*StartResponse, error)
 	IsUp(ctx context.Context, containerName string) (bool, error)
 	Remove(ctx context.Context, containerName string, force bool) error
 	Exec(ctx context.Context, containerName string, req *ExecRequest) (*ExecResponse, error)
@@ -54,6 +54,9 @@ type StartResponse struct {
 type ExecRequest struct {
 	Cmd     []string
 	Timeout time.Duration
+	// Execute command in detached mode.
+	// Does not block until the process is finished.
+	Detach bool
 }
 
 // ExecResponse holds result of the execution.
