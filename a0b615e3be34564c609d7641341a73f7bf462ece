@@ -34,6 +34,24 @@
       ],
       "revId": "a0b615e3be34564c609d7641341a73f7bf462ece",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8590ebe9_e3aeee97",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/cros-ddd-filter/advisor",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-04-24T15:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e49c7837_420e0405",
+      "revId": "a0b615e3be34564c609d7641341a73f7bf462ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
