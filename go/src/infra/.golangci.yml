@@ -97,9 +97,6 @@ linters:
         # https://staticcheck.dev/docs/checks#S1023
         # Omit redundant control flow
         - "-S1023"
-        # https://staticcheck.dev/docs/checks#S1031
-        # Omit redundant nil check around loop
-        - "-S1031"
         # https://staticcheck.dev/docs/checks#S1032
         # Use sort.Ints(x) , sort.Float64s(x) , and sort.Strings(x)
         - "-S1032"
