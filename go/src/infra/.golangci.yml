@@ -82,9 +82,46 @@ linters:
         # https://staticcheck.dev/docs/checks#S1009
         # Omit redundant nil check on slices, maps, and channels
         - "-S1009"
+<<<<<<< PATCH SET (602852 go: Fix S1031 check in staticcheck)
+        # https://staticcheck.dev/docs/checks#S1012
+        # Replace time.Now().Sub(x) with time.Since(x)
+        - "-S1012"
+        # https://staticcheck.dev/docs/checks#S1016
+        # Use a type conversion instead of manually copying struct fields
+        - "-S1016"
+        # https://staticcheck.dev/docs/checks#S1017
+        # Replace manual trimming with strings.TrimPrefix
+        - "-S1017"
+        # https://staticcheck.dev/docs/checks#S1023
+        # Omit redundant control flow
+        - "-S1023"
+        # https://staticcheck.dev/docs/checks#S1032
+        # Use sort.Ints(x) , sort.Float64s(x) , and sort.Strings(x)
+        - "-S1032"
+||||||| BASE
+        # https://staticcheck.dev/docs/checks#S1012
+        # Replace time.Now().Sub(x) with time.Since(x)
+        - "-S1012"
+        # https://staticcheck.dev/docs/checks#S1016
+        # Use a type conversion instead of manually copying struct fields
+        - "-S1016"
+        # https://staticcheck.dev/docs/checks#S1017
+        # Replace manual trimming with strings.TrimPrefix
+        - "-S1017"
+        # https://staticcheck.dev/docs/checks#S1023
+        # Omit redundant control flow
+        - "-S1023"
         # https://staticcheck.dev/docs/checks#S1031
         # Omit redundant nil check around loop
         - "-S1031"
+        # https://staticcheck.dev/docs/checks#S1032
+        # Use sort.Ints(x) , sort.Float64s(x) , and sort.Strings(x)
+        - "-S1032"
+=======
+        # https://staticcheck.dev/docs/checks#S1031
+        # Omit redundant nil check around loop
+        - "-S1031"
+>>>>>>> BASE      (d2b19a [go] Read "go ..." directive if "toolchain ..." is missing.)
         # https://staticcheck.dev/docs/checks#S1038
         # Unnecessarily complex way of printing formatted string
         - "-S1038"
