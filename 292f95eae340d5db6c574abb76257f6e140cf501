@@ -22,6 +22,30 @@
       },
       "revId": "292f95eae340d5db6c574abb76257f6e140cf501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57e78052_95d1f487",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/ping_db.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-24T04:55:31Z",
+      "side": 1,
+      "message": "I have not forgotten.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/6487247",
+      "parentUuid": "b18c34ba_f21ccd18",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 72
+      },
+      "revId": "292f95eae340d5db6c574abb76257f6e140cf501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
