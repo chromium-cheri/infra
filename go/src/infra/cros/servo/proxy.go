@@ -193,6 +193,23 @@ func SplitHostPort(servoHostPort string) (*ConnectInfo, error) {
 	return &result, nil
 }
 
+// ContainerNameToServodIP connects to docker daemon and converts a servo container name
+// to an IP address that can be used to connect to servod
+func ContainerNameToServodIP(ctx context.Context, name string) (ipaddr string, err error) {
+	if !strings.HasSuffix(name, "docker_servod") {
+		return "", fmt.Errorf("cannot convert container to IP addr container name %s does not have docker_servod suffix", name)
+	}
+	dcl, err := createDockerClient(ctx, "")
+	if err != nil {
+		return "", errors.Wrap(err, "failed to create docker client to get servod IP")
+	}
+	ipaddr, err = getServodContainerIP(ctx, dcl, name)
+	if err != nil {
+		err = errors.Wrap(err, "Failed to get servod IP from container name")
+	}
+	return ipaddr, err
+}
+
 // NewProxy returns a Proxy object for communicating with the servod instance at spec,
 // which can be blank (defaults to localhost:9999) or a hostname (defaults to hostname:9999:ssh:22)
 // or a host:port (ssh port defaults to 22) or to fully qualify everything host:port:ssh:sshport.
