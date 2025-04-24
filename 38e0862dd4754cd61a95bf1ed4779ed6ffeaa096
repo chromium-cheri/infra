@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c96f52_9b425968",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-04-24T22:13:25Z",
+      "side": 1,
+      "message": "I\u0027m not sure what\u0027s the best way to go about this. Should I wrap each audit action with the stop action to avoid cluttering this list?",
+      "revId": "38e0862dd4754cd61a95bf1ed4779ed6ffeaa096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
