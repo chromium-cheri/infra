@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e49c7837_420e0405",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/cros-ddd-filter/advisor",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-04-24T03:08:10Z",
+      "side": 1,
+      "message": "Typo causing a runtime error",
+      "fixSuggestions": [
+        {
+          "fixId": "745fcd9c_e52f2870",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/cros-ddd-filter/advisor",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "./local/advisor_bin \"$@\" \\\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a0b615e3be34564c609d7641341a73f7bf462ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
