@@ -22,6 +22,30 @@
       },
       "revId": "06865f82f2440e96f736dbf8af2515a8e98a9f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c21a43_f3df92d4",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-24T22:06:49Z",
+      "side": 0,
+      "message": "it is part of base plan and this one is already redundant.",
+      "parentUuid": "1a690de1_f9847da0",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "06865f82f2440e96f736dbf8af2515a8e98a9f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
