@@ -16,6 +16,24 @@
       "message": "These errors use %v instead of %w by intention, it was not an oversight. Both were considered, and %v was deemed more appropriate in this context. (We\u0027d use %w if it was a part of addGoWasmExecToPath API.) See https://go.dev/blog/go1.13-errors#whether-to-wrap and https://go.dev/wiki/ErrorValueFAQ#i-am-already-using-fmterrorf-with-v-or-s-to-provide-context-for-an-error-when-should-i-switch-to-w.\n\nGiven that\u0027s the case, and we would like to be able to use both %v and %w depending on which is appropriate, is there a way to keep %v here (and below)? Does it need some annotation?\n\nThis check was disabled in crrev.com/c/6284947 because of similar concerns [raised before](https://chromium-review.googlesource.com/c/infra/infra/+/6284224/comment/03ea0d91_e6faa30a/). What has changed since then? Thanks.",
       "revId": "013f04b78acd465e805b00a8f5c99e43cb7acb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "435f58a0_a7addef3",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-04-25T15:37:49Z",
+      "side": 1,
+      "message": "To clarify, my questions are probably because I lack some context. Added CR+1 for golangbuild to avoid blocking on it.",
+      "parentUuid": "60f630f1_33161c7a",
+      "revId": "013f04b78acd465e805b00a8f5c99e43cb7acb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
