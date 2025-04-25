@@ -455,7 +455,7 @@ func addGoWasmExecToPath(ctx context.Context, spec *buildSpec, m module) (contex
 	}
 	var e struct{ GOROOT string }
 	if err = json.Unmarshal(envOutput, &e); err != nil {
-		return ctx, fmt.Errorf("error parsing go env output: %v", err)
+		return ctx, fmt.Errorf("error parsing go env output: %w", err)
 	}
 
 	// In Go 1.24 and newer, cmd/go/internal/toolchain/select.go knows to
@@ -471,10 +471,10 @@ func addGoWasmExecToPath(ctx context.Context, spec *buildSpec, m module) (contex
 				// OK. Nothing to do below.
 				continue
 			} else if err != nil {
-				return ctx, fmt.Errorf("addGoWasmExecToPath: stat in GOROOT/lib/wasm failed: %v", err)
+				return ctx, fmt.Errorf("addGoWasmExecToPath: stat in GOROOT/lib/wasm failed: %w", err)
 			}
 			if err := os.Chmod(path, info.Mode()&0777|0111); err != nil {
-				return ctx, fmt.Errorf("addGoWasmExecToPath: chmod in GOROOT/lib/wasm failed: %v", err)
+				return ctx, fmt.Errorf("addGoWasmExecToPath: chmod in GOROOT/lib/wasm failed: %w", err)
 			}
 		}
 	}

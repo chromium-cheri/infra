@@ -51,7 +51,7 @@ type FoilService struct {
 func NewFoilService(dut *lab_api.Dut, req *api.InstallRequest, dutClient api.DutServiceClient, servoNexusAddr string) (*FoilService, error) {
 	cacheServerAddr, err := ipEndpointToHostPort(dut.GetCacheServer().GetAddress())
 	if err != nil {
-		return nil, fmt.Errorf("invalid cache server address %v", err)
+		return nil, fmt.Errorf("invalid cache server address %w", err)
 	}
 	var cacheUrl url.URL
 	cacheUrl.Scheme = "http"

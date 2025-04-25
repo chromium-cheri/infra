@@ -41,7 +41,7 @@ func (c *RebootCommand) Execute(log *log.Logger) error {
 	addr := c.cs.DutIp
 
 	if err != nil {
-		return fmt.Errorf("ADB Start failed. %s: %s", err, outStr)
+		return fmt.Errorf("ADB Start failed. %w: %s", err, outStr)
 	}
 	err = adb.RetrySetupAdb(log, addr, 3*time.Minute)
 	if err != nil {

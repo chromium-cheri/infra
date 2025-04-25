@@ -16,8 +16,6 @@ linters:
   settings:
     # TODO(gregorynisbet): Use default config here.
     errorlint:
-      # Moving %v or %s to %w is a breaking API change.
-      errorf: false
       # type switches on errors are okay (for now)
       asserts: false
       # == is okay on errors (for now)

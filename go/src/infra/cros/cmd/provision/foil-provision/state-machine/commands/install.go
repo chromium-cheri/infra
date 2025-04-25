@@ -47,7 +47,7 @@ func (c *Install) Execute(log *log.Logger) error {
 	log.Printf("Start Install Execute, with reboot changed")
 	localImagePath, err := c.pullFromCache(log, c.cs.ImagePath.GetPath())
 	if err != nil {
-		return fmt.Errorf("Unable to pull image from cache %v", err)
+		return fmt.Errorf("Unable to pull image from cache %w", err)
 	}
 	defer os.Remove(localImagePath)
 	log.Println("Image pulled from cache and stored at ", localImagePath)
@@ -88,7 +88,7 @@ func (c *Install) pullFromCache(log *log.Logger, path string) (string, error) {
 	resp, err := client.Get(cacheUrl.String())
 	if err != nil {
 		c.helperStatus = fmt.Sprintf("failed to pull from cache: %s", err)
-		return "", fmt.Errorf("FLEET: failed to pull from cache server %v", err)
+		return "", fmt.Errorf("FLEET: failed to pull from cache server %w", err)
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
@@ -98,7 +98,7 @@ func (c *Install) pullFromCache(log *log.Logger, path string) (string, error) {
 	out, err := os.CreateTemp(os.TempDir(), "image-*")
 	if err != nil {
 		c.helperStatus = "INFRA: unable to make tempfile on host"
-		return "", fmt.Errorf("failed to create a temp file %v", err)
+		return "", fmt.Errorf("failed to create a temp file %w", err)
 	}
 	log.Printf("created tmp file %v to store the pulled file", out.Name())
 
@@ -106,7 +106,7 @@ func (c *Install) pullFromCache(log *log.Logger, path string) (string, error) {
 	_, err = io.Copy(out, resp.Body)
 	if err != nil {
 		c.helperStatus = "INFRA: unable to copy cache to tempfile"
-		return "", fmt.Errorf("failed to copy request data to temp file %v", err)
+		return "", fmt.Errorf("failed to copy request data to temp file %w", err)
 	}
 	return out.Name(), nil
 }
@@ -194,7 +194,7 @@ func install(log *log.Logger, lcpid string, addr, localImagePath string) (string
 		return "", fmt.Errorf("StdoutPipe failed")
 	}
 	if err := cmd.Start(); err != nil {
-		return "", fmt.Errorf("failed to run Cmd: %v", err)
+		return "", fmt.Errorf("failed to run Cmd: %w", err)
 	}
 	var wg sync.WaitGroup
 	wg.Add(2)

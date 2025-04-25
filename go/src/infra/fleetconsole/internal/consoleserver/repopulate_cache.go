@@ -90,7 +90,7 @@ func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient
 	wg.Wait()
 
 	if dmErr != nil || ufsErr != nil {
-		return nil, fmt.Errorf("Got an error while fetching data, dmErr = %v, ufsErr = %v", dmErr, ufsErr)
+		return nil, fmt.Errorf("Got an error while fetching data, dmErr = %w, ufsErr = %w", dmErr, ufsErr)
 	}
 
 	devices := make([]*devicesdb.DeviceDAO, len(devicesUfs))
