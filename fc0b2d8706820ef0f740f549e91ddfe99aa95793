@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c7c96e6_e52cf2a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2025-04-25T15:38:58Z",
+      "side": 1,
+      "message": "It appears my passed run got lucky because `\u003cDUT\u003e-docker_servod` container was already running\n\nCFT is not starting Servod perhaps.  I will dig into AL firmware test logs/code that all this is working to figure out what\u0027s next.",
+      "revId": "fc0b2d8706820ef0f740f549e91ddfe99aa95793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
