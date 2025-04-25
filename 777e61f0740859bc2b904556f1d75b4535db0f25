@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb1a951_c4e30351",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-04-25T13:28:12Z",
+      "side": 1,
+      "message": "nit: use constants instead of magic strings",
+      "fixSuggestions": [
+        {
+          "fixId": "20653fa4_528105d1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "const servodRegistryURI \u003d \"us-docker.pkg.dev/chromeos-partner-moblab/common-core\"\nconst servodContainerLabel \u003d \"release\"\n\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "\t\tmisc.GetEnv(\"SERVOD_REGISTRY_URI\", servodRegistryURI),\n\t\tmisc.GetEnv(\"SERVOD_CONTAINER_LABEL\", servodContainerLabel),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "777e61f0740859bc2b904556f1d75b4535db0f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
