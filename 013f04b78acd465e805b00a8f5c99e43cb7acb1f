@@ -52,6 +52,24 @@
       "parentUuid": "435f58a0_a7addef3",
       "revId": "013f04b78acd465e805b00a8f5c99e43cb7acb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb13513_cc897dc2",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-04-25T20:54:16Z",
+      "side": 1,
+      "message": "Leaving golangbuild out of scope for that errorlint rule—if that\u0027s not much overhead—sounds good, thanks. If that starts to cause friction in the future, let\u0027s drop it.\n\nThanks for the added context. Simplifying LUCI\u0027s errors package to be more like the standard library and its fmt.Errorf sounds quite useful—thanks for pushing that forward.\n\nAbout stack traces and fmt\u0027s %w, what I know is that they were originally being planned for inclusion and are implemented in the old [golang.org/x/xerrors](https://golang.org/x/xerrors) prototype, but didn\u0027t make the cut when being added to the Go standard library in [Go 1.13](https://go.dev/doc/go1.13#error_wrapping). So the effect of %w over %v, at least in the Go standard library, is about making it possible to use errors.Is, errors.As, errors.Unwrap even when errors are annotated, but it\u0027s possible there are additional or different effects in the context of go.chromium.org/luci/common/errors. (I\u0027m not very familiar with that package.)",
+      "parentUuid": "78eb7801_4c82476f",
+      "revId": "013f04b78acd465e805b00a8f5c99e43cb7acb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
