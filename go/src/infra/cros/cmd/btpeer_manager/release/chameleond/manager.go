@@ -32,6 +32,8 @@ const (
 	bundleDirStoragePath                           = "chameleond"
 	configStoragePathProd                          = "btpeer_chameleond_config_prod.json"
 	configStoragePathTest                          = "btpeer_chameleond_config_test.json"
+	ALConfigStoragePathProd                        = "al_btpeer_chameleond_config_prod.json"
+	ALConfigStoragePathTest                        = "al_btpeer_chameleond_config_test.json"
 )
 
 var sharedManagerInstance *Manager
@@ -40,12 +42,14 @@ type ManagerConfig struct {
 	StorageBucketName      string
 	UseProdConfig          bool
 	GCSCredentialsFilePath string
+	UseALConfig			   bool
 }
 
 type Manager struct {
 	useProdConfig bool
 	gcsBucket     *storage.BucketHandle
 	config        *labapi.BluetoothPeerChameleondConfig
+	useALConfig   bool
 }
 
 func SharedManagerInstance() *Manager {
@@ -62,6 +66,7 @@ func SetSharedManagerInstance(m *Manager) {
 func NewManager(ctx context.Context, managerConfig *ManagerConfig) (*Manager, error) {
 	m := &Manager{
 		useProdConfig: managerConfig.UseProdConfig,
+		useALConfig: managerConfig.UseALConfig,
 	}
 	var err error
 	var gcsClient *storage.Client
@@ -104,10 +109,18 @@ func (m *Manager) chameleondBundleFileObject(fileName string) (string, *storage.
 
 func (m *Manager) ConfigObject() (string, *storage.ObjectHandle) {
 	var configStoragePath string
-	if m.useProdConfig {
-		configStoragePath = configStoragePathProd
+	if m.useALConfig {
+		if m.useProdConfig {
+			configStoragePath = ALConfigStoragePathProd
+		} else {
+			configStoragePath = ALConfigStoragePathTest
+		}
 	} else {
-		configStoragePath = configStoragePathTest
+		if m.useProdConfig {
+			configStoragePath = configStoragePathProd
+		} else {
+			configStoragePath = configStoragePathTest
+		}
 	}
 	configObj := m.gcsBucket.Object(m.objectName(configStoragePath))
 	return m.fullObjectPath(configObj), configObj
