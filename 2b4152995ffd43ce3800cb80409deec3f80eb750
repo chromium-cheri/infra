@@ -16,6 +16,24 @@
       "message": "oh i missed that we need check if servod is already started in this case like what we did for labstation case.\n\nfeel free to add it in the next cl if you want",
       "revId": "2b4152995ffd43ce3800cb80409deec3f80eb750",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4747927d_43c06956",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-25T20:39:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "40cf2745_b9cfb3b1",
+      "revId": "2b4152995ffd43ce3800cb80409deec3f80eb750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
