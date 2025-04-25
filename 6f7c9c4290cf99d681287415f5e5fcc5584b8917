@@ -66,6 +66,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "169c9f16_2f50e840",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-25T20:50:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "735c553f_9fa796de",
+      "revId": "6f7c9c4290cf99d681287415f5e5fcc5584b8917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22c00160_6d70cf58",
@@ -117,6 +135,24 @@
           ]
         }
       ],
+      "revId": "6f7c9c4290cf99d681287415f5e5fcc5584b8917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc337dd3_3555488b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2832,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-25T20:50:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22c00160_6d70cf58",
       "revId": "6f7c9c4290cf99d681287415f5e5fcc5584b8917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
