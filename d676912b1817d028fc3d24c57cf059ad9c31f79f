@@ -33,6 +33,24 @@
       "message": "please add it to unit test to generate it to be sure we did no damage it when we chnage any actions or exec names.",
       "revId": "d676912b1817d028fc3d24c57cf059ad9c31f79f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a6adffa_2778faf9",
+        "filename": "go/src/infra/cros/recovery/config/custom_plans.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-25T00:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25d768da_5eee0624",
+      "revId": "d676912b1817d028fc3d24c57cf059ad9c31f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
