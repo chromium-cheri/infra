@@ -88,6 +88,24 @@
       ],
       "revId": "4b57a3710f25e1aaea91019b7c0cb28f3b877452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef5d96c_407be1dc",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/hmr.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-04-25T14:57:13Z",
+      "side": 1,
+      "message": "Let me create a new CL for this, I don\u0027t want to block this CL from submitting 😊 Will update soon.",
+      "parentUuid": "47217ad7_8de28782",
+      "revId": "4b57a3710f25e1aaea91019b7c0cb28f3b877452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
