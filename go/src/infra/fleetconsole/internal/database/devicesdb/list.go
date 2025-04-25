@@ -25,7 +25,7 @@ func List(ctx context.Context, dbConn *sql.DB, filter, orderby string, offset, p
 
 	rows, err := dbConn.QueryContext(ctx, query.Statement, query.Parameters...)
 	if err != nil {
-		return nil, true, fmt.Errorf("failed to read devices: %s", err)
+		return nil, true, fmt.Errorf("failed to read devices: %w", err)
 	}
 	defer rows.Close()
 

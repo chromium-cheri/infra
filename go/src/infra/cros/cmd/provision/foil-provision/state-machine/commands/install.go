@@ -47,7 +47,7 @@ func (c *Install) Execute(log *log.Logger) error {
 	log.Printf("Start Install Execute, with reboot changed")
 	localImagePath, err := c.pullFromCache(log, c.cs.ImagePath.GetPath())
 	if err != nil {
-		return fmt.Errorf("Unable to pull image from cache %v", err)
+		return fmt.Errorf("Unable to pull image from cache %w", err)
 	}
 	defer os.Remove(localImagePath)
 	log.Println("Image pulled from cache and stored at ", localImagePath)
@@ -171,7 +171,7 @@ func install(log *log.Logger, lcpid string, addr, localImagePath string) (string
 		return "", fmt.Errorf("StdoutPipe failed")
 	}
 	if err := cmd.Start(); err != nil {
-		return "", fmt.Errorf("failed to run Cmd: %v", err)
+		return "", fmt.Errorf("failed to run Cmd: %w", err)
 	}
 	var wg sync.WaitGroup
 	wg.Add(2)
