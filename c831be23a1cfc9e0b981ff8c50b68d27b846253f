@@ -50,6 +50,24 @@
       "message": "i think in this cases first you need to check if container is up if its down then servod is not running.",
       "revId": "c831be23a1cfc9e0b981ff8c50b68d27b846253f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab3c18b9_5e1bbc56",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-25T20:25:47Z",
+      "side": 1,
+      "message": "Thanks for pointing it out. I just added code to check in the GetServodStatus",
+      "parentUuid": "56b1cacd_a746384f",
+      "revId": "c831be23a1cfc9e0b981ff8c50b68d27b846253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
