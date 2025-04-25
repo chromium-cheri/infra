@@ -44,6 +44,24 @@
       ],
       "revId": "777e61f0740859bc2b904556f1d75b4535db0f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a1119e_3ff6e574",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-25T14:30:03Z",
+      "side": 1,
+      "message": "I will take care of it in the next CLs. Thanks.",
+      "parentUuid": "4eb1a951_c4e30351",
+      "revId": "777e61f0740859bc2b904556f1d75b4535db0f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
