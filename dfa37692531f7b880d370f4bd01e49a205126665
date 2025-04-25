@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d62470b_f00ac50f",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-25T00:03:52Z",
+      "side": 1,
+      "message": "I tried for a little bit to add tests here, but we have a *lot* of hardcoded stuff and it ended up being really annoying. \n\nSo no test for now.",
+      "revId": "dfa37692531f7b880d370f4bd01e49a205126665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
