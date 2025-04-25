@@ -17,9 +17,12 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
+	"go.chromium.org/infra/cros/recovery/internal/retry"
 	tlw_server "go.chromium.org/infra/cros/recovery/internal/tlw"
 	"go.chromium.org/infra/cros/recovery/tlw"
 )
+
+const sshConnectionTimeout = 10 * time.Second
 
 type provisionState struct {
 	c                 *ssh.Client
@@ -55,12 +58,19 @@ func newProvisionState(req *tlw.ProvisionRequest, run *runner, tlw tlw_server.Se
 }
 
 func (p *provisionState) connect(ctx context.Context) error {
-	c, err := p.run.GetClient(ctx)
-	if err != nil {
-		return fmt.Errorf("connect: DUT unreachable, %w", err)
+	timeout := sshConnectionTimeout
+	deadline, ok := ctx.Deadline()
+	if ok {
+		timeout = deadline.Sub(time.Now())
 	}
-	p.c = c
-	return nil
+	return retry.WithTimeout(ctx, time.Second, timeout, func() error {
+		c, err := p.run.GetClient(ctx)
+		if err != nil {
+			return fmt.Errorf("connect: DUT unreachable, %w", err)
+		}
+		p.c = c
+		return nil
+	}, "wait for ssh connection")
 }
 
 // swapStatefulPartition will swap the stateful partition with a minimal filesystem to trigger powerwash.
