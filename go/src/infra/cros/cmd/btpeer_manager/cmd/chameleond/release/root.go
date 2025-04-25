@@ -73,7 +73,6 @@ func RootCmd(dirContext *dirs.DirContext, initDirContext func() error) *cobra.Co
 		"",
 		"The gcloud credential file to use with the GCS API (uses gcloud CLI application-default credentials when unset)",
 	)
-
 	cmd.AddCommand(
 		downloadCmd(dirContext),
 		config.RootCmd(dirContext),
