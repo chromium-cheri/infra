@@ -206,7 +206,7 @@ func getClassAndCatDatasetFiles(root string, exts []string) ([]string, error) {
 	var files []string
 	dirFiles, err := os.ReadDir(root)
 	if err != nil {
-		return files, fmt.Errorf("failed to read directory %s: %v", root, err)
+		return files, fmt.Errorf("failed to read directory %s: %w", root, err)
 	}
 
 	for _, file := range dirFiles {

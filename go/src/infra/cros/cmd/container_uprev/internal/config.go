@@ -64,24 +64,24 @@ func WriteResource(dir string, name string) error {
 func WriteDir(dst, resourcePath string) error {
 	err := os.Mkdir(dst, common.DirPermission)
 	if err != nil {
-		return fmt.Errorf("failed to make directory: %s", err)
+		return fmt.Errorf("failed to make directory: %w", err)
 	}
 	entries, err := Resources.ReadDir(resourcePath)
 	if err != nil {
-		return fmt.Errorf("failed to read directory from embedded filesystem: %s", err)
+		return fmt.Errorf("failed to read directory from embedded filesystem: %w", err)
 	}
 	for _, entry := range entries {
 		if entry.IsDir() {
 			// Call recursively. Need to still be in the correct format of resourcePath.
 			err = WriteDir(path.Join(dst, entry.Name()), path.Join(resourcePath, entry.Name()))
 			if err != nil {
-				return fmt.Errorf("failed to write directory: %s", err)
+				return fmt.Errorf("failed to write directory: %w", err)
 			}
 		} else {
 			// Write the file
 			err = WriteFile(path.Join(dst, entry.Name()), path.Join(resourcePath, entry.Name()))
 			if err != nil {
-				return fmt.Errorf("failed to write file: %s", err)
+				return fmt.Errorf("failed to write file: %w", err)
 			}
 		}
 	}
@@ -91,7 +91,7 @@ func WriteDir(dst, resourcePath string) error {
 func WriteFile(dst, resourcePath string) error {
 	resourceBytes, err := Resources.ReadFile(resourcePath)
 	if err != nil {
-		return fmt.Errorf("failed to read file from embedded filesystem: %s", err)
+		return fmt.Errorf("failed to read file from embedded filesystem: %w", err)
 	}
 	return os.WriteFile(dst, resourceBytes, common.FilePermission)
 }
@@ -100,12 +100,12 @@ func isResourceDir(resourcePath string) (isDir bool, err error) {
 	resource, err := Resources.Open(resourcePath)
 	defer resource.Close()
 	if err != nil {
-		err = fmt.Errorf("failed to open embedded resource: %s", err)
+		err = fmt.Errorf("failed to open embedded resource: %w", err)
 		return
 	}
 	resourceInfo, err := resource.Stat()
 	if err != nil {
-		err = fmt.Errorf("failed to stat embedded resource: %s", err)
+		err = fmt.Errorf("failed to stat embedded resource: %w", err)
 		return
 	}
 

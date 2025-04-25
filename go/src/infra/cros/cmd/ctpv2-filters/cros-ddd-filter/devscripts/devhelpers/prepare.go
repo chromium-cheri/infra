@@ -68,7 +68,7 @@ func authorize() *auth.Options {
 func fetchChromeosHwid(ctx context.Context, dir string, authOpts *auth.Options, loginMode auth.LoginMode) error {
 	tarBytes, err := common.FetchTarFromInternalURL(ChromeosHwidPath, authOpts, loginMode)
 	if err != nil {
-		return fmt.Errorf("failed to fetch chromeos-hwid, %s", err)
+		return fmt.Errorf("failed to fetch chromeos-hwid, %w", err)
 	}
 
 	dir = path.Join(dir, "chromeos-hwid")
@@ -79,7 +79,7 @@ func fetchChromeosHwid(ctx context.Context, dir string, authOpts *auth.Options, 
 	buffer := bytes.NewBuffer(tarBytes)
 	gr, err := gzip.NewReader(buffer)
 	if err != nil {
-		return fmt.Errorf("failed to make gzip reader, %s", err)
+		return fmt.Errorf("failed to make gzip reader, %w", err)
 	}
 
 	tr := tar.NewReader(gr)
@@ -89,20 +89,20 @@ func fetchChromeosHwid(ctx context.Context, dir string, authOpts *auth.Options, 
 			break
 		}
 		if err != nil {
-			return fmt.Errorf("failed to extract chromeos-hwid, %s", err)
+			return fmt.Errorf("failed to extract chromeos-hwid, %w", err)
 		}
 		switch header.Typeflag {
 		case tar.TypeDir:
 			if err := os.Mkdir(path.Join(dir, header.Name), common.DirPermission); err != nil {
-				return fmt.Errorf("failed to make directory while extracting chromeos-hwid, %s", err)
+				return fmt.Errorf("failed to make directory while extracting chromeos-hwid, %w", err)
 			}
 		case tar.TypeReg:
 			file, err := os.Create(path.Join(dir, header.Name))
 			if err != nil {
-				return fmt.Errorf("failed to make file while extracting chromeos-hwid, %s", err)
+				return fmt.Errorf("failed to make file while extracting chromeos-hwid, %w", err)
 			}
 			if _, err := io.Copy(file, tr); err != nil {
-				return fmt.Errorf("failed to write to file while extracting chromeos-hwid, %s", err)
+				return fmt.Errorf("failed to write to file while extracting chromeos-hwid, %w", err)
 			}
 			file.Close()
 		default:
@@ -116,7 +116,7 @@ func fetchChromeosHwid(ctx context.Context, dir string, authOpts *auth.Options, 
 func createTtcpClassesAndCategories(ctx context.Context, dir string) error {
 	DbPaths, err := filepath.Glob(path.Join(dir, "chromeos-hwid", "v3", "*.internal"))
 	if err != nil {
-		return fmt.Errorf("failed to find v3 internal files, %s", err)
+		return fmt.Errorf("failed to find v3 internal files, %w", err)
 	}
 	ttcpclassescategorygenerator.CreateTtcpClasessAndCategories(&db.HwidDbResources{
 		DescriptorsPaths: DbPaths,

@@ -72,7 +72,7 @@ func DecodeHwid(hwid string, hwidDb *db.HwidDb) (*HWID, error) {
 
 	binary_bom, err := bitarray.BitArrayFromString535(encode_bom)
 	if err != nil {
-		return &HWID{}, fmt.Errorf("Error decoding bom:%s", err)
+		return &HWID{}, fmt.Errorf("Error decoding bom:%w", err)
 	}
 	binary_bom.RightTrim()
 	// The format of the header of the encoded BOM is based on https://source.corp.google.com/chromeos_public/src/platform/factory/py/hwid/v3/identity.py;l=25

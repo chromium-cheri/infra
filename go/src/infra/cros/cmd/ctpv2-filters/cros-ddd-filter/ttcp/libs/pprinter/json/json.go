@@ -202,7 +202,7 @@ func dispValueArray(
 func FormatStructAsJson(st any) (string, error) {
 	b, err := json.MarshalIndent(st, "", "    ")
 	if err != nil {
-		return "", fmt.Errorf("Error in marshaling results to json:%s", err)
+		return "", fmt.Errorf("Error in marshaling results to json:%w", err)
 	}
 	return string(b), nil
 }

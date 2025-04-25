@@ -75,7 +75,7 @@ func (s *SatlabRpcServiceServer) SendMessageToCCDSession(ctx context.Context, re
 	}
 
 	if err := session.Send(req.Message); err != nil {
-		return nil, fmt.Errorf("can't send a message to session. Reason: %v", err)
+		return nil, fmt.Errorf("can't send a message to session. Reason: %w", err)
 	}
 
 	return &pb.SendMessageToCCDSessionResponse{}, nil
