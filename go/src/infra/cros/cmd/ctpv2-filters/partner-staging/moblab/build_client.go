@@ -1,4 +1,4 @@
-// Copyright 2023 Google LLC
+// Copyright 2025 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -41,12 +41,12 @@ var newBuildClientHook clientHook
 
 // BuildCallOptions contains the retry settings for each method of BuildClient.
 type BuildCallOptions struct {
-	ListBuildTargets      []gax.CallOption
-	ListModels            []gax.CallOption
-	ListBuilds            []gax.CallOption
+	ListBuildTargets []gax.CallOption
+	ListModels []gax.CallOption
+	ListBuilds []gax.CallOption
 	CheckBuildStageStatus []gax.CallOption
-	StageBuild            []gax.CallOption
-	FindMostStableBuild   []gax.CallOption
+	StageBuild []gax.CallOption
+	FindMostStableBuild []gax.CallOption
 }
 
 func defaultBuildClientOptions() []option.ClientOption {
@@ -57,18 +57,24 @@ func defaultBuildClientOptions() []option.ClientOption {
 		internaloption.WithDefaultScopes(DefaultAuthScopes()...),
 		option.WithGRPCDialOption(grpc.WithDisableServiceConfig()),
 		option.WithGRPCDialOption(grpc.WithDefaultCallOptions(
-			grpc.MaxCallRecvMsgSize(math.MaxInt32))),
+		grpc.MaxCallRecvMsgSize(math.MaxInt32))),
 	}
 }
 
 func defaultBuildCallOptions() *BuildCallOptions {
 	return &BuildCallOptions{
-		ListBuildTargets:      []gax.CallOption{},
-		ListModels:            []gax.CallOption{},
-		ListBuilds:            []gax.CallOption{},
-		CheckBuildStageStatus: []gax.CallOption{},
-		StageBuild:            []gax.CallOption{},
-		FindMostStableBuild:   []gax.CallOption{},
+		ListBuildTargets: []gax.CallOption{
+		},
+		ListModels: []gax.CallOption{
+		},
+		ListBuilds: []gax.CallOption{
+		},
+		CheckBuildStageStatus: []gax.CallOption{
+		},
+		StageBuild: []gax.CallOption{
+		},
+		FindMostStableBuild: []gax.CallOption{
+		},
 	}
 }
 
@@ -121,9 +127,9 @@ func NewBuildClient(ctx context.Context, opts ...option.ClientOption) (*BuildCli
 		return nil, err
 	}
 	c := &BuildClient{
-		connPool:         connPool,
+		connPool:    connPool,
 		disableDeadlines: disableDeadlines,
-		CallOptions:      defaultBuildCallOptions(),
+		CallOptions: defaultBuildCallOptions(),
 
 		buildClient: moblabpb.NewBuildServiceClient(connPool),
 	}
@@ -343,13 +349,13 @@ func (c *BuildClient) StageBuild(ctx context.Context, req *moblabpb.StageBuildRe
 //
 // Dev channel build with label “Live”
 //
-// # Most recent stable channel build with build status Pass
+// Most recent stable channel build with build status Pass
 //
-// # Most recent beta channel build with build status Pass
+// Most recent beta channel build with build status Pass
 //
 // Most recent dev channel build with build status Pass
 func (c *BuildClient) FindMostStableBuild(ctx context.Context, req *moblabpb.FindMostStableBuildRequest, opts ...gax.CallOption) (*moblabpb.FindMostStableBuildResponse, error) {
-	md := metadata.Pairs("x-goog-request-params", fmt.Sprintf("%s=%v", "build_target", url.QueryEscape(req.GetBuildTarget())))
+	md := metadata.Pairs("x-goog-request-params", fmt.Sprintf("%s=%v&%s=%v", "build_target", url.QueryEscape(req.GetBuildTarget()), "model", url.QueryEscape(req.GetModel())))
 	ctx = insertMetadata(ctx, c.xGoogMetadata, md)
 	opts = append(c.CallOptions.FindMostStableBuild[0:len(c.CallOptions.FindMostStableBuild):len(c.CallOptions.FindMostStableBuild)], opts...)
 	var resp *moblabpb.FindMostStableBuildResponse
