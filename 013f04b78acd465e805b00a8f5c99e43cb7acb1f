@@ -34,6 +34,24 @@
       "parentUuid": "60f630f1_33161c7a",
       "revId": "013f04b78acd465e805b00a8f5c99e43cb7acb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78eb7801_4c82476f",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-25T19:27:57Z",
+      "side": 1,
+      "message": "What are your thoughts on adding an exemption to the errorlint rule for golangbuild?\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/6492388\n\nAlso, the context behind this is that we\u0027re pushing again to reform some of the error handling in the tree, see this CL https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6486500 as an example.\n\nThat change is simplifying a LUCI error library and making it more consistent with the standard library\u0027s `fmt.Errorf(\"...%w\", ...)`.\n\nMy change is not directly-related to Robbie\u0027s work, but rather inspired by it. I\u0027m just trying to reduce the amount of variety we have in error-handling code.\n\nIn a lot of our code (especially mine), using `%v` or `%s` over `%w` is not a carefully thought-out choice but an arbitrary one.\n\nFor us, `%v` or `%s`-ing an error does have the disadvantage of hiding stack traces (captured using the LUCI error library). I *think*. I need to actually confirm this but I am like 95% sure it\u0027s true.",
+      "parentUuid": "435f58a0_a7addef3",
+      "revId": "013f04b78acd465e805b00a8f5c99e43cb7acb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
