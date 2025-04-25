@@ -6,24 +6,12 @@ found in the LICENSE file.
 
 # Kron
 
-Kron is the partial rewrite of the suite scheduler cron scheduler
-before we fully re-imagine the service. This service will offer just the core
-services of SuiteScheduler and not implement pipelines such as android build,
-firmware builds, nor multi-dut builds.
+Kron is the rewrite of the SuiteScheduler cron scheduling service. It fully
+duplicates the core logic that SuiteScheduler provided and added on some extra
+layers of debuggability. Configs for this service are still stored in the
+infra/config-internal repo where SuiteScheduler originally had stored them.
 
-More information can be found at: go/suitescheduler-v15
-
-## Current State: WIP
-
-The current project is capable of fetching the configuration files, ingesting
-them into memory, and building CTP requests.
-
-As the project stands, it can fetch builds from the release pipeline but it does
-not yet have the ability to store the information long term. Once the
-architecture designed in go/sv15-storage-addendum is built, we will then be able
-to store the build images.
-
-To interact with the current project use the CLI explained in the below section.
+More information can be found at: go/kron-dd.
 
 ## Installation
 
@@ -32,7 +20,7 @@ To interact with the current project use the CLI explained in the below section.
 If you have CIPD set up you can fetch the package from there using:
 
 ```bash
-cipd install chromiumos/infra/suite_scheduler/linux-amd64 latest
+cipd install chromiumos/infra/kron/linux-amd64 latest
 ```
 
 If not you will need to set up CIPD:
@@ -49,7 +37,7 @@ cipd init -force
 echo "export PATH=\$PATH:$(pwd)" >> ~/.bashrc && source ~/.bashrc
 
 # Install the package
-cipd install chromiumos/infra/suite_scheduler/linux-amd64 latest
+cipd install chromiumos/infra/kron/linux-amd64 latest
 ```
 
 Once installed use the command by calling:
