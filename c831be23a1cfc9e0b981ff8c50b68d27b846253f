@@ -16,6 +16,40 @@
       "message": "This CL implement GetServodStatus for both labstation and satlab. Also, address a minor comment from previous CL regarding using const instead of hardcode string for starting servo in satlab. Please review. Thanks.",
       "revId": "c831be23a1cfc9e0b981ff8c50b68d27b846253f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b712722f_eb03112b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-25T20:06:13Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "c831be23a1cfc9e0b981ff8c50b68d27b846253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b1cacd_a746384f",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-25T20:06:13Z",
+      "side": 1,
+      "message": "i think in this cases first you need to check if container is up if its down then servod is not running.",
+      "revId": "c831be23a1cfc9e0b981ff8c50b68d27b846253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
