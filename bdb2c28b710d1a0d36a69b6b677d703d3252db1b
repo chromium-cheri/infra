@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22d53b8_59ce00b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-25T22:48:55Z",
+      "side": 1,
+      "message": "go.mod lgtm (though I don\u0027t understand why these go.mod changes are necessary, are you picking up some newer version of some GCP package?)",
+      "revId": "bdb2c28b710d1a0d36a69b6b677d703d3252db1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
