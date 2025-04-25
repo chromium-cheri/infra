@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735c553f_9fa796de",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-25T20:24:58Z",
+      "side": 1,
+      "message": "Use `sample_pass` here and add `Wait to be pingable (normal boot)` in dependencies for consistency?",
+      "fixSuggestions": [
+        {
+          "fixId": "b526a401_4cdd2baa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 2245,
+                "startChar": 0,
+                "endLine": 2245,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Wait to be pingable (normal boot)\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 2246,
+                "startChar": 0,
+                "endLine": 2247,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tExecName:    \"sample_pass\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 2831,
+                "startChar": 0,
+                "endLine": 2831,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Wait to be pingable (normal boot)\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 2832,
+                "startChar": 0,
+                "endLine": 2833,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tExecName:    \"sample_pass\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6f7c9c4290cf99d681287415f5e5fcc5584b8917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c00160_6d70cf58",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2832,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-04-25T20:24:58Z",
+      "side": 1,
+      "message": "Same, use `sample_pass` and add `Wait to be pingable (normal boot)` in dependencies?",
+      "fixSuggestions": [
+        {
+          "fixId": "27508c15_20f6daef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 2829,
+                "startChar": 0,
+                "endLine": 2831,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Reset GBB flags by host\",\t\t\t\t\n\t\t\t\t\"Wait to be pingable (normal boot)\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 2832,
+                "startChar": 0,
+                "endLine": 2835,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tExecName:   \"sample_pass\",\n\t\t\tRunControl: RunControl_ALWAYS_RUN,\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 3455,
+                "startChar": 0,
+                "endLine": 3456,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Wait to be pingable (normal boot)\",\t\t\t\t\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6f7c9c4290cf99d681287415f5e5fcc5584b8917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
