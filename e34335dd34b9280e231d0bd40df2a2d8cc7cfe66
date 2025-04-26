@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86aaf28_4dc6e4e2",
+        "filename": "go/src/infra/cros/recovery/internal/tls/provision_state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-26T00:03:09Z",
+      "side": 1,
+      "message": "the previous logic used `sshpool.GetContext()` which called the function https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/libs/sshpool/sshpool.go;l\u003d106\n```\nfunc (p *Pool) GetContext(ctx context.Context, host string) (*ssh.Client, error) {\n\tfor {\n\t\tselect {\n\t\tcase \u003c-ctx.Done():\n\t\t\treturn nil, fmt.Errorf(\"sshpool GetContext: timeout when trying to connect to %s\", host)\n\t\tdefault:\n\t\t\tif c, err :\u003d p.Get(host); err \u003d\u003d nil {\n\t\t\t\treturn c, err\n\t\t\t}\n\t\t\tlog.Printf(\"sshpool GetContext: retrying connection to %s\", host)\n\t\t\t// Add a slight delay to not hammer the host with SSH connections.\n\t\t\ttime.Sleep(2 * time.Second)\n\t\t}\n\t}\n}\n```\n\ni think i proposed use retry as i didn\u0027t looked to that. but i think use simple for+select is the best approach here, so the final code can be\n```\nfor {\n\tselect {\n\tcase \u003c-ctx.Done():\n\t\treturn fmt.Errorf(\"timeout when trying to connect: %s\", host)\n\tdefault:\n\t\tc, err :\u003d p.run.GetClient(ctx)\n\t\tif err !\u003d nil {\n\t\t\tlog.Printf(\"retrying connection to %s\", host)\n\t\t\t// Add a slight delay to not hammer the host.\n\t\t\ttime.Sleep(2 * time.Second)\n\t\t} else {\n\t\t       p.c \u003d c\n\t\t       return nil\n\t\t}\n\t}\n}\n```\n\nsorry for not coming to you with this solution in the first place. \n\nbtw you can use `retry.LimitCount` with big number in that case you do not need to calc time as it has internal context verification like a select to check if the context is expired.",
+      "revId": "e34335dd34b9280e231d0bd40df2a2d8cc7cfe66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
