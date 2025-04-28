@@ -10,6 +10,7 @@ linters:
     - copyloopvar
     - errorlint
     - intrange
+    - noctx
   disable:
     # There are also many unchecked errors.
     - errcheck
@@ -163,6 +164,15 @@ linters:
       # TODO(b/398333401): Reduce this exclude by cleaning up ineffective assignments.
       - linters:
         - ineffassign
+<<<<<<< PATCH SET (6954ea Add the noctx linter and forgive all outstanding problems.)
+        path: ^(appengine/(cros|poros|rotation-proxy)|chromeperf|cmd|cr_builder_health|cros|experimental|fleetconsole|qscheduler|rts|tools|unifiedfleet)/
+      # TODO(gregorynisbet): Reduce this exclude by cleaning up instances where the context should be passed.
+      - linters:
+        - noctx
+        path: ^(appengine|build|cros|cmd|chromeperf|fleetconsole|monorail|tools|tricium)
+||||||| BASE
+        path: ^(appengine/(cros|poros|rotation-proxy)|chromeperf|cmd|cr_builder_health|cros|experimental|fleetconsole|qscheduler|rts|tools|unifiedfleet)/
+=======
         path: ^(appengine/(cros|poros|rotation-proxy)|chromeperf|cmd|cr_builder_health|cros|experimental|qscheduler|rts|tools|unifiedfleet)/
       # See https://chromium-review.googlesource.com/c/infra/infra/+/6490573 and https://chromium-review.googlesource.com/c/infra/infra/+/6284947 for details.
       # golangbuild intentionally does not wrap certain errors.
@@ -170,6 +180,7 @@ linters:
       - linters:
         - errorlint
         path: ^experimental/golangbuild
+>>>>>>> BASE      (ce35ea Roll chromiumos/config from 9c706973c5e4 to ef27341ac2c0 (1 )
     paths:
       # Ignore files under third_party dir.
       - ^third_party/.*\.go$
