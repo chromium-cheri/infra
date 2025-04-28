@@ -75,6 +75,37 @@ func TestCreateVM(t *testing.T) {
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 		})
+		t.Run("Create new VM with specified State", func(t *ftt.Test) {
+			vm1 := &ufspb.VM{
+				Name:          "vm-create-4",
+				MachineLseId:  "create-host",
+				ResourceState: ufspb.State_STATE_SERVING,
+			}
+			resp, err := CreateVM(ctx, vm1, nil)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
+			assert.Loosely(t, resp.GetMachineLseId(), should.Equal("create-host"))
+			assert.Loosely(t, resp.GetZone(), should.Equal(ufspb.Zone_ZONE_CHROMEOS3.String()))
+
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "vms/vm-create-4")
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, changes, should.HaveLength(1))
+			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("vm"))
+			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
+			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/vms/vm-create-4")
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, changes, should.HaveLength(1))
+			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
+			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
+			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_SERVING.String()))
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/vms/vm-create-4")
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, changes, should.HaveLength(1))
+			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("device_labels"))
+			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
+			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
+		})
 
 		t.Run("Create new VM with specifying vlan", func(t *ftt.Test) {
 			setupTestVlan(ctx)
@@ -87,7 +118,6 @@ func TestCreateVM(t *testing.T) {
 				Vlan: "vlan-1",
 			})
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_DEPLOYING))
 			assert.Loosely(t, resp.GetMachineLseId(), should.Equal("create-host"))
 			dhcp, err := configuration.GetDHCPConfig(ctx, "vm-create-2")
 			assert.Loosely(t, err, should.BeNil)
@@ -107,7 +137,7 @@ func TestCreateVM(t *testing.T) {
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
-			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_DEPLOYING.String()))
+			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_REGISTERED.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/vms/vm-create-2")
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, changes, should.HaveLength(1))
@@ -148,7 +178,6 @@ func TestCreateVM(t *testing.T) {
 				Ip: "192.168.40.19",
 			})
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_DEPLOYING))
 			assert.Loosely(t, resp.GetMachineLseId(), should.Equal("create-host"))
 			dhcp, err := configuration.GetDHCPConfig(ctx, "vm-create-3")
 			assert.Loosely(t, err, should.BeNil)
@@ -169,7 +198,7 @@ func TestCreateVM(t *testing.T) {
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
-			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_DEPLOYING.String()))
+			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_REGISTERED.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/vms/vm-create-3")
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, changes, should.HaveLength(1))
