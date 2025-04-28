@@ -10,6 +10,7 @@ linters:
     - copyloopvar
     - errorlint
     - intrange
+    - noctx
   disable:
     # There are also many unchecked errors.
     - errcheck
@@ -156,14 +157,18 @@ linters:
         - unused
         # Ignore `_kind` field in struct for datastore.
         text: "field _kind is unused"
-      # TODO(b/398333401): Reduce this exlucde by cleaning up unused symbols.
+      # TODO(b/398333401): Reduce this exclude by cleaning up unused symbols.
       - linters:
         - unused
         path: ^(appengine/(cr-rev|cros|crosskylabadmin|dashboard|drone-queen|poros|rietveld-static|rubber-stamper|sheriff-o-matic|test-results|tree-status)|chromeperf|cmd|chromium|cr_builder_health|cros|device_manager|experimental|fleetconsole|libs|qscheduler|rts|tools|unifiedfleet|vm_leaser)/
-      # TODO(b/398333401): Reduce this exlucde by cleaning up ineffective assignments.
+      # TODO(b/398333401): Reduce this exclude by cleaning up ineffective assignments.
       - linters:
         - ineffassign
         path: ^(appengine/(cros|poros|rotation-proxy)|chromeperf|cmd|cr_builder_health|cros|experimental|fleetconsole|qscheduler|rts|tools|unifiedfleet)/
+      # TODO(gregorynisbet): Reduce this exclude by cleaning up instances where the context should be passed.
+      - linters:
+        - noctx
+        path: ^(appengine|build|cros|cmd|chromeperf|fleetconsole|monorail|tools|tricium)
     paths:
       # Ignore files under third_party dir.
       - ^third_party/.*\.go$
