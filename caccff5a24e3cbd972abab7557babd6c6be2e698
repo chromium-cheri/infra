@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f18c76_bbdb42fa",
+        "filename": "go/src/infra/cros/recovery/internal/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-28T03:29:10Z",
+      "side": 1,
+      "message": "i will keep it for now and ask clank to set os-restriction. from my side no need to rush. resolving for now. filed to resolve it and the we can be sure and remove old type.",
+      "parentUuid": "ac63dc25_5b941805",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 10
+      },
+      "revId": "caccff5a24e3cbd972abab7557babd6c6be2e698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8af7ca1b_49164158",
