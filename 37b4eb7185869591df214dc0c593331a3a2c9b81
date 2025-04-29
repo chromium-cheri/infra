@@ -16,6 +16,52 @@
       "message": "This CL do following.\n\n1. Modify \"go.chromium.org/infra/cros/servo/xmlrpc\" to expose xmlrpc.MethodResponse so that BOLS can create a value based on the response.\n\n2. Add xmlrpc common service to BOLS for both labstation and satlab to use.\n\n3. Implement GetServod API for both labstation and satlab.\n\nPlease review.\n\nThanks.",
       "revId": "37b4eb7185869591df214dc0c593331a3a2c9b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da4b451_d5b6cd40",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-29T22:34:28Z",
+      "side": 1,
+      "message": "nits: i would drop it as it can take a lot of time to check it for each servod call.",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 2
+      },
+      "revId": "37b4eb7185869591df214dc0c593331a3a2c9b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1c4fdc9_f5a9f7f3",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-29T22:34:28Z",
+      "side": 1,
+      "message": "that should a container name as you need connect to the running service.",
+      "range": {
+        "startLine": 129,
+        "startChar": 37,
+        "endLine": 129,
+        "endChar": 46
+      },
+      "revId": "37b4eb7185869591df214dc0c593331a3a2c9b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
