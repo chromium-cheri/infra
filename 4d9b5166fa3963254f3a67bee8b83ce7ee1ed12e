@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "698722af_cc31e1a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-04-29T00:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec4f24bc_eba03fd2",
+      "revId": "4d9b5166fa3963254f3a67bee8b83ce7ee1ed12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9cbfebc_53ed5641",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "Ok, I changed the implementation to use a retry. @otabek@google.com ptal",
       "parentUuid": "50a064dd_ffa983c6",
+      "revId": "4d9b5166fa3963254f3a67bee8b83ce7ee1ed12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13583c53_65dd886a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-04-29T00:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bce90c3_fdb2f80c",
       "revId": "4d9b5166fa3963254f3a67bee8b83ce7ee1ed12e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
