@@ -39,6 +39,30 @@
       },
       "revId": "fe283ab99f4dc7d186b384a46b66af7e51586ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "428dedcc_45d99f6f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/vm/update_vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002368
+      },
+      "writtenOn": "2025-04-29T00:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2753db5_c7c0f85d",
+      "range": {
+        "startLine": 66,
+        "startChar": 36,
+        "endLine": 66,
+        "endChar": 37
+      },
+      "revId": "fe283ab99f4dc7d186b384a46b66af7e51586ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
