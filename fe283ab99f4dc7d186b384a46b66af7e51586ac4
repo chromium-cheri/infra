@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc2f0bd1_de68daab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-29T00:39:49Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "fe283ab99f4dc7d186b384a46b66af7e51586ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2753db5_c7c0f85d",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/vm/update_vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-04-29T00:39:49Z",
+      "side": 1,
+      "message": "maybe by default set -1 as another it become required params for the tool.",
+      "range": {
+        "startLine": 66,
+        "startChar": 36,
+        "endLine": 66,
+        "endChar": 37
+      },
+      "revId": "fe283ab99f4dc7d186b384a46b66af7e51586ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
