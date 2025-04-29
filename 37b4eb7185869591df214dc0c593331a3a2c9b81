@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdbb97c2_f122bddb",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-29T22:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4da4b451_d5b6cd40",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 2
+      },
+      "revId": "37b4eb7185869591df214dc0c593331a3a2c9b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1c4fdc9_f5a9f7f3",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-29T22:34:28Z",
       "side": 1,
       "message": "that should a container name as you need connect to the running service.",
+      "range": {
+        "startLine": 129,
+        "startChar": 37,
+        "endLine": 129,
+        "endChar": 46
+      },
+      "revId": "37b4eb7185869591df214dc0c593331a3a2c9b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f5707c2_0f2a4a12",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-29T22:44:14Z",
+      "side": 1,
+      "message": "oh, it is a bug. Thank you for catching it.",
+      "parentUuid": "f1c4fdc9_f5a9f7f3",
       "range": {
         "startLine": 129,
         "startChar": 37,
