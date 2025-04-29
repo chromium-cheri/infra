@@ -99,6 +99,11 @@ const (
 	// Data Sizes
 	KB = 1024
 	MB = KB * KB
+
+	// MaxPublishMsgSize the maximum size of the publish request
+	// message that the publish gRPC can receive is 4000MB.
+	// TODO: Remove once streaming is implemented.
+	MaxPublishMsgSize = 1024 * 1024 * 4000
 )
 
 // AL related constants
