@@ -384,6 +384,7 @@ func (aps *AntsPublishService) testProperties(result *api.TestCaseResult) ([]*at
 
 	props := []*atp.Property{
 		{Name: luciInvPropName, Value: aps.metadata.GetLuciInvocationId()},
+		{Name: "account_id", Value: aps.metadata.GetAccountId()},
 	}
 
 	for k, v := range dutInfo.GetTags() {
