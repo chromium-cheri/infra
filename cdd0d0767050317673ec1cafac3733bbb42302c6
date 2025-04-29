@@ -34,6 +34,52 @@
       "parentUuid": "eee4138e_fbca5bf3",
       "revId": "cdd0d0767050317673ec1cafac3733bbb42302c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbafb3ae_95d7f562",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T23:35:00Z",
+      "side": 1,
+      "message": "Fixed in https://chromium-review.googlesource.com/c/infra/infra/+/6499846, can remove this note and \"toolchain\" directive once it lands.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "cdd0d0767050317673ec1cafac3733bbb42302c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14093015_c082403d",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T23:35:00Z",
+      "side": 1,
+      "message": "go1.24.2",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "cdd0d0767050317673ec1cafac3733bbb42302c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
