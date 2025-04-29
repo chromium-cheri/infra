@@ -16,6 +16,24 @@
       "message": "yoda errors",
       "revId": "bcd355e9ddb3a3b6232ef74151316afaf9b24e41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "864f12b3_1e60bf88",
+        "filename": "go/src/infra/appengine/chrome-test-health/datastorage/datastore_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-04-29T19:17:57Z",
+      "side": 1,
+      "message": "I guess it\u0027s weird when the wrapped error isn\u0027t textually last, but that doesn\u0027t strike me as a big deal.\n\nIf we care we can write a lint rule for it.",
+      "parentUuid": "53042ca5_bb7fa26e",
+      "revId": "bcd355e9ddb3a3b6232ef74151316afaf9b24e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
