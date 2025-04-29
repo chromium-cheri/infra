@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6228aacd_fc2d0e32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T23:39:48Z",
+      "side": 1,
+      "message": "I don\u0027t know the ETA. It usually takes months for GAE to pick up a new Go release.",
+      "parentUuid": "0fcfcb52_471fa795",
+      "revId": "cdd0d0767050317673ec1cafac3733bbb42302c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbafb3ae_95d7f562",
