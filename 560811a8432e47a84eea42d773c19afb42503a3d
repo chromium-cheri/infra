@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2803a1c_9b7c913f",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/constants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-29T20:03:11Z",
+      "side": 1,
+      "message": "nit. use the MB constant above",
+      "fixSuggestions": [
+        {
+          "fixId": "c95ac0a7_9fbacce5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/constants.go",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "\tMaxPublishMsgSize \u003d MB * 4000\n"
+            }
+          ]
+        }
+      ],
+      "revId": "560811a8432e47a84eea42d773c19afb42503a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
