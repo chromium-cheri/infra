@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c1b99a_9b37d579",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-04-29T21:32:52Z",
+      "side": 1,
+      "message": "This CL do following.\n\n1. Modify \"go.chromium.org/infra/cros/servo/xmlrpc\" to expose xmlrpc.MethodResponse so that BOLS can create a value based on the response.\n\n2. Add xmlrpc common service to BOLS for both labstation and satlab to use.\n\n3. Implement GetServod API for both labstation and satlab.\n\nPlease review.\n\nThanks.",
+      "revId": "37b4eb7185869591df214dc0c593331a3a2c9b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
