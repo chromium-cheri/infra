@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7caaf981_b4248cd6",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-04-29T23:40:19Z",
+      "side": 1,
+      "message": "Maybe add your CL description in here, so anyone reading the code knows why you\u0027re doing this.",
+      "fixSuggestions": [
+        {
+          "fixId": "824c4842_b7eab0d8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/bootstrap.py",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": "  # Fallback to `go` version if `toolchain` is not specified. This is for\n  # compatibility with older go.mod files that don\u0027t have `toolchain` directive.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f1b6cd3671dd274af56503fd01c076c5b50b7c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
