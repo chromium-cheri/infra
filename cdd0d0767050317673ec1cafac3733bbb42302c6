@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee4138e_fbca5bf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-29T20:45:38Z",
+      "side": 1,
+      "message": "I assume this is for some new hash/maphash API that appeared in go1.24?\n\nWe are still stuck on go1.23 in large part of the codebase (due to Appengine not supporting go1.24 yet). That\u0027s why we were delaying updating, unless really necessary.",
+      "revId": "cdd0d0767050317673ec1cafac3733bbb42302c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
