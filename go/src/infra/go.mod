@@ -5,9 +5,11 @@ module go.chromium.org/infra
 // See https://github.com/golangci/golangci-lint/issues/5225 for details on how
 // golangci-lint version support works.
 // For an example update CL, see https://crrev.com/c/6038926
-go 1.23.0
+go 1.24.0
 
-toolchain go1.23.8
+// Note: when go and toolchain versions precisely match, go mod tidy removes
+// the toolchain line, which causes infra/go/env.py to fail.
+toolchain go1.24.1
 
 require (
 	cloud.google.com/go v0.118.0
