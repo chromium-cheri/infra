@@ -10,6 +10,7 @@ from __future__ import print_function
 import argparse
 import collections
 import contextlib
+import glob
 import json
 import logging
 import os
@@ -26,9 +27,6 @@ LOGGER = logging.getLogger(__name__)
 
 # If this env var is set to '1', bootstrap.py will not "go install ..." tools.
 INFRA_GO_SKIP_TOOLS_INSTALL = 'INFRA_GO_SKIP_TOOLS_INSTALL'
-
-# This env var defines what version variant of the toolset to install.
-INFRA_GO_VERSION_VARIANT = 'INFRA_GO_VERSION_VARIANT'
 
 # /path/to/infra
 INFRA_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -49,21 +47,6 @@ GIT_EXE = 'git.bat' if sys.platform == 'win32' else 'git'
 # A file with info about tools installed into GOBIN.
 TOOLS_SPEC_FILE = '.tools_spec.json'
 
-# Version of Go CIPD package (infra/3pp/tools/go/${platform}) to install per
-# value of INFRA_GO_VERSION_VARIANT env var.
-#
-# Some builders use "legacy" and "bleeding_edge" variants. This mechanism is
-# sometimes used to test new toolsets. Most of the time all variants are set
-# to the same version.
-#
-# A value of `go.mod` means to read the version from `toolchain` directive in
-# the main module's go.mod file.
-TOOLSET_VERSIONS = {
-    'default': 'go.mod',
-    'legacy': 'go.mod',
-    'bleeding_edge': 'go.mod',
-}
-
 # Layout is the layout of the bootstrap installation.
 Layout = collections.namedtuple(
     'Layout',
@@ -74,8 +57,12 @@ Layout = collections.namedtuple(
         # The workspace path.
         'workspace',
 
-        # Path to the main module's go.mod file.
+        # Deprecated: Path to the main module's go.mod file. If set, "go_mods"
+        # will be ignored.
         'go_mod',
+
+        # Paths to all valid go.mod files in the workspace.
+        'go_mods',
 
         # The list of paths to tools.go files which are parsed to figure out
         # what binaries to "go install ..." into the GOBIN.
@@ -92,15 +79,20 @@ _EMPTY_LAYOUT = Layout(
     toolset_root=None,
     workspace=None,
     go_mod=None,
+    go_mods=None,
     go_tools_specs=None,
     cleanup_dirs=None)
 
 
 # Infra standard layout.
-LAYOUT = Layout(
+LAYOUT = _EMPTY_LAYOUT._replace(
     toolset_root=os.path.join(WORKSPACE, 'golang'),
     workspace=WORKSPACE,
-    go_mod=os.path.join(WORKSPACE, 'src', 'infra', 'go.mod'),
+    go_mods=[
+        os.path.join(WORKSPACE, 'src', 'infra', 'go.mod'),
+        os.path.join(WORKSPACE, 'src', 'infra', 'build', 'go.mod'),
+        os.path.join(WORKSPACE, 'src', 'go.chromium.org', 'luci', 'go.mod'),
+    ],
     # Note: order is important, a tool is installed only the first time it is
     # mentioned, using go.mod matching the corresponding tools.go for
     # dependencies.
@@ -121,7 +113,6 @@ LAYOUT = Layout(
         os.path.join(WORKSPACE, '.vendor'),
     ],
 )
-
 
 # Describes a modification of os.environ, see get_go_environ_diff(...).
 EnvironDiff = collections.namedtuple('EnvironDiff', [
@@ -190,8 +181,34 @@ def remove_directory(p):
   shutil.rmtree(p, onerror=onerror)
 
 
+def find_go_mod(layout):
+  """Returns the path to the go.mod file belonging to our layout that is
+  closest to the current working directory."""
+  if layout.go_mod:
+    return layout.go_mod
+
+  cur = os.getcwd()
+  while True:
+    p = os.path.join(cur, 'go.mod')
+    if os.path.exists(p) and p in layout.go_mods:
+      return os.path.join(cur, 'go.mod')
+
+    # Don't look outside our current Git repository.
+    if os.path.exists(os.path.join(cur, '.git')):
+      break
+
+    parent = os.path.dirname(cur)
+    if parent == cur:
+      break
+    cur = parent
+
+  # If we couldn't find any matching go.mod, fallback to the first one of our
+  # layout to stay compatible with the previous behavior of bootstrap.py.
+  return layout.go_mods[0]
+
+
 def read_toolchain(p):
-  """Reads the toolchain version from go.mod."""
+  """Reads the toolchain version from a go.mod file."""
   go_ver = None
   toolchain_ver = None
   with open(p, 'r') as f:
@@ -211,33 +228,51 @@ def read_toolchain(p):
   return toolchain_ver or go_ver
 
 
-def install_toolset(toolset_root, version):
-  """Downloads and installs Go toolset from CIPD.
-
-  GOROOT would be <toolset_root>/go/.
-  """
-  cmd = subprocess.Popen([
-      'cipd.bat' if sys.platform == 'win32' else 'cipd',
-      'ensure',
-      '-ensure-file',
-      '-',
-      '-root',
-      toolset_root,
-  ],
-                         stdin=subprocess.PIPE,
-                         universal_newlines=True)
-  cmd.communicate('$ParanoidMode CheckIntegrity\n'
-                  '@Subdir go\n'
-                  'infra/3pp/tools/go/${platform} version:3@%s\n' % version)
-  if cmd.returncode:
-    raise Failure('CIPD call failed, exit code %d' % cmd.returncode)
-  LOGGER.info('Validating...')
-  check_hello_world(toolset_root)
+def required_go_version(layout):
+  """Returns the Go version that should be used based on the current working
+  directory and the go.mod files that are specified in the given layout."""
+  go_mod = find_go_mod(layout)
+  toolset_version = read_toolchain(go_mod)
+  return toolset_version
 
 
-def cleanup_toolset(toolset_root):
-  """Deletes files installed by install_toolset(...)."""
-  remove_directory(os.path.join(toolset_root, 'go'))
+def all_go_versions(layout):
+  """Returns all Go versions that are used by the workspace, as defined by the
+  go.mod files specified in the given layout."""
+  versions = set()
+  for go_mod in layout.go_mods:
+    versions.add(read_toolchain(go_mod))
+  return sorted_versions(versions)
+
+
+def sorted_versions(versions):
+  """Returns a sorted list of version numbers."""
+
+  def maybe_int(s):
+    try:
+      return (0, int(s))
+    except ValueError:
+      return (1, s)
+
+  return sorted(
+      versions,
+      key=lambda v: [
+          maybe_int(x)
+          for x in re.split(r'(\d+|\D+)', v)
+          if x and x not in ['.', '-']
+      ])
+
+
+def installed_versions(toolset_root):
+  """Returns the list of installed Go versions in toolset_root."""
+  versions = []
+  for dir in glob.glob(os.path.join(toolset_root, 'go*')):
+    if os.path.basename(dir) == "gocache":
+      continue
+    if not os.path.isdir(dir):
+      continue
+    versions += [os.path.basename(dir)[2:]]
+  return sorted_versions(versions)
 
 
 @contextlib.contextmanager
@@ -250,7 +285,7 @@ def temp_dir(path):
     remove_directory(tmp)
 
 
-def check_hello_world(toolset_root):
+def check_hello_world(toolset_root, version):
   """Compiles and runs 'hello world' program to verify that toolset works."""
   with temp_dir(toolset_root) as tmp:
     path = os.path.join(tmp, 'hello.go')
@@ -259,12 +294,12 @@ def check_hello_world(toolset_root):
         import "fmt"
         func main() { fmt.Println("hello, world") }
     """)
-    out = call_bare_go(toolset_root, tmp, ['run', path])
+    out = call_bare_go(toolset_root, version, tmp, ['run', path])
     if out != 'hello, world':
       raise Failure('Unexpected output from the sample program:\n%s' % out)
 
 
-def call_bare_go(toolset_root, workspace, args):
+def call_bare_go(toolset_root, version, workspace, args):
   """Calls 'go <args>' in the given workspace scrubbing all other Go env vars.
 
   Args:
@@ -278,10 +313,10 @@ def call_bare_go(toolset_root, workspace, args):
   Raises:
     Failure if the call failed. All details are logged in this case.
   """
-  cmd = [get_go_exe(toolset_root)] + args
-  env = get_go_environ(_EMPTY_LAYOUT._replace(
-      toolset_root=toolset_root,
-      workspace=workspace))
+  cmd = [get_go_exe(toolset_root, version)] + args
+  env = get_go_environ(
+      _EMPTY_LAYOUT._replace(toolset_root=toolset_root, workspace=workspace),
+      version)
   proc = subprocess.Popen(
       cmd,
       env=env,
@@ -311,26 +346,48 @@ def write_infra_version(root):
   write_file([root, 'INFRA_VERSION'], str(INFRA_VERSION))
 
 
-def ensure_toolset_installed(toolset_root, version):
+def ensure_toolset_installed(toolset_root, version, valid_versions):
   """Installs or updates Go toolset if necessary.
 
   Returns True if new toolset was installed.
   """
-  installed = read_file([toolset_root, 'INSTALLED_TOOLSET'])
+  # Remove Go toolset and marker file created by previous versions of this
+  # script, if they still exist.
+  remove_directory(os.path.join(toolset_root, 'go'))
+  remove_file([toolset_root, 'INSTALLED_TOOLSET'])
+
+  installed = installed_versions(toolset_root)
   if infra_version_outdated(toolset_root):
     LOGGER.info('Infra version is out of date.')
-  elif installed == version:
+  elif version in installed:
     LOGGER.debug('Go toolset is up-to-date: %s', installed)
     return False
 
-  LOGGER.info('Installing Go toolset.')
-  LOGGER.info('  Old toolset is %s', installed)
-  LOGGER.info('  New toolset is %s', version)
-  remove_file([toolset_root, 'INSTALLED_TOOLSET'])
-  cleanup_toolset(toolset_root)
-  install_toolset(toolset_root, version)
-  LOGGER.info('Go toolset installed: %s', version)
-  write_file([toolset_root, 'INSTALLED_TOOLSET'], version)
+  LOGGER.info(f'Installing Go {version}.')
+
+  ensure_file = '$ParanoidMode CheckIntegrity\n'
+  for v in installed + [version]:
+    ensure_file += f'@Subdir go{v}\n'
+    ensure_file += f'infra/3pp/tools/go/${{platform}} version:3@{v}\n'
+
+  try:
+    subprocess.run([
+        'cipd.bat' if sys.platform == 'win32' else 'cipd',
+        'ensure',
+        '-ensure-file',
+        '-',
+        '-root',
+        toolset_root,
+    ],
+                   input=ensure_file,
+                   check=True,
+                   text=True)
+  except subprocess.CalledProcessError as e:
+    raise Failure(f'CIPD call failed, exit code {e.returncode}')
+
+  LOGGER.info('Validating...')
+  check_hello_world(toolset_root, version)
+  LOGGER.info('Go toolsets available: %s', installed_versions(toolset_root))
   write_infra_version(toolset_root)
   return True
 
@@ -341,7 +398,7 @@ def get_git_repository_head(path):
   return head.strip()
 
 
-def install_go_tools(layout, force):
+def install_go_tools(layout, version, force):
   """Calls "go install ..." for each tool mentioned in tools.go.
 
   Always succeeds, even if some installation fails. This happens quite often
@@ -383,11 +440,11 @@ def install_go_tools(layout, force):
       continue
     LOGGER.info('Installing tools from %s', entry['spec'])
     code = subprocess.call(
-        [get_go_exe(layout.toolset_root), 'install'] + entry['tools'],
+        [get_go_exe(layout.toolset_root, version), 'install'] + entry['tools'],
         stdout=sys.stderr,
         stderr=sys.stderr,
         cwd=os.path.join(layout.workspace, os.path.dirname(entry['spec'])),
-        env=get_go_environ(layout))
+        env=get_go_environ(layout, version))
     if code:
       LOGGER.warning(
           'Failed to install Go tools, your gclient checkout is likely in '
@@ -398,7 +455,7 @@ def install_go_tools(layout, force):
     write_json(tools_spec_path, spec)
 
 
-def get_go_environ_diff(layout):
+def get_go_environ_diff(layout, version):
   """Returns what modifications must be applied to the environ to enable Go.
 
   Pure function of 'layout', doesn't depend on current os.environ or state on
@@ -412,7 +469,7 @@ def get_go_environ_diff(layout):
   """
   # Need to make sure we pick up our `go` and tools before the system ones.
   path_prefixes = [
-      os.path.join(layout.toolset_root, 'go', 'bin'),
+      os.path.join(layout.toolset_root, 'go' + version, 'bin'),
       os.path.join(INFRA_ROOT, 'cipd'),
       os.path.join(INFRA_ROOT, 'cipd', 'bin'),
       os.path.join(INFRA_ROOT, 'luci', 'appengine', 'components', 'tools'),
@@ -423,7 +480,7 @@ def get_go_environ_diff(layout):
   path_suffixes = [os.path.join(layout.workspace, 'bin')]
 
   env = {
-      'GOROOT': os.path.join(layout.toolset_root, 'go'),
+      'GOROOT': os.path.join(layout.toolset_root, 'go' + version),
       'GOBIN': os.path.join(layout.workspace, 'bin'),
 
       # Run in modules mode.
@@ -462,7 +519,7 @@ def get_go_environ_diff(layout):
   )
 
 
-def get_go_environ(layout):
+def get_go_environ(layout, version):
   """Returns a copy of os.environ with mutated GO* environment variables.
 
   This function primarily targets environ on workstations. It assumes
@@ -472,7 +529,7 @@ def get_go_environ(layout):
   Args:
     layout: The Layout to derive the environment from.
   """
-  diff = get_go_environ_diff(layout)
+  diff = get_go_environ_diff(layout, version)
 
   env = os.environ.copy()
   for k, v in diff.env.items():
@@ -521,9 +578,9 @@ def get_go_environ(layout):
   return env
 
 
-def get_go_exe(toolset_root):
+def get_go_exe(toolset_root, version):
   """Returns path to go executable."""
-  return os.path.join(toolset_root, 'go', 'bin', 'go' + EXE_SFX)
+  return os.path.join(toolset_root, 'go' + version, 'bin', 'go' + EXE_SFX)
 
 
 def bootstrap(layout, logging_level, args=None):
@@ -554,13 +611,9 @@ def bootstrap(layout, logging_level, args=None):
         help='Where to write JSON with necessary environ adjustments')
     json_output = parser.parse_args(args=args).json_output
 
-  # Figure out what Go version to install based on INFRA_GO_VERSION_VARIANT.
-  variant = os.environ.get(INFRA_GO_VERSION_VARIANT) or 'default'
-  toolset_version = TOOLSET_VERSIONS.get(variant)
-  if not toolset_version:
-    raise Failure('Unrecognized INFRA_GO_VERSION_VARIANT %r' % variant)
-  if toolset_version == 'go.mod':
-    toolset_version = read_toolchain(layout.go_mod)
+  # Figure out what Go version to install.
+  version = required_go_version(layout)
+  valid_versions = all_go_versions(layout)
 
   # We may need to build Go binaries during bootstrap, so make sure
   # cross-compilation mode is disabled . Restore it back once done.
@@ -569,10 +622,10 @@ def bootstrap(layout, logging_level, args=None):
     prev_environ[k] = os.environ.pop(k, None)
 
   try:
-    toolset_updated = ensure_toolset_installed(
-        layout.toolset_root, toolset_version)
+    toolset_updated = ensure_toolset_installed(layout.toolset_root, version,
+                                               valid_versions)
     if os.environ.get(INFRA_GO_SKIP_TOOLS_INSTALL) != '1':
-      install_go_tools(layout, toolset_updated)
+      install_go_tools(layout, version, toolset_updated)
   finally:
     # Restore os.environ back. Have to do it key-by-key to actually modify the
     # process environment (replacing os.environ object as a whole does nothing).
@@ -587,8 +640,8 @@ def bootstrap(layout, logging_level, args=None):
       LOGGER.info('Cleaning up no longer necessary directory: %s', p)
       remove_directory(p)
 
-  output = get_go_environ_diff(layout)._asdict()
-  output['go_version'] = toolset_version
+  output = get_go_environ_diff(layout, version)._asdict()
+  output['go_version'] = version
 
   json_blob = json.dumps(
       output,
@@ -609,7 +662,8 @@ def prepare_go_environ():
   Installs or updates the toolset if necessary.
   """
   bootstrap(LAYOUT, logging.INFO)
-  return get_go_environ(LAYOUT)
+  version = required_go_version(LAYOUT)
+  return get_go_environ(LAYOUT, version)
 
 
 def find_executable(name, workspaces):
@@ -617,13 +671,18 @@ def find_executable(name, workspaces):
   basename = name
   if EXE_SFX and basename.endswith(EXE_SFX):
     basename = basename[:-len(EXE_SFX)]
-  roots = [os.path.join(LAYOUT.toolset_root, 'go', 'bin')]
+
+  version = required_go_version(LAYOUT)
+  roots = [os.path.join(LAYOUT.toolset_root, 'go' + version, 'bin')]
+
   for path in workspaces:
     roots.append(os.path.join(path, 'bin'))
+
   for root in roots:
     full_path = os.path.join(root, basename + EXE_SFX)
     if os.path.exists(full_path):
       return full_path
+
   return name
 
 

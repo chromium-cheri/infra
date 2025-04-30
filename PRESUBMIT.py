@@ -8,6 +8,7 @@ See http://dev.chromium.org/developers/how-tos/depottools/presubmit-scripts for
 details on the presubmit API built into gcl.
 """
 
+import collections
 import os
 
 DISABLED_PYLINT_WARNINGS = [
@@ -73,9 +74,11 @@ DISABLED_PROJECTS = [
     'go/src/infra/tools/vpython/utils',
 ]
 
-# List of third_party direcories.
+# List of third_party directories.
 THIRD_PARTY_DIRS = [
     r'appengine/third_party/.*',
+    r'go/src/infra/build/third_party/.*',
+    r'go/src/infra/third_party/.*',
     r'go/src/vendor/.*',
 ]
 
@@ -128,33 +131,38 @@ def GoCheckers(input_api, output_api):
                           key=lambda source: source.AbsoluteLocalPath())
   if not affected_files:
     return []
-  stdin = '\n'.join([f.AbsoluteLocalPath() for f in affected_files]).encode()
+
+  # In case of multiple files in the same directory, use dict to dedupe.
+  dirs = collections.defaultdict(list)
+  for f in affected_files:
+    dirs[os.path.dirname(f.AbsoluteLocalPath())].append(f)
 
   tool_names = ['gofmt', 'govet']
   ret = []
-  for tool_name in tool_names:
-    cmd = [
-        input_api.python3_executable,
-        input_api.os_path.join(input_api.change.RepositoryRoot(), 'go',
-                               'check.py'),
-        tool_name,
-    ]
-    if input_api.verbose:
-      cmd.append("--verbose")
-    ret.append(
-      CommandInGoEnv(
-          input_api, output_api,
-          name='Check %s (%d files)' % (tool_name, len(affected_files)),
-          cmd=cmd,
-          kwargs={'stdin': stdin}),
-    )
+  for absolute, files in sorted(dirs.items()):
+    pretty = os.path.dirname(files[0].LocalPath())
+    for tool_name in tool_names:
+      cmd = [
+          input_api.python3_executable,
+          input_api.os_path.join(input_api.change.RepositoryRoot(), 'go',
+                                 'check.py'),
+          tool_name,
+      ]
+      if input_api.verbose:
+        cmd.append("--verbose")
+      stdin = '\n'.join([f.AbsoluteLocalPath() for f in files]).encode()
+      ret.append(
+          CommandInGoEnv(
+              input_api,
+              output_api,
+              name='Check %s on %s (%d files)' %
+              (tool_name, pretty, len(files)),
+              cmd=cmd,
+              kwargs={
+                  'stdin': stdin,
+                  'cwd': absolute
+              }),)
 
-  # In case of multiple files in the same directory, use dict to dedupe.
-  dirs = {
-      os.path.dirname(f.AbsoluteLocalPath()): os.path.dirname(f.LocalPath())
-      for f in affected_files
-  }
-  for absolute, pretty in sorted(dirs.items()):
     ret.append(
         CommandInGoEnv(
             input_api,
