@@ -51,6 +51,7 @@ def mk_checker(*tool_name):
     retcode = 0
 
     for dpath in group_by_dir(filestream):
+      print("Running command {} in {}".format(tool_cmd + ['.'], dpath))
       proc = subprocess.Popen(
           tool_cmd + ['.'],
           cwd=dpath,
