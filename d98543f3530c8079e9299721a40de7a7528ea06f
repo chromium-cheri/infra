@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a42965_4ed67d8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T20:20:53Z",
+      "side": 1,
+      "message": "new led job: https://ci.chromium.org/b/8716133474496854097",
+      "parentUuid": "84b13dee_bcb525c3",
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67cd29f8_e36a70ec",
@@ -131,6 +149,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a500dfb_bc3a608f",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T20:20:53Z",
+      "side": 1,
+      "message": "Added log",
+      "parentUuid": "934e8297_a22899e6",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e76994e7_3a95bb77",
@@ -144,6 +186,30 @@
       "writtenOn": "2025-04-30T18:33:26Z",
       "side": 1,
       "message": "I added it on another comment but lets bring back helper status and also bring back the FLEET and INFRA tags. this helps quickly recognize where the fault is happening.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cabcd99_f9db0b7a",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T20:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e76994e7_3a95bb77",
       "range": {
         "startLine": 41,
         "startChar": 1,
@@ -400,6 +466,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53913fb9_253dc113",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T20:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaf00540_8a0e37ad",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 8
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6600adb0_a6692879",
@@ -437,6 +527,30 @@
           ]
         }
       ],
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adcd995d_556d3e80",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T20:20:53Z",
+      "side": 1,
+      "message": "Done (also pasted from old impl)",
+      "parentUuid": "6600adb0_a6692879",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 28
+      },
       "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -617,6 +731,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3225de3c_6f128c0e",
+        "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/cli/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T20:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "066d03a8_a5a95c25",
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7e283ce_cb3c8dd7",
@@ -678,6 +810,30 @@
       "side": 1,
       "message": "oh funny ok. I don\u0027t know android commands so lunch just seemed weird. @kimjae@chromium.org do you have any more knowledge on if this was meant to be launch or lunch? I\u0027m not hugely concerned here but might as well make sure we are using the correct terms if we are already having the discussion.",
       "parentUuid": "e0ed73c9_c4b32ed5",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3cf2ed5_c1018dde",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T20:20:53Z",
+      "side": 1,
+      "message": "Context on \"lunch\" for your information -- When you\u0027re developing or building Android, the first thing you do is declare which target you\u0027re going to build by running the command `lunch ${YOUR_TARGET}`: for example, `lunch brya-trunk_staging-userdebug`. Sometimes people will say \"[lunch target](http://go/glossary?q\u003dlunch+target)\" to specify that they mean the fully-qualified string, as distinct from the device name `brya`. It\u0027s analogous to ChromeOS specifying `brya-kernelnext` as the build target, distinct from `brya` the board.\n\nI think the reason it\u0027s called \"lunch\" is that our Android releases are considered [desserts](http://go/glossary?q\u003ddessert) due to the release codenames, and you need to have lunch before you can have dessert.\n\nNotably the lunch target is also the build target on Busytown, which is why it makes sense here. \"Build target\" is more generic, but since we\u0027re already using \"target build\" in this package to refer to the build ID, the name similarity is more confusing than helpful.",
+      "parentUuid": "08536f23_3f3ffe27",
       "range": {
         "startLine": 27,
         "startChar": 4,

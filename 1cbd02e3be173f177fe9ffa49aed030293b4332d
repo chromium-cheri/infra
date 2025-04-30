@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5bd7259_fd4225a6",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T20:20:53Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "38d67219_e37e5afd",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "1cbd02e3be173f177fe9ffa49aed030293b4332d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d77f5373_6f8cbfe7",
@@ -109,6 +133,30 @@
       "side": 0,
       "message": "Main discussion is in other thread. Agreed that the message here is more vague, but this is consistent with how all other provision commands set their ErrorMessage -- more details are always available in the error log.",
       "parentUuid": "d77f5373_6f8cbfe7",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 22
+      },
+      "revId": "1cbd02e3be173f177fe9ffa49aed030293b4332d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f2cb67b_6bb14f65",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T20:20:53Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "8b5e568a_b8d3c3b6",
       "range": {
         "startLine": 119,
         "startChar": 8,
