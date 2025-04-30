@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b16c7fc2_f726ec0e",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T19:29:57Z",
+      "side": 1,
+      "message": "As for the location change, I don\u0027t think the name is used anywhere, based on a grep for `[^-]image-` in the rest of `infra/cros/cmd/provision`. My rationale for changing it was that we\u0027re not necessarily downloading images: for example, for kernel prebuilts we\u0027ll sometimes download ramdisk fragments. _Theoretically_ we could pass in a tempdir template arg, but if it\u0027s not actually necessary let\u0027s avoid adding more args than we need. WDYT?",
+      "parentUuid": "4fa75926_7e63ba3d",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e76994e7_3a95bb77",
         "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/client.go",
         "patchSetId": 4
