@@ -1,0 +1,393 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b53c255_2d352ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T18:33:26Z",
+      "side": 1,
+      "message": "can you paste the LED jobs here showing this being used. Firmware is likely the main one touching this since foil-provision currently uses the crossover logic.",
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67cd29f8_e36a70ec",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T18:33:26Z",
+      "side": 1,
+      "message": "lets log where this is being stored.\n\nAlso i\u0027m cautious about the location change admittedly since other code may rely on the image-* schema.",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76994e7_3a95bb77",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T18:33:26Z",
+      "side": 1,
+      "message": "I added it on another comment but lets bring back helper status and also bring back the FLEET and INFRA tags. this helps quickly recognize where the fault is happening.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b4a8c0_bba3fd5c",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T18:33:26Z",
+      "side": 1,
+      "message": "just use fmt.Errorf",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e3a47fca_f4e9e2e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", fmt.Errorf(\"IpEndpoint missing address\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", fmt.Errorf(\"IpEndpoint missing port\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66405b7a_2a694ffb",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T18:33:26Z",
+      "side": 1,
+      "message": "super nit. use labapi so that there\u0027s no underscore in the module name.",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "90671da9_7142eba2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": "\tlabapi \"go.chromium.org/chromiumos/config/go/test/lab/api\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "func IPEndpointToHostPort(i *labapi.IpEndpoint) (string, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6600adb0_a6692879",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T18:33:26Z",
+      "side": 1,
+      "message": "nit. compare to default empty string",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f1650336_f2c7e8c1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "\tif i.GetAddress() \u003d\u003d \"\" {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701797bf_28399a9b",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T18:33:26Z",
+      "side": 1,
+      "message": "use proper \"verbs\" in string formatting",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "34ebeed0_e8475b76",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\treturn fmt.Sprintf(\"%s:%d\", i.GetAddress(), i.GetPort()), nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c62f80_539ca88c",
+        "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/cli/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T18:33:26Z",
+      "side": 1,
+      "message": "use labapi",
+      "fixSuggestions": [
+        {
+          "fixId": "0f9c3997_678ee5a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/provision/cros-fw-provision/cli/server.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\tlabapi \"go.chromium.org/chromiumos/config/go/test/lab/api\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/provision/cros-fw-provision/cli/server.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\tservoConfig *labapi.Servo\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7e283ce_cb3c8dd7",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T18:33:26Z",
+      "side": 1,
+      "message": "nit. launch",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c67177f_2ae998a1",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T18:33:26Z",
+      "side": 1,
+      "message": "function comments need to start with the function name for proper doc support.",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d2a33191_90f04a85",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "// extractLunchTarget extracts the lunch target from the Android Build artifact path.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f44589d6_3b9f59ea",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T18:33:26Z",
+      "side": 1,
+      "message": "nit. launch",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
