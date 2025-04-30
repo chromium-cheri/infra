@@ -208,6 +208,13 @@ func DockerEnvVarsToPreserve() []string {
 }
 
 var (
+	CTPv2DockerKeyFileLocations = []string{
+		VMLabDockerKeyFileLocation,
+		LabDockerKeyFileLocation,
+	}
+)
+
+var (
 	// ctpv2WithFifo stores the pools which are expected to run inside CTPv2 but
 	// not scheduled with Scheduke.
 	ctpv2WithFifo []string
