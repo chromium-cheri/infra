@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38d67219_e37e5afd",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T19:42:40Z",
+      "side": 0,
+      "message": "In this case we are losing functionality. Get error message is returning a different more generic response than it was before. IMO it\u0027s likely messier but there\u0027s already a lack of proper messaging/logs here so keeping the helper string as is keeps us from regressing in this space.\n\nAs for FLEET/INFRA, I think these tags are important. Provisioning is a strange meld of infra,fleet, and platform code so if we\u0027ve marked these already with tags then that means that we want to attribute errors seen with who should be responsible. Losing this would mean that it becomes tribal knowledge which is not my favorite personally.",
+      "parentUuid": "126f7cf8_9b192d9a",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "1cbd02e3be173f177fe9ffa49aed030293b4332d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d77f5373_6f8cbfe7",
         "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
         "patchSetId": 4

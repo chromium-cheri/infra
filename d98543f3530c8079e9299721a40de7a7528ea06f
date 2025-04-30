@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "934e8297_a22899e6",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T19:42:40Z",
+      "side": 1,
+      "message": "ok yeah then no worries. Admittedly this code is still kinda an enigma to me so if you found nothing via searching then we likely are ok. Logging the location name should be good enough!",
+      "parentUuid": "b16c7fc2_f726ec0e",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e76994e7_3a95bb77",
@@ -354,6 +378,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eaf00540_8a0e37ad",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T19:42:40Z",
+      "side": 1,
+      "message": "yeah lets change it. I\u0027ve actually been on an ongoing missing to clear up some of these linting issues in our infra/infra code so those are bad examples unfortunately.",
+      "parentUuid": "5386ba97_1c637d9e",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 8
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6600adb0_a6692879",
         "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
         "patchSetId": 4
@@ -482,6 +530,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ae4b06_d9baccb8",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T19:42:40Z",
+      "side": 1,
+      "message": "Gotcha no worries! Thanks for fixing them!",
+      "parentUuid": "72e4153a_b5ab370f",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64c62f80_539ca88c",
@@ -582,6 +654,30 @@
       "side": 1,
       "message": "I\u0027m pretty confident it\u0027s supposed to be \"lunch\", as in the Android `lunch` command. \"Launch target\" doesn\u0027t seem to be a thing in Android.",
       "parentUuid": "d7e283ce_cb3c8dd7",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08536f23_3f3ffe27",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-04-30T19:42:40Z",
+      "side": 1,
+      "message": "oh funny ok. I don\u0027t know android commands so lunch just seemed weird. @kimjae@chromium.org do you have any more knowledge on if this was meant to be launch or lunch? I\u0027m not hugely concerned here but might as well make sure we are using the correct terms if we are already having the discussion.",
+      "parentUuid": "e0ed73c9_c4b32ed5",
       "range": {
         "startLine": 27,
         "startChar": 4,
