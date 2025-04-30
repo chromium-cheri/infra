@@ -45,6 +45,30 @@
       },
       "revId": "c61d85ba87cd9add801bf032169ca429da88ff43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d81115d4_b0c5c688",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/mux.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-04-30T22:51:31Z",
+      "side": 1,
+      "message": "No, cros-dut doesn\u0027t get any signal via the RPC messages. It also doesn\u0027t have a startup proto. I could add a startup flag to force adb in this branch, but I figured it would be nice to always connect. Just for the hypothetical case where a DUT switches from running AL to CrOS.\n\nInstead of relying on the server version we can check the available interfaces the server supports. The `sshforwarder` doesn\u0027t support the `session` interface (which is used to execute commands), it only supports the `direct-tcpip` interface.",
+      "parentUuid": "73885856_0bd46782",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "c61d85ba87cd9add801bf032169ca429da88ff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
