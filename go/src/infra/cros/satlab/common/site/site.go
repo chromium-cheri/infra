@@ -49,6 +49,7 @@ const (
 	// SatlabConfigFilename to be downloaed from GCS.
 	SatlabConfigFilename = "satlab-config.json"
 	BotoConfigFilename   = ".boto"
+	WifiFilename         = "wifi_config.yaml"
 )
 
 const RecoveryVersionDirectory = "/home/satlab/keys/recovery_versions/"
@@ -498,6 +499,11 @@ func GetBotoPath() string {
 		return filepath.Join(KeyFolder, BotoConfigFilename)
 	}
 	return botoFilePath
+}
+
+// WifiInfoPath gets the Wi-Fi info file path
+func WifiInfoPath() string {
+	return filepath.Join(KeyFolder, WifiFilename)
 }
 
 // DefaultCTPTimeoutMins is the default build timeout.
