@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b45c37e2_412d6e1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-04-30T18:58:00Z",
+      "side": 1,
+      "message": "publish fails because `invocation is sealed` but test itself passes.",
+      "revId": "6798c06ebd679068386c8ac621676daa3f418b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
