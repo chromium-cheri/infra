@@ -868,6 +868,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f116581a_c8ff0726",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T20:31:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56427790_804c099e",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c67177f_2ae998a1",
@@ -1012,6 +1036,30 @@
       "side": 1,
       "message": "(see response in other comment thread)",
       "parentUuid": "f44589d6_3b9f59ea",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03fbb644_21db3a74",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T20:31:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "919c1857_3c18ed8d",
       "range": {
         "startLine": 65,
         "startChar": 12,
