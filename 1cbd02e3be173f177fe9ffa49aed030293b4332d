@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "126f7cf8_9b192d9a",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T19:25:03Z",
+      "side": 0,
+      "message": "Yep, this was all in support of extracting `pullFromCache()`, which was the main location that sets `helperStatus`.\n\nI considered instead making the extracted function (`cache.DownloadABArtifact()`) to return `(localPath, helperStatus string, err error)`. But the additional info provided by `helperStatus` is fully redundant with `err`. If there\u0027s an error during installation, then all the info is available in the logs, so there\u0027s no loss of info. So IMO it isn\u0027t useful for the download function to return the error reason twice -- it\u0027s needless complexity.\n\nWe do lose access to the \"FLEET\" vs \"INFRA\" tag, but I\u0027m not sure that\u0027s a meaningful distinction, and I notice that none of the other provision commands include that prefix -- all other commands just use a static error message. Is that FLEET/INFRA tag still useful?\n\nFrom an implementation perspective, how would you suggest that we remove setting `c.helperStatus` from the download function?",
+      "parentUuid": "482453ae_9a139d20",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "1cbd02e3be173f177fe9ffa49aed030293b4332d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d77f5373_6f8cbfe7",
         "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-30T18:33:26Z",
       "side": 0,
       "message": "Lets keep the helper status message so that we are properly displaying the error seen. \"failed to install OS image\" is much more vague.",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 22
+      },
+      "revId": "1cbd02e3be173f177fe9ffa49aed030293b4332d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b5e568a_b8d3c3b6",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T19:25:03Z",
+      "side": 0,
+      "message": "Main discussion is in other thread. Agreed that the message here is more vague, but this is consistent with how all other provision commands set their ErrorMessage -- more details are always available in the error log.",
+      "parentUuid": "d77f5373_6f8cbfe7",
       "range": {
         "startLine": 119,
         "startChar": 8,

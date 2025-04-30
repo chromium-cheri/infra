@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b13dee_bcb525c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T19:25:03Z",
+      "side": 1,
+      "message": "As mentioned in an earlier comment: http://ci.chromium.org/b/8716211676771881937/infra\n\nThe change in firmware is minimal -- just moved `ipEndpointToHostPort()` into the new `cache` package. Most of the change happens in `foil-provision`.",
+      "parentUuid": "2b53c255_2d352ec4",
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67cd29f8_e36a70ec",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-04-30T18:33:26Z",
       "side": 1,
       "message": "lets log where this is being stored.\n\nAlso i\u0027m cautious about the location change admittedly since other code may rely on the image-* schema.",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa75926_7e63ba3d",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T19:25:03Z",
+      "side": 1,
+      "message": "will do!",
+      "parentUuid": "67cd29f8_e36a70ec",
       "range": {
         "startLine": 48,
         "startChar": 1,
@@ -125,6 +167,92 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8345255_8085bcb8",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T19:25:03Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a7b4a8c0_bba3fd5c",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfdf6c2c_b2f71537",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T19:25:03Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a7b4a8c0_bba3fd5c",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4109cec2_ef11be3f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", fmt.Errorf(\"IpEndpoint missing address\")\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", fmt.Errorf(\"IpEndpoint missing port\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66405b7a_2a694ffb",
@@ -172,6 +300,30 @@
           ]
         }
       ],
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5386ba97_1c637d9e",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T19:25:03Z",
+      "side": 1,
+      "message": "I thought a lot about this one -- see my rationale in the commit message. I agree that the Go style guide prescribes not using underscores in the module name. But throughout the rest of the provision container, this is usually imported as `lab_api`, so I chose to favor consistency within the package based on go/go-style/guide#consistency.\n\nIf you still prefer I can change this -- but I think it\u0027s better for a follow-up CL.",
+      "parentUuid": "66405b7a_2a694ffb",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 8
+      },
       "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -258,6 +410,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ef948d_22921611",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T19:25:03Z",
+      "side": 1,
+      "message": "Fix applied. (previous version was pasted from preexisting impl)",
+      "parentUuid": "701797bf_28399a9b",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e4153a_b5ab370f",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cache/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T19:25:03Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "701797bf_28399a9b",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64c62f80_539ca88c",
@@ -305,6 +505,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "066d03a8_a5a95c25",
+        "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/cli/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T19:25:03Z",
+      "side": 1,
+      "message": "(see response in other comment thread)",
+      "parentUuid": "64c62f80_539ca88c",
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7e283ce_cb3c8dd7",
         "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
         "patchSetId": 4
@@ -316,6 +534,30 @@
       "writtenOn": "2025-04-30T18:33:26Z",
       "side": 1,
       "message": "nit. launch",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ed73c9_c4b32ed5",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T19:25:03Z",
+      "side": 1,
+      "message": "I\u0027m pretty confident it\u0027s supposed to be \"lunch\", as in the Android `lunch` command. \"Launch target\" doesn\u0027t seem to be a thing in Android.",
+      "parentUuid": "d7e283ce_cb3c8dd7",
       "range": {
         "startLine": 27,
         "startChar": 4,
@@ -367,6 +609,72 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce81bcb_fae062d1",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T19:25:03Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "0c67177f_2ae998a1",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1050afa5_51fd0b35",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T19:25:03Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "0c67177f_2ae998a1",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "219b3228_a043e1ec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "// extractLunchTarget extracts the lunch target from the Android Build artifact path.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f44589d6_3b9f59ea",
@@ -380,6 +688,30 @@
       "writtenOn": "2025-04-30T18:33:26Z",
       "side": 1,
       "message": "nit. launch",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "d98543f3530c8079e9299721a40de7a7528ea06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919c1857_3c18ed8d",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/state-machine/commands/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-04-30T19:25:03Z",
+      "side": 1,
+      "message": "(see response in other comment thread)",
+      "parentUuid": "f44589d6_3b9f59ea",
       "range": {
         "startLine": 65,
         "startChar": 12,
