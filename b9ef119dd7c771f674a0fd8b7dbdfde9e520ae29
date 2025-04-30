@@ -22,6 +22,30 @@
       },
       "revId": "b9ef119dd7c771f674a0fd8b7dbdfde9e520ae29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2345f88_6720bb02",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-04-30T00:01:46Z",
+      "side": 1,
+      "message": "This is go-json, a different package. Because why not reimplement a JSON parser?",
+      "parentUuid": "def0c640_e6529e46",
+      "range": {
+        "startLine": 254,
+        "startChar": 26,
+        "endLine": 254,
+        "endChar": 33
+      },
+      "revId": "b9ef119dd7c771f674a0fd8b7dbdfde9e520ae29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
