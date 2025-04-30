@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6074f7f1_50a4f6d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-04-30T18:14:35Z",
+      "side": 1,
+      "message": "Tested via https://ci.chromium.org/b/8716576774496918481 and https://ci.chromium.org/b/8716572508544620097. I\u0027ll follow up if that turned out not to catch something.\n\nThanks.",
+      "revId": "fcdfba47fa1921a97598dcf512e49179b47300e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
