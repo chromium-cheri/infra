@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e260e030_097f1711",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-05-01T20:38:43Z",
+      "side": 0,
+      "message": "Deprecate this in config too?",
+      "range": {
+        "startLine": 402,
+        "startChar": 49,
+        "endLine": 402,
+        "endChar": 79
+      },
+      "revId": "393d490bec8a579a59fdc51f283d9e3639c515b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
