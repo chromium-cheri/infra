@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eafaaa5_5682cc68",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/common/streaming/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-01T20:37:53Z",
+      "side": 1,
+      "message": "Half the time of the set token expiration. Just gives plenty of time to refresh the token",
+      "parentUuid": "8800fd33_470e22a3",
+      "range": {
+        "startLine": 87,
+        "startChar": 38,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "f3ac2901e06e8e459967b29a26847c796fe5514d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60ae241e_fc64a722",
@@ -115,6 +139,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9faff5_ab2cae92",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/common/streaming/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-01T20:37:53Z",
+      "side": 1,
+      "message": "Application Default Credentials",
+      "parentUuid": "60ae241e_fc64a722",
+      "range": {
+        "startLine": 229,
+        "startChar": 42,
+        "endLine": 229,
+        "endChar": 45
+      },
+      "revId": "f3ac2901e06e8e459967b29a26847c796fe5514d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8814af07_d27deb19",
@@ -128,6 +176,30 @@
       "writtenOn": "2025-05-01T20:33:30Z",
       "side": 1,
       "message": "this is the timeout for the call, right?",
+      "range": {
+        "startLine": 238,
+        "startChar": 45,
+        "endLine": 238,
+        "endChar": 61
+      },
+      "revId": "f3ac2901e06e8e459967b29a26847c796fe5514d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf46f82d_66737488",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/common/streaming/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-01T20:37:53Z",
+      "side": 1,
+      "message": "Token Lifetime. So the token will be valid for 10 minutes.",
+      "parentUuid": "8814af07_d27deb19",
       "range": {
         "startLine": 238,
         "startChar": 45,
