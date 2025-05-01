@@ -2,14 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import React from 'react';
+import React from "react";
 
-import { Alert, Button } from '@mui/material';
-import ContentCopyIcon from '@mui/icons-material/ContentCopy';
-import CheckIcon from '@mui/icons-material/Check';
-import { render } from 'react-dom';
-import { CacheProvider } from '@emotion/react';
-import createCache, { EmotionCache } from '@emotion/cache';
+import { Alert, Button } from "@mui/material";
+import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import CheckIcon from "@mui/icons-material/Check";
 
 interface DisableTestButtonProps {
   failure_bbid: string;
@@ -24,7 +21,7 @@ interface Bug {
 
 export const DisableTestButton = (props: DisableTestButtonProps) => {
   const [wasCopied, setWasCopied] = React.useState(false);
-  const [error, setError] = React.useState('');
+  const [error, setError] = React.useState("");
   const onClick = () => {
     let command = "tools/disable_tests/disable";
     if (props.bugs && props.bugs.length === 1) {
@@ -33,7 +30,7 @@ export const DisableTestButton = (props: DisableTestButtonProps) => {
       command += " -b " + props.bugs[0].id;
     }
 
-    command += " " + props.failure_bbid + " '" + props.testID + "'"
+    command += " " + props.failure_bbid + " '" + props.testID + "'";
 
     navigator.clipboard.writeText(command).catch(function (err) {
       console.log(err);
@@ -42,65 +39,23 @@ export const DisableTestButton = (props: DisableTestButtonProps) => {
 
     setWasCopied(true);
     setTimeout(() => setWasCopied(false), 1500);
-  }
-  return <>
-    <Button size="small" id="copy-disable-command-button"
-      title="Copy a command to run from the root of a chromium/src checkout to disable this test."
-      onClick={onClick} startIcon={wasCopied ? <CheckIcon /> : <ContentCopyIcon />}>
-      {wasCopied ? 'Copied' : 'Disable'}
-    </Button>
-    {error ?
-      <Alert severity='error' onClose={() => setError('')}>{error}</Alert> :
-      null}
-  </>
-}
-
-export class SomDisableButton extends HTMLElement {
-  cache: EmotionCache;
-  child: HTMLSpanElement;
-  props: DisableTestButtonProps = {
-    failure_bbid: '',
-    testID: '',
-    testName: '',
-    bugs: [],
   };
-
-  constructor() {
-    super();
-    const root = this.attachShadow({ mode: 'open' });
-    const parent = document.createElement('span');
-    this.child = document.createElement('span');
-    root.appendChild(parent).appendChild(this.child);
-    this.cache = createCache({
-      key: 'som-disable-button',
-      container: parent,
-    });
-  }
-  connectedCallback() {
-    this.render();
-  }
-
-  set testName(value: string) {
-    this.props.testName = value;
-    this.render();
-  }
-
-  set bugs(value: Bug[]) {
-    this.props.bugs = value;
-    this.render();
-  }
-
-  render() {
-    if (!this.isConnected) {
-      return;
-    }
-    render(
-      <CacheProvider value={this.cache}>
-        <DisableTestButton {...this.props} />
-      </CacheProvider>,
-      this.child
-    );
-  }
-}
-
-customElements.define('som-disable-button', SomDisableButton);
+  return (
+    <>
+      <Button
+        size="small"
+        id="copy-disable-command-button"
+        title="Copy a command to run from the root of a chromium/src checkout to disable this test."
+        onClick={onClick}
+        startIcon={wasCopied ? <CheckIcon /> : <ContentCopyIcon />}
+      >
+        {wasCopied ? "Copied" : "Disable"}
+      </Button>
+      {error ? (
+        <Alert severity="error" onClose={() => setError("")}>
+          {error}
+        </Alert>
+      ) : null}
+    </>
+  );
+};

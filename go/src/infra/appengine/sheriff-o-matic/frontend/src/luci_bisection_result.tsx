@@ -2,25 +2,22 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import React from 'react';
+import React from "react";
 
-import { render } from 'react-dom';
-import { CacheProvider } from '@emotion/react';
-import createCache, { EmotionCache } from '@emotion/cache';
-import Box from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
-import HelpOutline from '@mui/icons-material/HelpOutline';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
-import Link from '@mui/material/Link';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
+import Box from "@mui/material/Box";
+import IconButton from "@mui/material/IconButton";
+import HelpOutline from "@mui/icons-material/HelpOutline";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Link from "@mui/material/Link";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
 
-declare let ga:any;
+declare let ga: any;
 
 interface LuciBisectionResultSectionProps {
   result: LuciBisectionResult | null;
@@ -105,12 +102,12 @@ export const LuciBisectionCulpritSection = ({
               target="_blank"
               rel="noopener"
               onClick={() => {
-                ga('send', {
-                  hitType: 'event',
-                  eventCategory: 'LuciBisection',
-                  eventAction: 'ClickCulpritLink',
+                ga("send", {
+                  hitType: "event",
+                  eventCategory: "LuciBisection",
+                  eventAction: "ClickCulpritLink",
                   eventLabel: c.review_url,
-                  transport: 'beacon',
+                  transport: "beacon",
                 });
               }}
             >
@@ -137,14 +134,14 @@ export const LuciBisectionHeuristicResult = ({
     );
   }
   const heuristicTooltipTitle =
-    'The heuristic suspects were based on best-guess effort, so they may not be 100% accurate.';
+    "The heuristic suspects were based on best-guess effort, so they may not be 100% accurate.";
   return (
     <>
       <TableContainer>
-        <Table sx={{ maxWidth: '1000px', tableLayout: 'fixed' }}>
+        <Table sx={{ maxWidth: "1000px", tableLayout: "fixed" }}>
           <TableHead>
             <TableRow>
-              <TableCell align="left" sx={{ width: '350px' }}>
+              <TableCell align="left" sx={{ width: "350px" }}>
                 Heuristic result
                 {/* We dont use Tooltip from MUI here as the MUI tooltip is attached in <body> tag
                   so style cannot be applied. */}
@@ -154,7 +151,7 @@ export const LuciBisectionHeuristicResult = ({
                   </IconButton>
                 </span>
               </TableCell>
-              <TableCell align="left" sx={{ width: '60px' }}>
+              <TableCell align="left" sx={{ width: "60px" }}>
                 Confidence
               </TableCell>
               <TableCell align="left">Justification</TableCell>
@@ -169,12 +166,12 @@ export const LuciBisectionHeuristicResult = ({
                     target="_blank"
                     rel="noopener"
                     onClick={() => {
-                      ga('send', {
-                        hitType: 'event',
-                        eventCategory: 'LuciBisection',
-                        eventAction: 'ClickSuspectLink',
+                      ga("send", {
+                        hitType: "event",
+                        eventCategory: "LuciBisection",
+                        eventAction: "ClickSuspectLink",
                         eventLabel: s.reviewUrl,
-                        transport: 'beacon',
+                        transport: "beacon",
                       });
                     }}
                   >
@@ -185,7 +182,7 @@ export const LuciBisectionHeuristicResult = ({
                   {confidenceText(s.confidence_level)}
                 </TableCell>
                 <TableCell align="left">
-                  <pre style={{ whiteSpace: 'pre-wrap' }}>
+                  <pre style={{ whiteSpace: "pre-wrap" }}>
                     {shortenJustification(s.justification)}
                   </pre>
                 </TableCell>
@@ -224,12 +221,12 @@ export const LuciBisectionNthSectionResult = ({
           target="_blank"
           rel="noopener"
           onClick={() => {
-            ga('send', {
-              hitType: 'event',
-              eventCategory: 'LuciBisection',
-              eventAction: 'ClickSuspectLink',
+            ga("send", {
+              hitType: "event",
+              eventCategory: "LuciBisection",
+              eventAction: "ClickSuspectLink",
               eventLabel: nth_section_result.suspect.reviewUrl,
-              transport: 'beacon',
+              transport: "beacon",
             });
           }}
         >
@@ -251,12 +248,12 @@ export const LuciBisectionNthSectionResult = ({
           target="_blank"
           rel="noopener"
           onClick={() => {
-            ga('send', {
-              hitType: 'event',
-              eventCategory: 'LuciBisection',
-              eventAction: 'ClickRegressionLink',
+            ga("send", {
+              hitType: "event",
+              eventCategory: "LuciBisection",
+              eventAction: "ClickRegressionLink",
               eventLabel: rrLink,
-              transport: 'beacon',
+              transport: "beacon",
             });
           }}
         >
@@ -273,7 +270,7 @@ function linkForRegressionRange(rr: RegressionRange): string {
 }
 
 function displayForRegressionRange(rr: RegressionRange): string {
-  return shortHash(rr.last_passed) + ':' + shortHash(rr.first_failed);
+  return shortHash(rr.last_passed) + ":" + shortHash(rr.first_failed);
 }
 
 function shortHash(commit: GitilesCommit): string {
@@ -316,12 +313,12 @@ export const LuciBisectionResultSection = (
         LUCI Bisection
       </Link>
       &nbsp; results
-      <Box sx={{ margin: '5px' }}>
+      <Box sx={{ margin: "5px" }}>
         <LuciBisectionNthSectionResult
           nth_section_result={props.result.analysis.nth_section_result}
         ></LuciBisectionNthSectionResult>
       </Box>
-      <Box sx={{ margin: '5px' }}>
+      <Box sx={{ margin: "5px" }}>
         <LuciBisectionHeuristicResult
           heuristic_result={props.result.analysis.heuristic_result}
         ></LuciBisectionHeuristicResult>
@@ -335,76 +332,33 @@ export const LuciBisectionResultSection = (
 // and link to the detailed analysis if the sheriff wants to see the details
 // (when the detail analysis page is ready).
 function shortenJustification(justification: string) {
-  const lines = justification.split('\n');
+  const lines = justification.split("\n");
   if (lines.length < 4) {
     return justification;
   }
-  return lines.slice(0, 3).join('\n') + '\n...';
+  return lines.slice(0, 3).join("\n") + "\n...";
 }
 
 function confidenceText(confidenceLevel: number) {
   switch (confidenceLevel) {
     case 1:
-      return 'Low';
+      return "Low";
     case 2:
-      return 'Medium';
+      return "Medium";
     case 3:
-      return 'High';
+      return "High";
     default:
-      return 'N/A';
+      return "N/A";
   }
 }
 
 function getCulpritDisplayUrl(c: Culprit) {
-  if (c.review_title == '' || c.review_title == null) {
+  if (c.review_title == "" || c.review_title == null) {
     return c.review_url;
   }
   return c.review_title;
 }
 
 function generateAnalysisUrl(bbid: string) {
-  return 'https://ci.chromium.org/ui/bisection/analysis/b/' + bbid;
+  return "https://ci.chromium.org/ui/bisection/analysis/b/" + bbid;
 }
-
-export class SomLuciBisectionResult extends HTMLElement {
-  cache: EmotionCache;
-  child: HTMLDivElement;
-  props: LuciBisectionResultSectionProps = {
-    result: null,
-  };
-
-  constructor() {
-    super();
-    const root = this.attachShadow({ mode: 'open' });
-    const parent = document.createElement('div');
-    this.child = document.createElement('div');
-    root.appendChild(parent).appendChild(this.child);
-    this.cache = createCache({
-      key: 'luci-bisection-result',
-      container: parent,
-    });
-  }
-
-  connectedCallback() {
-    this.render();
-  }
-
-  set result(result: LuciBisectionResult) {
-    this.props.result = result;
-    this.render();
-  }
-
-  render() {
-    if (!this.isConnected) {
-      return;
-    }
-    render(
-      <CacheProvider value={this.cache}>
-        <LuciBisectionResultSection {...this.props} />
-      </CacheProvider>,
-      this.child,
-    );
-  }
-}
-
-customElements.define('som-luci-bisection-result', SomLuciBisectionResult);

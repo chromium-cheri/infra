@@ -2,235 +2,311 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from "react";
+import {
+  Alert,
+  Button,
+  CircularProgress,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Link,
+  TextField,
+  Typography,
+  Box,
+  Checkbox,
+  FormControlLabel,
+} from "@mui/material";
 
-import { Alert, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, Link, TextField, Typography } from '@mui/material';
-import { render } from 'react-dom';
-import { useMutation, QueryClientProvider } from 'react-query';
+import { AlertJson, TreeJson } from "./server_json";
+import { isTrooperAlertType } from "./alert_types";
+import { AlertAnnotationActions } from "./hooks/use_alert_annotations";
 
-import { AlertBuilderJson, AlertJson, queryClient, TreeJson, treeJsonFromName } from './server_json';
-import { isTrooperAlertType } from './alert_types';
+// Default snooze time
+const DEFAULT_SNOOZE_MINUTES_ON_LINK = 60 * 24; // e.g., 24 hours
 
 interface FileBugDialogProps {
-    alerts: AlertJson[];
-    tree: TreeJson;
-    open: boolean;
-    onClose: () => void;
-}
-
-interface linkBugMutationData {
-    bugId: string;
+  alerts: AlertJson[];
+  tree: TreeJson;
+  open: boolean;
+  onClose: () => void;
+  annotationActions: AlertAnnotationActions;
 }
 
 export const FileBugDialog = (props: FileBugDialogProps) => {
-    const [bugId, setBugId] = useState('');
-    const linkBugMutation = useMutation((data: linkBugMutationData): Promise<void> => {
-        return linkBug(props.tree, props.alerts, data.bugId);
-    }, {
-        onSuccess: () => props.onClose(),
-    });
-    if (!props.tree) {
-        return null;
+  const { open, onClose, tree, alerts, annotationActions } = props;
+  const [bugId, setBugId] = useState("");
+  const [autoSnooze, setAutoSnooze] = useState(true);
+
+  // Reset local state when dialog opens/closes or alerts change
+  useEffect(() => {
+    if (open) {
+      setBugId("");
+      setAutoSnooze(true); // Default to snoozing on link
     }
-    if (linkBugMutation.isLoading) {
-        <Dialog open={props.open} onClose={props.onClose}>
-            <DialogTitle>File a new bug</DialogTitle>
-            <CircularProgress></CircularProgress>
-        </Dialog>
+  }, [open]);
+
+  const handleLinkBugClick = useCallback(async () => {
+    const trimmedBugId = bugId.trim();
+    if (!trimmedBugId || !/^\d+$/.test(trimmedBugId)) {
+      console.error("Invalid Bug ID");
+      return;
     }
 
-    return <Dialog open={props.open} onClose={props.onClose}>
-        <DialogTitle>File a new bug</DialogTitle>
-        <DialogContent>
-            {linkBugMutation.isError ? <Alert severity='error'>Error linking bug: {(linkBugMutation.error as Error).message}</Alert> : null}
-            <Typography>Please use <Link target="_blank" href={fileBugLink(props.tree, props.alerts)}>this link to create a bug</Link> for this alert.</Typography>
-            <Typography>Once it is created, please copy the bug id into the box to link the bug.</Typography>
-            <TextField sx={{ marginTop: '10px' }} label="Bug ID" autoFocus value={bugId} onChange={e => setBugId(e.target.value)} />
-        </DialogContent>
-        <DialogActions>
-            <Button onClick={() => props.onClose()}>Close</Button>
-            <Button onClick={() => linkBugMutation.mutate({ bugId })}>Link Bug</Button>
-        </DialogActions>
-    </Dialog>;
-}
+    if (!tree || !alerts || alerts.length === 0) {
+      console.error("Missing tree or alerts data for linking.");
+      return;
+    }
 
-const monorailProjectId = (tree: TreeJson): string => {
-    return tree.default_monorail_project_name || 'chromium';
-}
+    const projectId = null;
+
+    const change: any = {
+      bugs: [
+        {
+          id: trimmedBugId,
+          projectId: projectId,
+        },
+      ],
+    };
+
+    if (autoSnooze) {
+      const snoozeTime =
+        Date.now() + DEFAULT_SNOOZE_MINUTES_ON_LINK * 60 * 1000;
+      change.snoozeTime = Math.floor(snoozeTime / 1000); // Epoch seconds
+    }
+
+    try {
+      // Call the direct change function from the hook for each alert
+      await Promise.all(
+        alerts.map((alert) =>
+          annotationActions.submitDirectAnnotationChange({
+            alertKey: alert.key,
+            type: "add",
+            change: change,
+          }),
+        ),
+      );
+      onClose(); // Close dialog after successful linking
+    } catch (error) {
+      console.error("Error during bug linking process:", error);
+      // Errors displayed via annotationActions.error prop
+    }
+  }, [bugId, tree, alerts, annotationActions, onClose, autoSnooze]);
+
+  // Generate the bug link only when needed
+  const bugLinkHref = useMemo(() => {
+    if (!tree || !alerts || alerts.length === 0) return "#";
+    return fileBugLink(tree, alerts); // Generate b.corp link
+  }, [tree, alerts]);
+
+  return (
+    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
+      <DialogTitle>File a New Bug</DialogTitle>
+      <DialogContent>
+        {/* Display errors from the annotation hook */}
+        {annotationActions.error && !annotationActions.isLoading && (
+          <Alert severity="error" sx={{ mb: 2 }}>
+            Error linking bug: {annotationActions.error.message}
+          </Alert>
+        )}
+        {/* Display loading indicator */}
+        {annotationActions.isLoading && (
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              p: 3,
+            }}
+          >
+            <CircularProgress size={24} sx={{ mr: 1 }} />
+            <Typography>Linking Bug...</Typography>
+          </Box>
+        )}
+
+        {/* Hide main content when loading */}
+        {!annotationActions.isLoading && (
+          <>
+            <Typography sx={{ mb: 1 }}>
+              Please use the following link to pre-fill a bug report in the
+              Google Issue Tracker:
+            </Typography>
+            <Link
+              target="_blank"
+              href={bugLinkHref}
+              rel="noopener noreferrer"
+              sx={{
+                fontWeight: "medium",
+                display: "inline-block",
+                mb: 2,
+                wordBreak: "break-all",
+              }}
+            >
+              Create Bug Report for {tree.display_name || tree.name}
+            </Link>
+            <Typography sx={{ mb: 1 }}>
+              After creating the bug, paste the numeric Bug ID below to link it
+              to the selected alert(s).
+            </Typography>
+            <TextField
+              sx={{ marginTop: "10px", marginBottom: "10px" }}
+              label="Bug ID (Numbers Only)"
+              variant="outlined"
+              fullWidth
+              autoFocus
+              value={bugId}
+              onChange={(e) => setBugId(e.target.value)}
+              error={bugId.length > 0 && !/^\d+$/.test(bugId)} // Basic validation
+              helperText={
+                bugId.length > 0 && !/^\d+$/.test(bugId)
+                  ? "Please enter numbers only"
+                  : ""
+              }
+              disabled={annotationActions.isLoading}
+            />
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={autoSnooze}
+                  onChange={(e) => setAutoSnooze(e.target.checked)}
+                  disabled={annotationActions.isLoading}
+                />
+              }
+              label={`Automatically snooze alert(s) for ${DEFAULT_SNOOZE_MINUTES_ON_LINK} minutes when linking`}
+            />
+          </>
+        )}
+      </DialogContent>
+      <DialogActions>
+        <Button onClick={onClose} disabled={annotationActions.isLoading}>
+          Close
+        </Button>
+        <Button
+          onClick={handleLinkBugClick}
+          variant="contained"
+          disabled={
+            !bugId || !/^\d+$/.test(bugId) || annotationActions.isLoading
+          } // Disable if bugId invalid or loading
+        >
+          Link Bug
+        </Button>
+      </DialogActions>
+    </Dialog>
+  );
+};
+
+// --- Helper Functions (Updated) ---
+
 const fileBugLink = (tree: TreeJson, alerts: AlertJson[]): string => {
-    const description = bugComment(tree, alerts);
-    const summary = bugSummary(tree, alerts);
-    if (tree.hotlist_id) {
-        return `https://b.corp.google.com/issues/new?title=${encodeURIComponent(summary)}&description=${encodeURIComponent(description)}&hotlistIds=${encodeURIComponent(tree.hotlist_id)}`;
-    }
-    const projectId = monorailProjectId(tree);
-    const labels = bugLabels(tree, alerts);
-    return `https://bugs.chromium.org/p/${encodeURIComponent(projectId)}/issues/entry?summary=${encodeURIComponent(summary)}&description=${encodeURIComponent(description)}&labels=${encodeURIComponent(labels.join(','))}`;
-}
+  const description = bugComment(tree, alerts);
+  const summary = bugSummary(tree, alerts);
+  const labels = bugLabels(tree, alerts);
+
+  // Construct b.corp link
+  const params = new URLSearchParams();
+  params.set("title", summary);
+  // Issue Tracker uses 'description' parameter for the main body
+  params.set("description", description);
+
+  // Add hotlist ID if available
+  if (tree.hotlist_id) {
+    params.set("hotlistIds", tree.hotlist_id);
+  }
+
+  // Add labels if the issuetracker endpoint supports it via URL (may vary)
+  if (labels.length > 0) {
+    params.set("labels", labels.join(","));
+  }
+
+  params.set("status", "NEW");
+  params.set("type", "BUG");
+
+  return `https://issuetracker.google.com/issues/new?${params.toString()}`;
+};
 
 const bugSummary = (tree: TreeJson, alerts: AlertJson[]): string => {
-    let bugSummary = 'Bug filed from Sheriff-o-Matic';
-    if (alerts && alerts.length) {
-        if (tree.name === 'android' && alerts[0].extension && alerts[0].extension.builders &&
-            alerts[0].extension.builders.length === 1 && alertIsTestFailure(alerts[0])) {
-            bugSummary = `<insert test name/suite> is failing on builder "${alerts[0].extension.builders[0].name}"`;
-        } else {
-            bugSummary = alerts[0].title;
-        }
-        if (alerts.length > 1) {
-            bugSummary += ` and ${alerts.length - 1} other alerts`;
-        }
+  // Prioritize first alert's title, add count if multiple
+  let summary = "Build Failure"; // Default fallback
+  if (alerts && alerts.length > 0) {
+    summary = alerts[0].title || `Failure on ${tree.display_name || tree.name}`; // Use alert title or tree name
+    if (alerts.length > 1) {
+      summary += ` (+${alerts.length - 1} other alerts)`;
     }
-    return bugSummary;
-}
-
-const alertIsTestFailure = (alert: AlertJson): boolean => {
-    return alert.type === 'test-failure' ||
-        (alert.extension && alert.extension.reason && alert.extension.reason.step
-            && alert.extension.reason.step.includes('test'));
-}
+  }
+  // Limit summary length if needed
+  const maxLength = 100;
+  if (summary.length > maxLength) {
+    summary = summary.substring(0, maxLength - 3) + "...";
+  }
+  return summary;
+};
 
 const bugComment = (tree: TreeJson, alerts: AlertJson[]): string => {
-    return alerts.reduce((comment, alert) => {
-        let result = '';
-        if (alert.extension && alert.extension.builders && alert.extension.builders.length > 0) {
-            const isTestFailure = alertIsTestFailure(alert);
-            if (alert.extension.builders.length === 1 && isTestFailure && tree.name === 'android') {
-                result += `<insert test name/suite> is failing in step "${alert.extension.reason.step}" on builder "${alert.extension.builders[0].name}"\n\n`;
-            } else {
-                result += alert.title + '\n\n';
-            }
-            const failuresInfo = [];
-            for (const builder of alert.extension.builders) {
-                failuresInfo.push(builderFailureInfo(builder));
-            }
-            result += 'List of failed builders:\n\n' +
-                failuresInfo.join('\n--------------------\n') + '\n';
+  // Generate a combined comment summarizing the alerts
+  let comment = `Issue filed from Sheriff-o-Matic for ${tree.display_name || tree.name}\n\n`;
+  comment += `Affected Alerts (${alerts.length}):\n`;
+  comment += "====================\n";
 
-            if (tree.name === 'android') {
-                result += `
-------- Note to sheriffs -------
-
-For failing tests:
-Please file a separate bug for each failing test suite, filling in the name of the test or suite (<in angle brackets>).
-
-Add a component so that bugs end up in the appropriate triage queue, and assign an owner if possible.
-
-If applicable, also include a sample stack trace, link to the flakiness dashboard, and/or post-test screenshot to help with future debugging.
-
-If a culprit CL can be identified, revert the CL. Otherwise, disable the test.
-When either action is complete and the issue no longer requires sheriff attention, remove the ${tree.bug_queue_label} label.
-
-For infra failures:
-See go/bugatrooper for instructions and bug templates
-
-------------------------------
-`;
-            }
+  alerts.forEach((alert, index) => {
+    comment += `Alert ${index + 1}:\n`;
+    comment += `Title: ${alert.title || "N/A"}\n`;
+    comment += `Key: ${alert.key}\n`; // Include alert key for reference
+    if (alert.extension?.builders && alert.extension.builders.length > 0) {
+      comment += `Builders (${alert.extension.builders.length}):\n`;
+      alert.extension.builders.forEach((builder) => {
+        comment += `- ${builder.name || "Unknown Builder"}\n`;
+        if (builder.url) comment += `  Build Link: ${builder.url}\n`;
+        // Add failure links if available - using 'any' cast if type isn't updated yet
+        if ((builder as any).first_failure_url) {
+          comment += `  First Failure: ${(builder as any).first_failure_url}\n`;
         }
-        return comment + result;
-    }, '');
-}
-
-const builderFailureInfo = (builder: AlertBuilderJson): string => {
-    let s = 'Builder: ' + builder.name;
-    s += '\n' + builder.url;
-    if (builder.first_failure_url) {
-        s += '\n' +
-            'First failing build:';
-        s += '\n' + builder.first_failure_url;
-    } else if (builder.latest_failure_url) {
-        s += '\n' +
-            'Latest failing build:';
-        s += '\n' + builder.latest_failure_url;
+        if ((builder as any).latest_failure_url) {
+          comment += `  Latest Failure: ${(builder as any).latest_failure_url}\n`;
+        }
+      });
+    } else {
+      comment += `Builders: N/A\n`;
     }
-    return s;
-}
+
+    if (alert.links && alert.links.length > 0) {
+      comment += `Links:\n`;
+      alert.links.forEach(
+        (link) => (comment += `- ${link.title || "Link"}: ${link.href}\n`),
+      );
+    } else {
+      comment += `Links: N/A\n`;
+    }
+    comment += "====================\n";
+  });
+
+  // Add specific instructions if needed based on tree name or other properties
+  // Example for potential 'android' tree check
+  if (tree.name === "android") {
+    comment += `\n------- Note for Android Sheriffs -------\n\n`;
+    comment += `Please add appropriate component/owner...\n`;
+    comment += `See go/bugatrooper for infra failures...\n`;
+    comment += `------------------------------------------\n`;
+  }
+
+  return comment;
+};
 
 const bugLabels = (tree: TreeJson, alerts: AlertJson[]): string[] => {
-    const labels = ['Filed-Via-SoM'];
-    if (!tree) {
-        return labels;
-    }
+  // Start with base label
+  const labels = ["Filed-Via-SoM"]; // Label indicating origin
 
-    if (tree.name === 'android') {
-        labels.push('Restrict-View-Google');
-    }
-    if (tree.bug_queue_label) {
-        labels.push(tree.bug_queue_label);
-    }
+  // Add tree-specific labels if available (e.g., from tree.bug_queue_label)
+  if (tree.bug_queue_label) {
+    labels.push(tree.bug_queue_label);
+  }
 
-    if (alerts) {
-        const trooperBug = alerts.some((alert) => {
-            return isTrooperAlertType(alert.type);
-        });
+  // Add infra label if any alert is trooper-related
+  // Ensure isTrooperAlertType correctly identifies infra/trooper issues
+  if (alerts?.some((alert) => isTrooperAlertType(alert.type))) {
+    // Use the label appropriate for Google Issue Tracker, e.g., 'Infra' or 'Infra-Trooper'
+    labels.push("Infra-Trooper");
+  }
 
-        if (trooperBug) {
-            labels.push('Infra-Troopers');
-        }
-    }
-    return labels;
-}
-
-const linkBug = async (tree: TreeJson, alerts: AlertJson[], bugId: string): Promise<void> => {
-    const data = {
-        bugs: [{
-            id: bugId,
-            projectId: monorailProjectId(tree),
-        }],
-    };
-
-    const promises = alerts.map((alert) => post('/api/v1/annotations/' + tree.name + '/add', { ...data, key: alert.key }));
-    await Promise.all(promises);
-}
-const post = async (path: string, data: any): Promise<any> => {
-    const response = await fetch(path, {
-        method: 'POST',
-        credentials: 'include',
-        body: JSON.stringify({
-            xsrf_token: (window as any).xsrfToken,
-            data,
-          }),
-    })
-    if (!response.ok) {
-        throw new Error(await response.text())
-    }
-    return response.json()
-}
-
-export class SomFileBugDialog extends HTMLElement {
-    props: FileBugDialogProps = {
-        alerts: [],
-        tree: null,
-        open: false,
-        onClose: () => { },
-    };
-
-    _onCloseHandler?: () => void;
-
-    connectedCallback() {
-        this.props.onClose = () => {
-            this.props.open = false;
-            this.render();
-        }
-        this.render();
-    }
-
-    open(treeName: string, alerts: AlertJson[]) {
-        this.props.open = true;
-        this.props.tree = treeJsonFromName(treeName);
-        this.props.alerts = alerts;
-        this.render();
-    }
-
-    render() {
-        if (!this.isConnected) {
-            return;
-        }
-        render(<QueryClientProvider client={queryClient}>
-            <FileBugDialog {...this.props} />
-        </QueryClientProvider>, this);
-    }
-}
-
-customElements.define('som-file-bug-dialog', SomFileBugDialog);
+  return labels;
+};

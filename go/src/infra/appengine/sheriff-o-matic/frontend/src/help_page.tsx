@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 import React from 'react';
-import { render } from 'react-dom';
 
 // som-help is a help page displayed when no tree is selected.
 export const HelpPage = () => {
@@ -130,10 +129,3 @@ export const HelpPage = () => {
         </article>
     </>
 }
-
-export class SomHelp extends HTMLElement {
-    connectedCallback() {
-        render(<HelpPage></HelpPage>, this);
-    }
-}
-customElements.define('som-help', SomHelp);
