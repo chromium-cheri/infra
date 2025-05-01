@@ -16,6 +16,24 @@
       "message": "@azrahman@google.com\n\nNot sure how to test https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/provision/cros-provision/cros_provision_test.go?q\u003dfsfreeze\u0026ss\u003dchromium%2Finfra%2Finfra_superproject:infra%2Fgo%2Fsrc%2Finfra%2Fcros%2Fcmd%2Fprovision%2Fcros-provision%2F anymore after the infra codebase transition.\n\nBut we likely need to update the test code too\n\nPlease help with instructions / the correct way to test this , while it\u0027s running / tested in the lab as is per this PS so far.",
       "revId": "3ce6beb5b5ce61689bdcdd9ca27596b924de88c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0579d928_dace49ef",
+        "filename": "go/src/infra/cros/cmd/provision/cros-provision/state-machine/commands/swap_stateful_partition_command.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2025-05-01T20:46:15Z",
+      "side": 1,
+      "message": "unittests should be fixed in latest PS.",
+      "parentUuid": "b40e67b6_28caac12",
+      "revId": "3ce6beb5b5ce61689bdcdd9ca27596b924de88c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe066214_af73b81e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2025-05-01T20:46:15Z",
+      "side": 1,
+      "message": "I think we still need this in place to cover builds that don\u0027t fsck the metadata partition. Please take a look!",
+      "revId": "6300492a326549ad2d33075f887962c5d54f0a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
