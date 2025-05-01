@@ -18,6 +18,64 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4e99e9_540a63c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-01T01:36:22Z",
+      "side": 1,
+      "message": "Thanks Chan 😊",
+      "revId": "474806c32aa3832b09086e417e7dff5b0e61d88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4de21d_4f8623ba",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-01T01:36:22Z",
+      "side": 1,
+      "message": "I think we can limit this further to `milo/ui/` only and drop `auth/.+`\n\nThe builder runs `make lint`, `make build` and `make tests` in milo/ui/.\n\nThe tests are just jest tests and I believe they only operate on files in the UI directory (even the generated protos live there). Same for build.",
+      "range": {
+        "startLine": 678,
+        "startChar": 22,
+        "endLine": 678,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "71ea52b4_bf41bd11",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "infra/config/generated/commit-queue.cfg",
+              "range": {
+                "startLine": 678,
+                "startChar": 0,
+                "endLine": 685,
+                "endChar": 0
+              },
+              "replacement": "          path_regexp: \"milo/ui/.+\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "474806c32aa3832b09086e417e7dff5b0e61d88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b50006d_c64c6ab0",
@@ -31,6 +89,24 @@
       "writtenOn": "2025-04-30T19:08:21Z",
       "side": 1,
       "message": "PLMK if there are other location_filters to include.",
+      "revId": "474806c32aa3832b09086e417e7dff5b0e61d88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d871414_8b34d3a1",
+        "filename": "infra/config/subprojects/luci-go.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-05-01T01:36:22Z",
+      "side": 1,
+      "message": "See above, I think we can cut this down a bit more actually...",
+      "parentUuid": "8b50006d_c64c6ab0",
       "revId": "474806c32aa3832b09086e417e7dff5b0e61d88c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
