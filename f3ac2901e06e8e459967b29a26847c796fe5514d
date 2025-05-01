@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8800fd33_470e22a3",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/common/streaming/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-05-01T20:33:30Z",
+      "side": 1,
+      "message": "why 5 minutes? should this be user configurable somehow - if for specific handler they want to do per minute they should be allowed to do it, if they wanna do per hour, they can configure that as well?",
+      "range": {
+        "startLine": 87,
+        "startChar": 38,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "db648139_6c5d4f01",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/common/streaming/auth.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "func NewAuthHandler(clientCommunicationHandler *ClientCommunicationHandler, tokenCacheDuration time.Duration) *FilterAuthHandler {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/common/streaming/auth.go",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\t\ttokenCacheDuration:         tokenCacheDuration,\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/common/streaming/auth.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "\ttokenCacheDuration         time.Duration\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/common/streaming/auth.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "\t\ttokenCacheDuration:   auth.tokenCacheDuration,\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/common/streaming/auth.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "\ttokenCacheDuration   time.Duration\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/common/streaming/auth.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "\t\tsource.cacheExpiry \u003d time.Now().Add(source.tokenCacheDuration)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f3ac2901e06e8e459967b29a26847c796fe5514d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ae241e_fc64a722",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/common/streaming/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-05-01T20:33:30Z",
+      "side": 1,
+      "message": "what is ADC?",
+      "range": {
+        "startLine": 229,
+        "startChar": 42,
+        "endLine": 229,
+        "endChar": 45
+      },
+      "revId": "f3ac2901e06e8e459967b29a26847c796fe5514d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8814af07_d27deb19",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/common/streaming/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-05-01T20:33:30Z",
+      "side": 1,
+      "message": "this is the timeout for the call, right?",
+      "range": {
+        "startLine": 238,
+        "startChar": 45,
+        "endLine": 238,
+        "endChar": 61
+      },
+      "revId": "f3ac2901e06e8e459967b29a26847c796fe5514d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
