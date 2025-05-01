@@ -16,6 +16,94 @@
       "message": "Thanks I think I have fixed all the requests.",
       "revId": "f88f2246fa3e2fcd225177fe4b9c79b3c16649fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "218e1e2b_4a846197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-01T20:42:21Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "f88f2246fa3e2fcd225177fe4b9c79b3c16649fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e4bc66_f766779c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-01T20:42:21Z",
+      "side": 1,
+      "message": "nits: per golang language it should be `servoHost`",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5721ac4e_600ec754",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "\tservoHost :\u003d info.GetDut().GetChromeos().GetServo()\n\tif servoHost \u003d\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "\tinfo.AddObservation(metrics.NewStringObservation(\"usbkey_model\", servoHost.GetUsbDrive().GetManufacturer()))\n\tinfo.AddObservation(metrics.NewStringObservation(\"usbkey_state\", servoHost.GetUsbkeyState().String()))\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "\trun :\u003d info.NewRunner(servoHost.GetName())\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": "\t\tservoHost.UsbkeyState \u003d tlw.HardwareState_HARDWARE_NEED_REPLACEMENT\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f88f2246fa3e2fcd225177fe4b9c79b3c16649fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
