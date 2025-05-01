@@ -69,6 +69,24 @@
       "parentUuid": "018378f8_2eb1a4a6",
       "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d85c931_6ddce982",
+        "filename": "go/src/infra/build/siso/skyframe/skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-01T01:56:17Z",
+      "side": 1,
+      "message": "Oh yeah, the other major benefit is that parts of the depgraph you don\u0027t depend on can be entirely skipped. So in theory, if someone asked to \"ninja build \u003ctarget\u003e\", you can skip even analyzing anything that isn\u0027t in the transitive dependencies of \u003ctarget\u003e.",
+      "parentUuid": "4d7dc014_9a0907d1",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
