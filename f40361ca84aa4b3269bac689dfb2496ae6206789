@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d919c2f_6cfdecb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-05-01T03:06:21Z",
+      "side": 1,
+      "message": "OK, so.. this is very complex code and adds completely new concepts to Siso that we haven\u0027t seen before. It\u0027s difficult to judge how it will perform, look \u0026 feel when used in practice, integrated in Siso.\n\nBut I believe the idea you described in your design is sound and worth exploring, and this code is completely self-contained, so the risk of submitting this is low. In the worst case, if it all doesn\u0027t work out, it will be very easy to remove again. (But of course I\u0027m looking forward to seeing it in action and perform well :))",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f08b4ad_2997e831",
