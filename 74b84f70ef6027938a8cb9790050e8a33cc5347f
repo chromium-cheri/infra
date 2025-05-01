@@ -70,6 +70,30 @@
       },
       "revId": "74b84f70ef6027938a8cb9790050e8a33cc5347f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4286df4_57a17ab8",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernethook/single_task_downloader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-01T05:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcbe901a_e3ca6310",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 22
+      },
+      "revId": "74b84f70ef6027938a8cb9790050e8a33cc5347f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
