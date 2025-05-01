@@ -39,6 +39,30 @@
       },
       "revId": "a1b03ea81ee6e7a93d7a580c67d605ceb4864bb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8496629_18944846",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-05-01T22:00:55Z",
+      "side": 1,
+      "message": "No the pull won\u0027t be successful because I\u0027ll be pulling from a private repo, so the skipPull is the key to getting this to work.",
+      "parentUuid": "2eb7ad19_1da55afc",
+      "range": {
+        "startLine": 142,
+        "startChar": 92,
+        "endLine": 142,
+        "endChar": 106
+      },
+      "revId": "a1b03ea81ee6e7a93d7a580c67d605ceb4864bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
