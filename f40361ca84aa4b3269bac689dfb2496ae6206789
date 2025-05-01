@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "187fff30_a5dbfa5e",
+        "filename": "go/src/infra/build/siso/skyframe/calculating_skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-01T05:18:40Z",
+      "side": 1,
+      "message": "Unlock sounds unusual.\n\nmaybe, Close or so?",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c347fec4_d42507ca",
+        "filename": "go/src/infra/build/siso/skyframe/calculating_skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-01T05:18:40Z",
+      "side": 1,
+      "message": "need this?\n\nfirst caller of Execute should pass *DepCollector, not *CalculatingSkyGraph?",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f08b4ad_2997e831",
         "filename": "go/src/infra/build/siso/skyframe/calculating_skygraph.go",
         "patchSetId": 11
@@ -67,6 +101,74 @@
       "side": 1,
       "message": "what types will we use this here?\n\nmight be interface sufficient?",
       "parentUuid": "50f18f80_d9a98cae",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f1446d_9f07bf0e",
+        "filename": "go/src/infra/build/siso/skyframe/calculating_skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-01T05:18:40Z",
+      "side": 1,
+      "message": "maybe, we\u0027ll need to pass context.Context?",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080bc8ba_3b26cf51",
+        "filename": "go/src/infra/build/siso/skyframe/calculating_skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-01T05:18:40Z",
+      "side": 1,
+      "message": "better to use exported type for args on exported API?",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5fd48ec_3e894927",
+        "filename": "go/src/infra/build/siso/skyframe/calculating_skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-01T05:18:40Z",
+      "side": 1,
+      "message": "prefer synchronous function, and avoid using chan on exported API?",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95a26c83_c538b0bc",
+        "filename": "go/src/infra/build/siso/skyframe/invalidating_skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-01T05:18:40Z",
+      "side": 1,
+      "message": "need this under lock?",
       "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +240,57 @@
       "side": 1,
       "message": "So, you\u0027re trying to introduce new build graph similar with bazel, other than ninja?\n\nbulid.ninja need to be read all graph even if it uses partial build graph..",
       "parentUuid": "9d85c931_6ddce982",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "326caa90_e49363ad",
+        "filename": "go/src/infra/build/siso/skyframe/skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-01T05:18:40Z",
+      "side": 1,
+      "message": "might be better to use chan to hold owning graph?\n\n```\ntype SkyGraph struct {\n   own chan *SkyGraph  // or use different type for actual graph?\n   ...\n   \n}\n   \nfunc NewSkyGraph() *SkyGraph {\n   g :\u003d \u0026SkyGraph{\n      own: make(chan *SkyGraph, 1),\n      ..\n   }\n   g.own \u003c- g\n   return g\n}\n\nfunc (g *SkyGraph) Calculating() *CalculatingSkyGraph {\n   return \u0026CalculatingSkyGraph{graph: \u003c-g.own}\n}\n\nfunc (g *CalculatingSkyGraph) Close() {\n   g.graph.own \u003c- g.graph\n}\n```",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1215ce40_3b5b9931",
+        "filename": "go/src/infra/build/siso/skyframe/skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-01T05:18:40Z",
+      "side": 1,
+      "message": "what is SkyValueWrapper?",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7b2413_544b20c6",
+        "filename": "go/src/infra/build/siso/skyframe/skykey.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-01T05:18:40Z",
+      "side": 1,
+      "message": "need this?\nwho needs impl?",
       "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
