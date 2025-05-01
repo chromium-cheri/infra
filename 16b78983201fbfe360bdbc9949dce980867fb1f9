@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d534a3_52b81ceb",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-servod/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-01T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ce8c16d_d3911a73",
+      "range": {
+        "startLine": 273,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 79
+      },
+      "revId": "16b78983201fbfe360bdbc9949dce980867fb1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efda1a5e_edb05542",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-01T16:14:49Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have discouraged expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "16b78983201fbfe360bdbc9949dce980867fb1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "631e4afc_1b966cca",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-01T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efda1a5e_edb05542",
       "range": {
         "startLine": 103,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6429b641_e30cc816",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-01T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e4c9397_2471b849",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "16b78983201fbfe360bdbc9949dce980867fb1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "364ac397_0117c1f0",
@@ -83,6 +155,24 @@
       "writtenOn": "2025-05-01T16:14:49Z",
       "side": 1,
       "message": "please first print the error and the use fallback call of servod.",
+      "revId": "16b78983201fbfe360bdbc9949dce980867fb1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee6ba8a7_87441233",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-01T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "364ac397_0117c1f0",
       "revId": "16b78983201fbfe360bdbc9949dce980867fb1f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -133,6 +223,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd3846b_1fc123ec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-01T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c7e7abe_5dd6fef3",
+      "range": {
+        "startLine": 118,
+        "startChar": 85,
+        "endLine": 118,
+        "endChar": 86
+      },
+      "revId": "16b78983201fbfe360bdbc9949dce980867fb1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30278eb0_bc517345",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-01T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b18afb7a_7053790d",
+      "range": {
+        "startLine": 118,
+        "startChar": 85,
+        "endLine": 118,
+        "endChar": 86
+      },
+      "revId": "16b78983201fbfe360bdbc9949dce980867fb1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93161540_15385200",
@@ -146,6 +284,30 @@
       "writtenOn": "2025-05-01T16:14:49Z",
       "side": 1,
       "message": "i think this need to be corrected to servo_host.",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 7
+      },
+      "revId": "16b78983201fbfe360bdbc9949dce980867fb1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "198f1a5f_e324fe8f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-01T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93161540_15385200",
       "range": {
         "startLine": 120,
         "startChar": 2,
