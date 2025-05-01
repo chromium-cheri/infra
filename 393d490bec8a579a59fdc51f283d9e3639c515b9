@@ -22,6 +22,30 @@
       },
       "revId": "393d490bec8a579a59fdc51f283d9e3639c515b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c077d7_c37057a3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-05-01T20:40:56Z",
+      "side": 0,
+      "message": "I don\u0027t know if it\u0027s ok to deprecate. This is a refactor CL, so I just wanted to keep the original behavior. It should be the feature owner (not sure who) to decide whether or not to remove it.",
+      "parentUuid": "e260e030_097f1711",
+      "range": {
+        "startLine": 402,
+        "startChar": 49,
+        "endLine": 402,
+        "endChar": 79
+      },
+      "revId": "393d490bec8a579a59fdc51f283d9e3639c515b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
