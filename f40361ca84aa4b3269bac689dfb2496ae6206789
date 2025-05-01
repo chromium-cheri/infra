@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018378f8_2eb1a4a6",
+        "filename": "go/src/infra/build/siso/skyframe/skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-01T00:36:23Z",
+      "side": 1,
+      "message": "I still don\u0027t understand how this will be used siso ninja build.\n\nwhat are the relations between skyKey, skyValue, skyNode to ninja\u0027s node, edge etc?\n\nhow these work for practical ninja build rules, like multiple outputs, order only, validations, restat, dependency from deps log, allow # of failures, prepare header only used in ide_query, etc ?",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
