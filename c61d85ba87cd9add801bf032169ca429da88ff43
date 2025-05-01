@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ef790eb_ca111d1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1364246
+      },
+      "writtenOn": "2025-05-01T12:10:40Z",
+      "side": 1,
+      "message": "Just a question to check my understanding -- where do we run cros-dut? is ssh the only allowed protocol betweeen it and DUT?\n\n(I was under the impression that DUT can be reached directly via 5555 in test infra according to b/389701718... but maybe I was wrong?)",
+      "range": {
+        "startLine": 12,
+        "startChar": 59,
+        "endLine": 13,
+        "endChar": 39
+      },
+      "revId": "c61d85ba87cd9add801bf032169ca429da88ff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6faed49f_8f4972e4",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1364246
+      },
+      "writtenOn": "2025-05-01T12:10:40Z",
+      "side": 1,
+      "message": "following go\u0027s convention, I assume this should be `ADB` instead of `Adb`?",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "c61d85ba87cd9add801bf032169ca429da88ff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10efa82e_2491822d",
         "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/adb.go",
         "patchSetId": 1
@@ -90,6 +136,29 @@
         "startChar": 3,
         "endLine": 15,
         "endChar": 25
+      },
+      "revId": "c61d85ba87cd9add801bf032169ca429da88ff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7033d4a7_68cd8c6a",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/mux.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1364246
+      },
+      "writtenOn": "2025-05-01T12:10:40Z",
+      "side": 1,
+      "message": "I think it makes sense to change this. Just checked it quickly, seems that this is configurable in go_crypto/ssh package which sshforwarder is using.\n\nFeel free to contribute to it :)",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 8
       },
       "revId": "c61d85ba87cd9add801bf032169ca429da88ff43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
