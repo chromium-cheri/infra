@@ -46,6 +46,30 @@
       },
       "revId": "74b84f70ef6027938a8cb9790050e8a33cc5347f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbe901a_e3ca6310",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernethook/single_task_downloader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-05-01T04:56:08Z",
+      "side": 1,
+      "message": "Ah... I\u0027m sorry, I forgot that Go doesn\u0027t have implicit fallthrough in switch, so\n\n```\ncase swarmingTaskID:\ndefault:\n    return nil, errors.Reason(...)\n```\n\ndoesn\u0027t let the first case return an error, but instead does nothing.\n\nCould we add a comment like \"// Nothing to do.\" here just to make it clear?",
+      "parentUuid": "3b75f10c_f6b9232a",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 22
+      },
+      "revId": "74b84f70ef6027938a8cb9790050e8a33cc5347f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
