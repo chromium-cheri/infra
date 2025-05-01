@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e53006ca_39fbb85c",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-01T17:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c4de21d_4f8623ba",
+      "range": {
+        "startLine": 678,
+        "startChar": 22,
+        "endLine": 678,
+        "endChar": 32
+      },
+      "revId": "474806c32aa3832b09086e417e7dff5b0e61d88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b50006d_c64c6ab0",
@@ -107,6 +131,24 @@
       "side": 1,
       "message": "See above, I think we can cut this down a bit more actually...",
       "parentUuid": "8b50006d_c64c6ab0",
+      "revId": "474806c32aa3832b09086e417e7dff5b0e61d88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c781ea8a_aee160b2",
+        "filename": "infra/config/subprojects/luci-go.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-01T17:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d871414_8b34d3a1",
       "revId": "474806c32aa3832b09086e417e7dff5b0e61d88c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
