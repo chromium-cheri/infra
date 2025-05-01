@@ -63,6 +63,30 @@
       },
       "revId": "a1b03ea81ee6e7a93d7a580c67d605ceb4864bb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f7113e5_79648bce",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-01T22:11:05Z",
+      "side": 1,
+      "message": "i think there is misunderstanding. i am telling that we can remove whole logic about the pull image in the Start function as it should be handled by client always. so that will reduce change in the cl.",
+      "parentUuid": "c8496629_18944846",
+      "range": {
+        "startLine": 142,
+        "startChar": 92,
+        "endLine": 142,
+        "endChar": 106
+      },
+      "revId": "a1b03ea81ee6e7a93d7a580c67d605ceb4864bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
