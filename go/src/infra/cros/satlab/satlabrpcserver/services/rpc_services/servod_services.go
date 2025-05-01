@@ -168,7 +168,7 @@ func (s *SatlabRpcServiceServer) startServodContainer(ctx context.Context, in *a
 		Exec:       getExecCmd(in),
 		Volumes:    generateVols(in),
 	}
-	return c.Start(ctx, in.GetServodDockerContainerName(), containerArgs, time.Minute)
+	return c.Start(ctx, in.GetServodDockerContainerName(), containerArgs, false, time.Minute)
 }
 
 // getExecCmd return the Docker container exec command for StartServodRequest.
