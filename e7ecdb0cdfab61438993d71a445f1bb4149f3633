@@ -33,6 +33,24 @@
       "message": "Code LGTM but will wait for the LED job to run and succeed. Also we roll staging to prod today so if the led job is done before we\u0027ve rolled I\u0027ll wait just a bit to give my approval so we can let this bake in staging.",
       "revId": "e7ecdb0cdfab61438993d71a445f1bb4149f3633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af462a8a_f3a7bd7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-05-01T16:15:04Z",
+      "side": 1,
+      "message": "SGTM - though since this change only impacts kernel tests, which don\u0027t run in prod today, I don\u0027t think the staging-soak will give us a useful signal",
+      "parentUuid": "1fae3c76_6857159d",
+      "revId": "e7ecdb0cdfab61438993d71a445f1bb4149f3633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
