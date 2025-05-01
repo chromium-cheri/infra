@@ -16,6 +16,23 @@
       "message": "+led build, where the InstallRequest includes KernelPrebuilts: https://ci.chromium.org/ui/b/8716062003691943297",
       "revId": "e7ecdb0cdfab61438993d71a445f1bb4149f3633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fae3c76_6857159d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-01T16:11:59Z",
+      "side": 1,
+      "message": "Code LGTM but will wait for the LED job to run and succeed. Also we roll staging to prod today so if the led job is done before we\u0027ve rolled I\u0027ll wait just a bit to give my approval so we can let this bake in staging.",
+      "revId": "e7ecdb0cdfab61438993d71a445f1bb4149f3633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
