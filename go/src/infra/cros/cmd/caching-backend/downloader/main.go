@@ -528,8 +528,10 @@ func extractTarAndWriteHeader(ctx context.Context, r io.Reader, fileName string,
 	tarReader := tar.NewReader(r)
 	for {
 		select {
+		// If the context is cancelled, stop trying to read the tar.
 		case <-ctx.Done():
-			break
+			err := fmt.Errorf("context cancelled while reading tar: %w", ctx.Err())
+			return nil, http.StatusInternalServerError, err
 		default:
 		}
 
