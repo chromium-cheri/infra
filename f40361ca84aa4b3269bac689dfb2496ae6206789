@@ -280,6 +280,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "206dba7d_e06205ac",
+        "filename": "go/src/infra/build/siso/skyframe/skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-02T04:36:20Z",
+      "side": 1,
+      "message": "FYI, as I discussed with @philwo@google.com offline, I intend to come up with metrics proving the usefulness of this before actually using it in siso. There\u0027s still a fair amount of work left for that though.",
+      "parentUuid": "3183f248_5e586b8d",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "326caa90_e49363ad",
