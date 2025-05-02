@@ -22,6 +22,30 @@
       },
       "revId": "7430dc1391e8eccaded1df2f9a3a99b0a0e06812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3791e669_86058fbe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-05-02T05:57:20Z",
+      "side": 1,
+      "message": "+1, that sounds like a good idea to avoid accidentally regressing in the future.",
+      "parentUuid": "228b016b_9c5855cb",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "7430dc1391e8eccaded1df2f9a3a99b0a0e06812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
