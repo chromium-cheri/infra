@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e49028_9b4010b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-02T05:25:47Z",
+      "side": 1,
+      "message": "The main issues I see in this CL is:\n1. It has a lot of generated comments, we should probably clean those up.\n2. Several files are quite big, and can be broken down into smaller components.\n\nGenerally though as a base for moving the entire SOM to React I think this is good enough as long as there are no major functionality bugs.",
+      "revId": "5d2c50d82bef1f6b2af49f98d410ed0494f04caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e2d373_770b2c92",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-02T05:25:47Z",
+      "side": 1,
+      "message": "nit: perhaps this can be removed or reworded?",
+      "revId": "5d2c50d82bef1f6b2af49f98d410ed0494f04caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c9d611_25cb7453",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-02T05:25:47Z",
+      "side": 1,
+      "message": "q: what is this library used for?",
+      "revId": "5d2c50d82bef1f6b2af49f98d410ed0494f04caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a75a60_5f3ea891",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/alert_category.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-02T05:25:47Z",
+      "side": 1,
+      "message": "nit: the React.FC\u003c\u003e is redundant",
+      "revId": "5d2c50d82bef1f6b2af49f98d410ed0494f04caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668e8361_e5eacfb1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/alert_category.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-02T05:25:47Z",
+      "side": 1,
+      "message": "nit: delete comment",
+      "revId": "5d2c50d82bef1f6b2af49f98d410ed0494f04caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0667a88_55ee24dd",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/alert_item.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-02T05:25:47Z",
+      "side": 1,
+      "message": "this file should probably be split into multiple components",
+      "revId": "5d2c50d82bef1f6b2af49f98d410ed0494f04caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474c67c0_0a4c231c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/alert_view.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-02T05:25:47Z",
+      "side": 1,
+      "message": "nit: Delete these comments, ditto below",
+      "revId": "5d2c50d82bef1f6b2af49f98d410ed0494f04caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2921cfbc_72e05f74",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/hooks/use_alert_annotations.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-02T05:25:47Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Large Change: This change adds 1849 lines of production code. Consider splitting this change into smaller ones.\n\nAnalyzer Description: Flags large changes with a warning\nOwner: tne@google.com\n\nThis change adds 1849 lines of production code. Consider splitting this change into smaller ones.\nSmall changes get reviewed faster and more thoroughly, are less likely to introduce bugs, and are easier to roll back if needed.\nYou can bypass this warning by adding BYPASS_LARGE_CHANGE_WARNING to the change description. (Google-internal: See go/large-change-nudge)",
+      "revId": "5d2c50d82bef1f6b2af49f98d410ed0494f04caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4babe1f_06da4776",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/hooks/use_alert_annotations.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2025-05-02T05:25:47Z",
+      "side": 1,
+      "message": "this file can be split as well",
+      "fixSuggestions": [
+        {
+          "fixId": "053ca01a_a7df84aa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/sheriff-o-matic/frontend/src/hooks/use_alert_annotations.ts",
+              "range": {
+                "startLine": 5,
+                "startChar": 0,
+                "endLine": 5,
+                "endChar": 0
+              },
+              "replacement": "// TODO(gatong): This file is too large, split it into smaller parts.\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d2c50d82bef1f6b2af49f98d410ed0494f04caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
