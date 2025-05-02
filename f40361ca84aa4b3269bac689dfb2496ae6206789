@@ -139,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73355c5d_72b18007",
+        "filename": "go/src/infra/build/siso/skyframe/calculating_skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-02T04:34:42Z",
+      "side": 1,
+      "message": "Interface is insufficient as each SkyKey has a corresponding SkyValue type.\n\nFor example, consider the following function definitions:\n```\nfunc Foo() FooValue\nfunc Bar() BarValue\n```\n\nIn skygraph, they would be implemented as the following:\n```\ntype FooKey struct {...}\nfunc (FooKey k) impl() FooValue {...}\ntype BarKey struct {...}\nfunc (BarKey k) impl() BarValue {...}\n```\n\nAnd thus, we want to be able to call:\n```\nExecute(graph, FooKey{}) // should return *FooValue\nExecute(graph, BarKey{}) // should return *BarValue\n```",
+      "parentUuid": "f90950bc_f40b09d8",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5fd48ec_3e894927",
@@ -240,6 +258,24 @@
       "side": 1,
       "message": "So, you\u0027re trying to introduce new build graph similar with bazel, other than ninja?\n\nbulid.ninja need to be read all graph even if it uses partial build graph..",
       "parentUuid": "9d85c931_6ddce982",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3183f248_5e586b8d",
+        "filename": "go/src/infra/build/siso/skyframe/skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-02T04:34:42Z",
+      "side": 1,
+      "message": "No, not a new build graph. Essentially all this does is to introduce caching layer, so that each subsequent invocation of siso won\u0027t re-execute things that were already done in a previous invocation and remain unchanged.",
+      "parentUuid": "9e0d5e98_833b114d",
       "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
