@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "239a4c15_9cae6414",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-02T19:48:21Z",
+      "side": 1,
+      "message": "I\u0027m honestly not sure. The cloud bot thing requires that we create a tunnel so we can connect to the DUT. I wasn\u0027t sure what that could proxy. I also wasn\u0027t sure how the wiring service worked either. I just went with `ssh` since it seems like the easiest way to get something working. I can try adding a direct `adb` connection down the line.",
+      "parentUuid": "8ef790eb_ca111d1f",
+      "range": {
+        "startLine": 12,
+        "startChar": 59,
+        "endLine": 13,
+        "endChar": 39
+      },
+      "revId": "c61d85ba87cd9add801bf032169ca429da88ff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6faed49f_8f4972e4",
         "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/adb.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-01T12:10:40Z",
       "side": 1,
       "message": "following go\u0027s convention, I assume this should be `ADB` instead of `Adb`?",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "c61d85ba87cd9add801bf032169ca429da88ff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "025b87d2_1f9de219",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-02T19:48:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6faed49f_8f4972e4",
       "range": {
         "startLine": 30,
         "startChar": 5,
@@ -60,6 +108,30 @@
       "writtenOn": "2025-04-30T22:07:29Z",
       "side": 1,
       "message": "Please fix this WARNING reported by golangci-lint: Linter: govet\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: govet\n\nprintf: log.Printf does not support error-wrapping directive %w",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "c61d85ba87cd9add801bf032169ca429da88ff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8634a56c_af99c6d1",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-02T19:48:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10efa82e_2491822d",
       "range": {
         "startLine": 73,
         "startChar": 0,
@@ -154,6 +226,30 @@
       "writtenOn": "2025-05-01T12:10:40Z",
       "side": 1,
       "message": "I think it makes sense to change this. Just checked it quickly, seems that this is configurable in go_crypto/ssh package which sshforwarder is using.\n\nFeel free to contribute to it :)",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "c61d85ba87cd9add801bf032169ca429da88ff43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9768bd_54856e8d",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/mux.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-02T19:48:21Z",
+      "side": 1,
+      "message": "https://critique.corp.google.com/cl/754054088",
+      "parentUuid": "7033d4a7_68cd8c6a",
       "range": {
         "startLine": 17,
         "startChar": 4,
