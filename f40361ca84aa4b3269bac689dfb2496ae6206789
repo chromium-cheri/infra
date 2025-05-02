@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6cc0cfb_bc26910d",
+        "filename": "go/src/infra/build/siso/skyframe/calculating_skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-02T05:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "187fff30_a5dbfa5e",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c347fec4_d42507ca",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-05-01T05:18:40Z",
       "side": 1,
       "message": "need this?\n\nfirst caller of Execute should pass *DepCollector, not *CalculatingSkyGraph?",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e69ca6a3_01d83715",
+        "filename": "go/src/infra/build/siso/skyframe/calculating_skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-02T05:31:41Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you\u0027re trying to say here. My intent was that the first caller of execute would pass a `CalculatingSkyGraph`. I think it makes for a cleaner API.",
+      "parentUuid": "c347fec4_d42507ca",
       "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -157,6 +193,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d533da0_a2c14955",
+        "filename": "go/src/infra/build/siso/skyframe/calculating_skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-02T05:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "080bc8ba_3b26cf51",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7cffdbc_682e40f0",
+        "filename": "go/src/infra/build/siso/skyframe/calculating_skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-02T05:31:41Z",
+      "side": 1,
+      "message": "I\u0027m not particularly confident with contexts, so I made sure to upload them in a different patchset so they were easy to review (compare patchset 12 to 13).\n\nIs it just a case of plumbing them through, or do I need to add errors to the return values so I can deal with `context.Canceled` and `context.DeadlineExceeded`?",
+      "parentUuid": "a9f1446d_9f07bf0e",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5fd48ec_3e894927",
@@ -176,6 +248,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db4137bf_dc3e65ef",
+        "filename": "go/src/infra/build/siso/skyframe/calculating_skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-02T05:31:41Z",
+      "side": 1,
+      "message": "Could you explain this in more detail? I understand the rationale and agree with your statement as a general principle, but in this specific example, I have provided both a synchronous and asynchronous API, and there are very good use cases for both. For example, consider a function that first needs to collect information from three different places. Users, if given only the synchronous version, would almost universally write:\n```\nfoo :\u003d Execute(dc, FooKey{})\nbar :\u003d Execute(dc, BarKey{})\nbaz :\u003d Execute(dc, BazKey{})\n```\n\nHowever, given the async API, a user could easily write the following code, which can have significantly better performance.\n```\nfooCh :\u003d ExecuteAsync(dc, FooKey{})\nbarCh :\u003d ExecuteAsync(dc, BarKey{})\nbaz :\u003d Execute(dc, BazKey{})\nfoo :\u003d \u003c- fooCh\nbar :\u003d \u003c- barCh\n```\n\nOf course, you can write the following code without the `ExecuteAsync` function. You can always, instead of writing `ExecuteAsync(dc, FooKey{})`, write:\n```\nch :\u003d make(chan FooValue)\ngo func() {\n  ch \u003c- Execute(dc, FooKey{})\n}()\n\nvalue :\u003d \u003c- ch\n```\n\nHowever, I see no advantages to doing so:\n* It\u0027s slower (`ExecuteAsync` only creates goroutines if it was unable to find the key in the map)\n  * While goroutines are *relatively* cheap and it\u0027s perfectly reasonable to create a goroutine every time you get a cache miss, it may be more problematic to do so in the hot path of cache hits.\n* It\u0027s much harder to read\n* It\u0027s much more error-prone (5 lines which you can potentially write a bug on instead of one)\n  * In fact, I accidentally wrote a bug and only just noticed it and left it in there on purpose - I didn\u0027t set the channel size to 1, leaving dangling goroutines blocked until the channel is received.",
+      "parentUuid": "e5fd48ec_3e894927",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95a26c83_c538b0bc",
         "filename": "go/src/infra/build/siso/skyframe/invalidating_skygraph.go",
         "patchSetId": 11
@@ -187,6 +277,24 @@
       "writtenOn": "2025-05-01T05:18:40Z",
       "side": 1,
       "message": "need this under lock?",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a274e5_318f3611",
+        "filename": "go/src/infra/build/siso/skyframe/invalidating_skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-02T05:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95a26c83_c538b0bc",
       "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -317,6 +425,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b22b7db9_5fdebcc9",
+        "filename": "go/src/infra/build/siso/skyframe/skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-02T05:31:41Z",
+      "side": 1,
+      "message": "I did it because I\u0027m not opposed to it, but could you explain the specific rationale behind it?\n\nIt feels to me a lot like different syntactic sugar for the same thing (and maybe it\u0027s the fact that I\u0027m not as used to channels as mutexes, but a mutex was more readable to me).",
+      "parentUuid": "326caa90_e49363ad",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1215ce40_3b5b9931",
         "filename": "go/src/infra/build/siso/skyframe/skygraph.go",
         "patchSetId": 11
@@ -328,6 +454,24 @@
       "writtenOn": "2025-05-01T05:18:40Z",
       "side": 1,
       "message": "what is SkyValueWrapper?",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fb80c83_aa3e00bf",
+        "filename": "go/src/infra/build/siso/skyframe/skygraph.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-02T05:31:41Z",
+      "side": 1,
+      "message": "Sorry, I renamed it to SkyNode and missed this",
+      "parentUuid": "1215ce40_3b5b9931",
       "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -345,6 +489,24 @@
       "writtenOn": "2025-05-01T05:18:40Z",
       "side": 1,
       "message": "need this?\nwho needs impl?",
+      "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c6a79b_ada19a71",
+        "filename": "go/src/infra/build/siso/skyframe/skykey.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-02T05:31:41Z",
+      "side": 1,
+      "message": "See the test for an example.\n\nThis is needed for type inference, to ensure that executing a SkyKey returns the correct type, rather than just a generic value of unknown type.",
+      "parentUuid": "db7b2413_544b20c6",
       "revId": "f40361ca84aa4b3269bac689dfb2496ae6206789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
