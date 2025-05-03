@@ -16,6 +16,236 @@
       "message": "This CL implement SetServod for both satlab and labstation.",
       "revId": "9e0c77baaf035483b25efa4dc0df5d02cae2b650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad225432_723663c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-03T01:11:25Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "9e0c77baaf035483b25efa4dc0df5d02cae2b650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084a3c59_a3ca35ae",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-03T01:11:25Z",
+      "side": 1,
+      "message": "please replace with control name for readability.",
+      "range": {
+        "startLine": 360,
+        "startChar": 56,
+        "endLine": 360,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c2f843ae_ff586217",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+              "range": {
+                "startLine": 360,
+                "startChar": 0,
+                "endLine": 362,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, fmt.Errorf(\"failed to send set request to servod control %s at port %d: %w\",\n\t\t\treq.GetControl(), req.GetStationId().GetServodPort(), err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9e0c77baaf035483b25efa4dc0df5d02cae2b650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61687179_13f92201",
+        "filename": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-03T01:11:25Z",
+      "side": 1,
+      "message": "missed it last time with GetServod, but i think better to create request struct for both cases as it will allowed to extend in future and provide better way to understand incoming params.\n\nI kept ai recommendation as example.",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 106
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8bb9b291_ca279909",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "\n// GetServodRequest is the request for GetServod.\ntype GetServodRequest struct {\n\tHost    string\n\tPort    int32\n\tControl string\n}\n"
+            },
+            {
+              "path": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "func GetServod(ctx context.Context, req *GetServodRequest) (*bols.GetServodResponse, error) {\n\tcl :\u003d xmlrpc.New(req.Host, int(req.Port))\n\tresp, err :\u003d cl.Execute(ctx, xmlrpc.NewCall(\"get\", string(req.Control)))\n"
+            },
+            {
+              "path": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, fmt.Errorf(\"failed to get control %q from servod: %w\", req.Control, err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, fmt.Errorf(\"failed to parse value for control %q from servod: %w\", req.Control, err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "\treturn \u0026bols.GetServodResponse{Control: req.Control, Value: value}, nil\n}\n\n// SetServodRequest is the request for SetServod.\ntype SetServodRequest struct {\n\tHost        string\n\tPort        int32\n\tControl     string\n\tServodValue *bols.ServodValue\n"
+            },
+            {
+              "path": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "func SetServod(ctx context.Context, req *SetServodRequest) (*bols.SetServodResponse, error) {\n\tcl :\u003d xmlrpc.New(req.Host, int(req.Port))\n\tcall, err :\u003d servodValueToXMLRequest(\"set\", req.Control, req.ServodValue)\n"
+            },
+            {
+              "path": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, fmt.Errorf(\"failed to get control %q from servod: %w\", req.Control, err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9e0c77baaf035483b25efa4dc0df5d02cae2b650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63a300c_7e2e0db0",
+        "filename": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-03T01:11:25Z",
+      "side": 1,
+      "message": "nits: maybe print output as debug logs for future reading?",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c88d8d92_cd804932",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/chromiumos/config/go/test/api\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/common/logging\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "\tresp, err :\u003d cl.Execute(ctx, call)\n\tif err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "\tlogging.Debugf(ctx, \"Set servod control %q to %q, response: %v\", control, servodValue, resp)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9e0c77baaf035483b25efa4dc0df5d02cae2b650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
