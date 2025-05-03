@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7171f5d0_4b5d542f",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-03T03:33:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084a3c59_a3ca35ae",
+      "range": {
+        "startLine": 360,
+        "startChar": 56,
+        "endLine": 360,
+        "endChar": 62
+      },
+      "revId": "9e0c77baaf035483b25efa4dc0df5d02cae2b650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61687179_13f92201",
@@ -177,6 +201,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44342b97_a900f81d",
+        "filename": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-03T03:33:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61687179_13f92201",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 106
+      },
+      "revId": "9e0c77baaf035483b25efa4dc0df5d02cae2b650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a63a300c_7e2e0db0",
@@ -244,6 +292,30 @@
           ]
         }
       ],
+      "revId": "9e0c77baaf035483b25efa4dc0df5d02cae2b650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5590fb_acb49d5b",
+        "filename": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-03T03:33:10Z",
+      "side": 1,
+      "message": "Not sure how to do it. I will think about it and take care of it in future CLs.",
+      "parentUuid": "a63a300c_7e2e0db0",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 5
+      },
       "revId": "9e0c77baaf035483b25efa4dc0df5d02cae2b650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
