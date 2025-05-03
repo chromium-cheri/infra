@@ -87,6 +87,30 @@
       },
       "revId": "a1b03ea81ee6e7a93d7a580c67d605ceb4864bb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f69105bc_2c8d82ae",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-05-03T15:14:01Z",
+      "side": 1,
+      "message": "I believe this code path is still active right? https://chromium.googlesource.com/infra/infra/go/src/infra/+/2d94f17a8191/cros/satlab/satlabrpcserver/services/rpc_services/servod_services.go#171\nIf so, then can\u0027t remove pull codepath in Start because servod relies on it to pull the current release version of the container image before starting.  I can refactor the code in servod_services, but didn\u0027t want to touch too many modules.",
+      "parentUuid": "4f7113e5_79648bce",
+      "range": {
+        "startLine": 142,
+        "startChar": 92,
+        "endLine": 142,
+        "endChar": 106
+      },
+      "revId": "a1b03ea81ee6e7a93d7a580c67d605ceb4864bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
