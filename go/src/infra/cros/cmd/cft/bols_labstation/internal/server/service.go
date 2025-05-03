@@ -353,8 +353,14 @@ func (s *service) GetServod(ctx context.Context, req *bols.GetServodRequest) (*b
 }
 
 // SetServod sets value to a servod control.
-func (s *service) SetServod(context.Context, *bols.SetServodRequest) (*bols.SetServodResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method SetServod not implemented")
+func (s *service) SetServod(ctx context.Context, req *bols.SetServodRequest) (*bols.SetServodResponse, error) {
+	rpsn, err := xmlrpc.SetServod(ctx, "localhost",
+		req.GetStationId().GetServodPort(), req.GetControl(), req.GetValue())
+	if err != nil {
+		return nil, fmt.Errorf("failed to send set request to servod at port %d: %w",
+			req.GetStationId().GetServodPort(), err)
+	}
+	return rpsn, nil
 }
 
 // GetServodVersion reads version of started servod.
