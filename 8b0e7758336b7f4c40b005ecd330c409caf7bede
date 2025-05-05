@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3703632_ca2eafd6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2026,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-05T20:38:00Z",
+      "side": 1,
+      "message": "if we want to polutae anything like that then use paris will be more appropriate as PARIS is responsible for data generation for UFS.",
+      "range": {
+        "startLine": 2026,
+        "startChar": 3,
+        "endLine": 2026,
+        "endChar": 46
+      },
+      "revId": "8b0e7758336b7f4c40b005ecd330c409caf7bede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
