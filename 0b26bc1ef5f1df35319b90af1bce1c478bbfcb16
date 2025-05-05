@@ -33,6 +33,24 @@
       "message": "add unittest in vm_test.go?",
       "revId": "0b26bc1ef5f1df35319b90af1bce1c478bbfcb16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65734c94_60960d35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002368
+      },
+      "writtenOn": "2025-05-05T22:02:25Z",
+      "side": 1,
+      "message": "how to manually run vm_test.go?",
+      "parentUuid": "ef904b10_4212b9ef",
+      "revId": "0b26bc1ef5f1df35319b90af1bce1c478bbfcb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
