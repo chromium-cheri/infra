@@ -293,6 +293,94 @@
     ]
   },
   {
+    "cmd": [],
+    "name": "check changes",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@changes@milo_ui: True@@@",
+      "@@@STEP_LOG_LINE@changes@swarming_ui: False@@@",
+      "@@@STEP_LOG_END@changes@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "diff",
+      "--name-only",
+      "--cached",
+      "milo/ui"
+    ],
+    "cwd": "[CACHE]/builder/infra/go/src/go.chromium.org/luci",
+    "env": {
+      "UV_USE_IO_URING": "0",
+      "npm_config_cache": "[CACHE]/npmcache/npm",
+      "npm_config_prefix": "[CACHE]/npmcache/pfx"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[CACHE]/npmcache/pfx/bin",
+        "[CACHE]/nodejs/bin"
+      ]
+    },
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "infra/luci/luci-go:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "check changes.get change list on milo/ui",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@change list@milo/ui/foo.js@@@",
+      "@@@STEP_LOG_END@change list@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "diff",
+      "--name-only",
+      "--cached",
+      "swarming/server/ui2"
+    ],
+    "cwd": "[CACHE]/builder/infra/go/src/go.chromium.org/luci",
+    "env": {
+      "UV_USE_IO_URING": "0",
+      "npm_config_cache": "[CACHE]/npmcache/npm",
+      "npm_config_prefix": "[CACHE]/npmcache/pfx"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[CACHE]/npmcache/pfx/bin",
+        "[CACHE]/nodejs/bin"
+      ]
+    },
+    "infra_step": true,
+    "luci_context": {
+      "realm": {
+        "name": "infra/luci/luci-go:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "check changes.get change list on swarming/server/ui2",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_END@change list@@@"
+    ]
+  },
+  {
     "cmd": [
       "npm",
       "ci",
