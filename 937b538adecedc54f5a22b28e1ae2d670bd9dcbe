@@ -16,6 +16,24 @@
       "message": "LGTM, can we add some new docs to the README though? I\u0027m not sure I totally understand the context of the command",
       "revId": "937b538adecedc54f5a22b28e1ae2d670bd9dcbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8425672b_2cd273b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-05-05T09:12:03Z",
+      "side": 1,
+      "message": "This commands would simplify current flow of prepairing and validating new chameleon bundle, basically the flow would be straightforward\nbtpeer_manager chameleond pre-verification --prod start {cros_version} \nand then you can cancel it or release with 2 other commands, depend on results from testhause. \n\nRight now you need to do all steps manually and it\u0027s error prone, so commands would simplify that. \n\nI will update. README to cover that",
+      "parentUuid": "2b9be271_f621c843",
+      "revId": "937b538adecedc54f5a22b28e1ae2d670bd9dcbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
