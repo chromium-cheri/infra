@@ -57,6 +57,30 @@
       ],
       "revId": "1c960a59b8020342b6fe3c58ede81ad3a3c270c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e9055c7_59ef429a",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-05-05T23:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51f47a0d_cca928f6",
+      "range": {
+        "startLine": 581,
+        "startChar": 3,
+        "endLine": 581,
+        "endChar": 32
+      },
+      "revId": "1c960a59b8020342b6fe3c58ede81ad3a3c270c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
