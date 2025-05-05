@@ -7,9 +7,9 @@ package maskutils
 import (
 	"testing"
 
-	"go.chromium.org/luci/common/testing/typed"
-
 	fleetcostpb "go.chromium.org/infra/cros/fleetcost/api/models"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 // TestUpdateCostIndicatorProtoHappyPath tests the happy path where the two protos are compatible
@@ -118,9 +118,7 @@ func TestUpdateCostIndicatorProto(t *testing.T) {
 			UpdateCostIndicatorProto(tt.dst, tt.src, tt.fieldmask)
 			got := tt.dst
 			want := tt.output
-			if diff := typed.Got(got).Want(want).Diff(); diff != "" {
-				t.Errorf("unexpected diff: %s", diff)
-			}
+			assert.That(t, got, should.Match(want))
 		})
 	}
 }

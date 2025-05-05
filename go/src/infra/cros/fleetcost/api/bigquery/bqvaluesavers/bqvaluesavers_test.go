@@ -15,10 +15,10 @@ import (
 
 	"cloud.google.com/go/bigquery"
 
-	"go.chromium.org/luci/common/testing/typed"
-
 	bqpb "go.chromium.org/infra/cros/fleetcost/api/bigquery"
 	"go.chromium.org/infra/cros/fleetcost/api/bigquery/bqvaluesavers"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 // TestResultSaverSimple tests saving a ResultSaver.
@@ -50,7 +50,5 @@ func TestResultSaverSimple(t *testing.T) {
 		"hourly_cloud_cost":     0.02,
 	}
 
-	if diff := typed.Got(row).Want(expected).Diff(); diff != "" {
-		t.Errorf("unexpected diff (-want +got): %s", diff)
-	}
+	assert.That(t, row, should.Match(expected))
 }
