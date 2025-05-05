@@ -22,6 +22,30 @@
       },
       "revId": "8b0e7758336b7f4c40b005ecd330c409caf7bede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "436522c7_5bb45436",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2026,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-05-05T20:45:34Z",
+      "side": 1,
+      "message": "You are welcome to refactor this, but the last place you told me to move the code to broke running tests.",
+      "parentUuid": "d3703632_ca2eafd6",
+      "range": {
+        "startLine": 2026,
+        "startChar": 3,
+        "endLine": 2026,
+        "endChar": 46
+      },
+      "revId": "8b0e7758336b7f4c40b005ecd330c409caf7bede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
