@@ -330,7 +330,7 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 				}
 				return nil
 			}
-			if now := time.Now(); fi.ModTime().After(now) {
+			if now := time.Now().Add(5 * time.Second); fi.ModTime().After(now) {
 				clog.Warningf(gctx, "future timestamp on %q: mtime=%s now=%s", ent.Name, fi.ModTime(), now)
 				return fmt.Errorf("future timestamp on %q: mtime=%s now=%s", ent.Name, fi.ModTime(), now)
 			}

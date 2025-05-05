@@ -392,7 +392,7 @@ func (hfs *HashFS) Stat(ctx context.Context, root, fname string) (FileInfo, erro
 				return FileInfo{}, err
 			default:
 				mtime := lfi.ModTime()
-				if now := time.Now(); mtime.After(now) {
+				if now := time.Now().Add(5 * time.Second); mtime.After(now) {
 					clog.Warningf(ctx, "future timestamp on %s: mtime=%s now=%s", fullname, mtime, now)
 					return FileInfo{}, fmt.Errorf("future timestamp on %s: mtime=%s now=%s", fullname, mtime, now)
 				}
@@ -1583,7 +1583,7 @@ func (e *entry) init(ctx context.Context, fname string, executables map[string]b
 		e.err = err
 		return
 	}
-	if now := time.Now(); fi.ModTime().After(now) {
+	if now := time.Now().Add(5 * time.Second); fi.ModTime().After(now) {
 		clog.Warningf(ctx, "future timestamp on %s: mtime=%s now=%s", fname, fi.ModTime(), now)
 		e.err = fmt.Errorf("future timestamp on %s: mtime=%s now=%s", fname, fi.ModTime(), now)
 		return
