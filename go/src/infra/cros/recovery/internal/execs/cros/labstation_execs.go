@@ -14,6 +14,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/infra/cros/recovery/internal/components/cros"
+	"go.chromium.org/infra/cros/recovery/internal/components/linux"
 	"go.chromium.org/infra/cros/recovery/internal/execs"
 	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/infra/cros/recovery/logger/metrics"
@@ -25,6 +26,8 @@ const (
 	oldMessagesLogSizeThreshold     = "50M"
 	// A specific firmware for servo dock, applies to servo_v4.1 only.
 	genesysLogicFirmwarePath = "/usr/share/fwupd/remotes.d/vendor/firmware/be2c9146ff4cfac5d647376c39ce0b78151e9f1a785a287e93ac3968aff2ed50-GenesysLogic_GL3590_64.17.cab"
+	// A flag file to determine whether to trigger check_ethernet.hook
+	labMachineFlagFile = "/mnt/stateful_partition/.labmachine"
 )
 
 // cleanTmpOwnerRequestExec cleans tpm owner requests.
@@ -203,6 +206,14 @@ func checkUsedInodePercentageLowerThanThreshold(ctx context.Context, info *execs
 	return nil
 }
 
+func AssertLabMachineFlagFileDoesNotExist(ctx context.Context, info *execs.ExecInfo) error {
+	run := info.DefaultRunner()
+	if err := linux.IsPathExist(ctx, run, labMachineFlagFile); err == nil {
+		return errors.Reason("assert lab machine flag file does not exists: flag file exists").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_clean_tmp_owner_request", cleanTmpOwnerRequestExec)
 	execs.Register("cros_validate_uptime", validateUptime)
@@ -213,4 +224,5 @@ func init() {
 	execs.Register("cros_update_genesys_logic_firmware", updateGenesysLogicFirmwareForServos)
 	execs.Register("cros_genesys_logic_firmware_image_exists", checkGenesysLogicFirmwareImageExists)
 	execs.Register("cros_check_used_inode_percentage_lower_than_threshold", checkUsedInodePercentageLowerThanThreshold)
+	execs.Register("cros_assert_lab_machine_flag_file_does_not_exists", AssertLabMachineFlagFileDoesNotExist)
 }

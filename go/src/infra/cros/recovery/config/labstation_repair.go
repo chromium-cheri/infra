@@ -21,6 +21,7 @@ func LabstationRepairConfig() *Configuration {
 		"System services is up",
 		"Clean up logs if necessary",
 		"Filesystem is writable",
+		"Assert lab machine flag file does not exists",
 		"Used Inodes percentage on stateful partition is lower than 50%",
 		"Check servod dependencies",
 		"cros_is_on_stable_version",
@@ -549,6 +550,32 @@ func LabstationRepairConfig() *Configuration {
 			RecoveryActions: []string{
 				"Powerwash repair labstation",
 			},
+		},
+		"Assert lab machine flag file does not exists": {
+			Docs: []string{
+				"Check and fail if the lab machine flag file exists",
+			},
+			Dependencies: []string{
+				"Device is SSHable",
+			},
+			ExecName: "cros_assert_lab_machine_flag_file_does_not_exists",
+			RecoveryActions: []string{
+				"Remove lab machine flag file",
+			},
+			AllowFailAfterRecovery: true,
+		},
+		"Remove lab machine flag file": {
+			Docs: []string{
+				"Remove lab machine flag file so check_ethernet hook is disabled",
+			},
+			Dependencies: []string{
+				"Device is SSHable",
+			},
+			ExecName: "cros_run_shell_command",
+			ExecExtraArgs: []string{
+				"rm /mnt/stateful_partition/.labmachine",
+			},
+			AllowFailAfterRecovery: true,
 		},
 	}
 	for k, v := range beforeLogActions {
