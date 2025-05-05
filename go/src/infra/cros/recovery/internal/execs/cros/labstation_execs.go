@@ -25,6 +25,8 @@ const (
 	oldMessagesLogSizeThreshold     = "50M"
 	// A specific firmware for servo dock, applies to servo_v4.1 only.
 	genesysLogicFirmwarePath = "/usr/share/fwupd/remotes.d/vendor/firmware/be2c9146ff4cfac5d647376c39ce0b78151e9f1a785a287e93ac3968aff2ed50-GenesysLogic_GL3590_64.17.cab"
+	// A flag file to determine whether to trigger check_ethernet.hook
+	labMachineFlagFile = "/mnt/stateful_partition/.labmachine"
 )
 
 // cleanTmpOwnerRequestExec cleans tpm owner requests.
