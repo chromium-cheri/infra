@@ -5,7 +5,7 @@
 // Package ufspb contains the fleet service API.
 package ufspb
 
-//go:generate cproto -proto-path ../../../../..
+//go:generate cproto -proto-path ../../../../.. -proto-path ../../../../../go.chromium.org/chromiumos/config/proto/
 //go:generate svcdec -type FleetServer
 
 // Define a mock client here for the services that need a mock UFS.

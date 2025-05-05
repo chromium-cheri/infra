@@ -5,4 +5,4 @@
 // Package apibq contains the bigquery service API.
 package apibq
 
-//go:generate cproto -proto-path ../../../../../..
+//go:generate cproto -proto-path ../../../../../.. -proto-path ../../../../../../go.chromium.org/chromiumos/config/proto/
