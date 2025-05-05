@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "139110d6_75facfd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-05T23:41:47Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "1c960a59b8020342b6fe3c58ede81ad3a3c270c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51f47a0d_cca928f6",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-05T23:41:47Z",
+      "side": 1,
+      "message": "please drop it.",
+      "range": {
+        "startLine": 581,
+        "startChar": 3,
+        "endLine": 581,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f081320d_d3de1e8b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/labstation_repair.go",
+              "range": {
+                "startLine": 581,
+                "startChar": 0,
+                "endLine": 582,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "1c960a59b8020342b6fe3c58ede81ad3a3c270c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
