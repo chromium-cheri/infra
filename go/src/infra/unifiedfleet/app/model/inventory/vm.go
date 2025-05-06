@@ -47,6 +47,7 @@ type VMEntity struct {
 	Customer       string                `gae:"customer"`
 	SecurityLevel  string                `gae:"security_level"`
 	MibaRealm      string                `gae:"miba_realm,noindex"` // deprecated
+	Vmid           int64                 `gae:"vmid"`
 	// Follow others entities, store ufspb.VM bytes.
 	VM []byte `gae:",noindex"`
 }
@@ -102,6 +103,7 @@ func newVMEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, erro
 		SwarmingServer: swarmingInstance,
 		Customer:       customer,
 		SecurityLevel:  securityLevel,
+		Vmid:           p.GetVmid(),
 		VM:             vm,
 	}, nil
 }
