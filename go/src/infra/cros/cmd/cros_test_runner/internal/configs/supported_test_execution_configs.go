@@ -263,7 +263,7 @@ func hwConfigsForPlatformV2(cftHwStepsConfig *tpcommon.HwTestConfig, inputV2 *ap
 	mainConfigs = append(mainConfigs,
 		CtrStartAsync_CtrExecutor,
 		GcloudAuth_CtrExecutor,
-		ContainerReadLogs_ContainerExecutor)
+		ContainerReadLogs_ContainerExecutor.WithRequired(true))
 
 	if !cftHwStepsConfig.GetSkipStartingDutService() && platform == common.BotProviderGce {
 		mainConfigs = append(mainConfigs,

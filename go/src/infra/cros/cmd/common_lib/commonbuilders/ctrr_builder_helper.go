@@ -916,7 +916,7 @@ func DefaultDynamicCpconPublish(builder *DynamicTrv2Builder) []*api.CrosTestRunn
 							Generic: &api.GenericTemplate{
 								BinaryName:        "cpcon-publish",
 								DockerArtifactDir: "/tmp/cpcon-publish",
-								BinaryArgs:        []string{"server", "--port", "0"},
+								BinaryArgs:        []string{"server", "-port", "0"},
 								AdditionalVolumes: []string{"/creds/service_accounts:/keys/"},
 								Env:               []string{""},
 							},
