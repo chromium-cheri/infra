@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b69375_bf77609d",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-05-06T06:57:29Z",
+      "side": 1,
+      "message": "this should be a common/constant",
+      "range": {
+        "startLine": 319,
+        "startChar": 85,
+        "endLine": 319,
+        "endChar": 126
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f1db3c08_cc34be9f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/filters.go",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "\tdatastoreScope \u003d \"https://www.googleapis.com/auth/datastore\"\n\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/common/filters.go",
+              "range": {
+                "startLine": 319,
+                "startChar": 0,
+                "endLine": 320,
+                "endChar": 0
+              },
+              "replacement": "\ttokenSource :\u003d commonParams.AuthHelper.GetTokenSource(CTPv2DockerKeyFileLocations, datastoreScope)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1b1f79961867d823c3b413cde68127605a012163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b989b6_1ced88e7",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-05-06T06:57:29Z",
+      "side": 1,
+      "message": "I think we were planning to call regular CTR flow if cloudRun for some reason fails. In that case, would this auth work?",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "451f4d0f_6fc4cd36",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/main.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO (b/323064438): Add fallback to regular auth if cloud run auth fails.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1b1f79961867d823c3b413cde68127605a012163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d499e93_d9df07db",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/cros-ddd-filter/helpers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-05-06T06:57:29Z",
+      "side": 1,
+      "message": "move to common/constant",
+      "range": {
+        "startLine": 59,
+        "startChar": 79,
+        "endLine": 59,
+        "endChar": 119
+      },
+      "revId": "1b1f79961867d823c3b413cde68127605a012163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

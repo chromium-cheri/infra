@@ -16,6 +16,29 @@
       "message": "@bbrotherton@google.com Added for owners stamp",
       "revId": "60eba1f808aa9bd22baddf57d2d18847d12bfe01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701eabeb_b99e0035",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/partner-staging/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-05-06T06:57:29Z",
+      "side": 1,
+      "message": "nit: move to constant",
+      "range": {
+        "startLine": 46,
+        "startChar": 73,
+        "endLine": 46,
+        "endChar": 115
+      },
+      "revId": "60eba1f808aa9bd22baddf57d2d18847d12bfe01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
