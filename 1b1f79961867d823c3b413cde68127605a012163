@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43df8682_f9d3c876",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-06T16:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00b69375_bf77609d",
+      "range": {
+        "startLine": 319,
+        "startChar": 85,
+        "endLine": 319,
+        "endChar": 126
+      },
+      "revId": "1b1f79961867d823c3b413cde68127605a012163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55b989b6_1ced88e7",
@@ -93,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f805913_f8bfdb99",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-06T16:33:45Z",
+      "side": 1,
+      "message": "Yes, regular CTR flow will work with this auth",
+      "parentUuid": "55b989b6_1ced88e7",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "1b1f79961867d823c3b413cde68127605a012163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d499e93_d9df07db",
@@ -106,6 +154,30 @@
       "writtenOn": "2025-05-06T06:57:29Z",
       "side": 1,
       "message": "move to common/constant",
+      "range": {
+        "startLine": 59,
+        "startChar": 79,
+        "endLine": 59,
+        "endChar": 119
+      },
+      "revId": "1b1f79961867d823c3b413cde68127605a012163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1fa429f_1f251fd4",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/cros-ddd-filter/helpers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-06T16:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d499e93_d9df07db",
       "range": {
         "startLine": 59,
         "startChar": 79,
