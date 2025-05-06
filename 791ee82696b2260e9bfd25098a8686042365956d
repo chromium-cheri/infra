@@ -104,6 +104,30 @@
       ],
       "revId": "791ee82696b2260e9bfd25098a8686042365956d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be08ce7_8bcf2e39",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-06T17:54:34Z",
+      "side": 1,
+      "message": "Stdout and Stderr are of string type so we can\u0027t use them.\n\nFor the users that use non-custom stdout/stderr, they will continue need the non-empty Stdout and Stderr to get information.\n\nTherefore, we have to keep them there.\n\nBesides, default value for string is \"\" so there is no different.",
+      "parentUuid": "4640e505_0a2f2a04",
+      "range": {
+        "startLine": 348,
+        "startChar": 56,
+        "endLine": 348,
+        "endChar": 62
+      },
+      "revId": "791ee82696b2260e9bfd25098a8686042365956d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
