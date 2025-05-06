@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ac8c19_45bcfc35",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-06T21:03:21Z",
+      "side": 1,
+      "message": "nit: why not just more directly\n\n```\nif _has_changed_files(api, \"milo/ui\"):\n  RunMiloUITests(...)\nif _has_changed_files(api, \"swarming/server/ui2\"):\n  RunSwarmingUITests(...)\n```",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 38
+      },
+      "revId": "288ae7b8e56fae755614b9205ea25431b9348dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a4bb79_1fb9e022",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-06T21:03:21Z",
+      "side": 1,
+      "message": "There should be no `node` there... It is already in PATH, see line 60 (also expectation files).",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 41
+      },
+      "revId": "288ae7b8e56fae755614b9205ea25431b9348dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
