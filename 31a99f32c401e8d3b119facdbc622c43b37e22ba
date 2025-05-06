@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9c857e_6b213afe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-05-06T01:50:03Z",
+      "side": 1,
+      "message": "I want to see how it looks. Can you try amending this CL by adding some goconvey import. IIUC, it should fail presubmit builders.",
+      "revId": "31a99f32c401e8d3b119facdbc622c43b37e22ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
