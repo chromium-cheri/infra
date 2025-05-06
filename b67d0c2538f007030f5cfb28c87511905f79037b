@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7efbd2d9_356b0389",
+        "filename": "go/src/infra/cros/cmd/common_lib/cloudrun/command.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-06T22:36:18Z",
+      "side": 1,
+      "message": "[Feel free to ignore] nit. IMO naked returns are slightly odd since it gives the illusion of a no type return to newer golang readers. IMO i would just `return err` and define `var err error` above. The defer will work the same regardless.",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 7
+      },
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "216c0217_d6b8e29b",
+        "filename": "go/src/infra/cros/cmd/common_lib/cloudrun/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-06T22:36:18Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be an int type?\n\nAlso if you make it a custom type you can enforce validation on it to make sure that it\u0027s of those values only.",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5587f6_fc422560",
+        "filename": "go/src/infra/cros/cmd/common_lib/cloudrun/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-06T22:36:18Z",
+      "side": 1,
+      "message": "Similar to above, if you make this a custom type then you can enforce value validations.",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e82cffe8_0f3e7c09",
+        "filename": "go/src/infra/cros/cmd/common_lib/cloudrun/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-06T22:36:18Z",
+      "side": 1,
+      "message": "giga nit. to make it more idiomatic you can just name types in here without the CloudRun prefix so when you use them it\u0027ll be cloudrun.Target vs cloudrun.CloudRunTarget",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b9d2f9_f8933e95",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/constants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-06T22:36:18Z",
+      "side": 1,
+      "message": "Use the const above for one-touch changing of port",
+      "range": {
+        "startLine": 262,
+        "startChar": 42,
+        "endLine": 262,
+        "endChar": 47
+      },
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f011e86_1f585743",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-06T22:36:18Z",
+      "side": 1,
+      "message": "if nil?",
+      "range": {
+        "startLine": 163,
+        "startChar": 18,
+        "endLine": 163,
+        "endChar": 28
+      },
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce3400a7_dead2f2f",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-06T22:36:18Z",
+      "side": 1,
+      "message": "i could be reading this wrong but this won\u0027t trigger the default values since you are making the pointer not nil.",
+      "range": {
+        "startLine": 185,
+        "startChar": 3,
+        "endLine": 185,
+        "endChar": 45
+      },
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7635fac3_1c594794",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/uprever.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-06T22:36:18Z",
+      "side": 1,
+      "message": "I may be missing where this logic could\u0027ve been added but shouldn\u0027t we toss this behind a flag so it doens\u0027t always get uploaded and squash runtime containers by accident?",
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
