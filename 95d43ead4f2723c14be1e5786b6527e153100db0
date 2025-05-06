@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "def1801e_aa800dd0",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002368
+      },
+      "writtenOn": "2025-05-06T22:46:23Z",
+      "side": 1,
+      "message": "this method will be confusing. It returns name, not value for the new vmid field. Not sure if that\u0027s important.",
+      "range": {
+        "startLine": 200,
+        "startChar": 5,
+        "endLine": 200,
+        "endChar": 12
+      },
+      "revId": "95d43ead4f2723c14be1e5786b6527e153100db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
