@@ -16,6 +16,94 @@
       "message": "This CL enhance recovery\u0027s docker client to pass in custom stdin, stdout, and stderr. Please review.",
       "revId": "791ee82696b2260e9bfd25098a8686042365956d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8922710_430e2fec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-06T17:49:46Z",
+      "side": 1,
+      "message": "LGTM \u0026 comments",
+      "revId": "791ee82696b2260e9bfd25098a8686042365956d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4640e505_0a2f2a04",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-06T17:49:46Z",
+      "side": 1,
+      "message": "why not use stdout and stderr here? why do we need outBuf and errBuf if they are no longer in use (just remove them?",
+      "range": {
+        "startLine": 348,
+        "startChar": 56,
+        "endLine": 348,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "67d50787_2bcfa886",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/docker/docker.go",
+              "range": {
+                "startLine": 307,
+                "startChar": 0,
+                "endLine": 308,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/docker/docker.go",
+              "range": {
+                "startLine": 311,
+                "startChar": 0,
+                "endLine": 311,
+                "endChar": 0
+              },
+              "replacement": "\tvar outBuf, errBuf bytes.Buffer\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/docker/docker.go",
+              "range": {
+                "startLine": 317,
+                "startChar": 0,
+                "endLine": 318,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/docker/docker.go",
+              "range": {
+                "startLine": 348,
+                "startChar": 0,
+                "endLine": 349,
+                "endChar": 0
+              },
+              "replacement": "\tres :\u003d \u0026ExecResponse{ExitCode: iresp.ExitCode, Stdout: stdout.String(), Stderr: stderr.String()}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "791ee82696b2260e9bfd25098a8686042365956d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
