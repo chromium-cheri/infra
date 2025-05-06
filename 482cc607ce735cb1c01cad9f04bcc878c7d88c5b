@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8bdbbd5_06228860",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-06T22:17:15Z",
+      "side": 1,
+      "message": "use %w for print formatting errors.",
+      "range": {
+        "startLine": 627,
+        "startChar": 45,
+        "endLine": 627,
+        "endChar": 46
+      },
+      "revId": "482cc607ce735cb1c01cad9f04bcc878c7d88c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
