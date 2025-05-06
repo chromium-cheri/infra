@@ -22,6 +22,53 @@
       },
       "revId": "6e6bc0ef53dbc40dcfab75583cd8758aa77e3397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d87976_ef200283",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-06T23:39:24Z",
+      "side": 1,
+      "message": "if read the description right then update descriptions already wrong and the not all names are populated. this way it will be reported accurate. in future good to set some additional test to validate order change also.\n\nso i will keep it like that for now as more trustful.",
+      "parentUuid": "c347f244_c3de077c",
+      "range": {
+        "startLine": 218,
+        "startChar": 43,
+        "endLine": 218,
+        "endChar": 45
+      },
+      "revId": "6e6bc0ef53dbc40dcfab75583cd8758aa77e3397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce438a2_78a73b04",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-06T23:39:24Z",
+      "side": 1,
+      "message": "delete debug lines",
+      "range": {
+        "startLine": 550,
+        "startChar": 1,
+        "endLine": 550,
+        "endChar": 29
+      },
+      "revId": "6e6bc0ef53dbc40dcfab75583cd8758aa77e3397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
