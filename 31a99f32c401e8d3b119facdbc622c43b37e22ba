@@ -16,6 +16,24 @@
       "message": "I want to see how it looks. Can you try amending this CL by adding some goconvey import. IIUC, it should fail presubmit builders.",
       "revId": "31a99f32c401e8d3b119facdbc622c43b37e22ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b48745_30e47c0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-06T01:57:57Z",
+      "side": 1,
+      "message": "Very well, my skeptical friend.\n\nThe CL below, at very least, can\u0027t be uploaded without using `git cl upload --bypass-hooks`, which is a start.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/6515491",
+      "parentUuid": "1f9c857e_6b213afe",
+      "revId": "31a99f32c401e8d3b119facdbc622c43b37e22ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
