@@ -52,6 +52,24 @@
       "parentUuid": "66b48745_30e47c0d",
       "revId": "31a99f32c401e8d3b119facdbc622c43b37e22ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c25aa7d1_92754067",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-06T03:15:59Z",
+      "side": 1,
+      "message": "After doing some more digging the \"only touch new files\" thing is fundamental behavior.\n\nWe always run tools like `go vet` or whatever in the directories of the files that were affected, rather than just running them at the module root.",
+      "parentUuid": "5150fab6_2d53f7e0",
+      "revId": "31a99f32c401e8d3b119facdbc622c43b37e22ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
