@@ -7,11 +7,16 @@ package queryutils
 import (
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"cloud.google.com/go/bigquery"
 
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 )
+
+func TestNothing(t *testing.T) {
+	Convey("convey!", t, func() {}
+}
 
 func Test_convertQueryParameters(t *testing.T) {
 	t.Parallel()
