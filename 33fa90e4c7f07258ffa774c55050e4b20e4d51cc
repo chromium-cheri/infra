@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e23feb_2ba7072a",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-06T23:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac76280b_ee8f0495",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 14
+      },
+      "revId": "33fa90e4c7f07258ffa774c55050e4b20e4d51cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae010369_2ddc948a",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-06T23:19:42Z",
       "side": 1,
       "message": "I don\u0027t think this is necessary, considering there\u0027s only one step. Perhaps just rename \"run tests\" to \"swarming ui2 tests\" or something.\n\nIf anything, RunMiloUITests may benefit from nesting, since it has multiple steps.",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 35
+      },
+      "revId": "33fa90e4c7f07258ffa774c55050e4b20e4d51cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e432ab3_25d2f465",
+        "filename": "recipes/recipes/infra_frontend_tester.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-06T23:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae010369_2ddc948a",
       "range": {
         "startLine": 168,
         "startChar": 2,
