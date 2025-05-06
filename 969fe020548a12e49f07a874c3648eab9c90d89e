@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e74048_26c88748",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-06T22:15:45Z",
+      "side": 1,
+      "message": "I know this wasn\u0027t added in this CL but let\u0027s just remove this comment. It doesn\u0027t follow proper golang doc string style and isn\u0027t needed in general.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "55344f13_be9cc877",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/interface.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "969fe020548a12e49f07a874c3648eab9c90d89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
