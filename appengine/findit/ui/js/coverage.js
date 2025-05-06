@@ -3,6 +3,23 @@
  * found in the LICENSE file.
  */
 
+async function fetchTestTypes() {
+  const response = await fetch('your-api-endpoint');
+  const data = await response.json();
+  return data;
+}
+
+function populateTestTypes(data) {
+  const selectElement = document.getElementById('test_suite_type_select');
+
+  data.forEach(item => {
+    const option = document.createElement('option');
+    option.value = item.value;
+    option.text = item.text;
+    selectElement.appendChild(option);
+  });
+}
+
 /**
  * Form submission function for switching platforms.
  *
@@ -20,5 +37,69 @@ function switchPlatform() { // eslint-disable-line no-unused-vars
     revisionField.setAttribute('value', option.revision);
     form.appendChild(revisionField);
   }
+
+  if (option in ['centipede', 'fuzz']) {
+      /**
+       * When switch to centipede or fuzz, always display all coverage first,
+       * then fetch the per target test type from remote and populate the
+       * dropdown select to make it selectable.
+       */
+      const test_types = document.getElementById('test_suite_type_select');
+      test_types.forEach(option => option.remove());
+      const option = document.createElement('option');
+      option.value = "any";
+      option.text = "All Tests(Unit+WPT+UI+Browser...literally everything)";
+      test_types.appendChild(option);
+      test_types.value = "any";
+
+      const TestTypesPromise = fetchTestTypes();
+      TestTypesPromise.then(data => {
+          populateTestTypes(data);
+      }).catch(error => {
+          console.error('Error fetching data:', error);
+      });
+
+  } else {
+      const test_types = document.getElementById('test_suite_type_select');
+      const numberOfOptions = test_types.options.length;
+      if (numberOfOptions > 2) {
+          /**
+           * When switch away from centipede or libfuzzer, remove all current
+           * test types as they only make sense for these two platforms. Add
+           * any and unit, and make any the one currently selected.
+           */
+          test_types.forEach(option => option.remove());
+          const option = document.createElement('option');
+          option.value = "any";
+          option.text = "All Tests(Unit+WPT+UI+Browser...literally everything)";
+          test_types.appendChild(option);
+          const option = document.createElement('option');
+          option.value = "unit";
+          option.text = "Unit Tests only";
+          test_types.appendChild(option);
+          test_types.value = "any";
+      }
+  }
+  form.submit();
+}
+
+/**
+ * Form submission function for switching test types or View.
+ *
+ * Allows for #platform_select to optionally populate
+ * two fields of the form if '#' is present in the value.
+ */
+function switchTestTypeOrView() { // eslint-disable-line no-unused-vars
+  const form = document.getElementById('platform_select_form');
+  const select = document.getElementById('platform_select');
+  const option = select.options[select.selectedIndex];
+  if ('revision' in option) {
+    const revisionField = document.createElement('input');
+    revisionField.setAttribute('type', 'hidden');
+    revisionField.setAttribute('name', 'revision');
+    revisionField.setAttribute('value', option.revision);
+    form.appendChild(revisionField);
+  }
+
   form.submit();
 }
