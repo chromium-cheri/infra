@@ -22,6 +22,30 @@
       },
       "revId": "482cc607ce735cb1c01cad9f04bcc878c7d88c5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18998adc_021c048a",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-06T22:34:26Z",
+      "side": 1,
+      "message": "IIUC, `%w` only works when wrapping the error. In this case we are just printing the string.",
+      "parentUuid": "f8bdbbd5_06228860",
+      "range": {
+        "startLine": 627,
+        "startChar": 45,
+        "endLine": 627,
+        "endChar": 46
+      },
+      "revId": "482cc607ce735cb1c01cad9f04bcc878c7d88c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
