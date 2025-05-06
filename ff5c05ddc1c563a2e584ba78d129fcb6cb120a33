@@ -1,0 +1,69 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9cff645_d3808a23",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-05-06T10:21:33Z",
+      "side": 1,
+      "message": "nit: now it\u0027s prefix",
+      "fixSuggestions": [
+        {
+          "fixId": "dcbe5135_e0171b45",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\tprodTagPrefix               \u003d \"prod\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 285,
+                "startChar": 0,
+                "endLine": 286,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tTags:   []string{prodTagPrefix},\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 344,
+                "startChar": 0,
+                "endLine": 345,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tTags: []string{fmt.Sprintf(\"%s_partner-staging\", prodTagPrefix)},\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/run/run.go",
+              "range": {
+                "startLine": 361,
+                "startChar": 0,
+                "endLine": 362,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tfmt.Sprintf(\"%s/%s/%s:%s_%s\", hostname, testServicesPartnerRegistry, partnerCrosTest, prodTagPrefix, partnerCrosTest)}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff5c05ddc1c563a2e584ba78d129fcb6cb120a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
