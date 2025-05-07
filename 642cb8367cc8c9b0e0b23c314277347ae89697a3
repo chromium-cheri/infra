@@ -16,6 +16,24 @@
       "message": "http://ci.chromium.org/b/8715516135440916737/infra",
       "revId": "642cb8367cc8c9b0e0b23c314277347ae89697a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2274c2be_ce3f831b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-05-07T16:04:47Z",
+      "side": 1,
+      "message": "(don\u0027t need to actually wait for the test itself to finish -- we can see that it passed foil-provision and downloaded the expected kernel artifacts)",
+      "parentUuid": "e5e99aa7_6b40451c",
+      "revId": "642cb8367cc8c9b0e0b23c314277347ae89697a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
