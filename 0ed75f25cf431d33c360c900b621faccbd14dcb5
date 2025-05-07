@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "793c68b1_7808a0f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-07T01:56:12Z",
+      "side": 1,
+      "message": "Hello everyone,\n\nI would like to begin by acknowledging the controversialness of this change and also, in the interest of full disclosure, I added myself to the infra-wide owners file like last week https://chromium-review.googlesource.com/c/infra/infra/+/6495437 . So there\u0027s that.\n\nThat being said, I think it would improve things if we substantially reduced the amount of noparent ownership files. Particularly for things like tree maintenance, fixing up rolls, and that sort of thing.\n\nI welcome all feedback, especially negative feedback, on the CL itself or in private.\n\nThanks,\nGreg",
+      "revId": "0ed75f25cf431d33c360c900b621faccbd14dcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
