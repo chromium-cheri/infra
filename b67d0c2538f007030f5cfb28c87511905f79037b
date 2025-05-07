@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f0b46d_edb4f60e",
+        "filename": "go/src/infra/cros/cmd/common_lib/cloudrun/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-07T15:44:27Z",
+      "side": 1,
+      "message": "Well, technically it supports fractional values below 1 as well, so enforcement would be annoying. Instead, linking pages to valid CPu and memory values for self verification. Values that are wrong will be rejected by the deployment as well.",
+      "parentUuid": "216c0217_d6b8e29b",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c5587f6_fc422560",
@@ -60,6 +84,30 @@
       "writtenOn": "2025-05-06T22:36:18Z",
       "side": 1,
       "message": "Similar to above, if you make this a custom type then you can enforce value validations.",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14481a48_4a175642",
+        "filename": "go/src/infra/cros/cmd/common_lib/cloudrun/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-07T15:44:27Z",
+      "side": 1,
+      "message": "Similar to CPU, providing link to valid values for self verification.",
+      "parentUuid": "4c5587f6_fc422560",
       "range": {
         "startLine": 14,
         "startChar": 4,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c084de7_49805f73",
+        "filename": "go/src/infra/cros/cmd/common_lib/cloudrun/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-07T15:44:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e82cffe8_0f3e7c09",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85b9d2f9_f8933e95",
@@ -106,6 +178,30 @@
       "writtenOn": "2025-05-06T22:36:18Z",
       "side": 1,
       "message": "Use the const above for one-touch changing of port",
+      "range": {
+        "startLine": 262,
+        "startChar": 42,
+        "endLine": 262,
+        "endChar": 47
+      },
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4285011c_e656a63a",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/constants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-07T15:44:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85b9d2f9_f8933e95",
       "range": {
         "startLine": 262,
         "startChar": 42,
@@ -139,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dbf9db0_618076dc",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-07T15:44:27Z",
+      "side": 1,
+      "message": "No, if nil \u003d\u003e don\u0027t run any cloud run deployment.",
+      "parentUuid": "4f011e86_1f585743",
+      "range": {
+        "startLine": 163,
+        "startChar": 18,
+        "endLine": 163,
+        "endChar": 28
+      },
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce3400a7_dead2f2f",
@@ -162,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca4d100_17712555",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-07T15:44:27Z",
+      "side": 1,
+      "message": "Unset values will receive the defaults",
+      "parentUuid": "ce3400a7_dead2f2f",
+      "range": {
+        "startLine": 185,
+        "startChar": 3,
+        "endLine": 185,
+        "endChar": 45
+      },
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7635fac3_1c594794",
@@ -175,6 +319,24 @@
       "writtenOn": "2025-05-06T22:36:18Z",
       "side": 1,
       "message": "I may be missing where this logic could\u0027ve been added but shouldn\u0027t we toss this behind a flag so it doens\u0027t always get uploaded and squash runtime containers by accident?",
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "577bda46_7c586900",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/uprever.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-07T15:44:27Z",
+      "side": 1,
+      "message": "Control flags are instead of the called function. Prod tags go straight to prod so behavior is expected. Staging goes to staging with 100% traffic. Others go into staging but with 0% traffic and a revision tag that allows it to be reachable via a different web address.",
+      "parentUuid": "7635fac3_1c594794",
       "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
