@@ -785,11 +785,8 @@ func (c *updateDUT) initializeLSEAndMask(recMap map[string]string) (*ufspb.Machi
 
 	if c.osRestriction != "" {
 		restriction := chromeosLab.DeviceUnderTest_OSRestriction_value[cmdhelp.OSRestrictionPrefix+strings.ToUpper(c.osRestriction)]
-		newValue := chromeosLab.DeviceUnderTest_OSRestriction(restriction)
-		if newValue != lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetOsRestriction() {
-			mask.Paths = append(mask.Paths, osRestrictionPath)
-			lse.GetChromeosMachineLse().GetDeviceLse().GetDut().OsRestriction = newValue
-		}
+		mask.Paths = append(mask.Paths, osRestrictionPath)
+		lse.GetChromeosMachineLse().GetDeviceLse().GetDut().OsRestriction = chromeosLab.DeviceUnderTest_OSRestriction(restriction)
 	}
 
 	// Create and assign servo and corresponding masks.
