@@ -16,6 +16,24 @@
       "message": "hmm... \nhttps://github.com/golang/go/issues/73617",
       "revId": "a4c1f2f56414bb64c94d42a28f145d3eb1489882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20249ac1_64f6dc00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-07T11:57:20Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/ui/p/infra/builders/try/infra-try-mac/b8715544550090459569/overview\n\u003e  link: duplicated definition of symbol dlopen, from github.com/ebitengine/purego and github.com/ebitengine/purego\n\nLooks like same issue?",
+      "parentUuid": "f52de27a_588dfaeb",
+      "revId": "a4c1f2f56414bb64c94d42a28f145d3eb1489882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
