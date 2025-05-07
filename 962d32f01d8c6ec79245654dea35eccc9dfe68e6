@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06658a7e_ae961f87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2025-05-07T14:09:40Z",
+      "side": 1,
+      "message": "lgtm. thanks! One thing that I noticed with the tvos_runtime_dmg package you uploaded on cipd: the ref (22k152) does not seem to be incorrect -- it\u0027s supposed be the Xcode version, not the tvos runtime build version.\nI think when you run the `upload-runtime-dmg` command, the `-xcode-version` needs to be the the corresponding xcode version, like `16c5032a`",
+      "revId": "962d32f01d8c6ec79245654dea35eccc9dfe68e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
