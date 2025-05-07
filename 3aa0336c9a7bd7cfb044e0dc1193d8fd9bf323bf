@@ -16,6 +16,125 @@
       "message": "This CL adds futility, flash_ec and dmesg for satlab. Please review. Thanks.",
       "revId": "3aa0336c9a7bd7cfb044e0dc1193d8fd9bf323bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2f1153_272c7646",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-07T22:34:15Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "3aa0336c9a7bd7cfb044e0dc1193d8fd9bf323bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e1614c_1dccb5b4",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-07T22:34:15Z",
+      "side": 1,
+      "message": "seems can be moved to like 86 before if.",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3f629efd_ef8d3c85",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "\ttmpStdout.Close()\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3aa0336c9a7bd7cfb044e0dc1193d8fd9bf323bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e3b8f1b_97c9cc6d",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-07T22:34:15Z",
+      "side": 1,
+      "message": "why do we need it here?",
+      "range": {
+        "startLine": 398,
+        "startChar": 1,
+        "endLine": 403,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "633da1e5_0d59ded0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 398,
+                "startChar": 0,
+                "endLine": 404,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3aa0336c9a7bd7cfb044e0dc1193d8fd9bf323bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
