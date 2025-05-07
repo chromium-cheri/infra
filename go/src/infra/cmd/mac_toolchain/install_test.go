@@ -1354,8 +1354,10 @@ func TestInstallXcode(t *testing.T) {
 				installPath:        "test/path/to/install/runtimes",
 				cipdPackagePrefix:  "test/prefix",
 				serviceAccountJSON: "",
+				runtimeType:        "ios",
 			}
 			err := installRuntimeDMG(ctx, runtimeDMGInstallArgs)
+			t.Logf("installRuntimeDMG err: %v", err)
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, s.Calls, should.HaveLength(4))
 
@@ -1399,6 +1401,7 @@ func TestInstallXcode(t *testing.T) {
 				installPath:        "test/path/to/install/runtimes",
 				cipdPackagePrefix:  "test/prefix",
 				serviceAccountJSON: "",
+				runtimeType:        "ios",
 			}
 			err := installRuntimeDMG(ctx, runtimeDMGInstallArgs)
 			assert.Loosely(t, err, should.BeNil)
@@ -1445,6 +1448,7 @@ func TestInstallXcode(t *testing.T) {
 				installPath:        "test/path/to/install/runtimes",
 				cipdPackagePrefix:  "test/prefix",
 				serviceAccountJSON: "",
+				runtimeType:        "ios",
 			}
 			err := installRuntimeDMG(ctx, runtimeDMGInstallArgs)
 			assert.Loosely(t, err, should.BeNil)
@@ -1497,7 +1501,7 @@ func TestInstallXcode(t *testing.T) {
 				"xcrun simctl runtime match set returns nothing",
 				"xcode-select -s prints nothing",
 			}
-			err := addRuntimeDMG(ctx, "testdata/Xcode-old.app", "random-path/runtime.dmg")
+			err := addRuntimeDMG(ctx, "testdata/Xcode-old.app", "random-path/runtime.dmg", IosPackageName)
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, s.Calls, should.HaveLength(7))
 
@@ -1538,7 +1542,7 @@ func TestInstallXcode(t *testing.T) {
 				ListRuntimeJson,
 				"xcode-select -s prints nothing",
 			}
-			err := addRuntimeDMG(ctx, "testdata/Xcode-old.app", "random-path/runtime.dmg")
+			err := addRuntimeDMG(ctx, "testdata/Xcode-old.app", "random-path/runtime.dmg", IosPackageName)
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, s.Calls, should.HaveLength(5))
 
@@ -1598,7 +1602,7 @@ func TestInstallXcode(t *testing.T) {
 	ftt.Run("getIOSVersionWithoutPatch works", t, func(t *ftt.Test) {
 		t.Run("Version without patch number should return original", func(t *ftt.Test) {
 			iosVersion := "17.0"
-			trunctedVersion := getIOSVersionWithoutPatch(iosVersion)
+			trunctedVersion := getVersionWithoutPatch(iosVersion)
 
 			// folder is empty but it should still succeed
 			assert.Loosely(t, trunctedVersion, should.Equal(iosVersion))
@@ -1606,7 +1610,7 @@ func TestInstallXcode(t *testing.T) {
 
 		t.Run("Version without patch number should return version without patch", func(t *ftt.Test) {
 			iosVersion := "17.0.1.2"
-			trunctedVersion := getIOSVersionWithoutPatch(iosVersion)
+			trunctedVersion := getVersionWithoutPatch(iosVersion)
 
 			// folder is empty but it should still succeed
 			assert.Loosely(t, trunctedVersion, should.Equal("17.0"))
