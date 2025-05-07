@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e68f3112_4c9b5b46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2025-05-07T14:37:45Z",
+      "side": 1,
+      "message": "Thanks, much nicer than before :)",
+      "revId": "92a6cc0a695ceca4faf50c9409ab828988440d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "667b21ef_7bfd4ffe",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect/redirect_rules.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2025-05-07T14:37:45Z",
+      "side": 1,
+      "message": "nit: this value is no longer accurate, so it should be renamed to Committish. If you decide to rename it, please do so in a separate CL.",
+      "revId": "92a6cc0a695ceca4faf50c9409ab828988440d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942f1fcb_e0202526",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect/redirect_rules.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2025-05-07T14:37:45Z",
+      "side": 1,
+      "message": "nit: {2,3}",
+      "range": {
+        "startLine": 239,
+        "startChar": 31,
+        "endLine": 239,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "81b53ce0_2c2a7557",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/cr-rev/frontend/redirect/redirect_rules.go",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "\trefs :\u003d regexp.MustCompile(`\\.{2,3}`).Split(strings.TrimPrefix(url, \"/\"), 3)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "92a6cc0a695ceca4faf50c9409ab828988440d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
