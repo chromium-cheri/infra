@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85f74188_46f0a77e",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-05-07T17:00:46Z",
+      "side": 1,
+      "message": "[nit] Why do we need a val and bool return. Isn\u0027t `val \u003d\u003d nil` imply false?",
+      "range": {
+        "startLine": 1293,
+        "startChar": 29,
+        "endLine": 1293,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1b8add85_8426cd33",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+              "range": {
+                "startLine": 559,
+                "startChar": 0,
+                "endLine": 560,
+                "endChar": 0
+              },
+              "replacement": "\t\tif atpConfigTag :\u003d cmd.buildTag(\"atp_config_name\"); atpConfigTag !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+              "range": {
+                "startLine": 563,
+                "startChar": 0,
+                "endLine": 564,
+                "endChar": 0
+              },
+              "replacement": "\t\tif atpTriggerTag :\u003d cmd.buildTag(\"atp_trigger_type\"); atpTriggerTag !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+              "range": {
+                "startLine": 1291,
+                "startChar": 0,
+                "endLine": 1294,
+                "endChar": 0
+              },
+              "replacement": "// buildTag returns a build\u0027s BB tag based on the specific tag name.\nfunc (cmd *ScheduleTasksCmd) buildTag(tagName string) *buildbucketpb.StringPair {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+              "range": {
+                "startLine": 1296,
+                "startChar": 0,
+                "endLine": 1297,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn t\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+              "range": {
+                "startLine": 1299,
+                "startChar": 0,
+                "endLine": 1300,
+                "endChar": 0
+              },
+              "replacement": "\treturn nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba79aca55d193395dc162ec2f0bb52f3b8724c22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
