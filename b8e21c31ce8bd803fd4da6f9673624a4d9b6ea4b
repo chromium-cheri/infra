@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e032316_0a525d1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-07T00:00:31Z",
+      "side": 1,
+      "message": "I would like to fix the roll.\n\nIn the interest of transparency, I am also the one who broke the roll.\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6508313",
+      "revId": "b8e21c31ce8bd803fd4da6f9673624a4d9b6ea4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
