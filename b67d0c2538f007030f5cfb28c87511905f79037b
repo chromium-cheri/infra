@@ -259,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a6a1ffc_9ed7a41b",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-07T15:50:02Z",
+      "side": 1,
+      "message": "hmm ok. IMO i would adjust the wording. cause to me it reads that if the value isn\u0027t nil you\u0027ll just fill it with the default.\n\nbased on what you said i\u0027d just toss something like `if nil then do not perform cloud run deployment. If empty then use defaults.`",
+      "parentUuid": "1dbf9db0_618076dc",
+      "range": {
+        "startLine": 163,
+        "startChar": 18,
+        "endLine": 163,
+        "endChar": 28
+      },
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce3400a7_dead2f2f",
@@ -337,6 +361,24 @@
       "side": 1,
       "message": "Control flags are instead of the called function. Prod tags go straight to prod so behavior is expected. Staging goes to staging with 100% traffic. Others go into staging but with 0% traffic and a revision tag that allows it to be reachable via a different web address.",
       "parentUuid": "7635fac3_1c594794",
+      "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5727db74_27c95da3",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/uprever.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-07T15:50:02Z",
+      "side": 1,
+      "message": "Definitely not in the scope of this CL but i think container_uprev needs some sort of ACL control so that only certain people can perform prod/staging rolls. Especially since if you accidentally mess up the -target flag then the all configs automatically roll.",
+      "parentUuid": "577bda46_7c586900",
       "revId": "b67d0c2538f007030f5cfb28c87511905f79037b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
