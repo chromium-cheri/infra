@@ -199,15 +199,25 @@ func TestRedirects(t *testing.T) {
 			Convey("existing commits", func() {
 				url, _, err := r.FindRedirectURL(ctx, "/0000000000000000000000000000000000291560..0000000000000000000000000000000000291562")
 				So(err, ShouldBeNil)
-				So(url, ShouldEqual, "https://chromium.googlesource.com/chromium/src/+/0000000000000000000000000000000000291560..0000000000000000000000000000000000291562")
+				So(url, ShouldEqual, "https://chromium.googlesource.com/chromium/src/+log/0000000000000000000000000000000000291560..0000000000000000000000000000000000291562")
+			})
+
+			Convey("existing commits with 3 dots", func() {
+				url, _, err := r.FindRedirectURL(ctx, "/0000000000000000000000000000000000291560...0000000000000000000000000000000000291562")
+				So(err, ShouldBeNil)
+				So(url, ShouldEqual, "https://chromium.googlesource.com/chromium/src/+log/0000000000000000000000000000000000291560..0000000000000000000000000000000000291562")
+			})
+
+			Convey("existing commits with 1 dot", func() {
+				_, _, err := r.FindRedirectURL(ctx, "/0000000000000000000000000000000000291560.0000000000000000000000000000000000291562")
+				So(err, ShouldEqual, ErrNoMatch)
 			})
 
 			Convey("commit missing", func() {
 				_, _, err := r.FindRedirectURL(ctx, "/0000000000000000000000000000000000291560..0000000000000000000000000000000000291561")
-				So(err, ShouldEqual, ErrNoMatch)
+				So(err, ShouldEqual, errNotIdenticalRepositories)
 			})
 		})
-
 	})
 
 	Convey("full hash redirect", t, func() {
@@ -337,7 +347,85 @@ func TestRedirects(t *testing.T) {
 			url, _, err := r.FindRedirectURL(
 				ctx, "/000000..000001")
 			So(err, ShouldBeNil)
-			So(url, ShouldEqual, "https://chromium.googlesource.com/chromium/src/+/000000..000001")
+			So(url, ShouldEqual, "https://chromium.googlesource.com/chromium/src/+log/000000..000001")
+		})
+	})
+
+	Convey("mixed diff redirect", t, func() {
+		ctx := redirectTestSetup()
+		commits := []*models.Commit{
+			{
+				ID:             "chromium-chromium/src-0000000000000000000000000000000000291560",
+				CommitHash:     "0000000000000000000000000000000000291560",
+				Host:           "chromium",
+				Repository:     "chromium/src",
+				PositionNumber: 291560,
+				PositionRef:    "refs/heads/master",
+			},
+		}
+		datastore.Put(ctx, commits)
+
+		Convey("short hash and full hash", func() {
+			url, _, err := r.FindRedirectURL(
+				ctx, "/000000..0000000000000000000000000000000000291560")
+			So(err, ShouldBeNil)
+			So(url, ShouldEqual, "https://chromium.googlesource.com/chromium/src/+log/000000..0000000000000000000000000000000000291560")
+		})
+
+		Convey("full hash and short hash", func() {
+			url, _, err := r.FindRedirectURL(
+				ctx, "/0000000000000000000000000000000000291560..000000")
+			So(err, ShouldBeNil)
+			So(url, ShouldEqual, "https://chromium.googlesource.com/chromium/src/+log/0000000000000000000000000000000000291560..000000")
+		})
+
+		Convey("position and full hash", func() {
+			url, _, err := r.FindRedirectURL(
+				ctx, "/291560..0000000000000000000000000000000000291560")
+			So(err, ShouldBeNil)
+			So(url, ShouldEqual, "https://chromium.googlesource.com/chromium/src/+log/0000000000000000000000000000000000291560..0000000000000000000000000000000000291560")
+		})
+
+		Convey("full hash and position", func() {
+			url, _, err := r.FindRedirectURL(
+				ctx, "/0000000000000000000000000000000000291560..291560")
+			So(err, ShouldBeNil)
+			So(url, ShouldEqual, "https://chromium.googlesource.com/chromium/src/+log/0000000000000000000000000000000000291560..0000000000000000000000000000000000291560")
+		})
+
+		Convey("position and short hash", func() {
+			url, _, err := r.FindRedirectURL(
+				ctx, "/291560..000000")
+			So(err, ShouldBeNil)
+			So(url, ShouldEqual, "https://chromium.googlesource.com/chromium/src/+log/0000000000000000000000000000000000291560..000000")
+		})
+
+		Convey("short hash and position", func() {
+			url, _, err := r.FindRedirectURL(
+				ctx, "/000000..291560")
+			So(err, ShouldBeNil)
+			So(url, ShouldEqual, "https://chromium.googlesource.com/chromium/src/+log/000000..0000000000000000000000000000000000291560")
+		})
+
+		Convey("tag and position", func() {
+			url, _, err := r.FindRedirectURL(
+				ctx, "/138.0.7166.1..291560")
+			So(err, ShouldBeNil)
+			So(url, ShouldEqual, "https://chromium.googlesource.com/chromium/src/+log/138.0.7166.1..0000000000000000000000000000000000291560")
+		})
+
+		Convey("position and branch", func() {
+			url, _, err := r.FindRedirectURL(
+				ctx, "/291560..main")
+			So(err, ShouldBeNil)
+			So(url, ShouldEqual, "https://chromium.googlesource.com/chromium/src/+log/0000000000000000000000000000000000291560..main")
+		})
+
+		// Not supported (although gitiles accepts it)
+		Convey("position and refspec with slash", func() {
+			_, _, err := r.FindRedirectURL(
+				ctx, "/291560..refs/tags/138.0.7166.1")
+			So(err, ShouldEqual, ErrNoMatch)
 		})
 	})
 
