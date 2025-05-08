@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8337d14_74683f58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-08T05:41:21Z",
+      "side": 1,
+      "message": "It is intentionally not skip work when batch mode.\n\nbatch mode is not latency sensitive, but want to do more work correctly.",
+      "revId": "5245fc94ccf40400b6451064a2498a3ebca996df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
