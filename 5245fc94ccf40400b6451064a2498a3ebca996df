@@ -16,6 +16,24 @@
       "message": "It is intentionally not skip work when batch mode.\n\nbatch mode is not latency sensitive, but want to do more work correctly.",
       "revId": "5245fc94ccf40400b6451064a2498a3ebca996df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a132ebd_b279404c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-08T05:59:44Z",
+      "side": 1,
+      "message": "Rather than batch mode wanting to do more work correctly, shouldn\u0027t it just be \"batch mode should be correct\". And shouldn\u0027t that hold just as true for non-batch mode?\n\nIt seems to me that if you\u0027re really concerned about it being incorrect here, then the concern should hold just as true for non-batch mode, and is something we need to fix ASAP.",
+      "parentUuid": "a8337d14_74683f58",
+      "revId": "5245fc94ccf40400b6451064a2498a3ebca996df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
