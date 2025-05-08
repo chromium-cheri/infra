@@ -7,16 +7,11 @@ import (
 	"log"
 	"strconv"
 
-	"google.golang.org/protobuf/types/known/anypb"
-
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/config/go/test/api/metadata"
-	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 
-	"go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates"
 	"go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/builders"
 	dynamic_common "go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/common"
-	"go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/generators"
 )
 
 const (
@@ -30,10 +25,17 @@ const (
 	partnerRunKey     = "is_partner_run"
 )
 
-func skipTFUpload(req *api.InternalTestplan, log *log.Logger) {
+// func skipTFUpload(req *api.InternalTestplan, log *log.Logger) {
+// 	log.Printf("Got AL run, setting skip tradefed upload flag")
+// 	em := req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata()
+// 	args := append(em.GetArgs(), &api.Arg{Flag: skipTFUploadFlag, Value: "true"})
+// 	req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata().Args = args
+// }
+
+func enableTFUpload(req *api.InternalTestplan, log *log.Logger) {
 	log.Printf("Got AL run, setting skip tradefed upload flag")
 	em := req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata()
-	args := append(em.GetArgs(), &api.Arg{Flag: skipTFUploadFlag, Value: "true"})
+	args := append(em.GetArgs(), &api.Arg{Flag: skipTFUploadFlag, Value: "false"})
 	req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata().Args = args
 }
 
@@ -50,8 +52,10 @@ func GeneratePublishTask(req *api.InternalTestplan, metadata *metadata.PublishAn
 	}
 
 	if alRun {
-		log.Printf("AL run. Adding ants-publish step and skipping upload through TF plugin.")
-		skipTFUpload(req, log)
+		// log.Printf("AL run. Adding ants-publish step and skipping upload through TF plugin.")
+		// skipTFUpload(req, log)
+		log.Printf("AL run. Enabling the test result upload through TF plugin.")
+		enableTFUpload(req, log)
 	} else {
 		log.Printf("Skipping ants-publish task.")
 
@@ -59,71 +63,72 @@ func GeneratePublishTask(req *api.InternalTestplan, metadata *metadata.PublishAn
 		return nil
 	}
 
-	antsContainerBuilder := builders.NewContainerBuilder(
-		containerID,  //  ContainerID
-		"",           //  ContainerImageKey
-		publishPath,  //  Container ImagePath
-		artifactsDir, //  ContainerArtifactDir
-		runCmd,
-	)
+	return nil
+	// antsContainerBuilder := builders.NewContainerBuilder(
+	// 	containerID,  //  ContainerID
+	// 	"",           //  ContainerImageKey
+	// 	publishPath,  //  Container ImagePath
+	// 	artifactsDir, //  ContainerArtifactDir
+	// 	runCmd,
+	// )
 
-	//  Add test artifacts directory for container.
-	antsContainerBuilder.DynamicDeps = append(antsContainerBuilder.DynamicDeps,
-		&api.DynamicDep{
-			Key:   "generic.additionalVolumes",
-			Value: "FMT=${env-TEMPDIR}:/tmp/artifacts",
-		},
-		&api.DynamicDep{
-			Key:   "generic.env.0",
-			Value: "FMT=GCE_METADATA_HOST=${env-GCE_METADATA_HOST}",
-		},
-		&api.DynamicDep{
-			Key:   "generic.env",
-			Value: "FMT=GCE_METADATA_IP=${env-GCE_METADATA_IP}",
-		},
-		&api.DynamicDep{
-			Key:   "generic.env",
-			Value: "FMT=GCE_METADATA_ROOT=${env-GCE_METADATA_ROOT}",
-		},
-	)
+	// //  Add test artifacts directory for container.
+	// antsContainerBuilder.DynamicDeps = append(antsContainerBuilder.DynamicDeps,
+	// 	&api.DynamicDep{
+	// 		Key:   "generic.additionalVolumes",
+	// 		Value: "FMT=${env-TEMPDIR}:/tmp/artifacts",
+	// 	},
+	// 	&api.DynamicDep{
+	// 		Key:   "generic.env.0",
+	// 		Value: "FMT=GCE_METADATA_HOST=${env-GCE_METADATA_HOST}",
+	// 	},
+	// 	&api.DynamicDep{
+	// 		Key:   "generic.env",
+	// 		Value: "FMT=GCE_METADATA_IP=${env-GCE_METADATA_IP}",
+	// 	},
+	// 	&api.DynamicDep{
+	// 		Key:   "generic.env",
+	// 		Value: "FMT=GCE_METADATA_ROOT=${env-GCE_METADATA_ROOT}",
+	// 	},
+	// )
 
-	log.Printf("publishMetadata: %+v", metadata)
-	publishRequestMetadata := &anypb.Any{}
-	if err := publishRequestMetadata.MarshalFrom(metadata); err != nil {
-		log.Printf("Failed to marshal request, %s", err)
-	}
-	log.Printf("publishRequestMetadata: %+v", publishRequestMetadata)
+	// log.Printf("publishMetadata: %+v", metadata)
+	// publishRequestMetadata := &anypb.Any{}
+	// if err := publishRequestMetadata.MarshalFrom(metadata); err != nil {
+	// 	log.Printf("Failed to marshal request, %s", err)
+	// }
+	// log.Printf("publishRequestMetadata: %+v", publishRequestMetadata)
 
-	dynamicDepsDefinition := defineDynamicDeps(antsContainerBuilder)
-	log.Printf("dynamicDepsDefinition: %+v", dynamicDepsDefinition)
+	// dynamicDepsDefinition := defineDynamicDeps(antsContainerBuilder)
+	// log.Printf("dynamicDepsDefinition: %+v", dynamicDepsDefinition)
 
-	// Setup an env array with a default value to init it correctly.
-	antsContainer := antsContainerBuilder.Build()
-	antsContainer.GetContainer().GetGeneric().Env = []string{"to_be_replaced"}
+	// // Setup an env array with a default value to init it correctly.
+	// antsContainer := antsContainerBuilder.Build()
+	// antsContainer.GetContainer().GetGeneric().Env = []string{"to_be_replaced"}
 
-	generator := generators.NewInsertGenerator()
-	generator.AddInsertion(
-		&api.CrosTestRunnerDynamicRequest_Task{
-			OrderedContainerRequests: []*api.ContainerRequest{
-				antsContainer,
-			},
-			Task: &api.CrosTestRunnerDynamicRequest_Task_Publish{
-				Publish: &api.PublishTask{
-					ServiceAddress: &labapi.IpEndpoint{},
-					PublishRequest: &api.PublishRequest{
-						Metadata: publishRequestMetadata,
-					},
-					DynamicDeps:       dynamicDepsDefinition,
-					DynamicIdentifier: dynamicIdentifier,
-				},
-			},
-			Required: true,
-		},
-		dynamic_common.AppendTaskWrapper(dynamic_common.FindFirst(api.FocalTaskFinder_PUBLISH)))
+	// generator := generators.NewInsertGenerator()
+	// generator.AddInsertion(
+	// 	&api.CrosTestRunnerDynamicRequest_Task{
+	// 		OrderedContainerRequests: []*api.ContainerRequest{
+	// 			antsContainer,
+	// 		},
+	// 		Task: &api.CrosTestRunnerDynamicRequest_Task_Publish{
+	// 			Publish: &api.PublishTask{
+	// 				ServiceAddress: &labapi.IpEndpoint{},
+	// 				PublishRequest: &api.PublishRequest{
+	// 					Metadata: publishRequestMetadata,
+	// 				},
+	// 				DynamicDeps:       dynamicDepsDefinition,
+	// 				DynamicIdentifier: dynamicIdentifier,
+	// 			},
+	// 		},
+	// 		Required: true,
+	// 	},
+	// 	dynamic_common.AppendTaskWrapper(dynamic_common.FindFirst(api.FocalTaskFinder_PUBLISH)))
 
-	// The dynamic updates are passed by reference and need the full path.
-	// Do not use another var or substitution here.
-	return dynamic_updates.AppendUserDefinedDynamicUpdates(&req.SuiteInfo.SuiteMetadata.DynamicUpdates, generator.Generate)
+	// // The dynamic updates are passed by reference and need the full path.
+	// // Do not use another var or substitution here.
+	// return dynamic_updates.AppendUserDefinedDynamicUpdates(&req.SuiteInfo.SuiteMetadata.DynamicUpdates, generator.Generate)
 }
 
 func defineDynamicDeps(antsContainerBuilder *builders.ContainerBuilder) []*api.DynamicDep {

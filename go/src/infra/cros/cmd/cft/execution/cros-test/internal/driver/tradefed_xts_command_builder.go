@@ -93,6 +93,7 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 
 	if !isAospTradefed() {
 
+		// Experiment on test artifact upload with cros-test modified.
 		cmd = append(cmd, "--cts-use-partial-download", "--cts-version", "2",
 			"--gdevice-flash:disable",
 			"--android-build-api-log-saver:no-remove-staged-files", "--no-use-event-streaming",
@@ -100,6 +101,7 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 			"--reporter-template", "template/reporters/subprocess-reporter",
 			"--template:map", "reporters=template/reporters/xml-reporter.xml",
 			"--metricsreporter:metrics-folder", logPath, "--max-run-time", maxRuntime,
+			"--file-puller-log-collector", "/tmp/artifacts",
 			"--google-device-setup:run-command", "am switch-user 10",
 		)
 

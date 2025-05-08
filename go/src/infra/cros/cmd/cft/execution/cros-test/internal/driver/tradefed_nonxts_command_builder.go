@@ -34,6 +34,7 @@ func BuildNonXtsTestCommand(logger *log.Logger, testType string, tests []*api.Te
 
 	logPath := getGlobalLogPath()
 
+	// Experiment on test artifact upload with cros-test modified.
 	cmd = append(cmd, "--test-tag", fmt.Sprintf("cros-%s-test", testType),
 		"--auto-collect", "HOSTLOG_ON_FAILURE", "--auto-collect", "LOGCAT_ON_FAILURE",
 		"--invocation-timeout", invocationTimeout, "--log-level", "VERBOSE",
@@ -48,6 +49,7 @@ func BuildNonXtsTestCommand(logger *log.Logger, testType string, tests []*api.Te
 		"--test-zip-file-filter", generalTestsZipTemplate, "--no-bugreport-on-invocation-ended",
 		"--google-device-setup:set-global-setting", "verifier_verify_adb_installs=0",
 		"--luci-result-reporter:log-output-dir", logPath,
+		"--file-puller-log-collector", "/tmp/artifacts",
 	)
 
 	// Adding a list of artifacts to skip downloading by the CTS runner.
