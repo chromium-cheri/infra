@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e57c7da8_23666f7d",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect/redirect_rules.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000175
+      },
+      "writtenOn": "2025-05-08T10:30:01Z",
+      "side": 1,
+      "message": "I afraid renaming the type name would be incompatible with the existing data in the GAE datastore?",
+      "parentUuid": "888890cb_82e732c1",
+      "revId": "92a6cc0a695ceca4faf50c9409ab828988440d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "942f1fcb_e0202526",
