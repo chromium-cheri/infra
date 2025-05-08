@@ -48,6 +48,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2e04b95_0ac4a9c0",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-08T10:21:32Z",
+      "side": 1,
+      "message": "Maybe, worth mentioning about avoiding recursions for memory efficiency.",
+      "parentUuid": "0d24655d_06a5db1c",
+      "revId": "6bc18745b5b6d8158203428ea6efd337f26f76cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be6ef709_af4a4399",
         "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
         "patchSetId": 2
