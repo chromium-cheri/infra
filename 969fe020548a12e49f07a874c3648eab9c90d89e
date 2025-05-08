@@ -40,6 +40,30 @@
       ],
       "revId": "969fe020548a12e49f07a874c3648eab9c90d89e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf5dfd86_7b549396",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2e74048_26c88748",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "969fe020548a12e49f07a874c3648eab9c90d89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
