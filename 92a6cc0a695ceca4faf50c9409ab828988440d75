@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "888890cb_82e732c1",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect/redirect_rules.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000175
+      },
+      "writtenOn": "2025-05-08T00:50:41Z",
+      "side": 1,
+      "message": "I will do it separately. Thanks.!",
+      "parentUuid": "667b21ef_7bfd4ffe",
+      "revId": "92a6cc0a695ceca4faf50c9409ab828988440d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "942f1fcb_e0202526",
@@ -57,6 +75,72 @@
       "fixSuggestions": [
         {
           "fixId": "81b53ce0_2c2a7557",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/appengine/cr-rev/frontend/redirect/redirect_rules.go",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "\trefs :\u003d regexp.MustCompile(`\\.{2,3}`).Split(strings.TrimPrefix(url, \"/\"), 3)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "92a6cc0a695ceca4faf50c9409ab828988440d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9997c27_98984789",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect/redirect_rules.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000175
+      },
+      "writtenOn": "2025-05-08T00:50:41Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "942f1fcb_e0202526",
+      "range": {
+        "startLine": 239,
+        "startChar": 31,
+        "endLine": 239,
+        "endChar": 35
+      },
+      "revId": "92a6cc0a695ceca4faf50c9409ab828988440d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "364da693_419a5d75",
+        "filename": "go/src/infra/appengine/cr-rev/frontend/redirect/redirect_rules.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000175
+      },
+      "writtenOn": "2025-05-08T00:50:41Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "942f1fcb_e0202526",
+      "range": {
+        "startLine": 239,
+        "startChar": 31,
+        "endLine": 239,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4d412fff_5334a7e5",
           "description": "prompt_to_edit API",
           "replacements": [
             {
