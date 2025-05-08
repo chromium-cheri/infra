@@ -50,6 +50,24 @@
       "message": "i think `Config` is missed here.",
       "revId": "1e91c81b612315ff6221634d3ef497c9d24cd77f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc5c74e_38688a8f",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-08T20:43:35Z",
+      "side": 1,
+      "message": "I am not sure how to get Config at this moment. I will discuss this with you and address it in future CL. Thanks.",
+      "parentUuid": "cbfc6557_1a878bd3",
+      "revId": "1e91c81b612315ff6221634d3ef497c9d24cd77f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
