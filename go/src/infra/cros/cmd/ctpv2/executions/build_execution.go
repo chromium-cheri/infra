@@ -480,6 +480,7 @@ func fillInUserDefinedFilters(ctx context.Context, req *api.CTPRequest, creds, c
 	for _, filter := range req.GetKarbonFilters() {
 		container := filter.GetContainerInfo().GetContainer()
 		filterName := container.GetName()
+		
 		// Overwrite container image info if present within filter input.
 		// Else, check if map already contains image info for the filter.
 		if hasValidDigest(container.Digest) || len(container.Tags) > 0 {
@@ -494,6 +495,12 @@ func fillInUserDefinedFilters(ctx context.Context, req *api.CTPRequest, creds, c
 		// Fetch the filter from the firestore.
 		if containerInfo, err := common.FetchContainerInfoFromFirestore(ctx, fireStoreDB, ctpVersion, filterName, option.WithCredentialsFile(creds)); err == nil && containerInfo != nil {
 			logging.Infof(ctx, "Found filter inside the firestore for %s", filterName)
+			if filterName == "ants-publish-filter" {
+				// Experiment on test result upload with TF plugin enabled.
+				// containerInfo.Container.Digest = "sha256:7dce2cc72904c9a157ab91f788962afaf90c38ebaf07ce4ab277df8e9dfe2fa4"
+				containerInfo.Container.Digest = "sha256:"
+				containerInfo.Container.Tags = append(containerInfo.Container.Tags, "enable_tradefed_plugin")
+			}
 			if containerInfo.GetContainer().GetName() == "" {
 				containerInfo.Container.Name = filterName
 			}
@@ -501,6 +508,14 @@ func fillInUserDefinedFilters(ctx context.Context, req *api.CTPRequest, creds, c
 				containerInfo.BinaryName = binName
 			}
 			containerInfo.BinaryArgs = filter.GetContainerInfo().GetBinaryArgs()
+			if filterName == "foil-filter" {
+				// // Experiment on test artifact upload with cros-test modified.
+				// containerInfo.Container.Digest = "sha256:"
+				// containerInfo.Container.Tags = append(containerInfo.Container.Tags, "zhihuixie-test")
+
+				containerInfo.BinaryArgs  = append(containerInfo.BinaryArgs, "-test-path")
+				containerInfo.BinaryArgs  = append(containerInfo.BinaryArgs, "us-docker.pkg.dev/cros-registry/test-services/foil-test:zhihuixie-test")
+			}
 			updatedFilters = append(updatedFilters, &api.CTPFilter{
 				ContainerInfo: containerInfo,
 			})
