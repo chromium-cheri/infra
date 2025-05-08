@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f765807_cecbf679",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters_firestore.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-08T21:02:32Z",
+      "side": 1,
+      "message": "use sprintf or join here over string concatenation",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 45
+      },
+      "revId": "5478885b8b0791e528734c486ca540e552b2d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d7e2a96_51d71545",
+        "filename": "go/src/infra/cros/cmd/common_lib/commonexecutors/container_manager_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-08T21:02:32Z",
+      "side": 1,
+      "message": "Is there ever a case where we don\u0027t want to automatically close the manager here due to async actions? Like count goes from 1 -\u003e 0, but then another goroutine was going to increment it now causing a race condition?",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 54
+      },
+      "revId": "5478885b8b0791e528734c486ca540e552b2d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb88233c_be27271e",
+        "filename": "go/src/infra/cros/cmd/common_lib/commonexecutors/container_manager_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-08T21:02:32Z",
+      "side": 1,
+      "message": "Is there anyway to remove the amount of nesting going on here? At the very least add a lot of comments documenting the logic going on here.",
+      "range": {
+        "startLine": 265,
+        "startChar": 1,
+        "endLine": 284,
+        "endChar": 2
+      },
+      "revId": "5478885b8b0791e528734c486ca540e552b2d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2aec50_deac7dcf",
+        "filename": "go/src/infra/cros/cmd/common_lib/commonexecutors/container_manager_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-08T21:02:32Z",
+      "side": 1,
+      "message": "any reason we aren\u0027t just doing this in one line or using sprintf?",
+      "range": {
+        "startLine": 315,
+        "startChar": 1,
+        "endLine": 317,
+        "endChar": 34
+      },
+      "revId": "5478885b8b0791e528734c486ca540e552b2d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
