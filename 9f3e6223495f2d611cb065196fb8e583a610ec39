@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37f35c6_a4eb06ae",
+        "filename": "build/packages/bols_labstation.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-08T16:14:24Z",
+      "side": 1,
+      "message": "infra/cft/bols_labstation\n\nThe infra/cft parent directory has necessary ACLs for uprev builder",
+      "range": {
+        "startLine": 1,
+        "startChar": 20,
+        "endLine": 1,
+        "endChar": 41
+      },
+      "revId": "9f3e6223495f2d611cb065196fb8e583a610ec39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
