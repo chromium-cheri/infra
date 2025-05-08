@@ -34,6 +34,24 @@
       "parentUuid": "27356525_8846f08b",
       "revId": "0e9eb2a51f8c6f59c416f55726b19b0589eac148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba737b3a_d1470965",
+        "filename": "go/src/infra/cmd/mac_toolchain/plist.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2025-05-08T21:42:37Z",
+      "side": 0,
+      "message": "I see. I did not notice that",
+      "parentUuid": "ffe0eda8_933676ef",
+      "revId": "0e9eb2a51f8c6f59c416f55726b19b0589eac148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
