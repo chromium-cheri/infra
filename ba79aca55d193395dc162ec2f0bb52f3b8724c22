@@ -80,6 +80,30 @@
       ],
       "revId": "ba79aca55d193395dc162ec2f0bb52f3b8724c22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0edbf882_914df897",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2025-05-08T05:09:49Z",
+      "side": 1,
+      "message": "Sounds good. Updated.",
+      "parentUuid": "85f74188_46f0a77e",
+      "range": {
+        "startLine": 1293,
+        "startChar": 29,
+        "endLine": 1293,
+        "endChar": 37
+      },
+      "revId": "ba79aca55d193395dc162ec2f0bb52f3b8724c22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
