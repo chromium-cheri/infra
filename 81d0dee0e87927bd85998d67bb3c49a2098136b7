@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad01b6e5_0774bb7b",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-05-08T22:33:03Z",
+      "side": 1,
+      "message": "[nit] This is usually empty for internal users. Do we want to update to AL Google default value?",
+      "range": {
+        "startLine": 388,
+        "startChar": 48,
+        "endLine": 388,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d66d4ec0_763cc03f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 385,
+                "startChar": 0,
+                "endLine": 385,
+                "endChar": 0
+              },
+              "replacement": "\n\taccountID :\u003d aps.metadata.GetAccountId()\n\tif accountID \u003d\u003d \"\" {\n\t\taccountID \u003d string(internalAccountID)\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 388,
+                "startChar": 0,
+                "endLine": 389,
+                "endChar": 0
+              },
+              "replacement": "\t\t{Name: accountIDPropName, Value: accountID},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "81d0dee0e87927bd85998d67bb3c49a2098136b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
