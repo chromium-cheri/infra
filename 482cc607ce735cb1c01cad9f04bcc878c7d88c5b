@@ -70,6 +70,30 @@
       },
       "revId": "482cc607ce735cb1c01cad9f04bcc878c7d88c5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "023080a9_b5a70174",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Switching to %w causes a lint error:\n\n\u003e \u0027(*log.Logger).Printf does not support error-wrapping directive %w\n\nThe docs also show that `%w` is only supported by [Errorf](https://pkg.go.dev/fmt#Errorf).",
+      "parentUuid": "b73904d3_a42f9675",
+      "range": {
+        "startLine": 627,
+        "startChar": 45,
+        "endLine": 627,
+        "endChar": 46
+      },
+      "revId": "482cc607ce735cb1c01cad9f04bcc878c7d88c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
