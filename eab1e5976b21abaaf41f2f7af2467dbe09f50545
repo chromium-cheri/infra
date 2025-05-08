@@ -1,0 +1,100 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87451900_0b9c5ee4",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2025-05-08T22:14:35Z",
+      "side": 1,
+      "message": "nit: could you group them like `case iosKind, tvosKind`?",
+      "fixSuggestions": [
+        {
+          "fixId": "3e33de3c_30865f0b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mac_toolchain/install.go",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "\tcase iosKind, tvosKind:\n"
+            },
+            {
+              "path": "go/src/infra/cmd/mac_toolchain/install.go",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "eab1e5976b21abaaf41f2f7af2467dbe09f50545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81748497_5e0fc051",
+        "filename": "go/src/infra/cmd/mac_toolchain/install_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2025-05-08T22:14:35Z",
+      "side": 1,
+      "message": "any chance that you could add a same test, but with tvoskind?",
+      "revId": "eab1e5976b21abaaf41f2f7af2467dbe09f50545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d2f2e4f_250f1cea",
+        "filename": "go/src/infra/cmd/mac_toolchain/install_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2025-05-08T22:14:35Z",
+      "side": 1,
+      "message": "any chance you could add a same test for tvos?",
+      "revId": "eab1e5976b21abaaf41f2f7af2467dbe09f50545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9aba7a5_1256740e",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2025-05-08T22:14:35Z",
+      "side": 1,
+      "message": "I think you also need to add `runtime-type` here. We have a standalone API that can download runtime DMG alone, without downloading Xcode",
+      "revId": "eab1e5976b21abaaf41f2f7af2467dbe09f50545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
