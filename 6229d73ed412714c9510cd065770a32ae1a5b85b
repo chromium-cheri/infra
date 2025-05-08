@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f5d0dce_69ccab4f",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-08T01:20:57Z",
+      "side": 1,
+      "message": "Do we need this? Are we going to use the same ID with the compile step?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 210
+      },
+      "revId": "6229d73ed412714c9510cd065770a32ae1a5b85b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d962c610_76a9194d",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-08T01:20:57Z",
+      "side": 1,
+      "message": "Delete this part?",
+      "range": {
+        "startLine": 118,
+        "startChar": 124,
+        "endLine": 118,
+        "endChar": 198
+      },
+      "revId": "6229d73ed412714c9510cd065770a32ae1a5b85b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
