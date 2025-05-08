@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aff0bb4_35c229c1",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-08T02:14:23Z",
+      "side": 1,
+      "message": "super nit: I would call it `taskID` 😊",
+      "range": {
+        "startLine": 422,
+        "startChar": 1,
+        "endLine": 422,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "21449f14_2a4e19b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+              "range": {
+                "startLine": 422,
+                "startChar": 0,
+                "endLine": 424,
+                "endChar": 0
+              },
+              "replacement": "\ttaskID :\u003d uuid.New().String()\n\tlog.Infof(\"enable cloud logging project\u003d%s id\u003d%s\", projectID, taskID)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+              "range": {
+                "startLine": 444,
+                "startChar": 0,
+                "endLine": 445,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\"task_id\":    taskID,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f43da7f6dd8302b2fea143015add468ee78cd3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
