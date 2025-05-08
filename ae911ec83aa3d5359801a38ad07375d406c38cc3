@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e8d159_15d73210",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-08T17:07:40Z",
+      "side": 1,
+      "message": "I was unable to reproduce the the stay awake failure but I ran many runs which showed that this did not break ADB command functionality. Hopefully we see a reduction of the stay awake failure over time.\n\nLED Job:\nhttps://luci-milo.appspot.com/ui/p/chromeos/builders/test_runner.shadow/test_runner/b8715421901855196929/infra?server\u003dchromeos-swarming.appspot.com",
+      "revId": "ae911ec83aa3d5359801a38ad07375d406c38cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
