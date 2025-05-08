@@ -50,6 +50,30 @@
       ],
       "revId": "f43da7f6dd8302b2fea143015add468ee78cd3bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e952132_b089ff80",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-08T02:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aff0bb4_35c229c1",
+      "range": {
+        "startLine": 422,
+        "startChar": 1,
+        "endLine": 422,
+        "endChar": 8
+      },
+      "revId": "f43da7f6dd8302b2fea143015add468ee78cd3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
