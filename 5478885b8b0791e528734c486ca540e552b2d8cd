@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf871df_a75c2f87",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters_firestore.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-08T22:21:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f765807_cecbf679",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 45
+      },
+      "revId": "5478885b8b0791e528734c486ca540e552b2d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d7e2a96_51d71545",
@@ -142,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9649824e_03d2fe05",
+        "filename": "go/src/infra/cros/cmd/common_lib/commonexecutors/container_manager_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-08T22:21:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1123c77a_fab6f46c",
+      "range": {
+        "startLine": 265,
+        "startChar": 1,
+        "endLine": 284,
+        "endChar": 2
+      },
+      "revId": "5478885b8b0791e528734c486ca540e552b2d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a2aec50_deac7dcf",
@@ -203,6 +251,30 @@
       "side": 1,
       "message": "All good!",
       "parentUuid": "3720e3cc_e061086b",
+      "range": {
+        "startLine": 315,
+        "startChar": 1,
+        "endLine": 317,
+        "endChar": 34
+      },
+      "revId": "5478885b8b0791e528734c486ca540e552b2d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86128eb_8c47f8db",
+        "filename": "go/src/infra/cros/cmd/common_lib/commonexecutors/container_manager_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-08T22:21:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed97561e_881d5823",
       "range": {
         "startLine": 315,
         "startChar": 1,
