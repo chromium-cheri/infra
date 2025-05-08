@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d24655d_06a5db1c",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-08T10:20:33Z",
+      "side": 1,
+      "message": "Please add a comment for this initial checkInputDep() call and other ones. \nMy understanding is that it doesn\u0027t check output for the root step def.",
+      "fixSuggestions": [
+        {
+          "fixId": "56b593f7_c33d1ef8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+              "range": {
+                "startLine": 963,
+                "startChar": 0,
+                "endLine": 963,
+                "endChar": 0
+              },
+              "replacement": "\t// check input deps from s.edge\u0027s inputs.\n\t// it doesn\u0027t check output of s.edge.\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+              "range": {
+                "startLine": 970,
+                "startChar": 0,
+                "endLine": 970,
+                "endChar": 0
+              },
+              "replacement": "\t\t// check input deps from edge\u0027s inputs and outputs.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6bc18745b5b6d8158203428ea6efd337f26f76cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6ef709_af4a4399",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-08T10:20:33Z",
+      "side": 1,
+      "message": "Can you remind me why this is necessary instead of simply doing `edges \u003d edges[1:]`? \n\n`edges \u003d edges[1:]` doesn\u0027t reuse the original underlying array reused?",
+      "range": {
+        "startLine": 965,
+        "startChar": 0,
+        "endLine": 970,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "48c3769b_62ed5afb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+              "range": {
+                "startLine": 966,
+                "startChar": 0,
+                "endLine": 970,
+                "endChar": 0
+              },
+              "replacement": "\t\tedges \u003d edges[1:]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6bc18745b5b6d8158203428ea6efd337f26f76cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
