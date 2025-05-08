@@ -22,6 +22,30 @@
       },
       "revId": "306acb29b7132c4fd536f3229d30aded004692b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "819af800_73f2d0ee",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-08T09:05:26Z",
+      "side": 1,
+      "message": "yeah. offset (actually written on wire) doesn\u0027t match with CommittedSize when compressed.  CommittedSize is uncompressed size, so match with size_bytes in digest (uncompressed size).",
+      "parentUuid": "cb04e045_76de2607",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 61
+      },
+      "revId": "306acb29b7132c4fd536f3229d30aded004692b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
