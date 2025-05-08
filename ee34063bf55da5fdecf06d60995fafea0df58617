@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93f7447_4375fd85",
+        "filename": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-08T02:39:03Z",
+      "side": 1,
+      "message": "Show length of ID too?",
+      "range": {
+        "startLine": 149,
+        "startChar": 54,
+        "endLine": 149,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "55b9e3ab_ab90b76c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/isolate/isolate.go",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn fmt.Errorf(\"-job_id length %d must be less than 1024\", len(c.jobID))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ee34063bf55da5fdecf06d60995fafea0df58617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
