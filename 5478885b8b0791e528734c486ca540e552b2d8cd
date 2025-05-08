@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23834a0b_db625e42",
+        "filename": "go/src/infra/cros/cmd/common_lib/commonexecutors/container_manager_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-08T22:06:51Z",
+      "side": 1,
+      "message": "Nope, the number of known running producers is determined by number of suite runs and never increments.",
+      "parentUuid": "8d7e2a96_51d71545",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 54
+      },
+      "revId": "5478885b8b0791e528734c486ca540e552b2d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb88233c_be27271e",
@@ -72,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8596740c_e4e528a0",
+        "filename": "go/src/infra/cros/cmd/common_lib/commonexecutors/container_manager_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-08T22:06:51Z",
+      "side": 1,
+      "message": "Thought about this myself when I revived the CL. will take a crack at it",
+      "parentUuid": "eb88233c_be27271e",
+      "range": {
+        "startLine": 265,
+        "startChar": 1,
+        "endLine": 284,
+        "endChar": 2
+      },
+      "revId": "5478885b8b0791e528734c486ca540e552b2d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a2aec50_deac7dcf",
         "filename": "go/src/infra/cros/cmd/common_lib/commonexecutors/container_manager_executor.go",
         "patchSetId": 5
@@ -83,6 +131,30 @@
       "writtenOn": "2025-05-08T21:02:32Z",
       "side": 1,
       "message": "any reason we aren\u0027t just doing this in one line or using sprintf?",
+      "range": {
+        "startLine": 315,
+        "startChar": 1,
+        "endLine": 317,
+        "endChar": 34
+      },
+      "revId": "5478885b8b0791e528734c486ca540e552b2d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3720e3cc_e061086b",
+        "filename": "go/src/infra/cros/cmd/common_lib/commonexecutors/container_manager_executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-08T22:06:51Z",
+      "side": 1,
+      "message": "Nope, can\u0027t speak on the logic reasons of myself 6 months ago, lol.",
+      "parentUuid": "4a2aec50_deac7dcf",
       "range": {
         "startLine": 315,
         "startChar": 1,
