@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "520105f4_41b76938",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/adb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa00a82e_dc4fc708",
+      "range": {
+        "startLine": 73,
+        "startChar": 34,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b455e1d2_c6129fe5",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7819c40_203d8542",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/adb_over_ssh.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b455e1d2_c6129fe5",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 67
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "829c4970_6b15bbdf",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-05-06T22:22:27Z",
       "side": 1,
       "message": "Start doc string with function name",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85901bbd_9c4d2432",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/mux.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "829c4970_6b15bbdf",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -111,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23cf7f3_c63a28c6",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/unix_socket_bridge.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35700f6_dae32ce3",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6f49fda_61d205bf",
@@ -124,6 +220,30 @@
       "writtenOn": "2025-05-06T22:22:27Z",
       "side": 1,
       "message": "Always start function doc strings with the name of the function.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 51
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f5d305_be43cfd6",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/unix_socket_bridge.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6f49fda_61d205bf",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -157,6 +277,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b5e3da_896bdf10",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/unix_socket_bridge.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a7a0a2b8_937d0378",
+      "range": {
+        "startLine": 66,
+        "startChar": 52,
+        "endLine": 66,
+        "endChar": 53
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4387e9bb_f417edec",
@@ -170,6 +314,30 @@
       "writtenOn": "2025-05-06T22:22:27Z",
       "side": 1,
       "message": "use %w",
+      "range": {
+        "startLine": 70,
+        "startChar": 57,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e400e198_7a33e9da",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/unix_socket_bridge.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4387e9bb_f417edec",
       "range": {
         "startLine": 70,
         "startChar": 57,
@@ -231,6 +399,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1561e74_6555dbdc",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/unix_socket_bridge.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Cool, didn\u0027t know that.",
+      "parentUuid": "afa79ded_8e627b5d",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 15
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f896bcd_8ccc43f1",
@@ -244,6 +436,30 @@
       "writtenOn": "2025-05-06T22:22:27Z",
       "side": 1,
       "message": "Always start function doc strings with the name of the function.",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 42
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c54a38_d687eb52",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/unix_socket_bridge.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f896bcd_8ccc43f1",
       "range": {
         "startLine": 100,
         "startChar": 3,
@@ -277,6 +493,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c12c0d_cff32600",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/unix_socket_bridge.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eecd7a96_f52f788b",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 39
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08714626_96e3ee87",
@@ -290,6 +530,30 @@
       "writtenOn": "2025-05-06T22:22:27Z",
       "side": 1,
       "message": "Always start function doc strings with the name of the function.",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 62
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "956e1f1a_679b752f",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/unix_socket_bridge.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08714626_96e3ee87",
       "range": {
         "startLine": 116,
         "startChar": 2,
@@ -323,6 +587,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c88088d1_2130d766",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/unix_socket_bridge.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bda32019_6cd7ef65",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 129,
+        "endChar": 66
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fe3ef47_dc25a0df",
@@ -336,6 +624,30 @@
       "writtenOn": "2025-05-06T22:22:27Z",
       "side": 1,
       "message": "use %w",
+      "range": {
+        "startLine": 134,
+        "startChar": 15,
+        "endLine": 134,
+        "endChar": 16
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d5d06c_e1c0aef8",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/unix_socket_bridge.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7fe3ef47_dc25a0df",
       "range": {
         "startLine": 134,
         "startChar": 15,
@@ -369,6 +681,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8087fe4_7e3b5303",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/unix_socket_bridge.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "281636aa_822b6d64",
+      "range": {
+        "startLine": 150,
+        "startChar": 49,
+        "endLine": 150,
+        "endChar": 50
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5396f292_f8d27983",
@@ -392,6 +728,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ec4003_f76a237f",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/unix_socket_bridge.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5396f292_f8d27983",
+      "range": {
+        "startLine": 154,
+        "startChar": 50,
+        "endLine": 154,
+        "endChar": 51
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a12def65_3332ca0f",
@@ -405,6 +765,30 @@
       "writtenOn": "2025-05-06T22:22:27Z",
       "side": 1,
       "message": "%w",
+      "range": {
+        "startLine": 169,
+        "startChar": 68,
+        "endLine": 169,
+        "endChar": 69
+      },
+      "revId": "a0e2fc56e2e457c1802f38d9bc020454b18bec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f37a238f_931efce3",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/unix_socket_bridge.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-08T15:47:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a12def65_3332ca0f",
       "range": {
         "startLine": 169,
         "startChar": 68,
