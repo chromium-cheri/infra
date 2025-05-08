@@ -6,6 +6,7 @@ package templates
 
 import (
 	"fmt"
+	"log"
 	"os"
 	"slices"
 	"strings"
@@ -16,6 +17,7 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 
 	"go.chromium.org/infra/cros/cmd/cros-tool-runner/internal/v2/commands"
+	"go.chromium.org/infra/cros/internal/env"
 )
 
 type genericProcessor struct {
@@ -58,6 +60,21 @@ func (p *genericProcessor) Process(request *api.StartTemplatedContainerRequest) 
 	if slices.Contains(envs, "DOCKER_CERT_PATH") {
 		path := os.Getenv("DOCKER_CERT_PATH")
 		volumes = append(volumes, fmt.Sprintf("%s:%s", path, path))
+	}
+	// Required for ash-chrome-provision to download Chrome build artifacts from test-specific service account.
+	// env.IsCloudBot() is not checked here since both vmlab bot and cloudbot needs this. Just like cros-test.
+	if slices.Contains(envs, "USE_GCE_METADATA=True") {
+		envs = append(envs, gceMetadataEnvVars()...)
+	}
+	// Required for ash-chrome-provision to run ssh command directly to DUT on cloudbot.
+	if slices.Contains(envs, "USE_CLOUDBOT_SSH_CONFIG=True") && env.IsCloudBot() {
+		hostSshConfig := "/home/chrome-bot/.ssh/config"
+		cntSshConfig := "/root/.ssh/config"
+		if _, err := os.Stat(hostSshConfig); err != nil {
+			log.Printf("warning: cloudbots .ssh/config file does not exist")
+		} else {
+			volumes = append(volumes, "-v", fmt.Sprintf("%s:%s", hostSshConfig, cntSshConfig))
+		}
 	}
 	additionalOptions := &api.StartContainerRequest_Options{
 		Network: request.Network,
