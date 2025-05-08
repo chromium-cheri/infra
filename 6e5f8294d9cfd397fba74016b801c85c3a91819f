@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb796b8_9d57297a",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2025-05-08T17:52:05Z",
+      "side": 1,
+      "message": "could you add a bit more info on what `is_okay` does?",
+      "fixSuggestions": [
+        {
+          "fixId": "904b44f6_19e813b7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mac_toolchain/main.go",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "\t// Check if the kind maps to a runtime type that has install constants.\n\t// Also returns is_okay as second return value, which indicates if the kind\n\t// is supported and has a corresponding RuntimeKindConstants.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6e5f8294d9cfd397fba74016b801c85c3a91819f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
