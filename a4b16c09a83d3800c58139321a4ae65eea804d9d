@@ -1,0 +1,230 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6dbbfd_d822ba16",
+        "filename": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-05-08T12:49:09Z",
+      "side": 1,
+      "message": "Why this is upper case? And why are you creating a new variable if you only return it?",
+      "range": {
+        "startLine": 226,
+        "startChar": 1,
+        "endLine": 226,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "06015e91_ba8b3fea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+              "range": {
+                "startLine": 226,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+              "range": {
+                "startLine": 228,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": "\treturn parts[0], nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a4b16c09a83d3800c58139321a4ae65eea804d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210297c5_2c55b42a",
+        "filename": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-05-08T12:49:09Z",
+      "side": 1,
+      "message": "return errors.An...",
+      "range": {
+        "startLine": 359,
+        "startChar": 2,
+        "endLine": 360,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bdacac10_95957cf8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+              "range": {
+                "startLine": 359,
+                "startChar": 0,
+                "endLine": 361,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"read DNS entries\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+              "range": {
+                "startLine": 367,
+                "startChar": 0,
+                "endLine": 369,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"generate remote support config\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+              "range": {
+                "startLine": 373,
+                "startChar": 0,
+                "endLine": 375,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"upload remote support config to bucket\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+              "range": {
+                "startLine": 414,
+                "startChar": 0,
+                "endLine": 416,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", errors.Annotate(err, \"error generating Satlab config\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+              "range": {
+                "startLine": 423,
+                "startChar": 0,
+                "endLine": 424,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\treturn \"\", errors.Annotate(err, \"error generating DUT SSH config\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+              "range": {
+                "startLine": 429,
+                "startChar": 0,
+                "endLine": 430,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\treturn \"\", errors.Annotate(err, \"error generating DUT ADB config\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+              "range": {
+                "startLine": 484,
+                "startChar": 0,
+                "endLine": 485,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"create storage client\").Err()\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+              "range": {
+                "startLine": 493,
+                "startChar": 0,
+                "endLine": 494,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"write config to bucket\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a4b16c09a83d3800c58139321a4ae65eea804d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f58d2b2_41d4912c",
+        "filename": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-05-08T12:49:09Z",
+      "side": 1,
+      "message": "Generate comment about failure",
+      "range": {
+        "startLine": 425,
+        "startChar": 3,
+        "endLine": 425,
+        "endChar": 25
+      },
+      "revId": "a4b16c09a83d3800c58139321a4ae65eea804d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9da3f07_de8dc62e",
+        "filename": "go/src/infra/cros/satlab/common/dut/initiate_support_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-05-08T12:49:09Z",
+      "side": 1,
+      "message": "What it there reason to create a new variable?",
+      "range": {
+        "startLine": 612,
+        "startChar": 3,
+        "endLine": 612,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a9d4d18f_94d392d7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/common/dut/initiate_support_test.go",
+              "range": {
+                "startLine": 612,
+                "startChar": 0,
+                "endLine": 615,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tactualConfig, err :\u003d baseInfo.generateConfig(tc.duts, mockCheckFunc)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a4b16c09a83d3800c58139321a4ae65eea804d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
