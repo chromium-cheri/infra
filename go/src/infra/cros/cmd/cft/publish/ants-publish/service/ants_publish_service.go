@@ -38,6 +38,7 @@ const (
 	internalAccountID = 1
 	abiKey            = "abi"
 	logFileSuffix     = "log.txt"
+	accountIDPropName = "account_id"
 )
 
 var (
@@ -384,6 +385,7 @@ func (aps *AntsPublishService) testProperties(result *api.TestCaseResult) ([]*at
 
 	props := []*atp.Property{
 		{Name: luciInvPropName, Value: aps.metadata.GetLuciInvocationId()},
+		{Name: accountIDPropName, Value: aps.metadata.GetAccountId()},
 	}
 
 	for k, v := range dutInfo.GetTags() {
