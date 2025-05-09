@@ -16,6 +16,47 @@
       "message": "LGTM",
       "revId": "c9f8ad29fcef9eefbcaf8fa426e460f55a3cbac9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2420148_c71182ca",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-09T02:19:26Z",
+      "side": 1,
+      "message": "Is it better to process the last element of edges first? Then we can avoid copy?",
+      "range": {
+        "startLine": 968,
+        "startChar": 0,
+        "endLine": 971,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ff298dba_329b3df2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+              "range": {
+                "startLine": 968,
+                "startChar": 0,
+                "endLine": 973,
+                "endChar": 0
+              },
+              "replacement": "\t\tedge :\u003d edges[len(edges)-1]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9f8ad29fcef9eefbcaf8fa426e460f55a3cbac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
