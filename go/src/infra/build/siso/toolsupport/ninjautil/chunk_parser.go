@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"os"
 	"runtime"
 	"runtime/trace"
 	"slices"
@@ -23,6 +24,7 @@ import (
 
 var evalStringAllocator allocators.ReusableSlice[evalString]
 var chunkAllocator allocators.ReusableSlice[chunk]
+var byteAllocator allocators.ReusableSlice[byte]
 
 func initReusableSlices() {
 	// Chromium peaks at using ~5500, so this means we should never need to grow a slice.
@@ -33,6 +35,11 @@ func initReusableSlices() {
 	// 100 -> 5.4 seconds
 	// 500 -> 6.1 seconds
 	chunkAllocator.Init(runtime.NumCPU() * 100)
+
+	// Relatively arbitrary. On my cloudtop (n2d 128 core machine):
+	// 10000 -> 4.6 seconds
+	// 50000 -> 4.55 seconds
+	byteAllocator.Init(os.Getpagesize() * 50000)
 }
 
 // chunk is a chunk in a file.
