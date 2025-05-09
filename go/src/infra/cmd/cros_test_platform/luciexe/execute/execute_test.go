@@ -33,10 +33,8 @@ func TestRunWithDeadlineError(t *testing.T) {
 
 func TestRunWithDeadlineTimeoutError(t *testing.T) {
 	f := func(ctx context.Context) error {
-		select {
-		case <-ctx.Done():
-			return ctx.Err()
-		}
+		<-ctx.Done()
+		return ctx.Err()
 	}
 	terr, err := runWithDeadline(context.Background(), f, time.Now().Add(-time.Hour))
 	if terr == nil {

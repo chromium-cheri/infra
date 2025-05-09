@@ -61,15 +61,13 @@ func (s *unixSocketBridge) Start() error {
 	go func() {
 		defer s.wg.Done()
 
-		select {
-		case <-s.ctx.Done():
-			if err := listener.Close(); err != nil {
-				log.Printf("SSH Proxy: error closing listener: %s", err.Error())
-			}
+		<-s.ctx.Done()
+		if err := listener.Close(); err != nil {
+			log.Printf("SSH Proxy: error closing listener: %s", err.Error())
+		}
 
-			if err := os.Remove(s.socketPath); err != nil {
-				log.Printf("SSH Proxy: failed to cleanup socket %s: %s", s.socketPath, err.Error())
-			}
+		if err := os.Remove(s.socketPath); err != nil {
+			log.Printf("SSH Proxy: failed to cleanup socket %s: %s", s.socketPath, err.Error())
 		}
 	}()
 
@@ -145,15 +143,13 @@ func (s *unixSocketBridge) handleConnection(ctx context.Context, localConn net.C
 	go func() {
 		defer wg.Done()
 
-		select {
-		case <-ctx.Done():
-			if err := localConn.Close(); err != nil && err != io.EOF {
-				log.Printf("Error closing local connection: %s", err.Error())
-			}
+		<-ctx.Done()
+		if err := localConn.Close(); err != nil && err != io.EOF {
+			log.Printf("Error closing local connection: %s", err.Error())
+		}
 
-			if err := remoteConn.Close(); err != nil && err != io.EOF {
-				log.Printf("Error closing remote connection: %s", err.Error())
-			}
+		if err := remoteConn.Close(); err != nil && err != io.EOF {
+			log.Printf("Error closing remote connection: %s", err.Error())
 		}
 	}()
 
