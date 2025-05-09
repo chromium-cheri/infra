@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"runtime/trace"
 	"strconv"
+	"sync"
 	"time"
 
 	log "github.com/golang/glog"
@@ -17,6 +18,28 @@ import (
 	"go.chromium.org/infra/build/siso/o11y/clog"
 	"go.chromium.org/infra/build/siso/runtimex"
 )
+
+// After profiling siso, it turns out 20% of total CPU time is purely dedicated
+// to runtime.growslice calls from pathParser.pathList, even after some existing
+// optimization.
+// To solve this, when we need a []evalString, we borrow it from the pool,
+// potentially expand it, then return it when we're done.
+var evalStringPool sync.Pool
+const evalStringsDefaultLen = 100
+
+func initEvalStringPool() {
+	evalStringPool.New = func() any {
+		return make([]evalString, 0, evalStringsDefaultLen)
+	}
+}
+
+func borrowEvalStringSlice() []evalString {
+	return evalStringPool.Get().([]evalString)
+}
+
+func returnEvalStringSlice(slice []evalString) {
+	evalStringPool.Put(slice[:0])
+} 
 
 // chunk is a chunk in a file.
 // a statement and its bindings won't across chunk boundary.
@@ -34,11 +57,6 @@ type chunk struct {
 	poolArena    arena[Pool]
 	bindingArena arena[binding]
 	edgePathSlab slab[*Node]
-
-	// temp slices for path parsing.
-	outPaths        []evalString
-	inPaths         []evalString
-	validationPaths []evalString
 
 	nvar              int
 	nrule, nrulevar   int
@@ -475,7 +493,8 @@ func (ch *chunk) parseBuild(ctx context.Context, i int, buf *bytes.Buffer, state
 	edge := ch.edgeArena.new()
 	edge.scope = scope
 
-	outs := ch.outPaths[:0]
+	outs := borrowEvalStringSlice()
+	defer func() { returnEvalStringSlice(outs) }()
 	pp := newPathParser(ch.buf[st.v:st.e])
 	outs, _ = pp.pathList(outs)
 	implicitOuts := 0
@@ -485,7 +504,6 @@ func (ch *chunk) parseBuild(ctx context.Context, i int, buf *bytes.Buffer, state
 	if len(outs) == 0 {
 		return 0, fmt.Errorf("expected output path")
 	}
-	ch.outPaths = outs
 
 	if !pp.colon() {
 		return 0, fmt.Errorf("expected ':'")
@@ -500,7 +518,8 @@ func (ch *chunk) parseBuild(ctx context.Context, i int, buf *bytes.Buffer, state
 	}
 	edge.rule = rule
 
-	ins := ch.inPaths[:0]
+	ins := borrowEvalStringSlice()
+	defer func() { returnEvalStringSlice(ins) }()
 	ins, _ = pp.pathList(ins)
 	implicit := 0
 	if pp.pipe() {
@@ -510,13 +529,12 @@ func (ch *chunk) parseBuild(ctx context.Context, i int, buf *bytes.Buffer, state
 	if pp.pipe2() {
 		ins, orderOnly = pp.pathList(ins)
 	}
-	ch.inPaths = ins
 
-	validations := ch.validationPaths[:0]
+	// Validations are rarely used, so we won't bother with borrowEvalStringSlice.
+	var validations []evalString
 	if pp.pipeAt() {
 		validations, _ = pp.pathList(validations)
 	}
-	ch.validationPaths = validations
 
 	i++
 	n := ch.countStatement(i, statementBuildVar)
@@ -678,7 +696,9 @@ func (ch *chunk) parseRuleBindings(ctx context.Context, i int, rule *rule) (int,
 func (ch *chunk) parseDefault(ctx context.Context, i int, buf *bytes.Buffer, scope *fileScope) ([]*Node, error) {
 	st := ch.statements[i]
 	pp := newPathParser(ch.buf[st.v:st.e])
-	paths, _ := pp.pathList(nil)
+	paths := borrowEvalStringSlice()
+	defer func() { returnEvalStringSlice(paths) }()
+	paths, _ = pp.pathList(paths)
 	var nodes []*Node
 	for i := range paths {
 		n, err := ch.targetNode(scope, buf, paths[i])
@@ -694,7 +714,8 @@ func (ch *chunk) parseDefault(ctx context.Context, i int, buf *bytes.Buffer, sco
 func (ch *chunk) parseInclude(ctx context.Context, i int, buf *bytes.Buffer, scope *fileScope) (string, error) {
 	st := ch.statements[i]
 	pp := newPathParser(ch.buf[st.v:st.e])
-	paths, _ := pp.pathList(nil)
+	var expectPaths [1]evalString
+	paths, _ := pp.pathList(expectPaths[:0])
 	if len(paths) != 1 {
 		return "", fmt.Errorf("line:%d bad include paths=%d", lineno(ch.buf, st.s), len(paths))
 	}
@@ -709,7 +730,8 @@ func (ch *chunk) parseInclude(ctx context.Context, i int, buf *bytes.Buffer, sco
 func (ch *chunk) parseSubninja(ctx context.Context, i int, buf *bytes.Buffer, scope *fileScope) (string, error) {
 	st := ch.statements[i]
 	pp := newPathParser(ch.buf[st.v:st.e])
-	paths, _ := pp.pathList(nil)
+	var expectPaths [1]evalString
+	paths, _ := pp.pathList(expectPaths[:0])
 	if len(paths) != 1 {
 		return "", fmt.Errorf("line:%d bad subninja paths=%d", lineno(ch.buf, st.s), len(paths))
 	}
