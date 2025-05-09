@@ -145,6 +145,30 @@
       },
       "revId": "6bc18745b5b6d8158203428ea6efd337f26f76cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b148c884_e85f2eef",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-09T02:00:39Z",
+      "side": 1,
+      "message": "Discussed offline about alternatives:\n\nSetting `edges[0] \u003d nil` doesn\u0027t free up the memory space from the backing array. \ne.g.\n```\nedges :\u003d edges[0]\nedges[0] \u003d nil\nedges \u003d edges[1:]\n```\n\nThe backing array itself won\u0027t get GCed until `edges` go out of the scope.\n\nOn the other hand, the code shifts the data from `edges[1:0]` to `edges[0:len(edges)-1]`. So it\u0027s effient in terms of memory usage.\n\nWe further discussed another idea to do DFS with recursions.\n\ne.g.\n```\nfunc checkInputDep(...) {\n  \tfor _, in :\u003d range edge.InputsIter() {\n  \t   ...\n  \t   inEdge, ok :\u003d in.InEdge()\n  \t   ...\n  \t   checkInputDep(..., inEdge, ...)\n  \t}\n}\n```\n\nIn this case, the trade off is the local variables kept on the stuck. \nSo, `edge` should have an iterator (e.g. edge.InputsIter()) to optimize the memory allocation. Since this approach doesn\u0027t use `edges`, it can avoid the memory allocation and copy on it, instead.",
+      "parentUuid": "85a3a8b2_9691a882",
+      "range": {
+        "startLine": 965,
+        "startChar": 0,
+        "endLine": 970,
+        "endChar": 0
+      },
+      "revId": "6bc18745b5b6d8158203428ea6efd337f26f76cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
