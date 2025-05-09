@@ -47,8 +47,24 @@ type targetsRun struct {
 	dir   string
 	fname string
 
-	ruleName string
-	depth    int
+	rule  targetRuleFlag
+	depth int
+	all   bool
+}
+
+type targetRuleFlag struct {
+	rule      string
+	requested bool
+}
+
+func (f *targetRuleFlag) String() string {
+	return f.rule
+}
+
+func (f *targetRuleFlag) Set(v string) error {
+	f.rule = v
+	f.requested = true
+	return nil
 }
 
 func (c *targetsRun) init() {
@@ -56,8 +72,9 @@ func (c *targetsRun) init() {
 	c.Flags.StringVar(&c.dir, "C", ".", "ninja running directory to find build.ninja")
 	c.Flags.StringVar(&c.fname, "f", "build.ninja", "input build filename (relative to -C)")
 
-	c.Flags.StringVar(&c.ruleName, "rule", "", "rule name for the targets")
-	c.Flags.IntVar(&c.depth, "depth", 0, "max depth of the targets. 0 does not check depth")
+	c.Flags.Var(&c.rule, "rule", "rule name for the targets")
+	c.Flags.IntVar(&c.depth, "depth", 1, "max depth of the targets. 0 does not check depth")
+	c.Flags.BoolVar(&c.all, "all", false, "list all targets")
 }
 
 func (c *targetsRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -76,6 +93,9 @@ func (c *targetsRun) Run(a subcommands.Application, args []string, env subcomman
 }
 
 func (c *targetsRun) run(ctx context.Context, args []string) error {
+	if c.rule.requested {
+		c.depth = 0
+	}
 	state := ninjautil.NewState()
 	p := ninjautil.NewManifestParser(state)
 	err := os.Chdir(c.dir)
@@ -92,7 +112,8 @@ func (c *targetsRun) run(ctx context.Context, args []string) error {
 	}
 	g := &targetsGraph{
 		seen:        make(map[*ninjautil.Node]bool),
-		ruleName:    c.ruleName,
+		all:         c.all,
+		rule:        &c.rule,
 		ruleTargets: make(map[string]bool),
 	}
 	for _, n := range nodes {
@@ -101,7 +122,7 @@ func (c *targetsRun) run(ctx context.Context, args []string) error {
 			return err
 		}
 	}
-	if c.ruleName != "" {
+	if c.rule.requested {
 		var targets []string
 		for t := range g.ruleTargets {
 			targets = append(targets, t)
@@ -116,7 +137,8 @@ func (c *targetsRun) run(ctx context.Context, args []string) error {
 
 type targetsGraph struct {
 	seen        map[*ninjautil.Node]bool
-	ruleName    string
+	all         bool
+	rule        *targetRuleFlag
 	ruleTargets map[string]bool
 }
 
@@ -125,22 +147,25 @@ func (g *targetsGraph) Traverse(ctx context.Context, state *ninjautil.State, nod
 		return nil
 	}
 	g.seen[node] = true
-	var prefix string
-	if depth > 0 {
-		prefix = strings.Repeat(" ", indent)
-	}
+	prefix := strings.Repeat(" ", indent)
 	edge, ok := node.InEdge()
 	if !ok {
-		return nil
-	}
-	if g.ruleName != "" {
-		if g.ruleName == edge.RuleName() {
+		if g.rule.requested && g.rule.rule == "" {
 			g.ruleTargets[node.Path()] = true
 		}
-	} else {
+		return nil
+	}
+	switch {
+	case g.rule.requested:
+		if g.rule.rule == edge.RuleName() {
+			g.ruleTargets[node.Path()] = true
+		}
+	case g.all:
+		fmt.Printf("%s: %s\n", node.Path(), edge.RuleName())
+	default:
 		fmt.Printf("%s%s: %s\n", prefix, node.Path(), edge.RuleName())
 	}
-	if depth == 1 {
+	if !g.all && depth == 1 {
 		return nil
 	}
 	for _, in := range edge.Inputs() {
