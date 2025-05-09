@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312efd21_f2732a0e",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-09T22:48:55Z",
+      "side": 1,
+      "message": "please use param to pass timeout and pass it to getPartitionHash. you can also can pass it by args also for adjustment on fly. the default can be 180 seconds.",
+      "range": {
+        "startLine": 677,
+        "startChar": 17,
+        "endLine": 677,
+        "endChar": 30
+      },
+      "revId": "09f172fe8684258404599d80f297a1edf94809a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
