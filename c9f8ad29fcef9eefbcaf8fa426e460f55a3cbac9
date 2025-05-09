@@ -57,6 +57,30 @@
       ],
       "revId": "c9f8ad29fcef9eefbcaf8fa426e460f55a3cbac9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83713715_28cbd677",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-09T03:32:59Z",
+      "side": 1,
+      "message": "hmm, not better?\n\nbetter to finish early by checking from the first visit.",
+      "parentUuid": "a2420148_c71182ca",
+      "range": {
+        "startLine": 968,
+        "startChar": 0,
+        "endLine": 971,
+        "endChar": 21
+      },
+      "revId": "c9f8ad29fcef9eefbcaf8fa426e460f55a3cbac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
