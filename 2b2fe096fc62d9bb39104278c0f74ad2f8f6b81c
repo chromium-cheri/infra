@@ -172,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e46943da_0b316d38",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-05-09T21:48:03Z",
+      "side": 1,
+      "message": "Let me test the changes before I merge",
+      "parentUuid": "9dbe16e9_0d1e75f3",
+      "revId": "2b2fe096fc62d9bb39104278c0f74ad2f8f6b81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e37ddfb0_602ae7b8",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
         "patchSetId": 3
