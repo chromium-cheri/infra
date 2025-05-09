@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f833cf7a_37880768",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-09T07:47:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8f7cf89_9e01364f",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "def8014316991f300e2764f68eaebdcd9d6cc4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "893a04b5_09c7330d",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-09T07:33:14Z",
       "side": 1,
       "message": "It could keep using `prefix` even when `-all` is specified?",
+      "range": {
+        "startLine": 164,
+        "startChar": 13,
+        "endLine": 164,
+        "endChar": 14
+      },
+      "revId": "def8014316991f300e2764f68eaebdcd9d6cc4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a2302f7_5508f17f",
+        "filename": "go/src/infra/build/siso/subcmd/query/targets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-09T07:47:53Z",
+      "side": 1,
+      "message": "no indent when `-t targets all` ?\nhttps://googleplex-android.googlesource.com/platform/external/n2/+/refs/heads/main/tests/e2e/tools/targets_test.rs",
+      "parentUuid": "893a04b5_09c7330d",
       "range": {
         "startLine": 164,
         "startChar": 13,
