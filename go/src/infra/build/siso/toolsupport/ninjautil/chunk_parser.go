@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"os"
 	"runtime"
 	"runtime/trace"
 	"slices"
@@ -21,8 +22,11 @@ import (
 	"go.chromium.org/infra/build/siso/runtimex"
 )
 
+
 var evalStringAllocator allocators.ReusableSlice[evalString]
 var chunkAllocator allocators.ReusableSlice[chunk]
+var byteAllocator allocators.ReusableSlice[byte]
+
 func initReusableSlices() {
 	// Relatively arbitrary, but it was slightly more performant than 1000.
 	evalStringAllocator.Init(100)
@@ -32,6 +36,12 @@ func initReusableSlices() {
 	// 100 -> 5.4 seconds
 	// 500 -> 6.1 seconds
 	chunkAllocator.Init(runtime.NumCPU() * 100)
+
+	// Relatively arbitrary. On my cloudtop (n2d 128 core machine):
+	// 1000 -> 4.6 seconds
+	// 10000 -> 4.6 seconds
+	// 50000 -> 4.55 seconds
+	byteAllocator.Init(os.Getpagesize() * 50000)
 }
 
 // chunk is a chunk in a file.
