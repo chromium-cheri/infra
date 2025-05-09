@@ -37,6 +37,7 @@ type ManifestParser struct {
 
 // NewManifestParser creates a new manifest parser.
 func NewManifestParser(state *State) *ManifestParser {
+	initReusableSlices()
 	scope := newFileScope(state.scope)
 	scope.rules = newRuleMap(1)
 	_ = scope.setRule(phonyRule)

@@ -14,9 +14,19 @@ import (
 
 	log "github.com/golang/glog"
 
+	"go.chromium.org/infra/build/siso/allocators"
 	"go.chromium.org/infra/build/siso/o11y/clog"
 	"go.chromium.org/infra/build/siso/runtimex"
 )
+
+var evalStringAllocator allocators.ReusableSlice[evalString]
+
+func initReusableSlices() {
+	// Chromium peaks at using ~5500, so this means we should never need to grow a slice.
+	evalStringAllocator.Init(func() []evalString {
+		return make([]evalString, 0, 6000)
+	})
+}
 
 // chunk is a chunk in a file.
 // a statement and its bindings won't across chunk boundary.
@@ -34,11 +44,6 @@ type chunk struct {
 	poolArena    arena[Pool]
 	bindingArena arena[binding]
 	edgePathSlab slab[*Node]
-
-	// temp slices for path parsing.
-	outPaths        []evalString
-	inPaths         []evalString
-	validationPaths []evalString
 
 	nvar              int
 	nrule, nrulevar   int
@@ -475,17 +480,17 @@ func (ch *chunk) parseBuild(ctx context.Context, i int, buf *bytes.Buffer, state
 	edge := ch.edgeArena.new()
 	edge.scope = scope
 
-	outs := ch.outPaths[:0]
+	outs := evalStringAllocator.Alloc()
+	defer func() { evalStringAllocator.Free(outs) }()
 	pp := newPathParser(ch.buf[st.v:st.e])
-	outs, _ = pp.pathList(outs)
+	*outs, _ = pp.pathList(*outs)
 	implicitOuts := 0
 	if pp.pipe() {
-		outs, implicitOuts = pp.pathList(outs)
+		*outs, implicitOuts = pp.pathList(*outs)
 	}
-	if len(outs) == 0 {
+	if len(*outs) == 0 {
 		return 0, fmt.Errorf("expected output path")
 	}
-	ch.outPaths = outs
 
 	if !pp.colon() {
 		return 0, fmt.Errorf("expected ':'")
@@ -500,23 +505,23 @@ func (ch *chunk) parseBuild(ctx context.Context, i int, buf *bytes.Buffer, state
 	}
 	edge.rule = rule
 
-	ins := ch.inPaths[:0]
-	ins, _ = pp.pathList(ins)
+	ins := evalStringAllocator.Alloc()
+	defer func() { evalStringAllocator.Free(ins) }()
+	*ins, _ = pp.pathList(*ins)
 	implicit := 0
 	if pp.pipe() {
-		ins, implicit = pp.pathList(ins)
+		*ins, implicit = pp.pathList(*ins)
 	}
 	orderOnly := 0
 	if pp.pipe2() {
-		ins, orderOnly = pp.pathList(ins)
+		*ins, orderOnly = pp.pathList(*ins)
 	}
-	ch.inPaths = ins
 
-	validations := ch.validationPaths[:0]
+	// Validations are rarely used, so we won't bother with evalStringAllocator.
+	var validations []evalString
 	if pp.pipeAt() {
 		validations, _ = pp.pathList(validations)
 	}
-	ch.validationPaths = validations
 
 	i++
 	n := ch.countStatement(i, statementBuildVar)
@@ -533,10 +538,10 @@ func (ch *chunk) parseBuild(ctx context.Context, i int, buf *bytes.Buffer, state
 	} else {
 		edge.pool = defaultPool
 	}
-	edge.outputs = ch.edgePathSlab.slice(len(outs))[:0]
+	edge.outputs = ch.edgePathSlab.slice(len(*outs))[:0]
 	env := &edgeEnv{edge: edge}
-	for i := range outs {
-		n, err := ch.targetNode(env, buf, outs[i])
+	for i := range *outs {
+		n, err := ch.targetNode(env, buf, (*outs)[i])
 		if err != nil {
 			return 0, err
 		}
@@ -546,9 +551,9 @@ func (ch *chunk) parseBuild(ctx context.Context, i int, buf *bytes.Buffer, state
 		edge.outputs = append(edge.outputs, n)
 	}
 	edge.implicitOuts = implicitOuts
-	edge.inputs = ch.edgePathSlab.slice(len(ins))[:0]
-	for i := range ins {
-		n, err := ch.targetNode(env, buf, ins[i])
+	edge.inputs = ch.edgePathSlab.slice(len(*ins))[:0]
+	for i := range *ins {
+		n, err := ch.targetNode(env, buf, (*ins)[i])
 		if err != nil {
 			return 0, err
 		}
@@ -678,12 +683,15 @@ func (ch *chunk) parseRuleBindings(ctx context.Context, i int, rule *rule) (int,
 func (ch *chunk) parseDefault(ctx context.Context, i int, buf *bytes.Buffer, scope *fileScope) ([]*Node, error) {
 	st := ch.statements[i]
 	pp := newPathParser(ch.buf[st.v:st.e])
-	paths, _ := pp.pathList(nil)
+	paths := evalStringAllocator.Alloc()
+	defer func() { evalStringAllocator.Free(paths) }()
+	*paths, _ = pp.pathList(*paths)
 	var nodes []*Node
-	for i := range paths {
-		n, err := ch.targetNode(scope, buf, paths[i])
+	for i := range *paths {
+		p := (*paths)[i]
+		n, err := ch.targetNode(scope, buf, p)
 		if err != nil {
-			return nil, fmt.Errorf("line:%d bad default evaluate %q: %w", lineno(ch.buf, st.s), paths[i].v, err)
+			return nil, fmt.Errorf("line:%d bad default evaluate %q: %w", lineno(ch.buf, st.s), p.v, err)
 		}
 		nodes = append(nodes, n)
 	}
@@ -694,7 +702,8 @@ func (ch *chunk) parseDefault(ctx context.Context, i int, buf *bytes.Buffer, sco
 func (ch *chunk) parseInclude(ctx context.Context, i int, buf *bytes.Buffer, scope *fileScope) (string, error) {
 	st := ch.statements[i]
 	pp := newPathParser(ch.buf[st.v:st.e])
-	paths, _ := pp.pathList(nil)
+	var expectPaths [1]evalString
+	paths, _ := pp.pathList(expectPaths[:0])
 	if len(paths) != 1 {
 		return "", fmt.Errorf("line:%d bad include paths=%d", lineno(ch.buf, st.s), len(paths))
 	}
@@ -709,7 +718,8 @@ func (ch *chunk) parseInclude(ctx context.Context, i int, buf *bytes.Buffer, sco
 func (ch *chunk) parseSubninja(ctx context.Context, i int, buf *bytes.Buffer, scope *fileScope) (string, error) {
 	st := ch.statements[i]
 	pp := newPathParser(ch.buf[st.v:st.e])
-	paths, _ := pp.pathList(nil)
+	var expectPaths [1]evalString
+	paths, _ := pp.pathList(expectPaths[:0])
 	if len(paths) != 1 {
 		return "", fmt.Errorf("line:%d bad subninja paths=%d", lineno(ch.buf, st.s), len(paths))
 	}
