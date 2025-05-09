@@ -89,6 +89,20 @@ func (p *fileParser) parseFile(ctx context.Context, fname string) error {
 	return nil
 }
 
+func allocBytes(n int) []byte {
+	wholeBuf := byteAllocator.Alloc()
+	var buf []byte
+	if cap(*wholeBuf) < n {
+		// Intentionally don't return the buffer to the pool, since it's too small to be useful.
+		buf = make([]byte, n)
+	} else {
+		buf = (*wholeBuf)[0:n:n]
+		*wholeBuf = (*wholeBuf)[n:n]
+		byteAllocator.Free(wholeBuf)
+	}
+	return buf
+}
+
 // readFile reads a file of fname in parallel.
 func (p *fileParser) readFile(ctx context.Context, fname string) ([]byte, error) {
 	defer trace.StartRegion(ctx, "ninja.read").End()
@@ -103,7 +117,7 @@ func (p *fileParser) readFile(ctx context.Context, fname string) ([]byte, error)
 	if err != nil {
 		return nil, err
 	}
-	buf := make([]byte, st.Size())
+	buf := allocBytes(int(st.Size()))
 	var eg errgroup.Group
 	const chunkSize = 128 * 1024 * 1024
 	for i := int64(0); i < int64(len(buf)); i += chunkSize {
