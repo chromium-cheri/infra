@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f6dda1_02163ede",
+        "filename": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 3581678
+      },
+      "writtenOn": "2025-05-09T11:24:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d6dbbfd_d822ba16",
+      "range": {
+        "startLine": 226,
+        "startChar": 1,
+        "endLine": 226,
+        "endChar": 19
+      },
+      "revId": "a4b16c09a83d3800c58139321a4ae65eea804d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "210297c5_2c55b42a",
@@ -163,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32490ab6_770e06c0",
+        "filename": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 3581678
+      },
+      "writtenOn": "2025-05-09T11:24:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "210297c5_2c55b42a",
+      "range": {
+        "startLine": 359,
+        "startChar": 2,
+        "endLine": 360,
+        "endChar": 12
+      },
+      "revId": "a4b16c09a83d3800c58139321a4ae65eea804d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f58d2b2_41d4912c",
@@ -176,6 +224,30 @@
       "writtenOn": "2025-05-08T12:49:09Z",
       "side": 1,
       "message": "Generate comment about failure",
+      "range": {
+        "startLine": 425,
+        "startChar": 3,
+        "endLine": 425,
+        "endChar": 25
+      },
+      "revId": "a4b16c09a83d3800c58139321a4ae65eea804d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55890cb7_5df50e89",
+        "filename": "go/src/infra/cros/satlab/common/dut/initiate_support.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 3581678
+      },
+      "writtenOn": "2025-05-09T11:24:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f58d2b2_41d4912c",
       "range": {
         "startLine": 425,
         "startChar": 3,
@@ -223,6 +295,30 @@
           ]
         }
       ],
+      "revId": "a4b16c09a83d3800c58139321a4ae65eea804d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49c8c33_1ee940e1",
+        "filename": "go/src/infra/cros/satlab/common/dut/initiate_support_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 3581678
+      },
+      "writtenOn": "2025-05-09T11:24:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9da3f07_de8dc62e",
+      "range": {
+        "startLine": 612,
+        "startChar": 3,
+        "endLine": 612,
+        "endChar": 22
+      },
       "revId": "a4b16c09a83d3800c58139321a4ae65eea804d9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
