@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37ddfb0_602ae7b8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-09T21:39:38Z",
+      "side": 1,
+      "message": "nits: probably better to set and then read from that. as less possibility to give wrong state.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f3ec589_3c74f42a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Debugf(ctx, \"Setting the DUT state: %q\", string(info.GetDut().State))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2b2fe096fc62d9bb39104278c0f74ad2f8f6b81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
