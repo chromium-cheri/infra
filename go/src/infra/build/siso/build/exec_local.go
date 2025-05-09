@@ -187,11 +187,11 @@ func (b *Builder) checkLocalOutputs(ctx context.Context, step *Step) error {
 		_, err := step.cmd.HashFS.Stat(ctx, step.cmd.ExecRoot, out)
 		if err != nil {
 			required := slices.Contains(defOutputs, out)
-			if !required {
+			if !required || experiments.Enabled("ignore-missing-outputs", "") {
 				clog.Warningf(ctx, "ignore missing outputs %s: %v", out, err)
 				continue
 			}
-			return fmt.Errorf("missing outputs %s: %w", out, err)
+			return fmt.Errorf("missing local outputs %s: %w", out, err)
 		}
 	}
 	// don't set result.OutputFiles etc to lazily calculate digest

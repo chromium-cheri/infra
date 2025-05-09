@@ -1043,7 +1043,7 @@ func (b *Builder) outputs(ctx context.Context, step *Step) error {
 		_, err := b.hashFS.Stat(ctx, step.cmd.ExecRoot, out)
 		if err != nil {
 			reqOut := slices.Contains(defOutputs, out)
-			if reqOut {
+			if reqOut && !experiments.Enabled("ignore-missing-outputs", "") {
 				return fmt.Errorf("missing outputs %s: %w", out, err)
 			}
 			clog.Warningf(ctx, "missing outputs %s: %v", out, err)
