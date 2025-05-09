@@ -34,14 +34,14 @@ func (r *ReusableSlice[T]) Free(slice *[]T) {
 	r.pool.Put(slice)
 }
 
-// FreeUnused returns the unused parts of the slice back to the pool.
-func (r *ReusableSlice[T]) FreeUnused(slice *[]T) []T {
-	nUsed := len(*slice)
-	used := (*slice)[0:nUsed:nUsed]
-	*slice = (*slice)[nUsed:nUsed]
+// FreeUnused returns the unused part of a slice it to the pool for future use.
+func (r *ReusableSlice[T]) FreeUnused(slice *[]T) {
+	n := len(*slice)
+	*slice = (*slice)[n:n]
 	r.pool.Put(slice)
-	return used
 }
+
+
 
 // Cleanup frees all memory previously allocated.
 func (r *ReusableSlice[T]) Cleanup() {

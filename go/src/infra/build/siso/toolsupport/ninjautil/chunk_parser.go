@@ -8,7 +8,9 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"runtime"
 	"runtime/trace"
+	"slices"
 	"strconv"
 	"time"
 
@@ -20,9 +22,16 @@ import (
 )
 
 var evalStringAllocator allocators.ReusableSlice[evalString]
+var chunkAllocator allocators.ReusableSlice[chunk]
 func initReusableSlices() {
 	// Relatively arbitrary, but it was slightly more performant than 1000.
 	evalStringAllocator.Init(100)
+
+	// Relatively arbitrary. On my cloudtop (n2d 128 core machine):
+	// 10 -> 5.5 seconds
+	// 100 -> 5.4 seconds
+	// 500 -> 6.1 seconds
+	chunkAllocator.Init(runtime.NumCPU() * 100)
 }
 
 // chunk is a chunk in a file.
@@ -58,7 +67,11 @@ func splitIntoChunks(ctx context.Context, buf []byte) []chunk {
 	chunkCount := runtimex.NumCPU()
 	chunkSize := max(1024*1024, len(buf)/chunkCount+1)
 
-	chunks := make([]chunk, 0, chunkCount)
+	chunks := chunkAllocator.Alloc()
+	for cap(*chunks) < chunkCount {
+		chunks = chunkAllocator.Alloc()
+	}
+	defer func() { chunkAllocator.FreeUnused(chunks) }()
 	start := 0
 	for start < len(buf) {
 		next := min(start+chunkSize, len(buf))
@@ -68,14 +81,14 @@ func splitIntoChunks(ctx context.Context, buf []byte) []chunk {
 		if log.V(3) {
 			clog.Infof(ctx, "chunk %d..%d", start, next)
 		}
-		chunks = append(chunks, chunk{
+		*chunks = append(*chunks, chunk{
 			buf:   buf,
 			start: start,
 			end:   next,
 		})
 		start = next
 	}
-	return chunks
+	return slices.Clip(*chunks)
 }
 
 // nextChunk finds next chunk boundary in buf[i:].
