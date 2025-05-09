@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084cfb92_45c694ce",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-09T04:37:44Z",
+      "side": 1,
+      "message": "Question for reviewer: Can we guarantee that this is called before any of the parsing functions are called? If not, I can modify `borrowEvalStringPool` to do this.",
+      "fixSuggestions": [
+        {
+          "fixId": "51508eaf_487f104c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\tinitEvalStringPool()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "211e5327bda85b7c0fed6690afbaf5d8cb9fae07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
