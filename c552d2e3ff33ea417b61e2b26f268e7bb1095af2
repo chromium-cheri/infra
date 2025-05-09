@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8706310_d97e1912",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-09T01:36:53Z",
+      "side": 0,
+      "message": "Note that we gotta do this one last, so it might take a while for it to actually land.",
+      "revId": "c552d2e3ff33ea417b61e2b26f268e7bb1095af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
