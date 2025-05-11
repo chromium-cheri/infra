@@ -16,6 +16,24 @@
       "message": "How is the bug \"make deep repair respect os-restriction\" related to \"remove deep repair from Mallet\"?",
       "revId": "06b1976b160684220d96b8a3b3f1b61d2cbc48ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a05f50d_ca4dad83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-11T16:09:46Z",
+      "side": 1,
+      "message": "i drop the bug from the change. the reason to drop is to try to make the deep repair is respect the AL and i needed to clean up details and removing the tool seems easier as it is not longer in the use.",
+      "parentUuid": "a57a4e18_ac6e6cbf",
+      "revId": "06b1976b160684220d96b8a3b3f1b61d2cbc48ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
