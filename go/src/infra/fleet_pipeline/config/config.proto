@@ -1,0 +1,110 @@
+syntax = "proto3";
+
+package fleetpipeline.config;
+import "config/base_services.proto";
+import "config/fetchers.proto";
+import "config/drivers.proto";
+
+option go_package = "infra/fleet_pipeline/config";
+
+message DataSource {
+  repeated string select = 1;
+  oneof source{
+    Bigquery big_query = 2;
+    Swarming swarming = 3;
+    UFSFetcher ufs = 4;
+    File file = 5;
+  }
+  Filter where = 6;
+}
+
+message LogicalExpression {}
+
+message Filter {
+  map<string, string> simple = 1; // simple key value pairs will be 'And'
+  LogicalExpression advanced = 2;
+}
+
+message GroupBy {}
+
+enum JoinType {
+  INNER = 0;
+  LEFT = 1;
+  RIGHT = 2;
+  CROSS = 3;
+  LEFT_EXCLUSIVE = 4;
+}
+
+message Join {
+  JoinType type = 1;
+  string left_key = 2;
+  DataSource right = 3;
+  string right_key = 4;
+}
+
+message When {
+  string sourceField = 1;
+  oneof eq {
+    string eqStr = 2;
+    bool eqBool= 3;
+  }
+  oneof result {
+    string resultStr= 4;
+    bool resultBool= 5;
+  }
+}
+
+message Case {
+  string newField = 2;
+  repeated When when = 3;
+  oneof else {
+    string elseStr = 4;
+    bool elseBool = 5;
+  }
+  bool keepOld = 6;
+}
+
+message Transformer {
+  oneof transformer{
+    GroupBy group_by = 1;
+    int64 limit = 2;
+    Join join = 3;
+    Filter filter = 4;
+    Case case = 5;
+  }
+}
+
+message Destination {
+  oneof destination {
+    UFSDriver ufs = 1;
+    FileDriver file =2;
+  }
+}
+
+message Fork {
+  repeated Transformer transformers = 1;
+  repeated Destination drivers = 2;
+  repeated Fork forks = 3;
+}
+
+message Definition {
+  DataSource from = 1;
+  repeated Transformer transformers = 2;
+  repeated Destination drivers = 3;
+
+  // Allow the pipeline to route the data to different destination using
+  // different transformers.
+  repeated Fork forks = 4;
+}
+
+message Pipeline {
+  string name = 1;
+  string description = 2;
+  repeated string owner = 3;
+  Definition definition = 4;
+
+  oneof trigger {
+    string cron_schedule = 5;
+    string pubsub = 6;
+  }
+}

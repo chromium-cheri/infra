@@ -1,0 +1,11 @@
+
+syntax = "proto3";
+
+package fleetpipeline.config;
+option go_package = "infra/fleet_pipeline/config";
+
+message UFS{
+  bool dev = 1;
+  string namespace = 2;
+}
+
