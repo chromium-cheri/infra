@@ -16,6 +16,23 @@
       "message": "(I would definitely recommend mocking out any networky calls for tests if at all possible... tends to speed up and deflake the tests too 😊)",
       "revId": "f0a4d26f907805662d3ce09e71721d3119f86538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b54292_bcc497aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-12T16:17:54Z",
+      "side": 1,
+      "message": "i\u0027m not an SME in this space so letting Chris answer the SHA question.",
+      "revId": "f0a4d26f907805662d3ce09e71721d3119f86538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
