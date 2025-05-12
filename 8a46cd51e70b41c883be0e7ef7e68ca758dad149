@@ -70,6 +70,30 @@
       },
       "revId": "8a46cd51e70b41c883be0e7ef7e68ca758dad149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc240cf2_47aa25ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-12T17:29:20Z",
+      "side": 1,
+      "message": "sample_fail -\u003e action always fail.\nsample_pass -\u003e action always pass.\n\nif recovery fail it will not trigger re-run and engine will try to run next recovery action to fix issue.\n\nbefore we did not do any retry when marked for labstation reboot, but i think we see some flakiness in the systems and re-try can safe time to recover the testbed.\n\nswitching from sample_fail to sample_pass makes `Create request to reboot labstation` always pass and force re-try as recovery of the action passed. more details go/paris-adminrepair#re-attempt-the-plan’s-critical-actions",
+      "parentUuid": "98062717_1a826fda",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "8a46cd51e70b41c883be0e7ef7e68ca758dad149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
