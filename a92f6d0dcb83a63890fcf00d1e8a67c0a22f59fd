@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a17f29_79b4bc1b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-05-12T18:32:24Z",
+      "side": 1,
+      "message": "Should this comment be moved up? Also can the Plans be in the same sequence as PlanNames for easier comparison.",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 125
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2a155a1d_4a92b237",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros.go",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// We allow ServoDeepRepair to fail(so the task continue) as some of actions in it may result to a later normal repair success.\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros.go",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros.go",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tPlanDolos:          setAllowFail(dolosRepairPlan(), true),\n\t\t\tPlanServo:          setAllowFail(servoRepairPlan(), true),\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros.go",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tPlanCrOS:           setAllowFail(mhRepairPlan(), false),\n\t\t\tPlanChameleon:      setAllowFail(chameleonPlan(), true),\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros.go",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a92f6d0dcb83a63890fcf00d1e8a67c0a22f59fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
