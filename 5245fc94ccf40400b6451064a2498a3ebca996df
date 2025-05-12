@@ -34,6 +34,24 @@
       "parentUuid": "a8337d14_74683f58",
       "revId": "5245fc94ccf40400b6451064a2498a3ebca996df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beab4ed2_7413ec67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-05-12T06:09:36Z",
+      "side": 1,
+      "message": "I agree that our build tools need to be 100% correct all the time (well, as correct as the current state of the underspecified Chromium BUILD files allows). Correctness isn\u0027t something we can trade for improved performance.\n\nI see two ways forward here - either we determine that the no-op check is correct, then this CL is fine to apply.\n\nOr, if it\u0027s not possible to make the check always give the correct result, we should remove it completely, ideally by making Siso so fast that we don\u0027t need it anymore for good performance in this particular case.\n\nBesides, removing a special case like this would also reduce complexity, which is a always nice.\n\n@msta FYI, we usually distinguish between these three cases:\n- Clean build\n- Incremental build\n- No-op build\n\nI think this CL will only improve the performance for no-op builds in batch mode, but not have any impact on incremental builds. If my understanding is correct, could you modify the description to s/incremental/no-op/g ?",
+      "parentUuid": "7a132ebd_b279404c",
+      "revId": "5245fc94ccf40400b6451064a2498a3ebca996df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
