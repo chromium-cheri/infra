@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f23bdbe_9b0a42e1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deep_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-12T23:53:14Z",
+      "side": 1,
+      "message": "as that is only for android we mark and make provision info represent android",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "3b69a4829556988776efe31b425a9a7c6ce7a6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98865f3f_1a1b7aa2",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5130,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-12T23:53:14Z",
+      "side": 1,
+      "message": "only allowed if DUT set as chromeos",
+      "range": {
+        "startLine": 5130,
+        "startChar": 4,
+        "endLine": 5130,
+        "endChar": 37
+      },
+      "revId": "3b69a4829556988776efe31b425a9a7c6ce7a6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9548f675_5bcd45d2",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5144,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-12T23:53:14Z",
+      "side": 1,
+      "message": "reset provision to match DUT. if not reset and previous os was android then deep for android can be triggred.",
+      "range": {
+        "startLine": 5143,
+        "startChar": 4,
+        "endLine": 5144,
+        "endChar": 29
+      },
+      "revId": "3b69a4829556988776efe31b425a9a7c6ce7a6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b6b0a45_0da65a2b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5154,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-12T23:53:14Z",
+      "side": 1,
+      "message": "just order change for readability.",
+      "revId": "3b69a4829556988776efe31b425a9a7c6ce7a6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12ae6d3_e04c1722",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5175,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-12T23:53:14Z",
+      "side": 1,
+      "message": "enforce chromeos as Flex does not support android yet.",
+      "range": {
+        "startLine": 5173,
+        "startChar": 4,
+        "endLine": 5175,
+        "endChar": 0
+      },
+      "revId": "3b69a4829556988776efe31b425a9a7c6ce7a6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
