@@ -22,6 +22,30 @@
       },
       "revId": "09f172fe8684258404599d80f297a1edf94809a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2a7ce0_196806bb",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-05-12T19:00:04Z",
+      "side": 1,
+      "message": "Done here: https://crrev.com/c/6533409",
+      "parentUuid": "312efd21_f2732a0e",
+      "range": {
+        "startLine": 677,
+        "startChar": 17,
+        "endLine": 677,
+        "endChar": 30
+      },
+      "revId": "09f172fe8684258404599d80f297a1edf94809a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
