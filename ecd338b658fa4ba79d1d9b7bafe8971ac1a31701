@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e49281d8_e61275e0",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-12T03:03:54Z",
+      "side": 1,
+      "message": "Question for reviewer: Can we guarantee that this is called before? Is there a better place to do this?",
+      "revId": "ecd338b658fa4ba79d1d9b7bafe8971ac1a31701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
