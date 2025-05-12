@@ -1,0 +1,230 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be432723_c2b813a9",
+        "filename": "go/src/infra/build/siso/auth/cred/credhelper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-12T08:51:22Z",
+      "side": 1,
+      "message": "It is fine to use typed map with mutex?",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c3e00fd7_12973f42",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/auth/cred/credhelper.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\tmu    sync.Mutex\n\tcache map[string]*credCacheEntry\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/auth/cred/credhelper.go",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "\th.mu.Lock()\n\tdefer h.mu.Unlock()\n\tif h.cache \u003d\u003d nil {\n\t\th.cache \u003d make(map[string]*credCacheEntry)\n\t}\n\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/auth/cred/credhelper.go",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\tcce, ok :\u003d h.cache[endpoint]\n\tif !ok {\n\t\tcce \u003d \u0026credCacheEntry{}\n\t\th.cache[endpoint] \u003d cce\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "79da88d5f8de254795bcf09ff295a816c7e1c85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ad1344_bebca09a",
+        "filename": "go/src/infra/build/siso/auth/cred/credhelper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-12T08:51:22Z",
+      "side": 1,
+      "message": "Better to use specific revision?",
+      "range": {
+        "startLine": 30,
+        "startChar": 58,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "79da88d5f8de254795bcf09ff295a816c7e1c85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ed5f00_60b41a7b",
+        "filename": "go/src/infra/build/siso/auth/cred/credhelper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-12T08:51:22Z",
+      "side": 1,
+      "message": "Better to use CommandContext?",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0a208155_e85f4bd9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/auth/cred/credhelper.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "func (h *credHelper) run(ctx context.Context, endpoint string) (credHelperResp, error) {\n\tcmd :\u003d exec.CommandContext(ctx, h.path, \"get\")\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/auth/cred/credhelper.go",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "func (h *credHelper) get(ctx context.Context, endpoint string) (credHelperPerRPCCredentials, error) {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/auth/cred/credhelper.go",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "\t\tresp, err :\u003d h.run(ctx, endpoint)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/auth/cred/credhelper.go",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "\t\tprc, err :\u003d h.get(ctx, endpoint)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/auth/cred/credhelper.go",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "func (h *credHelper) token(ctx context.Context, endpoint string) (*oauth2.Token, error) {\n\tprc, err :\u003d h.get(ctx, endpoint)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/auth/cred/credhelper.go",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "func (h *credHelperGoogle) Token(ctx context.Context) (*oauth2.Token, error) {\n\treturn h.h.token(ctx, \"https://*.googleapis.com/\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "79da88d5f8de254795bcf09ff295a816c7e1c85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0705d4f_729bd50c",
+        "filename": "go/src/infra/build/siso/o11y/resultstore/resultstore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-12T08:51:22Z",
+      "side": 1,
+      "message": "slices.Concat can be used?",
+      "range": {
+        "startLine": 65,
+        "startChar": 38,
+        "endLine": 65,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ced582e9_aea19727",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/o11y/resultstore/resultstore.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "\tcopts :\u003d slices.Concat([]option.ClientOption{\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/o11y/resultstore/resultstore.go",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "\t}, opts.ClientOptions)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "79da88d5f8de254795bcf09ff295a816c7e1c85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
