@@ -90,6 +90,30 @@
       ],
       "revId": "a92f6d0dcb83a63890fcf00d1e8a67c0a22f59fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9916a2d4_dca57364",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-12T18:37:15Z",
+      "side": 1,
+      "message": "sequence if not important as that is a map. comment is just local to explain why it set to allowed to fail. will look to that in future to make it sync.",
+      "parentUuid": "29a17f29_79b4bc1b",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 125
+      },
+      "revId": "a92f6d0dcb83a63890fcf00d1e8a67c0a22f59fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
