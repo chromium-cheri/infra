@@ -1,0 +1,125 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696730e9_a5dff2ca",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-05-12T16:55:49Z",
+      "side": 1,
+      "message": "[nit] change the account id in one of the cases to make sure we are adding this correctly and not randmly using default for all 😊",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 274,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2232610b_9ac97875",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+              "range": {
+                "startLine": 274,
+                "startChar": 0,
+                "endLine": 275,
+                "endChar": 0
+              },
+              "replacement": "\t\tpartnerAccountID    string\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+              "range": {
+                "startLine": 368,
+                "startChar": 0,
+                "endLine": 369,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tpartnerAccountID: \"5\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+              "range": {
+                "startLine": 391,
+                "startChar": 0,
+                "endLine": 393,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif tc.partnerAccountID !\u003d \"\" {\n\t\t\t\taps.metadata.AccountId \u003d tc.partnerAccountID\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+              "range": {
+                "startLine": 722,
+                "startChar": 0,
+                "endLine": 722,
+                "endChar": 0
+              },
+              "replacement": "\t\twantErr   bool\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+              "range": {
+                "startLine": 730,
+                "startChar": 0,
+                "endLine": 730,
+                "endChar": 0
+              },
+              "replacement": "\t\t},\n\t\t{\n\t\t\tname:      \"error\",\n\t\t\taccountID: \"1\",\n\t\t\twantErr:   true,\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+              "range": {
+                "startLine": 740,
+                "startChar": 0,
+                "endLine": 740,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif tc.wantErr {\n\t\t\t\taps.metadata.AntsInvocationId \u003d \"\"\n\t\t\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+              "range": {
+                "startLine": 741,
+                "startChar": 0,
+                "endLine": 744,
+                "endChar": 0
+              },
+              "replacement": "\t\t\terr :\u003d aps.UploadToAnts(ctx);\n\t\t\tif tc.wantErr !\u003d (err !\u003d nil) {\n\t\t\t\tt.Errorf(\"Unexpected error for result upload: %v\", err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+              "range": {
+                "startLine": 746,
+                "startChar": 0,
+                "endLine": 749,
+                "endChar": 0
+              },
+              "replacement": "\t\t\terr \u003d aps.UploadArtifacts(ctx);\n\t\t\tif tc.wantErr !\u003d (err !\u003d nil) {\n\t\t\t\tt.Errorf(\"Unexpected error for artifacts upload: %v\", err)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+              "range": {
+                "startLine": 817,
+                "startChar": 0,
+                "endLine": 817,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "010a76e104358e7454a11d6f6c01a3b8d4e65ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
