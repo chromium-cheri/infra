@@ -52,6 +52,24 @@
       "parentUuid": "7a132ebd_b279404c",
       "revId": "5245fc94ccf40400b6451064a2498a3ebca996df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab1a450_8bb7e8a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-12T07:02:45Z",
+      "side": 1,
+      "message": "fyi: cheat mode may work differently e.g. https://b.corp.google.com/issues/374179435#comment4",
+      "parentUuid": "beab4ed2_7413ec67",
+      "revId": "5245fc94ccf40400b6451064a2498a3ebca996df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
