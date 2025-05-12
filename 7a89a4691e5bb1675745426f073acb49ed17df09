@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae70e47e_7f22e88d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-05-12T21:28:42Z",
+      "side": 1,
+      "message": "LGTM, but defer to @otabek for final approval",
+      "revId": "7a89a4691e5bb1675745426f073acb49ed17df09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8036b575_7f06eaf2",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 1
