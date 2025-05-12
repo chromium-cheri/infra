@@ -16,6 +16,75 @@
       "message": "Hi @hidenorik@chromium.org,\n\nI filed this CL to skip the cros_config errors. But if we have more errors that we want to skip we can put them into this CL.",
       "revId": "f9950870e396027050fe532c1ec63b3d365515b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b2e6f6d_f0580ee6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2025-05-12T11:57:19Z",
+      "side": 1,
+      "message": "When the cros_config on the device does not have \"count\", would this be an error?\n\nI\u0027ve recently learned that on some old devices we cannot properly populate \"count\" using cros_config. So, if this is the case, then I think we also want to ignore this error.",
+      "revId": "f9950870e396027050fe532c1ec63b3d365515b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "219da6ae_c9fb74b0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2025-05-12T11:57:19Z",
+      "side": 1,
+      "message": "I think Infof is enough for this case.",
+      "fixSuggestions": [
+        {
+          "fixId": "28228c9c_bf87211c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tlog.Infof(ctx, \"audit camera: failed to get interface type, skipping device: %s\", err.Error())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f9950870e396027050fe532c1ec63b3d365515b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb43c45_9a06b704",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2025-05-12T11:57:19Z",
+      "side": 1,
+      "message": "Maybe we can also ignore this error? This is the one that uses `media_v4l2_test`, right?",
+      "revId": "f9950870e396027050fe532c1ec63b3d365515b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
