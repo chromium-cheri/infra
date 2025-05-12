@@ -62,6 +62,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "520267f5_821c02a2",
+        "filename": "go/src/infra/build/siso/auth/cred/credhelper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-12T09:39:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be432723_c2b813a9",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "79da88d5f8de254795bcf09ff295a816c7e1c85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54ad1344_bebca09a",
@@ -75,6 +99,30 @@
       "writtenOn": "2025-05-12T08:51:22Z",
       "side": 1,
       "message": "Better to use specific revision?",
+      "range": {
+        "startLine": 30,
+        "startChar": 58,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "79da88d5f8de254795bcf09ff295a816c7e1c85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d8e0e4_32969b91",
+        "filename": "go/src/infra/build/siso/auth/cred/credhelper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-12T09:39:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54ad1344_bebca09a",
       "range": {
         "startLine": 30,
         "startChar": 58,
@@ -176,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bda9caaa_ae5e424b",
+        "filename": "go/src/infra/build/siso/auth/cred/credhelper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-12T09:39:17Z",
+      "side": 1,
+      "message": "we can\u0027t use context.Context arg for *credHelperGoogle.Token method\nas it needs to satisfy https://pkg.go.dev/golang.org/x/oauth2#TokenSource",
+      "parentUuid": "46ed5f00_60b41a7b",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "79da88d5f8de254795bcf09ff295a816c7e1c85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0705d4f_729bd50c",
@@ -223,6 +295,30 @@
           ]
         }
       ],
+      "revId": "79da88d5f8de254795bcf09ff295a816c7e1c85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08e8976_39b2483f",
+        "filename": "go/src/infra/build/siso/o11y/resultstore/resultstore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-12T09:39:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0705d4f_729bd50c",
+      "range": {
+        "startLine": 65,
+        "startChar": 38,
+        "endLine": 65,
+        "endChar": 43
+      },
       "revId": "79da88d5f8de254795bcf09ff295a816c7e1c85f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
