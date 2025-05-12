@@ -120,6 +120,30 @@
       ],
       "revId": "010a76e104358e7454a11d6f6c01a3b8d4e65ca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a80ba0_e68b6464",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-05-12T18:34:39Z",
+      "side": 1,
+      "message": "accountID: \"5\" is not the default value. It is covered here.",
+      "parentUuid": "696730e9_a5dff2ca",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 274,
+        "endChar": 11
+      },
+      "revId": "010a76e104358e7454a11d6f6c01a3b8d4e65ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
