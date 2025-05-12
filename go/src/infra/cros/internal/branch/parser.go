@@ -37,7 +37,7 @@ var (
 // Returns -1 if the branch name does not contain a build number.
 func ExtractBuildNum(branch string) int {
 	match := branchRegexp.FindStringSubmatch(branch)
-	if match == nil || len(match) < 4 {
+	if len(match) < 4 {
 		return -1
 	}
 	result := make(map[string]string)
@@ -59,7 +59,7 @@ func ExtractBuildNum(branch string) int {
 // 85/13277.0.0.xml.
 func ParseBuildspec(buildspec string) (*cv.VersionInfo, error) {
 	match := buildspecRegexp.FindStringSubmatch(buildspec)
-	if match == nil || len(match) < 5 {
+	if len(match) < 5 {
 		return nil, fmt.Errorf("invalid buildspec")
 	}
 	result := make(map[string]string)
