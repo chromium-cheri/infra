@@ -67,6 +67,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1222bdf_63a78908",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-12T22:11:35Z",
+      "side": 1,
+      "message": "please use time.Duration",
+      "range": {
+        "startLine": 653,
+        "startChar": 64,
+        "endLine": 653,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "51cd11a5_b6eab05f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+              "range": {
+                "startLine": 653,
+                "startChar": 0,
+                "endLine": 655,
+                "endChar": 0
+              },
+              "replacement": "func getPartitionHash(ctx context.Context, r components.Runner, timeout time.Duration, partition string) (string, error) {\n\tout, err :\u003d r(ctx, timeout, fmt.Sprintf(\"/usr/bin/sha256sum %s\", partition))\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+              "range": {
+                "startLine": 669,
+                "startChar": 0,
+                "endLine": 670,
+                "endChar": 0
+              },
+              "replacement": "func CheckPartitionHash(ctx context.Context, r components.Runner, storage *tlw.Storage, dut *tlw.Dut, hashTimeout time.Duration) tlw.DutStateReason {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7a89a4691e5bb1675745426f073acb49ed17df09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a050a2e_f1056f1e",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
         "patchSetId": 1
@@ -114,6 +165,65 @@
       "side": 1,
       "message": "I\u0027ll leave it as it is for now.",
       "parentUuid": "dd03cef3_e9599f74",
+      "revId": "7a89a4691e5bb1675745426f073acb49ed17df09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1884f6_576ba099",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-12T22:11:35Z",
+      "side": 1,
+      "message": "oh i though you asking do you need add param to linux command. please use proper timeout when call runner.\n```\n...r(ctx, timeout, fmt.Sprintf(\"/bin/dd if\u003d%s of\u003d%s bs\u003d4M\", ...\n```",
+      "parentUuid": "44bc4530_1aab189a",
+      "revId": "7a89a4691e5bb1675745426f073acb49ed17df09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b92253_4bf2857c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-12T22:11:35Z",
+      "side": 1,
+      "message": "please use `AsDuration` which design to get time based values.",
+      "range": {
+        "startLine": 62,
+        "startChar": 19,
+        "endLine": 62,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7b2b1095_88b87873",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "\thashTimeout :\u003d am.AsDuration(ctx, \"hash_timeout\", 180, time.Second)\n"
+            }
+          ]
+        }
+      ],
       "revId": "7a89a4691e5bb1675745426f073acb49ed17df09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
