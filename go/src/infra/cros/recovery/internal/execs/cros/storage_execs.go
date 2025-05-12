@@ -59,8 +59,9 @@ func auditStorageBadblocksExec(ctx context.Context, info *execs.ExecInfo) error 
 func auditStoragePartitionHashExec(ctx context.Context, info *execs.ExecInfo) error {
 	am := info.GetActionArgs(ctx)
 	retryCount := am.AsInt(ctx, "retry_count", 1)
+	hashTimeout := am.AsInt(ctx, "hash_timeout", 180)
 	retryPartitionHashFunc := func() error {
-		issueReason := storage.CheckPartitionHash(ctx, info.DefaultRunner(), info.GetChromeos().GetStorage(), info.GetDut())
+		issueReason := storage.CheckPartitionHash(ctx, info.DefaultRunner(), info.GetChromeos().GetStorage(), info.GetDut(), hashTimeout)
 		if issueReason.NotEmpty() {
 			return errors.New("error during partition hash check")
 		}
