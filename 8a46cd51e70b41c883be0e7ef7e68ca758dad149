@@ -46,6 +46,30 @@
       },
       "revId": "8a46cd51e70b41c883be0e7ef7e68ca758dad149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98062717_1a826fda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-05-12T17:14:39Z",
+      "side": 1,
+      "message": "It\u0027s unclear how switching from sample_fail to sample_pass change the behavior. \n\nsample_fail -\u003e triggers again and again?\nsample_pass -\u003e triggers again only when failed?",
+      "parentUuid": "7cec961c_f1b93b41",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "8a46cd51e70b41c883be0e7ef7e68ca758dad149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
