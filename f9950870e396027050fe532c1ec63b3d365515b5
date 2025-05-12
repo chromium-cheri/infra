@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4647249b_f9f4988d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-05-12T09:28:05Z",
+      "side": 1,
+      "message": "Hi @hidenorik@chromium.org,\n\nI filed this CL to skip the cros_config errors. But if we have more errors that we want to skip we can put them into this CL.",
+      "revId": "f9950870e396027050fe532c1ec63b3d365515b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
