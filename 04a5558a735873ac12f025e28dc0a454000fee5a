@@ -16,6 +16,24 @@
       "message": "Leaving this one for Chris since I have less experience with generic types.",
       "revId": "04a5558a735873ac12f025e28dc0a454000fee5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc718b6f_ae445258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-12T01:50:19Z",
+      "side": 1,
+      "message": "This is not related to generic types. This just follows\nhttps://google.github.io/styleguide/go/decisions#use-any\nfor existing codes.",
+      "parentUuid": "360cf933_11fb1312",
+      "revId": "04a5558a735873ac12f025e28dc0a454000fee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
