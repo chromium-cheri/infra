@@ -94,6 +94,30 @@
       },
       "revId": "8a46cd51e70b41c883be0e7ef7e68ca758dad149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6937735_510321e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-05-12T17:47:47Z",
+      "side": 1,
+      "message": "I see. So making a critical recovering action pass triggers a rerun for recovery from the top. Whereas the recovery will continue onto the next recovery action if current one fails.",
+      "parentUuid": "cc240cf2_47aa25ef",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "8a46cd51e70b41c883be0e7ef7e68ca758dad149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
