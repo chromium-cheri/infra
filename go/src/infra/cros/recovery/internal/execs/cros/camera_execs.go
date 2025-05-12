@@ -78,7 +78,9 @@ func auditCameraExec(ctx context.Context, info *execs.ExecInfo) (rErr error) {
 			interfaceType, err := camera.InterfaceType(ctx, ha, cameraIndex)
 			if err != nil {
 				err = errors.Annotate(err, interfaceTypeErrorMsg, cameraIndex).Err()
-				errs = append(errs, err)
+				// if there is error in cros_config, we can ignore this device. ie. no append to errs
+				// this can causes the usb count cross check below to fail.
+				log.Errorf(ctx, "audit camera: failed to get interface type, skipping device: %s", err.Error())
 				continue
 			}
 			switch interfaceType {
