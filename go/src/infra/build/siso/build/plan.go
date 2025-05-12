@@ -56,9 +56,6 @@ type Graph interface {
 	// SpellcheckTarget returns the most similar target from given target.
 	SpellcheckTarget(string) (string, error)
 
-	// Validations returns validation targets detected by past StepDef calls.
-	Validations() []Target
-
 	// TargetPath returns exec-root relative path of target.
 	TargetPath(context.Context, Target) (string, error)
 
@@ -67,7 +64,7 @@ type Graph interface {
 	// generate the target.
 	// if err is ErrDuplicateStep, a step that geneartes the target
 	// is already processed.
-	StepDef(context.Context, Target, StepDef) (StepDef, []Target, []Target, []Target, error)
+	StepDef(context.Context, Target, StepDef) (StepDef, []Target, []Target, []Target, []Target, error)
 
 	// InputDeps returns input dependencies.
 	// input dependencies is a map from input path or label to
@@ -237,21 +234,6 @@ func schedule(ctx context.Context, sched *scheduler, graph Graph, args ...string
 			return fmt.Errorf("failed in schedule %s: %w", targetPath(ctx, graph, t), err)
 		}
 	}
-	if !sched.prepare {
-		for _, t := range graph.Validations() {
-			switch sched.plan.targets[t].scan {
-			case scanStateNotVisited:
-			case scanStateVisiting:
-				return fmt.Errorf("scan state %q: visiting", targetPath(ctx, graph, t))
-			case scanStateDone, scanStateIgnored:
-				continue
-			}
-			err := scheduleTarget(ctx, sched, graph, t, nil, false)
-			if err != nil {
-				return fmt.Errorf("failed in schedule %s: %w", targetPath(ctx, graph, t), err)
-			}
-		}
-	}
 	sched.finish(ctx, time.Since(started))
 	return nil
 }
@@ -309,7 +291,7 @@ func scheduleTarget(ctx context.Context, sched *scheduler, graph Graph, target T
 	if log.V(1) {
 		clog.Infof(ctx, "schedule target %v state=%v ignore:%t", targetPath(ctx, graph, target), scanState, ignore)
 	}
-	newStep, inputs, orderOnly, outputs, err := graph.StepDef(ctx, target, next)
+	newStep, inputs, orderOnly, outputs, validations, err := graph.StepDef(ctx, target, next)
 	switch {
 	case err == nil:
 		// need to schedule.
@@ -466,6 +448,21 @@ func scheduleTarget(ctx context.Context, sched *scheduler, graph Graph, target T
 			// phony_output is always dirty,
 			// so such non-phony output rule always rebuild.
 			return fmt.Errorf("schedule: non phony_output %q depends on phony_output %q", targetPath(ctx, graph, target), targetPath(ctx, graph, in))
+		}
+	}
+	if !sched.prepare {
+		for _, t := range validations {
+			switch sched.plan.targets[t].scan {
+			case scanStateNotVisited:
+			case scanStateVisiting:
+				return fmt.Errorf("scan state %q: visiting", targetPath(ctx, graph, t))
+			case scanStateDone, scanStateIgnored:
+				continue
+			}
+			err := scheduleTarget(ctx, sched, graph, t, nil, false)
+			if err != nil {
+				return fmt.Errorf("failed in schedule %s: %w", targetPath(ctx, graph, t), err)
+			}
 		}
 	}
 	if ignore {
