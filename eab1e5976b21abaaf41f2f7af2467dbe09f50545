@@ -46,6 +46,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb9706a_1543de11",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 3822270
+      },
+      "writtenOn": "2025-05-12T18:12:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87451900_0b9c5ee4",
+      "revId": "eab1e5976b21abaaf41f2f7af2467dbe09f50545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81748497_5e0fc051",
@@ -59,6 +77,24 @@
       "writtenOn": "2025-05-08T22:14:35Z",
       "side": 1,
       "message": "any chance that you could add a same test, but with tvoskind?",
+      "revId": "eab1e5976b21abaaf41f2f7af2467dbe09f50545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7832015_42a0a94f",
+        "filename": "go/src/infra/cmd/mac_toolchain/install_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 3822270
+      },
+      "writtenOn": "2025-05-12T18:12:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81748497_5e0fc051",
       "revId": "eab1e5976b21abaaf41f2f7af2467dbe09f50545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -80,6 +116,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b6cfff_1581b373",
+        "filename": "go/src/infra/cmd/mac_toolchain/install_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 3822270
+      },
+      "writtenOn": "2025-05-12T18:12:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d2f2e4f_250f1cea",
+      "revId": "eab1e5976b21abaaf41f2f7af2467dbe09f50545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9aba7a5_1256740e",
@@ -93,6 +147,24 @@
       "writtenOn": "2025-05-08T22:14:35Z",
       "side": 1,
       "message": "I think you also need to add `runtime-type` here. We have a standalone API that can download runtime DMG alone, without downloading Xcode",
+      "revId": "eab1e5976b21abaaf41f2f7af2467dbe09f50545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21c675d_7452ca41",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 3822270
+      },
+      "writtenOn": "2025-05-12T18:12:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9aba7a5_1256740e",
       "revId": "eab1e5976b21abaaf41f2f7af2467dbe09f50545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
