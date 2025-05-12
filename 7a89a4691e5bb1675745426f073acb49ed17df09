@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a050a2e_f1056f1e",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-05-12T19:12:22Z",
+      "side": 1,
+      "message": "@otabek@google.com Do you think we should add a timeout param for /bin/dd as well?",
+      "revId": "7a89a4691e5bb1675745426f073acb49ed17df09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
