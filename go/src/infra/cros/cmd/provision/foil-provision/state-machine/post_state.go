@@ -55,3 +55,7 @@ func (s FoilPostState) Next() common_utils.ServiceState {
 func (s FoilPostState) Name() string {
 	return "Foil Post Instsll"
 }
+
+func (s FoilPostState) Retry() bool {
+	return false
+}

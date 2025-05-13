@@ -63,3 +63,7 @@ func (s *DownloadArtifactsState) Next() common_utils.ServiceState {
 func (s *DownloadArtifactsState) Name() string {
 	return "Kernel-Provision Download Artifacts"
 }
+
+func (s *DownloadArtifactsState) Retry() bool {
+	return false
+}

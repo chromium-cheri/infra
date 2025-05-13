@@ -70,3 +70,7 @@ func (s CrossOverTerminateState) Next() common_utils.ServiceState {
 func (s CrossOverTerminateState) Name() string {
 	return "Cross Over Terminate State"
 }
+
+func (s CrossOverTerminateState) Retry() bool {
+	return false
+}
