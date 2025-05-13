@@ -52,6 +52,23 @@
       "parentUuid": "bc718b6f_ae445258",
       "revId": "04a5558a735873ac12f025e28dc0a454000fee5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e0726a_ca7c4a57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-13T05:26:00Z",
+      "side": 1,
+      "message": "Hi Julio, Chris,\n\nGentle ping for review on this CL. It applies a standard Go modernization (`efaceany`) across several files\n$ modernize -fix -category efaceany ./...\n``` --\u003e. Your review is particularly important as the `set noparent` directive in the relevant OWNERS files necessitates approval from your group for these paths.\n\nLooking ahead, to help streamline similar large-scale code health improvements and allow for broader review participation, would you be open to discussing the possibility of removing `set noparent` from these OWNERS files?\n\nThanks for your time and consideration.",
+      "revId": "04a5558a735873ac12f025e28dc0a454000fee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
