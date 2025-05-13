@@ -91,6 +91,80 @@
       ],
       "revId": "4ca9defa6ae068b500a69a842b60a3b14ce5ddcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51baba68_af6cff92",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-13T07:56:38Z",
+      "side": 1,
+      "message": "It would help to have a comment for each condition about the use case. \n\ne.g.\n\n```\nif opt.Insecure {\n  // Insecure mode for non-RBE remote execution API.\n}\n```",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 18
+      },
+      "revId": "4ca9defa6ae068b500a69a842b60a3b14ce5ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46503da_6a2e7fec",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-13T07:56:38Z",
+      "side": 1,
+      "message": "Does it make more sense to do `!strings.HasSuffix(addr, \".googleapis.com:443\")` to put the regular case (Google RBE case) at the last?",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8739701c_67cdb338",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/reapi/reapi.go",
+              "range": {
+                "startLine": 262,
+                "startChar": 0,
+                "endLine": 263,
+                "endChar": 0
+              },
+              "replacement": "\t} else if !strings.HasSuffix(addr, \".googleapis.com:443\") {\n\t\tdopts \u003d append(dopts, cred.GRPCDialOptions(\u0026tls.Config{})...)\n\t\tconn, err \u003d grpc.DialContext(ctx, addr, dopts...)\n\t\tif err !\u003d nil {\n\t\t\treturn nil, fmt.Errorf(\"failed to dial %s: %w\", addr, err)\n\t\t}\n\t} else {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/reapi/reapi.go",
+              "range": {
+                "startLine": 276,
+                "startChar": 0,
+                "endLine": 281,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4ca9defa6ae068b500a69a842b60a3b14ce5ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
