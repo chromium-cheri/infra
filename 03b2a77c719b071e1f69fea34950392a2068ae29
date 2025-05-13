@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e9f330_1fa8efcf",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-13T16:56:06Z",
+      "side": 1,
+      "message": "shouldn\u0027t we be returning this error here? what\u0027s the behavior of opening up a new connection when the last one failed to close?",
+      "range": {
+        "startLine": 508,
+        "startChar": 3,
+        "endLine": 508,
+        "endChar": 73
+      },
+      "revId": "03b2a77c719b071e1f69fea34950392a2068ae29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
