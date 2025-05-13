@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e5683e_55851b8d",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-13T17:00:09Z",
+      "side": 1,
+      "message": "nit. do no add line breaks for the variables. this applies to the other instances of this in the CL as well.",
+      "range": {
+        "startLine": 658,
+        "startChar": 0,
+        "endLine": 661,
+        "endChar": 15
+      },
+      "revId": "224e3c02cebc0d0bb7149743a1fa5c87cdcad892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
