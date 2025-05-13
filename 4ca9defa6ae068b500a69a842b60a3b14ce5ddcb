@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "259ad37f_680ef936",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-13T08:01:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e576ef6f_7614ac07",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "4ca9defa6ae068b500a69a842b60a3b14ce5ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50cb0648_75db4c67",
@@ -93,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd91280_f307630c",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-13T08:01:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50cb0648_75db4c67",
+      "range": {
+        "startLine": 159,
+        "startChar": 14,
+        "endLine": 159,
+        "endChar": 27
+      },
+      "revId": "4ca9defa6ae068b500a69a842b60a3b14ce5ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51baba68_af6cff92",
@@ -106,6 +154,30 @@
       "writtenOn": "2025-05-13T07:56:38Z",
       "side": 1,
       "message": "It would help to have a comment for each condition about the use case. \n\ne.g.\n\n```\nif opt.Insecure {\n  // Insecure mode for non-RBE remote execution API.\n}\n```",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 18
+      },
+      "revId": "4ca9defa6ae068b500a69a842b60a3b14ce5ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce8e8f25_58011954",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-13T08:01:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51baba68_af6cff92",
       "range": {
         "startLine": 233,
         "startChar": 0,
@@ -163,6 +235,30 @@
           ]
         }
       ],
+      "revId": "4ca9defa6ae068b500a69a842b60a3b14ce5ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04de09cc_c4640cf5",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-13T08:01:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c46503da_6a2e7fec",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 59
+      },
       "revId": "4ca9defa6ae068b500a69a842b60a3b14ce5ddcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
