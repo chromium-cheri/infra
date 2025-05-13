@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ebbe64f_90caa864",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-13T19:54:58Z",
+      "side": 1,
+      "message": "LGTM % but it can be merged after UFS push and some time to migrate the data. or we can forget about old data and just manually update it by shivas.\n\nbtw i expected that first changes will be to change shivas after update UFS protos.",
+      "revId": "412be3a213cf2ac97602284ed896083faedb4a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
