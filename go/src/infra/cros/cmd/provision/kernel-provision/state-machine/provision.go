@@ -42,7 +42,7 @@ func (s *KernelProvisionProvisionState) Execute(ctx context.Context, log *log.Lo
 }
 
 func (s *KernelProvisionProvisionState) Next() common_utils.ServiceState {
-	return NewKernelProvisionCleanUpState(s.service)
+	return NewExitFastbootdState(s.service)
 }
 
 func (s *KernelProvisionProvisionState) Name() string {
