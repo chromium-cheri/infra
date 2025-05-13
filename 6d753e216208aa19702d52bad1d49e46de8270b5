@@ -16,6 +16,24 @@
       "message": "please split to shivas changes and proto change as 2 cls.",
       "revId": "6d753e216208aa19702d52bad1d49e46de8270b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1764a1a9_d92ccb8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-13T20:09:12Z",
+      "side": 1,
+      "message": "I don\u0027t think I can, as then shivas won\u0027t compile since it\u0027s referencing a missing proto.",
+      "parentUuid": "aa48d98b_130ee6af",
+      "revId": "6d753e216208aa19702d52bad1d49e46de8270b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
