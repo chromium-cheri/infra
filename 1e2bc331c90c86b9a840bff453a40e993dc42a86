@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ace81e_d33abcbc",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-13T17:43:43Z",
+      "side": 1,
+      "message": "please remove ufs from the name as that is UFS code already. or call it pasit",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3331cc1b_01a7758b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "  PasitHost pasit \u003d 26;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1e2bc331c90c86b9a840bff453a40e993dc42a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
