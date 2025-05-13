@@ -16,7 +16,7 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 
-	common_utils "go.chromium.org/infra/cros/cmd/provision/common-utils"
+	commonutils "go.chromium.org/infra/cros/cmd/provision/common-utils"
 	"go.chromium.org/infra/cros/cmd/provision/common-utils/cache"
 	"go.chromium.org/infra/cros/cmd/provision/kernel-provision/service"
 )
@@ -27,7 +27,7 @@ type DownloadArtifactsState struct {
 	service *service.KernelProvisionService
 }
 
-func NewDownloadArtifactsState(service *service.KernelProvisionService) common_utils.ServiceState {
+func NewDownloadArtifactsState(service *service.KernelProvisionService) commonutils.ServiceState {
 	return &DownloadArtifactsState{service: service}
 }
 
@@ -56,7 +56,7 @@ func (s *DownloadArtifactsState) createCacheClient() (*cache.Client, error) {
 	return cache.NewClient(cacheURL)
 }
 
-func (s *DownloadArtifactsState) Next() common_utils.ServiceState {
+func (s *DownloadArtifactsState) Next() commonutils.ServiceState {
 	return NewKernelProvisionProvisionState(s.service)
 }
 
