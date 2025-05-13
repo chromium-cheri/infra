@@ -70,6 +70,30 @@
       },
       "revId": "2854db55e5e63ad6faeacabeb17041df8b815f6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3d8ee0_80a58f66",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/enter_fastbootd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-05-13T19:29:39Z",
+      "side": 1,
+      "message": "Addressed throughout the rest of the provisioning package in https://crrev.com/c/6543728. I\u0027ll fix this CL too, once its parent merges.",
+      "parentUuid": "7ca18c28_0fac5d6a",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "2854db55e5e63ad6faeacabeb17041df8b815f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
