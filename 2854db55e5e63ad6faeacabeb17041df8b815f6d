@@ -22,6 +22,30 @@
       },
       "revId": "2854db55e5e63ad6faeacabeb17041df8b815f6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0baa2448_8d66397e",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/enter_fastbootd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-05-13T17:56:34Z",
+      "side": 1,
+      "message": "Much like another thread we had about `lab_api`, I was deferring to the convention used universally in the rest of the provision container. I agree we should change it, but I don\u0027t think this CL is the place to create divergence.",
+      "parentUuid": "d8e8bdfe_21c4d6a5",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "2854db55e5e63ad6faeacabeb17041df8b815f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
