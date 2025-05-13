@@ -133,6 +133,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "470c14cc_e059ad0e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/manage_devices_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-05-13T00:52:12Z",
+      "side": 1,
+      "message": "I will also change the Protobuf naming. \nhttps://chromium-review.googlesource.com/c/chromiumos/infra/proto/+/6497857",
+      "parentUuid": "a63747d9_09f6b889",
+      "range": {
+        "startLine": 92,
+        "startChar": 33,
+        "endLine": 92,
+        "endChar": 47
+      },
+      "revId": "9cd67bb0fad361300827b8a0d636407897cfe73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9545322a_1f4b9db2",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/manage_devices_services.go",
         "patchSetId": 2
