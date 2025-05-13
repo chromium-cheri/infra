@@ -12,7 +12,6 @@ import (
 	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/proto"
 
-	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
@@ -22,6 +21,7 @@ import (
 	"go.chromium.org/infra/cmd/shivas/site"
 	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/infra/cmdsupport/cmdlib"
+	lab "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab"
 	rpc "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	"go.chromium.org/infra/unifiedfleet/app/util"
 )
@@ -79,7 +79,7 @@ type managePasitHostCmd struct {
 	dutName   string
 	hostFile  string
 	normalize bool
-	hostObj   *labapi.PasitHost
+	hostObj   *lab.PasitHost
 	mode      action
 }
 
@@ -135,17 +135,17 @@ func (c *managePasitHostCmd) run(a subcommands.Application, args []string, env s
 	peripherals := lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
 	if c.mode == actionGet {
 		if c.outputFlags.JSON() {
-			utils.PrintProtoJSON(peripherals.PasitHost2, !utils.NoEmitMode(false))
+			utils.PrintProtoJSON(peripherals.PasitHostUfs, !utils.NoEmitMode(false))
 		} else {
 			data := prototext.MarshalOptions{
 				Multiline: true,
-			}.Format(peripherals.PasitHost2)
+			}.Format(peripherals.PasitHostUfs)
 			fmt.Printf("PASIT host data: \n---\n%v---\n", data)
 		}
 		return nil
 	}
 
-	peripherals.PasitHost2 = c.hostObj
+	peripherals.PasitHostUfs = c.hostObj
 	_, err = client.UpdateMachineLSE(ctx, &rpc.UpdateMachineLSERequest{MachineLSE: lse})
 	return err
 }
@@ -181,7 +181,7 @@ func (c *managePasitHostCmd) cleanAndValidateFlags() error {
 			return errors.Reason(errFileMissing).Err()
 		}
 
-		c.hostObj = &labapi.PasitHost{}
+		c.hostObj = &lab.PasitHost{}
 		if strings.HasSuffix(c.hostFile, ".json") {
 			if err := utils.ParseJSONFile(c.hostFile, c.hostObj); err != nil {
 				return errors.Annotate(err, "json parse error").Err()
@@ -200,7 +200,7 @@ func (c *managePasitHostCmd) cleanAndValidateFlags() error {
 // validateNewToplogy verifies that the requested host topology object does is valid.
 func (c *managePasitHostCmd) validateNewHost() error {
 	if c.normalize {
-		c.hostObj = proto.Clone(c.hostObj).(*labapi.PasitHost)
+		c.hostObj = proto.Clone(c.hostObj).(*lab.PasitHost)
 		c.normalizeIDs()
 	}
 
@@ -230,7 +230,7 @@ func (c *managePasitHostCmd) validateNewHost() error {
 // it has the correct type (DUT).
 func (c *managePasitHostCmd) validateHostID() error {
 	for _, h := range c.hostObj.GetDevices() {
-		if h.GetId() == c.dutName && h.Type != labapi.PasitHost_Device_DUT {
+		if h.GetId() == c.dutName && h.Type != lab.PasitHost_Device_DUT {
 			return errors.Reason(errInvalidHost).Err()
 		}
 	}
