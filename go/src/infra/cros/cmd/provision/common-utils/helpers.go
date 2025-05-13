@@ -51,7 +51,16 @@ func ExecuteStateMachine(ctx context.Context, cs ServiceState, log *log.Logger) 
 	}
 	for {
 		md, status, err := cs.Execute(ctx, log)
+
 		if err != nil {
+			// If the state has specified that we should retry on error then
+			// continue to the next loop iteration where cs will not have been
+			// updated with cs = cs.Next().
+			if cs.Retry() {
+				log.Printf("failed provisioning on %s step, %s", cs.Name(), err.Error())
+				continue
+			}
+
 			return status, md, fmt.Errorf("failed provisioning on %s step, %w", cs.Name(), err)
 		}
 		cs = cs.Next()

@@ -57,3 +57,7 @@ func (s PackageInstallState) Next() common_utils.ServiceState {
 func (s PackageInstallState) Name() string {
 	return "Android Package Install State"
 }
+
+func (s PackageInstallState) Retry() bool {
+	return false
+}

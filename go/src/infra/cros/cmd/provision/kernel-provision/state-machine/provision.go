@@ -48,3 +48,7 @@ func (s *KernelProvisionProvisionState) Next() common_utils.ServiceState {
 func (s *KernelProvisionProvisionState) Name() string {
 	return "Kernel-Provision Provision"
 }
+
+func (s KernelProvisionProvisionState) Retry() bool {
+	return false
+}
