@@ -46,6 +46,30 @@
       },
       "revId": "7c0d00ae59785d31a25124187966da387871b622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359e2c13_c32c6122",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/unix_socket_bridge.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-13T17:08:11Z",
+      "side": 1,
+      "message": "i think your code block would work fine if it\u0027s nil then it\u0027ll just look a bit funky but not really worth the effort IMO. if anything you can do something like:\n\n```\ndefer func(){\n\tif err \u003d\u003d nil {\n\t\ts.close(fmt.Errorf(\"SSH proxy: ssh connection was closed gracefully\"))\n\t} else {\n\t\ts.close(fmt.Errorf(\"SSH proxy: ssh connection was closed by %w\", err))\n\t}\n```\n\nHere\u0027s an example of how it\u0027ll look with a nil error: https://go.dev/play/p/O19kIlVYChI",
+      "parentUuid": "5c4e49cf_25a16935",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 72
+      },
+      "revId": "7c0d00ae59785d31a25124187966da387871b622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
