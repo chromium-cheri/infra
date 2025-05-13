@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1b41e5_8067a903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-05-13T19:15:04Z",
+      "side": 1,
+      "message": "Unit tests were failing on Windows because \"executable mode\" isn\u0027t a meaningful concept there. Added special handling for Windows.",
+      "revId": "9d88b30f0d02bfa8920409a7dd4d542d2a1492e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
