@@ -22,6 +22,30 @@
       },
       "revId": "7c0d00ae59785d31a25124187966da387871b622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4e49cf_25a16935",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/unix_socket_bridge.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-13T17:00:56Z",
+      "side": 1,
+      "message": "Hrmm, I want the `err` to be passed to close.\n\nIf I do this:\n```\n\tgo func() {\n\t\tvar err error\n\t\tdefer s.close(fmt.Errorf(\"SSH proxy: ssh connection was closed by %w\", err))\n\t\t\n\t\terr \u003d s.ssh.Wait()\n\t\tlog.Printf(\"SSH Proxy: ssh connection was closed, shutting down.\")\n\t}()\n```\n\nI think that err gets captured when the defer runs so it would be `nil`. I could setup a struct that contains the `err` so that the struct gets captured instead of the `err` directly. I\u0027m not sure it\u0027s worth the complexity though.\n\nThe [Wait()](https://github.com/golang/crypto/blob/master/ssh/mux.go#L106) method is pretty simple so it shouldn\u0027t panic unless there was a problem with `sync.Cond`.\n\nThoughts?",
+      "parentUuid": "f504bcbf_26a66c87",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 72
+      },
+      "revId": "7c0d00ae59785d31a25124187966da387871b622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
