@@ -22,6 +22,30 @@
       },
       "revId": "03b2a77c719b071e1f69fea34950392a2068ae29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b67e2d1c_313033be",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-13T17:12:15Z",
+      "side": 1,
+      "message": "`reconnect` gets called in two cases:\n1) The previous connection had an error and we are issuing a new command. Calling `Close()` here will return `EOF` or \"connection already closed\". Both of these won\u0027t affect anything.\n2) When the `ForceReconnect` RPC method is called. In this case the connection to the DUT could still be alive, so we should make a best effort to close it.\n\nNothing bad happens other than leaking the connection. Having 2 ssh connections to the DUT is OK. Having 2 ADB connections also works fine since only one of the unix socket servers will handle the adb connection.",
+      "parentUuid": "98e9f330_1fa8efcf",
+      "range": {
+        "startLine": 508,
+        "startChar": 3,
+        "endLine": 508,
+        "endChar": 73
+      },
+      "revId": "03b2a77c719b071e1f69fea34950392a2068ae29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
