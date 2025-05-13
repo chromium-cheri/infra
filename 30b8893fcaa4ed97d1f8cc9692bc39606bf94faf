@@ -16,6 +16,23 @@
       "message": "NOOP CL but adding in a new change to the interface so i can experiment with retrying whole states and commands in flakey areas.",
       "revId": "30b8893fcaa4ed97d1f8cc9692bc39606bf94faf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e131966_504fed1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-13T17:33:53Z",
+      "side": 1,
+      "message": "Actually needs some more work. Currently will loop infinitely if retry get\u0027s used on a state.",
+      "revId": "30b8893fcaa4ed97d1f8cc9692bc39606bf94faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
