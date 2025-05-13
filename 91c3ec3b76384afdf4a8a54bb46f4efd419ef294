@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbed5fe8_9adca82e",
+        "filename": "go/src/infra/unifiedfleet/e2e/machine_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-05-13T20:47:28Z",
+      "side": 1,
+      "message": "Did you mean to delete this test? I do see the new test covers both creating a machine and a machine_lse, but there might still be value in testing only creating a machine?",
+      "revId": "91c3ec3b76384afdf4a8a54bb46f4efd419ef294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
