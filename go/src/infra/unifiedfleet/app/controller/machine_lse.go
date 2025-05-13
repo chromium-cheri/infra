@@ -1825,6 +1825,8 @@ func updateRecoveryLabData(ctx context.Context, hostname string, resourceState u
 				updateCellularModemInfo(ctx, dut, labData)
 				// Update Cellular SIM Info
 				updateCellularSIMInfo(ctx, dut, labData)
+				// updatePASITHost info.
+				updatePASITHost(ctx, peri)
 				// Update supported cellular carriers
 				peri.SupportedCarriers = labData.GetSupportedCarriers()
 				// Update Bluetooth peers
@@ -1906,6 +1908,46 @@ func updateCellularModemInfo(ctx context.Context, dut *chromeosLab.DeviceUnderTe
 
 	if modemType := mi.GetType(); modemType != chromeosLab.ModemType_MODEM_TYPE_UNSPECIFIED {
 		m.Type = modemType
+	}
+}
+
+func updatePASITHost(ctx context.Context, p *chromeosLab.Peripherals) {
+	in := p.GetPasitHost2()
+	if in == nil {
+		return
+	}
+
+	p.PasitHostUfs = &chromeosLab.PasitHost{
+		Hostname: in.GetHostname(),
+	}
+
+	for _, d := range in.GetDevices() {
+		newDevice := &chromeosLab.PasitHost_Device{
+			Id:    d.GetId(),
+			Model: d.GetModel(),
+			Type:  chromeosLab.PasitHost_Device_Type(d.GetType()),
+		}
+
+		if d.GetPowerSupply() != nil {
+			newDevice.PowerSupply = &chromeosLab.PasitHost_Device_PowerSupply{
+				Current: d.GetPowerSupply().GetCurrent(),
+				Voltage: d.GetPowerSupply().GetVoltage(),
+				Power:   d.GetPowerSupply().GetPower(),
+			}
+		}
+		p.PasitHostUfs.Devices = append(p.PasitHostUfs.Devices, newDevice)
+	}
+
+	for _, c := range in.GetConnections() {
+		p.PasitHostUfs.Connections = append(p.PasitHostUfs.Connections,
+			&chromeosLab.PasitHost_Connection{
+				ParentPort: c.GetParentPort(),
+				ParentId:   c.GetParentId(),
+				ChildId:    c.GetChildId(),
+				Speed:      c.GetSpeed(),
+				Type:       c.GetType(),
+			},
+		)
 	}
 }
 
