@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e576ef6f_7614ac07",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-13T07:50:36Z",
+      "side": 1,
+      "message": "Can we make the function name indicate \"for non-google services\"?\n\nAlso, I would move this after `ClientOptions`.",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "81597ffe_d1650feb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/auth/cred/cred.go",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/auth/cred/cred.go",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "\n// GRPCDialOptionsForNonGoogle returns grpc\u0027s dial options to use the credential for non-google services.\nfunc (c Cred) GRPCDialOptionsForNonGoogle(tlsConfig *tls.Config) []grpc.DialOption {\n\tperRPCCredentials :\u003d c.perRPCCredentials\n\tif perRPCCredentials \u003d\u003d nil {\n\t\treturn nil\n\t}\n\treturn []grpc.DialOption{\n\t\tgrpc.WithPerRPCCredentials(perRPCCredentials),\n\t\tgrpc.WithTransportCredentials(credentials.NewTLS(tlsConfig)),\n\t}\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4ca9defa6ae068b500a69a842b60a3b14ce5ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50cb0648_75db4c67",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-13T07:50:36Z",
+      "side": 1,
+      "message": "Can we make the function name indicate \"for google services\"?",
+      "range": {
+        "startLine": 159,
+        "startChar": 14,
+        "endLine": 159,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "38de4fc2_05c4f277",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/auth/cred/cred.go",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "// GoogleClientOptions returns client options to use the credential for google services.\nfunc (c Cred) GoogleClientOptions() []option.ClientOption {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4ca9defa6ae068b500a69a842b60a3b14ce5ddcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
