@@ -40,6 +40,30 @@
       ],
       "revId": "1e2bc331c90c86b9a840bff453a40e993dc42a86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7957e0b3_15167de7",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-13T18:13:10Z",
+      "side": 1,
+      "message": "Renamed to `Pasit`",
+      "parentUuid": "a0ace81e_d33abcbc",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "1e2bc331c90c86b9a840bff453a40e993dc42a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
