@@ -143,28 +143,20 @@ func New(ctx context.Context, opts Options) (Cred, error) {
 	}, nil
 }
 
-// grpcDialOptions returns grpc's dial options to use the credential.
-func (c Cred) grpcDialOptions() []grpc.DialOption {
+// GRPCDialOptions returns grpc's dial options to use the credential for non-google services.
+func (c Cred) GRPCDialOptions(tlsConfig *tls.Config) []grpc.DialOption {
 	perRPCCredentials := c.perRPCCredentials
 	if perRPCCredentials == nil {
 		return nil
 	}
 	return []grpc.DialOption{
 		grpc.WithPerRPCCredentials(perRPCCredentials),
-		grpc.WithTransportCredentials(credentials.NewTLS(&tls.Config{})),
+		grpc.WithTransportCredentials(credentials.NewTLS(tlsConfig)),
 	}
 }
 
-// ClientOptions returns client options to use the credential.
+// ClientOptions returns client options to use the credential for google services.
 func (c Cred) ClientOptions() []option.ClientOption {
-	dopts := c.grpcDialOptions()
-	if len(dopts) > 0 {
-		var copts []option.ClientOption
-		for _, opt := range dopts {
-			copts = append(copts, option.WithGRPCDialOption(opt))
-		}
-		return copts
-	}
 	if c.tokenSource == nil {
 		return nil
 	}
