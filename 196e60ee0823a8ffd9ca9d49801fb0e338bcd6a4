@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2956e91c_e2f58713",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-13T18:24:45Z",
+      "side": 1,
+      "message": "LGTM \u0026 comment",
+      "revId": "196e60ee0823a8ffd9ca9d49801fb0e338bcd6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd3180a_c219c4eb",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-13T18:24:45Z",
+      "side": 1,
+      "message": "please add TODO to remove pasit_host2 and use pasit and link the bug",
+      "fixSuggestions": [
+        {
+          "fixId": "74a05f85_46d3653c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(b/328668949): Remove pasit_host2 and use pasit instead.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "196e60ee0823a8ffd9ca9d49801fb0e338bcd6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
