@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f7391f_337edff8",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-13T08:09:35Z",
+      "side": 1,
+      "message": "Regular RBE case",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4f99b1d4_68c6f265",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/reapi/reapi.go",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "\t} else { // regular RBE case\n"
+            }
+          ]
+        }
+      ],
+      "revId": "633397222b0c803120defad05d11cbc97e9a5b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
