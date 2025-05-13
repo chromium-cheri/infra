@@ -170,28 +170,28 @@ var lse = ufspb.MachineLSE{
 								},
 								SmartUsbhub:         true,
 								StarfishSlotMapping: "test-map-key:test-value",
-								PasitHost2: &labapi.PasitHost{
-									Devices: []*labapi.PasitHost_Device{
+								PasitHostUfs: &chromeosLab.PasitHost{
+									Devices: []*chromeosLab.PasitHost_Device{
 										{
-											Type: labapi.PasitHost_Device_CAMERA,
+											Type: chromeosLab.PasitHost_Device_CAMERA,
 										},
 										{
-											Type: labapi.PasitHost_Device_UNKNOWN,
+											Type: chromeosLab.PasitHost_Device_UNKNOWN,
 										},
 										{
-											Type: labapi.PasitHost_Device_DUT,
+											Type: chromeosLab.PasitHost_Device_DUT,
 										},
 										{
-											Type: labapi.PasitHost_Device_MONITOR,
+											Type: chromeosLab.PasitHost_Device_MONITOR,
 										},
 										{
-											Type: labapi.PasitHost_Device_MONITOR,
+											Type: chromeosLab.PasitHost_Device_MONITOR,
 										},
 										{
-											Type: labapi.PasitHost_Device_SWITCH_FIXTURE,
+											Type: chromeosLab.PasitHost_Device_SWITCH_FIXTURE,
 										},
 										{
-											Type: labapi.PasitHost_Device_DOCKING_STATION,
+											Type: chromeosLab.PasitHost_Device_DOCKING_STATION,
 										},
 									},
 								},
