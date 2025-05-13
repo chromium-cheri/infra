@@ -71,3 +71,7 @@ func (s FoilPreInitState) Next() common_utils.ServiceState {
 func (s FoilPreInitState) Name() string {
 	return "Foil Init"
 }
+
+func (s FoilPreInitState) Retry() bool {
+	return false
+}
