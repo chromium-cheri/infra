@@ -368,6 +368,14 @@ func (hfs *HashFS) dirStoreAndNotify(ctx context.Context, fullname string, e *en
 
 // Stat returns a FileInfo at root/fname.
 func (hfs *HashFS) Stat(ctx context.Context, root, fname string) (FileInfo, error) {
+	fi, err := hfs.stat(ctx, root, fname)
+	if err == nil {
+		hfs.digester.lazyCompute(ctx, fi.Path(), fi.e)
+	}
+	return fi, err
+}
+
+func (hfs *HashFS) stat(ctx context.Context, root, fname string) (FileInfo, error) {
 	if log.V(1) {
 		clog.Infof(ctx, "stat @%s %s", root, fname)
 	}
@@ -410,35 +418,35 @@ func (hfs *HashFS) Stat(ctx context.Context, root, fname string) (FileInfo, erro
 		}
 		return FileInfo{root: root, fname: fname, e: e}, nil
 	}
-	if !filepath.IsAbs(fname) {
-		fname = filepath.Join(root, fname)
+	fullname := fname
+	if !filepath.IsAbs(fullname) {
+		fullname = filepath.Join(root, fname)
 	}
-	fname = filepath.ToSlash(fname)
+	fullname = filepath.ToSlash(fullname)
 	e = newLocalEntry()
-	e.init(ctx, fname, hfs.executables, hfs.OS)
+	e.init(ctx, fullname, hfs.executables, hfs.OS)
 	if log.V(1) {
-		clog.Infof(ctx, "stat new entry %s %s", fname, e)
+		clog.Infof(ctx, "stat new entry %s %s", fullname, e)
 	}
 	if errors.Is(e.err, context.Canceled) {
 		return FileInfo{}, e.err
 	}
 	var err error
 	if dir != nil {
-		e, err = dir.store(ctx, filepath.Base(fname), e)
+		e, err = dir.store(ctx, filepath.Base(fullname), e)
 		if errors.Is(err, errRootSymlink) {
-			e, err = hfs.directory.store(ctx, fname, e)
+			e, err = hfs.directory.store(ctx, fullname, e)
 		}
 	} else {
-		e, err = hfs.directory.store(ctx, fname, e)
+		e, err = hfs.directory.store(ctx, fullname, e)
 	}
 	if err != nil {
-		clog.Warningf(ctx, "failed to store %s %s in %s: %v", fname, e, dir, err)
+		clog.Warningf(ctx, "failed to store %s %s in %s: %v", fullname, e, dir, err)
 		return FileInfo{}, err
 	}
 	if e.err != nil {
 		return FileInfo{}, e.err
 	}
-	hfs.digester.lazyCompute(ctx, fname, e)
 	return FileInfo{root: root, fname: fname, e: e}, nil
 }
 
@@ -1735,7 +1743,7 @@ func (e *entry) updateDir(ctx context.Context, hfs *HashFS, dname string) []stri
 			go func() {
 				defer wg.Done()
 				// update entry in e.directory.
-				_, err := hfs.Stat(ctx, dname, name)
+				_, err := hfs.stat(ctx, dname, name)
 				if err != nil {
 					clog.Warningf(ctx, "updateDir stat %s: %v", name, err)
 				}
@@ -1754,7 +1762,7 @@ func (e *entry) updateDir(ctx context.Context, hfs *HashFS, dname string) []stri
 				continue
 			}
 			// update entry in e.directory.
-			_, err := hfs.Stat(ctx, dname, name)
+			_, err := hfs.stat(ctx, dname, name)
 			if err != nil {
 				clog.Warningf(ctx, "updateDir stat %s: %v", name, err)
 			}
@@ -2450,6 +2458,9 @@ type FileInfo struct {
 }
 
 func (fi *FileInfo) Path() string {
+	if filepath.IsAbs(fi.fname) {
+		return filepath.ToSlash(fi.fname)
+	}
 	return filepath.ToSlash(filepath.Join(fi.root, fi.fname))
 }
 
