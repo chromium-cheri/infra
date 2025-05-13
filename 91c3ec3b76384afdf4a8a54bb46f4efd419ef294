@@ -34,6 +34,24 @@
       "parentUuid": "fbed5fe8_9adca82e",
       "revId": "91c3ec3b76384afdf4a8a54bb46f4efd419ef294",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2775df_4128333a",
+        "filename": "go/src/infra/unifiedfleet/e2e/machine_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-05-13T22:19:41Z",
+      "side": 1,
+      "message": "Ah, ok. Did you use `git mv` or a different method to rename? If you let git know what you\u0027re doing it should keep a record of the file being branched instead of removed.",
+      "parentUuid": "6d53fb0b_a4dd250c",
+      "revId": "91c3ec3b76384afdf4a8a54bb46f4efd419ef294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
