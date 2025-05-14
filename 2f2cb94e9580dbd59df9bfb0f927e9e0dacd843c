@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1449ea3d_0631e4ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-05-14T18:59:12Z",
+      "side": 1,
+      "message": "LGTM, great improvement on caching and getting the maxing the gains from concurrency!",
+      "revId": "2f2cb94e9580dbd59df9bfb0f927e9e0dacd843c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c102aad8_129ebf8c",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/cros-ddd-filter/ttcp/libs/solver/solver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-05-14T18:59:12Z",
+      "side": 1,
+      "message": "Very nice!",
+      "revId": "2f2cb94e9580dbd59df9bfb0f927e9e0dacd843c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
