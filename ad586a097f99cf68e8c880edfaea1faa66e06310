@@ -34,6 +34,24 @@
       "parentUuid": "7de89d67_2cc2a244",
       "revId": "ad586a097f99cf68e8c880edfaea1faa66e06310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31844a6a_0c8d6026",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-14T04:57:15Z",
+      "side": 1,
+      "message": "Yes, I believe it\u0027s specifically here.\nhttps://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/appengine/chromium_build_stats/ninjalog/avro.go;l\u003d140?q\u003davro.go%20chromium_build_stats\n\nI was gonna do that as a follow-up CL, once I had data to send to it.",
+      "parentUuid": "7de89d67_2cc2a244",
+      "revId": "ad586a097f99cf68e8c880edfaea1faa66e06310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
