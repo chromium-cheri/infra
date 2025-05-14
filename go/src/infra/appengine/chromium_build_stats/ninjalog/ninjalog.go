@@ -160,10 +160,19 @@ type Metadata struct {
 	// Build target.
 	Targets []string `json:"targets"`
 
+	// Metadata populated by siso. Not populated ninja builds, or by older versions of siso.
+	SisoMetadata *SisoMetadata `json:"siso_metadata"` 
+
 	// Raw is raw string for metadata.
 	Raw string
 	// Error is error message of parsing metadata.
 	Error string
+}
+
+// SisoMetadata contains metadata that is populated directly by siso.
+type SisoMetadata struct {
+	// SisoVersion is the SemVer of siso.
+	SisoVersion string `json:"siso_version"`
 }
 
 // isAbs checks if the path is an absolute path.
