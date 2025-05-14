@@ -4,13 +4,10 @@ per-file build_*.py=vadimsh@chromium.org
 
 per-file cros_flash*=bpastene@chromium.org
 
-per-file depot_tools_builder.py=iannucci@chromium.org
 
 
-per-file gsubtreed.py=iannucci@chromium.org
 
 # For Go changes.
-per-file infra_*.py=iannucci@chromium.org
 per-file infra_*.py=vadimsh@chromium.org
 # For Python changes.
 per-file infra_*.py=dtu@google.com
@@ -20,13 +17,10 @@ per-file infra_*.py=zhangtiff@google.com
 
 per-file lkgr_finder.py=machenbach@chromium.org
 
-per-file luci*.py=iannucci@chromium.org
 per-file luci*.py=vadimsh@chromium.org
 
-per-file recipe_autoroller.py=iannucci@chromium.org
 
 
-per-file recipe_simulation.py=iannucci@chromium.org
 
 per-file 3pp.py=bryner@google.com
 per-file 3pp.py=fancl@chromium.org
