@@ -13,7 +13,6 @@
 per-file go.*=set noparent
 
 # MTV
-per-file go.*=iannucci@chromium.org
 per-file go.*=vadimsh@chromium.org
 per-file go.*=yiwzhang@google.com
 per-file go.*=gregorynisbet@google.com
