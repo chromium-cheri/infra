@@ -7,6 +7,7 @@ package docker
 // TODO(otabek): Move package to common lib when developing finished.
 
 import (
+	"archive/tar"
 	"bytes"
 	"context"
 	"encoding/json"
@@ -16,6 +17,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -438,6 +440,95 @@ func (d *dockerClient) CopyFrom(ctx context.Context, containerName string, sourc
 		return errors.Annotate(err, "copy from %q: could not write to local file", containerName).Err()
 	}
 	return outFile.Close()
+}
+
+// CopyToContainerTar tar and copies a file from the host to the container.
+func (d *dockerClient) CopyToContainerTar(ctx context.Context, containerName string, sourcePath, destinationPath string) error {
+	f, err := os.Open(sourcePath)
+	if err != nil {
+		return errors.Annotate(err, "copy to %q: could not open local file", containerName).Err()
+	}
+	fileClosed := false
+	defer func() {
+		if !fileClosed {
+			f.Close()
+		}
+	}()
+	fileInfo, err := f.Stat()
+	if err != nil {
+		return errors.Annotate(err, "copy to %q: could not get stat of local file", containerName).Err()
+	}
+	tempDir, err := os.MkdirTemp("", "docker_tmp_*")
+	if err != nil {
+		return errors.Annotate(err, "copy to %q: could not create temporary directory", containerName).Err()
+	}
+	defer os.RemoveAll(tempDir)
+	tempTarName := filepath.Join(tempDir, fmt.Sprintf("%s.tar", filepath.Base(sourcePath)))
+	tf, err := os.Create(tempTarName)
+	if err != nil {
+		return errors.Annotate(err, "copy to %q: could not create temporary tar file", containerName).Err()
+	}
+	hdr := &tar.Header{
+		Name: filepath.Base(destinationPath),
+		Size: fileInfo.Size(),
+	}
+	tw := tar.NewWriter(tf)
+	if err := tw.WriteHeader(hdr); err != nil {
+		return errors.Annotate(err, "copy to %q: could not write the header of temporary tarfile", containerName).Err()
+	}
+	if _, err := io.Copy(tw, f); err != nil {
+		return errors.Annotate(err, "copy to %q: could not write the content of temporary tarfile", containerName).Err()
+	}
+	f.Close()
+	fileClosed = true
+
+	if err := tw.Close(); err != nil {
+		return errors.Annotate(err, "copy to %q: could not close temporary tarfile", containerName).Err()
+	}
+
+	tr, err := os.Open(tempTarName)
+	if err != nil {
+		return errors.Annotate(err, "copy to %q: could not open temporary tarfile", containerName).Err()
+	}
+	defer tr.Close()
+
+	if err != d.client.CopyToContainer(ctx, containerName, destinationPath, tr,
+		container.CopyToContainerOptions{AllowOverwriteDirWithFile: true}) {
+		return errors.Annotate(err, "copy to %q: could not copy file container", containerName).Err()
+	}
+	return nil
+}
+
+// CopyFromContainer copies a file from container to the host.
+// Since docker sdk returns the file in tar format, this function will
+// untar the file.
+func (d *dockerClient) CopyFromContainerUntared(ctx context.Context, containerName string, sourcePath string, destinationPath string) error {
+	r, _, err := d.client.CopyFromContainer(ctx, containerName, sourcePath)
+	if err != nil {
+		return errors.Annotate(err, "copy from %q: could not copy remote file", containerName).Err()
+	}
+	tarReader := tar.NewReader(r)
+	for {
+		header, err := tarReader.Next()
+		if err == io.EOF {
+			break
+		} else if err != nil {
+			return errors.Annotate(err, "failed to untar %s to local file", sourcePath).Err()
+		}
+		if header.Typeflag == tar.TypeReg {
+			outFile, err := os.OpenFile(destinationPath, os.O_WRONLY|os.O_CREATE, 0666)
+			if err != nil {
+				return errors.Annotate(err, "copy from %q: could not create local file", containerName).Err()
+			}
+			defer outFile.Close()
+			_, err = io.Copy(outFile, tarReader)
+			if err != nil {
+				return errors.Annotate(err, "copy from %q: could not write to local file", containerName).Err()
+			}
+			break
+		}
+	}
+	return nil
 }
 
 // StartCommandString prints the command used in Start to spin up a container

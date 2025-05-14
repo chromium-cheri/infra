@@ -12,6 +12,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -30,12 +31,104 @@ func (s *service) GetFileStat(context.Context, *bols.GetFileStatRequest) (*bols.
 	return nil, status.Errorf(codes.Unimplemented, "method GetFileStat not implemented")
 }
 
-func (s *service) GetFile(*bols.GetFileRequest, bols.BolsService_GetFileServer) error {
-	return status.Errorf(codes.Unimplemented, "method GetFile not implemented")
+func (s *service) GetFile(req *bols.GetFileRequest, stream bols.BolsService_GetFileServer) error {
+	ctx := stream.Context()
+	containerName := req.GetStationId().GetContainerName()
+	cli, err := dockerClient(ctx, containerName)
+	if err != nil {
+		return fmt.Errorf("failed to create docker client to %s: %v",
+			containerName, err)
+	}
+	fn := req.GetFilename()
+	tempDir, err := os.MkdirTemp("", "bols_tmp_*")
+	if err != nil {
+		return fmt.Errorf("failed to create temporary directory to get %s: %v", fn, err)
+	}
+	defer os.RemoveAll(tempDir)
+
+	tempFileName := filepath.Join(tempDir, filepath.Base(fn))
+
+	err = cli.CopyFromContainerUntared(ctx, containerName, req.Filename, tempFileName)
+	if err != nil {
+		return fmt.Errorf("failed to copy %s from container: %w", fn, err)
+	}
+	file, err := os.Open(tempFileName)
+	if err != nil {
+		return fmt.Errorf("failed to read tar file %s: %w", tempFileName, err)
+	}
+	defer file.Close()
+	data := make([]byte, 1024*1024)
+	for {
+		n, err := file.Read(data)
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			return fmt.Errorf("failed to read file %s: %w", fn, err)
+		}
+		stream.Send(&bols.GetFileResponse{
+			Data: data[:n],
+		})
+	}
+	return nil
 }
 
-func (s *service) PutFile(bols.BolsService_PutFileServer) error {
-	return status.Errorf(codes.Unimplemented, "method PutFile not implemented")
+func (s *service) PutFile(stream bols.BolsService_PutFileServer) error {
+	tempDir, err := os.MkdirTemp("", "bols_tmp_*")
+	if err != nil {
+		return fmt.Errorf("failed to create tempoary directory to put file: %w", err)
+	}
+	defer os.RemoveAll(tempDir)
+	tempFileName := filepath.Join(tempDir, "put_file.tmp")
+	f, err := os.OpenFile(tempFileName, os.O_RDWR|os.O_CREATE, 0644)
+	if err != nil {
+		return fmt.Errorf("failed to open file %s: %w", tempFileName, err)
+	}
+	fileClosed := false
+	defer func() {
+		if !fileClosed {
+			f.Close()
+		}
+	}()
+
+	var fn string
+	var containerName string
+	for {
+		req, err := stream.Recv()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			return fmt.Errorf("failed to receive streaming data: %w", err)
+		}
+		switch {
+		case req.GetReqInfo() != nil:
+			reqInfo := req.GetReqInfo()
+			fn = reqInfo.GetFilename()
+			containerName = reqInfo.GetStationId().GetContainerName()
+		case req.GetData() != nil:
+			if f == nil {
+				return errors.New("data was send before file name")
+			}
+			if _, err := f.Write(req.GetData()); err != nil {
+				return fmt.Errorf("failed to write file %s: %w", fn, err)
+			}
+		}
+	}
+	f.Close()
+	fileClosed = true
+
+	ctx := stream.Context()
+	cli, err := dockerClient(ctx, containerName)
+	if err != nil {
+		return fmt.Errorf("failed to create docker client to %s: %v",
+			containerName, err)
+	}
+	err = cli.CopyToContainerTar(ctx, containerName, tempFileName, fn)
+	if err != nil {
+		return fmt.Errorf("failed to copy %s to container: %w", fn, err)
+	}
+	return nil
 }
 
 func (s *service) DownloadFile(context.Context, *bols.DownloadFileRequest) (*bols.DownloadFileResponse, error) {
@@ -400,6 +493,14 @@ func dockerClient(ctx context.Context, containerName string) (docker.Client, err
 	c, err := docker.NewClient(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("fail to create docker client: %w", err)
+	}
+	isUp, err := c.IsUp(ctx, containerName)
+	if err != nil {
+		return nil, fmt.Errorf("failed to check if docker container %s is up: %w",
+			containerName, err)
+	}
+	if !isUp {
+		return nil, fmt.Errorf("docker container %s is not up", containerName)
 	}
 	return c, nil
 }
