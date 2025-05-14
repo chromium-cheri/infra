@@ -70,6 +70,24 @@
       "parentUuid": "31a6196d_10a48fcb",
       "revId": "b03ddc674ce81cd2f0d59df314e12cc4b654c757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1073d1e1_45c27c2b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-14T03:40:45Z",
+      "side": 1,
+      "message": "siso should be more self contained (e.g. for android)",
+      "parentUuid": "5b88881c_d3b7f4ff",
+      "revId": "b03ddc674ce81cd2f0d59df314e12cc4b654c757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
