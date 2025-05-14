@@ -52,6 +52,23 @@
       "parentUuid": "20249ac1_64f6dc00",
       "revId": "a4c1f2f56414bb64c94d42a28f145d3eb1489882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e75ca8_1bcd075d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-05-14T19:58:52Z",
+      "side": 1,
+      "message": "Do we need to abandon on this due to linked GH bug?",
+      "revId": "a4c1f2f56414bb64c94d42a28f145d3eb1489882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
