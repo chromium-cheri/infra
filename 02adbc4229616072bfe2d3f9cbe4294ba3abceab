@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be7e77b_a9ce2605",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninjalog/siso_metadata.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-14T04:05:31Z",
+      "side": 1,
+      "message": "Yes. As described in a comment below:\n```\n// This package intentionally only contains structs so that it can be imported\n// without pulling along siso\u0027s baggage.\n```",
+      "parentUuid": "c66ff496_f59a0fb5",
+      "revId": "02adbc4229616072bfe2d3f9cbe4294ba3abceab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e252b68_cc0cf25b",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-14T04:03:10Z",
       "side": 1,
       "message": "package comment should be on package line",
+      "revId": "02adbc4229616072bfe2d3f9cbe4294ba3abceab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5496ff1_84716a24",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninjalog/siso_metadata.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-14T04:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e252b68_cc0cf25b",
       "revId": "02adbc4229616072bfe2d3f9cbe4294ba3abceab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
