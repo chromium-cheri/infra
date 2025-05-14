@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc3feee9_f55c64fc",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/bot/internal-sync-dut-info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-05-14T07:03:55Z",
+      "side": 1,
+      "message": "Did you try the fix mentioned in warning? Probably just missing an empty line between github and go.chromium.org imports?",
+      "fixSuggestions": [
+        {
+          "fixId": "bb832649_be640f32",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/cmds/bot/internal-sync-dut-info.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/cmds/bot/internal-sync-dut-info.go",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/auth/client/authcli\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9bbc133392845a76211cd36e547db4943b5e4233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
