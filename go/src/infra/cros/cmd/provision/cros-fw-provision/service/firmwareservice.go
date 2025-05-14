@@ -880,6 +880,64 @@ type configData struct {
 	}
 }
 
+// ReadAPFRID reads the AP FRID from the DUT.
+func (fws *FirmwareService) ReadAPFRID(ctx context.Context) (string, error) {
+	// The AP FRID should match this pattern.
+	// See http://crrev.com/c/6483336.
+	re, err := regexp.Compile(`^Google_([^\.]+)`)
+
+	out, err := fws.connection.RunCmd(ctx, "crossystem ro_fwid", nil)
+	if err != nil {
+		return "", errors.Wrap(err, "failed to run crossystem fwid")
+	}
+
+	m := re.FindStringSubmatch(out)
+	if m == nil {
+		return "", fmt.Errorf("Failed to extract firmware name from %q", out)
+	}
+
+	return m[1], nil
+}
+
+// ReadECFRID reads the EC FRID from the DUT.
+func (fws *FirmwareService) ReadECFRID(ctx context.Context) (string, error) {
+	// The EC FRID should match this pattern.
+	// e.g., RO cros fwid:  osiris_16257.0.25_05_07
+	re, err := regexp.Compile(`(?m)^RO cros fwid:\s+(\w+)+_(?:v\d\.|\d+\.)`)
+
+	out, err := fws.connection.RunCmd(ctx, "ectool version", nil)
+	if err != nil {
+		return "", errors.Wrap(err, "failed to run ectool version")
+	}
+
+	m := re.FindStringSubmatch(out)
+	if m == nil {
+		return "", fmt.Errorf("Failed to extract firmware name from %q", out)
+	}
+
+	return m[1], nil
+}
+
+// ReadFRID reads the FRID from the DUT to compute the firmware binary names that should be used.
+func (fws *FirmwareService) ReadFRID(ctx context.Context) error {
+	if frid, err := fws.ReadAPFRID(ctx); err == nil {
+		fws.CorebootName = strings.ToLower(frid)
+	} else {
+		return err
+	}
+
+	if frid, err := fws.ReadECFRID(ctx); err == nil {
+		// TODO: Do we set the StandaloneECName as well?
+		fws.LegacyECName = strings.ToLower(frid)
+	} else {
+		return err
+	}
+
+	log.Printf("FRID image names AP: %s, EC(legacy): %s, EC(standalone): %s", fws.CorebootName, fws.LegacyECName, fws.StandaloneECName)
+
+	return nil
+}
+
 // ReadConfigYAML downloads config.yaml from the DUT and find the firmware binary names that should be used.
 func (fws *FirmwareService) ReadConfigYAML(ctx context.Context) error {
 	out, err := fws.connection.RunCmd(ctx, "crosid", nil)
