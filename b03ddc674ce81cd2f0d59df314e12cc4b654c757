@@ -52,6 +52,24 @@
       "parentUuid": "bcc9c7c6_23e338e0",
       "revId": "b03ddc674ce81cd2f0d59df314e12cc4b654c757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b88881c_d3b7f4ff",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-14T03:37:32Z",
+      "side": 1,
+      "message": "Yeah, I wasn\u0027t sure if that was what you meant. I was also considering that option, but if it\u0027s not ok for siso to depend on appengine, why is it ok for appengine to depend on siso?",
+      "parentUuid": "31a6196d_10a48fcb",
+      "revId": "b03ddc674ce81cd2f0d59df314e12cc4b654c757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
