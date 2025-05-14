@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc85e2c8_f508e0bd",
+        "filename": "go/src/infra/build/siso/reapi/exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-14T04:59:33Z",
+      "side": 1,
+      "message": "This check is not necessary?",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c4fe341b_29f04dfb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/reapi/exec.go",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "\tif md.WorkerStartTimestamp \u003d\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc769a39adaebe3917bf14cb7f3b53fab8ef967b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc1a4952_937a59f1",
+        "filename": "go/src/infra/build/siso/reapi/exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-14T04:59:33Z",
+      "side": 1,
+      "message": "This check is not necessary?",
+      "range": {
+        "startLine": 254,
+        "startChar": 4,
+        "endLine": 254,
+        "endChar": 34
+      },
+      "revId": "cc769a39adaebe3917bf14cb7f3b53fab8ef967b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
