@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de89d67_2cc2a244",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-14T04:49:29Z",
+      "side": 1,
+      "message": "I think there are a bit more code necessary to propagate SisoMetadata to BigQuery.",
+      "revId": "ad586a097f99cf68e8c880edfaea1faa66e06310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
