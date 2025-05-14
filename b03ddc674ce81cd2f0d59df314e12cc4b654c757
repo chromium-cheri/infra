@@ -34,6 +34,24 @@
       "parentUuid": "e05993cc_98826930",
       "revId": "b03ddc674ce81cd2f0d59df314e12cc4b654c757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a6196d_10a48fcb",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-14T03:33:53Z",
+      "side": 1,
+      "message": "or reverse? define data in siso side, and appengine will use it?",
+      "parentUuid": "bcc9c7c6_23e338e0",
+      "revId": "b03ddc674ce81cd2f0d59df314e12cc4b654c757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
