@@ -2145,8 +2145,6 @@ func updateRecoveryLabData(ctx context.Context, hostname string, resourceState u
 				updateCellularModemInfo(ctx, dut, labData)
 				// Update Cellular SIM Info
 				updateCellularSIMInfo(ctx, dut, labData)
-				// updatePASITHost info.
-				updatePASIT(ctx, peri)
 				// Update supported cellular carriers
 				peri.SupportedCarriers = labData.GetSupportedCarriers()
 				// Update Bluetooth peers
@@ -2231,6 +2229,51 @@ func updateCellularModemInfo(ctx context.Context, dut *chromeosLab.DeviceUnderTe
 	}
 }
 
+<<<<<<< PATCH SET (0c41bb7424f2c8a1914cc9587fd493f7b2493852 ufs: Remove labapi.PasitHost reference.)
+||||||| BASE
+// Populate chromosLab pasit info from api info.
+// TODO (b/415825020) remove once migration complete.
+func updatePASIT(ctx context.Context, p *chromeosLab.Peripherals) {
+	in := p.GetPasitHost2()
+	if in == nil {
+		return
+	}
+
+	p.Pasit = &chromeosLab.Pasit{
+		Hostname: in.GetHostname(),
+	}
+
+	for _, d := range in.GetDevices() {
+		newDevice := &chromeosLab.Pasit_Device{
+			Id:    d.GetId(),
+			Model: d.GetModel(),
+			Type:  chromeosLab.Pasit_Device_Type(d.GetType()),
+		}
+
+		if d.GetPowerSupply() != nil {
+			newDevice.PowerSupply = &chromeosLab.Pasit_Device_PowerSupply{
+				Current: d.GetPowerSupply().GetCurrent(),
+				Voltage: d.GetPowerSupply().GetVoltage(),
+				Power:   d.GetPowerSupply().GetPower(),
+			}
+		}
+		p.Pasit.Devices = append(p.Pasit.Devices, newDevice)
+	}
+
+	for _, c := range in.GetConnections() {
+		p.Pasit.Connections = append(p.Pasit.Connections,
+			&chromeosLab.Pasit_Connection{
+				ParentPort: c.GetParentPort(),
+				ParentId:   c.GetParentId(),
+				ChildId:    c.GetChildId(),
+				Speed:      c.GetSpeed(),
+				Type:       c.GetType(),
+			},
+		)
+	}
+}
+
+=======
 // Populate chromosLab pasit info from api info.
 // TODO (b/415825020) remove once migration complete.
 func updatePASIT(ctx context.Context, p *chromeosLab.Peripherals) {
@@ -2274,6 +2317,7 @@ func updatePASIT(ctx context.Context, p *chromeosLab.Peripherals) {
 	}
 }
 
+>>>>>>> BASE      (3843e5d205fe01f653697fdaf16d01d651192c4e shivas: Remove labapi.PasitHost reference.)
 // updateCellularSIMInfo updates the cellular SIM info.
 func updateCellularSIMInfo(ctx context.Context, dut *chromeosLab.DeviceUnderTest, labData *ufsAPI.ChromeOsRecoveryData_LabData) {
 	simInfoBySlot := make(map[int32]*chromeosLab.SIMInfo)
