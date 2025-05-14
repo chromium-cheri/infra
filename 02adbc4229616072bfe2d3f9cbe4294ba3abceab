@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66ff496_f59a0fb5",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninjalog/siso_metadata.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-14T04:03:10Z",
+      "side": 1,
+      "message": "need new package?",
+      "revId": "02adbc4229616072bfe2d3f9cbe4294ba3abceab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e252b68_cc0cf25b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninjalog/siso_metadata.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-14T04:03:10Z",
+      "side": 1,
+      "message": "package comment should be on package line",
+      "revId": "02adbc4229616072bfe2d3f9cbe4294ba3abceab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
