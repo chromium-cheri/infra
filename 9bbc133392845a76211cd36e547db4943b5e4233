@@ -44,6 +44,24 @@
       ],
       "revId": "9bbc133392845a76211cd36e547db4943b5e4233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bad282d_3b56fbe0",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/bot/internal-sync-dut-info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-05-14T17:06:38Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "fc3feee9_f55c64fc",
+      "revId": "9bbc133392845a76211cd36e547db4943b5e4233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
