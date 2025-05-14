@@ -16,6 +16,24 @@
       "message": "I think there are a bit more code necessary to propagate SisoMetadata to BigQuery.",
       "revId": "ad586a097f99cf68e8c880edfaea1faa66e06310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873451d1_aa568adb",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-14T04:52:35Z",
+      "side": 1,
+      "message": "FYI: \n\nTo covert to AVRO schema:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/appengine/chromium_build_stats/ninjalog/avro.go;l\u003d122?q\u003dStepName\u0026ss\u003dchromium%2Finfra%2Finfra_superproject:infra%2Fgo%2Fsrc%2Finfra%2Fappengine%2Fchromium_build_stats%2Fninjalog%2F\n\nTo change AVRO schema:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/appengine/chromium_build_stats/ninjalog/assets/avro_schema.yaml?q\u003davro_schema.yaml\u0026ss\u003dchromium%2Finfra%2Finfra_superproject:infra%2Fgo%2Fsrc%2Finfra%2Fappengine%2Fchromium_build_stats%2Fninjalog%2F\n\nTo change BigQuery schema:\nhttp://google3/configs/cloud/gong/services/chrome_cloud/chrome_ops_browser_build/modules/ninjalog/main.tf",
+      "parentUuid": "7de89d67_2cc2a244",
+      "revId": "ad586a097f99cf68e8c880edfaea1faa66e06310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
