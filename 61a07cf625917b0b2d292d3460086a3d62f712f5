@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300ea4fa_e2e32ad9",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-15T23:39:59Z",
+      "side": 1,
+      "message": "also infra/cros/recovery/config/config_cros_repair.go;l\u003d22",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "61a07cf625917b0b2d292d3460086a3d62f712f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653e8bd4_9a840242",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-15T23:39:59Z",
+      "side": 1,
+      "message": "please add \"Android:Device is pingable\"",
+      "revId": "61a07cf625917b0b2d292d3460086a3d62f712f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd5cb7a_4d411676",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-15T23:39:59Z",
+      "side": 1,
+      "message": "what is different from `\"Collect dmesg logs from DUT\"`?",
+      "range": {
+        "startLine": 383,
+        "startChar": 2,
+        "endLine": 383,
+        "endChar": 26
+      },
+      "revId": "61a07cf625917b0b2d292d3460086a3d62f712f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a46d63_a207a320",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-15T23:39:59Z",
+      "side": 1,
+      "message": "nits: we can simplify name  to `\"Collect /sys/fs/pstore/console-ramoops-0\"`",
+      "range": {
+        "startLine": 400,
+        "startChar": 2,
+        "endLine": 400,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9facedeb_910329a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+              "range": {
+                "startLine": 375,
+                "startChar": 0,
+                "endLine": 376,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Collect /sys/fs/pstore/console-ramoops-0\",\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+              "range": {
+                "startLine": 400,
+                "startChar": 0,
+                "endLine": 401,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"Collect /sys/fs/pstore/console-ramoops-0\": {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "61a07cf625917b0b2d292d3460086a3d62f712f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a7d3f4_f6d3df1f",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-15T23:39:59Z",
+      "side": 1,
+      "message": "please drop as managed by parent.",
+      "range": {
+        "startLine": 406,
+        "startChar": 3,
+        "endLine": 408,
+        "endChar": 5
+      },
+      "revId": "61a07cf625917b0b2d292d3460086a3d62f712f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
