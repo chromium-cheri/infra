@@ -408,6 +408,24 @@
       "parentUuid": "15ef56b5_1c2358bd",
       "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f9154b_dd11fb14",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-15T01:30:58Z",
+      "side": 1,
+      "message": "yes, rdr is a stream where you can read archive and file itself. that is my understanding. tested locally and it worked and file was readable as original",
+      "parentUuid": "f762dd25_b7e506e5",
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
