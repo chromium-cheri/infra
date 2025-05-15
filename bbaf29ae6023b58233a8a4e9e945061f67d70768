@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d7c693_dd7d3561",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3676,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-05-15T18:06:10Z",
+      "side": 1,
+      "message": "Can you keep the other pools in here also. I don\u0027t think I can get the lab team to add need_healthy_servo to all the duts in faft-test. They seem somewhat annoyed when duts are in 2 pools in mainlab.",
+      "range": {
+        "startLine": 3676,
+        "startChar": 5,
+        "endLine": 3676,
+        "endChar": 23
+      },
+      "revId": "bbaf29ae6023b58233a8a4e9e945061f67d70768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
