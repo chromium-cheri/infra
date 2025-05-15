@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a571e6a_3a778529",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-05-15T00:59:35Z",
+      "side": 1,
+      "message": "nit: \u0026row",
+      "range": {
+        "startLine": 1399,
+        "startChar": 28,
+        "endLine": 1399,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2a2611f6_2613da20",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/machine.go",
+              "range": {
+                "startLine": 1399,
+                "startChar": 0,
+                "endLine": 1400,
+                "endChar": 0
+              },
+              "replacement": "\t\tdata, err :\u003d json.Marshal(\u0026row)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ef22409a558e5aa3b678662a8adb3a980767e8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
