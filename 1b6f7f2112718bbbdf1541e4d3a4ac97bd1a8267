@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e8565a_eced443e",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-15T07:23:00Z",
+      "side": 1,
+      "message": "It is better to return struct for these targets?",
+      "range": {
+        "startLine": 440,
+        "startChar": 102,
+        "endLine": 440,
+        "endChar": 165
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "53f823ba_1ce16a19",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+              "range": {
+                "startLine": 436,
+                "startChar": 0,
+                "endLine": 436,
+                "endChar": 0
+              },
+              "replacement": "\n// StepDeps is a set of step\u0027s dependencies.\ntype StepDeps struct {\n\tInputs      []build.Target\n\tOrderOnly   []build.Target\n\tOutputs     []build.Target\n\tValidations []build.Target\n}\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+              "range": {
+                "startLine": 439,
+                "startChar": 0,
+                "endLine": 441,
+                "endChar": 0
+              },
+              "replacement": "// It returns a StepDef for the target and its dependencies.\nfunc (g *Graph) StepDef(ctx context.Context, target build.Target, next build.StepDef) (build.StepDef, StepDeps, error) {\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+              "range": {
+                "startLine": 443,
+                "startChar": 0,
+                "endLine": 444,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, StepDeps{}, build.ErrNoTarget\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+              "range": {
+                "startLine": 447,
+                "startChar": 0,
+                "endLine": 448,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, StepDeps{}, build.ErrTargetIsSource\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+              "range": {
+                "startLine": 451,
+                "startChar": 0,
+                "endLine": 452,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn v.def, StepDeps{\n\t\t\tInputs:      v.inputs,\n\t\t\tOrderOnly:   v.orderOnly,\n\t\t\tOutputs:     v.outputs,\n\t\t\tValidations: v.validations,\n\t\t}, build.ErrDuplicateStep\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+              "range": {
+                "startLine": 484,
+                "startChar": 0,
+                "endLine": 485,
+                "endChar": 0
+              },
+              "replacement": "\treturn stepDef, StepDeps{\n\t\tInputs:      inputs,\n\t\tOrderOnly:   orderOnly,\n\t\tOutputs:     outputs,\n\t\tValidations: validations,\n\t}, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1b6f7f2112718bbbdf1541e4d3a4ac97bd1a8267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
