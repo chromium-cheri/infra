@@ -372,6 +372,24 @@
       "message": "here is tested code\n```\nrdr, _, err :\u003d cli.CopyFromContainer(ctx, containerName, sourcePath)\nif err !\u003d nil {\n\tlog.Fatalf(\"Failed to copy from container: %v\", err)\n}\ndefer rdr.Close()\nfile, err :\u003d os.Create(destinationPath)\nif err !\u003d nil {\n\tlog.Fatalf(\"Failed to create destination file: %v\", err)\n}\nif _, err :\u003d io.Copy(file, rdr); err !\u003d nil {\n\tlog.Fatalf(\"Failed to copy file \u0027%s\u0027 from container: %v\", sourcePath, err)\n}\n````\n\nplease add all checks",
       "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ef56b5_1c2358bd",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-15T01:25:53Z",
+      "side": 1,
+      "message": "rdr is a target file. We need to untar it first before we can use it.",
+      "parentUuid": "39b86a2c_ebcb7bf0",
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
