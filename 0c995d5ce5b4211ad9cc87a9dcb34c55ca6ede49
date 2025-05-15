@@ -16,6 +16,362 @@
       "message": "This CL add BOLS satlab support for PutFile and GetFile. Please review. Thanks.",
       "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8d1342c_716eef0c",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-15T01:22:24Z",
+      "side": 1,
+      "message": "nits: can i ask to move it to separate file as the file is growing and later it will be more complicated.",
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e33f92_cf43743d",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-15T01:22:24Z",
+      "side": 1,
+      "message": "use GetFileName()",
+      "range": {
+        "startLine": 51,
+        "startChar": 60,
+        "endLine": 51,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "328f6aa7_efcc03a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\terr \u003d cli.CopyFromContainerUntared(ctx, containerName, req.GetFilename(), tempFileName)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "\tif req.StationId \u003d\u003d nil || req.StationId.GetContainerName() \u003d\u003d \"\" {\n\t\treturn errors.New(\"container name is required\")\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 242,
+                "endChar": 0
+              },
+              "replacement": "\tif req.StationId \u003d\u003d nil || req.StationId.GetContainerName() \u003d\u003d \"\" {\n\t\treturn nil, errors.New(\"container name is required\")\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 262,
+                "startChar": 0,
+                "endLine": 262,
+                "endChar": 0
+              },
+              "replacement": "\tif req.StationId \u003d\u003d nil || req.StationId.GetContainerName() \u003d\u003d \"\" {\n\t\treturn nil, errors.New(\"container name is required\")\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 272,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "\tif req.StationId \u003d\u003d nil || req.StationId.GetContainerName() \u003d\u003d \"\" {\n\t\treturn nil, errors.New(\"container name is required\")\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 281,
+                "startChar": 0,
+                "endLine": 281,
+                "endChar": 0
+              },
+              "replacement": "\tif req.StationId \u003d\u003d nil || req.StationId.GetContainerName() \u003d\u003d \"\" {\n\t\treturn nil, errors.New(\"container name is required\")\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 290,
+                "startChar": 0,
+                "endLine": 290,
+                "endChar": 0
+              },
+              "replacement": "\tif req.StationId \u003d\u003d nil || req.StationId.GetContainerName() \u003d\u003d \"\" {\n\t\treturn nil, errors.New(\"container name is required\")\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 307,
+                "startChar": 0,
+                "endLine": 307,
+                "endChar": 0
+              },
+              "replacement": "\tif req.StationId \u003d\u003d nil || req.StationId.GetContainerName() \u003d\u003d \"\" {\n\t\treturn nil, errors.New(\"container name is required\")\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 328,
+                "startChar": 0,
+                "endLine": 328,
+                "endChar": 0
+              },
+              "replacement": "\tif req.StationId \u003d\u003d nil || req.StationId.GetContainerName() \u003d\u003d \"\" {\n\t\treturn nil, errors.New(\"container name is required\")\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 375,
+                "startChar": 0,
+                "endLine": 375,
+                "endChar": 0
+              },
+              "replacement": "\tif board \u003d\u003d \"\" {\n\t\treturn errors.New(\"board is required\")\n\t}\n\tif model \u003d\u003d \"\" {\n\t\treturn errors.New(\"model is required\")\n\t}\n\tif serial \u003d\u003d \"\" {\n\t\treturn errors.New(\"serial is required\")\n\t}\n\tif port \u003d\u003d 0 {\n\t\treturn errors.New(\"port is required\")\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 448,
+                "startChar": 0,
+                "endLine": 448,
+                "endChar": 0
+              },
+              "replacement": "\tif dockerContainerName \u003d\u003d \"\" {\n\t\treturn \"\", \"\", errors.New(\"container name is required\")\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 465,
+                "startChar": 0,
+                "endLine": 465,
+                "endChar": 0
+              },
+              "replacement": "\tif dockerContainerName \u003d\u003d \"\" {\n\t\treturn bols.ServodStatus_SERVOD_UNKNOWN, errors.New(\"container name is required\")\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 479,
+                "startChar": 0,
+                "endLine": 479,
+                "endChar": 0
+              },
+              "replacement": "\tif dockerContainerName \u003d\u003d \"\" {\n\t\treturn bols.ServodStatus_SERVOD_UNKNOWN\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 493,
+                "startChar": 0,
+                "endLine": 493,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b9165d_cb4b6dd4",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-15T01:22:24Z",
+      "side": 1,
+      "message": "check that fn is provided.",
+      "range": {
+        "startLine": 107,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "440c584e_43cd1f96",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif fn \u003d\u003d \"\" {\n\t\t\t\treturn errors.New(\"filename is required\")\n\t\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ab847c_e900fa57",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-15T01:22:24Z",
+      "side": 1,
+      "message": "please check that name is provided and if not then fail.",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1f3e5f33_894b3c61",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif containerName \u003d\u003d \"\" {\n\t\t\t\treturn errors.New(\"container name is required\")\n\t\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc9abcd0_2740756e",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-15T01:22:24Z",
+      "side": 1,
+      "message": "move client creating to the top of the function to validate that client can be created. and container is up.",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 2
+      },
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f30936b7_4bbd69b4",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-15T01:22:24Z",
+      "side": 1,
+      "message": "i think better to separate checks and if you want to have a single call then create function like `dockerClientAndIsUp` to create a client and validate that container is up. in some cases client doe snot need to validate it.",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 504,
+        "endChar": 2
+      },
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142074ba_010016c6",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-15T01:22:24Z",
+      "side": 1,
+      "message": "wonder if we can simplify it to \n```\nrdr, err :\u003d archive.TarWithOptions(sourcePath, \u0026archive.TarOptions{})\nif err !\u003d nil {\n\tlog.Fatalf(\"Failed to create tar archive: %v\", err)\n}\ndefer rdr.Close()\nerr \u003d cli.CopyToContainer(ctx, containerName, destinationPath, rdr, types.CopyToContainerOptions{})\n```\ntested locally,",
+      "range": {
+        "startLine": 447,
+        "startChar": 1,
+        "endLine": 493,
+        "endChar": 17
+      },
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b86a2c_ebcb7bf0",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-15T01:22:24Z",
+      "side": 1,
+      "message": "here is tested code\n```\nrdr, _, err :\u003d cli.CopyFromContainer(ctx, containerName, sourcePath)\nif err !\u003d nil {\n\tlog.Fatalf(\"Failed to copy from container: %v\", err)\n}\ndefer rdr.Close()\nfile, err :\u003d os.Create(destinationPath)\nif err !\u003d nil {\n\tlog.Fatalf(\"Failed to create destination file: %v\", err)\n}\nif _, err :\u003d io.Copy(file, rdr); err !\u003d nil {\n\tlog.Fatalf(\"Failed to copy file \u0027%s\u0027 from container: %v\", sourcePath, err)\n}\n````\n\nplease add all checks",
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
