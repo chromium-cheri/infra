@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db8c3516_1c38d1bf",
+        "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/firmwareservice.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-15T17:15:50Z",
+      "side": 1,
+      "message": "When did `RO cros fwid` get added? Would any of the devices we have slated for migration not have this field? I could switch to `RW cros fwid`.",
+      "parentUuid": "e85da659_614940bb",
+      "revId": "1a08fcca7d6e498b3e8f99c72c813f90e2e42cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b7d1082_daf1661b",
         "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/firmwareservice.go",
         "patchSetId": 1
@@ -93,6 +111,30 @@
           ]
         }
       ],
+      "revId": "1a08fcca7d6e498b3e8f99c72c813f90e2e42cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ab4958_37424644",
+        "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/firmwareservice.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-15T17:15:50Z",
+      "side": 1,
+      "message": "That sounds complicated. I\u0027m not sure I understand where things went wrong.\n\nThe [cros-ec](https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/de45ba3af80e9d897efdc8af2f361852df12e43e/eclass/cros-ec.eclass#287) eclass uses `EC_BOARDS` which itself is pulled from [cros_config_host get-firmware-build-targets ec](https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/de45ba3af80e9d897efdc8af2f361852df12e43e/eclass/cros-ec-board.eclass#41).\n\nThat means that the `emerge-$BOARD chromeos-ec` will put files into `/firmware/$ec/ec.bin`.\n\n[chromeos-zephyr](https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/de45ba3af80e9d897efdc8af2f361852df12e43e/chromeos-base/chromeos-zephyr/chromeos-zephyr-9999.ebuild#85) on the other hand is using the `image-name` as the destination. So that results in `/firmware/$image-name/ec.bin`. That\u0027s just wrong. That then results in this hack in [chromeos-bootimage](https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/de45ba3af80e9d897efdc8af2f361852df12e43e/sys-boot/chromeos-bootimage/chromeos-bootimage-9999.ebuild#652).\n\nI think we should clean up the zephyr ebuild so that it\u0027s using the correct name. That should let us have a single `ECName` variable and reduce the confusion. I\u0027m not 100% sure what other things would break, but I would rather clean this up.\n\nThoughts?\n\n---\n\u003e Therefore, I would set LegacyECName to CorebootName.\n\nI don\u0027t think that works for devices that are using the customization feature.\ni.e., `quandiso_ufs` has a FRID of `Google_Quandiso_Ufs.16235.0.0`.",
+      "parentUuid": "1b7d1082_daf1661b",
+      "range": {
+        "startLine": 930,
+        "startChar": 2,
+        "endLine": 930,
+        "endChar": 50
+      },
       "revId": "1a08fcca7d6e498b3e8f99c72c813f90e2e42cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
