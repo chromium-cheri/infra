@@ -113,6 +113,15 @@ type StepDef interface {
 	RuleFix(ctx context.Context, inadds, outadds []string) []byte
 }
 
+// EdgeStepDef contins StepDef and the dependency targets of the edge.
+type EdgeStepDef struct {
+	Def         StepDef
+	Inputs      []Target
+	OrderOnly   []Target
+	Outputs     []Target
+	Validations []Target
+}
+
 // Step is a build step.
 type Step struct {
 	def     StepDef
