@@ -7,6 +7,8 @@ package main
 import (
 	"context"
 	"errors"
+	"os"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -42,7 +44,7 @@ func TestBaseRun(t *testing.T) {
 	}
 
 	t.Run("reportError", func(t *testing.T) {
-		r.reportException(ctx, errors.New("this is an error"))
+		r.reportException(ctx, errors.New("this is an error"), []byte("line 1\nline 2"))
 		// fmt.Println(protojson.Format(s.req))
 		exception, err := structpb.NewStruct(map[string]any{
 			"@type": "type.googleapis.com/build.util.lib.proto.ExceptionOccurrences",
@@ -50,7 +52,7 @@ func TestBaseRun(t *testing.T) {
 				map[string]any{
 					"name":          "this is an error",
 					"occurred_time": "<ANY-STRING-VALUE>",
-					"stacktrace":    []any{"this is an error"},
+					"stacktrace":    []any{"line 1", "line 2", "this is an error"},
 				},
 			},
 		})
@@ -70,5 +72,68 @@ func TestBaseRun(t *testing.T) {
 		}, cmp.Comparer(func(a, b string) bool {
 			return len(a) > 0 && len(b) > 0
 		}))))
+	})
+
+	t.Run("runTestCmd capture last 10kb output", func(t *testing.T) {
+		largeString := strings.Repeat("0123456789", 2000) // Generate a string ~20KB
+
+		tmpfile, err := os.CreateTemp(t.TempDir(), "largeOutput")
+		assert.NoErr(t, err)
+		defer os.Remove(tmpfile.Name()) // Clean up the file
+
+		_, err = tmpfile.WriteString(largeString)
+		assert.NoErr(t, err)
+		err = tmpfile.Close()
+		assert.NoErr(t, err)
+
+		var execArgs []string
+		var expecting string
+
+		if runtime.GOOS == "windows" {
+			execArgs = []string{"cmd", "/c", "type", tmpfile.Name()}
+			// `type` on Windows adds a CRLF if the file doesn't end with one,
+			// and preserves it if it does. Since our string doesn't have one,
+			// it will add it.
+			expecting = largeString[len(largeString)-10000:] + "\r\n"
+		} else {
+			execArgs = []string{"cat", tmpfile.Name()}
+			expecting = largeString[len(largeString)-10000:]
+		}
+
+		out, err := r.runTestCmd(ctx, execArgs)
+		assert.NoErr(t, err)
+		assert.That(t, string(out), should.Equal(expecting))
+	})
+
+	t.Run("runTestCmd with captureOutput", func(t *testing.T) {
+		largeString := strings.Repeat("A", 11*1024) // Generate a string ~11KB
+
+		tmpfile, err := os.CreateTemp(t.TempDir(), "largeOutput")
+		assert.NoErr(t, err)
+		defer os.Remove(tmpfile.Name()) // Clean up the file
+
+		_, err = tmpfile.WriteString(largeString)
+		assert.NoErr(t, err)
+		err = tmpfile.Close()
+		assert.NoErr(t, err)
+
+		var execArgs []string
+		var expecting string
+
+		if runtime.GOOS == "windows" {
+			execArgs = []string{"cmd", "/c", "type", tmpfile.Name()}
+			// `type` on Windows adds a CRLF if the file doesn't end with one,
+			// and preserves it if it does. Since our string doesn't have one,
+			// it will add it.
+			expecting = largeString + "\r\n"
+		} else {
+			execArgs = []string{"cat", tmpfile.Name()}
+			expecting = largeString
+		}
+
+		r.captureOutput = true
+		out, err := r.runTestCmd(ctx, execArgs)
+		assert.NoErr(t, err)
+		assert.That(t, string(out), should.Equal(expecting))
 	})
 }
