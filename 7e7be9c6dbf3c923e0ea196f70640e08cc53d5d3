@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e15f6e7_7a88bf40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-15T00:51:56Z",
+      "side": 1,
+      "message": "Is this close to a revert of https://crrev.com/c/6539119? \nIf so, please add why it went wrong.",
+      "revId": "7e7be9c6dbf3c923e0ea196f70640e08cc53d5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
