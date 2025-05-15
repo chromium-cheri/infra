@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08adaf63_7acd637a",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-15T08:36:24Z",
+      "side": 1,
+      "message": "fix method name too?",
+      "revId": "8910d412d2ca5c7693355e9e62eae222d68c285c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f88cb8_c05dc481",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-15T08:36:24Z",
+      "side": 1,
+      "message": "just call Edge?",
+      "revId": "8910d412d2ca5c7693355e9e62eae222d68c285c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eae37371_a337640f",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-15T08:36:24Z",
+      "side": 1,
+      "message": "StepDef  StepDef \n?",
+      "revId": "8910d412d2ca5c7693355e9e62eae222d68c285c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
