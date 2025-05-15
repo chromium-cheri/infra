@@ -16,6 +16,85 @@
       "message": "Do we want to support old devices without CrOS version (grep `RO version:` from ectool output instead of the new `RO cros fwid:`)? Examples of valid EC FRIDs:\n\n- `reef_v1.1.5857-77f6ed7`\n- `geralt_v3.5.119161-ec:dc7985,os`\n- `reef-9264.0.0`\n- `rex-ish-ec-15709.72.0`\n\nFYI. The regexp (fullmatch) that I used in pack_firmware.py is `[\\w -]+-\\d+\\.\\d+\\.\\d+` and `[\\w -]+_v\\d+\\.\\d+\\.\\d+-\\S+`, for CrOS version and legacy version, respectively.",
       "revId": "1a08fcca7d6e498b3e8f99c72c813f90e2e42cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e85da659_614940bb",
+        "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/firmwareservice.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-05-15T15:57:32Z",
+      "side": 1,
+      "message": "We\u0027re only going to use this for Android, so I don\u0027t see why we would need to support old devices.",
+      "parentUuid": "f0fe7a04_2cbfeea0",
+      "revId": "1a08fcca7d6e498b3e8f99c72c813f90e2e42cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b7d1082_daf1661b",
+        "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/firmwareservice.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-05-15T15:57:32Z",
+      "side": 1,
+      "message": "The name in the frid will always be the build target name, but firmware-branch builders (build_legacy_fw recipe) use the coreboot name for the filename, but only when the EC is zephyr.\n\nSo StandaloneECName should equal the frid, and LegacyECName should equal coreboot name if the EC is running zephyr and frid if not. But the only android device not on zephyr is brya, and the coreboot and zephyr names should match there.\n\nTherefore, I would set LegacyECName to CorebootName.",
+      "range": {
+        "startLine": 930,
+        "startChar": 2,
+        "endLine": 930,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8e3167bf_d6198ae9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/firmwareservice.go",
+              "range": {
+                "startLine": 930,
+                "startChar": 0,
+                "endLine": 931,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/firmwareservice.go",
+              "range": {
+                "startLine": 932,
+                "startChar": 0,
+                "endLine": 932,
+                "endChar": 0
+              },
+              "replacement": "\t\tfws.StandaloneECName \u003d strings.ToLower(frid)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/firmwareservice.go",
+              "range": {
+                "startLine": 995,
+                "startChar": 0,
+                "endLine": 996,
+                "endChar": 0
+              },
+              "replacement": "\t\tif thisAPName !\u003d \"\" {\n\t\t\tfws.LegacyECName \u003d thisAPName\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1a08fcca7d6e498b3e8f99c72c813f90e2e42cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
