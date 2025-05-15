@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3c9624c_374f33bf",
+        "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/firmwareservice.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-05-15T18:28:53Z",
+      "side": 1,
+      "message": "Bad news. corsola doesn\u0027t have fwid. But oddly, brya does even though it is older.",
+      "parentUuid": "db8c3516_1c38d1bf",
+      "revId": "1a08fcca7d6e498b3e8f99c72c813f90e2e42cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b7d1082_daf1661b",
         "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/firmwareservice.go",
         "patchSetId": 1
@@ -129,6 +147,30 @@
       "side": 1,
       "message": "That sounds complicated. I\u0027m not sure I understand where things went wrong.\n\nThe [cros-ec](https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/de45ba3af80e9d897efdc8af2f361852df12e43e/eclass/cros-ec.eclass#287) eclass uses `EC_BOARDS` which itself is pulled from [cros_config_host get-firmware-build-targets ec](https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/de45ba3af80e9d897efdc8af2f361852df12e43e/eclass/cros-ec-board.eclass#41).\n\nThat means that the `emerge-$BOARD chromeos-ec` will put files into `/firmware/$ec/ec.bin`.\n\n[chromeos-zephyr](https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/de45ba3af80e9d897efdc8af2f361852df12e43e/chromeos-base/chromeos-zephyr/chromeos-zephyr-9999.ebuild#85) on the other hand is using the `image-name` as the destination. So that results in `/firmware/$image-name/ec.bin`. That\u0027s just wrong. That then results in this hack in [chromeos-bootimage](https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/de45ba3af80e9d897efdc8af2f361852df12e43e/sys-boot/chromeos-bootimage/chromeos-bootimage-9999.ebuild#652).\n\nI think we should clean up the zephyr ebuild so that it\u0027s using the correct name. That should let us have a single `ECName` variable and reduce the confusion. I\u0027m not 100% sure what other things would break, but I would rather clean this up.\n\nThoughts?\n\n---\n\u003e Therefore, I would set LegacyECName to CorebootName.\n\nI don\u0027t think that works for devices that are using the customization feature.\ni.e., `quandiso_ufs` has a FRID of `Google_Quandiso_Ufs.16235.0.0`.",
       "parentUuid": "1b7d1082_daf1661b",
+      "range": {
+        "startLine": 930,
+        "startChar": 2,
+        "endLine": 930,
+        "endChar": 50
+      },
+      "revId": "1a08fcca7d6e498b3e8f99c72c813f90e2e42cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad73700_408dc91a",
+        "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/firmwareservice.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-05-15T18:28:53Z",
+      "side": 1,
+      "message": "quandiso_ufs is a bad example, because it\u0027s never used.\n\nBut this one is real\n```\n          \"build-targets\": {\n            \"bmpblk\": \"nissa\",\n            \"coreboot\": \"domika_ufs\",\n            \"depthcharge\": \"nissa\",\n            \"libpayload\": \"nissa\",\n            \"zephyr-ec\": \"domika\"\n          },\n```\n\nThere is a file domika_ufs.EC.15217.864.0.tar.bz2, even though there is no domika_ufs EC target.\n\n```\ngsutil ls gs://firmware-image-archive/firmware-nissa-15217.B/15217.864.0/[Dd]omika*\ngs://firmware-image-archive/firmware-nissa-15217.B/15217.864.0/domika.15217.864.0.tar.bz2\ngs://firmware-image-archive/firmware-nissa-15217.B/15217.864.0/domika.EC.15217.864.0.tar.bz2\ngs://firmware-image-archive/firmware-nissa-15217.B/15217.864.0/domika_ufs.15217.864.0.tar.bz2\ngs://firmware-image-archive/firmware-nissa-15217.B/15217.864.0/domika_ufs.EC.15217.864.0.tar.bz2\n```\n\nAlso inside the big archive you can see the same thing.\n```\ngsutil cat gs://chromeos-image-archive/firmware-nissa-15217.B-branch/R109-15217.864.0-1-8720509226497626225/nissa/firmware_from_source.tar.bz2 | tar tvjf - | grep -i domika | egrep \u0027image|ec\u0027\n-rw-r--r-- root/root   1048576 2025-03-13 08:49 domika/ec.bin\n-rw-r--r-- root/root     75149 2025-03-13 08:49 domika/ec.config\n-rw-r--r-- root/root   1048576 2025-03-13 08:49 domika_ufs/ec.bin\n-rw-r--r-- root/root     75149 2025-03-13 08:49 domika_ufs/ec.config\n\n```\n\nAll that to say, yes, it does work as I described.",
+      "parentUuid": "29ab4958_37424644",
       "range": {
         "startLine": 930,
         "startChar": 2,
