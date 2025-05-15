@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0fe7a04_2cbfeea0",
+        "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/firmwareservice.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-05-15T03:18:57Z",
+      "side": 1,
+      "message": "Do we want to support old devices without CrOS version (grep `RO version:` from ectool output instead of the new `RO cros fwid:`)? Examples of valid EC FRIDs:\n\n- `reef_v1.1.5857-77f6ed7`\n- `geralt_v3.5.119161-ec:dc7985,os`\n- `reef-9264.0.0`\n- `rex-ish-ec-15709.72.0`\n\nFYI. The regexp (fullmatch) that I used in pack_firmware.py is `[\\w -]+-\\d+\\.\\d+\\.\\d+` and `[\\w -]+_v\\d+\\.\\d+\\.\\d+-\\S+`, for CrOS version and legacy version, respectively.",
+      "revId": "1a08fcca7d6e498b3e8f99c72c813f90e2e42cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
