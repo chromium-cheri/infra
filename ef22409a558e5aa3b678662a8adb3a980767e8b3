@@ -40,6 +40,30 @@
       ],
       "revId": "ef22409a558e5aa3b678662a8adb3a980767e8b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ee75db_19a975ce",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-05-15T15:17:46Z",
+      "side": 1,
+      "message": "I updated the row initiation to match [machine_lse.go](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/unifiedfleet/app/controller/machine_lse.go#815)",
+      "parentUuid": "7a571e6a_3a778529",
+      "range": {
+        "startLine": 1399,
+        "startChar": 28,
+        "endLine": 1399,
+        "endChar": 31
+      },
+      "revId": "ef22409a558e5aa3b678662a8adb3a980767e8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
