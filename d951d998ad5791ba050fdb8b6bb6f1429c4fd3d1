@@ -16,6 +16,24 @@
       "message": "how about preallocate chunk.outPaths/inPaths/validationPaths ?\ne.g.\n\nat beginning of parseChunk\n\n ch.outPaths \u003d make([]evalString, 0, 6000)\n ch.inPaths \u003d make([]evalString, 0, 6000)\n ch.validationPaths \u003d make([]evalString, 0, 6000) // it might not be necessary as we don\u0027t use vlidations so much?\n \nit is reused as backing array of parseBuild etc?",
       "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc7321b_cfeef67b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-15T06:03:59Z",
+      "side": 1,
+      "message": "wondering 6000 is appropriate for android build too...",
+      "parentUuid": "b9ae03ce_d5f9df22",
+      "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
