@@ -140,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e751987_eaf5fb8e",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-15T07:52:24Z",
+      "side": 1,
+      "message": "Ok, will try that refactoring in the next CL.",
+      "parentUuid": "91130184_94eb5de0",
+      "range": {
+        "startLine": 440,
+        "startChar": 102,
+        "endLine": 440,
+        "endChar": 165
+      },
+      "revId": "1b6f7f2112718bbbdf1541e4d3a4ac97bd1a8267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05841048_3cd94d60",
@@ -157,6 +181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f3d369e_09976d9a",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-15T07:52:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05841048_3cd94d60",
+      "revId": "1b6f7f2112718bbbdf1541e4d3a4ac97bd1a8267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bd9d72e_fa7670d1",
@@ -170,6 +212,24 @@
       "writtenOn": "2025-05-15T07:29:15Z",
       "side": 1,
       "message": "prefer return slice, rather than taking pointer to slice?",
+      "revId": "1b6f7f2112718bbbdf1541e4d3a4ac97bd1a8267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12080d9f_3e6a0b6e",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-15T07:52:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bd9d72e_fa7670d1",
       "revId": "1b6f7f2112718bbbdf1541e4d3a4ac97bd1a8267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
