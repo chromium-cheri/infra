@@ -16,6 +16,24 @@
       "message": "This change breaks `TestBuild_ValidationsDependsOnOutput`.\nhttps://ci.chromium.org/ui/p/infra/builders/try/infra-try-mac/b8715099516296514497/test-results?sortby\u003d\u0026groupby\u003d\n\u003e     e2e_validations_test.go:123: ninja failed in schedule out/siso/out: failed in schedule out/siso/validate: dependency cycle: out/siso/out -\u003e out/siso/out",
       "revId": "ae070e3eb004b8dda83e57584a3d800f5360759a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f43308e_07498f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-15T07:20:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7b38961_dee06bad",
+      "revId": "ae070e3eb004b8dda83e57584a3d800f5360759a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
