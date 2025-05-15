@@ -91,8 +91,9 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 
 	cmd = append(cmd, "--invocation-timeout", invocationTimeout, "--log-level", "VERBOSE")
 
-	if !isAospTradefed() {
+	cmd = append(cmd, generateDriverArgsCmds(metadata)...)
 
+	if !isAospTradefed() {
 		cmd = append(cmd, "--cts-use-partial-download", "--cts-version", "2",
 			"--gdevice-flash:disable",
 			"--android-build-api-log-saver:no-remove-staged-files", "--no-use-event-streaming",
@@ -139,8 +140,6 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 	} else {
 		cmd = append(cmd, "--max-testcase-run-count", "1", "--retry-strategy", "NO_RETRY")
 	}
-
-	cmd = append(cmd, generateDriverArgsCmds(metadata)...)
 
 	var buildInfoReported = false
 	var invocationInfoReported = false
