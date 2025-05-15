@@ -80,6 +80,30 @@
       ],
       "revId": "fc91ae1fb174ae83355f25ce2c29632e79f8b899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d19fed_60e19e4a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-05-15T00:41:04Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "afb1f008_6d2d4e09",
+      "range": {
+        "startLine": 180,
+        "startChar": 6,
+        "endLine": 180,
+        "endChar": 87
+      },
+      "revId": "fc91ae1fb174ae83355f25ce2c29632e79f8b899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
