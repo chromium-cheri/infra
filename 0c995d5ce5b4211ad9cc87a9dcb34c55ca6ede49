@@ -390,6 +390,24 @@
       "parentUuid": "39b86a2c_ebcb7bf0",
       "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f762dd25_b7e506e5",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-15T01:27:13Z",
+      "side": 1,
+      "message": "This is from the official documentation.\n\nCopyFromContainer gets the content from the container and returns it as a Reader for a TAR archive to manipulate it in the host. It\u0027s up to the caller to close the reader.CopyFromContainer gets the content from the container and returns it as a Reader for a TAR archive to manipulate it in the host. It\u0027s up to the caller to close the reader.",
+      "parentUuid": "15ef56b5_1c2358bd",
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
