@@ -164,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce4baa3_d9aebaf9",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-15T08:31:26Z",
+      "side": 1,
+      "message": "Made https://crrev.com/c/6550160",
+      "parentUuid": "9e751987_eaf5fb8e",
+      "range": {
+        "startLine": 440,
+        "startChar": 102,
+        "endLine": 440,
+        "endChar": 165
+      },
+      "revId": "1b6f7f2112718bbbdf1541e4d3a4ac97bd1a8267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05841048_3cd94d60",
