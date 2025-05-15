@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab252024_3401fd1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524581
+      },
+      "writtenOn": "2025-05-15T09:43:12Z",
+      "side": 1,
+      "message": "We are stabilizing the tests for android recently and the chameleon might be changed frequently, can we merge this afterward?",
+      "revId": "a2901e44f2f44d4857ba1f574e21bb7869e58717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
