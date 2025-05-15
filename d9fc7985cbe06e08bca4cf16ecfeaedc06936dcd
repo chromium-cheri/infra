@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d4e710_5f9412ff",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-05-15T00:42:09Z",
+      "side": 1,
+      "message": "also update here to match the new naming?",
+      "range": {
+        "startLine": 105,
+        "startChar": 15,
+        "endLine": 105,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "efaf9f3c_57a5023f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "\t// Set to non-good state.\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "\t// Set to good state.\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "// resolveStateForNonHuman resolves the MachineLSE state for non-human users.\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+              "range": {
+                "startLine": 177,
+                "startChar": 0,
+                "endLine": 178,
+                "endChar": 0
+              },
+              "replacement": "// isGoodState checks if the input is a good state.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d9fc7985cbe06e08bca4cf16ecfeaedc06936dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
