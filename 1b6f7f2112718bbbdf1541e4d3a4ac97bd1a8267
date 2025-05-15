@@ -118,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91130184_94eb5de0",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-15T07:39:53Z",
+      "side": 1,
+      "message": "hmm.\nwe can make *edgeStepDef as build.StepDef ?",
+      "parentUuid": "da93dd7d_44f8bcf8",
+      "range": {
+        "startLine": 440,
+        "startChar": 102,
+        "endLine": 440,
+        "endChar": 165
+      },
+      "revId": "1b6f7f2112718bbbdf1541e4d3a4ac97bd1a8267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05841048_3cd94d60",
         "filename": "go/src/infra/build/siso/build/plan.go",
         "patchSetId": 11
