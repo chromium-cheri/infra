@@ -34,6 +34,24 @@
       "parentUuid": "b9ae03ce_d5f9df22",
       "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522d8cc9_67faac77",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-15T07:37:46Z",
+      "side": 1,
+      "message": "In total throughout the build, my current solution calls `make([]evalString, 6000)` equal to the maximum parellelism of the machine (since it returns it to the pool when it\u0027s done).\n\nAs you can see in the child CL, even just the `make([]chunk, chunkCount)` call on every build.ninja file is costing a significant amount, so mallocing something even bigger three times per chunk would be prohibitively expensive.\n\nThe key to the speed here is that we only call makeslice on the order of ~100 times.\n\nRe 6000 being appropriate for android build, even if they peak at 10k, for example, that\u0027s only $nproc makeslice + $nproc growslice in the worst case (since if a 5k slice is appended to become a 10k slice, the 10k one is returned to the pool for reuse)",
+      "parentUuid": "8dc7321b_cfeef67b",
+      "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
