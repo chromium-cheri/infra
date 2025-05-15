@@ -22,6 +22,30 @@
       },
       "revId": "e1c1e296a05fcfc4f2b652f109360dfc75ece8c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f326af_3f02b4e6",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 3672,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-15T16:21:53Z",
+      "side": 1,
+      "message": "let me create another cl as i was expect that this is just custom pool to mimic faft and not required.  and it only used in satlab when device do not need to be booted in secure mode. i will rename it.",
+      "parentUuid": "27211d8d_5e1829f0",
+      "range": {
+        "startLine": 3672,
+        "startChar": 5,
+        "endLine": 3672,
+        "endChar": 16
+      },
+      "revId": "e1c1e296a05fcfc4f2b652f109360dfc75ece8c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
