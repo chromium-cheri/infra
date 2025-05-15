@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfff7cc9_71efe115",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-15T07:53:31Z",
+      "side": 0,
+      "message": "Was there any reason assigning a new error here?",
+      "range": {
+        "startLine": 436,
+        "startChar": 7,
+        "endLine": 436,
+        "endChar": 8
+      },
+      "revId": "2707ca87f2638c81a535e307139cd00cd47f6bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
