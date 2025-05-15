@@ -90,6 +90,40 @@
       ],
       "revId": "1b6f7f2112718bbbdf1541e4d3a4ac97bd1a8267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05841048_3cd94d60",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-15T07:29:15Z",
+      "side": 1,
+      "message": "inputs/orderOnly/ouputs/validations targets ?",
+      "revId": "1b6f7f2112718bbbdf1541e4d3a4ac97bd1a8267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bd9d72e_fa7670d1",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-15T07:29:15Z",
+      "side": 1,
+      "message": "prefer return slice, rather than taking pointer to slice?",
+      "revId": "1b6f7f2112718bbbdf1541e4d3a4ac97bd1a8267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
