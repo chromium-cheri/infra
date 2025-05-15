@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2605fb5d_77a258ba",
+        "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/firmwareservice.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-15T20:28:30Z",
+      "side": 1,
+      "message": "Ah good catch.\n```\n25-05-15 12:51:05.656 Chip:     Nuvoton npcx9m3f 00160207\n25-05-15 12:51:05.659 Board:    3\n25-05-15 12:51:05.659 RO:       voltorb_v3.3.108574-ec:017e8c,o\n25-05-15 12:51:05.661 RW:       voltorb-15194.225.65\n25-05-15 12:51:05.664 Build:    voltorb-15194.225.65 STATIC_VERSION_DATE\n25-05-15 12:51:05.667           reproducible@build\n```\n\nDone.",
+      "parentUuid": "c3c9624c_374f33bf",
+      "revId": "1a08fcca7d6e498b3e8f99c72c813f90e2e42cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b7d1082_daf1661b",
@@ -171,6 +189,30 @@
       "side": 1,
       "message": "quandiso_ufs is a bad example, because it\u0027s never used.\n\nBut this one is real\n```\n          \"build-targets\": {\n            \"bmpblk\": \"nissa\",\n            \"coreboot\": \"domika_ufs\",\n            \"depthcharge\": \"nissa\",\n            \"libpayload\": \"nissa\",\n            \"zephyr-ec\": \"domika\"\n          },\n```\n\nThere is a file domika_ufs.EC.15217.864.0.tar.bz2, even though there is no domika_ufs EC target.\n\n```\ngsutil ls gs://firmware-image-archive/firmware-nissa-15217.B/15217.864.0/[Dd]omika*\ngs://firmware-image-archive/firmware-nissa-15217.B/15217.864.0/domika.15217.864.0.tar.bz2\ngs://firmware-image-archive/firmware-nissa-15217.B/15217.864.0/domika.EC.15217.864.0.tar.bz2\ngs://firmware-image-archive/firmware-nissa-15217.B/15217.864.0/domika_ufs.15217.864.0.tar.bz2\ngs://firmware-image-archive/firmware-nissa-15217.B/15217.864.0/domika_ufs.EC.15217.864.0.tar.bz2\n```\n\nAlso inside the big archive you can see the same thing.\n```\ngsutil cat gs://chromeos-image-archive/firmware-nissa-15217.B-branch/R109-15217.864.0-1-8720509226497626225/nissa/firmware_from_source.tar.bz2 | tar tvjf - | grep -i domika | egrep \u0027image|ec\u0027\n-rw-r--r-- root/root   1048576 2025-03-13 08:49 domika/ec.bin\n-rw-r--r-- root/root     75149 2025-03-13 08:49 domika/ec.config\n-rw-r--r-- root/root   1048576 2025-03-13 08:49 domika_ufs/ec.bin\n-rw-r--r-- root/root     75149 2025-03-13 08:49 domika_ufs/ec.config\n\n```\n\nAll that to say, yes, it does work as I described.",
       "parentUuid": "29ab4958_37424644",
+      "range": {
+        "startLine": 930,
+        "startChar": 2,
+        "endLine": 930,
+        "endChar": 50
+      },
+      "revId": "1a08fcca7d6e498b3e8f99c72c813f90e2e42cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0d773b_0f1cf9c8",
+        "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/firmwareservice.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-15T20:28:30Z",
+      "side": 1,
+      "message": "Thanks. I get it now.",
+      "parentUuid": "5ad73700_408dc91a",
       "range": {
         "startLine": 930,
         "startChar": 2,
