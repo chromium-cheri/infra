@@ -7,6 +7,9 @@ package main
 import (
 	"context"
 	"errors"
+	"os"
+	"runtime"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -42,7 +45,7 @@ func TestBaseRun(t *testing.T) {
 	}
 
 	t.Run("reportError", func(t *testing.T) {
-		r.reportException(ctx, errors.New("this is an error"))
+		r.reportException(ctx, errors.New("this is an error"), []byte("line 1\nline 2"))
 		// fmt.Println(protojson.Format(s.req))
 		exception, err := structpb.NewStruct(map[string]any{
 			"@type": "type.googleapis.com/build.util.lib.proto.ExceptionOccurrences",
@@ -50,7 +53,7 @@ func TestBaseRun(t *testing.T) {
 				map[string]any{
 					"name":          "this is an error",
 					"occurred_time": "<ANY-STRING-VALUE>",
-					"stacktrace":    []any{"this is an error"},
+					"stacktrace":    []any{"line 1", "line 2", "this is an error"},
 				},
 			},
 		})
@@ -71,4 +74,40 @@ func TestBaseRun(t *testing.T) {
 			return len(a) > 0 && len(b) > 0
 		}))))
 	})
+
+	{
+		for _, captureOutput := range []bool{true, false} {
+			t.Run("runTestCmd captureOutput="+strconv.FormatBool(captureOutput), func(t *testing.T) {
+				largeString := strings.Repeat("0123456789", 2000) // Generate a string ~20KB
+
+				tmpfile, err := os.CreateTemp(t.TempDir(), "largeOutput")
+				assert.NoErr(t, err)
+				defer os.Remove(tmpfile.Name()) // Clean up the file
+
+				_, err = tmpfile.WriteString(largeString)
+				assert.NoErr(t, err)
+				err = tmpfile.Close()
+				assert.NoErr(t, err)
+
+				var execArgs []string
+				if runtime.GOOS == "windows" {
+					execArgs = []string{"cmd", "/c", "type", tmpfile.Name()}
+				} else {
+					execArgs = []string{"cat", tmpfile.Name()}
+				}
+
+				var expecting string
+				if captureOutput {
+					expecting = largeString
+				} else {
+					expecting = largeString[len(largeString)-10000:]
+				}
+
+				r.captureOutput = captureOutput
+				out, err := r.runTestCmd(ctx, execArgs)
+				assert.NoErr(t, err)
+				assert.That(t, string(out), should.Equal(expecting))
+			})
+		}
+	}
 }
