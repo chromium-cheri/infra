@@ -94,6 +94,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da93dd7d_44f8bcf8",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-15T07:31:37Z",
+      "side": 1,
+      "message": "I would rather make it possible for `build.StepDef` to return those dependency info.\n@ukai@google.com any thought? Since you might have done optimization on this area.",
+      "parentUuid": "07e8565a_eced443e",
+      "range": {
+        "startLine": 440,
+        "startChar": 102,
+        "endLine": 440,
+        "endChar": 165
+      },
+      "revId": "1b6f7f2112718bbbdf1541e4d3a4ac97bd1a8267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05841048_3cd94d60",
         "filename": "go/src/infra/build/siso/build/plan.go",
         "patchSetId": 11
