@@ -124,6 +124,24 @@
       "parentUuid": "40567565_67eac5e3",
       "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90fe530_64ac811f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-16T01:54:24Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s complex.\nit\u0027s more readable when investigating in detail.",
+      "parentUuid": "bbac9fe6_48e781b4",
+      "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
