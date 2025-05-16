@@ -106,6 +106,24 @@
       "parentUuid": "e14f6701_bb4b806e",
       "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbac9fe6_48e781b4",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-16T01:52:59Z",
+      "side": 1,
+      "message": "I think that using sync.pool would make it more complex.\n\nAs the document you linked said, \"Tradeoffs can arise between code simplicity and API usage simplicity. For example, it may be worthwhile to have the code be more complex so that the end user of the API may more easily call the API correctly.\"\n\nIf I were to use sync.Pool, I would have to write:\n\n```\nouts :\u003d evalStringPool.Get().(*[]evalString)\n// use *outs\ndefer func() {\n  *outs \u003d *outs[:0]\n  evalStringPool.Put(outs)\n}()\n```\n\nI think that it would be very easy to accidentally misuse the API and instead write `defer evalStringPool.Put(*outs)`, or `defer evalStringPool.Put(outs)`.\n\nAlso, I think that the example above goes against the principle of \"easy to read\". The point of an abstraction is that you just need to know what it does, and not how it does it, and this abstraction makes it easier to read IMO.",
+      "parentUuid": "40567565_67eac5e3",
+      "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
