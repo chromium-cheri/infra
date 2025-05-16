@@ -140,6 +140,24 @@
       "parentUuid": "8ac74225_b7d1d034",
       "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e990305_0604afda",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/download_to_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-16T21:34:23Z",
+      "side": 1,
+      "message": "can we have another cl first to avoid refactoring as it reduce possibility to forget old code. let create a new function first and then this cl will be first to use it.",
+      "parentUuid": "a6b9149a_69183aa2",
+      "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
