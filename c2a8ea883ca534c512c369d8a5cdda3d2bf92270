@@ -158,6 +158,24 @@
       "parentUuid": "a6b9149a_69183aa2",
       "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d94cf42a_fd4564ee",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/download_to_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-16T23:48:30Z",
+      "side": 1,
+      "message": "I\u0027ll write the CL to create the new function",
+      "parentUuid": "2e990305_0604afda",
+      "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
