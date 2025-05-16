@@ -50,6 +50,24 @@
       "message": "wonder if we can create a new methods instead of getPools to Get SchedulingInfo which contains pools and ID and we can extend it in future if needed. in this way the logic to get access will be there and we can use it also for CSA.",
       "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2df83f3_b31b9891",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/download_to_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-16T20:46:12Z",
+      "side": 1,
+      "message": "Currently CSA uses its internal [GetPools function](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go;l\u003d115), which is indeed like `device.GetPools`. So replacing `ufs.GetPools` with `device.GetSchedulingInfo` SGTM.\n\nOTOH, there\u0027s also [ufs.GetDeviceInfo](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go;l\u003d137;drc\u003dd158479cea677154e162ed205706717645e7b437) which also gets pools and seems to be another candidate to extend to get dut_id for CSA. I wonder if if makes sense to move that function to device module and extend it instead?",
+      "parentUuid": "8ac74225_b7d1d034",
+      "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
