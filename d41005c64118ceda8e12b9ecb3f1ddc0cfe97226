@@ -22,6 +22,30 @@
       },
       "revId": "d41005c64118ceda8e12b9ecb3f1ddc0cfe97226",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca833101_043d3c18",
+        "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-05-16T20:19:48Z",
+      "side": 1,
+      "message": "Yes, it is not a pointer.",
+      "parentUuid": "8fec3c6c_2e2c1bfb",
+      "range": {
+        "startLine": 475,
+        "startChar": 1,
+        "endLine": 475,
+        "endChar": 25
+      },
+      "revId": "d41005c64118ceda8e12b9ecb3f1ddc0cfe97226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
