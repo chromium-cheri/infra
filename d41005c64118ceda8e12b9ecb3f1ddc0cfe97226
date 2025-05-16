@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fec3c6c_2e2c1bfb",
+        "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-16T19:31:45Z",
+      "side": 1,
+      "message": "Does this create a copy?",
+      "range": {
+        "startLine": 475,
+        "startChar": 1,
+        "endLine": 475,
+        "endChar": 25
+      },
+      "revId": "d41005c64118ceda8e12b9ecb3f1ddc0cfe97226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
