@@ -322,6 +322,24 @@
       "parentUuid": "54a5df23_90b7a2fc",
       "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da1fbbc_a7203513",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-16T05:04:36Z",
+      "side": 1,
+      "message": "I\u0027ve already been experimenting locally with using it for 3 or 4 different types, so generics have been handy.\n\nAlso, why define everything in ninjautil? We seem to do it for various types such as arena and slab, and as best as I can tell, the only advantage is that you don\u0027t have to write an import statement, but I can see multiple disadvantages:\n* You can access private members, allowing you to use types in ways they weren\u0027t intended, completely breaking the contracts that those types create\n* It\u0027s not clear which functions are intended to be internal to the type and which functions are intended for public consumption when all functions are marked private\n* Incremental compilation times are best when compilation units are small.\n\nIt seems weird to me to actively discourage the creation of new packages - it\u0027s one thing to do so if you\u0027re deciding whether the code is needed or not, but if you\u0027ve decided that the code is needed, I see no reason not to place it in its own package.",
+      "parentUuid": "70a7c643_b2822aaf",
+      "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
