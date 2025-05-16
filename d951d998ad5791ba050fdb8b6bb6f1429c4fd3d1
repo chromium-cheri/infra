@@ -70,6 +70,24 @@
       "parentUuid": "522d8cc9_67faac77",
       "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e14f6701_bb4b806e",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-16T00:30:46Z",
+      "side": 1,
+      "message": "Any particular reason? The allocators package introduces a nice abstraction that I was able to use for the child CL as well, and when using sync.pool directly, there\u0027s a few gotchas (they\u0027re pointers to slices rather than slices, and you need to set the length to 0 when returning it to the pool.\n\nI had intended to put this, the slab allocator, and the arena allocator into a seperate allocators package so that we could use them outside of the ninjautil package. This would pave the way for more performance optimizations in the future.",
+      "parentUuid": "8ccdf108_92282441",
+      "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
