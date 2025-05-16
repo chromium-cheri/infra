@@ -160,6 +160,24 @@
       "parentUuid": "a90fe530_64ac811f",
       "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8ff28d3_e48c6157",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-16T02:43:58Z",
+      "side": 1,
+      "message": "How would you feel about doing crrev.com/c/6555322 instead?\n\nI personally believe that most libraries that are not type-safe shouldn\u0027t be used unless wrapped in a type-safe wrapper. This holds especially true for `sync.Pool`, which requires you to use the very easy to miss pattern of using pointers instead of values.\n\nI can see why you think \"it\u0027s more readable when investigating in detail\", which is why I think that ideally, a user should never have to investigate in detail. Thus my thoughts are that if a user understands this wrapper type to just be \"sync.Pool bu type safe\", they should never worry about it.",
+      "parentUuid": "bbac9fe6_48e781b4",
+      "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
