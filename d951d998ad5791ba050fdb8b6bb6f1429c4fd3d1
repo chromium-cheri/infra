@@ -232,6 +232,24 @@
       "parentUuid": "ba498c56_d533bede",
       "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a22f51_07938540",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-16T04:30:06Z",
+      "side": 1,
+      "message": "it may be ok if sync package provides type safe Pool, though.",
+      "parentUuid": "cbd46c65_d84b2153",
+      "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
