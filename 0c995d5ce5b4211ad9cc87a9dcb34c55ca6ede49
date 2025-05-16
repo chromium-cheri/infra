@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f7a868_f8d2aa22",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-16T22:14:12Z",
+      "side": 1,
+      "message": "Will do it in future.",
+      "parentUuid": "e8d1342c_716eef0c",
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6e33f92_cf43743d",
@@ -206,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eca5f4b_b0e1dd0a",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-16T22:14:12Z",
+      "side": 1,
+      "message": "Code has been removed.",
+      "parentUuid": "d6e33f92_cf43743d",
+      "range": {
+        "startLine": 51,
+        "startChar": 60,
+        "endLine": 51,
+        "endChar": 68
+      },
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01b9165d_cb4b6dd4",
@@ -243,6 +285,30 @@
           ]
         }
       ],
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93e6f81e_dafd6a52",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-16T22:14:12Z",
+      "side": 1,
+      "message": "Code has been removed.",
+      "parentUuid": "01b9165d_cb4b6dd4",
+      "range": {
+        "startLine": 107,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 5
+      },
       "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -288,6 +354,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1952d554_dcd05725",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-16T22:14:12Z",
+      "side": 1,
+      "message": "Code has been removed.",
+      "parentUuid": "68ab847c_e900fa57",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc9abcd0_2740756e",
@@ -301,6 +391,30 @@
       "writtenOn": "2025-05-15T01:22:24Z",
       "side": 1,
       "message": "move client creating to the top of the function to validate that client can be created. and container is up.",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 2
+      },
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef21cab_61459c26",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-16T22:14:12Z",
+      "side": 1,
+      "message": "Code has been removed.",
+      "parentUuid": "bc9abcd0_2740756e",
       "range": {
         "startLine": 122,
         "startChar": 1,
@@ -334,6 +448,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc33f0d_9e6539c8",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-16T22:14:12Z",
+      "side": 1,
+      "message": "code has been removed.",
+      "parentUuid": "f30936b7_4bbd69b4",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 504,
+        "endChar": 2
+      },
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "142074ba_010016c6",
@@ -347,6 +485,30 @@
       "writtenOn": "2025-05-15T01:22:24Z",
       "side": 1,
       "message": "wonder if we can simplify it to \n```\nrdr, err :\u003d archive.TarWithOptions(sourcePath, \u0026archive.TarOptions{})\nif err !\u003d nil {\n\tlog.Fatalf(\"Failed to create tar archive: %v\", err)\n}\ndefer rdr.Close()\nerr \u003d cli.CopyToContainer(ctx, containerName, destinationPath, rdr, types.CopyToContainerOptions{})\n```\ntested locally,",
+      "range": {
+        "startLine": 447,
+        "startChar": 1,
+        "endLine": 493,
+        "endChar": 17
+      },
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73647e22_543875f3",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-16T22:14:12Z",
+      "side": 1,
+      "message": "Code has been removed.",
+      "parentUuid": "142074ba_010016c6",
       "range": {
         "startLine": 447,
         "startChar": 1,
@@ -424,6 +586,24 @@
       "side": 1,
       "message": "yes, rdr is a stream where you can read archive and file itself. that is my understanding. tested locally and it worked and file was readable as original",
       "parentUuid": "f762dd25_b7e506e5",
+      "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4fc876_c52fb08a",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-16T22:14:12Z",
+      "side": 1,
+      "message": "I have removed the change.",
+      "parentUuid": "04f9154b_dd11fb14",
       "revId": "0c995d5ce5b4211ad9cc87a9dcb34c55ca6ede49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
