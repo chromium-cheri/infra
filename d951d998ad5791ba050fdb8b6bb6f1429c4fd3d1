@@ -304,6 +304,24 @@
       "parentUuid": "cb6c2708_131c6daf",
       "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a7c643_b2822aaf",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-16T04:47:01Z",
+      "side": 1,
+      "message": "in this case, you can define that in ninjautil package.\nI don\u0027t think generics is needed as it won\u0027t to be used for many types, though.",
+      "parentUuid": "54a5df23_90b7a2fc",
+      "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
