@@ -34,6 +34,24 @@
       "parentUuid": "a85f51ff_71ebc157",
       "revId": "b90b6ce14f800824c4e3c90c232ff75e36d8ac54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a78dd436_4f355f1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-05-16T16:27:56Z",
+      "side": 1,
+      "message": "Yeah, Run the service locally (make dev-dumper) and then test it using shivas (-local). It\u0027s probably easier to do this than doing it after CL is submitted, which would mean targeting the dev instance.",
+      "parentUuid": "78419d52_9e9d19cc",
+      "revId": "b90b6ce14f800824c4e3c90c232ff75e36d8ac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
