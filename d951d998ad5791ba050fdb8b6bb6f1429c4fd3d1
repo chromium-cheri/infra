@@ -196,6 +196,24 @@
       "parentUuid": "e8ff28d3_e48c6157",
       "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba498c56_d533bede",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-16T04:03:40Z",
+      "side": 1,
+      "message": "I\u0027ve re-uploaded the current change to show you what I mean - I think it\u0027s significantly simpler, PTAL.",
+      "parentUuid": "3f556eeb_d4c2c461",
+      "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
