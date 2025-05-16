@@ -57,6 +57,30 @@
       ],
       "revId": "c44f1ded58e66ca9587487e3f4d9d316d4eee5d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8818c266_58f5536e",
+        "filename": "go/src/infra/cros/cmd/cft/testing/OWNERS",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-16T22:30:52Z",
+      "side": 1,
+      "message": "I will update it in future after I figure which team alias I should use. Thanks.",
+      "parentUuid": "cd9fec83_8086d57d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 19
+      },
+      "revId": "c44f1ded58e66ca9587487e3f4d9d316d4eee5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
