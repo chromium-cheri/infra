@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"runtime/trace"
 	"strconv"
+	"sync"
 	"time"
 
 	log "github.com/golang/glog"
@@ -17,6 +18,31 @@ import (
 	"go.chromium.org/infra/build/siso/o11y/clog"
 	"go.chromium.org/infra/build/siso/runtimex"
 )
+
+type evalStrings struct {
+	s []evalString
+}
+
+type evalStringsPool struct {
+	pool sync.Pool
+}
+
+func (p *evalStringsPool) Get() *evalStrings {
+	return p.pool.Get().(*evalStrings)
+}
+
+func (p *evalStringsPool) Put(v *evalStrings) {
+	v.s = v.s[:0]
+	p.pool.Put(v)
+}
+
+var tmpEvalStringsPool = evalStringsPool{
+	pool: sync.Pool{
+		New: func() any {
+			return &evalStrings{s: make([]evalString, 0, 6000)}
+		},
+	},
+}
 
 // chunk is a chunk in a file.
 // a statement and its bindings won't across chunk boundary.
@@ -36,8 +62,6 @@ type chunk struct {
 	edgePathSlab slab[*Node]
 
 	// temp slices for path parsing.
-	outPaths        []evalString
-	inPaths         []evalString
 	validationPaths []evalString
 
 	nvar              int
@@ -475,17 +499,17 @@ func (ch *chunk) parseBuild(ctx context.Context, i int, buf *bytes.Buffer, state
 	edge := ch.edgeArena.new()
 	edge.scope = scope
 
-	outs := ch.outPaths[:0]
+	outs := tmpEvalStringsPool.Get()
+	defer tmpEvalStringsPool.Put(outs)
 	pp := newPathParser(ch.buf[st.v:st.e])
-	outs, _ = pp.pathList(outs)
+	outs.s, _ = pp.pathList(outs.s)
 	implicitOuts := 0
 	if pp.pipe() {
-		outs, implicitOuts = pp.pathList(outs)
+		outs.s, implicitOuts = pp.pathList(outs.s)
 	}
-	if len(outs) == 0 {
+	if len(outs.s) == 0 {
 		return 0, fmt.Errorf("expected output path")
 	}
-	ch.outPaths = outs
 
 	if !pp.colon() {
 		return 0, fmt.Errorf("expected ':'")
@@ -500,17 +524,17 @@ func (ch *chunk) parseBuild(ctx context.Context, i int, buf *bytes.Buffer, state
 	}
 	edge.rule = rule
 
-	ins := ch.inPaths[:0]
-	ins, _ = pp.pathList(ins)
+	ins := tmpEvalStringsPool.Get()
+	defer tmpEvalStringsPool.Put(ins)
+	ins.s, _ = pp.pathList(ins.s)
 	implicit := 0
 	if pp.pipe() {
-		ins, implicit = pp.pathList(ins)
+		ins.s, implicit = pp.pathList(ins.s)
 	}
 	orderOnly := 0
 	if pp.pipe2() {
-		ins, orderOnly = pp.pathList(ins)
+		ins.s, orderOnly = pp.pathList(ins.s)
 	}
-	ch.inPaths = ins
 
 	validations := ch.validationPaths[:0]
 	if pp.pipeAt() {
@@ -533,10 +557,10 @@ func (ch *chunk) parseBuild(ctx context.Context, i int, buf *bytes.Buffer, state
 	} else {
 		edge.pool = defaultPool
 	}
-	edge.outputs = ch.edgePathSlab.slice(len(outs))[:0]
+	edge.outputs = ch.edgePathSlab.slice(len(outs.s))[:0]
 	env := &edgeEnv{edge: edge}
-	for i := range outs {
-		n, err := ch.targetNode(env, buf, outs[i])
+	for i := range outs.s {
+		n, err := ch.targetNode(env, buf, outs.s[i])
 		if err != nil {
 			return 0, err
 		}
@@ -546,9 +570,9 @@ func (ch *chunk) parseBuild(ctx context.Context, i int, buf *bytes.Buffer, state
 		edge.outputs = append(edge.outputs, n)
 	}
 	edge.implicitOuts = implicitOuts
-	edge.inputs = ch.edgePathSlab.slice(len(ins))[:0]
-	for i := range ins {
-		n, err := ch.targetNode(env, buf, ins[i])
+	edge.inputs = ch.edgePathSlab.slice(len(ins.s))[:0]
+	for i := range ins.s {
+		n, err := ch.targetNode(env, buf, ins.s[i])
 		if err != nil {
 			return 0, err
 		}

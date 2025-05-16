@@ -253,8 +253,6 @@ func (p *fileParser) alloc(ctx context.Context) {
 		ch.bindingArena = p.bindingArena.chunk(ch.nrulevar + ch.nbuildvar)
 
 		// estimates number of outputs/inputs/validations
-		ch.outPaths = make([]evalString, 0, (ch.end-ch.start)/256)
-		ch.inPaths = make([]evalString, 0, (ch.end-ch.start)/256)
 		ch.validationPaths = make([]evalString, 0, 4)
 		ch.edgePathSlab = newSlab[*Node](ch.nbuild)
 
