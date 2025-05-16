@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc94707_719048b5",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/battery_cut_off.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-05-16T21:15:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ffe5af69_971a2645",
+      "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "669eeeb1_aff9b2c5",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-16T20:18:36Z",
       "side": 1,
       "message": "i think i deleted it. why do you need it?",
+      "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072db567_df6f4603",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/deep_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-05-16T21:15:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "669eeeb1_aff9b2c5",
       "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -84,6 +120,24 @@
       "side": 1,
       "message": "the uFS return the different types and pools are located in different fields. so hide it under one function is more useful. Probably create a new function in device and use it everywhere for paris calls.",
       "parentUuid": "b2df83f3_b31b9891",
+      "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b9149a_69183aa2",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/download_to_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-05-16T21:15:11Z",
+      "side": 1,
+      "message": "I\u0027ll create another CL to propose a refactoring solution and then update the implementation here.",
+      "parentUuid": "8ac74225_b7d1d034",
       "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
