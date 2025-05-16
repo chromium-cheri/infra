@@ -94,13 +94,18 @@ func (command *cbiRepairCommandRun) innerRun(app subcommands.Application, args [
 		if err != nil {
 			return errors.Annotate(err, "initializing Scheduke client").Err()
 		}
+		asset, err := GetAsset(ctx, uc, hostName)
+		if err != nil {
+			return errors.Annotate(err, "SerialConsole :: Error getting the asset info -").Err()
+		}
+		dutId := asset.GetInfo().GetAssetTag()
 		url, _, err := buildbucket.CreateTask(
 			ctx,
 			buildBucketClient,
 			sc,
 			buildbucket.CIPDLatest,
 			&buildbucket.Params{
-				UnitName:         hostName,
+				UnitName:         dutId,
 				TaskName:         string(buildbucket.Custom),
 				AdminService:     commandEnv.AdminService,
 				InventoryService: commandEnv.UFSService,
