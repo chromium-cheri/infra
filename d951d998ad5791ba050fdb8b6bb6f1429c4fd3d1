@@ -358,6 +358,24 @@
       "parentUuid": "0da1fbbc_a7203513",
       "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44ae456_dbc55fe2",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-16T05:59:33Z",
+      "side": 1,
+      "message": "I\u0027d like for this CL and the parent to be submitted approximately in its current form, as I think all of your above statements have been followed\n\n\u003e It\u0027s better to put code closer to where it is used\n\nI\u0027m happy to follow this (and have followed this) for the stuff specific to this package, but I think it\u0027s a bit much to expect things unrelated to the package to be put closer in the package just for this reason. I think putting `safesync.Pool` in the `ninjautil` package would be silly, and I also think there\u0027s no downside to `safesync.Pool` over using an unsafe `sync.Pool`.\n\n\u003e A little copying is better than a little dependency\n\nI introduce no additional dependencies here. It\u0027s the same amount of code, just in a different package. I think that\u0027s what the spirit of this proverb means - I don\u0027t think it means \"put all your code in one package so you don\u0027t have dependencies\".\n\n\u003e Clear is better than clever.\n\nI\u0027ve been reading up on this, and I do now see this perspective. I definitely do feel like in the past, there has been several occasions where I\u0027ve been trying to write code that is \"clever\" - in fact, earlier revisions of this CL could probably fit that category - I was trying to jam more features into the generic type so it could be used in more ways, and I can definitely appreciate the downsides to that. However, as it stands now, the objective of the `safesync.Pool` type is solely to make the code more clear and more safe - I specifically refrained from trying to do anything clever in it. It is now extremely dumb, and extremely clear.",
+      "parentUuid": "b29afba6_31ccf1fd",
+      "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
