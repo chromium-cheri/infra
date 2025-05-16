@@ -16,6 +16,47 @@
       "message": "Add Azizur for the owner file change.",
       "revId": "c44f1ded58e66ca9587487e3f4d9d316d4eee5d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd9fec83_8086d57d",
+        "filename": "go/src/infra/cros/cmd/cft/testing/OWNERS",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-05-16T22:29:48Z",
+      "side": 1,
+      "message": "consider adding teams rather than individuals",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e05ec1dc_cd56eb6c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/testing/OWNERS",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 6,
+                "endChar": 0
+              },
+              "replacement": "mdb-group:chromeos-ci-eng\nmdb-group:chromeos-test-platform-team\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c44f1ded58e66ca9587487e3f4d9d316d4eee5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
