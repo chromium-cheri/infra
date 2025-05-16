@@ -250,6 +250,24 @@
       "parentUuid": "cbd46c65_d84b2153",
       "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec9d4e45_8983be31",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-05-16T04:37:49Z",
+      "side": 1,
+      "message": "The reason it\u0027s shallow is that it\u0027s not an abstraction. An abstraction \"hides complex implementation details and presents only the necessary information to the user or other parts of the program\". This doesn\u0027t hide anything, it simply adds type-safety and is a drop-in replacement.\n\n\u003e it may be ok if sync package provides type safe Pool, though.\n\nCould you clarify what you mean by this? https://pkg.go.dev/sync shows that there isn\u0027t a type safe pool - that\u0027s why I needed to make one.",
+      "parentUuid": "cbd46c65_d84b2153",
+      "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
