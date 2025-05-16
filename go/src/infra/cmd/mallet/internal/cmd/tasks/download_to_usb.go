@@ -97,6 +97,11 @@ func (c *downloadToUsbDriveRun) innerRun(a subcommands.Application, args []strin
 		if err != nil {
 			return errors.Annotate(err, "initializing Scheduke client").Err()
 		}
+		asset, err := GetAsset(ctx, uc, unit)
+		if err != nil {
+			return errors.Annotate(err, "SerialConsole :: Error getting the asset info -").Err()
+		}
+		dutId := asset.GetInfo().GetAssetTag()
 		// TODO(b:347729967): plumb sc through here.
 		url, _, err := buildbucket.CreateTask(
 			ctx,
@@ -104,7 +109,7 @@ func (c *downloadToUsbDriveRun) innerRun(a subcommands.Application, args []strin
 			sc,
 			v,
 			&buildbucket.Params{
-				UnitName:         unit,
+				UnitName:         dutId,
 				TaskName:         string(buildbucket.Custom),
 				AdminService:     e.AdminService,
 				InventoryService: e.UFSService,

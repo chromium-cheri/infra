@@ -108,13 +108,18 @@ func (c *fwUpdateRun) innerRun(a subcommands.Application, args []string, env sub
 		if err != nil {
 			return errors.Annotate(err, "initializing Scheduke client").Err()
 		}
+		asset, err := GetAsset(ctx, uc, unit)
+		if err != nil {
+			return errors.Annotate(err, "SerialConsole :: Error getting the asset info -").Err()
+		}
+		dutId := asset.GetInfo().GetAssetTag()
 		url, _, err := buildbucket.CreateTask(
 			ctx,
 			bc,
 			sc,
 			v,
 			&buildbucket.Params{
-				UnitName:         unit,
+				UnitName:         dutId,
 				TaskName:         string(buildbucket.Custom),
 				AdminService:     e.AdminService,
 				InventoryService: e.UFSService,

@@ -5,6 +5,7 @@
 package tasks
 
 import (
+	"context"
 	b64 "encoding/base64"
 	"encoding/json"
 	"fmt"
@@ -26,7 +27,9 @@ import (
 	"go.chromium.org/infra/libs/skylab/buildbucket"
 	"go.chromium.org/infra/libs/skylab/common/heuristics"
 	"go.chromium.org/infra/libs/skylab/swarming"
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 )
 
 // Run FW update to enable serial for the DUT.
@@ -106,13 +109,18 @@ func (c *SerialConsoleRun) innerRun(a subcommands.Application, args []string, en
 		if err != nil {
 			return errors.Annotate(err, "initializing Scheduke client").Err()
 		}
+		asset, err := GetAsset(ctx, uc, unit)
+		if err != nil {
+			return errors.Annotate(err, "SerialConsole :: Error getting the asset info -").Err()
+		}
+		dutId := asset.GetInfo().GetAssetTag()
 		url, _, err := buildbucket.CreateTask(
 			ctx,
 			bc,
 			sc,
 			v,
 			&buildbucket.Params{
-				UnitName:         unit,
+				UnitName:         dutId,
 				TaskName:         string(buildbucket.Custom),
 				AdminService:     e.AdminService,
 				InventoryService: e.UFSService,
@@ -150,4 +158,30 @@ func (c *SerialConsoleRun) createPlan() []byte {
 		log.Fatalf("Failed to create JSON config: %v", err)
 	}
 	return b
+}
+
+func GetAsset(ctx context.Context, ufsClient ufsAPI.FleetClient, hostName string) (*ufspb.Asset, error) {
+	if hostName == "" {
+		return nil, fmt.Errorf("GetAsset:: No host name provided to retrieve asset info.")
+	}
+
+	lseResponse, err := ufsClient.GetMachineLSE(ctx, &ufsAPI.GetMachineLSERequest{
+		Name: ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, hostName),
+	})
+	if err != nil {
+		return nil, fmt.Errorf("GetAsset:: failed to retrieve MachineLSE for host %q: %w", hostName, err)
+	}
+
+	if len(lseResponse.GetMachines()) < 1 {
+		return nil, fmt.Errorf("GetAsset:: machineLSE of host %q has no assets associated", hostName)
+	}
+	machine := lseResponse.GetMachines()[0]
+
+	assetResponse, err := ufsClient.GetAsset(ctx, &ufsAPI.GetAssetRequest{
+		Name: ufsUtil.AddPrefix(ufsUtil.AssetCollection, machine),
+	})
+	if err != nil {
+		return nil, fmt.Errorf("failed to retrieve asset %q for host %q: %w", machine, hostName, err)
+	}
+	return assetResponse, nil
 }

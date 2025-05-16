@@ -150,6 +150,11 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 		if c.skipScheduke {
 			adminParams.SchedukeClient = nil
 		}
+		asset, err := GetAsset(ctx, ic, unitName)
+		if err != nil {
+			return errors.Annotate(err, "SerialConsole :: Error getting the asset info -").Err()
+		}
+		dutId := asset.GetInfo().GetAssetTag()
 
 		url, _, err := buildbucket.CreateTask(
 			ctx,
@@ -157,7 +162,7 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 			adminParams.SchedukeClient,
 			buildbucket.CipdVersion(c.latest),
 			&buildbucket.Params{
-				UnitName:           unitName,
+				UnitName:           dutId,
 				TaskName:           c.getTaskName(),
 				BuilderName:        realBuilderName,
 				BuilderBucket:      c.bbBucket,
