@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe5af69_971a2645",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/battery_cut_off.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-16T20:18:36Z",
+      "side": 1,
+      "message": "we need unit-name to pass to paris. please create a new param or new param for function.",
+      "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "669eeeb1_aff9b2c5",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/deep_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-16T20:18:36Z",
+      "side": 1,
+      "message": "i think i deleted it. why do you need it?",
+      "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ac74225_b7d1d034",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/download_to_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-16T20:18:36Z",
+      "side": 1,
+      "message": "wonder if we can create a new methods instead of getPools to Get SchedulingInfo which contains pools and ID and we can extend it in future if needed. in this way the logic to get access will be there and we can use it also for CSA.",
+      "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
