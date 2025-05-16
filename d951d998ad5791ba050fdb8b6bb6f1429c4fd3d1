@@ -376,6 +376,24 @@
       "parentUuid": "b29afba6_31ccf1fd",
       "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6486b0c6_9e652e6b",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/chunk_parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-16T06:03:01Z",
+      "side": 1,
+      "message": "sync.Pool is used here for []evalString, and no need to have safesync from the beginning, like https://chromium-review.googlesource.com/c/infra/infra/+/6555323\n\nmake it simple",
+      "parentUuid": "a44ae456_dbc55fe2",
+      "revId": "d951d998ad5791ba050fdb8b6bb6f1429c4fd3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
