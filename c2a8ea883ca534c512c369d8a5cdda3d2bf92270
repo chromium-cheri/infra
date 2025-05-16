@@ -68,6 +68,24 @@
       "parentUuid": "8ac74225_b7d1d034",
       "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9323a13e_a2d3987c",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/download_to_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-16T20:57:39Z",
+      "side": 1,
+      "message": "the uFS return the different types and pools are located in different fields. so hide it under one function is more useful. Probably create a new function in device and use it everywhere for paris calls.",
+      "parentUuid": "b2df83f3_b31b9891",
+      "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
