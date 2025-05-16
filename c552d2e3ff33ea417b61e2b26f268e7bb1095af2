@@ -16,6 +16,24 @@
       "message": "Note that we gotta do this one last, so it might take a while for it to actually land.",
       "revId": "c552d2e3ff33ea417b61e2b26f268e7bb1095af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a43985a_1ddc2656",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-16T18:43:01Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "e8706310_d97e1912",
+      "revId": "c552d2e3ff33ea417b61e2b26f268e7bb1095af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
