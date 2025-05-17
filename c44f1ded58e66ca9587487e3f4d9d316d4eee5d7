@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a5d3519_d3b90909",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-17T00:30:19Z",
+      "side": 1,
+      "message": "LGTM % commets",
+      "revId": "c44f1ded58e66ca9587487e3f4d9d316d4eee5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f5253ce_65f2613b",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-17T00:30:19Z",
+      "side": 1,
+      "message": "nits: you can use `os.ModePerm` for simplicity as folder permission for anything.",
+      "range": {
+        "startLine": 84,
+        "startChar": 30,
+        "endLine": 84,
+        "endChar": 34
+      },
+      "revId": "c44f1ded58e66ca9587487e3f4d9d316d4eee5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b93e74a_e47159a5",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-17T00:30:19Z",
+      "side": 1,
+      "message": "please rename to reflect that client for an active container. like `runningDockerClient` or something like that.",
+      "range": {
+        "startLine": 396,
+        "startChar": 5,
+        "endLine": 396,
+        "endChar": 17
+      },
+      "revId": "c44f1ded58e66ca9587487e3f4d9d316d4eee5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd9fec83_8086d57d",
@@ -79,6 +142,23 @@
         "endLine": 5,
         "endChar": 19
       },
+      "revId": "c44f1ded58e66ca9587487e3f4d9d316d4eee5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2096cd_a7760237",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/exec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-17T00:30:19Z",
+      "side": 1,
+      "message": "nits: i fee that is overkill fr testing, as it doe not need so much logic. if we want to keep it then probably good to move to separate files for easy findings.",
       "revId": "c44f1ded58e66ca9587487e3f4d9d316d4eee5d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
