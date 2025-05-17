@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d755a1a0_7a7a3cf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-17T01:01:02Z",
+      "side": 1,
+      "message": "PTAL\n\nI\u0027ll remove [ufs.GetDeviceInfo](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go;l\u003d137) in a follow-up CL",
+      "revId": "9873c92bdaeeff7a51899551e0f875704def3628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8efdb43e_588822ea",
+        "filename": "go/src/infra/libs/fleet/device/dimensions_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-17T01:01:02Z",
+      "side": 1,
+      "message": "Changed the GetPools test to use the same mock. LMK if you prefer the old way.",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "9873c92bdaeeff7a51899551e0f875704def3628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd94935_3199ab32",
+        "filename": "go/src/infra/libs/fleet/device/dimensions_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-17T01:01:02Z",
+      "side": 1,
+      "message": "AI generated test cases with some minor tweak.",
+      "revId": "9873c92bdaeeff7a51899551e0f875704def3628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
