@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "4288c5c388eb12d650b336db915bdd9450ac1150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6a3eb7_b665cf25",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-19T20:28:19Z",
+      "side": 1,
+      "message": "collision with crrev.com/c/6557588",
+      "revId": "4288c5c388eb12d650b336db915bdd9450ac1150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc21ccba_20a488be",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-19T20:28:19Z",
+      "side": 1,
+      "message": "just wonder if that will work or not. let me check with local scheduling.",
+      "revId": "4288c5c388eb12d650b336db915bdd9450ac1150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
