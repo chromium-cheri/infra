@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b5d1955_a517d9d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-19T20:57:59Z",
+      "side": 1,
+      "message": "We also need to let the satlab folks know about this change right? @kimjae@chromium.org",
+      "revId": "c3e1d7cba8b64832bb37309e87a333933676a637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82f4c275_82d775e8",
         "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/setup_usb_state.go",
         "patchSetId": 1
