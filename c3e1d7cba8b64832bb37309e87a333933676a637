@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f4c275_82d775e8",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/setup_usb_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-19T20:56:52Z",
+      "side": 1,
+      "message": "Does this fall back to the non-shellball method if the shellball doesn\u0027t exist? Just want to make sure we support both old and new images.",
+      "range": {
+        "startLine": 61,
+        "startChar": 49,
+        "endLine": 61,
+        "endChar": 50
+      },
+      "revId": "c3e1d7cba8b64832bb37309e87a333933676a637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
