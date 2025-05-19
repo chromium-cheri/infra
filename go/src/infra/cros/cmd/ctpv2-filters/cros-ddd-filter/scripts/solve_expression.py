@@ -12,7 +12,7 @@ from ddd_cli import DDDCli
 from ddd_cli import SolvedResults
 from enums import Categories
 from enums import Pools
-# from expression_generator import ExpressionGenerator
+from expression_generator import ExpressionGenerator
 from inventory_pool import InventoryPool
 from protos.ttcp.syntax import syntax_pb2
 
@@ -85,13 +85,13 @@ def generate_eqc_device_counts_csv(solved_results: SolvedResults,
 
 
 if __name__ == "__main__":
-  pool = Pools._WIFICELL.value
+  pool = Pools._WIFICELL_BT_FLOSS.value
   ddd_dir = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
   cli = DDDCli(ddd_dir=ddd_dir)
-  # exp_gen = ExpressionGenerator()
+  exp_gen = ExpressionGenerator()
 
   variant_expression = syntax_pb2.CategoryExpression(
-      name=Categories._WIFIBTCHIPSET_SOC_KERNEL.value)
+      name=Categories._BT_CHIPSET_KERNEL.value)
 
   # # Example 1
   # variant_expression = syntax_pb2.CategoryExpression(
@@ -106,7 +106,11 @@ if __name__ == "__main__":
   #     name="dlm:model"
   # )
   # combo_list = [wifichips_expression, models_exp]
-  # variant_expression = exp_gen.generate_combo_expression(sub_categories=combo_list)
+  bt_state_norm = exp_gen.generate_enum_expression(name='swarming:label-bluetooth_state:NORMAL')
+  work_bt = exp_gen.generate_enum_expression(name='swarming:label-working_bluetooth_btpeer:1')
+
+  combo_list = [bt_state_norm, work_bt, variant_expression]
+  variant_expression = exp_gen.generate_combo_expression(sub_categories=combo_list)
 
   # # Example 3
   # exp_gen = ExpressionGenerator()
