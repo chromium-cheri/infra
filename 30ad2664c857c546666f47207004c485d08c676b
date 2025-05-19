@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83cc2276_65a618b0",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-05-19T21:12:02Z",
+      "side": 1,
+      "message": "`is_aluminium_run` is preferred unless this can be mapped back later.",
+      "fixSuggestions": [
+        {
+          "fixId": "2a65a128_36b39757",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+              "range": {
+                "startLine": 302,
+                "startChar": 0,
+                "endLine": 303,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tName:  \"is_aluminium_run\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "30ad2664c857c546666f47207004c485d08c676b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
