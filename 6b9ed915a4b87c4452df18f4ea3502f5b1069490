@@ -33,6 +33,24 @@
       "message": "nits: why do we need this changes?",
       "revId": "6b9ed915a4b87c4452df18f4ea3502f5b1069490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c606f1fb_38058f44",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-19T21:25:06Z",
+      "side": 1,
+      "message": "To avoid empty `unit_id` property during deployment.\n\nI don\u0027t feel strongly about it, could change it back if you prefer",
+      "parentUuid": "cf6d927c_da34c52c",
+      "revId": "6b9ed915a4b87c4452df18f4ea3502f5b1069490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
