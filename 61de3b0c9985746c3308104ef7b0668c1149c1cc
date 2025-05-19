@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ffd4339_f71b00ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-19T18:49:03Z",
+      "side": 1,
+      "message": "please run once per android/chromeos DUT as custom task before merge it. more details in go/paris-",
+      "revId": "61de3b0c9985746c3308104ef7b0668c1149c1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
