@@ -83,10 +83,11 @@ func (command *cbiRepairCommandRun) innerRun(app subcommands.Application, args [
 	for _, hostName := range args {
 		hostName = heuristics.NormalizeBotNameToDeviceName(hostName)
 		commandEnv := command.envFlags.Env()
-		pools, err := device.GetPools(ctx, uc, hostName)
+		deviceInfo, err := device.GetDeviceInfo(ctx, uc, hostName)
 		if err != nil {
-			return errors.Annotate(err, "getting pools for device %s", hostName).Err()
+			return errors.Annotate(err, "getting device info for hostname %s", hostName).Err()
 		}
+		pools := deviceInfo.Pools
 		if len(pools) == 0 {
 			return fmt.Errorf("found no pool for device %s", hostName)
 		}
@@ -94,6 +95,7 @@ func (command *cbiRepairCommandRun) innerRun(app subcommands.Application, args [
 		if err != nil {
 			return errors.Annotate(err, "initializing Scheduke client").Err()
 		}
+		dutId := deviceInfo.ID
 		url, _, err := buildbucket.CreateTask(
 			ctx,
 			buildBucketClient,
@@ -101,6 +103,7 @@ func (command *cbiRepairCommandRun) innerRun(app subcommands.Application, args [
 			buildbucket.CIPDLatest,
 			&buildbucket.Params{
 				UnitName:         hostName,
+				UnitId:           dutId,
 				TaskName:         string(buildbucket.Custom),
 				AdminService:     commandEnv.AdminService,
 				InventoryService: commandEnv.UFSService,

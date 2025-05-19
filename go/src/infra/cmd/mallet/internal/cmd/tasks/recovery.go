@@ -130,10 +130,11 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 			return errors.Reason("Wrong task name %s for host %s", c.taskName, unitName).Err()
 		}
 
-		pools, err := device.GetPools(ctx, ic, unitName)
+		deviceInfo, err := device.GetDeviceInfo(ctx, ic, unitName)
 		if err != nil {
-			return errors.Annotate(err, "getting pools for device %s", unitName).Err()
+			return errors.Annotate(err, "getting device info for hostname %s", unitName).Err()
 		}
+		pools := deviceInfo.Pools
 		if len(pools) == 0 {
 			return fmt.Errorf("found no pool for device %s", unitName)
 		}
@@ -150,6 +151,7 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 		if c.skipScheduke {
 			adminParams.SchedukeClient = nil
 		}
+		dutId := deviceInfo.ID
 
 		url, _, err := buildbucket.CreateTask(
 			ctx,
@@ -158,6 +160,7 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 			buildbucket.CipdVersion(c.latest),
 			&buildbucket.Params{
 				UnitName:           unitName,
+				UnitId:             dutId,
 				TaskName:           c.getTaskName(),
 				BuilderName:        realBuilderName,
 				BuilderBucket:      c.bbBucket,
