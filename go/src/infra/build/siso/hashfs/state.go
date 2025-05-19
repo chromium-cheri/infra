@@ -384,9 +384,12 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 					}
 				} else {
 					clog.Warningf(ctx, "failed to reconcile mtime %q digest %s(state) != %s(local) err: %v", ent.Name, e.d, data.Digest(), err)
+					ninvalidate.Add(1)
+					dirty.Store(true)
 					if logw != nil {
 						fmt.Fprintf(logw, "failed to reconcile mtime %q digest mismatch\n", ent.Name)
 					}
+					return nil
 				}
 			}
 			switch et {
