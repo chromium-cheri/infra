@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce57147c_0c9b8c00",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-19T02:22:21Z",
+      "side": 1,
+      "message": "Can you explain why pctx is needed?",
+      "range": {
+        "startLine": 427,
+        "startChar": 1,
+        "endLine": 427,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "22a7b48d_7d8a6c24",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/builder.go",
+              "range": {
+                "startLine": 427,
+                "startChar": 0,
+                "endLine": 427,
+                "endChar": 0
+              },
+              "replacement": "\t// pctx is parent context, that is used to check\n\t// original context is canceled or not.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c468921baacbd708225260a64262868cfd2bc24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
