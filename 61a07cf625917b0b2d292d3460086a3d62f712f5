@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1a706a_188d810e",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-05-19T18:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "300ea4fa_e2e32ad9",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "61a07cf625917b0b2d292d3460086a3d62f712f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "653e8bd4_9a840242",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d3ba919_1e710510",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-05-19T18:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "653e8bd4_9a840242",
+      "revId": "61a07cf625917b0b2d292d3460086a3d62f712f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfd5cb7a_4d411676",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-05-15T23:39:59Z",
       "side": 1,
       "message": "what is different from `\"Collect dmesg logs from DUT\"`?",
+      "range": {
+        "startLine": 383,
+        "startChar": 2,
+        "endLine": 383,
+        "endChar": 26
+      },
+      "revId": "61a07cf625917b0b2d292d3460086a3d62f712f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "020ff05e_223bc965",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-05-19T18:24:14Z",
+      "side": 1,
+      "message": "The only difference is the condition \"android is accessible\"",
+      "parentUuid": "cfd5cb7a_4d411676",
       "range": {
         "startLine": 383,
         "startChar": 2,
@@ -115,6 +181,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8619a1d_8cab5399",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-05-19T18:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1a46d63_a207a320",
+      "range": {
+        "startLine": 400,
+        "startChar": 2,
+        "endLine": 400,
+        "endChar": 61
+      },
+      "revId": "61a07cf625917b0b2d292d3460086a3d62f712f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41a7d3f4_f6d3df1f",
@@ -128,6 +218,30 @@
       "writtenOn": "2025-05-15T23:39:59Z",
       "side": 1,
       "message": "please drop as managed by parent.",
+      "range": {
+        "startLine": 406,
+        "startChar": 3,
+        "endLine": 408,
+        "endChar": 5
+      },
+      "revId": "61a07cf625917b0b2d292d3460086a3d62f712f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07eda750_569b9c90",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-05-19T18:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41a7d3f4_f6d3df1f",
       "range": {
         "startLine": 406,
         "startChar": 3,
