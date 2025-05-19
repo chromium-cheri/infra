@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a6d679_2baa8c3f",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2025-05-19T18:03:52Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "7159f325_097f9c8c",
+      "range": {
+        "startLine": 128,
+        "startChar": 35,
+        "endLine": 128,
+        "endChar": 40
+      },
+      "revId": "398ff12f97d4d198ff6581a7da5fe7766326e6ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4d70a7f_2186fa78",
@@ -143,6 +167,24 @@
           ]
         }
       ],
+      "revId": "398ff12f97d4d198ff6581a7da5fe7766326e6ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "158e4475_c9397947",
+        "filename": "go/src/infra/tools/result_adapter/baserun_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2025-05-19T18:03:52Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d4d70a7f_2186fa78",
       "revId": "398ff12f97d4d198ff6581a7da5fe7766326e6ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
