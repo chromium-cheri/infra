@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c96d1e76_a0d584f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-05-19T21:00:45Z",
+      "side": 1,
+      "message": "Yes, please help notify/broadcast as necessary",
+      "parentUuid": "5b5d1955_a517d9d7",
+      "revId": "c3e1d7cba8b64832bb37309e87a333933676a637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82f4c275_82d775e8",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-05-19T20:56:52Z",
       "side": 1,
       "message": "Does this fall back to the non-shellball method if the shellball doesn\u0027t exist? Just want to make sure we support both old and new images.",
+      "range": {
+        "startLine": 61,
+        "startChar": 49,
+        "endLine": 61,
+        "endChar": 50
+      },
+      "revId": "c3e1d7cba8b64832bb37309e87a333933676a637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a551a1_d9d80e55",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/setup_usb_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-05-19T21:00:45Z",
+      "side": 1,
+      "message": "Yes, if a shellball exists, prioritize using it as a precedence.\n\nOtherwise, fallback as usual for individual FW blob case.",
+      "parentUuid": "82f4c275_82d775e8",
       "range": {
         "startLine": 61,
         "startChar": 49,
