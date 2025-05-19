@@ -176,6 +176,24 @@
       "parentUuid": "2e990305_0604afda",
       "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f876e078_3a5c9207",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/download_to_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-05-19T15:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d94cf42a_fd4564ee",
+      "revId": "c2a8ea883ca534c512c369d8a5cdda3d2bf92270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
