@@ -16,6 +16,24 @@
       "message": "I wonder if we can have e2e test that reproduces build cancel issue. But it\u0027s probably not easy because it depends on when the cancel happens.",
       "revId": "d0caa73186fd04ef2586ddaebeafc3891f422ef1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10751f0_35b5c149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-19T04:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bb9223f_8568e93e",
+      "revId": "d0caa73186fd04ef2586ddaebeafc3891f422ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
