@@ -428,6 +428,9 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 	defer cancel()
 
 	defer func() {
+		if cerr := context.Cause(ctx); err == nil && cerr != nil {
+			err = cerr
+		}
 		if r := recover(); r != nil {
 			const size = 64 << 10
 			buf := make([]byte, size)
