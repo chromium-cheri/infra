@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4146f62_ea6f213c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-19T20:35:50Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "4288c5c388eb12d650b336db915bdd9450ac1150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d6a3eb7_b665cf25",
@@ -48,6 +65,24 @@
       "writtenOn": "2025-05-19T20:28:19Z",
       "side": 1,
       "message": "just wonder if that will work or not. let me check with local scheduling.",
+      "revId": "4288c5c388eb12d650b336db915bdd9450ac1150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb2d448_7cd69943",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-19T20:35:50Z",
+      "side": 1,
+      "message": "that works. just checked.",
+      "parentUuid": "fc21ccba_20a488be",
       "revId": "4288c5c388eb12d650b336db915bdd9450ac1150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
