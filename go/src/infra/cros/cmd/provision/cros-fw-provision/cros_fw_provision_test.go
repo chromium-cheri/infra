@@ -306,7 +306,7 @@ func TestDetailedRequestSSHStates(t *testing.T) {
 			if err := os.WriteFile(path.Join(td, "config.yaml"), []byte(testCase.configYAML), 0666); err != nil {
 				t.Fatal("Failed to write config.yaml: ", err)
 			}
-			if out, err := exec.Command("tar", "-c", "--mode=a+rw", "--gzip", "-C", td, "-f", path.Join(td, "config.yaml.tar.gz"), "config.yaml").CombinedOutput(); err != nil {
+			if out, err := exec.Command("tar", "-c", "--gzip", "-C", td, "-f", path.Join(td, "config.yaml.tar.gz"), "config.yaml").CombinedOutput(); err != nil {
 				t.Fatalf("Failed to tar -config.yaml: %v\n%s", err, string(out))
 			}
 			yamlTar, err := os.ReadFile(path.Join(td, "config.yaml.tar.gz"))
