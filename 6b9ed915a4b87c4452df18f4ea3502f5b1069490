@@ -51,6 +51,24 @@
       "parentUuid": "cf6d927c_da34c52c",
       "revId": "6b9ed915a4b87c4452df18f4ea3502f5b1069490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e72200_bc7c4cca",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-05-19T22:06:44Z",
+      "side": 1,
+      "message": "I\u0027ll keep this for now.",
+      "parentUuid": "c606f1fb_38058f44",
+      "revId": "6b9ed915a4b87c4452df18f4ea3502f5b1069490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
