@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41946c85_a2b16c82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-05-19T15:41:20Z",
+      "side": 1,
+      "message": "Scope of changes:\n\nMain:\n  common.json - Fix default or kernelnext build category to be a union of the two expressions (vs a combined classes of both). This will allow expected filtering of the imageVariant on the solver.\n  syntax_protos and solver.go: Add eqcHash to solvedCategory to expose the data to the CLI level. Helps with debugging eqcHash outputs from CTP\n  \nSecondary:\n- Uprev scripts and datasets",
+      "revId": "76ae5a4c3317758cd2d843367615e1cec27ae2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
