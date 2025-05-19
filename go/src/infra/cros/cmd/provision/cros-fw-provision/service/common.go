@@ -484,13 +484,20 @@ func createStaticURL(ctx context.Context, gsPath string, cacheServer url.URL) (u
 // SwapECRWImage switches the EC RW in the AP image with the specified image.
 // If the AP image path is blank, this will read the firmware from the flash.
 // Returns the path to the AP image.
-func SwapECRWImage(ctx context.Context, dut api.DutServiceClient, apImagePath, ecImagePath string) (string, error) {
+func SwapECRWImage(ctx context.Context, dut api.DutServiceClient, apImagePath, ecImagePath, apImageForECRWPath string) (string, error) {
 	if apImagePath == "" {
 		apImagePath = path.Join(path.Dir(ecImagePath), "swapped_bios.bin")
 		stdout, stderr, err := RunDUTCommand(ctx, dut, futilityReadTimeout, "futility", []string{"read", apImagePath}, nil)
 		if err != nil {
 			return "", errors.Wrapf(err, "futility read failed: %s %s", stdout, stderr)
 		}
+	}
+	if apImageForECRWPath != "" {
+		stdout, stderr, err := RunDUTCommand(ctx, dut, swapEcRwTimeout, "/usr/share/vboot/bin/swap_ec_rw", []string{"--image", apImagePath, "--ap_for_ec", apImageForECRWPath}, nil)
+		if err != nil {
+			return "", errors.Wrapf(err, "swap_ec_rw failed: %s %s", stdout, stderr)
+		}
+		return apImagePath, nil
 	}
 	stdout, stderr, err := RunDUTCommand(ctx, dut, swapEcRwTimeout, "/usr/share/vboot/bin/swap_ec_rw", []string{"--image", apImagePath, "--ec", ecImagePath}, nil)
 	if err != nil {
