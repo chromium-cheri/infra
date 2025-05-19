@@ -202,6 +202,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4851f044_5f8d362b",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-05-19T18:54:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "28e4839e_e0fa78b3",
+      "range": {
+        "startLine": 383,
+        "startChar": 2,
+        "endLine": 383,
+        "endChar": 26
+      },
+      "revId": "61a07cf625917b0b2d292d3460086a3d62f712f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1a46d63_a207a320",
