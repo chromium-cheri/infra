@@ -19,6 +19,7 @@ func androidActions(actions map[string]*Action) {
 				"ADB reconnect",
 				"Android is accessible",
 				"ADB set Android as always awake",
+				"Android: Collect logs",
 				"Read bootId",
 				"Device Uptime",
 				"Has repair-request for re-provision",
@@ -358,6 +359,45 @@ func androidActions(actions map[string]*Action) {
 			},
 			RunControl:    RunControl_RUN_ONCE,
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Android: Collect logs": {
+			Docs: []string{
+				"We collect any pre-existing logs from before deletes such logs ",
+				"on the DUT. Any logs collection are not critical, and we marks ",
+				"that action attempt to perform to avoid repeating it.",
+			},
+			Conditions: []string{
+				"Android:Device is pingable",
+				"Android is accessible",
+				"Confirm log collection info does not exist",
+			},
+			Dependencies: []string{
+				"Create log collection info",
+				"Collect /sys/fs/pstore/console-ramoops-0",
+				"Collect dmesg logs from DUT",
+			},
+			ExecName:               "sample_pass",
+			RunControl:             RunControl_RUN_ONCE,
+			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Collect /sys/fs/pstore/console-ramoops-0": {
+			Docs: []string{
+				"We collect any pre-existing logs before executing repairs on ",
+				"the DUT. Any failures with this initial log collection are ",
+				"not critical.",
+			},
+			ExecName: "cros_copy_to_logs",
+			ExecExtraArgs: []string{
+				"src_host_type:dut",
+				"src_path:/sys/fs/pstore/console-ramoops-0",
+				"src_type:dir",
+				"use_host_dir:true",
+				"dest_suffix:prior_logs",
+			},
+			RunControl:             RunControl_RUN_ONCE,
+			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 	}
 	for k, v := range am {
