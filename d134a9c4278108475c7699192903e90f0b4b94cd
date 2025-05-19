@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14689284_a2c02401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-19T16:55:00Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "d134a9c4278108475c7699192903e90f0b4b94cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdcbee5f_556a2e7c",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/repair_cbi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-19T16:55:00Z",
+      "side": 1,
+      "message": "nits: i think you can set it directly here deviceInfo.ID, same for other files.",
+      "range": {
+        "startLine": 106,
+        "startChar": 22,
+        "endLine": 106,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cf07c94b_cb2430a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/repair_cbi.go",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/repair_cbi.go",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tUnitId:           deviceInfo.ID,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d134a9c4278108475c7699192903e90f0b4b94cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7aee79a_874acfcf",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-19T16:55:00Z",
+      "side": 1,
+      "message": "seems the next step is to start use it in CreateLabpackTask?",
+      "revId": "d134a9c4278108475c7699192903e90f0b4b94cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
