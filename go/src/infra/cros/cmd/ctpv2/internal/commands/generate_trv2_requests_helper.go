@@ -1412,11 +1412,16 @@ func geBuildTargetsFromPrimaryDeviceInfo(trHelper *TrV2ReqHelper) (string, strin
 		}
 	}
 
-	// Defaulting to git_main-al-dev for the cases when branch info is not passed from plugins
-	// right now, plugins don't provide this value so this default value is necessary
-	// TODO (azrahman/navil): update this if default branch changes
+	// Defaulting to git_main-throttled for the cases when branch info is not
+	// passed from plugins. Right now, plugins don't provide this value so this
+	// default value is necessary.
+	// TODO (azrahman/navil): update this if default branch changes.
 	if branch == "" {
-		branch = "git_main-al-dev"
+		if trHelper.envVersion == "staging" {
+			branch = "git_main-al-dev"
+		} else {
+			branch = "git_main-throttled"
+		}
 	}
 
 	if buildID != "" && buildTarget != "" {
