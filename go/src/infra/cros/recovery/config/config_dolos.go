@@ -17,6 +17,7 @@ func dolosRepairPlan() *Plan {
 			"Uartname is known",
 			"Check firmware version is correct.",
 			"Update state",
+			"Dolos does not needs repair",
 			"Dolos does not needs reboot",
 		},
 		Actions: map[string]*Action{
@@ -152,6 +153,13 @@ func dolosRepairPlan() *Plan {
 				ExecName: "dolos_check_firmware_up_to_date",
 				RecoveryActions: []string{
 					"dolos_update_firmware",
+				},
+				AllowFailAfterRecovery: true,
+			},
+			"Dolos does not needs repair": {
+				ExecName: "dolos_does_not_need_repair",
+				RecoveryActions: []string{
+					"dolos_call_self_repair",
 				},
 				AllowFailAfterRecovery: true,
 			},
