@@ -299,7 +299,7 @@ func (cmd *AlStatusUpdateCmd) generateInvocation(ctx context.Context, _ *build.S
 				Value: "skylab",
 			},
 			{
-				Name:  "is_desktop_run",
+				Name:  "is_aluminum_run",
 				Value: "true",
 			},
 			{
