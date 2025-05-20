@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed1f258e_76cba582",
+        "filename": "go/src/infra/cros/cmd/cft/publish/commonutils/storage/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-20T20:35:29Z",
+      "side": 1,
+      "message": "Not entirely, though clientOpts can take over credentialsFile entirely. Leaving credentialsFile in as to not break existing callers, but changing to reflect its interchangeaility.",
+      "parentUuid": "ccb4585b_25371e37",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "29aa38fb274e9011421d06154e55fa5be2fd0eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6c94171_1bafa2e2",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-20T19:40:12Z",
       "side": 1,
       "message": "these Bq functions should be type methods so that they can share a bq client rather than making a new one each call. Also you can then share client opts rather than passing them as arguments.",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "29aa38fb274e9011421d06154e55fa5be2fd0eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eae56a1_fd0850c2",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/pre_process_filter/interfaces/bqinterface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-20T20:35:29Z",
+      "side": 1,
+      "message": "Agree that the bigquery client should be separated from the call itself, and instead predefined elsewhere and passed into the function instead. Marking as out of scope for this CL however as its non-blocking",
+      "parentUuid": "f6c94171_1bafa2e2",
       "range": {
         "startLine": 30,
         "startChar": 1,
