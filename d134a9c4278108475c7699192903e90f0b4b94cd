@@ -69,6 +69,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c375da8_cd7a25fe",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/repair_cbi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-05-20T01:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdcbee5f_556a2e7c",
+      "range": {
+        "startLine": 106,
+        "startChar": 22,
+        "endLine": 106,
+        "endChar": 27
+      },
+      "revId": "d134a9c4278108475c7699192903e90f0b4b94cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7aee79a_874acfcf",
@@ -82,6 +106,24 @@
       "writtenOn": "2025-05-19T16:55:00Z",
       "side": 1,
       "message": "seems the next step is to start use it in CreateLabpackTask?",
+      "revId": "d134a9c4278108475c7699192903e90f0b4b94cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ec7f6b_2e123de4",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-05-20T01:03:20Z",
+      "side": 1,
+      "message": "Creating a new cl after this",
+      "parentUuid": "d7aee79a_874acfcf",
       "revId": "d134a9c4278108475c7699192903e90f0b4b94cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
