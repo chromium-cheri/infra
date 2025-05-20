@@ -23,8 +23,8 @@ import (
 )
 
 var (
-	DefaultBranch = "git_main-al-dev"
-	PDKBranch     = "partner-brya-temp-main-al-dev-fs"
+	DefaultBranch = "git_main-throttled"
+	PDKBranch     = "partner-brya-temp-main-throttled-fs"
 )
 
 // GenerateDynamicProvisionUpdates generates and updates the provision components of the request
