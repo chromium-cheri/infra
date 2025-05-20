@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/services/rpc_services"
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils"
 	m "go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/monitor"
+	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/task"
 )
 
 const (
@@ -86,6 +87,8 @@ func main() {
 		cpuTemperatureOrchestrator = cpu_temperature.NewOrchestrator(cpuTemperature, 30)
 		monitor.Register(cpuTemperatureOrchestrator, time.Minute)
 	}
+	backgroundTasks := task.NewBackgroundTasks(ctx, time.Hour*24)
+	defer backgroundTasks.Stop()
 
 	server := rpc_services.New(
 		false,
@@ -94,6 +97,7 @@ func main() {
 		dutService,
 		cpuTemperatureOrchestrator,
 		swarmingService,
+		backgroundTasks,
 	)
 
 	defer server.Close(ctx)
