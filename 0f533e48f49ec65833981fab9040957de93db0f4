@@ -40,6 +40,30 @@
       ],
       "revId": "0f533e48f49ec65833981fab9040957de93db0f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c3d007_ef507524",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-20T22:18:45Z",
+      "side": 1,
+      "message": "oops yeah forgot to add that in. Done.",
+      "parentUuid": "4bbaf0d2_609fd735",
+      "range": {
+        "startLine": 436,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 3
+      },
+      "revId": "0f533e48f49ec65833981fab9040957de93db0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
