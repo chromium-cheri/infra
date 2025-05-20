@@ -126,11 +126,18 @@ func checkFirmwareUpToDateExec(ctx context.Context, info *execs.ExecInfo) error 
 	return nil
 }
 
-// determineAndSetStateExec calculate the current Dolos state and update UFS.
+// updateDolosFirmwareExec update the firmware to the version in UFS if required.
 func updateDolosFirmwareExec(ctx context.Context, info *execs.ExecInfo) error {
 	dolosInfo := info.GetChromeos().GetDolos()
 	dutRun := info.NewRunner(dolosInfo.GetHostname())
 	return dolos.DolosUpdateFirmware(ctx, dutRun, dolosInfo, info.GetExecTimeout())
+}
+
+// dolosCallRepairExec calculate the current Dolos state and update UFS.
+func dolosCallRepairExec(ctx context.Context, info *execs.ExecInfo) error {
+	dolosInfo := info.GetChromeos().GetDolos()
+	dutRun := info.NewRunner(dolosInfo.GetHostname())
+	return dolos.DolosCallRepair(ctx, dutRun, dolosInfo, info.GetExecTimeout())
 }
 
 func init() {
@@ -142,4 +149,5 @@ func init() {
 	execs.Register("dolos_update_uartname_cache", updateUartNameExec)
 	execs.Register("dolos_update_firmware", updateDolosFirmwareExec)
 	execs.Register("dolos_check_firmware_up_to_date", checkFirmwareUpToDateExec)
+	execs.Register("dolos_call_repair", dolosCallRepairExec)
 }
