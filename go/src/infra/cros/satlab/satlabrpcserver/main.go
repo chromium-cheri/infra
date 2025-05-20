@@ -14,9 +14,6 @@ import (
 	"google.golang.org/grpc/reflection"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/grpc/grpcutil"
-
 	"go.chromium.org/infra/cros/satlab/common/services"
 	"go.chromium.org/infra/cros/satlab/common/services/build_service"
 	"go.chromium.org/infra/cros/satlab/common/site"
@@ -25,7 +22,11 @@ import (
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/services/dut_services"
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/services/rpc_services"
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils"
+	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/job_logs_cleaner"
 	m "go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/monitor"
+	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/task"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/grpcutil"
 )
 
 const (
@@ -86,6 +87,10 @@ func main() {
 		cpuTemperatureOrchestrator = cpu_temperature.NewOrchestrator(cpuTemperature, 30)
 		monitor.Register(cpuTemperatureOrchestrator, time.Minute)
 	}
+	backgroundTasks := task.NewBackgroundTasks(ctx)
+	defer backgroundTasks.Stop()
+	jobLogsCleaner := job_logs_cleaner.New(ctx, backgroundTasks, "/tmp", time.Hour*24)
+	monitor.Register(jobLogsCleaner, time.Hour*24)
 
 	server := rpc_services.New(
 		false,
@@ -94,6 +99,7 @@ func main() {
 		dutService,
 		cpuTemperatureOrchestrator,
 		swarmingService,
+		backgroundTasks,
 	)
 
 	defer server.Close(ctx)
