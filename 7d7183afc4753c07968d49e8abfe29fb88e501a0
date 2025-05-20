@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baf6d2ae_09f85234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-20T21:25:47Z",
+      "side": 1,
+      "message": "if possible to apply only to cros plans and apply to MH later if that is ok?",
+      "revId": "7d7183afc4753c07968d49e8abfe29fb88e501a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e6728c_12e49cd1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-20T21:25:47Z",
+      "side": 1,
+      "message": "note: this used for ATE and cannot use containers. when update we need consider that.",
+      "range": {
+        "startLine": 107,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 12
+      },
+      "revId": "7d7183afc4753c07968d49e8abfe29fb88e501a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92143d48_f656bf27",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-20T21:25:47Z",
+      "side": 1,
+      "message": "note: same.",
+      "revId": "7d7183afc4753c07968d49e8abfe29fb88e501a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
