@@ -34,6 +34,9 @@ plans:
           recoveries:
             - name: dolos_update_firmware
         - name: Update state ('dolos_determine_and_set_dolos_state')
+        - name: Dolos does not needs repair (Allow to fail) ('dolos_does_not_need_repair')
+          recoveries:
+            - name: dolos_call_self_repair
         - name: Dolos does not needs reboot ('dolos_does_not_need_reboot')
           recoveries:
             - name: Reboot dolos ('sample_pass')
