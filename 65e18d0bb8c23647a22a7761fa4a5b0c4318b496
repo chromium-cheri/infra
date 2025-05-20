@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e26ec97_6a60a8ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2025-05-20T14:52:30Z",
+      "side": 1,
+      "message": "A few comments, but we need to keep staging traffic temporarily using git_main-al-dev since we have not gotten http://b/406307693 resolved.\n\nThis was on my TODO list for this morning as well if you\u0027d rather I do it.",
+      "revId": "65e18d0bb8c23647a22a7761fa4a5b0c4318b496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ee5c3e_6955e5e5",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2025-05-20T14:52:30Z",
+      "side": 1,
+      "message": "Also define DefaultStagingBranch \u003d \u0027git_main-al-dev\u0027\n\nWe\u0027re keeping staging on git_main-al-dev while I try to get the git_main-throttled staging builds up http://b/406307693.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "65e18d0bb8c23647a22a7761fa4a5b0c4318b496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff9117f_ed75e586",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2025-05-20T14:52:30Z",
+      "side": 1,
+      "message": "Return DefaultStagingBranch if it is a staging run.",
+      "range": {
+        "startLine": 353,
+        "startChar": 1,
+        "endLine": 353,
+        "endChar": 2
+      },
+      "revId": "65e18d0bb8c23647a22a7761fa4a5b0c4318b496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
