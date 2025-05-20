@@ -1,0 +1,25 @@
+{
+        "metadata": {
+                "@type": "chromiumos.test.api.FirmwareProvisionInstallMetadata",
+                "firmware_config": {
+                        "mainRoPayload": {
+                                "firmwareImagePath": {
+                                        "hostType": "GS",
+                                        "path": "gs://chromeos-image-archive/firmware-rex-15709.B-branch/R122-15709.244.0-1-8714604237158680465/rex/firmware_from_source.tar.bz2"
+                                }
+                        },
+                        "ecRoPayload": {
+                                "firmwareImagePath": {
+                                        "hostType": "GS",
+                                        "path": "gs://firmware-image-archive/firmware-ec-R137-16267.2.B/16267.2.20/rex/firmware_from_source.tar.bz2"
+                                }
+                        },
+                        "ecRwPayload": {
+                                "firmwareImagePath": {
+                                        "hostType": "GS",
+                                        "path": "gs://firmware-image-archive/firmware-ec-R137-16267.2.B/16267.2.20/rex/firmware_from_source.tar.bz2"
+                                }
+                        }
+                }
+        }
+}
