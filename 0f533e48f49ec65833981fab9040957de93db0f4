@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bbaf0d2_609fd735",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-05-20T22:13:54Z",
+      "side": 1,
+      "message": "Can we also add a upper limit of 10? if it is more than 10, failing is okay.",
+      "range": {
+        "startLine": 436,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "96946c8c_d0dc294c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+              "range": {
+                "startLine": 440,
+                "startChar": 0,
+                "endLine": 440,
+                "endChar": 0
+              },
+              "replacement": "\t\tif retryCount \u003e 10 {\n\t\t\treturn nil, fmt.Errorf(\"retry count cannot be more than 10, found %d\", retryCount)\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0f533e48f49ec65833981fab9040957de93db0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
