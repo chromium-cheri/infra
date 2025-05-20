@@ -24,9 +24,6 @@ import (
 	"github.com/hashicorp/go-version"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
-	"go.chromium.org/luci/common/logging"
-	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
-
 	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/infra/cros/dutstate"
 	"go.chromium.org/infra/cros/satlab/common/asset"
@@ -51,6 +48,9 @@ import (
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/services/dut_services"
 	u "go.chromium.org/infra/cros/satlab/satlabrpcserver/utils"
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/constants"
+	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/task"
+	"go.chromium.org/luci/common/logging"
+	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 // SatlabRpcServiceServer is the gRPC service that provides every function.
@@ -75,6 +75,9 @@ type SatlabRpcServiceServer struct {
 	// As grpc-Web doesn't support bidi streaming, we need
 	// a seesion to let user to input the key of rma
 	ccdSession map[string]models.CCDSession
+	// backgroundTasks is a service that we want to execute some tasks in
+	// the background.
+	backgroundTasks *task.BackgroundTasks
 }
 
 func New(
@@ -84,6 +87,7 @@ func New(
 	dutService dut_services.IDUTServices,
 	cpuTemperatureOrchestrator *cpu_temperature.CPUTemperatureOrchestrator,
 	swarmingService services.ISwarmingService,
+	backgroundTasks *task.BackgroundTasks,
 ) *SatlabRpcServiceServer {
 	return &SatlabRpcServiceServer{
 		dev:                        dev,
@@ -94,6 +98,7 @@ func New(
 		commandExecutor:            &executor.ExecCommander{},
 		swarmingService:            swarmingService,
 		ccdSession:                 map[string]models.CCDSession{},
+		backgroundTasks:            backgroundTasks,
 	}
 }
 
