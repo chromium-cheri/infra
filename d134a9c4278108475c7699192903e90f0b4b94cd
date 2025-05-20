@@ -126,6 +126,24 @@
       "parentUuid": "d7aee79a_874acfcf",
       "revId": "d134a9c4278108475c7699192903e90f0b4b94cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0526b49c_8fe834af",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-05-20T01:07:28Z",
+      "side": 1,
+      "message": "It was done by Chan in her CL already",
+      "parentUuid": "e6ec7f6b_2e123de4",
+      "revId": "d134a9c4278108475c7699192903e90f0b4b94cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
