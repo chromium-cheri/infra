@@ -38022,7 +38022,31 @@ plans:
         - name: Set AMT state to WORKING ('amt_manager_set_state')
     - name: pasit (Allow to fail)
       criticalactions:
-        - name: sample_pass
+        - name: Container is running ('pasit_container_address_in_scope')
+          recoveries:
+            - name: Connect to existing container ('pasit_connect_to_existing_container') (time:'2m0s')
+            - name: Start container ('pasit_start_passport') (time:'2m0s')
+              conditions:
+                - name: Run only on Satlab ('dut_regex_name_match')
+                - name: CrosToolRunner is up ('ctr_is_up')
+        - name: Reset switches ('pasit_reset_switches') (time:'2m0s')
+          dependencies:
+            - name: Container is running ('pasit_container_address_in_scope')
+              recoveries:
+                - name: Connect to existing container ('pasit_connect_to_existing_container') (time:'2m0s')
+                - name: Start container ('pasit_start_passport') (time:'2m0s')
+                  conditions:
+                    - name: Run only on Satlab ('dut_regex_name_match')
+                    - name: CrosToolRunner is up ('ctr_is_up')
+        - name: Audit switches ('pasit_audit_switches') (time:'2m0s')
+          dependencies:
+            - name: Container is running ('pasit_container_address_in_scope')
+              recoveries:
+                - name: Connect to existing container ('pasit_connect_to_existing_container') (time:'2m0s')
+                - name: Start container ('pasit_start_passport') (time:'2m0s')
+                  conditions:
+                    - name: Run only on Satlab ('dut_regex_name_match')
+                    - name: CrosToolRunner is up ('ctr_is_up')
     - name: close (Allow to fail)
       criticalactions:
         - name: Update AMT state (Allow to fail) ('amt_manager_set_state')

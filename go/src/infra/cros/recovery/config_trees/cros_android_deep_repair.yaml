@@ -13062,8 +13062,91 @@ plans:
             - state:WORKING
     - name: pasit (Allow to fail)
       criticalactions:
-        - name: sample_pass
-          exec_name: sample_pass
+        - name: Container is running
+          exec_name: pasit_container_address_in_scope
+          docs:
+            - Verifies that the container's address is in the context scope.
+          recoveries:
+            - name: Connect to existing container (time:'2m0s')
+              exec_name: pasit_connect_to_existing_container
+              docs:
+                - Connects to an existing container and opens a client to it.
+            - name: Start container (time:'2m0s')
+              exec_name: pasit_start_passport
+              docs:
+                - Starts a PassPort container and opens a client to it.
+              conditions:
+                - name: Run only on Satlab
+                  exec_name: dut_regex_name_match
+                  exec_args:
+                    - regex:^satlab
+                  docs:
+                    - Verify that DUT name is belong Satlab.
+                - name: CrosToolRunner is up
+                  exec_name: ctr_is_up
+                  docs:
+                    - 'Verify that cros-tool-runner service is up and running, '
+                    - the tool expected to start as part of system preparation.
+        - name: Reset switches (time:'2m0s')
+          exec_name: pasit_reset_switches
+          docs:
+            - Resets all switches connected to the host.
+          dependencies:
+            - name: Container is running
+              exec_name: pasit_container_address_in_scope
+              docs:
+                - Verifies that the container's address is in the context scope.
+              recoveries:
+                - name: Connect to existing container (time:'2m0s')
+                  exec_name: pasit_connect_to_existing_container
+                  docs:
+                    - Connects to an existing container and opens a client to it.
+                - name: Start container (time:'2m0s')
+                  exec_name: pasit_start_passport
+                  docs:
+                    - Starts a PassPort container and opens a client to it.
+                  conditions:
+                    - name: Run only on Satlab
+                      exec_name: dut_regex_name_match
+                      exec_args:
+                        - regex:^satlab
+                      docs:
+                        - Verify that DUT name is belong Satlab.
+                    - name: CrosToolRunner is up
+                      exec_name: ctr_is_up
+                      docs:
+                        - 'Verify that cros-tool-runner service is up and running, '
+                        - the tool expected to start as part of system preparation.
+        - name: Audit switches (time:'2m0s')
+          exec_name: pasit_audit_switches
+          docs:
+            - Verifies that the switches reported by passport match those reported by PassPort.
+          dependencies:
+            - name: Container is running
+              exec_name: pasit_container_address_in_scope
+              docs:
+                - Verifies that the container's address is in the context scope.
+              recoveries:
+                - name: Connect to existing container (time:'2m0s')
+                  exec_name: pasit_connect_to_existing_container
+                  docs:
+                    - Connects to an existing container and opens a client to it.
+                - name: Start container (time:'2m0s')
+                  exec_name: pasit_start_passport
+                  docs:
+                    - Starts a PassPort container and opens a client to it.
+                  conditions:
+                    - name: Run only on Satlab
+                      exec_name: dut_regex_name_match
+                      exec_args:
+                        - regex:^satlab
+                      docs:
+                        - Verify that DUT name is belong Satlab.
+                    - name: CrosToolRunner is up
+                      exec_name: ctr_is_up
+                      docs:
+                        - 'Verify that cros-tool-runner service is up and running, '
+                        - the tool expected to start as part of system preparation.
     - name: close (Allow to fail)
       criticalactions:
         - name: Update AMT state (Allow to fail)
