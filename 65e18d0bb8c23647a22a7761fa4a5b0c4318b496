@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc49b71_ae7ba509",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-05-20T14:58:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e7ee5c3e_6955e5e5",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "65e18d0bb8c23647a22a7761fa4a5b0c4318b496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ff9117f_ed75e586",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-20T14:52:30Z",
       "side": 1,
       "message": "Return DefaultStagingBranch if it is a staging run.",
+      "range": {
+        "startLine": 353,
+        "startChar": 1,
+        "endLine": 353,
+        "endChar": 2
+      },
+      "revId": "65e18d0bb8c23647a22a7761fa4a5b0c4318b496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "697d550d_c058702e",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2025-05-20T14:58:58Z",
+      "side": 1,
+      "message": "this is the only place where DefaultBranch is used, so i\u0027ve reverted it back to al-dev \u0026 added the TODO",
+      "parentUuid": "4ff9117f_ed75e586",
       "range": {
         "startLine": 353,
         "startChar": 1,
