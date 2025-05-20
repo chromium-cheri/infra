@@ -110,6 +110,30 @@
       },
       "revId": "65e18d0bb8c23647a22a7761fa4a5b0c4318b496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7435e972_491ba8de",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2025-05-20T23:26:38Z",
+      "side": 1,
+      "message": "@azrahman@google.com to confirm. Is this code path exercised by Kron runs which should use results from git_main-throttled at all?",
+      "parentUuid": "697d550d_c058702e",
+      "range": {
+        "startLine": 353,
+        "startChar": 1,
+        "endLine": 353,
+        "endChar": 2
+      },
+      "revId": "65e18d0bb8c23647a22a7761fa4a5b0c4318b496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
