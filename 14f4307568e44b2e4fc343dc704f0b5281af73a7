@@ -1,0 +1,190 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a1cb7b2_b5be89b0",
+        "filename": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-20T21:12:38Z",
+      "side": 1,
+      "message": "q: is it expected to be internal or public for parsers and calls?",
+      "revId": "14f4307568e44b2e4fc343dc704f0b5281af73a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eface0a_46c26bce",
+        "filename": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-20T21:12:38Z",
+      "side": 1,
+      "message": "if everyone need to use NewFlatTable then probably FlatTable need to be private. fields still can stay public if required.",
+      "revId": "14f4307568e44b2e4fc343dc704f0b5281af73a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea58ac87_211642d4",
+        "filename": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-20T21:12:38Z",
+      "side": 1,
+      "message": "do we want to have something like NewSimpleTable(), same a for flatTable?",
+      "fixSuggestions": [
+        {
+          "fixId": "364aa2d6_750ccef5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "\n// NewSimpleRow creates a new simple row.\nfunc NewSimpleRow() SimpleRow {\n\treturn make(map[string]any)\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "14f4307568e44b2e4fc343dc704f0b5281af73a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f35bae_f026a509",
+        "filename": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-20T21:12:38Z",
+      "side": 1,
+      "message": "should we have in each function?",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ca1e63cc_a1902e70",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "\tif t \u003d\u003d nil {\n\t\treturn fmt.Errorf(\"table is nil\")\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "\tif t \u003d\u003d nil {\n\t\treturn nil, fmt.Errorf(\"table is nil\")\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\tif t \u003d\u003d nil {\n\t\treturn nil, fmt.Errorf(\"table is nil\")\n\t}\n"
+            },
+            {
+              "path": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "\tif t \u003d\u003d nil {\n\t\treturn\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "14f4307568e44b2e4fc343dc704f0b5281af73a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61930ef5_263e0e7d",
+        "filename": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-20T21:12:38Z",
+      "side": 1,
+      "message": "i think this logic failed if try to remove last element. maybe use \n```\nslices.DeleteFunc(t.Columns, func(v string) bool { \n  if v \u003d\u003d columnName{\n     found \u003d true\n  }\nreturn found || false\n}) \n```",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 74
+      },
+      "revId": "14f4307568e44b2e4fc343dc704f0b5281af73a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef5c6e21_046500d1",
+        "filename": "go/src/infra/fleet_automation_governor/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-20T21:12:38Z",
+      "side": 1,
+      "message": "is it test data?\nif that is test data: probably rename to get-task or TODO with details.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "14f4307568e44b2e4fc343dc704f0b5281af73a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
