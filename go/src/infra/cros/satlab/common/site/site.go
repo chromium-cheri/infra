@@ -35,6 +35,8 @@ const DevUFSService = "staging.ufs.api.cr.dev"
 // ProdUFSService is the prod UFS service
 const ProdUFSService = "ufs.api.cr.dev"
 
+const ProdRDBService = "results.api.cr.dev"
+
 // Satlab is just the string "satlab". The literal string "satlab" is used in many
 // places to create resource names.
 const Satlab = "satlab"
@@ -184,6 +186,7 @@ const (
 	CTPSwarmingPoolEnv        = "CTP_SWARMING_POOL"
 	CPConAccountIDEnv         = "CPCON_ACCOUNT_ID"
 	CPConLinkTemplate         = "https://chromeos.google.com/partner/console/a/%s/pvsAvlDetails?runId=%s&issueId=%s"
+	GCSBucketLinkTemplate     = "https://storage.cloud.google.com/%s/%s"
 )
 
 // CommonFlags controls some commonly-used CLI flags.

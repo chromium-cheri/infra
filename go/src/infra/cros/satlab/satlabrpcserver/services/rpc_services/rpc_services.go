@@ -12,6 +12,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"path"
 	"regexp"
 	"sort"
 	"strconv"
@@ -22,11 +23,10 @@ import (
 	"github.com/golang/protobuf/ptypes/timestamp"
 	"github.com/google/uuid"
 	"github.com/hashicorp/go-version"
+	"google.golang.org/grpc"
+	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
-	"go.chromium.org/luci/common/logging"
-	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
-
 	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/infra/cros/dutstate"
 	"go.chromium.org/infra/cros/satlab/common/asset"
@@ -51,6 +51,10 @@ import (
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/services/dut_services"
 	u "go.chromium.org/infra/cros/satlab/satlabrpcserver/utils"
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/constants"
+	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/task"
+	"go.chromium.org/luci/common/logging"
+	resultdbpb "go.chromium.org/luci/resultdb/proto/v1"
+	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 // SatlabRpcServiceServer is the gRPC service that provides every function.
@@ -75,6 +79,9 @@ type SatlabRpcServiceServer struct {
 	// As grpc-Web doesn't support bidi streaming, we need
 	// a seesion to let user to input the key of rma
 	ccdSession map[string]models.CCDSession
+	// backgroundTasks is a service that we want to execute some tasks in
+	// the background.
+	backgroundTasks *task.BackgroundTasks
 }
 
 func New(
@@ -84,6 +91,7 @@ func New(
 	dutService dut_services.IDUTServices,
 	cpuTemperatureOrchestrator *cpu_temperature.CPUTemperatureOrchestrator,
 	swarmingService services.ISwarmingService,
+	backgroundTasks *task.BackgroundTasks,
 ) *SatlabRpcServiceServer {
 	return &SatlabRpcServiceServer{
 		dev:                        dev,
@@ -94,6 +102,7 @@ func New(
 		commandExecutor:            &executor.ExecCommander{},
 		swarmingService:            swarmingService,
 		ccdSession:                 map[string]models.CCDSession{},
+		backgroundTasks:            backgroundTasks,
 	}
 }
 
@@ -1879,5 +1888,147 @@ func (s *SatlabRpcServiceServer) IsUpdateAvailable(ctx context.Context, in *pb.I
 
 	return &pb.IsUpdateAvailableResponse{
 		IsUpdateAvailable: ava,
+	}, nil
+}
+
+type rdbInterface interface {
+	QueryTestVariants(ctx context.Context, in *resultdbpb.QueryTestVariantsRequest, opts ...grpc.CallOption) (*resultdbpb.QueryTestVariantsResponse, error)
+}
+
+func createDownloadTask(ctx context.Context, c rdbInterface, id string, executor executor.IExecCommander) (task.Task, error) {
+	resp, err := c.QueryTestVariants(ctx, &resultdbpb.QueryTestVariantsRequest{
+		Invocations: []string{
+			fmt.Sprintf("invocations/build-%s", id),
+		},
+		PageSize:  1000,
+		PageToken: "",
+		ReadMask: &fieldmaskpb.FieldMask{
+			Paths: []string{"results"},
+		},
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	var logs []task.DownloadJobUrl
+	for _, val := range resp.GetTestVariants() {
+		for _, r := range val.Results {
+
+			fields := r.Result.Properties.GetFields()
+			name := fields["testCaseInfo"].GetStructValue().GetFields()["testCaseResult"].GetStructValue().GetFields()["testCaseId"].GetStructValue().GetFields()["value"].GetStringValue()
+
+			url := ""
+			for _, t := range r.Result.Tags {
+				if t.Key == "logs_url" {
+					url = t.Value
+				}
+			}
+			logs = append(logs, task.DownloadJobUrl{Name: name, Url: url})
+
+		}
+	}
+
+	if len(logs) == 0 {
+		return nil, errors.New("no logs found")
+	}
+
+	t := task.DownloadJobLogsTask{
+		Id: id,
+		Payload: task.Payload{
+			Path: path.Join(task.Output, fmt.Sprintf("%s%s", task.FilePrefix, id)),
+			Urls: logs,
+		},
+		Executor: executor,
+	}
+
+	t.SetPriority(2)
+	t.SetTimeout(time.Hour)
+
+	return &t, nil
+
+}
+
+func (s *SatlabRpcServiceServer) DownloadJobLog(ctx context.Context, req *pb.DownloadJobLogRequest) (*pb.DownloadJobLogResponse, error) {
+	rdbClient, err := services.NewResultDBClient(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	if _, ok := s.backgroundTasks.Status(req.Id); ok {
+		// The task has been triggered, we just need to return the task ID
+		return &pb.DownloadJobLogResponse{TaskId: req.Id}, nil
+	}
+
+	t, err := createDownloadTask(ctx, rdbClient, req.Id, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+
+	s.backgroundTasks.Add(t)
+
+	return &pb.DownloadJobLogResponse{TaskId: t.ID()}, nil
+}
+
+func (s *SatlabRpcServiceServer) CheckDownloadJobLogStatus(_ context.Context, req *pb.CheckDownloadJobLogStatusRequest) (*pb.CheckDownloadJobLogStatusResponse, error) {
+	status, ok := s.backgroundTasks.Status(req.TaskId)
+	if !ok {
+		return nil, errors.New("task not found")
+	}
+
+	if status.Status == task.Failed {
+		return &pb.CheckDownloadJobLogStatusResponse{
+			Result: &pb.CheckDownloadJobLogStatusResponse_Failure_{Failure: &pb.CheckDownloadJobLogStatusResponse_Failure{ErrorMessage: status.Error.Error()}},
+		}, nil
+	}
+
+	r := toDownloadJobStatus(status.Status)
+
+	return &pb.CheckDownloadJobLogStatusResponse{Result: &pb.CheckDownloadJobLogStatusResponse_Status{Status: r}}, nil
+}
+
+func toDownloadJobStatus(status task.TaskStatus) pb.DownloadJobLogStatus {
+	r := pb.DownloadJobLogStatus_PENDING
+	switch status {
+	case task.Downloading:
+		r = pb.DownloadJobLogStatus_DOWNLOADING
+	case task.Zipping:
+		r = pb.DownloadJobLogStatus_ZIPPING
+	case task.Uploading:
+		r = pb.DownloadJobLogStatus_UPLOADING
+	case task.Completed:
+		r = pb.DownloadJobLogStatus_COMPLETED
+	}
+
+	return r
+}
+
+func (s *SatlabRpcServiceServer) JobLogLink(_ context.Context, req *pb.JobLogLinkRequest) (*pb.JobLogLinkResponse, error) {
+	status, ok := s.backgroundTasks.Status(req.TaskId)
+	if !ok {
+		return nil, errors.New("task not found")
+	}
+	if status.Status != task.Completed {
+		return nil, errors.New("task not completed")
+	}
+	if status.Error != nil {
+		return nil, status.Error
+	}
+
+	return &pb.JobLogLinkResponse{Link: status.Url}, nil
+}
+
+func (s *SatlabRpcServiceServer) ListJobLogTasks(context.Context, *pb.ListJobLogTasksRequest) (*pb.ListJobLogTasksResponse, error) {
+	status := s.backgroundTasks.StatusList()
+	var tasks []*pb.ListJobLogTasksResponse_Task
+	for _, t := range status {
+		ds := toDownloadJobStatus(t.Status)
+		tasks = append(tasks, &pb.ListJobLogTasksResponse_Task{
+			Id:     t.ID,
+			Status: ds,
+		})
+	}
+
+	return &pb.ListJobLogTasksResponse{
+		Tasks: tasks,
 	}, nil
 }
