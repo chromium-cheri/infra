@@ -396,6 +396,15 @@ plans:
               exec_name: dolos_update_firmware
         - name: Update state
           exec_name: dolos_determine_and_set_dolos_state
+        - name: Dolos does not needs repair (Allow to fail)
+          exec_name: dolos_does_not_need_repair
+          recoveries:
+            - name: Dolos call repair (Allow to fail)
+              exec_name: dolos_call_repair
+              docs:
+                - Call the <doloscmd repair> utility which preforms a sequence of dolos
+                - console commands to attempt to recover the device depending on the problems
+                - the console is reporting.
         - name: Dolos does not needs reboot
           exec_name: dolos_does_not_need_reboot
           recoveries:
