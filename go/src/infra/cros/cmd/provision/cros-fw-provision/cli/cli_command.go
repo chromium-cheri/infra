@@ -7,12 +7,15 @@ package cli
 
 import (
 	"context"
+	goerrors "errors"
 	"flag"
 	"fmt"
 	"log"
 	"strings"
 
+	"github.com/google/go-replayers/grpcreplay"
 	"github.com/pkg/errors"
+	"google.golang.org/grpc"
 
 	"go.chromium.org/chromiumos/config/go/longrunning"
 	"go.chromium.org/chromiumos/config/go/test/api"
@@ -29,11 +32,12 @@ const (
 
 // CLI command executed the provisioning as a CLI
 type CLICommand struct {
-	logFileName string
-	log         *log.Logger
-	startupFile string
-	installFile string
-	flagSet     *flag.FlagSet
+	logFileName    string
+	log            *log.Logger
+	startupFile    string
+	installFile    string
+	gRPCRecordPath string
+	flagSet        *flag.FlagSet
 }
 
 func NewCLICommand() *CLICommand {
@@ -44,6 +48,7 @@ func NewCLICommand() *CLICommand {
 	cc.flagSet.StringVar(&cc.logFileName, "log-path", defaultLogDirectory, fmt.Sprintf("Path to record execution logs. Default value is %s", defaultLogDirectory))
 	cc.flagSet.StringVar(&cc.startupFile, "startup", "", "Specify the StartUp ProvisionStartupRequest jsonproto input file.")
 	cc.flagSet.StringVar(&cc.installFile, "install", "", "Specify the Install InstallRequest jsonproto input file.")
+	cc.flagSet.StringVar(&cc.gRPCRecordPath, "grpc-record", "", "Make a recording of all grpc calls to the specified path. (Testing only)")
 	return cc
 }
 
@@ -91,10 +96,26 @@ func (cc *CLICommand) validate() error {
 }
 
 // Run starts the firmware provision and does a single provision.
-func (cc *CLICommand) Run() error {
+func (cc *CLICommand) Run() (retErr error) {
 	cc.log.Printf("Running CLI Mode (V2) - Firmware Provision:")
 
-	ps, closer, err := NewFWProvisionServer(0, cc.log)
+	var dialOpts []grpc.DialOption
+	if cc.gRPCRecordPath != "" {
+		cc.log.Printf("Writing gRPC record to %q", cc.gRPCRecordPath)
+		rec, err := grpcreplay.NewRecorder(cc.gRPCRecordPath, nil)
+		if err != nil {
+			cc.log.Println("Failed to start recording: ", err)
+			return err
+		}
+		dialOpts = rec.DialOptions()
+		defer func() {
+			if err := rec.Close(); err != nil {
+				cc.log.Println("Failed to close recording: ", err)
+				retErr = goerrors.Join(retErr, err)
+			}
+		}()
+	}
+	ps, closer, err := NewFWProvisionServer(0, cc.log, dialOpts...)
 	defer closer()
 	if err != nil {
 		cc.log.Println("Failed to create provision server: ", err)

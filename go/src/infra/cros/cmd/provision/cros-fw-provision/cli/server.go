@@ -48,18 +48,20 @@ type FWProvisionServer struct {
 
 	cacheServer url.URL
 
-	board     string
-	model     string
-	isAndroid bool
+	board        string
+	model        string
+	isAndroid    bool
+	grpcDialOpts []grpc.DialOption
 }
 
 // NewFWProvisionServer returns a new FWProvisionServer, a closer function, and an error.
-func NewFWProvisionServer(listenPort int, log *log.Logger) (*FWProvisionServer, func(), error) {
+func NewFWProvisionServer(listenPort int, log *log.Logger, dialOpts ...grpc.DialOption) (*FWProvisionServer, func(), error) {
 	manager := lro.New()
 	return &FWProvisionServer{
-		listenPort: listenPort,
-		log:        log,
-		manager:    manager,
+		listenPort:   listenPort,
+		log:          log,
+		manager:      manager,
+		grpcDialOpts: dialOpts,
 	}, manager.Close, nil
 }
 
@@ -98,7 +100,7 @@ func (ps *FWProvisionServer) StartUp(ctx context.Context, req *api.ProvisionStar
 		response.Status = api.ProvisionStartupResponse_STATUS_INVALID_REQUEST
 		return &response, errors.Wrap(err, "failed to parse IpEndpoint of Dut Server")
 	}
-	dutServer, err := connectToDutServer(dutServAddr)
+	dutServer, err := connectToDutServer(dutServAddr, ps.grpcDialOpts...)
 	if err != nil {
 		response.Status = api.ProvisionStartupResponse_STATUS_STARTUP_FAILED
 		return &response, errors.Wrap(err, "connect to dut server")
@@ -142,7 +144,7 @@ func (ps *FWProvisionServer) StartUp(ctx context.Context, req *api.ProvisionStar
 			response.Status = api.ProvisionStartupResponse_STATUS_INVALID_REQUEST
 			return &response, errors.Wrap(err, "failed to parse IpEndpoint of Servo Nexus")
 		}
-		servoClient, err := connectToCrosServod(servoServerAddr)
+		servoClient, err := connectToCrosServod(servoServerAddr, ps.grpcDialOpts...)
 		if err != nil {
 			response.Status = api.ProvisionStartupResponse_STATUS_STARTUP_FAILED
 			return &response, errors.Wrap(err, "connect to Servo Nexus")

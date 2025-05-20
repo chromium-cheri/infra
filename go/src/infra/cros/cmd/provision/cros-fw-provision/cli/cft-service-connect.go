@@ -12,16 +12,18 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 )
 
-func connectToDutServer(dutServAddr string) (api.DutServiceClient, error) {
-	dutConn, err := grpc.Dial(dutServAddr, grpc.WithInsecure())
+func connectToDutServer(dutServAddr string, dialOpts ...grpc.DialOption) (api.DutServiceClient, error) {
+	dialOpts = append(dialOpts, grpc.WithInsecure())
+	dutConn, err := grpc.Dial(dutServAddr, dialOpts...)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to connect to Dut Server")
 	}
 	return api.NewDutServiceClient(dutConn), nil
 }
 
-func connectToCrosServod(crosServodAddr string) (api.ServodServiceClient, error) {
-	servodConn, err := grpc.Dial(crosServodAddr, grpc.WithInsecure())
+func connectToCrosServod(crosServodAddr string, dialOpts ...grpc.DialOption) (api.ServodServiceClient, error) {
+	dialOpts = append(dialOpts, grpc.WithInsecure())
+	servodConn, err := grpc.Dial(crosServodAddr, dialOpts...)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to connect to cros-servod")
 	}
