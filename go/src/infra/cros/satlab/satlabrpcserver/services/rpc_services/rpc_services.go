@@ -22,11 +22,10 @@ import (
 	"github.com/golang/protobuf/ptypes/timestamp"
 	"github.com/google/uuid"
 	"github.com/hashicorp/go-version"
+	"google.golang.org/grpc"
+	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
-	"go.chromium.org/luci/common/logging"
-	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
-
 	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/infra/cros/dutstate"
 	"go.chromium.org/infra/cros/satlab/common/asset"
@@ -51,6 +50,10 @@ import (
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/services/dut_services"
 	u "go.chromium.org/infra/cros/satlab/satlabrpcserver/utils"
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/constants"
+	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/task"
+	"go.chromium.org/luci/common/logging"
+	resultdbpb "go.chromium.org/luci/resultdb/proto/v1"
+	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 // SatlabRpcServiceServer is the gRPC service that provides every function.
@@ -75,6 +78,9 @@ type SatlabRpcServiceServer struct {
 	// As grpc-Web doesn't support bidi streaming, we need
 	// a seesion to let user to input the key of rma
 	ccdSession map[string]models.CCDSession
+	// backgroundTasks is a service that we want to execute some tasks in
+	// the background.
+	backgroundTasks *task.BackgroundTasks
 }
 
 func New(
@@ -84,6 +90,7 @@ func New(
 	dutService dut_services.IDUTServices,
 	cpuTemperatureOrchestrator *cpu_temperature.CPUTemperatureOrchestrator,
 	swarmingService services.ISwarmingService,
+	backgroundTasks *task.BackgroundTasks,
 ) *SatlabRpcServiceServer {
 	return &SatlabRpcServiceServer{
 		dev:                        dev,
@@ -94,6 +101,7 @@ func New(
 		commandExecutor:            &executor.ExecCommander{},
 		swarmingService:            swarmingService,
 		ccdSession:                 map[string]models.CCDSession{},
+		backgroundTasks:            backgroundTasks,
 	}
 }
 
@@ -1880,4 +1888,129 @@ func (s *SatlabRpcServiceServer) IsUpdateAvailable(ctx context.Context, in *pb.I
 	return &pb.IsUpdateAvailableResponse{
 		IsUpdateAvailable: ava,
 	}, nil
+}
+
+type rdbInterface interface {
+	QueryTestVariants(ctx context.Context, in *resultdbpb.QueryTestVariantsRequest, opts ...grpc.CallOption) (*resultdbpb.QueryTestVariantsResponse, error)
+}
+
+func createDownloadTask(ctx context.Context, c rdbInterface, id string, executor executor.IExecCommander) (task.Task, error) {
+	resp, err := c.QueryTestVariants(ctx, &resultdbpb.QueryTestVariantsRequest{
+		Invocations: []string{
+			fmt.Sprintf("invocations/build-%s", id),
+		},
+		PageSize:  1000,
+		PageToken: "",
+		ReadMask: &fieldmaskpb.FieldMask{
+			Paths: []string{"results"},
+		},
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	var logs []task.DownloadJobUrl
+	for _, val := range resp.GetTestVariants() {
+		for _, r := range val.Results {
+
+			fields := r.Result.Properties.GetFields()
+			name := fields["testCaseInfo"].GetStructValue().GetFields()["testCaseResult"].GetStructValue().GetFields()["testCaseId"].GetStructValue().GetFields()["value"].GetStringValue()
+
+			url := ""
+			for _, t := range r.Result.Tags {
+				if t.Key == "logs_url" {
+					url = t.Value
+				}
+			}
+			logs = append(logs, task.DownloadJobUrl{Name: name, Url: url})
+
+		}
+	}
+
+	if len(logs) == 0 {
+		return nil, errors.New("no logs found.")
+	}
+
+	taskId := toTaskId(id)
+	t := task.DownloadJobLogsTask{
+		Id: taskId,
+		Payload: task.Payload{
+			Path: fmt.Sprintf("/tmp/logs-%s", taskId),
+			Urls: logs,
+		},
+		Executor: executor,
+	}
+
+	t.SetPriority(2)
+	t.SetTimeout(time.Hour)
+
+	return &t, nil
+
+}
+
+func toTaskId(id string) string {
+	if strings.HasPrefix(id, "task-") {
+		return id
+	}
+	return fmt.Sprintf("task-%s", id)
+}
+
+func (s *SatlabRpcServiceServer) DownloadJob(ctx context.Context, req *pb.DownloadJobRequest) (*pb.DownloadJobResponse, error) {
+	rdbClient, err := services.NewResultDBClient(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	t, err := createDownloadTask(ctx, rdbClient, req.Id, s.commandExecutor)
+	if err != nil {
+		return nil, err
+	}
+
+	s.backgroundTasks.Add(t)
+
+	return &pb.DownloadJobResponse{TaskId: t.ID()}, nil
+}
+
+func (s *SatlabRpcServiceServer) CheckTaskStatus(_ context.Context, req *pb.CheckTaskStatusRequest) (*pb.CheckTaskStatusResponse, error) {
+	status, ok := s.backgroundTasks.Status(toTaskId(req.TaskId))
+	if !ok {
+		return nil, errors.New("task not found")
+	}
+
+	if status.Status == task.Failed {
+		return &pb.CheckTaskStatusResponse{
+			Result: &pb.CheckTaskStatusResponse_Failure_{Failure: &pb.CheckTaskStatusResponse_Failure{ErrorMessage: status.Error.Error()}},
+		}, nil
+	}
+
+	r := &pb.CheckTaskStatusResponse_Status_{
+		Status: pb.CheckTaskStatusResponse_PENDING,
+	}
+	switch status.Status {
+	case task.Downloading:
+		r = &pb.CheckTaskStatusResponse_Status_{Status: pb.CheckTaskStatusResponse_DOWNLOADING}
+	case task.Zipping:
+		r = &pb.CheckTaskStatusResponse_Status_{Status: pb.CheckTaskStatusResponse_ZIPPING}
+	case task.Uploading:
+		r = &pb.CheckTaskStatusResponse_Status_{Status: pb.CheckTaskStatusResponse_UPLOADING}
+	case task.Completed:
+		r = &pb.CheckTaskStatusResponse_Status_{Status: pb.CheckTaskStatusResponse_COMPLETED}
+	}
+
+	return &pb.CheckTaskStatusResponse{Result: r}, nil
+}
+
+func (s *SatlabRpcServiceServer) JobLogLink(_ context.Context, req *pb.JobLogLinkRequest) (*pb.JobLogLinkResponse, error) {
+	status, ok := s.backgroundTasks.Status(toTaskId(req.TaskId))
+	if !ok {
+		return nil, errors.New("task not found")
+	}
+	if status.Status != task.Completed {
+		return nil, errors.New("task not completed")
+	}
+	if status.Error != nil {
+		return nil, status.Error
+	}
+
+	return &pb.JobLogLinkResponse{Link: status.Url}, nil
 }
