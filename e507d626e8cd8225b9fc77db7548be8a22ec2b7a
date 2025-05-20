@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b6188e_4214f320",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-20T20:17:19Z",
+      "side": 1,
+      "message": "I at the moment repair and reboot have the same criteria for happening  ( state !\u003d DOLOS_OK ) in the future that might change why the two different exec names point to the same function.  I think it also helps with readability in the config",
+      "revId": "e507d626e8cd8225b9fc77db7548be8a22ec2b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
