@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd22187d_c7e26a99",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1520718
+      },
+      "writtenOn": "2025-05-20T09:02:43Z",
+      "side": 1,
+      "message": "dolosSelfRepairExec?",
+      "fixSuggestions": [
+        {
+          "fixId": "2089febc_66961522",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "\texecs.Register(\"dolos_call_self_repair\", dolosSelfRepairExec)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "996a62ee7d8ec4aad79a25ab4e3653539fdab2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
