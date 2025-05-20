@@ -26,11 +26,6 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
-	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
-
 	"go.chromium.org/infra/cros/satlab/common/dut"
 	"go.chromium.org/infra/cros/satlab/common/enumeration"
 	"go.chromium.org/infra/cros/satlab/common/paths"
@@ -50,6 +45,10 @@ import (
 	ufsLabpb "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/luci/common/testing/ftt"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
+	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
 )
 
 type mockDeleteClient struct {
@@ -112,7 +111,7 @@ func createMockServer(t *testing.T) *SatlabRpcServiceServer {
 	var swarmingService = services.NewMockISwarmingService(ctl)
 
 	// Create a SATLab Server
-	return New(true, mockBuildService, mockBucketService, mockDUTService, nil, swarmingService)
+	return New(true, mockBuildService, mockBucketService, mockDUTService, nil, swarmingService, nil)
 }
 
 // TestListBuildTargetsShouldSuccess test `ListBuildTargets` function.
