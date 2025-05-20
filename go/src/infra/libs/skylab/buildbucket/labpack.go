@@ -28,8 +28,14 @@ type Params struct {
 	// UnitName is the DUT or similar that we are scheduling against.
 	// For example, a DUT hostname is a valid UnitName.
 	UnitName string
+<<<<<<< HEAD
 	// UnitID is the ID of the DUT that we are scheduling against.
 	UnitID string
+=======
+	// UnitId is the ID of the unit that we are scheduling against.
+	// For example, a DUT_ID is a valid UnitID.
+	UnitId string
+>>>>>>> 5a7fd6c02a (Update scheduling unit from name to id)
 	// TaskName is used to drive the recovery process, e.g. "labstation_deploy".
 	TaskName string
 	// Whether recovery actions are enabled or not.
