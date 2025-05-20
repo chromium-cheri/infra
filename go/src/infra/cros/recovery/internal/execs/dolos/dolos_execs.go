@@ -89,8 +89,8 @@ func setStateExec(ctx context.Context, info *execs.ExecInfo) error {
 	return errors.Reason("set dolos state: state is %q not found", newState).Err()
 }
 
-// dolosDoesNotNeedsRebootExec look at status and decide if Dolos needs to be rebooted.
-func dolosDoesNotNeedsRebootExec(ctx context.Context, info *execs.ExecInfo) error {
+// dolosStateNotOKExec look at status and decide if Dolos needs to be rebooted.
+func dolosStateNotOKExec(ctx context.Context, info *execs.ExecInfo) error {
 	if info.GetChromeos().GetDolos() == nil {
 		return errors.Reason("dolos is not supported").Err()
 	}
@@ -126,15 +126,22 @@ func checkFirmwareUpToDateExec(ctx context.Context, info *execs.ExecInfo) error 
 	return nil
 }
 
-// determineAndSetStateExec calculate the current Dolos state and update UFS.
+// updateDolosFirmwareExec update the firmware to the version in UFS if required.
 func updateDolosFirmwareExec(ctx context.Context, info *execs.ExecInfo) error {
 	dolosInfo := info.GetChromeos().GetDolos()
 	dutRun := info.NewRunner(dolosInfo.GetHostname())
 	return dolos.DolosUpdateFirmware(ctx, dutRun, dolosInfo, info.GetExecTimeout())
 }
 
+// dolosCallRepairExec calculate the current Dolos state and update UFS.
+func dolosCallRepairExec(ctx context.Context, info *execs.ExecInfo) error {
+	dolosInfo := info.GetChromeos().GetDolos()
+	dutRun := info.NewRunner(dolosInfo.GetHostname())
+	return dolos.DolosCallRepair(ctx, dutRun, dolosInfo, info.GetExecTimeout())
+}
+
 func init() {
-	execs.Register("dolos_does_not_need_reboot", dolosDoesNotNeedsRebootExec)
+	execs.Register("dolos_does_not_need_reboot", dolosStateNotOKExec)
 	execs.Register("dolos_determine_and_set_dolos_state", determineAndSetStateExec)
 	execs.Register("dolos_set_dolos_state", setStateExec)
 	execs.Register("dolos_is_uartname_cached", isUartnameCachedExec)
@@ -142,4 +149,6 @@ func init() {
 	execs.Register("dolos_update_uartname_cache", updateUartNameExec)
 	execs.Register("dolos_update_firmware", updateDolosFirmwareExec)
 	execs.Register("dolos_check_firmware_up_to_date", checkFirmwareUpToDateExec)
+	execs.Register("dolos_does_not_need_repair", dolosStateNotOKExec)
+	execs.Register("dolos_call_repair", dolosCallRepairExec)
 }
