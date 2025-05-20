@@ -4,13 +4,71 @@
 
 package config
 
+import (
+	"google.golang.org/protobuf/types/known/durationpb"
+)
+
 // pasitRepairPlan includes actions to repair PASIT testbeds.
 func pasitRepairPlan() *Plan {
 	return &Plan{
-		CriticalActions: []string{"sample_pass"},
+		CriticalActions: []string{
+			"Container is running",
+			"Audit switches",
+		},
 		Actions: map[string]*Action{
-			"sample_pass": {
-				ExecName: "sample_pass",
+			"Container is running": {
+				Docs: []string{
+					"Verifies that the container's address is in the context scope.",
+				},
+				ExecName: "pasit_container_address_in_scope",
+				RecoveryActions: []string{
+					"Connect to existing container",
+					"Start container",
+				},
+			},
+			"Connect to existing container": {
+				ExecName: "pasit_connect_to_existing_container",
+				Docs: []string{
+					"Connects to an existing container and opens a client to it.",
+				},
+				ExecTimeout: &durationpb.Duration{Seconds: 120},
+			},
+			"Start container": {
+				ExecName: "pasit_start_passport",
+				Docs: []string{
+					"Starts a PassPort container and opens a client to it.",
+				},
+				Conditions: []string{
+					"Run only on Satlab",
+					"CrosToolRunner is up",
+				},
+				ExecTimeout: &durationpb.Duration{Seconds: 120},
+			},
+			"Audit switches": {
+				ExecName: "pasit_audit_switches",
+				Docs: []string{
+					"Verifies that the switches reported by passport match those reported by PassPort.",
+				},
+				Dependencies: []string{
+					"Container is running",
+				},
+				ExecTimeout: &durationpb.Duration{Seconds: 120},
+			},
+			"CrosToolRunner is up": {
+				Docs: []string{
+					"Verify that cros-tool-runner service is up and running, ",
+					"the tool expected to start as part of system preparation.",
+				},
+				ExecName: "ctr_is_up",
+			},
+			"Run only on Satlab": {
+				Docs: []string{
+					"Verify that DUT name is belong Satlab.",
+				},
+				ExecName: "dut_regex_name_match",
+				ExecExtraArgs: []string{
+					"regex:^satlab",
+				},
 			},
 		},
 	}
