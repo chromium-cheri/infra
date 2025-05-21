@@ -230,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e10cc03_02be1a62",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/passport_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-21T22:37:57Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "1f02e0f4_96c23e24",
+      "range": {
+        "startLine": 122,
+        "startChar": 38,
+        "endLine": 122,
+        "endChar": 64
+      },
+      "revId": "09ca15afd55907e4f11378d638e03c1bee6efc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a902886_d17292b5",
@@ -291,6 +315,30 @@
       "side": 1,
       "message": "the logic to tell if that is rasbery or not can part of the `startPassportContainerExec` also. as it can simplify it to avoid confusion. the same exec can have args to tell if you want enforce one or another. like:\n - `only_connect` to only connect to specified address \n - `only_switches` only client for switches, etc. \n\nyou can come up with more details. the goal to reduce duplication of the code  and have flexibility of the execs.",
       "parentUuid": "f4824d0f_9cb256e7",
+      "range": {
+        "startLine": 35,
+        "startChar": 38,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "09ca15afd55907e4f11378d638e03c1bee6efc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9cf75e_7f7eb8f1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/pasit/pasit_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-21T22:37:57Z",
+      "side": 1,
+      "message": "Updated PTAL. Can just check the address to determine if it\u0027s a satlab or a different host.",
+      "parentUuid": "456fc46d_548747b3",
       "range": {
         "startLine": 35,
         "startChar": 38,
