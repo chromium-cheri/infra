@@ -33,6 +33,24 @@
       "message": "not sure why we need use fmt instead of annotate if the condition did not changed?",
       "revId": "cf0848cd9a12825a5d29062b4582ead94d0616d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "807108d2_800c5ead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-21T22:43:26Z",
+      "side": 1,
+      "message": "there is PSA for that.",
+      "parentUuid": "5093e818_f6fdf638",
+      "revId": "cf0848cd9a12825a5d29062b4582ead94d0616d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
