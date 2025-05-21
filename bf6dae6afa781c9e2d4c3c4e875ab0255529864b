@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9700d24_08988b30",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/settings.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-05-21T16:17:12Z",
+      "side": 1,
+      "message": "Combine",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2b29342a_a2eaffdb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/subcmds/settings.go",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d guard.VerifyOsMilestone(ctx, \u0026executor.ExecCommander{}, 135); err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/subcmds/settings.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d guard.VerifySatlabVersion(ctx, \u0026executor.ExecCommander{}, \"R-5.10.0\"); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bf6dae6afa781c9e2d4c3c4e875ab0255529864b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f8da62_ed5f625f",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/settings.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-05-21T16:17:12Z",
+      "side": 1,
+      "message": "combine",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cfd12809_f512c05e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/subcmds/settings.go",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d guard.VerifyOsMilestone(ctx, \u0026executor.ExecCommander{}, 135); err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlab/internal/subcmds/settings.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d guard.VerifySatlabVersion(ctx, \u0026executor.ExecCommander{}, \"R-5.10.0\"); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bf6dae6afa781c9e2d4c3c4e875ab0255529864b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
