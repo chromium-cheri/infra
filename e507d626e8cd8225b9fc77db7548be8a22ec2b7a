@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b0ec45_e4207939",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-21T17:52:56Z",
+      "side": 1,
+      "message": "Working on the other items, just wanted to get some clarifications.",
+      "revId": "e507d626e8cd8225b9fc77db7548be8a22ec2b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2d74cc5_0a26c8b9",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-05-21T17:47:59Z",
       "side": 1,
       "message": "please wraps it to the action for human readable name and able to add description and details later.\n\nalso do we want to add it as recovery action to reboot? just in case.",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 28
+      },
+      "revId": "e507d626e8cd8225b9fc77db7548be8a22ec2b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b42bd99_eba8af34",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-21T17:52:56Z",
+      "side": 1,
+      "message": "My hope is this flow is:\n\n1) Check if ok \n2) if not ok - do a repair\n3) Check if ok\n4) if not ok do a reboot\n\nSo the reboot will get skipped in the case of the repair fixes things, will adding reboot as a recovery item add anything ?",
+      "parentUuid": "e2d74cc5_0a26c8b9",
       "range": {
         "startLine": 162,
         "startChar": 6,
@@ -77,6 +118,30 @@
       "writtenOn": "2025-05-21T17:47:59Z",
       "side": 1,
       "message": "seem like duplicate of the first line (144)",
+      "range": {
+        "startLine": 152,
+        "startChar": 17,
+        "endLine": 152,
+        "endChar": 43
+      },
+      "revId": "e507d626e8cd8225b9fc77db7548be8a22ec2b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ba64bb_f5fffba0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-21T17:52:56Z",
+      "side": 1,
+      "message": "I would like to keep this as is for now as I expect that these will split into two functions over time, for now they are the same but the criteria to run repair/reboot is the same right now so I did not want to make two functions with the same code.",
+      "parentUuid": "6b89be00_77f4b1a6",
       "range": {
         "startLine": 152,
         "startChar": 17,
