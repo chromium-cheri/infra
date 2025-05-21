@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f95fcf_2dd61d7d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/passport_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-21T20:43:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11587942_f4803b74",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "09ca15afd55907e4f11378d638e03c1bee6efc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61f005fd_6ccf44f0",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-21T18:50:19Z",
       "side": 1,
       "message": "nits: you can always set port 80 as that is safe due to network and unique name of the container.",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 8
+      },
+      "revId": "09ca15afd55907e4f11378d638e03c1bee6efc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd4bd88_0bf4cbc6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/passport_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-21T20:43:54Z",
+      "side": 1,
+      "message": "Just removed this line so it will just use the defaults.",
+      "parentUuid": "61f005fd_6ccf44f0",
       "range": {
         "startLine": 62,
         "startChar": 7,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb6cefe_eac314b7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/passport_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-21T20:43:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70e9760c_fa49b528",
+      "range": {
+        "startLine": 92,
+        "startChar": 39,
+        "endLine": 92,
+        "endChar": 45
+      },
+      "revId": "09ca15afd55907e4f11378d638e03c1bee6efc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2a7afac_c531b75d",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-05-21T18:50:19Z",
       "side": 1,
       "message": "is possible start all functions with passport and then verb, like\n\nstartPassportContainerExec -\u003e passportStartContainerExec\ncallPassportResetSwitchesExec -\u003e passportResetSwitchesExec\nstopPassportContainerExec -\u003e passportStopContainerExec",
+      "range": {
+        "startLine": 122,
+        "startChar": 38,
+        "endLine": 122,
+        "endChar": 64
+      },
+      "revId": "09ca15afd55907e4f11378d638e03c1bee6efc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de85e74d_0e060e95",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/passport_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-21T20:43:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2a7afac_c531b75d",
       "range": {
         "startLine": 122,
         "startChar": 38,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4824d0f_9cb256e7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/pasit/pasit_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-21T20:43:54Z",
+      "side": 1,
+      "message": "\u003e please use extract the name from the DUT as active is only if run the specific plan.\n\nDone.\n\n\u003e also why not just add this logic to startPassportContainerExec with condition of dev.IsActive(ctx)?\n\nThe main issue is that there\u0027s two potential setups. For satlab we need to launch the container with `startPassportContainerExec` for Raspberry Pi, the container is already running and we just connect to it hence the two methods.",
+      "parentUuid": "9a902886_d17292b5",
+      "range": {
+        "startLine": 35,
+        "startChar": 38,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "09ca15afd55907e4f11378d638e03c1bee6efc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1323c72d_969b9e98",
         "filename": "go/src/infra/cros/recovery/internal/execs/pasit/pasit_execs.go",
         "patchSetId": 4
@@ -146,6 +266,24 @@
       "writtenOn": "2025-05-21T18:50:19Z",
       "side": 1,
       "message": "do we need check if we found more that expected?",
+      "revId": "09ca15afd55907e4f11378d638e03c1bee6efc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c10def_d534cd33",
+        "filename": "go/src/infra/cros/recovery/internal/execs/pasit/pasit_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-21T20:43:54Z",
+      "side": 1,
+      "message": "Added log for them, but no reason to error out.",
+      "parentUuid": "1323c72d_969b9e98",
       "revId": "09ca15afd55907e4f11378d638e03c1bee6efc72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
