@@ -349,6 +349,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddeca098_707f9bb5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/pasit/pasit_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-21T22:58:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2c9cf75e_7f7eb8f1",
+      "range": {
+        "startLine": 35,
+        "startChar": 38,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "09ca15afd55907e4f11378d638e03c1bee6efc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1323c72d_969b9e98",
