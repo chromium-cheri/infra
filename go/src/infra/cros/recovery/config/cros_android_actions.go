@@ -355,6 +355,7 @@ func androidActions(actions map[string]*Action) {
 				"chrome",
 				"chrome.tests",
 				"chrome.tests.perf",
+				"chrome.tests.osnext",
 			},
 			RunControl:    RunControl_RUN_ONCE,
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
