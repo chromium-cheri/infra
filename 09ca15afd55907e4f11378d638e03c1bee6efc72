@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f02e0f4_96c23e24",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/passport_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-21T21:47:42Z",
+      "side": 1,
+      "message": "do you need stop exec?",
+      "parentUuid": "de85e74d_0e060e95",
+      "range": {
+        "startLine": 122,
+        "startChar": 38,
+        "endLine": 122,
+        "endChar": 64
+      },
+      "revId": "09ca15afd55907e4f11378d638e03c1bee6efc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a902886_d17292b5",
         "filename": "go/src/infra/cros/recovery/internal/execs/pasit/pasit_execs.go",
         "patchSetId": 4
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "\u003e please use extract the name from the DUT as active is only if run the specific plan.\n\nDone.\n\n\u003e also why not just add this logic to startPassportContainerExec with condition of dev.IsActive(ctx)?\n\nThe main issue is that there\u0027s two potential setups. For satlab we need to launch the container with `startPassportContainerExec` for Raspberry Pi, the container is already running and we just connect to it hence the two methods.",
       "parentUuid": "9a902886_d17292b5",
+      "range": {
+        "startLine": 35,
+        "startChar": 38,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "09ca15afd55907e4f11378d638e03c1bee6efc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "456fc46d_548747b3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/pasit/pasit_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-21T21:47:42Z",
+      "side": 1,
+      "message": "the logic to tell if that is rasbery or not can part of the `startPassportContainerExec` also. as it can simplify it to avoid confusion. the same exec can have args to tell if you want enforce one or another. like:\n - `only_connect` to only connect to specified address \n - `only_switches` only client for switches, etc. \n\nyou can come up with more details. the goal to reduce duplication of the code  and have flexibility of the execs.",
+      "parentUuid": "f4824d0f_9cb256e7",
       "range": {
         "startLine": 35,
         "startChar": 38,
