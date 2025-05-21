@@ -33,6 +33,24 @@
       "message": "please review infra/go/src/infra/cros/recovery/internal/execs/ctr to make it closer to other containers.",
       "revId": "4c73a5c1f68895f01e96976b9c8880a4368c6bb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "101dd86a_43d68166",
+        "filename": "go/src/infra/cros/recovery/internal/execs/pasit/pasit_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-21T02:16:02Z",
+      "side": 1,
+      "message": "Moved as much as I could to `execs/ctr` PTAL.\n\nWe have two ways in which we can set up the container client though so it\u0027s not exactly 1-1 with the others.",
+      "parentUuid": "a761e722_bf66cd92",
+      "revId": "4c73a5c1f68895f01e96976b9c8880a4368c6bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
