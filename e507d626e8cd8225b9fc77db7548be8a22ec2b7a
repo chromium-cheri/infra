@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d74cc5_0a26c8b9",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-21T17:47:59Z",
+      "side": 1,
+      "message": "please wraps it to the action for human readable name and able to add description and details later.\n\nalso do we want to add it as recovery action to reboot? just in case.",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 28
+      },
+      "revId": "e507d626e8cd8225b9fc77db7548be8a22ec2b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b8b6188e_4214f320",
@@ -14,6 +37,52 @@
       "writtenOn": "2025-05-20T20:17:19Z",
       "side": 1,
       "message": "I at the moment repair and reboot have the same criteria for happening  ( state !\u003d DOLOS_OK ) in the future that might change why the two different exec names point to the same function.  I think it also helps with readability in the config",
+      "revId": "e507d626e8cd8225b9fc77db7548be8a22ec2b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8877fc0a_365836f3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-21T17:47:59Z",
+      "side": 1,
+      "message": "maybe `dolosCallRepairExec` or `dolosRepairExec` as it will be more easy to change without name changes.",
+      "range": {
+        "startLine": 137,
+        "startChar": 5,
+        "endLine": 137,
+        "endChar": 24
+      },
+      "revId": "e507d626e8cd8225b9fc77db7548be8a22ec2b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b89be00_77f4b1a6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-21T17:47:59Z",
+      "side": 1,
+      "message": "seem like duplicate of the first line (144)",
+      "range": {
+        "startLine": 152,
+        "startChar": 17,
+        "endLine": 152,
+        "endChar": 43
+      },
       "revId": "e507d626e8cd8225b9fc77db7548be8a22ec2b7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
