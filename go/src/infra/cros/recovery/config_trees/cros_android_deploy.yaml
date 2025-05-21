@@ -15318,8 +15318,65 @@ plans:
             - state:WORKING
     - name: pasit (Allow to fail)
       criticalactions:
-        - name: sample_pass
-          exec_name: sample_pass
+        - name: Container is running
+          exec_name: ctr_passport_address_in_scope
+          docs:
+            - Verifies that the container's address is in the context scope.
+          recoveries:
+            - name: Start container (time:'2m0s')
+              exec_name: ctr_passport_start
+              docs:
+                - Starts a PassPort container and opens a client to it.
+              conditions:
+                - name: CrosToolRunner is up
+                  exec_name: ctr_is_up
+                  docs:
+                    - 'Verify that cros-tool-runner service is up and running, '
+                    - the tool expected to start as part of system preparation.
+        - name: Reset switches (time:'2m0s')
+          exec_name: ctr_passport_reset_switches
+          docs:
+            - Resets all switches connected to the host.
+          dependencies:
+            - name: Container is running
+              exec_name: ctr_passport_address_in_scope
+              docs:
+                - Verifies that the container's address is in the context scope.
+              recoveries:
+                - name: Start container (time:'2m0s')
+                  exec_name: ctr_passport_start
+                  docs:
+                    - Starts a PassPort container and opens a client to it.
+                  conditions:
+                    - name: CrosToolRunner is up
+                      exec_name: ctr_is_up
+                      docs:
+                        - 'Verify that cros-tool-runner service is up and running, '
+                        - the tool expected to start as part of system preparation.
+        - name: Audit switches (time:'2m0s')
+          exec_name: pasit_audit_switches
+          docs:
+            - Verifies that the switches reported by passport match those reported by PassPort.
+          dependencies:
+            - name: Container is running
+              exec_name: ctr_passport_address_in_scope
+              docs:
+                - Verifies that the container's address is in the context scope.
+              recoveries:
+                - name: Start container (time:'2m0s')
+                  exec_name: ctr_passport_start
+                  docs:
+                    - Starts a PassPort container and opens a client to it.
+                  conditions:
+                    - name: CrosToolRunner is up
+                      exec_name: ctr_is_up
+                      docs:
+                        - 'Verify that cros-tool-runner service is up and running, '
+                        - the tool expected to start as part of system preparation.
+        - name: Stop container (Allow to fail) (time:'2m0s')
+          exec_name: ctr_passport_stop
+          docs:
+            - Stops the PassPort container (crt only).
     - name: close (Allow to fail)
       criticalactions:
         - name: Update AMT state (Allow to fail)
