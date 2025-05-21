@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beeae7f8_b8889fdc",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-21T20:30:50Z",
+      "side": 1,
+      "message": "based on other comments seem we need adjust this actions as \n```\n\"Dolos does not needs reboot\": {\n\tExecName: \"dolos_does_not_need_reboot\",\n\tRecoveryActions: []string{\n\t\t\"Dolos call repair\",\n\t\t\"Reboot dolos\",\n\t},\n},\n\"Dolos call repair\": {\n\tDocs: []string{\n\t\t\"Call the \u003cdoloscmd repair\u003e utility which preforms a sequence\",\n\t\t\" of dolos console commands to attempt to recover the device\",\n\t\t\" depending on the problems the console is reporting.\",\n\t},\n\tExecName: \"dolos_call_repair\",\n},\n```\n\nthat steps are discrubed in go/paris-adminrepair#re-attempt-the-plan’s-critical-actions where if first recovery failed then second will triggered. if any of them say everything is good it will rerun all checks and then try second recovery.",
+      "range": {
+        "startLine": 103,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 5
+      },
+      "revId": "8d89f0e718f181deabd836cf1e282ac902ef8a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
