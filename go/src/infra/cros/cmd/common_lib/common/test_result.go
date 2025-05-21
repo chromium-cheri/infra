@@ -332,7 +332,7 @@ func autotestTestCasesToTestCaseResult(trResult *skylab_test_runner.Result) []*s
 
 func GetTautoTestCaseNameOrDefault(tcs []*skylab_test_runner.Result_Autotest_TestCase, defaultName string) string {
 	for _, tc := range tcs {
-		if strings.HasPrefix(tc.GetName(), "tauto.tast") {
+		if strings.HasPrefix(tc.GetName(), "tauto.tast") && tc.Name() != "tauto.tast.chrome-from-gcs" {
 			return tc.GetName()
 		}
 	}
