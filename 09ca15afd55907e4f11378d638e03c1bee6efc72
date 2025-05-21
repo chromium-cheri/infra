@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "315ae738_795fbf7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-21T18:51:00Z",
+      "side": 1,
+      "message": "also if you want you can split cl to make review faster as reduce count of files to read everytime :)",
+      "revId": "09ca15afd55907e4f11378d638e03c1bee6efc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11587942_f4803b74",
