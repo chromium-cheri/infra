@@ -22,6 +22,30 @@
       },
       "revId": "8d89f0e718f181deabd836cf1e282ac902ef8a4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a64199e_cc686d56",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-21T20:47:36Z",
+      "side": 1,
+      "message": "Thanks - I just want to make it clear - I do NOT want the reboot to happen if the repair is successful - what you wrote does that ?  So recovery actions stops when one of them succeeds ?",
+      "parentUuid": "beeae7f8_b8889fdc",
+      "range": {
+        "startLine": 103,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 5
+      },
+      "revId": "8d89f0e718f181deabd836cf1e282ac902ef8a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
