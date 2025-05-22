@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e17b4bed_23617302",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-22T06:24:43Z",
+      "side": 1,
+      "message": "current implementation doesn\u0027t support this as you reported in b/412265194",
+      "parentUuid": "f5bb0359_98624053",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "aec6bfb7962cc28d3c6f3a9ddc296e35acdd0c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67afb24e_6f9b58a1",
@@ -89,6 +113,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ebfdff_20a2f16e",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-22T06:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67afb24e_6f9b58a1",
+      "revId": "aec6bfb7962cc28d3c6f3a9ddc296e35acdd0c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c0c0f10_6e68d35d",
@@ -136,6 +178,30 @@
           ]
         }
       ],
+      "revId": "aec6bfb7962cc28d3c6f3a9ddc296e35acdd0c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b527f05c_ea44701a",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-22T06:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c0c0f10_6e68d35d",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 55
+      },
       "revId": "aec6bfb7962cc28d3c6f3a9ddc296e35acdd0c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
