@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae3d9ff4_a7e03c4d",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-22T21:52:48Z",
+      "side": 1,
+      "message": "please add `\"Do not run on Mobile Harness box\",` for now to prevent run in ATE. for now and file a bug for me with todo.",
+      "revId": "4018d38ff39319704ed0cf7e17fb81052c91b00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18f17319_f211ad67",
         "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
         "patchSetId": 6
