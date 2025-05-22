@@ -63,6 +63,54 @@
       },
       "revId": "ed749a4d9bae0b4ad13eef747371c47d034b2bf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23fd91d5_8a1254fd",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2025-05-22T15:58:13Z",
+      "side": 1,
+      "message": "Thanks for the explanation. Done.",
+      "parentUuid": "e585451e_87720dcd",
+      "range": {
+        "startLine": 1421,
+        "startChar": 5,
+        "endLine": 1421,
+        "endChar": 24
+      },
+      "revId": "ed749a4d9bae0b4ad13eef747371c47d034b2bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ddafa4_b097ec9b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2025-05-22T15:58:13Z",
+      "side": 1,
+      "message": "Thanks for the explanation. Done.",
+      "parentUuid": "e585451e_87720dcd",
+      "range": {
+        "startLine": 1421,
+        "startChar": 5,
+        "endLine": 1421,
+        "endChar": 24
+      },
+      "revId": "ed749a4d9bae0b4ad13eef747371c47d034b2bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
