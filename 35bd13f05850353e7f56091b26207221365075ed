@@ -230,6 +230,30 @@
       },
       "revId": "35bd13f05850353e7f56091b26207221365075ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23caff9c_e674e511",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-22T08:23:09Z",
+      "side": 1,
+      "message": "Only one of i \u003d\u003d 0 or end.Name \u003d\u003d c.Outputs[0] is sufficient in that case then?",
+      "parentUuid": "88a01564_4575eb38",
+      "range": {
+        "startLine": 883,
+        "startChar": 3,
+        "endLine": 883,
+        "endChar": 28
+      },
+      "revId": "35bd13f05850353e7f56091b26207221365075ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
