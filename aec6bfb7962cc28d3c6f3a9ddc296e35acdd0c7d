@@ -1,0 +1,143 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5bb0359_98624053",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-22T06:20:16Z",
+      "side": 1,
+      "message": "I think this is basically supported by siso already.\n\nCould you explain what is the problem in current implementation?",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "aec6bfb7962cc28d3c6f3a9ddc296e35acdd0c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67afb24e_6f9b58a1",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-22T06:20:16Z",
+      "side": 1,
+      "message": "Better to add exlanation comments for this struct and its fields?",
+      "fixSuggestions": [
+        {
+          "fixId": "ac27795e_3d49c130",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": "// stepManifest is a manifest of a step.\n// It keeps command line, inputs and outputs of the step.\n// It is used to check step\u0027s re-validation.\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "\t// cmdline is a command line.\n\tcmdline string\n\t// rspfileContent is a content of a response file.\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "\t// cmdHash is a hash of a command line and a response file content.\n\tcmdHash []byte\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "\t// inputs is a list of input files.\n\tinputs []string\n\t// outputs is a list of output files.\n\toutputs []string\n\t// edgeHash is a hash of inputs and outputs.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aec6bfb7962cc28d3c6f3a9ddc296e35acdd0c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0c0f10_6e68d35d",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-22T06:20:16Z",
+      "side": 1,
+      "message": "It is efficient to use two iterations here?",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f50e3a80_1e1b835b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "\tfor _, fname :\u003d range inputs {\n\t\tfmt.Fprintln(h, fname)\n\t}\n\tfor _, fname :\u003d range outputs {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aec6bfb7962cc28d3c6f3a9ddc296e35acdd0c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
