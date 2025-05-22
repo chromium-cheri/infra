@@ -34,6 +34,24 @@
       ],
       "revId": "53200b80d407401e9082f1a4cae8d3f0799a9403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9db63de_e8845eef",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-22T22:38:43Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "4c4443f8_76f9bec7",
+      "revId": "53200b80d407401e9082f1a4cae8d3f0799a9403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
