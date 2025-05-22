@@ -159,6 +159,30 @@
       },
       "revId": "9b84e4397d735394d48c1b3463ab5946e1a60469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b156935_a01bc37f",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-22T09:14:34Z",
+      "side": 1,
+      "message": "\u003e implicit input paths\n\nAh, I meant by \"order-only\" input paths.\n\nIf a step generates header files, and the next compile step has the previous step as a \"order-only\" dep. The compile step shouldn\u0027t run when the output list of the header generation step changes.\n\ne.g.\n```\nbuild h1.h: action_generate_headers\nbuild phony/generate_headers: phony h1.h\nbuild foo.o: cxx foo.cc || phony/generate_headers // foo.o.d includes only h1.h\n```\n\nThen, something changed on the header generation.\n\n```\nbuild h1.h h2.h: action_generate_headers\nbuild phony/generate_headers: phony h1.h h2.h\nbuild foo.o: cxx foo.cc || phony/generate_headers // foo.o.d includes only h1.h\n```\n\nHmm, but this implementation doesn\u0027t check the change on `foo.cc`?\nThen, it\u0027s not clear if `foo.cc` only needs `h1.h`.",
+      "parentUuid": "bbf2ce76_bf12c661",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "9b84e4397d735394d48c1b3463ab5946e1a60469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
