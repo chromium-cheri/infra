@@ -16,6 +16,132 @@
       "message": "Ready for review.",
       "revId": "4018d38ff39319704ed0cf7e17fb81052c91b00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d2a2f1_5aa8de9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-22T21:50:52Z",
+      "side": 1,
+      "message": "sorry for many questions as not sure i understand reason for that and try to reduce complexity of the plan and length of trees.",
+      "revId": "4018d38ff39319704ed0cf7e17fb81052c91b00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a32999_81f1685b",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-22T21:50:52Z",
+      "side": 1,
+      "message": "i see many timeout s are 2 minutes, iti s copy-paste or actions expected to run longer then 1 minute?",
+      "revId": "4018d38ff39319704ed0cf7e17fb81052c91b00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f17319_f211ad67",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-22T21:50:52Z",
+      "side": 1,
+      "message": "i would convert it to the action to run if that not in the scope. as when we run verify non or recovery will be triggered and as result the pasit will failed.\n\n```\n\"Container is running\": {\n\tDocs: []string{\n\t\t\"Verifies that the container\u0027s address is in the context scope.\",\n\t},\n\tConditions: []string{\n\t\t\"CrosToolRunner is up\",\n\t\t\"ctr_passport_address_not_in_scope\",\n\t},\n\tExecName: \"ctr_passport_start\",\n}\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "revId": "4018d38ff39319704ed0cf7e17fb81052c91b00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99a51ab_70cf5f23",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-22T21:50:52Z",
+      "side": 1,
+      "message": "please try to keep order like \n- docs\n- conditions\n- dependencies\n- exec-name\n- exec-args\n- recoveries\n- run\n- timeout",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 52
+      },
+      "revId": "4018d38ff39319704ed0cf7e17fb81052c91b00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698fcd92_7d2a4dd6",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-22T21:50:52Z",
+      "side": 1,
+      "message": "do we need rest them always or only if some of them not found?",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "4018d38ff39319704ed0cf7e17fb81052c91b00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10d11a79_e0a1a2da",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-22T21:50:52Z",
+      "side": 1,
+      "message": "please try to avoid set extra dependencies as it complicate the trees and make it less readable. if you set dependenecy only if you think the dependency is flaky. for example servo plan has checks for ssh as access to labstations was flaky before.",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 6
+      },
+      "revId": "4018d38ff39319704ed0cf7e17fb81052c91b00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
