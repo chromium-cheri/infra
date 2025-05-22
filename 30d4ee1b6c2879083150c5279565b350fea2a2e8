@@ -39,6 +39,24 @@
       "message": "ah, changing this seems to rebuild all when new version is released, since cmdhash value changed.\n\nis it acceptable?\n\n(then we can remove no edgeHash case in mtimecheck.go)",
       "revId": "30d4ee1b6c2879083150c5279565b350fea2a2e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb8e430_1fb916cc",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-22T09:10:25Z",
+      "side": 1,
+      "message": "keep cmd hash calculation.",
+      "parentUuid": "f6880693_984131cc",
+      "revId": "30d4ee1b6c2879083150c5279565b350fea2a2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
