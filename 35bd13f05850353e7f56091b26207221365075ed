@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b4f486_ea0f44c1",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-22T08:02:05Z",
+      "side": 1,
+      "message": "Better to use io.WriteString?",
+      "fixSuggestions": [
+        {
+          "fixId": "ac91a8a5_42fd8d37",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": "\t\"io\"\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\tio.WriteString(h, cmdline)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "\t\tio.WriteString(h, unitSeparator)\n\t\tio.WriteString(h, rspfileContent)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "\t\tio.WriteString(h, fname)\n\t\tio.WriteString(h, unitSeparator)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "\t\tio.WriteString(h, fname)\n\t\tio.WriteString(h, unitSeparator)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "35bd13f05850353e7f56091b26207221365075ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2ff2b6_3bb459a0",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-22T08:02:05Z",
+      "side": 1,
+      "message": "Better to use different unitSeparator between inputs and ouputs?",
+      "fixSuggestions": [
+        {
+          "fixId": "3bbf2885_2c7069f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "const (\n\tunitSeparator      \u003d \"\\x1f\"\n\tinputOutputSeprator \u003d \"\\x1e\"\n)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "\tfmt.Fprint(h, inputOutputSeprator)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "35bd13f05850353e7f56091b26207221365075ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359429b8_c9839ff0",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-22T08:02:05Z",
+      "side": 1,
+      "message": "Why not update EdgeHash for all entries?",
+      "range": {
+        "startLine": 883,
+        "startChar": 3,
+        "endLine": 883,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e0150c5a_e43c76ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/execute/cmd.go",
+              "range": {
+                "startLine": 882,
+                "startChar": 0,
+                "endLine": 882,
+                "endChar": 0
+              },
+              "replacement": "\t\tent.EdgeHash \u003d c.EdgeHash\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/execute/cmd.go",
+              "range": {
+                "startLine": 883,
+                "startChar": 0,
+                "endLine": 884,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "35bd13f05850353e7f56091b26207221365075ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
