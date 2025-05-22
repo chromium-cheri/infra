@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49dfe6ad_9b536c44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-22T07:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f211e76_46b04f2a",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "ed13e962975103fe08cea698e8445a87fa3effa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7f5af99_59424d06",
@@ -105,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "821f7aa5_7de1b4ce",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-22T07:07:31Z",
+      "side": 1,
+      "message": "hmm, maybe just use unit seperator as n2 does.\nhttps://github.com/evmar/n2/blob/main/src/hash.rs#L55",
+      "parentUuid": "c7f5af99_59424d06",
+      "range": {
+        "startLine": 50,
+        "startChar": 22,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "ed13e962975103fe08cea698e8445a87fa3effa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94af9b02_6556b4f6",
@@ -166,6 +214,24 @@
           ]
         }
       ],
+      "revId": "ed13e962975103fe08cea698e8445a87fa3effa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1f1b764_7d9cb356",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-22T07:07:31Z",
+      "side": 1,
+      "message": "just use unit separator as n2 does.",
+      "parentUuid": "94af9b02_6556b4f6",
       "revId": "ed13e962975103fe08cea698e8445a87fa3effa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
