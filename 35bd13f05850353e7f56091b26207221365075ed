@@ -254,6 +254,30 @@
       },
       "revId": "35bd13f05850353e7f56091b26207221365075ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6359f43_51980edf",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-22T08:56:55Z",
+      "side": 1,
+      "message": "i \u003d\u003d 0 would be fine, but in case entries order might not the same as c.Outputs?",
+      "parentUuid": "23caff9c_e674e511",
+      "range": {
+        "startLine": 883,
+        "startChar": 3,
+        "endLine": 883,
+        "endChar": 28
+      },
+      "revId": "35bd13f05850353e7f56091b26207221365075ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
