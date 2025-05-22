@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c413c73e_790ad9a2",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-22T08:51:59Z",
+      "side": 1,
+      "message": "It looks like stepManifest can be derived purely from a `StepDef`, instead of depending on `*Builder`.\nHow about having a method on StepDef that returns a stepManifest?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 86
+      },
+      "revId": "30d4ee1b6c2879083150c5279565b350fea2a2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
