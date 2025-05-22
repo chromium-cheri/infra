@@ -1,0 +1,65 @@
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package build
+
+import (
+	"context"
+	"crypto/sha256"
+	"fmt"
+)
+
+// stepManifest is a manifest of a step.
+// It holds, step's command line, inputs and output of the step,
+// and used to check step's re-validation.
+type stepManifest struct {
+	// command line of the step.
+	cmdline string
+	// rspfile content of the step.
+	rspfileContent string
+	// hash of cmdline and rspfileContent.
+	cmdHash []byte
+
+	// inputs of the step.
+	inputs []string
+	// outputs of the step.
+	outputs []string
+	// hash of inputs/outputs.
+	edgeHash []byte
+}
+
+func newStepManifest(ctx context.Context, b *Builder, stepDef StepDef) *stepManifest {
+	cmdline := stepDef.Binding("command")
+	rspfileContent := stepDef.Binding("rspfile_content")
+	inputs := stepDef.Inputs(ctx)
+	outputs := stepDef.Outputs(ctx)
+	return &stepManifest{
+		cmdline:        cmdline,
+		rspfileContent: rspfileContent,
+		cmdHash:        calculateCmdHash(cmdline, rspfileContent),
+		inputs:         inputs,
+		outputs:        outputs,
+		edgeHash:       calculateEdgeHash(inputs, outputs),
+	}
+}
+
+func calculateCmdHash(cmdline, rspfileContent string) []byte {
+	h := sha256.New()
+	fmt.Fprint(h, cmdline)
+	if rspfileContent != "" {
+		fmt.Fprint(h, rspfileContent)
+	}
+	return h.Sum(nil)
+}
+
+func calculateEdgeHash(inputs, outputs []string) []byte {
+	h := sha256.New()
+	for _, fname := range inputs {
+		fmt.Fprintln(h, fname)
+	}
+	for _, fname := range outputs {
+		fmt.Fprintln(h, fname)
+	}
+	return h.Sum(nil)
+}
