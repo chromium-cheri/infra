@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af69a7c0_5929585b",
+        "filename": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-05-22T01:46:57Z",
+      "side": 1,
+      "message": "This is a public interface.",
+      "parentUuid": "8a1cb7b2_b5be89b0",
+      "revId": "14f4307568e44b2e4fc343dc704f0b5281af73a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eface0a_46c26bce",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-20T21:12:38Z",
       "side": 1,
       "message": "if everyone need to use NewFlatTable then probably FlatTable need to be private. fields still can stay public if required.",
+      "revId": "14f4307568e44b2e4fc343dc704f0b5281af73a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90cf4a41_f1b9d226",
+        "filename": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-05-22T01:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eface0a_46c26bce",
       "revId": "14f4307568e44b2e4fc343dc704f0b5281af73a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +102,24 @@
           ]
         }
       ],
+      "revId": "14f4307568e44b2e4fc343dc704f0b5281af73a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e31656a3_0f33fbe9",
+        "filename": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-05-22T01:46:57Z",
+      "side": 1,
+      "message": "Done, with a different name.",
+      "parentUuid": "ea58ac87_211642d4",
       "revId": "14f4307568e44b2e4fc343dc704f0b5281af73a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -141,6 +195,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae65ce5d_78189ddf",
+        "filename": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-05-22T01:46:57Z",
+      "side": 1,
+      "message": "I changed the code to hide flatTable from outside and callers must call NewFlatTable to create it, which means it won\u0027t be nil in any case, so we actually don\u0027t need this check.",
+      "parentUuid": "29f35bae_f026a509",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 2
+      },
+      "revId": "14f4307568e44b2e4fc343dc704f0b5281af73a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61930ef5_263e0e7d",
@@ -164,6 +242,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca7a5e6c_ddbf4b19",
+        "filename": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-05-22T01:46:57Z",
+      "side": 1,
+      "message": "It works. For the case of the last element, t.Columns[columnIndex+1] will be a empty slice.",
+      "parentUuid": "61930ef5_263e0e7d",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 74
+      },
+      "revId": "14f4307568e44b2e4fc343dc704f0b5281af73a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef5c6e21_046500d1",
@@ -177,6 +279,30 @@
       "writtenOn": "2025-05-20T21:12:38Z",
       "side": 1,
       "message": "is it test data?\nif that is test data: probably rename to get-task or TODO with details.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "14f4307568e44b2e4fc343dc704f0b5281af73a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da107b9_0f297533",
+        "filename": "go/src/infra/fleet_automation_governor/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-05-22T01:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5c6e21_046500d1",
       "range": {
         "startLine": 34,
         "startChar": 1,
