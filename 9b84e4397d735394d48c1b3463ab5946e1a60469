@@ -87,6 +87,30 @@
       ],
       "revId": "9b84e4397d735394d48c1b3463ab5946e1a60469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf2ce76_bf12c661",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-22T09:02:26Z",
+      "side": 1,
+      "message": "it is intended to include all inputs of build edge?",
+      "parentUuid": "1bef26cf_d361e024",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "9b84e4397d735394d48c1b3463ab5946e1a60469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
