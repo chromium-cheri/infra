@@ -39,6 +39,30 @@
       },
       "revId": "ed749a4d9bae0b4ad13eef747371c47d034b2bf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e585451e_87720dcd",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-22T15:20:49Z",
+      "side": 1,
+      "message": "This will select on staging, yes. But I might recommend making the check for if it is not prod, as LED testing on a custom ctpv2 label will change this from staging to that custom label.",
+      "parentUuid": "6206b4e8_e848332f",
+      "range": {
+        "startLine": 1421,
+        "startChar": 5,
+        "endLine": 1421,
+        "endChar": 24
+      },
+      "revId": "ed749a4d9bae0b4ad13eef747371c47d034b2bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
