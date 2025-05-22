@@ -292,6 +292,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e633602_a43541db",
+        "filename": "go/src/infra/fleet_automation_governor/internal/dataframe/dataframe.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-05-22T19:45:21Z",
+      "side": 1,
+      "message": "for the last column case, the lower index \u0027columnIndex+1` is equal to the slice length. It\u0027s good to get the *sub slice*, but not good to get the *element* (which will raise the out of outage error)\n\nhttps://forum.golangbridge.org/t/why-slicing-slice-not-panic/22130",
+      "parentUuid": "4784100b_bdc5b8ee",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 74
+      },
+      "revId": "14f4307568e44b2e4fc343dc704f0b5281af73a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef5c6e21_046500d1",
         "filename": "go/src/infra/fleet_automation_governor/main.go",
         "patchSetId": 3
