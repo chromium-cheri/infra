@@ -22,6 +22,30 @@
       },
       "revId": "9b84e4397d735394d48c1b3463ab5946e1a60469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd29d21_cb7efa83",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-22T09:00:35Z",
+      "side": 1,
+      "message": "originally intended for smooth migration to adapt edge hash,\n\nbut we changed the way of cmd hash, we might not need to split them?\n\nwhich do you think better?",
+      "parentUuid": "7042d2e6_788dde34",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "9b84e4397d735394d48c1b3463ab5946e1a60469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
