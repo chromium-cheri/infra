@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e2d81c08_e2ced504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-22T16:39:51Z",
+      "side": 1,
+      "message": "Unfortunately we mainly need this for AL runs atm.",
+      "parentUuid": "baf6d2ae_09f85234",
+      "revId": "7d7183afc4753c07968d49e8abfe29fb88e501a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "64e6728c_12e49cd1",
         "filename": "go/src/infra/cros/recovery/config/config_cros.go",
         "patchSetId": 2
