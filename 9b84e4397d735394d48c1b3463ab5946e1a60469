@@ -46,6 +46,47 @@
       },
       "revId": "9b84e4397d735394d48c1b3463ab5946e1a60469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bef26cf_d361e024",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-22T09:01:32Z",
+      "side": 1,
+      "message": "I think this should be `TriggerInputs()`, otherwise implicit input paths will also considered for invalidate. \nIf that\u0027s correct, please add a test for a step with implicit inputs.",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "220d69a8_d253960d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "\tinputs :\u003d stepDef.TriggerInputs(ctx)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9b84e4397d735394d48c1b3463ab5946e1a60469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
