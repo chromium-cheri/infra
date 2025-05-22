@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94872456_2f42733b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-22T08:15:41Z",
+      "side": 1,
+      "message": "Can you also update \"Key Differences from Ninja\" in README.md?",
+      "revId": "1397673a5ced3e2bb04c5a933f70fc0aecdb49b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3461fc49_2f70f586",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_edgechange_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-22T08:15:41Z",
+      "side": 1,
+      "message": "nit: would it be easier to read if the content of build.ninja is hardcoded in the test code at least for this test?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "1397673a5ced3e2bb04c5a933f70fc0aecdb49b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
