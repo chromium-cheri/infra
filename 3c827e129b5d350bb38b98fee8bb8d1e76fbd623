@@ -1,0 +1,120 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3106f5bb_758887f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-22T15:41:08Z",
+      "side": 1,
+      "message": "lgtm % last comments.",
+      "revId": "3c827e129b5d350bb38b98fee8bb8d1e76fbd623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f4dcb2c_0bcb5e17",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-22T15:41:08Z",
+      "side": 1,
+      "message": "recovery, cannot have recoveries.",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aba30c4e_fc822444",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_dolos.go",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3c827e129b5d350bb38b98fee8bb8d1e76fbd623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e16814_82a2bf82",
+        "filename": "go/src/infra/cros/recovery/internal/components/dolos/repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-22T15:41:08Z",
+      "side": 1,
+      "message": "nits: in my opinion if something used once then better to create const in the function. not important",
+      "revId": "3c827e129b5d350bb38b98fee8bb8d1e76fbd623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f64f28_3739ce67",
+        "filename": "go/src/infra/cros/recovery/internal/components/dolos/repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-22T15:41:08Z",
+      "side": 1,
+      "message": "the function is in dolos package, so i think the name should not include it.",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b94dc367_aee3f3bd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/dolos/repair.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "// Repair - call doloscmd repair on the host.\nfunc Repair(ctx context.Context, run components.Runner, dolosInfo *tlw.Dolos, timeout time.Duration) error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3c827e129b5d350bb38b98fee8bb8d1e76fbd623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
