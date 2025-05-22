@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5ef6afb_e97f3039",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-22T06:51:44Z",
+      "side": 1,
+      "message": "I think current CL title is too short to understand the problem compared to the size of CL itself. Better to write that in CL description too.",
+      "parentUuid": "e17b4bed_23617302",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "aec6bfb7962cc28d3c6f3a9ddc296e35acdd0c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67afb24e_6f9b58a1",
         "filename": "go/src/infra/build/siso/build/step_manifest.go",
         "patchSetId": 3

@@ -1,0 +1,150 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f5af99_59424d06",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-22T06:51:44Z",
+      "side": 1,
+      "message": "Better to serialize `[]string{cmdline, rspfileContent}` before writing to hash by using encoder like gob?",
+      "range": {
+        "startLine": 50,
+        "startChar": 22,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "06e3603b_d116e568",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 10,
+                "endChar": 0
+              },
+              "replacement": "\t\"encoding/gob\"\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": "\t\"io\"\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\tenc :\u003d gob.NewEncoder(h)\n\tif err :\u003d enc.Encode([]string{cmdline, rspfileContent}); err !\u003d nil {\n\t\t// sha256 hash should not fail.\n\t\tpanic(fmt.Errorf(\"failed to encode cmdline/rspfileContent: %w\", err))\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "\tenc :\u003d gob.NewEncoder(h)\n\tif err :\u003d enc.Encode(inputs); err !\u003d nil {\n\t\t// sha256 hash should not fail.\n\t\tpanic(fmt.Errorf(\"failed to encode inputs: %w\", err))\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d enc.Encode(outputs); err !\u003d nil {\n\t\t// sha256 hash should not fail.\n\t\tpanic(fmt.Errorf(\"failed to encode outputs: %w\", err))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ed13e962975103fe08cea698e8445a87fa3effa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94af9b02_6556b4f6",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-22T06:51:44Z",
+      "side": 1,
+      "message": "It is better to serialize args by using encoder like gob to get the different hash when concatation of strings is the same, but each elements or size are different case.",
+      "fixSuggestions": [
+        {
+          "fixId": "75e059be_6ffd66d8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 10,
+                "endChar": 0
+              },
+              "replacement": "\t\"encoding/gob\"\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": "\t\"io\"\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "\te :\u003d gob.NewEncoder(h)\n\tif err :\u003d e.Encode(inputs); err !\u003d nil {\n\t\t// sha256 hash should not fail.\n\t\tpanic(fmt.Errorf(\"failed to encode inputs: %w\", err))\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/step_manifest.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d e.Encode(outputs); err !\u003d nil {\n\t\t// sha256 hash should not fail.\n\t\tpanic(fmt.Errorf(\"failed to encode outputs: %w\", err))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ed13e962975103fe08cea698e8445a87fa3effa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
