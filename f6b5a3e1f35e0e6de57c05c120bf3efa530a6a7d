@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff1e9e1_2e07f630",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-22T20:55:50Z",
+      "side": 1,
+      "message": "I understand but I come into this code probably 1 time per year so there is a big lift to get back up to speed - best to clean it all up as you wish.",
+      "parentUuid": "ad662f18_66a461af",
+      "revId": "f6b5a3e1f35e0e6de57c05c120bf3efa530a6a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d6869cb_c9f1b3a0",
@@ -59,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6770cd_9d75cfd6",
+        "filename": "go/src/infra/cros/recovery/internal/components/dolos/finduart.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-22T20:55:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d6869cb_c9f1b3a0",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "f6b5a3e1f35e0e6de57c05c120bf3efa530a6a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d40ebc0c_2ebee4c3",
@@ -96,6 +138,30 @@
           ]
         }
       ],
+      "revId": "f6b5a3e1f35e0e6de57c05c120bf3efa530a6a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e224a7_9d1b2324",
+        "filename": "go/src/infra/cros/recovery/internal/components/dolos/firmware_update.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-22T20:55:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d40ebc0c_2ebee4c3",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 27
+      },
       "revId": "f6b5a3e1f35e0e6de57c05c120bf3efa530a6a7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -147,6 +213,30 @@
           ]
         }
       ],
+      "revId": "f6b5a3e1f35e0e6de57c05c120bf3efa530a6a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ecd218_9246ca89",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-05-22T20:55:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "739109c5_6d6d2d8a",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 28
+      },
       "revId": "f6b5a3e1f35e0e6de57c05c120bf3efa530a6a7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
