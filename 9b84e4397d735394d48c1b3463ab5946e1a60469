@@ -207,6 +207,30 @@
       },
       "revId": "9b84e4397d735394d48c1b3463ab5946e1a60469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732eea0c_c73d5c87",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-22T09:17:51Z",
+      "side": 1,
+      "message": "well, it\u0027s better to re-run the step?\nif it is actually the same, it may cache hit, or so.\n\nmotivation of this is to make step run when something has changed, not skip as much as possible?",
+      "parentUuid": "6b156935_a01bc37f",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "9b84e4397d735394d48c1b3463ab5946e1a60469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
