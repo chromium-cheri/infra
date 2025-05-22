@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64292a8b_79b68da6",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-22T08:41:23Z",
+      "side": 1,
+      "message": "Ah, the edge hash is \"hash of inputs/outputs paths\".",
+      "parentUuid": "baf979c6_d52de3d8",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "1397673a5ced3e2bb04c5a933f70fc0aecdb49b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3461fc49_2f70f586",
         "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_edgechange_test.go",
         "patchSetId": 8
