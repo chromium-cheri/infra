@@ -1,0 +1,154 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad662f18_66a461af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-22T20:35:14Z",
+      "side": 1,
+      "message": "I was not expected that you will try to fix eveything in one cl. \n\n\nalso `nits` is something pointed but not must to be addressed, that is something i wish it will be like ...",
+      "revId": "f6b5a3e1f35e0e6de57c05c120bf3efa530a6a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d6869cb_c9f1b3a0",
+        "filename": "go/src/infra/cros/recovery/internal/components/dolos/finduart.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-22T20:35:14Z",
+      "side": 1,
+      "message": "nits: just in cases sugaring usually when it is one no parentness to improve readiness.",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "896deb60_d57f5754",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/dolos/finduart.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\tconst dolosSubCmdFindUart \u003d \"find-uartname\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6b5a3e1f35e0e6de57c05c120bf3efa530a6a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40ebc0c_2ebee4c3",
+        "filename": "go/src/infra/cros/recovery/internal/components/dolos/firmware_update.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-22T20:35:14Z",
+      "side": 1,
+      "message": "nits: this seems redundant",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a70ad793_ab70e557",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/components/dolos/firmware_update.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "\t\tdolosSubCmdUpdateFirmwareGlob \u003d \"update-firmware --firmware_version %s \"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6b5a3e1f35e0e6de57c05c120bf3efa530a6a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "739109c5_6d6d2d8a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-22T20:35:14Z",
+      "side": 1,
+      "message": "nits: if you correct names, maybe also here.",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c12e6e21_a3005330",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "// updateFirmwareExec update the firmware to the version in UFS if required.\nfunc updateFirmwareExec(ctx context.Context, info *execs.ExecInfo) error {\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/dolos/dolos_execs.go",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "\texecs.Register(\"dolos_update_firmware\", updateFirmwareExec)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6b5a3e1f35e0e6de57c05c120bf3efa530a6a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
