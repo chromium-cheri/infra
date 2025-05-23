@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58614040_8d93ef79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-23T08:59:29Z",
+      "side": 1,
+      "message": "I updated this according to https://crrev.com/c/6572055/4/build/config/siso/clang_unix.star#221",
+      "parentUuid": "7e9d0db0_a9d878ea",
+      "revId": "beba44b196349621acea10319b97080c73d13a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "040c2b2b_64e7ce8a",
