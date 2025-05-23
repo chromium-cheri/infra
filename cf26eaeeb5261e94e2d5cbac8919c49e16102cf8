@@ -16,6 +16,292 @@
       "message": "Need to change for lsnexus to send request to BOLS correctly. Please review. Thanks.",
       "revId": "cf26eaeeb5261e94e2d5cbac8919c49e16102cf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ca071a_544db22a",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-05-23T19:16:20Z",
+      "side": 1,
+      "message": "nit: should be logFullPathName here?",
+      "range": {
+        "startLine": 39,
+        "startChar": 46,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "261deedc_36054a15",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tfmt.Errorf(\"failed to create file %v: %w\", logFullPathName, err))\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "// LSNexusTestingInternal is the main function for lsnexus_testing.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf26eaeeb5261e94e2d5cbac8919c49e16102cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d4c924e_f31867bf",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-05-23T19:16:20Z",
+      "side": 1,
+      "message": "nit: workingDir",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f23cdf85_de7b1711",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "\tworkingDir      string\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "\tfs.StringVar(\u0026a.workingDir, \"working_dir\", defaultWorkingDir, fmt.Sprintf(\"Working directory. Default value is %s\", defaultWorkingDir))\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "\tos.MkdirAll(filepath.Join(a.workingDir, \"data\"), 0755)\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "\tlogFile, err :\u003d createLogFile(filepath.Join(a.workingDir, \"log\"))\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "// LSNexusTestingInternal is the main function for lsnexus_testing.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf26eaeeb5261e94e2d5cbac8919c49e16102cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665b2dcb_1341949f",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-05-23T19:16:20Z",
+      "side": 1,
+      "message": "I think return 2 is unreachable, Fatalln is followed by a call to os.Exit(1).",
+      "fixSuggestions": [
+        {
+          "fixId": "b79df769_1033ffd4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "cf26eaeeb5261e94e2d5cbac8919c49e16102cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ac378e_17ab20d1",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/servod.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-05-23T19:16:20Z",
+      "side": 1,
+      "message": "is anyone using this function? or you mean VerifyServodAPIs?",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "cf26eaeeb5261e94e2d5cbac8919c49e16102cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fdeecb7_04affe6a",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/servod.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-05-23T19:16:20Z",
+      "side": 1,
+      "message": "nit: Lid open",
+      "range": {
+        "startLine": 52,
+        "startChar": 54,
+        "endLine": 52,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "698f8fc8_cb031beb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/servod.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "\tlogger.Println(\"verifyServodSetGetLibOpen: Verifying Lid Open\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf26eaeeb5261e94e2d5cbac8919c49e16102cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98390ac_833cbf27",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/verify.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-05-23T19:16:20Z",
+      "side": 1,
+      "message": "nit: do we need add defer conn.Close() here?",
+      "fixSuggestions": [
+        {
+          "fixId": "e9e4cf26_12fd1dc1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/verify.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\tdefer conn.Close()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf26eaeeb5261e94e2d5cbac8919c49e16102cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
