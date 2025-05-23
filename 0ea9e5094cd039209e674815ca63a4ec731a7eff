@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d8a1d6_64da9cc8",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-23T02:32:38Z",
+      "side": 1,
+      "message": "This is the line that staticcheck initially complained about.\n\nBefore this CL there was no `mainErr` and `err`, there was just `err` used in a few places and sometimes shadowing other instances of `err`.\n\nStaticcheck detected that this value was never used.\n\nI did the simple thing and just added a dedicated variable to be overall error for the function as a whole.\n\nThat being said, I\u0027m not familiar with this code and would like some advice.",
+      "revId": "0ea9e5094cd039209e674815ca63a4ec731a7eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
