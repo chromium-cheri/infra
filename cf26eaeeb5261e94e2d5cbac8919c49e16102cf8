@@ -69,6 +69,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c17e23_2776de88",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-23T19:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3ca071a_544db22a",
+      "range": {
+        "startLine": 39,
+        "startChar": 46,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "cf26eaeeb5261e94e2d5cbac8919c49e16102cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d4c924e_f31867bf",
@@ -150,6 +174,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0a91114_fdba9143",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-23T19:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d4c924e_f31867bf",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 11
+      },
+      "revId": "cf26eaeeb5261e94e2d5cbac8919c49e16102cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "665b2dcb_1341949f",
@@ -205,6 +253,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d65f3a59_7730c622",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-23T19:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "665b2dcb_1341949f",
+      "revId": "cf26eaeeb5261e94e2d5cbac8919c49e16102cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7ac378e_17ab20d1",
@@ -218,6 +284,30 @@
       "writtenOn": "2025-05-23T19:16:20Z",
       "side": 1,
       "message": "is anyone using this function? or you mean VerifyServodAPIs?",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "cf26eaeeb5261e94e2d5cbac8919c49e16102cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd63c440_eede12f2",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/servod.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-23T19:27:30Z",
+      "side": 1,
+      "message": "It is used in line 27 of  go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/verify.go",
+      "parentUuid": "e7ac378e_17ab20d1",
       "range": {
         "startLine": 21,
         "startChar": 5,
@@ -269,6 +359,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f1cb0c_c14ce9fb",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/servod.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-23T19:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fdeecb7_04affe6a",
+      "range": {
+        "startLine": 52,
+        "startChar": 54,
+        "endLine": 52,
+        "endChar": 64
+      },
+      "revId": "cf26eaeeb5261e94e2d5cbac8919c49e16102cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a98390ac_833cbf27",
@@ -300,6 +414,24 @@
           ]
         }
       ],
+      "revId": "cf26eaeeb5261e94e2d5cbac8919c49e16102cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c75bae_c0710546",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/verify.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-23T19:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a98390ac_833cbf27",
       "revId": "cf26eaeeb5261e94e2d5cbac8919c49e16102cf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
