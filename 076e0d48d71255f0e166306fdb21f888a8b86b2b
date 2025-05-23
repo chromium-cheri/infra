@@ -22,6 +22,30 @@
       },
       "revId": "076e0d48d71255f0e166306fdb21f888a8b86b2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2e4cb8_3d5f1d33",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-05-23T00:39:27Z",
+      "side": 1,
+      "message": "Yes, thanks. Fixed locally, and ended up merging these two functions. Not sure if it makes much of a positive difference, seems about the same, but maybe slightly cleaner.",
+      "parentUuid": "7e20e312_50fc3410",
+      "range": {
+        "startLine": 507,
+        "startChar": 18,
+        "endLine": 507,
+        "endChar": 19
+      },
+      "revId": "076e0d48d71255f0e166306fdb21f888a8b86b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
