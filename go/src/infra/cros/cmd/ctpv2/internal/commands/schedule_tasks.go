@@ -491,10 +491,10 @@ func cancelRunningTask(ctx context.Context, scheduledBuild *buildbucketpb.Build,
 
 func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key string, buildReq *data.BuildRequest, wg *sync.WaitGroup, resultsChan chan<- *data.TestResults, retryNum int, dmc *dm.Client, buildsMapLen int, bbClient buildbucketpb.BuildsClient) {
 	defer wg.Done()
-	var err error
-	defer func(err error) {
-		cmd.ExecutionError = err
-	}(err)
+	var mainErr error
+	defer func() {
+		cmd.ExecutionError = mainErr
+	}()
 
 	suiteName := suiteName(buildReq.SuiteInfo)
 	stepName := key
@@ -502,7 +502,7 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 		stepName = fmt.Sprintf("%s-retry-%d", key, retryNum)
 	}
 	step, ctx := build.StartStep(rootCtx, stepName)
-	defer func() { step.End(err) }()
+	defer func() { step.End(mainErr) }()
 
 	// Construct test results
 	result := &data.TestResults{Key: key, Suite: suiteName, Attempt: retryNum, RequestKey: cmd.RequestKey, Name: fmt.Sprintf("%s_%s", suiteName, key), ShardIndex: buildReq.ShardNum, CreationTimestamp: time.Now(), TestCases: buildReq.OriginalTrReq.Tcs, IsALRun: cmd.IsAlRun}
@@ -521,7 +521,7 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 
 		logging.Infof(ctx, "SHARD Node Parent %s-%s: %+v found for key %s\n", shardNode.GetWorkUnit().Id, shardNode.GetWorkUnit().Name, shardNode.GetIndex(), key)
 
-		attemptNode, err = androidapi.NewWorkUnitNode(ctx, shardNode.GetWorkUnit().Id, shardNode.GetWorkUnit().InvocationId, androidapi.WULayerAttempt, shardNode, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
+		attemptNode, err := androidapi.NewWorkUnitNode(ctx, shardNode.GetWorkUnit().Id, shardNode.GetWorkUnit().InvocationId, androidapi.WULayerAttempt, shardNode, common.GetCTPEnvironment(cmd.BuildState.Build().GetBuilder()))
 		if err != nil {
 			setTopLevelError(ctx, step, result, resultsChan, err, attemptNode, nil, bbClient)
 			return
@@ -580,7 +580,7 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	}
 
 	if buildReq.Err != nil {
-		err = buildReq.Err
+		mainErr = buildReq.Err
 		setTopLevelError(ctx, step, result, resultsChan, buildReq.Err, attemptNode, nil, bbClient)
 		return
 	}
@@ -634,19 +634,21 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 				v.Value = "true"
 			}
 		}
+		var err error
 		scheduledBuild, leaseID, err = cmd.directBBScheduler.ScheduleRequest(ctx, req, step)
 
 		if err != nil {
-			err = fmt.Errorf("error while scheduling req: %w", err)
+			mainErr = fmt.Errorf("error while scheduling req: %w", err)
 			cmd.ObserveTrSchedulingFail(ctx, buildReq, err.Error(), trSchedulingStart)
 			setTopLevelError(ctx, step, result, resultsChan, err, attemptNode, nil, bbClient)
 			return
 		}
 	} else {
 		// BQ TODO log the request is in the scheduling tool (ie log the scheduke ID if possible?)
+		var err error
 		scheduledBuild, leaseID, err = cmd.Scheduler.ScheduleRequest(ctx, req, step)
 		if err != nil {
-			err = fmt.Errorf("error while scheduling req: %w", err)
+			mainErr = fmt.Errorf("error while scheduling req: %w", err)
 			cmd.ObserveTrSchedulingFail(ctx, buildReq, err.Error(), trSchedulingStart)
 			setTopLevelError(ctx, step, result, resultsChan, err, attemptNode, nil, bbClient)
 			return
@@ -663,8 +665,8 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 		// Return incomplete results so that we don't completely ignore this failure
 		// in the recipe summary step.
 		result.Results = getIncompleteRunResults(buildReq)
-		err = fmt.Errorf("dry run skipped running TR")
-		setTopLevelError(ctx, step, result, resultsChan, err, attemptNode, nil, bbClient)
+		mainErr = fmt.Errorf("dry run skipped running TR")
+		setTopLevelError(ctx, step, result, resultsChan, mainErr, attemptNode, nil, bbClient)
 		return
 	}
 
@@ -687,10 +689,10 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 		step.SetSummaryMarkdown(strings.Join(summaries, "\n"))
 	} else {
 		errStr := "no bbid found from scheduler as no device found due to unavailability or priority"
-		err = fmt.Errorf("%s", errStr)
-		cmd.ObserveTrSchedulingFail(ctx, buildReq, err.Error(), trSchedulingStart)
+		mainErr = fmt.Errorf("%s", errStr)
+		cmd.ObserveTrSchedulingFail(ctx, buildReq, mainErr.Error(), trSchedulingStart)
 
-		setTopLevelError(ctx, step, result, resultsChan, err, attemptNode, nil, bbClient)
+		setTopLevelError(ctx, step, result, resultsChan, mainErr, attemptNode, nil, bbClient)
 		return
 	}
 
@@ -806,7 +808,7 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 		logging.Infof(ctx, "bb status: %s", buildInfo.GetStatus())
 		if buildInfo.GetStatus() != buildbucketpb.Status_SUCCESS {
 			// setting this for the step to fail
-			err = fmt.Errorf("test_runner failed")
+			mainErr = fmt.Errorf("test_runner failed")
 		}
 
 		// If we are in an AL run then update the attempt with the results of
