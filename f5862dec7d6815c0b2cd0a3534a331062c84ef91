@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6ac146_cc9e769e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-05-23T15:36:04Z",
+      "side": 1,
+      "message": "Just to fully explain the inspiration.\n\nI created crrev/c/6569713 to replace this test with something a bit easier to maintain, using recordings to mock out the calls instead of hard coding them all.\n\nWhen I was finished, I realized that the test wasn\u0027t actually testing anything, and that this wasn\u0027t really testing anything either.",
+      "revId": "f5862dec7d6815c0b2cd0a3534a331062c84ef91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
