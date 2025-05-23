@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec8b5f0_6ecdd866",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-23T02:35:42Z",
+      "side": 1,
+      "message": "well, it seems slower for some reason...\n\nukai@ukai ...src/chromium/src % time siso ninja -C out/siso  -n -d explain\ndepot_tools/siso.py: Using Siso binary from SISO_PATH: /usr/local/google/home/ukai/go/bin/siso.\nninja: Entering directory `out/siso\u0027\nreapi instance: projects/rbe-chrome-untrusted/instances/default_instance\nninja explain: recorded in out/siso/siso_explain even without `-d explain`\n 3.07s load build.ninja\nninja: no work to do.\n10.85s Build Succeeded: 0 steps - 0.00/s\nsiso ninja -C out/siso -n -d explain  181.35s user 183.01s system 3062% cpu 11.900 total\n\n\nif stepManifest is passed in build.Edge\n\nukai@ukai ...src/chromium/src % time siso ninja -C out/siso  -n -d explain\ndepot_tools/siso.py: Using Siso binary from SISO_PATH: /usr/local/google/home/ukai/go/bin/siso.\nninja: Entering directory `out/siso\u0027\nreapi instance: projects/rbe-chrome-untrusted/instances/default_instance\nninja explain: recorded in out/siso/siso_explain even without `-d explain`\n 3.18s load build.ninja\nninja: no work to do.\n15.07s Build Succeeded: 0 steps - 0.00/s\nsiso ninja -C out/siso -n -d explain  171.42s user 375.34s system 3380% cpu 16.173 total",
+      "parentUuid": "c413c73e_790ad9a2",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 86
+      },
+      "revId": "30d4ee1b6c2879083150c5279565b350fea2a2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6880693_984131cc",
