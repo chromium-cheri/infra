@@ -140,7 +140,7 @@ func TestDepsGCCFixCmdInputs_ios(t *testing.T) {
 			"-o",
 			"obj/base/base.o",
 		},
-		Dir: "out/siso",
+		Dir:    "out/siso",
 	}
 
 	gcc := depsGCC{
