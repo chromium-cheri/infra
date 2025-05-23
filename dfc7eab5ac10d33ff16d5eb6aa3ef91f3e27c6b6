@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74491c39_b3e2116b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2025-05-23T03:08:37Z",
+      "side": 1,
+      "message": "I\u0027m not the right person to review this, please find someone familiar with the code.",
+      "revId": "dfc7eab5ac10d33ff16d5eb6aa3ef91f3e27c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8399d20_cc406326",
         "filename": "go/src/infra/cros/internal/gerrit/rest_client.go",
         "patchSetId": 1
