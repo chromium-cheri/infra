@@ -69,6 +69,24 @@
       "parentUuid": "d8399d20_cc406326",
       "revId": "dfc7eab5ac10d33ff16d5eb6aa3ef91f3e27c6b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "932e3c89_c3185d2d",
+        "filename": "go/src/infra/cros/internal/gerrit/rest_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-23T17:48:41Z",
+      "side": 1,
+      "message": "Should be fine. ¯\\\\_(ツ)_/¯",
+      "parentUuid": "44650d32_cc3f4ae1",
+      "revId": "dfc7eab5ac10d33ff16d5eb6aa3ef91f3e27c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
