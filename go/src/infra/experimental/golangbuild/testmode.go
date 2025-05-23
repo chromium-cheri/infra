@@ -103,7 +103,7 @@ func (r *testRunner) Run(ctx context.Context, spec *buildSpec, opts runOptions) 
 	if opts.fetchOnly() {
 		return nil
 	}
-	return runSubrepoTests(ctx, spec, repoDir, ports)
+	return runSubrepoTests(ctx, spec, repoDir, r.shard, ports)
 }
 
 // testShard is a test shard identity that can be used to deterministically filter tests.
@@ -301,7 +301,7 @@ func fetchSubrepo(ctx context.Context, spec *buildSpec, randomizeDir bool) (repo
 // fetches their dependencies, and tests the modules.
 //
 // It returns an infrastructure error if used on the main Go repository.
-func runSubrepoTests(ctx context.Context, spec *buildSpec, repoDir string, ports []*golangbuildpb.Port) (err error) {
+func runSubrepoTests(ctx context.Context, spec *buildSpec, repoDir string, shard testShard, ports []*golangbuildpb.Port) (err error) {
 	step, ctx := build.StartStep(ctx, "run tests")
 	defer endStep(step, &err)
 
@@ -409,9 +409,11 @@ Testing any Go packages inside such modules is not supported.`, m.Path, m.RepoRe
 		return err
 	}
 
-	// Log `go env [-changed]` output on modules to be tested for debugging convenience.
-	logGoEnvForModules(ctx, spec, modules, false)
-	logGoEnvForModules(ctx, spec, modules, true)
+	if shard.shardID == 0 {
+		// Log `go env [-changed]` output on modules to be tested for debugging convenience.
+		logGoEnvForModules(ctx, spec, modules, false)
+		logGoEnvForModules(ctx, spec, modules, true)
+	}
 
 	// Test modules in this specific subrepo.
 	// If testing any one nested module or port fails, keep going and report all at the end.

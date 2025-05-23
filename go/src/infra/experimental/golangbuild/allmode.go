@@ -59,5 +59,5 @@ func (r *allRunner) Run(ctx context.Context, spec *buildSpec, opts runOptions) e
 	if opts.fetchOnly() {
 		return nil
 	}
-	return runSubrepoTests(ctx, spec, repoDir, ports)
+	return runSubrepoTests(ctx, spec, repoDir, noSharding, ports)
 }
