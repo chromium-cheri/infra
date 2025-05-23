@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff8793f_d9e6fc27",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-23T00:57:47Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"chagned\" is a possible misspelling of \"changed\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"chagned\" is a possible misspelling of \"changed\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 64,
+        "startChar": 39,
+        "endLine": 64,
+        "endChar": 46
+      },
+      "revId": "9a7c689c0ec4472fc644ba6f912f5a23f022022b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f49c4969_efef9cee",
+        "filename": "go/src/infra/build/siso/README.md",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-23T00:57:47Z",
+      "side": 1,
+      "message": "inputs/outputs",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fe1b0ee6_9e6d86bf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/README.md",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "1. **Re-run when inputs/outputs list has chagned***\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/README.md",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "   * **Siso:** similar with [n2](https://neugierig.org/software/blog/2022/03/n2.html)\n     re-run when inputs/outputs list has changed too.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9a7c689c0ec4472fc644ba6f912f5a23f022022b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e4684b_cef01c1e",
+        "filename": "go/src/infra/build/siso/build/step_manifest.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-23T00:57:47Z",
+      "side": 1,
+      "message": "Why not using the same logic with before here?",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 21
+      },
+      "revId": "9a7c689c0ec4472fc644ba6f912f5a23f022022b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
