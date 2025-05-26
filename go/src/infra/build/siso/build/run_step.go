@@ -172,7 +172,7 @@ func (b *Builder) runStep(ctx context.Context, step *Step) (err error) {
 		b.teardownRSP(ctx, step)
 	}()
 
-	// expand inputs to get full action inputs unless deps=gcc,msvc
+	// expand inputs to get full action inputs unless deps=gcc,msvc with main supported source files.
 	depsExpandInputs(ctx, b, step)
 
 	runCmd := b.runStrategy(ctx, step)
