@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51fc0e13_545819db",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-05-26T15:05:22Z",
+      "side": 1,
+      "message": "nit: Wondering if we should add `int64` to those two as well?",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "14aaa8fd_745d043c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "\tdeviceManagerDevicesN int64 \u003d 0\n\tufsDevicesN           int64 \u003d 0\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "\t\tdeviceManagerDevicesN \u003d int64(len(devices))\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": "\t\tufsDevicesN \u003d int64(len(devicesUfs))\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": "\t\tupsertedDevicesN +\u003d int64(rowsAffected)\n"
+            },
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": "\tdeletedDevicesN +\u003d int64(n)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9e73877ad324503bd2bd4d150318bc68f19f63ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
