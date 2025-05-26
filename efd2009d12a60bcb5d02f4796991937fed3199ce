@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f721df1_b2819426",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-26T01:38:53Z",
+      "side": 1,
+      "message": "I think this will run on all deps\u003dgcc,msvc even when it\u0027s not necessary. Can this make it run when:\n1) deps isn\u0027t gcc/msvc,\n2) or, ScanDepsParams\u0027s Sources are empty? \nSee also here:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go;l\u003d38;drc\u003d7b4fd13cd2284b1d8eab00a241fdf8c2f5bad4e0\n\nAlso, scapdeps shouldn\u0027t run when the case 2)?",
+      "revId": "efd2009d12a60bcb5d02f4796991937fed3199ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
