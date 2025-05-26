@@ -80,6 +80,30 @@
       ],
       "revId": "9e73877ad324503bd2bd4d150318bc68f19f63ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "861df6d9_cb564276",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-05-26T15:09:24Z",
+      "side": 1,
+      "message": "Actually will add one more conversion. But for the consistency I think we can do that.",
+      "parentUuid": "51fc0e13_545819db",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "9e73877ad324503bd2bd4d150318bc68f19f63ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
