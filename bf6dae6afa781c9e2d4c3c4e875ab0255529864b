@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6a13a5_04067278",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/settings.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3581678
+      },
+      "writtenOn": "2025-05-26T15:06:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9700d24_08988b30",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "revId": "bf6dae6afa781c9e2d4c3c4e875ab0255529864b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88f8da62_ed5f625f",
@@ -99,6 +123,30 @@
           ]
         }
       ],
+      "revId": "bf6dae6afa781c9e2d4c3c4e875ab0255529864b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90cf42df_220277fd",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/subcmds/settings.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3581678
+      },
+      "writtenOn": "2025-05-26T15:06:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88f8da62_ed5f625f",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 16
+      },
       "revId": "bf6dae6afa781c9e2d4c3c4e875ab0255529864b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
