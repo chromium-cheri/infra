@@ -16,6 +16,24 @@
       "message": "LED Testing.\n\n3D:\nhttps://ci.chromium.org/b/8713674029254975169\nhttps://ci.chromium.org/b/8713674028367075873\nhttps://ci.chromium.org/b/8713674027376353217\n\npretest-container-filter:\nhttps://ci.chromium.org/b/8713674021565634417\n\nAL:\nhttps://ci.chromium.org/b/8713674026586373857\n\nfirmware-filter:\nhttps://ci.chromium.org/b/8713674025618723185\n\nPartner:\nhttps://ci.chromium.org/b/8713674024812584945\nhttps://ci.chromium.org/b/8713674024122545089\nhttps://ci.chromium.org/b/8713674023423546993\nhttps://ci.chromium.org/b/8713674022686173953",
       "revId": "8ac10d59abdd19ea0a78f9811d8faf0a52947bf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc353983_7540c727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-27T23:59:05Z",
+      "side": 1,
+      "message": "Each LED was launched with 100 CTPs, causing roughly 1000 LEDs for concurrent testing.",
+      "parentUuid": "db683c3a_5569e2eb",
+      "revId": "8ac10d59abdd19ea0a78f9811d8faf0a52947bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
