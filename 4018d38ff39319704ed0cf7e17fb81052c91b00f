@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f194a9c_a209ac3e",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-27T18:28:04Z",
+      "side": 1,
+      "message": "Updated based on times from testing.",
+      "parentUuid": "c3a32999_81f1685b",
+      "revId": "4018d38ff39319704ed0cf7e17fb81052c91b00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae3d9ff4_a7e03c4d",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b8ca895_900eed70",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-27T18:28:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae3d9ff4_a7e03c4d",
+      "revId": "4018d38ff39319704ed0cf7e17fb81052c91b00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18f17319_f211ad67",
@@ -82,6 +118,30 @@
       "writtenOn": "2025-05-22T21:50:52Z",
       "side": 1,
       "message": "i would convert it to the action to run if that not in the scope. as when we run verify non or recovery will be triggered and as result the pasit will failed.\n\n```\n\"Container is running\": {\n\tDocs: []string{\n\t\t\"Verifies that the container\u0027s address is in the context scope.\",\n\t},\n\tConditions: []string{\n\t\t\"CrosToolRunner is up\",\n\t\t\"ctr_passport_address_not_in_scope\",\n\t},\n\tExecName: \"ctr_passport_start\",\n}\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "revId": "4018d38ff39319704ed0cf7e17fb81052c91b00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d726a9c_e02dee7f",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-27T18:28:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18f17319_f211ad67",
       "range": {
         "startLine": 25,
         "startChar": 4,
@@ -115,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c1d4c14_180cce06",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-27T18:28:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b99a51ab_70cf5f23",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 52
+      },
+      "revId": "4018d38ff39319704ed0cf7e17fb81052c91b00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "698fcd92_7d2a4dd6",
@@ -138,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d602050_41c7b587",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-27T18:28:04Z",
+      "side": 1,
+      "message": "We always want to reset them always to make sure they\u0027re left in the `off` state in case a test left them on.",
+      "parentUuid": "698fcd92_7d2a4dd6",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "4018d38ff39319704ed0cf7e17fb81052c91b00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10d11a79_e0a1a2da",
@@ -151,6 +259,30 @@
       "writtenOn": "2025-05-22T21:50:52Z",
       "side": 1,
       "message": "please try to avoid set extra dependencies as it complicate the trees and make it less readable. if you set dependenecy only if you think the dependency is flaky. for example servo plan has checks for ssh as access to labstations was flaky before.",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 6
+      },
+      "revId": "4018d38ff39319704ed0cf7e17fb81052c91b00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c75f1a_50d1cada",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-05-27T18:28:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10d11a79_e0a1a2da",
       "range": {
         "startLine": 45,
         "startChar": 4,
