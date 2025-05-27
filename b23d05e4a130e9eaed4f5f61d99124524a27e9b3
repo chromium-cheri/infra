@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe5c6cc9_e95cbfac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-05-27T19:27:38Z",
+      "side": 1,
+      "message": "We prefer includes a `TEST` field in here to indicates what kind of testing has been done, some examples:\n* `TEST\u003dNone` if not test has been done.\n* `TEST\u003dgo test ./...` unittest, where it would caught missing generated configs in this case.",
+      "revId": "b23d05e4a130e9eaed4f5f61d99124524a27e9b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c924c932_b658802b",
+        "filename": "go/src/infra/cros/recovery/config/config_dolos.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-05-27T19:27:38Z",
+      "side": 1,
+      "message": "Looks like we\u0027re missing generated file in here, you can run `make trees` inside `src/infra/cros/recovery/` to generate these files.",
+      "revId": "b23d05e4a130e9eaed4f5f61d99124524a27e9b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
