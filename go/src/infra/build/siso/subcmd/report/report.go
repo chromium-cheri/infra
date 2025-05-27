@@ -219,6 +219,10 @@ func (c *run) archive(ctx context.Context) (err error) {
 			return fmt.Errorf("failed to write data of %s: %w", fname, err)
 		}
 	}
+	if err := tw.Flush(); err != nil {
+		return fmt.Errorf("failed to flush tar writer: %w", err)
+	}
 	ui.Default.PrintLines(fmt.Sprintf("report file: %s\n", f.Name()))
-	return tw.Flush()
+	fmt.Fprint(os.Stderr, "\n")
+	return nil
 }
