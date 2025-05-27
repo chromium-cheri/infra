@@ -34,6 +34,24 @@
       "parentUuid": "201ce5ac_aaa38e92",
       "revId": "9ad0007b50a06faa7b7c3313f52055732fa6aba3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577e1db8_35262836",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-05-27T20:22:01Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/ui/p/golang/builders/ci-workers/gotip-linux-amd64-longtest-aliastypeparams-test_only/b8713691688747652561/overview is a build, https://logs.chromium.org/logs/golang/buildbucket/cr-buildbucket/8713691688747652561/+/u/step/10/log/2 is the output. if you scroll all the way past the JSON output, you\u0027ll see the intended output.",
+      "parentUuid": "d7791c2c_1c6c96de",
+      "revId": "9ad0007b50a06faa7b7c3313f52055732fa6aba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
