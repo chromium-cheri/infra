@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "459a42c6_41293b0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-05-27T20:33:22Z",
+      "side": 1,
+      "message": "Are there some DUTs/labstations we can play with? Or we can only run some real deploy tasks?",
+      "parentUuid": "857045f2_1a19c0ed",
+      "revId": "23711fd0b2c30fe479ad701fb13f0ab88f961c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5dec8af7_8eb05a09",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
         "patchSetId": 1
@@ -49,6 +67,30 @@
       "writtenOn": "2025-05-27T19:49:02Z",
       "side": 1,
       "message": "nits: technically that is a unit-name which is o1 or more DUTs. lets keep previous name.",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 328,
+        "endChar": 9
+      },
+      "revId": "23711fd0b2c30fe479ad701fb13f0ab88f961c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "733e179e_f15ffa84",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-05-27T20:33:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dec8af7_8eb05a09",
       "range": {
         "startLine": 328,
         "startChar": 2,
