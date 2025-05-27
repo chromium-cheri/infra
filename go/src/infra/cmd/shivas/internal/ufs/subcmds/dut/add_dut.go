@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/infra/cmd/shivas/site"
 	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/infra/cmdsupport/cmdlib"
+	"go.chromium.org/infra/libs/fleet/device"
 	"go.chromium.org/infra/libs/skylab/buildbucket"
 	"go.chromium.org/infra/libs/skylab/common/heuristics"
 	swarming "go.chromium.org/infra/libs/swarming"
@@ -324,12 +325,17 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 		}
 
 		// Trigger Deployment Job
-		unitName := param.DUT.GetName()
-		deployBuilderHive := ufsUtil.GetHiveForDut(unitName, c.hive)
+		dutName := param.DUT.GetName()
+		deployBuilderHive := ufsUtil.GetHiveForDut(dutName, c.hive)
 		realBuilderName := buildbucket.BuilderNamePerHive(utils.DeploymentBuilderName, deployBuilderHive)
-		adminParams, err := utils.PrepareAdminParams(ctx, unitName, realBuilderName, e.AdminService, ic, authOpts)
+		adminParams, err := utils.PrepareAdminParams(ctx, dutName, realBuilderName, e.AdminService, ic, authOpts)
 		if err != nil {
 			return errors.Annotate(err, "creating Scheduling client").Err()
+		}
+		di, err := device.GetDeviceInfo(ctx, ic, dutName)
+		if err != nil {
+			fmt.Fprintf(a.GetErr(), "%s: failed to get device info %s\n", dutName, err)
+			continue
 		}
 
 		url, _, err := buildbucket.CreateTask(
@@ -338,7 +344,8 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 			adminParams.SchedukeClient,
 			buildbucket.CipdVersion(c.latestVersion),
 			&buildbucket.Params{
-				UnitName:           unitName,
+				UnitName:           dutName,
+				UnitID:             di.ID,
 				TaskName:           string(buildbucket.Deploy),
 				BuilderName:        realBuilderName,
 				BuilderBucket:      c.deployBBBucket,
