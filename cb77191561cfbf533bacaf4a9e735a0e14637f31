@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe5bf5c_3b8584d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-05-27T14:20:21Z",
+      "side": 1,
+      "message": "This is pt1 of multiple changes required to add a new ignoreVarCat parameter to ignore tests with VariantCategory metadata populated in legacy hw scheduling runs.",
+      "revId": "cb77191561cfbf533bacaf4a9e735a0e14637f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
