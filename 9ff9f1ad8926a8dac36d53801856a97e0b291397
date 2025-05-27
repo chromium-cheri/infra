@@ -16,6 +16,64 @@
       "message": "ping?",
       "revId": "9ff9f1ad8926a8dac36d53801856a97e0b291397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc2cbaa_cced564c",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-27T02:26:05Z",
+      "side": 1,
+      "message": "Do I understand correctly that scandeps still runs even when Sources are empty with this CL?",
+      "revId": "9ff9f1ad8926a8dac36d53801856a97e0b291397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192652f7_5748e43f",
+        "filename": "go/src/infra/build/siso/build/run_step.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-27T02:26:05Z",
+      "side": 1,
+      "message": "such as .c, .cc, .mm etc\ndeps gcc,msvc for rust and cxx module compiles will still rely on `depsExpandInputs` instead of scandeps.",
+      "range": {
+        "startLine": 175,
+        "startChar": 70,
+        "endLine": 175,
+        "endChar": 97
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eb362f35_70211a87",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/run_step.go",
+              "range": {
+                "startLine": 175,
+                "startChar": 0,
+                "endLine": 176,
+                "endChar": 0
+              },
+              "replacement": "\t// expand inputs to get full action inputs unless deps\u003dgcc,msvc with main supported source files such as .c, .cc, .mm etc.\n\t// deps gcc,msvc for rust and cxx module compiles will still rely on `depsExpandInputs` instead of scandeps.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9ff9f1ad8926a8dac36d53801856a97e0b291397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
