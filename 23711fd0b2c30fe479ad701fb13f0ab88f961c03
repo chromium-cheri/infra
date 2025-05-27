@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a57ef77_acd0cc65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-27T21:45:37Z",
+      "side": 1,
+      "message": "only real deploy task. any device should be able to pass deployment. you can make fake DUT which will not run anything and will be canceled. and then remove it from UFS.",
+      "parentUuid": "459a42c6_41293b0f",
+      "revId": "23711fd0b2c30fe479ad701fb13f0ab88f961c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5dec8af7_8eb05a09",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
         "patchSetId": 1
