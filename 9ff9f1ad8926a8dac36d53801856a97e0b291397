@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ff20526_bb3a11f3",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-27T05:01:00Z",
+      "side": 1,
+      "message": "I think so.",
+      "parentUuid": "fcc2cbaa_cced564c",
+      "revId": "9ff9f1ad8926a8dac36d53801856a97e0b291397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "192652f7_5748e43f",
         "filename": "go/src/infra/build/siso/build/run_step.go",
         "patchSetId": 11
@@ -72,6 +90,30 @@
           ]
         }
       ],
+      "revId": "9ff9f1ad8926a8dac36d53801856a97e0b291397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa30f946_0db859f8",
+        "filename": "go/src/infra/build/siso/build/run_step.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-05-27T05:01:00Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "192652f7_5748e43f",
+      "range": {
+        "startLine": 175,
+        "startChar": 70,
+        "endLine": 175,
+        "endChar": 97
+      },
       "revId": "9ff9f1ad8926a8dac36d53801856a97e0b291397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
