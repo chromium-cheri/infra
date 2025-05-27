@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e869dc_50eca253",
+        "filename": "go/src/infra/build/siso/build/experiments.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-27T02:54:46Z",
+      "side": 1,
+      "message": "I misread that this is disabled by default, since I concerned the build perf regression 😐 \nBut, it doesn\u0027t seem producing any regression so far.\nhttps://screenshot.googleplex.com/3dey5ViV5tBMWQS \n\nSo we can remove this flag as I don\u0027t think this experiment flag will be used.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "218dc31109b1f821c47053c46c0e066058b4601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
