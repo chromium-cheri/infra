@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c98f5a9_f48da6a0",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-05-27T19:54:22Z",
+      "side": 1,
+      "message": "on second thought, seeing your next CL, I think we may want to log it in all shards. two problems:\n1. it\u0027s not clear in the UI which is shard 0.\n2. when a test fails in some shard and we want to inspect the environment, we have to check a _different_ shard to see the information.\n\nI would prefer, I think, if we just logged this everywhere unconditionally.",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "db63f78942eeeccb4d46366adbf019f4ab18a818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
