@@ -16,6 +16,47 @@
       "message": "Could you leave explanation why we compare with current time here?",
       "revId": "057865a0508fecc5ac0bd034c68c9c8136c50ce9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f262ac9e_c2c64911",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-27T08:38:03Z",
+      "side": 1,
+      "message": "Btw, do you still need this comparison?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "279c8d3d_8f29ec92",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/subcmd/ninja/ninja_test.go",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "057865a0508fecc5ac0bd034c68c9c8136c50ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
