@@ -16,6 +16,47 @@
       "message": "Is there an easy way to test the deploy commands?",
       "revId": "23711fd0b2c30fe479ad701fb13f0ab88f961c03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857045f2_1a19c0ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-27T19:49:02Z",
+      "side": 1,
+      "message": "only try to add and deploy devices.",
+      "parentUuid": "3da79653_b260c3f0",
+      "revId": "23711fd0b2c30fe479ad701fb13f0ab88f961c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dec8af7_8eb05a09",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-27T19:49:02Z",
+      "side": 1,
+      "message": "nits: technically that is a unit-name which is o1 or more DUTs. lets keep previous name.",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 328,
+        "endChar": 9
+      },
+      "revId": "23711fd0b2c30fe479ad701fb13f0ab88f961c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
