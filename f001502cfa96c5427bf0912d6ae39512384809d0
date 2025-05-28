@@ -98,6 +98,24 @@
       "parentUuid": "be6c6547_1405131a",
       "revId": "f001502cfa96c5427bf0912d6ae39512384809d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b446de4_0e8f64a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2025-05-28T17:50:39Z",
+      "side": 1,
+      "message": "@cdelagarza@google.com the scope of this CL is now reduced and we no longer specifically need Aziz to chime in. Can you TAL?",
+      "parentUuid": "35bf024f_9cd2517e",
+      "revId": "f001502cfa96c5427bf0912d6ae39512384809d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
