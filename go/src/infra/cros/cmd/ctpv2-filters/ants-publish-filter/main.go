@@ -32,6 +32,7 @@ type ANTSPublishUpdater struct {
 	InvocationID string
 	WorkUnitID   string
 	AccountID    string
+	UseTfPlugIn  bool
 }
 
 func (apu *ANTSPublishUpdater) Init(args []string) error {
@@ -40,6 +41,7 @@ func (apu *ANTSPublishUpdater) Init(args []string) error {
 	fs.StringVar(&apu.InvocationID, "invocation-id", "", "ants invocation id")
 	fs.StringVar(&apu.WorkUnitID, "workunit-id", "", "parent workunit id")
 	fs.StringVar(&apu.AccountID, "account-id", "", "account id")
+	fs.BoolVar(&apu.UseTfPlugIn, "use-tf-plugin", false, "enables TF Ants plugin")
 
 	return fs.Parse(args)
 }
@@ -75,6 +77,8 @@ func (apu *ANTSPublishUpdater) antsPublishMetadata() *metadata.PublishAntsMetada
 	if apu.AccountID != "" {
 		publishMetadata.AccountId = apu.AccountID
 	}
+
+	publishMetadata.IsTfPluginEnabled = apu.UseTfPlugIn
 
 	return publishMetadata
 }

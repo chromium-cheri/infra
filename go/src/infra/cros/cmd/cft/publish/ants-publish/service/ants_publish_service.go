@@ -437,7 +437,7 @@ func (aps *AntsPublishService) UploadArtifacts(ctx context.Context) error {
 		}
 
 		// Skip directories.
-		if info.IsDir() {
+		if info.IsDir() || strings.Contains(path, "cros-test") {
 			return nil
 		}
 
