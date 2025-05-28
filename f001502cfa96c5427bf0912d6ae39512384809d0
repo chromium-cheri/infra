@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a4586ca_dc4560b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2025-05-28T17:35:45Z",
+      "side": 1,
+      "message": "Let\u0027s just update this CL description saying we\u0027re only updating the PDK branch in this CL.\n\nWe will do git_main-al-dev to git_main-throttled in another change as indicated by your TODO.",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "f001502cfa96c5427bf0912d6ae39512384809d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be6c6547_1405131a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
