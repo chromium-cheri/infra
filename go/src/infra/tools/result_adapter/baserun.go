@@ -129,7 +129,11 @@ func (r *baseRun) runTestCmd(ctx context.Context, args []string) (output []byte,
 	}
 	cmd := exec.CommandContext(cmdCtx, args[0], args[1:]...)
 	cmd.Stdin = os.Stdin
-	cmd.Stdout = io.MultiWriter(stdoutBuf, os.Stdout)
+	if r.captureOutput {
+		cmd.Stdout = stdoutBuf
+	} else {
+		cmd.Stdout = io.MultiWriter(stdoutBuf, os.Stdout)
+	}
 	cmd.Stderr = os.Stderr
 
 	// Launch the command w/o the result_sink section in lucictx, in case the test
