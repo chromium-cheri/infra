@@ -16,6 +16,24 @@
       "message": "Is this how I add a new wheel with a new version?",
       "revId": "58a2f54de561a42b31aa4dcb1ae8c3379f299346",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04388c9_e0574f83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-05-28T16:56:12Z",
+      "side": 1,
+      "message": "For pure python wheels, yeah. fancl@ is the proper PoC for this system tho. So should let them stamp too.",
+      "parentUuid": "b718fdf3_016ff4ad",
+      "revId": "58a2f54de561a42b31aa4dcb1ae8c3379f299346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
