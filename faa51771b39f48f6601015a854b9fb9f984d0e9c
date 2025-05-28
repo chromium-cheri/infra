@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56bd20e3_facdabef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-05-28T01:10:48Z",
+      "side": 1,
+      "message": "I don\u0027t know how many CLs are blocked from landing by these files not being exempted from static analysis (temporarily).\n\nSo I submitted it.\n\nI will answer for this if I made a mistake.",
+      "revId": "faa51771b39f48f6601015a854b9fb9f984d0e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
