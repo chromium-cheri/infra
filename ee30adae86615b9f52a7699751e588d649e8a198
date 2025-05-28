@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6c0a3f_c5ff4d91",
+        "filename": "go/src/infra/tools/result_adapter/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-05-28T17:24:43Z",
+      "side": 1,
+      "message": "Consider writing down the intended meaning of this field since it currently has no doc comment at all, and has proven to be fairly important.",
+      "revId": "ee30adae86615b9f52a7699751e588d649e8a198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
