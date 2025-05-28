@@ -61,7 +61,7 @@ var (
 // e.g.
 //
 //	SISO_LIMITS=step=1024,local=8,remote=80
-func DefaultLimits(ctx context.Context) Limits {
+func DefaultLimits(ctx context.Context, batch bool) Limits {
 	limitOnce.Do(func() {
 		numCPU := runtimex.NumCPU()
 		stepLimit := limitForStep(ctx, numCPU)
@@ -70,7 +70,7 @@ func DefaultLimits(ctx context.Context) Limits {
 			Preproc:   stepLimit,
 			ScanDeps:  scanDepsLimitFactor * numCPU,
 			Local:     numCPU,
-			FastLocal: limitForFastLocal(numCPU),
+			FastLocal: limitForFastLocal(numCPU, batch),
 			Remote:    limitForRemote(ctx, numCPU),
 			REWrap:    limitForREWrapper(ctx, numCPU),
 			Cache:     stepLimitFactor * numCPU,
@@ -176,14 +176,20 @@ func limitForRemote(ctx context.Context, numCPU int) int {
 	return limit
 }
 
-func limitForFastLocal(numCPU int) int {
+func limitForFastLocal(numCPU int, batch bool) int {
 	// We want to use local resources on powerful machine (but not so
 	// many, as it needs to run local only steps too),
 	// but not want to use on cheap machine (*-standard-8 etc).
 	// So don't use fast local if cpus < 32.
 	// 64 cpus -> 2
 	// 128 cpus -> 6
-	return max(0, numCPU-32) / 16
+	n := max(0, numCPU-32) / 16
+	// for non-batch case (e.g. developer's build. builder uses batch
+	// mode), use fast-local for better incremental build for small change.
+	if !batch && n == 0 {
+		n = 1
+	}
+	return n
 }
 
 func limitForREWrapper(ctx context.Context, numCPU int) int {
