@@ -159,6 +159,30 @@
       },
       "revId": "e21a9230c360b1d766ed6a3f9eae8546a5d94d49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "237c0950_88f2ea34",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-28T05:34:11Z",
+      "side": 1,
+      "message": "I\u0027m afraid it would be too much for many core machines",
+      "parentUuid": "34e7e3dc_0d61550e",
+      "range": {
+        "startLine": 186,
+        "startChar": 19,
+        "endLine": 186,
+        "endChar": 22
+      },
+      "revId": "e21a9230c360b1d766ed6a3f9eae8546a5d94d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
