@@ -51,6 +51,29 @@
       ],
       "revId": "d39ced7c46693da9dfb0c755e54134831e124505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b2f34f_48b264ca",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-28T01:20:02Z",
+      "side": 1,
+      "message": "why not just use dut-topology here and create it before create a service? that simplify changes as we expect topology, right.\n\nwe can just rename New to NewCLI and NewServer and receive of file or params.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "d39ced7c46693da9dfb0c755e54134831e124505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
