@@ -88,6 +88,29 @@
       },
       "revId": "e21a9230c360b1d766ed6a3f9eae8546a5d94d49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa22c6f_25c8926c",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-28T05:30:30Z",
+      "side": 1,
+      "message": "I wonder if we want just `numCPU / 16` for non batch mode.\n(Ideally, non-linear function would be better to utilize more CPUs on powerful machine.)",
+      "range": {
+        "startLine": 186,
+        "startChar": 19,
+        "endLine": 186,
+        "endChar": 22
+      },
+      "revId": "e21a9230c360b1d766ed6a3f9eae8546a5d94d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
