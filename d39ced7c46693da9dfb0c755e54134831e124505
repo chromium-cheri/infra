@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bfb5a29_9bd1efc6",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/parser/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-28T01:35:31Z",
+      "side": 1,
+      "message": "Thank you for catching the bug.",
+      "parentUuid": "83c9c827_e75e739e",
+      "revId": "d39ced7c46693da9dfb0c755e54134831e124505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40b2f34f_48b264ca",
@@ -66,6 +84,30 @@
       "writtenOn": "2025-05-28T01:20:02Z",
       "side": 1,
       "message": "why not just use dut-topology here and create it before create a service? that simplify changes as we expect topology, right.\n\nwe can just rename New to NewCLI and NewServer and receive of file or params.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "d39ced7c46693da9dfb0c755e54134831e124505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7eea92_9d62707b",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-28T01:35:31Z",
+      "side": 1,
+      "message": "1. we don\u0027t really need the whole DUT topology. \n2. construct the DUT topology can be complicate.\n3. If we receive the DUT topology from GRPC, LsNexus GRPC will not be stateless. I prefer to have the LsNexus GRPC to be stateless.\n\nWe can discuss refactoring in future. We are short in time. I think it better to do it this way first.\n\nThanks.",
+      "parentUuid": "40b2f34f_48b264ca",
       "range": {
         "startLine": 41,
         "startChar": 1,
