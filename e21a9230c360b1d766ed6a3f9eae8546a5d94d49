@@ -231,6 +231,30 @@
       },
       "revId": "e21a9230c360b1d766ed6a3f9eae8546a5d94d49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd407aa6_177a41f5",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-28T06:16:50Z",
+      "side": 1,
+      "message": "Discussed offline: it\u0027s not so effective to increase fastlocal. It\u0027s better to have another feature to run local when slow remote executions are detected.",
+      "parentUuid": "64cb4e15_435dd804",
+      "range": {
+        "startLine": 186,
+        "startChar": 19,
+        "endLine": 186,
+        "endChar": 22
+      },
+      "revId": "e21a9230c360b1d766ed6a3f9eae8546a5d94d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
