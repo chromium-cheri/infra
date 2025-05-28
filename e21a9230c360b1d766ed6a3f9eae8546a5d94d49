@@ -207,6 +207,30 @@
       },
       "revId": "e21a9230c360b1d766ed6a3f9eae8546a5d94d49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64cb4e15_435dd804",
+        "filename": "go/src/infra/build/siso/build/limits.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-28T05:55:05Z",
+      "side": 1,
+      "message": "\u003e Let\u0027s check how many local CPUs was used by Reclient.\n\nIt seems Reclient uses 20% of CPUs. It\u0027s worth experimenting to find a better default.\nhttps://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:reclient_helper.py;l\u003d267;drc\u003d7109d59981449cd0bb4f752074a9f4de5a4a991b\n\nBut, it will be out of the scope of this CL.",
+      "parentUuid": "07916a86_5bffb964",
+      "range": {
+        "startLine": 186,
+        "startChar": 19,
+        "endLine": 186,
+        "endChar": 22
+      },
+      "revId": "e21a9230c360b1d766ed6a3f9eae8546a5d94d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
