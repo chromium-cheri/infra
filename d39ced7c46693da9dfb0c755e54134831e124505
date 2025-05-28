@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca8334f_594e7490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-28T00:56:13Z",
+      "side": 1,
+      "message": "It turns out that we cannot create a temporary file and pass to LsNexus container in CFT at that moment. Therefore, we need to split those DUT topology related information into different flags. We need this change to integrate LsNexus container to CFT. Please review. Thanks.",
+      "revId": "d39ced7c46693da9dfb0c755e54134831e124505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
