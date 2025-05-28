@@ -40,6 +40,30 @@
       ],
       "revId": "e21a9230c360b1d766ed6a3f9eae8546a5d94d49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c7dc3be_dd55c0b6",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-28T05:00:50Z",
+      "side": 1,
+      "message": "ah, but better to able to set SISO_LIMITS\u003dfastlocal\u003d\u003cx\u003e even when batch mode?",
+      "parentUuid": "2982b73d_4310639e",
+      "range": {
+        "startLine": 290,
+        "startChar": 4,
+        "endLine": 290,
+        "endChar": 21
+      },
+      "revId": "e21a9230c360b1d766ed6a3f9eae8546a5d94d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
