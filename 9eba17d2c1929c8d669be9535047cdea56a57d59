@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ab1730_250b4b12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-28T16:15:42Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "9eba17d2c1929c8d669be9535047cdea56a57d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d59a836c_9d2fc605",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/parser/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-28T16:15:42Z",
+      "side": 1,
+      "message": "nits: i would create separate struct to have clear set of data received as clean boundary. not critical but easy to read later.",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "9eba17d2c1929c8d669be9535047cdea56a57d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "886bd316_2dc16e7f",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/parser/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-28T16:15:42Z",
+      "side": 1,
+      "message": "please update it.",
+      "range": {
+        "startLine": 70,
+        "startChar": 56,
+        "endLine": 70,
+        "endChar": 75
+      },
+      "revId": "9eba17d2c1929c8d669be9535047cdea56a57d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e33e04_efe5b000",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/parser/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-28T16:15:42Z",
+      "side": 1,
+      "message": "maybe split as other names?",
+      "range": {
+        "startLine": 72,
+        "startChar": 25,
+        "endLine": 72,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ed05a001_3b57fcb6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/lsnexus/internal/parser/parser.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "\tfs.IntVar(\u0026servodPort, \"servod_port\", defaultServodPort,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9eba17d2c1929c8d669be9535047cdea56a57d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
