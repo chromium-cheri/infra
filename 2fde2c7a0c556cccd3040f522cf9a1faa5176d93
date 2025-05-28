@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eddb8a3_0db6ba95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-28T20:22:52Z",
+      "side": 1,
+      "message": "Here is the diff of al-provision-filter: https://diff.googleplex.com/#key\u003dJt6SDk8vXmCH\n\nIt adds the `updateAction.modify.modifications` which IIUC overwrites the `orderedContainerRequests` that were previously defined. `cros-fw-provision` generates a `updateAction.insert.PREPEND` operation.",
+      "parentUuid": "fef4e1d6_e741b01a",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "2fde2c7a0c556cccd3040f522cf9a1faa5176d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f15a7e6_34975d36",
@@ -71,6 +95,30 @@
           ]
         }
       ],
+      "revId": "2fde2c7a0c556cccd3040f522cf9a1faa5176d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934b4d73_387f6c20",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/firmware-filter/dynamic_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-05-28T20:22:52Z",
+      "side": 1,
+      "message": "I think we need to evaluate the whole dynamic update list in order to determine if `cros-dut` is present. I\u0027m not sure if we have a function exposed to do that.",
+      "parentUuid": "1f15a7e6_34975d36",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 21
+      },
       "revId": "2fde2c7a0c556cccd3040f522cf9a1faa5176d93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
