@@ -16,6 +16,41 @@
       "message": "It turns out that we cannot create a temporary file and pass to LsNexus container in CFT at that moment. Therefore, we need to split those DUT topology related information into different flags. We need this change to integrate LsNexus container to CFT. Please review. Thanks.",
       "revId": "d39ced7c46693da9dfb0c755e54134831e124505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c9c827_e75e739e",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/parser/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-05-28T01:12:15Z",
+      "side": 1,
+      "message": "lgtm with you change.\n\nbtw for line 64, do you mean fs.StringVar(\u0026bolsHost, \"bols_host\", \"\", \"The BOLS host address\") here?\nI can see \u0026logPath both using in 62 and 64.",
+      "fixSuggestions": [
+        {
+          "fixId": "b987c943_a2b13edf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/lsnexus/internal/parser/parser.go",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "\tfs.StringVar(\u0026bolsHost, \"bols_host\", \"\", \"The BOLS host address\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d39ced7c46693da9dfb0c755e54134831e124505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
