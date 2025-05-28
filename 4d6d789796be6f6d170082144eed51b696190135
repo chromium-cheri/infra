@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afadf44a_aaad5f3a",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_resource_requests_multiselect_filter_values.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-05-28T10:47:55Z",
+      "side": 1,
+      "message": "nit: context.WithTimeout basically wraps this functionality, hence is simpler/shorter.",
+      "fixSuggestions": [
+        {
+          "fixId": "97e97f20_ada7bfc8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/get_resource_requests_multiselect_filter_values.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\tctx, cancel :\u003d context.WithTimeout(ctx, 5*time.Second)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4d6d789796be6f6d170082144eed51b696190135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b673016_d9369f0d",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-05-28T10:47:55Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"Disctinct\" is a possible misspelling of \"Distinct\".",
+      "range": {
+        "startLine": 102,
+        "startChar": 19,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "61ab43f3_3967010f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/database/queryutils/query.go",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "// WithCustomSelectDistinctClause adds a select distinct clause object to the query\nfunc (q *QueryBuilder) WithCustomSelectDistinctClause(fieldSelectClauses ...*FieldSelectClause) *QueryBuilder {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4d6d789796be6f6d170082144eed51b696190135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
