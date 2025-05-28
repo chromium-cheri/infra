@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef4e1d6_e741b01a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-05-28T20:12:47Z",
+      "side": 1,
+      "message": "I don\u0027t see this happening here: https://ci.chromium.org/ui/p/chromeos/builders/testplatform/cros_test_platform/b8713739481113334513/overview\n\nI think something else is removing it, not al-provision-filter.\n\nUnless this bit of magic means to delete it\n\n```\n \"focalTaskFinder\":  {\n            \"byDynamicIdentifier\":  {\n              \"dynamicIdentifier\":  \"cros-provision_primary\"\n            }\n          },\n```",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "2fde2c7a0c556cccd3040f522cf9a1faa5176d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f15a7e6_34975d36",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/firmware-filter/dynamic_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-05-28T20:12:47Z",
+      "side": 1,
+      "message": "Do we really need to know if this is an al run? Why not just look in the list of containers and add cros-dut if it is missing? Or remove the delete as the case may be.",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f7787ad4_f10c2f6a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/firmware-filter/dynamic_helper.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/firmware-filter/dynamic_helper.go",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "\tif !helpers.ContainsCrosDutContainer(req) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2fde2c7a0c556cccd3040f522cf9a1faa5176d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
