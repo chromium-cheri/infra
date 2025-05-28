@@ -107,6 +107,10 @@ type Options struct {
 	// Build inputs of targets, but not build targets itself.
 	Prepare bool
 
+	// Batch modes for throughput.
+	// non-batch mode for low latency, interactive.
+	Batch bool
+
 	// Verbose shows all command lines while building rather than step description.
 	Verbose bool
 
@@ -215,6 +219,7 @@ type Builder struct {
 	disableFastDeps atomic.Value // string
 
 	clobber         bool
+	batch           bool
 	prepare         bool
 	verbose         bool
 	verboseFailures bool
@@ -280,7 +285,7 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 	experiments.ShowOnce()
 	numCPU := runtimex.NumCPU()
 	if (opts.Limits == Limits{}) {
-		opts.Limits = DefaultLimits(ctx)
+		opts.Limits = DefaultLimits(ctx, opts.Batch)
 	}
 	if opts.StrictRemote {
 		logger.Infof("strict remote.  no fastlocal, no local fallback")
@@ -347,6 +352,7 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 		pprofUploader:        opts.PprofUploader,
 		resultstoreUploader:  opts.ResultstoreUploader,
 		clobber:              opts.Clobber,
+		batch:                opts.Batch,
 		prepare:              opts.Prepare,
 		verbose:              opts.Verbose,
 		verboseFailures:      opts.VerboseFailures,
@@ -773,7 +779,7 @@ loop:
 	metrics.Err = err != nil
 	b.recordMetrics(ctx, metrics)
 	clog.Infof(ctx, "%s finished: %v", name, err)
-	if b.rebuildManifest == "" && !ui.IsTerminal() && b.failureSummaryWriter != nil {
+	if b.rebuildManifest == "" && b.batch && b.failureSummaryWriter != nil {
 		// non batch mode (ui.IsTerminal) may build last failed command
 		// so should not trigger this check at the end of build.
 		// also check it uses failureSummaryWriter (which is mainly

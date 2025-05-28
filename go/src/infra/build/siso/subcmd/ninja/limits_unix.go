@@ -24,7 +24,7 @@ func (c *ninjaCmdRun) checkResourceLimits(ctx context.Context) {
 		clog.Warningf(ctx, "failed to get rlimit: %v", err)
 		return
 	}
-	limits := build.DefaultLimits(ctx)
+	limits := build.DefaultLimits(ctx, false)
 	nfile := uint64(limits.Local) * 8 // 8 fds per proc?
 	switch {
 	case c.offline:

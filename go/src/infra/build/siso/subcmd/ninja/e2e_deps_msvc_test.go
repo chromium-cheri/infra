@@ -225,7 +225,7 @@ func TestBuild_DepsMSVC_fastlocal(t *testing.T) {
 	ctx := context.Background()
 	dir := t.TempDir()
 
-	limits := build.DefaultLimits(ctx)
+	limits := build.DefaultLimits(ctx, true)
 	testLimits := limits
 	testLimits.FastLocal = 1
 	build.SetDefaultForTest(testLimits)

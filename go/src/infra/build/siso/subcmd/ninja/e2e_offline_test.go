@@ -32,7 +32,7 @@ func TestBuild_offline(t *testing.T) {
 	defer func() {
 		ui.Default = uiDefault
 	}()
-	limits := build.DefaultLimits(ctx)
+	limits := build.DefaultLimits(ctx, true)
 	defer func() {
 		build.SetDefaultForTest(limits)
 	}()
