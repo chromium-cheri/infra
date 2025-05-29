@@ -134,6 +134,7 @@
       <div class="banner">{{banner}}</div>
     {% endif %}
     <div>
+      <div id="revision" data-revision="{{gitiles_commit.revision[:7]}}"  hidden></div>
       <div style="font-size:18px">
         <form id="platform_select_form" method="get">
           Platform:
@@ -143,7 +144,7 @@
           {% endfor %}
           </select>
           Type:
-          <select id = "test_suite_type_select" name = "test_suite_type" onchange="switchPlatform()">
+          <select id = "test_suite_type_select" name = "test_suite_type" onchange="switchTestTypeOrView()">
             {% if test_suite_type == "any"%}
               <option value = "any" selected="selected">All Tests(Unit+WPT+UI+Browser...literally everything)</option>
               <option value = "unit" >Unit Tests only</option>
@@ -153,7 +154,7 @@
             {% endif %}
           </select>
           Split:
-          <select id="view_select" name="path" onchange="switchPlatform()">
+          <select id="view_select" name="path" onchange="switchTestTypeOrView()">
           {% if modifier_id != 0 %}
             <!-- Only directory wise split available for referenced coverage -->
             <option value="{{path}}" selected="selected">By Directory</option>
