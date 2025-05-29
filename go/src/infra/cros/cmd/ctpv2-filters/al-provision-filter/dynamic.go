@@ -23,9 +23,11 @@ import (
 )
 
 var (
-	// TODO(b/406307693): Switch al-dev to throttled.
-	DefaultBranch = "git_main-al-dev"
-	PDKBranch     = "partner-brya-temp-main-throttled-fs"
+	DefaultBranch = "git_main-throttled"
+	// TODO: b/406307693 - Remove staging special casing once QA builds on
+	// git_main-throttled have been created.
+	DefaultStagingBranch = "git_main-al-dev"
+	PDKBranch            = "partner-brya-temp-main-throttled-fs"
 )
 
 // GenerateDynamicProvisionUpdates generates and updates the provision components of the request
@@ -359,7 +361,10 @@ func getBranch(su *api.SchedulingUnit, log *log.Logger) string {
 			return PDKBranch
 		}
 	}
-	return DefaultBranch
+	if commonParams.Environment == LabelProd {
+		return DefaultBranch
+	}
+	return DefaultStagingBranch
 }
 
 // getTestType returns the test-type argument from the test request's ExecutionMetadata.
