@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7975b59b_fc97ab4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-05-29T22:32:36Z",
+      "side": 1,
+      "message": "@otabek@google.com I decided to split this CL as the changes to copy logs are more involved. This CL sets up the actions and collects dmesg now. PTAL and +1 again",
+      "revId": "043c47747c790ac4de0004ca2daa22c0cd70165a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
