@@ -23,8 +23,10 @@ import (
 )
 
 var (
-	DefaultBranch = "git_main-al-dev"
-	PDKBranch     = "partner-brya-temp-main-al-dev-fs"
+	DefaultBranch = "git_main-throttled"
+	// TODO: b/406307693 - Remove once we get git_main-throttled QA builds.
+	DefaultStagingBranch = "git_main-al-dev"
+	PDKBranch            = "partner-brya-temp-main-al-dev-fs"
 )
 
 // GenerateDynamicProvisionUpdates generates and updates the provision components of the request
@@ -351,7 +353,10 @@ func getBranch(su *api.SchedulingUnit, log *log.Logger) string {
 			return PDKBranch
 		}
 	}
-	return DefaultBranch
+	if commonParams.Env == "prod" {
+		return DefaultBranch
+	}
+	return DefaultStagingBranch
 }
 
 // getTestType returns the test-type argument from the test request's ExecutionMetadata.
