@@ -70,6 +70,30 @@
       },
       "revId": "395cf491cf59f7cf322533dca42876d8cc56706a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4294d60c_24a34a98",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/al-provision-filter/dynamic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T20:40:40Z",
+      "side": 1,
+      "message": "I also recommend checking on the two values seen here: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/common_lib/common/filters.go;drc\u003db6a8d07e75b910fdf300ee1d39be1ce8d6b0b50e;l\u003d309",
+      "parentUuid": "ba6b6a81_47a71077",
+      "range": {
+        "startLine": 364,
+        "startChar": 4,
+        "endLine": 364,
+        "endChar": 17
+      },
+      "revId": "395cf491cf59f7cf322533dca42876d8cc56706a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
