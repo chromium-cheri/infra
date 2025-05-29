@@ -16,6 +16,65 @@
       "message": "@otabek@google.com I decided to split this CL as the changes to copy logs are more involved. This CL sets up the actions and collects dmesg now. PTAL and +1 again",
       "revId": "043c47747c790ac4de0004ca2daa22c0cd70165a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c507243_fbac2ca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-29T22:52:21Z",
+      "side": 1,
+      "message": "works for me.",
+      "parentUuid": "7975b59b_fc97ab4b",
+      "revId": "043c47747c790ac4de0004ca2daa22c0cd70165a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa61c5de_914ac60f",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-05-29T22:52:21Z",
+      "side": 1,
+      "message": "so we plan to drop this one?",
+      "range": {
+        "startLine": 375,
+        "startChar": 4,
+        "endLine": 375,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "85033001_6a68df25",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+              "range": {
+                "startLine": 375,
+                "startChar": 0,
+                "endLine": 376,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "043c47747c790ac4de0004ca2daa22c0cd70165a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
