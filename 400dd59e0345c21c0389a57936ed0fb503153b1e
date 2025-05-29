@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e947a69_7aafdd81",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-29T18:32:14Z",
+      "side": 1,
+      "message": "nit. same package comment as other files.",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c5c7c2_3321545c",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-29T18:32:14Z",
+      "side": 1,
+      "message": "nit. same package comment as other files.",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bb5faaf_d82efcdf",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-29T18:32:14Z",
+      "side": 1,
+      "message": "verbose function comment since this is in the examples package.",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f2b1e5f0_9a9a7bd0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "// InsertContainerForEachDevice is an example of how to insert a container for each device\n// in the test plan.\n//\n// This function will:\n// 1. Iterate through the primary and companion devices in the first scheduling unit.\n// 2. Create a container for each device.\n// 3. Add the containers to the beginning of the test runner execution.\n//\n// This example demonstrates how to use the dynamic updates library to insert containers\n// into the test plan.\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "// CreateContainerForDevice creates a container for a given device.\n//\n// This function will:\n// 1. Check if the device is a chromeos device.\n// 2. Create a container for the device.\n// 3. Return the container.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7513222f_b1153f5e",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-29T18:32:14Z",
+      "side": 1,
+      "message": "use sprintf for string concatenation. also just wanted to add the same warning about windows machines even though it\u0027s unlikely it\u0027ll be used there.",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d345703c_0ccba4d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+              "range": {
+                "startLine": 8,
+                "startChar": 0,
+                "endLine": 8,
+                "endChar": 0
+              },
+              "replacement": "\t\"fmt\"\n\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tfmt.Sprintf(\"/tmp/%s\", containerId), // ContainerArtifactDir\n"
+            }
+          ]
+        }
+      ],
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7662f9c_60bf9627",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_cros_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-29T18:32:14Z",
+      "side": 1,
+      "message": "nit. same as other file on package names",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 15
+      },
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f51745b_1c9d0b8c",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_cros_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-29T18:32:14Z",
+      "side": 1,
+      "message": "unsure how this gets used but if it\u0027s reaching for real files then this will break on windows machines.",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3636b09b_3b05091e",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/modify_tasks_dynamic_deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-29T18:32:14Z",
+      "side": 1,
+      "message": "nit. dont use underscores in package names.",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de147eae_0126f744",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/remove_test_cases.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-29T18:32:14Z",
+      "side": 1,
+      "message": "make sure one file has a package level comment.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 16
+      },
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
