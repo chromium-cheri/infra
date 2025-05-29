@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab744ab3_adb36be3",
+        "filename": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-29T18:23:29Z",
+      "side": 1,
+      "message": "super nit. group these",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7496b745_1005207a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "const (\n\tdataset                   \u003d \"analytics\"\n\tresultsTable              \u003d \"CTPV2Metrics\"\n\ttaskResultsTable          \u003d \"CTPV2TaskMetrics\"\n\tcloudRunExperimentTable   \u003d \"CloudRunExperimentAnalytics\"\n\tsaProject                 \u003d \"chromeos-test-platform-data\"\n\tcacheTable                \u003d \"DurationCache\"\n\tminDuration               \u003d 1\n\tsaFile                    \u003d \"/creds/service_accounts/service-account-chromeos.json\"\n\tStart                     \u003d \"START\"\n\tSuccess                   \u003d \"SUCCESS\"\n\tFail                      \u003d \"FAIL\"\n\tPanic                     \u003d \"PANIC\"\n)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3d03f2f9741143ba048d0d8a0be1e559cb3e3730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b435b512_aae26502",
+        "filename": "go/src/infra/cros/cmd/common_lib/cloudrun/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-29T18:23:29Z",
+      "side": 1,
+      "message": "nit. turn the defaults into constants",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "3d03f2f9741143ba048d0d8a0be1e559cb3e3730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c73554b_2790718c",
+        "filename": "go/src/infra/cros/cmd/container_uprev/executions/build_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-29T18:23:29Z",
+      "side": 1,
+      "message": "nit. naked returns",
+      "range": {
+        "startLine": 93,
+        "startChar": 116,
+        "endLine": 93,
+        "endChar": 125
+      },
+      "revId": "3d03f2f9741143ba048d0d8a0be1e559cb3e3730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
