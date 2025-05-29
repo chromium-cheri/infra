@@ -1,0 +1,63 @@
+# Setting up a CTP plugin filter
+
+For boilerplate, reference these CLs that sets up the example-filter:
+* a
+* https://crrev.com/i/8310158
+
+## 1. Create a new filter using this template
+
+Create a new folder: `infra/go/src/infra/cros/cmd/ctpv2-filters/<your-new-filter>`
+
+Copy the main.go of the example-filter into your new folder. Update the structures to reflect your filters name.
+
+## 2. Create a CIPD yaml definition.
+
+Create a CIPD yaml definition for your new filter. This file will be used to package and deploy your filter to the CIPD package storage.
+
+Go to `infra/build/packages` and create a new file for your filter.
+```yaml
+package: chromiumos/infra/ctpv2-filters/example-filter/${platform}
+description: CTPv2 example filter to use as boilerplate.
+platforms:
+  - linux-amd64
+go_packages:
+  - go.chromium.org/infra/cros/cmd/ctpv2-filters/example-filter
+root: ../../go/bin
+data:
+  - file: example-filter${exe_suffix}
+  - version_file: .versions/example-filter${exe_suffix}.cipd_version
+```
+
+## 2.a Request a TSE member to add staging and prod tags
+
+Once your initial CL has landed to create your filter's CIPD package, request a TSE member to run these lines for your filter to set the initial staging and prod tags. This is necessary for the uprev system to move those tags properly as it is currently not automated to initialize these tags. See https://g3doc.corp.google.com/company/teams/chrome/ops/chromeos/chromeos-infra/continuous_integration/guides/golang.md?cl=head
+```bash
+cipd set-ref chromiumos/infra/ctpv2-filters/example-filter/linux-amd64 -version latest -ref staging &&
+cipd set-ref chromiumos/infra/ctpv2-filters/example-filter/linux-amd64 -version latest -ref prod
+```
+
+## 3. Create an uprev config
+
+Filters run as containers within a Cloud Run instance. To automatically push out new versions of your filter to its own Cloud Run instance, you will need to create a config within container_uprev. This includes creating a Dockerfile for the filter.
+
+See: `infra/go/src/infra/cros/cmd/container_uprev/`
+
+## 4. Add the filter to a Kron suite configuration
+
+Filters do not run unless they are added as part of a CTP request, unless they are added to the default filters that run everytime (rare).
+
+# Testing your filter
+
+## Local
+
+TODO(cdelagarza): Add local filter testing client.
+
+## LED
+
+`led get-build <bbid> > build.json`
+
+Edit build.json to add your filter to the request properties.
+
+# Important Notes
+
+* Filters run as a Cloud Run instance and handle requests in parallel. Ensure that your filter is thread safe.
