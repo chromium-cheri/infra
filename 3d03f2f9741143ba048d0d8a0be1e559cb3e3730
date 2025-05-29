@@ -16,6 +16,24 @@
       "message": "we might want to remove this. Unsure how LUCI will feel about an example in their packages being built. Might just be better to let this live in the readme.",
       "revId": "3d03f2f9741143ba048d0d8a0be1e559cb3e3730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabe1185_b5c786cd",
+        "filename": "build/packages/example-filter.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:55:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "7ed6f089_1927be93",
+      "revId": "3d03f2f9741143ba048d0d8a0be1e559cb3e3730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
