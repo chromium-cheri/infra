@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4962a8_f00f00c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-05-29T23:29:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4c507243_fbac2ca6",
+      "revId": "043c47747c790ac4de0004ca2daa22c0cd70165a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa61c5de_914ac60f",
@@ -73,6 +91,30 @@
           ]
         }
       ],
+      "revId": "043c47747c790ac4de0004ca2daa22c0cd70165a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db3f392c_ad0a7994",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-05-29T23:29:01Z",
+      "side": 1,
+      "message": "I think we can keep it for now, I had a successful repair run with this config - https://luci-milo.appspot.com/ui/p/chromeos/builders/labpack_runner/repair-latest/b8713499006848787169/overview?server\u003dchromeos-swarming.appspot.com",
+      "parentUuid": "fa61c5de_914ac60f",
+      "range": {
+        "startLine": 375,
+        "startChar": 4,
+        "endLine": 375,
+        "endChar": 33
+      },
       "revId": "043c47747c790ac4de0004ca2daa22c0cd70165a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
