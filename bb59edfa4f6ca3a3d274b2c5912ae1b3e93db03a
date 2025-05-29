@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b0855d_232041de",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-29T18:27:34Z",
+      "side": 1,
+      "message": "does this actually build? if not we should just comment it out or add it as a comment above the declaration of configs",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 4
+      },
+      "revId": "bb59edfa4f6ca3a3d274b2c5912ae1b3e93db03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a1b0e8f_d2d50bad",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-29T18:27:34Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"everytime\" is a possible misspelling of \"every time\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"everytime\" is a possible misspelling of \"every time\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 89,
+        "startChar": 121,
+        "endLine": 89,
+        "endChar": 130
+      },
+      "revId": "bb59edfa4f6ca3a3d274b2c5912ae1b3e93db03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9178b516_187bde6c",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-05-29T18:27:34Z",
+      "side": 1,
+      "message": "use exit 1 for general errors",
+      "range": {
+        "startLine": 49,
+        "startChar": 10,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "98e2cf00_b10c4114",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/main.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\t\tos.Exit(1)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bb59edfa4f6ca3a3d274b2c5912ae1b3e93db03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
