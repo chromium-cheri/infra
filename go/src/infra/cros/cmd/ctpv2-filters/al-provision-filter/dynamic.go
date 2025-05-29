@@ -23,9 +23,19 @@ import (
 )
 
 var (
+<<<<<<< PATCH SET (2bff22 Set default Busytown branch to git_main-throttled for prod r)
+	DefaultBranch = "git_main-throttled"
+	// TODO: b/406307693 - Remove once we get git_main-throttled QA builds.
+	DefaultStagingBranch = "git_main-al-dev"
+	PDKBranch            = "partner-brya-temp-main-al-dev-fs"
+||||||| BASE
+	DefaultBranch = "git_main-al-dev"
+	PDKBranch     = "partner-brya-temp-main-al-dev-fs"
+=======
 	// TODO(b/406307693): Switch al-dev to throttled.
 	DefaultBranch = "git_main-al-dev"
 	PDKBranch     = "partner-brya-temp-main-throttled-fs"
+>>>>>>> BASE      (793c8e firmware-filter: Add cros-dut when running on AL)
 )
 
 // GenerateDynamicProvisionUpdates generates and updates the provision components of the request
@@ -359,7 +369,10 @@ func getBranch(su *api.SchedulingUnit, log *log.Logger) string {
 			return PDKBranch
 		}
 	}
-	return DefaultBranch
+	if commonParams.Env == "prod" {
+		return DefaultBranch
+	}
+	return DefaultStagingBranch
 }
 
 // getTestType returns the test-type argument from the test request's ExecutionMetadata.
