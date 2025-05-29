@@ -30,8 +30,8 @@ func StageAndWriteLocalStableVersion(
 	service build_service.IBuildService,
 	rv *models.RecoveryVersion,
 	path string,
+	skipStageOS bool,
 ) error {
-	buildVersion := strings.Split(rv.OsImage, "-")[1]
 	fwImageBuildVersion, err := parser.ExtractFwImageBuildVersionFrom(rv.FwImage)
 	if err != nil {
 		return errors.Annotate(err, "get firmware image build version").Err()
@@ -40,8 +40,11 @@ func StageAndWriteLocalStableVersion(
 	if bucket == "" {
 		return errors.New("GCS_IMAGE_BUCKET not found")
 	}
-	if _, err := service.StageBuild(ctx, rv.Board, rv.Model, buildVersion, bucket, build_service.Release); err != nil {
-		return errors.Annotate(err, "stage stable version image to bucket").Err()
+	if skipStageOS {
+		buildVersion := strings.Split(rv.OsImage, "-")[1]
+		if _, err := service.StageBuild(ctx, rv.Board, rv.Model, buildVersion, bucket, build_service.Release); err != nil {
+			return errors.Annotate(err, "stage stable version image to bucket").Err()
+		}
 	}
 	buildArtifact, err := service.StageBuild(ctx, rv.Board, rv.Model, fwImageBuildVersion, bucket, build_service.Firmware)
 	if err != nil {

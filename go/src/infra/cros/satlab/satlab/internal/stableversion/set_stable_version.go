@@ -62,6 +62,7 @@ var SetStableVersionCmd = &subcommands.Command{
 		r.Flags.StringVar(&r.fw, "fw", "", `the firmware version (aka firmwareVersion) to set (used with -os & -fwImage)`)
 		r.Flags.StringVar(&r.fwImage, "fwImage", "", `the firmware image version (aka faftVersion) to set (used with -os & -fw)`)
 		r.Flags.BoolVar(&r.isFlex, "flex", false, `force to set OS version only (internal users only for ChromeOS Flex)`)
+		r.Flags.BoolVar(&r.isDesktop, "desktop", false, `force to set Desktop OS version)`)
 		return r
 	},
 }
@@ -81,6 +82,7 @@ type setStableVersionRun struct {
 	fw       string
 	fwImage  string
 	isFlex   bool
+	isDesktop   bool
 }
 
 // Run runs the command, prints the error if there is one, and returns an exit status.
@@ -122,29 +124,57 @@ func (c *setStableVersionRun) innerRun(ctx context.Context, a subcommands.Applic
 
 // InnerRunBoardModel is the implementation of setStableVersion that uses Board/Model and circumvents the cros-inventory call.
 func (c *setStableVersionRun) innerRunBoardModel(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env, rv *models.RecoveryVersion) error {
-
 	fmt.Println("Satlab for Partners user detected...")
-	numArgs, err := c.validateBoardModelArgs()
-	if err != nil {
+	if err := c.validateBoardModelArgs(); err != nil {
 		return err
 	}
-
 	service, err := build_service.New(ctx)
 	if err != nil {
 		return errors.Annotate(err, "new Moblab API connector").Err()
 	}
-	if numArgs == 0 { // If os,fw, and fwImage not provided, use board/model to fetch arbitrary version
-		rv, err = service.FindMostStableBuildByBoardAndModel(ctx, c.board, c.model)
-		if err != nil {
-			return errors.Annotate(err, "find most stable build").Err()
-		}
-	} else if numArgs < 3 { // If partial args provided, throw an error
-		return fmt.Errorf("Please provide all or none of the following: -os, -fw, -fwImage")
+	recoveryVersion, err := c.determineRecoveryVersion(ctx, rv, service)
+	if err != nil {
+		return errors.Annotate(err, "determine recovery version").Err()
 	}
-	if err := misc.StageAndWriteLocalStableVersion(ctx, service, rv, site.RecoveryVersionDirectory); err != nil {
+	if err := misc.StageAndWriteLocalStableVersion(ctx, service, recoveryVersion, site.RecoveryVersionDirectory, c.isDesktop); err != nil {
 		return errors.Annotate(err, "stage and write local stable version").Err()
 	}
 	return nil
+}
+
+// DetermineRecoveryVersion uses provided parameters and join them with other recovery version from different sources.
+func (c * setStableVersionRun) determineRecoveryVersion(ctx context.Context, rv *models.RecoveryVersion, service build_service.IBuildService) (*models.RecoveryVersion, error) {
+	hasLocalRV := true
+	recoveryVersion, err := misc.StableVersionFromFile(c.board, c.model)
+	if err != nil {
+		hasLocalRV = false
+		recoveryVersion, err = service.FindMostStableBuildByBoardAndModel(ctx, c.board, c.model)
+		if err != nil {
+			return &models.RecoveryVersion{}, errors.Annotate(err, "find most stable build").Err()
+		}
+	}
+	emptyArgs := 0
+	if c.os == "" {
+		rv.OsImage = recoveryVersion.OsImage
+		emptyArgs++
+	}
+	if c.fw == "" {
+		rv.FwVersion = recoveryVersion.FwVersion
+		emptyArgs++
+	}
+	if c.fwImage == "" {
+		rv.FwImage = recoveryVersion.FwImage
+		emptyArgs++
+	}
+	
+	if emptyArgs == 3 && hasLocalRV { // If os,fw, and fwImage not provided, use board/model to fetch arbitrary version
+		rv, err = service.FindMostStableBuildByBoardAndModel(ctx, c.board, c.model)
+		if err != nil {
+			return &models.RecoveryVersion{}, errors.Annotate(err, "find most stable build").Err()
+		}
+		
+	}
+	return rv, nil
 }
 
 // InnerRunHostname is the implementation of setStableVersion for internal Satlab users that requires hostname et al.
@@ -194,27 +224,17 @@ func (c *setStableVersionRun) innerRunHostname(ctx context.Context, a subcommand
 	return nil
 }
 
-func (c *setStableVersionRun) validateBoardModelArgs() (int, error) {
+func (c *setStableVersionRun) validateBoardModelArgs() error {
 	if c.isFlex {
-		return 0, errors.Reason("Please do not use -flex when logged in as a Partner").Err()
+		errors.Reason("Please do not use -flex when logged in as a Partner").Err()
 	}
 	if c.board == "" {
-		return 0, errors.Reason("Please provide -board").Err()
+		errors.Reason("Please provide -board").Err()
 	}
 	if c.model == "" {
-		return 0, errors.Reason("Please provide -model").Err()
+		errors.Reason("Please provide -model").Err()
 	}
-	count := 0
-	if c.os != "" {
-		count++
-	}
-	if c.fw != "" {
-		count++
-	}
-	if c.fwImage != "" {
-		count++
-	}
-	return count, nil
+	return  nil
 }
 
 func (c *setStableVersionRun) validateHostnameArgs() error {

@@ -53,6 +53,7 @@ type AddDUT struct {
 	Rpm                      string
 	RpmOutlet                string
 
+	IsDesktop		 bool
 	IgnoreUFS        bool
 	DeployTags       []string
 	DeploymentTicket string
@@ -232,7 +233,7 @@ func (c *AddDUT) TriggerRun(
 				return errors.Annotate(err, "find most stable build").Err()
 			}
 
-			err = misc.StageAndWriteLocalStableVersion(ctx, service, recoveryVersion, site.RecoveryVersionDirectory)
+			err = misc.StageAndWriteLocalStableVersion(ctx, service, recoveryVersion, site.RecoveryVersionDirectory, c.IsDesktop)
 			if err != nil {
 				logging.Errorf(ctx, "failed to write local stable version: %s", err.Error())
 				return errors.Annotate(err, "stage and write local stable version").Err()
