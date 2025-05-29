@@ -38,12 +38,18 @@ type ExpirerOpts struct {
 // The function executes as a transaction. It attempts to create a lease record
 // with an available device. Then it updates the Device's state to LEASED
 // and publishes to a PubSub stream. The transaction is then committed.
-func LeaseDevice(ctx context.Context, db *sql.DB, r *api.LeaseDeviceRequest, deviceID string, idType model.DeviceIDType) (*api.LeaseDeviceResponse, error) {
+func LeaseDevice(ctx context.Context, db *sql.DB, r *api.LeaseDeviceRequest, deviceID string, idType model.DeviceIDType) (resp *api.LeaseDeviceResponse, err error) {
 	// TODO (b/328662436): Collect metrics
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		return nil, errors.New("LeaseDevice: failed to start database transaction")
 	}
+
+	defer func() {
+		if err != nil {
+			tx.Rollback()
+		}
+	}()
 
 	deviceToLease := model.Device{
 		ID: deviceID,
