@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8957999a_c88cd956",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e947a69_7aafdd81",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50c5c7c2_3321545c",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-29T18:32:14Z",
       "side": 1,
       "message": "nit. same package comment as other files.",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd86b5a4_7fa5ce70",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50c5c7c2_3321545c",
       "range": {
         "startLine": 14,
         "startChar": 1,
@@ -98,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c692da_669b933b",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bb5faaf_d82efcdf",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7513222f_b1153f5e",
@@ -149,6 +221,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca73dcc8_321e39a7",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7513222f_b1153f5e",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7662f9c_60bf9627",
@@ -162,6 +258,30 @@
       "writtenOn": "2025-05-29T18:32:14Z",
       "side": 1,
       "message": "nit. same as other file on package names",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 15
+      },
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c380435_d1eba91e",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_cros_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7662f9c_60bf9627",
       "range": {
         "startLine": 13,
         "startChar": 1,
@@ -195,6 +315,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a93490_df1187ff",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_cros_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:56:09Z",
+      "side": 1,
+      "message": "Files would be executed on skylab hosts, no worries to use forward slaashes as there won\u0027t be a case of a window machine handling this. This is the same format that every container artifact dir uses in the lab currently.",
+      "parentUuid": "5f51745b_1c9d0b8c",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3636b09b_3b05091e",
@@ -218,6 +362,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55829d1f_4e0caf29",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/modify_tasks_dynamic_deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3636b09b_3b05091e",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de147eae_0126f744",
@@ -231,6 +399,30 @@
       "writtenOn": "2025-05-29T18:32:14Z",
       "side": 1,
       "message": "make sure one file has a package level comment.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 16
+      },
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb33b66_d106c5ce",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/remove_test_cases.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de147eae_0126f744",
       "range": {
         "startLine": 5,
         "startChar": 8,
