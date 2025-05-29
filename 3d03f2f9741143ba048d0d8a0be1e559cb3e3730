@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22dcb618_2248eaf2",
+        "filename": "go/src/infra/cros/cmd/common_lib/analytics/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:55:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab744ab3_adb36be3",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "3d03f2f9741143ba048d0d8a0be1e559cb3e3730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b435b512_aae26502",
@@ -65,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f346f83_e3c7d534",
+        "filename": "go/src/infra/cros/cmd/common_lib/cloudrun/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:55:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b435b512_aae26502",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "3d03f2f9741143ba048d0d8a0be1e559cb3e3730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c73554b_2790718c",
@@ -78,6 +126,30 @@
       "writtenOn": "2025-05-29T18:23:29Z",
       "side": 1,
       "message": "nit. naked returns",
+      "range": {
+        "startLine": 93,
+        "startChar": 116,
+        "endLine": 93,
+        "endChar": 125
+      },
+      "revId": "3d03f2f9741143ba048d0d8a0be1e559cb3e3730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ac7241_4bd69878",
+        "filename": "go/src/infra/cros/cmd/container_uprev/executions/build_execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:55:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c73554b_2790718c",
       "range": {
         "startLine": 93,
         "startChar": 116,
