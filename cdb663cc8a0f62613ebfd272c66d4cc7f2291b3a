@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd7fcf89_422d22dc",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:55:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18e13846_6ab7575d",
+      "range": {
+        "startLine": 125,
+        "startChar": 54,
+        "endLine": 125,
+        "endChar": 71
+      },
+      "revId": "cdb663cc8a0f62613ebfd272c66d4cc7f2291b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "114360dc_bf266ad5",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-29T18:21:10Z",
       "side": 1,
       "message": "nit. Naked returns IMO are a lot harder to read and by volume we tend to use them less.",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 32
+      },
+      "revId": "cdb663cc8a0f62613ebfd272c66d4cc7f2291b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d3aa594_cb148334",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/executors/filter_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:55:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "114360dc_bf266ad5",
       "range": {
         "startLine": 135,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5377ef79_64537fef",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/executors/filter_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:55:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8eddee0_5e7a43db",
+      "range": {
+        "startLine": 226,
+        "startChar": 172,
+        "endLine": 226,
+        "endChar": 213
+      },
+      "revId": "cdb663cc8a0f62613ebfd272c66d4cc7f2291b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0235837b_7ad3ff5d",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0a481cf_bcf33f77",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/executors/filter_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:55:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0235837b_7ad3ff5d",
+      "range": {
+        "startLine": 270,
+        "startChar": 210,
+        "endLine": 270,
+        "endChar": 251
+      },
+      "revId": "cdb663cc8a0f62613ebfd272c66d4cc7f2291b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebdb73de_1d3b713a",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-05-29T18:21:10Z",
       "side": 1,
       "message": "nit. add a function comment then the TODO so the linter doesn\u0027t complain.\n\n```\n// ObserveFilterData ...\n//\n// TODO ...",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 387,
+        "endChar": 68
+      },
+      "revId": "cdb663cc8a0f62613ebfd272c66d4cc7f2291b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0016bf1_e4caf87d",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/executors/filter_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-29T19:55:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebdb73de_1d3b713a",
       "range": {
         "startLine": 387,
         "startChar": 0,
