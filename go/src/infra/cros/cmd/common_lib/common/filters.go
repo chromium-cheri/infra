@@ -23,6 +23,7 @@ import (
 var (
 	TtcpContainerName                    = "cros-ddd-filter" // ttcp-demo
 	LegacyHWContainerName                = "cros-legacy-hw-filter"
+	AshChromeProvisionContainerName      = "ash-chrome-provision-filter"
 	ProvisionContainerName               = "provision-filter"
 	TestFinderContainerName              = "cros-test-finder"
 	UseFlagFilterContainerName           = "use_flag_filter"
@@ -32,7 +33,7 @@ var (
 
 	hwPlaceHolder = "PLACEHOLDER"
 	// DefaultKarbonFilterNames defines Default karbon filters (SetDefaultFilters may add/remove)
-	DefaultKarbonFilterNames = []string{TestFinderContainerName, ProvisionContainerName, hwPlaceHolder}
+	DefaultKarbonFilterNames = []string{TestFinderContainerName, ProvisionContainerName, AshChromeProvisionContainerName, hwPlaceHolder}
 
 	// DefaultKoffeeFilterNames defines Default koffee filters (SetDefaultFilters may add/remove)
 	// Deprecated: Falls under KarbonFilters.
