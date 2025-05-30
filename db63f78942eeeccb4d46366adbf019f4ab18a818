@@ -22,6 +22,30 @@
       },
       "revId": "db63f78942eeeccb4d46366adbf019f4ab18a818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f2d11cd_e71dfc57",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-05-30T21:25:51Z",
+      "side": 1,
+      "message": "About 1, as far as I can tell it is clear which shard is which in the UI: we log their exact numbers like \"trigger something (1 of N)\". But it\u0027s true that it requires out-of-band knowledge to know to look in the first shard in particular.\n\nOk, let\u0027s try logging everywhere. If we later encounter evidence that the trade-off is better to do 1 shard only, we can easily change it then. Sent crrev.com/c/6605132.",
+      "parentUuid": "5c98f5a9_f48da6a0",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "db63f78942eeeccb4d46366adbf019f4ab18a818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
