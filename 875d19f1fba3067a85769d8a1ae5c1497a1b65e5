@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1569ce4e_60cb96c9",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-30T09:10:54Z",
+      "side": 1,
+      "message": "\u003e sha256 is 64 bytes. and size is 4 bytes, so one digest ~70 bytes.\nso assuming instance name 256 bytes, we could have more than 50k entries.\njust pick safer value.\n\nThank you. Can you left it as a comment?\n\n\u003e const is determined compile time, so no need to move it output of the loop?\n\nI felt it looks strange to have this const inside loop...",
+      "parentUuid": "2aa6e69c_a855821d",
+      "range": {
+        "startLine": 242,
+        "startChar": 19,
+        "endLine": 242,
+        "endChar": 28
+      },
+      "revId": "875d19f1fba3067a85769d8a1ae5c1497a1b65e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b64e4fce_5a45bea7",
         "filename": "go/src/infra/build/siso/reapi/cas.go",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I don\u0027t think we need that as maxBlobs is much lower than actual limits?",
       "parentUuid": "b64e4fce_5a45bea7",
+      "range": {
+        "startLine": 251,
+        "startChar": 41,
+        "endLine": 254,
+        "endChar": 4
+      },
+      "revId": "875d19f1fba3067a85769d8a1ae5c1497a1b65e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f359925e_74829092",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-30T09:10:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "adc49fef_c14867ff",
       "range": {
         "startLine": 251,
         "startChar": 41,
