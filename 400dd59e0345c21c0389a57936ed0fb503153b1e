@@ -172,6 +172,61 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b0f30fb_8e25df79",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-05-30T01:39:05Z",
+      "side": 1,
+      "message": "Hi Chris: If I remember correctly, I think you mention that I should add Start and Stop here. Do you have an example for it? Thanks.",
+      "fixSuggestions": [
+        {
+          "fixId": "fa5fb1a6_d3a6cb8a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/executors\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\t\tStartExecutor: \u0026api.Executor{\n\t\t\tExecutorType: \u0026api.Executor_Container{\n\t\t\t\tContainer: \u0026api.ContainerExecutor{\n\t\t\t\t\tContainer: \u0026api.Container{\n\t\t\t\t\t\tDynamicIdentifier: \"inserted_containers\",\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t},\n\t\tStopExecutor: \u0026api.Executor{\n\t\t\tExecutorType: \u0026api.Executor_Container{\n\t\t\t\tContainer: \u0026api.ContainerExecutor{\n\t\t\t\t\tContainer: \u0026api.Container{\n\t\t\t\t\t\tDynamicIdentifier: \"inserted_containers\",\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t},\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "\tgenerator.SetExecutor(executors.NewContainerExecutor())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7513222f_b1153f5e",
         "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
         "patchSetId": 3
