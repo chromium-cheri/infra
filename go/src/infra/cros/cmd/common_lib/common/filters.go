@@ -21,6 +21,7 @@ import (
 var (
 	TtcpContainerName                    = "cros-ddd-filter" // ttcp-demo
 	LegacyHWContainerName                = "cros-legacy-hw-filter"
+	AshChromeProvisionContainerName      = "ash-chrome-provision-filter"
 	ProvisionContainerName               = "provision-filter"
 	TestFinderContainerName              = "cros-test-finder"
 	ALTestFinderName                     = "test-finder"
@@ -31,7 +32,7 @@ var (
 
 	hwPlaceHolder = "PLACEHOLDER"
 	// DefaultKarbonFilterNames defines Default karbon filters (SetDefaultFilters may add/remove)
-	DefaultKarbonFilterNames = []string{TestFinderContainerName, ProvisionContainerName, hwPlaceHolder}
+	DefaultKarbonFilterNames = []string{TestFinderContainerName, ProvisionContainerName, AshChromeProvisionContainerName, hwPlaceHolder}
 )
 
 type FilterAuthInterface interface {

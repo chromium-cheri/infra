@@ -778,6 +778,8 @@ func createDynamicTrv2Request(ctx context.Context, trHelper *TrV2ReqHelper) (*te
 		return nil, errors.Annotate(err, "failed to build base dynamic request").Err()
 	}
 
+	logging.Errorf(ctx, "dynamic request: %v", dynamicRequest)
+
 	if err = dynamicupdates.AddUserDefinedDynamicUpdates(
 		dynamicRequest,
 		trHelper.suiteInfo.SuiteMetadata.DynamicUpdates,
@@ -786,6 +788,8 @@ func createDynamicTrv2Request(ctx context.Context, trHelper *TrV2ReqHelper) (*te
 		return nil, errors.Annotate(err, "failed to add user defined dynamic updates to trv2 request").Err()
 	}
 
+	logging.Errorf(ctx, "dynamic request: %v", dynamicRequest)
+
 	if err = dynamicupdates.AddUserDefinedDynamicUpdates(
 		dynamicRequest,
 		trHelper.schedUnit.GetSecondaryDynamicUpdates(),
@@ -793,6 +797,13 @@ func createDynamicTrv2Request(ctx context.Context, trHelper *TrV2ReqHelper) (*te
 
 		return nil, errors.Annotate(err, "failed to add secondary user defined dynamic updates to trv2 request").Err()
 	}
+
+	logging.Errorf(ctx, "dynamic request: %v", dynamicRequest)
+	logging.Errorf(ctx, "builder: %v", builder)
+	logging.Errorf(ctx, "trhelper: %v", trHelper)
+	logging.Errorf(ctx, "suite info: %v", trHelper.suiteInfo)
+	logging.Errorf(ctx, "sched unit: %v", trHelper.schedUnit)
+	logging.Errorf(ctx, "dynamic updates: %v", trHelper.suiteInfo.SuiteMetadata.DynamicUpdates)
 
 	return dynamicRequest, err
 }
