@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa6e69c_a855821d",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-30T08:59:29Z",
+      "side": 1,
+      "message": "sha256 is 64 bytes. and size is 4 bytes, so one digest ~70 bytes.\nso assuming instance name 256 bytes, we could have more than 50k entries.\njust pick safer value.\n\nconst is determined compile time, so no need to move it output of the loop?",
+      "parentUuid": "4872f256_2497dca5",
+      "range": {
+        "startLine": 242,
+        "startChar": 19,
+        "endLine": 242,
+        "endChar": 28
+      },
+      "revId": "875d19f1fba3067a85769d8a1ae5c1497a1b65e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b64e4fce_5a45bea7",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-30T08:43:02Z",
       "side": 1,
       "message": "Do you want to do the final check for the size here?",
+      "range": {
+        "startLine": 251,
+        "startChar": 41,
+        "endLine": 254,
+        "endChar": 4
+      },
+      "revId": "875d19f1fba3067a85769d8a1ae5c1497a1b65e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc49fef_c14867ff",
+        "filename": "go/src/infra/build/siso/reapi/cas.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-05-30T08:59:29Z",
+      "side": 1,
+      "message": "I don\u0027t think we need that as maxBlobs is much lower than actual limits?",
+      "parentUuid": "b64e4fce_5a45bea7",
       "range": {
         "startLine": 251,
         "startChar": 41,
