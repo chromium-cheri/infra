@@ -6,14 +6,8 @@ package main
 
 import (
 	"go.chromium.org/chromiumos/config/go/test/api"
-	dut_api "go.chromium.org/chromiumos/config/go/test/lab/api"
 
-	"go.chromium.org/infra/cros/cmd/common_lib/common"
 	"go.chromium.org/infra/cros/cmd/common_lib/commonbuilders"
-	"go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates"
-	dynamic_common "go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/common"
-	"go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/generators"
-	"go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/helpers"
 )
 
 // GenerateDynamicInfo creates dynamic updates for provision
@@ -109,47 +103,15 @@ func generateLookupTableForSchedUnits(schedUnits []*api.SchedulingUnit) {
 		// Do primary
 		primarySwarming := target.PrimaryTarget.GetSwarmingDef()
 		primarySw := target.PrimaryTarget.GetSwReq()
-		primaryBoard := extractDutModel(primarySwarming).GetBuildTarget()
 		addProvisionValuesToLookup(lookup, primarySwarming, primarySw, lookupHelper)
-		if common.IsSupportedVMBoard(primaryBoard) {
-			generateVMDynamicProvisionRequest(target)
-			continue
-		}
 
 		// Do Companion
 		for _, companion := range target.GetCompanionTargets() {
 			swarmingDef := companion.GetSwarmingDef()
 			swReq := companion.GetSwReq()
 			addProvisionValuesToLookup(lookup, swarmingDef, swReq, lookupHelper)
+
 		}
-	}
-}
-
-// generateVMDynamicProvisionRequest
-func generateVMDynamicProvisionRequest(sUnit *api.SchedulingUnit) {
-	if sUnit.SecondaryDynamicUpdates == nil {
-		sUnit.SecondaryDynamicUpdates = []*api.UserDefinedDynamicUpdate{}
-	}
-
-	generator := generators.NewInsertGenerator()
-	generator.AddInsertion(&api.CrosTestRunnerDynamicRequest_Task{
-		OrderedContainerRequests: []*api.ContainerRequest{
-			helpers.NewCacheServerContainer().Build(),
-			helpers.NewCrosDutContainer(dynamic_common.NewPrimaryDeviceIdentifier()).Build(),
-		},
-	}, dynamic_common.ReplaceTaskWrapper(dynamic_common.FindFirst(api.FocalTaskFinder_PROVISION)))
-
-	dynamic_updates.AppendUserDefinedDynamicUpdates(&sUnit.SecondaryDynamicUpdates, generator.Generate)
-}
-
-func extractDutModel(swarmingDef *api.SwarmingDefinition) *dut_api.DutModel {
-	switch dutType := swarmingDef.GetDutInfo().GetDutType().(type) {
-	case *dut_api.Dut_Chromeos:
-		return dutType.Chromeos.GetDutModel()
-	case *dut_api.Dut_Android_:
-		return dutType.Android.GetDutModel()
-	default:
-		return nil
 	}
 }
 
