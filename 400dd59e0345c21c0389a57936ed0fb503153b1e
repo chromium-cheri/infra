@@ -215,6 +215,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "377b2615_0d003ebb",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-30T02:39:32Z",
+      "side": 1,
+      "message": "This is purely an example function, it has no caller and only acts as referential code.",
+      "parentUuid": "e25afc15_5f864f16",
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b0f30fb_8e25df79",
@@ -266,6 +284,24 @@
           ]
         }
       ],
+      "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc756101_007ca5f6",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/example-filter/examples/insert_container_for_each_device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-05-30T02:39:32Z",
+      "side": 1,
+      "message": "No example here, but I will add another example dedicated to a code example showcasing generic containers and their requests into them",
+      "parentUuid": "7b0f30fb_8e25df79",
       "revId": "400dd59e0345c21c0389a57936ed0fb503153b1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
