@@ -324,6 +324,11 @@ func (aps *AntsPublishService) removeModulePrefix(moduleName string) string {
 
 // UploadToAnts uploads test results to Ants.
 func (aps *AntsPublishService) UploadToAnts(ctx context.Context) error {
+	if aps.metadata.GetIsTfPluginEnabled() {
+		log.Printf("TF AnTS plugin enabled, skip results upload to AnTS")
+		return nil
+	}
+
 	log.Printf("Uploading to AnTS: %+v", aps.results)
 
 	if len(aps.results) == 0 {
@@ -434,6 +439,10 @@ func (aps *AntsPublishService) UploadArtifacts(ctx context.Context) error {
 		if err != nil {
 			log.Printf("Error walking artifactsDir: %q", err)
 			return err
+		}
+		if aps.metadata.GetIsTfPluginEnabled() && strings.Contains(path, "cros-test") {
+			log.Printf("TF AnTS plugin enabled, uploading cros-test artifacts.")
+			return nil
 		}
 
 		// Skip directories.

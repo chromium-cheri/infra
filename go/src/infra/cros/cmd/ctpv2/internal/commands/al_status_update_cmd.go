@@ -349,6 +349,7 @@ func (cmd *AlStatusUpdateCmd) generateInvocation(ctx context.Context, _ *build.S
 		return err
 	}
 
+	cmd.metadataUpdate(ctx, invocationID, parentWUID)
 	if tree, ok := cmd.AlStateInfo.WorkUnitTrees["test"]; ok {
 		tree.Head = top
 		tree.ShardsByKey = map[string]*androidapi.WorkUnitNode{}
@@ -364,6 +365,20 @@ func (cmd *AlStatusUpdateCmd) generateInvocation(ctx context.Context, _ *build.S
 	cmd.AlStateInfo.GenerateInvocation = false
 
 	return nil
+}
+
+func (cmd *AlStatusUpdateCmd) metadataUpdate(ctx context.Context, invocationID string, parentWUID string) {
+	existingMD := cmd.CtpRequest.GetSuiteRequest().GetTestSuite().GetExecutionMetadata()
+	if existingMD == nil || len(existingMD.Args) == 0 {
+		existingMD = &testapi.ExecutionMetadata{Args: []*testapi.Arg{}}
+	}
+	newArgs := []*testapi.Arg{
+		{Flag: "ants_invocation_id", Value: invocationID},
+		{Flag: "ants_work_unit_id", Value: parentWUID},
+	}
+	existingMD.Args = append(existingMD.Args, newArgs...)
+	// append any kind of direct metadata provided in suite req
+	cmd.CtpRequest.GetSuiteRequest().GetTestSuite().ExecutionMetadata = existingMD
 }
 
 func (cmd *AlStatusUpdateCmd) metadataArgExists(flag, value string) bool {
