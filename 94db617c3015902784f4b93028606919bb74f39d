@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea3aa17_1fa45cf0",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/filters.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-06-02T16:04:14Z",
+      "side": 1,
+      "message": "Is AshChromeProvision meant to run for every suite?",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 133
+      },
+      "revId": "94db617c3015902784f4b93028606919bb74f39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2681af3c_fecf0648",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ash-chrome-provision-filter/dynamic.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-06-02T16:04:14Z",
+      "side": 1,
+      "message": "Noticed this a couple days ago, but this should only be looking at the first scheduling unit in the target options as it would be considered the basis. If you go off of every scheduling unit you\u0027ll end up with far too many dynamic_updates.\n\nSee: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/ctpv2-filters/provision-filter/dynamic.go;drc\u003d30cd0524fe2a6a1ba5391e4b49ebd4842ccb2e14;l\u003d58",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "94db617c3015902784f4b93028606919bb74f39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
