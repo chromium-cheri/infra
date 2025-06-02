@@ -118,13 +118,13 @@ func copyToLogsExec(ctx context.Context, info *execs.ExecInfo) error {
 	}
 	if isDir {
 		log.Debugf(ctx, "Copy to Logs: Attempting to collect the logs from %q to %q", srcPath, logRoot)
-		if err := info.CopyDirectoryFrom(ctx, resource, srcPath, logRoot); err != nil {
+		if err := info.CopyDirectoryFrom(ctx, run, resource, srcPath, logRoot); err != nil {
 			return errors.Annotate(err, "copy to logs").Err()
 		}
 	} else {
 		destDir := logRoot
 		log.Debugf(ctx, "Copy to Logs: Attempting to collect the logs from %q to %q!", srcPath, destDir)
-		if err := info.CopyFrom(ctx, resource, srcPath, destDir); err != nil {
+		if err := info.CopyFrom(ctx, run, resource, srcPath, destDir); err != nil {
 			return errors.Annotate(err, "copy to logs").Err()
 		}
 	}
@@ -164,7 +164,7 @@ func collectCrashDumpsExec(ctx context.Context, info *execs.ExecInfo) error {
 		timeout := argMap.AsDuration(ctx, "cleanup_timeout", 10, time.Second)
 		for _, f := range orphans {
 			log.Debugf(ctx, "Collect Crash Dumps Exec: Attempting to collect orphan file %q", f)
-			if err := info.CopyFrom(ctx, info.GetDut().Name, f, infoDir); err != nil {
+			if err := info.CopyFrom(ctx, run, info.GetDut().Name, f, infoDir); err != nil {
 				log.Debugf(ctx, "Collect Crash Dumps Exec: (non-critical) error %s while copying %q to %q", err.Error(), f, infoDir)
 			}
 			if cleanUp {

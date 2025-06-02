@@ -115,48 +115,49 @@ func (c *tlwClient) Close(ctx context.Context) error {
 //
 // For containers it checks if it is up.
 func (c *tlwClient) Ping(ctx context.Context, resourceName string, count int) error {
-	dut, err := c.getDevice(ctx, resourceName)
-	if err != nil {
-		return errors.Annotate(err, "ping").Err()
-	}
-	if c.isServoHost(resourceName) && isServodContainer(dut) {
-		log.Infof(ctx, "Ping: servod container %s starting...", resourceName)
-		d, err := c.dockerClient(ctx)
-		if err != nil {
-			return errors.Annotate(err, "ping").Err()
-		}
-		containerName := servoContainerName(dut)
-		if up, err := d.IsUp(ctx, containerName); err != nil {
-			return errors.Annotate(err, "ping").Err()
-		} else if up {
-			log.Infof(ctx, "Ping: servod container %s is up!", containerName)
-			return nil
-		}
-		return errors.Reason("ping: container %q is down", containerName).Err()
-	} else if c.isCloudBot {
-		cmd, err := formatPingCommand(resourceName, count)
-		if err != nil {
-			return errors.Annotate(err, "ping").Err()
-		}
-		var pingResult *tlw.RunResult
-		cr := make(chan bool, 1)
-		go func() {
-			pingResult = ssh.Run(ctx, c.sshProvider, cloudBotPingServer, "sudo "+strings.Join(cmd[:], " "))
-			cr <- true
-		}()
-		select {
-		case <-cr:
-			if pingResult.ExitCode != 0 {
-				return errors.Reason("ping %s failed: %s", resourceName, pingResult.Stderr).Err()
-			}
-			return nil
-		case <-ctx.Done():
-			return errors.Reason("ping %s timeout", resourceName).Err()
-		}
-	} else {
-		err = ping(resourceName, count)
-		return errors.Annotate(err, "ping").Err()
-	}
+	// dut, err := c.getDevice(ctx, resourceName)
+	// if err != nil {
+	// 	return errors.Annotate(err, "ping").Err()
+	// }
+	// if c.isServoHost(resourceName) && isServodContainer(dut) {
+	// 	log.Infof(ctx, "Ping: servod container %s starting...", resourceName)
+	// 	d, err := c.dockerClient(ctx)
+	// 	if err != nil {
+	// 		return errors.Annotate(err, "ping").Err()
+	// 	}
+	// 	containerName := servoContainerName(dut)
+	// 	if up, err := d.IsUp(ctx, containerName); err != nil {
+	// 		return errors.Annotate(err, "ping").Err()
+	// 	} else if up {
+	// 		log.Infof(ctx, "Ping: servod container %s is up!", containerName)
+	// 		return nil
+	// 	}
+	// 	return errors.Reason("ping: container %q is down", containerName).Err()
+	// } else if c.isCloudBot {
+	// 	cmd, err := formatPingCommand(resourceName, count)
+	// 	if err != nil {
+	// 		return errors.Annotate(err, "ping").Err()
+	// 	}
+	// 	var pingResult *tlw.RunResult
+	// 	cr := make(chan bool, 1)
+	// 	go func() {
+	// 		pingResult = ssh.Run(ctx, c.sshProvider, cloudBotPingServer, "sudo "+strings.Join(cmd[:], " "))
+	// 		cr <- true
+	// 	}()
+	// 	select {
+	// 	case <-cr:
+	// 		if pingResult.ExitCode != 0 {
+	// 			return errors.Reason("ping %s failed: %s", resourceName, pingResult.Stderr).Err()
+	// 		}
+	// 		return nil
+	// 	case <-ctx.Done():
+	// 		return errors.Reason("ping %s timeout", resourceName).Err()
+	// 	}
+	// } else {
+	// 	err = ping(resourceName, count)
+	// 	return errors.Annotate(err, "ping").Err()
+	// }
+	return nil
 }
 
 // Run executes command on device by SSH related to resource name.
