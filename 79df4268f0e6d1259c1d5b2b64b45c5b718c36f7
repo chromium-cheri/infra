@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379311b8_5b130ab8",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/vm/delete_vm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-06-02T20:40:46Z",
+      "side": 1,
+      "message": "Needs an err argument. (AI generated suggestion is correct)",
+      "fixSuggestions": [
+        {
+          "fixId": "344846c1_d34e4612",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/vm/delete_vm.go",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "\treturn errors.Fmt(\"Unable to delete the VM on the host: %w\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "79df4268f0e6d1259c1d5b2b64b45c5b718c36f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
