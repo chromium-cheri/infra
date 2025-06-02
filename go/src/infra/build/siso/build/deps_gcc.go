@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"path/filepath"
 	"slices"
 	"strings"
 	"time"
@@ -188,23 +189,67 @@ func (depsGCC) scandeps(ctx context.Context, b *Builder, step *Step) ([]string, 
 			return nil
 		}
 
+		var external bool
 		for i := range params.Sources {
 			params.Sources[i] = b.path.MaybeFromWD(ctx, params.Sources[i])
+			if !external && !filepath.IsLocal(params.Sources[i]) {
+				external = true
+			}
 		}
 		for i := range params.Includes {
 			params.Includes[i] = b.path.MaybeFromWD(ctx, params.Includes[i])
+			if !external && !filepath.IsLocal(params.Includes[i]) {
+				external = true
+			}
 		}
 		for i := range params.Files {
 			params.Files[i] = b.path.MaybeFromWD(ctx, params.Files[i])
+			if !external && !filepath.IsLocal(params.Files[i]) {
+				external = true
+			}
 		}
 		for i := range params.Dirs {
 			params.Dirs[i] = b.path.MaybeFromWD(ctx, params.Dirs[i])
+			if !external && !filepath.IsLocal(params.Dirs[i]) {
+				external = true
+			}
 		}
 		for i := range params.Frameworks {
 			params.Frameworks[i] = b.path.MaybeFromWD(ctx, params.Frameworks[i])
+			if !external && !filepath.IsLocal(params.Frameworks[i]) {
+				external = true
+			}
 		}
 		for i := range params.Sysroots {
 			params.Sysroots[i] = b.path.MaybeFromWD(ctx, params.Sysroots[i])
+			if !external && !filepath.IsLocal(params.Sysroots[i]) {
+				external = true
+			}
+		}
+		execRoot := b.path.ExecRoot
+		if external {
+			if !step.cmd.RemoteChroot() {
+				return fmt.Errorf("inputs are not under exec root: platform=%q", step.cmd.Platform)
+			}
+			execRoot = "/"
+			for i := range params.Sources {
+				params.Sources[i] = filepath.Join(b.path.ExecRoot, params.Sources[i])[1:]
+			}
+			for i := range params.Includes {
+				params.Includes[i] = filepath.Join(b.path.ExecRoot, params.Includes[i])[1:]
+			}
+			for i := range params.Files {
+				params.Files[i] = filepath.Join(b.path.ExecRoot, params.Files[i])[1:]
+			}
+			for i := range params.Dirs {
+				params.Dirs[i] = filepath.Join(b.path.ExecRoot, params.Dirs[i])[1:]
+			}
+			for i := range params.Frameworks {
+				params.Frameworks[i] = filepath.Join(b.path.ExecRoot, params.Frameworks[i])[1:]
+			}
+			for i := range params.Sysroots {
+				params.Sysroots[i] = filepath.Join(b.path.ExecRoot, params.Sysroots[i])[1:]
+			}
 		}
 		req := scandeps.Request{
 			Defines:    params.Defines,
@@ -228,7 +273,7 @@ func (depsGCC) scandeps(ctx context.Context, b *Builder, step *Step) ([]string, 
 		}
 		started := time.Now()
 		var err error
-		ins, err = b.scanDeps.Scan(ctx, b.path.ExecRoot, req)
+		ins, err = b.scanDeps.Scan(ctx, execRoot, req)
 		if log.V(1) {
 			clog.Infof(ctx, "scandeps %d %s: %v", len(ins), time.Since(started), err)
 		}
@@ -238,6 +283,11 @@ func (depsGCC) scandeps(ctx context.Context, b *Builder, step *Step) ([]string, 
 			return err
 		}
 		ins = append(ins, params.Files...)
+		if external {
+			for i := range ins {
+				ins[i] = "/" + ins[i]
+			}
+		}
 		return nil
 	})
 	if err != nil {
