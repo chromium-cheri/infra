@@ -58,9 +58,15 @@ func New(ctx context.Context, bolsAddr, logPath string, port int,
 	servodContainer string,
 	servodPort int,
 ) (Server, error) {
-	cl, err := connectToBOLS(bolsAddr)
-	if err != nil {
-		return nil, fmt.Errorf("failed to connect to BOLS at %s: %w", bolsAddr, err)
+	var cl bols.BolsServiceClient
+	var err error
+	// bolsAddr may be supplied by generic request later.
+	// Therefore, do not try to connect if it is empty.
+	if bolsAddr != "" {
+		cl, err = connectToBOLS(bolsAddr)
+		if err != nil {
+			return nil, fmt.Errorf("failed to connect to BOLS at %s: %w", bolsAddr, err)
+		}
 	}
 	return &service{
 		logPath:         logPath,
