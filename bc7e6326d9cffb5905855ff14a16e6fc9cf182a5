@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e546eb_42f6d2d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-02T18:01:24Z",
+      "side": 1,
+      "message": "please let split cl to \n1) changes to pass runner\n2) add a new action\n\nthat will allows to test the changes with a new action before merge them and simplify cl.",
+      "revId": "bc7e6326d9cffb5905855ff14a16e6fc9cf182a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43aae553_210c95b2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-02T18:01:24Z",
+      "side": 1,
+      "message": "nits: call it sourceRunner or clientRunner to explicetlu tell that runner is for remove host from which we copy files.",
+      "range": {
+        "startLine": 219,
+        "startChar": 41,
+        "endLine": 219,
+        "endChar": 47
+      },
+      "revId": "bc7e6326d9cffb5905855ff14a16e6fc9cf182a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0ca83b_6972342f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-02T18:01:24Z",
+      "side": 1,
+      "message": "please rename `p` to stdout as it more reflect the output.",
+      "range": {
+        "startLine": 243,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "20eebcf3_d3013b83",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 244,
+                "endChar": 0
+              },
+              "replacement": "\tstdout, sErr :\u003d client(ctx, time.Second, rCmd)\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+              "range": {
+                "startLine": 260,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "\tlCmd.Stdin \u003d strings.NewReader(stdout)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bc7e6326d9cffb5905855ff14a16e6fc9cf182a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d867045d_35107a04",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-02T18:01:24Z",
+      "side": 1,
+      "message": "not sure that will help as we need to pass timeout for how long to run. options to address it are:\n1) get timeout from context\n2) pass timeout by CopyRequest\n3) set hard-coded value like 30 minutes and hope we never reach it. +TODO to fix it.\n\ni would prefer options 1 or 2.",
+      "range": {
+        "startLine": 243,
+        "startChar": 24,
+        "endLine": 243,
+        "endChar": 35
+      },
+      "revId": "bc7e6326d9cffb5905855ff14a16e6fc9cf182a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
