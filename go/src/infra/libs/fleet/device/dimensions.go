@@ -150,6 +150,17 @@ func GetDeviceInfo(ctx context.Context, client GetPoolsClient, hostname string) 
 	if client == nil {
 		return nil, errors.Reason("get device info: client is nil").Err()
 	}
+	// Namespace Anyone who call it need to set namespase, if not then we will use default os.
+	namespace := ufsutil.OSNamespace
+	if existingMetadata, ok := metadata.FromOutgoingContext(ctx); ok {
+		// we found a namespace already set in the context, so should just use that
+		if ns, ok := existingMetadata[ufsutil.Namespace]; ok && len(ns) != 0 {
+			namespace = ns[0]
+		}
+	}
+	md := metadata.Pairs(ufsutil.Namespace, namespace)
+	ctx = metadata.NewOutgoingContext(ctx, md)
+
 	ddrsp, err := client.GetDeviceData(ctx, &ufsAPI.GetDeviceDataRequest{
 		Hostname: hostname,
 	})
