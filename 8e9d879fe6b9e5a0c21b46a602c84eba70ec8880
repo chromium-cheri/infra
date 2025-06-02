@@ -16,6 +16,29 @@
       "message": "LED: http://ci.chromium.org/b/8713154450663216321/infra",
       "revId": "8e9d879fe6b9e5a0c21b46a602c84eba70ec8880",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6860ae0_2ad1427c",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/executors/filter_executor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-06-02T17:40:34Z",
+      "side": 1,
+      "message": "error not being handled",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 88
+      },
+      "revId": "8e9d879fe6b9e5a0c21b46a602c84eba70ec8880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
