@@ -40,6 +40,30 @@
       ],
       "revId": "3106a6557912044a8e75597252604dad6891a075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "983bbd20_647c4942",
+        "filename": "go/src/infra/device_manager/internal/controller/device_lease_record.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-02T19:02:59Z",
+      "side": 1,
+      "message": "Ah, sorry. It wasn\u0027t clear. We rollback because the original \u0027err\u0027 is not nil but is changed to nil. I will reword the comment to clarify this.",
+      "parentUuid": "40ae7e76_38f5b26f",
+      "range": {
+        "startLine": 67,
+        "startChar": 45,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "3106a6557912044a8e75597252604dad6891a075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
