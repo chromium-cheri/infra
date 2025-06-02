@@ -51,7 +51,10 @@ func CrosVerifyConfig() *Configuration {
 			PlanCrOSBase,
 			PlanCrOS,
 		},
-		Plans: plans,
+		Plans: map[string]*Plan{
+			PlanCrOSBase: setAllowFail(crosBasePlan(basePlanTypeVerify), false),
+			PlanCrOS:     setAllowFail(crosRepairPlan(), false),
+		},
 	}
 }
 
@@ -133,7 +136,10 @@ func MHVerifyConfig() *Configuration {
 			PlanCrOSBase,
 			PlanCrOS,
 		},
-		Plans: plans,
+		Plans: map[string]*Plan{
+			PlanCrOSBase: setAllowFail(crosBasePlan(basePlanTypeVerify), false),
+			PlanCrOS:     setAllowFail(mhRepairPlan(), false),
+		},
 	}
 }
 
