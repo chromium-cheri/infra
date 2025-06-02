@@ -36,6 +36,38 @@ func BigQueryValueToDate(value bigquery.Value) (date *fleetconsolerpc.DateOnly) 
 	return utils.FromCivilDate(value.(civil.Date))
 }
 
+func OptionableString(value bigquery.Value) *string {
+	if value == nil {
+		return nil
+	}
+
+	res := value.(string)
+
+	return &res
+}
+
+func Integ(value bigquery.Value) *int32 {
+	if value == nil {
+		return nil
+	}
+
+	res := int32(value.(int64))
+
+	return &res
+}
+
+func foo(value bigquery.Value) []string {
+	values := value.([]bigquery.Value)
+
+	res := make([]string, len(values))
+
+	for i, v := range values {
+		res[i] = v.(string)
+	}
+
+	return res
+}
+
 func MapRow(row map[string]bigquery.Value) *fleetconsolerpc.ResourceRequest {
 	rrID := row[rri.RrIDColumn].(string)
 	actualDeliveryDate := BigQueryValueToDate(row[rri.ResourceRequestActualDeliveryDateColumn])
@@ -71,6 +103,20 @@ func MapRow(row map[string]bigquery.Value) *fleetconsolerpc.ResourceRequest {
 		ConfigActualStartDate:         BigQueryValueToDate(row[rri.ConfigActualStartDateColumn]),
 		ConfigTargetDeliveryDate:      BigQueryValueToDate(row[rri.ConfigTargetDeliveryDateColumn]),
 		ConfigActualDeliveryDate:      BigQueryValueToDate(row[rri.ConfigActualDeliveryDateColumn]),
+		MaterialSourcingStatus:        rri.MapFulfillmentStatus(row[rri.MaterialSourcingStatusColumn].(string)),
+		BuildStatus:                   rri.MapFulfillmentStatus(row[rri.BuildStatusColumn].(string)),
+		QaStatus:                      rri.MapFulfillmentStatus(row[rri.QAStatusColumn].(string)),
+		ConfigStatus:                  rri.MapFulfillmentStatus(row[rri.ConfigStatusColumn].(string)),
+		Customer:                      OptionableString(row[rri.CustomerColumn]),
+		ResourceGroup:                 OptionableString(row[rri.ResourceGroupColumn]),
+		ResourceName:                  OptionableString(row[rri.ResourceNameColumn]),
+		AcceptedQuantity:              Integ(row[rri.AcceptedQuantityColumn]),
+		Criticality:                   OptionableString(row[rri.CriticalityColumn]),
+		RequestApproval:               OptionableString(row[rri.RequestApprovalColumn]),
+		ResourcePm:                    OptionableString(row[rri.ResourcePmColumn]),
+		FulfillmentChannel:            OptionableString(row[rri.FulfillmentChannelColumn]),
+		ExecutionStatus:               OptionableString(row[rri.ExecutionStatusColumn]),
+		ResourceGroups:                foo(row[rri.ResourceGroupsColumn]),
 	}
 }
 
