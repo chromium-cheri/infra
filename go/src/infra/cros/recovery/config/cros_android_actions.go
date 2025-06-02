@@ -373,6 +373,7 @@ func androidActions(actions map[string]*Action) {
 			},
 			Dependencies: []string{
 				"Create log collection info",
+				"Collect /sys/fs/pstore logs",
 				"Android: Collect dmesg logs from DUT",
 			},
 			ExecName:               "sample_pass",
@@ -390,6 +391,24 @@ func androidActions(actions map[string]*Action) {
 				"human_readable:false",
 			},
 			AllowFailAfterRecovery: true,
+		},
+		"Collect /sys/fs/pstore logs": {
+			Docs: []string{
+				"We collect any pre-existing logs before executing repairs on ",
+				"the DUT. Any failures with this initial log collection are ",
+				"not critical.",
+			},
+			ExecName: "cros_copy_to_logs",
+			ExecExtraArgs: []string{
+				"src_host_type:dut",
+				"src_path:/sys/fs/pstore",
+				"src_type:dir",
+				"use_host_dir:true",
+				"dest_suffix:prior_logs",
+			},
+			RunControl:             RunControl_RUN_ONCE,
+			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 	}
 	for k, v := range am {
