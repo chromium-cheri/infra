@@ -232,23 +232,24 @@ func (ex *FilterExecutor) callExecute(ctx context.Context, cmd *commands.FilterE
 	filterServiceClient := testapi.NewGenericFilterServiceClient(conn)
 	if filterServiceClient == nil {
 		err = fmt.Errorf("filterServiceClient is nil")
-		return nil, err
+		return resp, err
 	}
-	defer func() {
+	defer func(resp **testapi.InternalTestplan, err *error) {
 		if err != nil && cmd.Filter.GetContainerInfo().GetContainer().GetName() == common.TestFinderContainerName {
 			logging.Infof(ctx, "Encountered error when executing cros-test-finder. Falling back to adaptor execution.")
-			resp, err = executeTestFinderAdaptor(ctx, conn, filterReq)
-			if err != nil {
-				err = errors.Annotate(err, "test finder adaptor filter err: ").Err()
+			*resp, *err = executeTestFinderAdaptor(ctx, conn, filterReq)
+			if *err != nil {
+				*err = errors.Annotate(*err, "test finder adaptor filter err: ").Err()
+				return
 			}
 			logging.Infof(ctx, "Filter Adaptor Success")
 		}
-	}()
+	}(&resp, &err)
 	stream, streamErr := filterServiceClient.ExecuteWithStream(ctx)
 	if streamErr != nil {
 		err = streamErr
 		logging.Infof(ctx, "ExecuteWithStream returned error: %s", err)
-		return nil, err
+		return resp, err
 	}
 
 	serverCommuncationHandler := streaming.NewServerCommunicationHandler(stream)
@@ -263,7 +264,7 @@ func (ex *FilterExecutor) callExecute(ctx context.Context, cmd *commands.FilterE
 	err = serverCommuncationHandler.SendInternalTestplan(filterReq)
 	if err != nil {
 		logging.Infof(ctx, "Failed to send test plan: %s", err)
-		return nil, err
+		return resp, err
 	}
 	resp, err = serverCommuncationHandler.GetInternalTestplan()
 	// Send empty testplan as ack that client is done.
