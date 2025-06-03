@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c07a33ce_6522a916",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-03T16:57:13Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "51e74abdbf0f3723b5dffc93e20f50c447fc8cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f064fd71_f85c5f12",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-03T16:57:13Z",
+      "side": 1,
+      "message": "Use Insert generator instead.",
+      "fixSuggestions": [
+        {
+          "fixId": "3fab04f3_ae442188",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic_helper.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "\tgenerator :\u003d generators.NewInsertGenerator(\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic_helper.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d generator.AddInsertion(\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic_helper.go",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn fmt.Errorf(\"error while adding insertion to lsnexus request, %w\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "51e74abdbf0f3723b5dffc93e20f50c447fc8cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
