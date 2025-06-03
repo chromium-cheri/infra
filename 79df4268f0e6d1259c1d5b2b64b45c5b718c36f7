@@ -34,6 +34,24 @@
       ],
       "revId": "79df4268f0e6d1259c1d5b2b64b45c5b718c36f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c07d18f_4ddc906e",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/vm/delete_vm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-06-03T20:14:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "379311b8_5b130ab8",
+      "revId": "79df4268f0e6d1259c1d5b2b64b45c5b718c36f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
