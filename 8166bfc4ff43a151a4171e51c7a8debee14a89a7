@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94eb2c1a_eba39e72",
+        "filename": "go/src/infra/cmd/package_index/package_index_unix_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-03T08:49:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d5ffccf_c5e37d3d",
+      "revId": "8166bfc4ff43a151a4171e51c7a8debee14a89a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c5aac3a_048dcca8",
@@ -67,6 +85,24 @@
           ]
         }
       ],
+      "revId": "8166bfc4ff43a151a4171e51c7a8debee14a89a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f53b7f_94680134",
+        "filename": "go/src/infra/cmd/package_index/package_index_windows_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-03T08:49:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c5aac3a_048dcca8",
       "revId": "8166bfc4ff43a151a4171e51c7a8debee14a89a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
