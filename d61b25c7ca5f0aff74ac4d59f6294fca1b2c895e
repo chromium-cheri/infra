@@ -22,6 +22,30 @@
       },
       "revId": "d61b25c7ca5f0aff74ac4d59f6294fca1b2c895e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea220b4_52d42931",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-06-03T06:18:55Z",
+      "side": 0,
+      "message": "Yes good catch, it was accidental change.",
+      "parentUuid": "9767a71c_188e7559",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 3
+      },
+      "revId": "d61b25c7ca5f0aff74ac4d59f6294fca1b2c895e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

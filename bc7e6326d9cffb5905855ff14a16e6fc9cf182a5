@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38011581_055e3377",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-06-03T06:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e546eb_42f6d2d5",
+      "revId": "bc7e6326d9cffb5905855ff14a16e6fc9cf182a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43aae553_210c95b2",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-02T18:01:24Z",
       "side": 1,
       "message": "nits: call it sourceRunner or clientRunner to explicetlu tell that runner is for remove host from which we copy files.",
+      "range": {
+        "startLine": 219,
+        "startChar": 41,
+        "endLine": 219,
+        "endChar": 47
+      },
+      "revId": "bc7e6326d9cffb5905855ff14a16e6fc9cf182a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65622ff6_f86f491e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-06-03T06:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43aae553_210c95b2",
       "range": {
         "startLine": 219,
         "startChar": 41,
@@ -105,6 +147,54 @@
       "writtenOn": "2025-06-02T18:01:24Z",
       "side": 1,
       "message": "not sure that will help as we need to pass timeout for how long to run. options to address it are:\n1) get timeout from context\n2) pass timeout by CopyRequest\n3) set hard-coded value like 30 minutes and hope we never reach it. +TODO to fix it.\n\ni would prefer options 1 or 2.",
+      "range": {
+        "startLine": 243,
+        "startChar": 24,
+        "endLine": 243,
+        "endChar": 35
+      },
+      "revId": "bc7e6326d9cffb5905855ff14a16e6fc9cf182a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "025b1fd9_1f4c9989",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-06-03T06:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f0ca83b_6972342f",
+      "range": {
+        "startLine": 243,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 2
+      },
+      "revId": "bc7e6326d9cffb5905855ff14a16e6fc9cf182a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "785a0260_2f9f2111",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-06-03T06:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d867045d_35107a04",
       "range": {
         "startLine": 243,
         "startChar": 24,
