@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "051f77d9_f440afcf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/logger.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-03T16:37:23Z",
+      "side": 1,
+      "message": "nits: can use dirrect conversion `durationpb.New(timeout)`",
+      "range": {
+        "startLine": 34,
+        "startChar": 19,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "20ead337_f42a1b04",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/logger.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "\t\tTimeout:         durationpb.New(timeout),\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/internal/execs/logger.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\t\tTimeout:         durationpb.New(timeout),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "79eb9926b13dcdeee41f00d1cbe0015b5ccd6727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f5f13d5_ef20f2f9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_copy.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-03T16:37:23Z",
+      "side": 1,
+      "message": "i think we need set timeout here.",
+      "revId": "79eb9926b13dcdeee41f00d1cbe0015b5ccd6727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbda1958_81df13ca",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_copy.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-03T16:37:23Z",
+      "side": 1,
+      "message": "i think we need set timeout here.",
+      "revId": "79eb9926b13dcdeee41f00d1cbe0015b5ccd6727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9dd0524_e8206bb2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-03T16:37:23Z",
+      "side": 1,
+      "message": "nits: not so familiar with duration. i think we need check if duration is valid. like\n```\nvar timeout time.Duration\nif req.GetTimeout().IsValid() {\n   timeout \u003d req.GetTimeout().AsDuration()\n} else {\n  //use default timeout if user forget to set.\n  timeout \u003d 30 * time.Minute\n}\n```\n\nbtw if we have it here then we do not need update old execs and set 30 minutes there.",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ecc7adda_a4c37e8a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+              "range": {
+                "startLine": 246,
+                "startChar": 0,
+                "endLine": 248,
+                "endChar": 0
+              },
+              "replacement": "\tvar timeout time.Duration\n\tif req.GetTimeout().IsValid() {\n\t\ttimeout \u003d req.GetTimeout().AsDuration()\n\t} else {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "79eb9926b13dcdeee41f00d1cbe0015b5ccd6727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
