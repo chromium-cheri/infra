@@ -145,6 +145,32 @@ type DeviceInfo struct {
 	Pools []string
 }
 
+// GetDeviceInfoByNamespace
+func GetDeviceInfoByNamespace(ctx context.Context, client GetPoolsClient, hostname string, namespace string) (*DeviceInfo, error) {
+	// Namespace Anyone who call it need to set namespase, if not then we will use default os.
+	currentNamespace := ""
+	if existingMetadata, ok := metadata.FromOutgoingContext(ctx); ok {
+		// we found a namespace already set in the context, so should just use that
+		if ns, ok := existingMetadata[ufsutil.Namespace]; ok && len(ns) != 0 {
+			currentNamespace = ns[0]
+		}
+	}
+	if currentNamespace == "" {
+		if namespace == "" {
+			return nil, errors.Reason("get device info: no namespace provided").Err()
+		}
+		currentNamespace = namespace
+		md := metadata.Pairs(ufsutil.Namespace, currentNamespace)
+		ctx = metadata.NewOutgoingContext(ctx, md)
+	}
+
+	deviceInfo, err := GetDeviceInfo(ctx, client, hostname)
+	if err != nil {
+		return nil, errors.Annotate(err, "getting device info in namespace - %q - ", currentNamespace).Err()
+	}
+	return deviceInfo, nil
+}
+
 // GetDeviceInfo reads base device info from inventory.
 func GetDeviceInfo(ctx context.Context, client GetPoolsClient, hostname string) (*DeviceInfo, error) {
 	if client == nil {
