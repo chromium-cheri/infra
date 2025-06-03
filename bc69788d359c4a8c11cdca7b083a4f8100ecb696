@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8838be6b_b560b524",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/executors/filter_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-06-03T19:26:36Z",
+      "side": 1,
+      "message": "These two assignments get clobbered by the following value setting",
+      "range": {
+        "startLine": 345,
+        "startChar": 2,
+        "endLine": 349,
+        "endChar": 25
+      },
+      "revId": "bc69788d359c4a8c11cdca7b083a4f8100ecb696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
