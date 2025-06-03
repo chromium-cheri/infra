@@ -6,11 +6,14 @@ package server
 
 import (
 	"context"
+	"fmt"
 
+	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/types/known/anypb"
 	"google.golang.org/protobuf/types/known/structpb"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 )
 
 func (service *LsNexus) Start(ctx context.Context, start *api.GenericStartRequest) (*api.GenericStartResponse, error) {
@@ -20,11 +23,22 @@ func (service *LsNexus) Start(ctx context.Context, start *api.GenericStartReques
 		service.logger.Printf("%s: %s", key, val.String())
 	}
 
+	dut := labapi.Dut{}
+	if err := extractDUTTo(req, "dut_topology", &dut); err != nil {
+		return nil, err
+	}
+
 	// Parse out the request to fill in values for LsNexus.
 	var bolsAddr string
 	if err := extractStringTo(req, "bols_addr", &bolsAddr); err != nil {
 		return nil, err
 	}
+	service.servodPort = int(dut.GetChromeos().GetServo().GetServodAddress().GetPort())
+	service.servodSerial = dut.GetChromeos().GetServo().GetSerial()
+	service.servodContainer = dut.GetChromeos().GetServo().GetContainerName()
+	service.board = dut.GetChromeos().GetDutModel().GetBuildTarget()
+	service.model = dut.GetChromeos().GetDutModel().GetModelName()
+
 	if bolsAddr != "" {
 		service.logger.Println("Connecting to BOLS at address: ", bolsAddr)
 		bolsClient, err := connectToBOLS(bolsAddr)
@@ -105,4 +119,18 @@ func extractList(req map[string]*anypb.Any, key string) ([]*structpb.Value, erro
 		}
 	}
 	return nil, nil
+}
+
+func extractDUTTo(req map[string]*anypb.Any, key string, to *labapi.Dut) error {
+	if untyped, ok := req[key]; ok {
+		val := structpb.Value{}
+		if err := untyped.UnmarshalTo(&val); err != nil {
+			return err
+		}
+		dutEncoded := val.GetStringValue()
+		if err := protojson.Unmarshal([]byte(dutEncoded), to); err != nil {
+			return fmt.Errorf("failed to unmarshall dut topology: %w", err)
+		}
+	}
+	return nil
 }
