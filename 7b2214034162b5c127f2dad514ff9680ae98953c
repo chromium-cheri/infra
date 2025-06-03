@@ -26,6 +26,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c15cccb_34ddd452",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star_filegroups.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-03T07:41:17Z",
+      "side": 1,
+      "message": "Please add a comment that it switches to `fsysRoot` only when the file groups are absolute paths to support CrOS chroot builds.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9d5b49f6_bf1bf6ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/buildconfig/star_filegroups.go",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "\t// fsysRoot is used only when the filegroups are absolute paths to\n\t// support CrOS chroot builds.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e883762_8aebe6af",
         "filename": "go/src/infra/build/siso/build/deps.go",
         "patchSetId": 3
@@ -57,6 +98,139 @@
                 "endChar": 0
               },
               "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66bc3340_7e4974e2",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-03T07:41:17Z",
+      "side": 1,
+      "message": "Please add a comment that `externals` store non local paths to be used for scandeps with `execRoot\u003d\"/\"`",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fb6eebdf_558a8549",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "\t\t// externals stores non local paths to be used for\n\t\t// scandeps with `execRoot\u003d/`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb5832a_1711fb90",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-03T07:41:17Z",
+      "side": 1,
+      "message": "Can you add an example for the path conversion? \n\ne.g.\n```\nb.path.ExecRoot: /path/to/chromium/src\nparams.Includes[i]: ../../../../usr/include\n-\u003e\nparams.Includes[i]: usr/include\n```",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9a15a1e5_a847a86c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 237,
+                "startChar": 0,
+                "endLine": 237,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// Convert paths relative to exec root to absolute paths for scandeps.\n\t\t\t// e.g.\n\t\t\t//   b.path.ExecRoot: /path/to/chromium/src\n\t\t\t//   params.Includes[i]: ../../../../usr/include\n\t\t\t//   -\u003e\n\t\t\t//   params.Includes[i]: usr/include\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 289,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// Convert absolute paths to paths relative to exec root.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a6fe91_c4dc6599",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-03T07:41:17Z",
+      "side": 1,
+      "message": "filepath.Join(execRoot, ins[i])?",
+      "range": {
+        "startLine": 290,
+        "startChar": 13,
+        "endLine": 290,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1508015d_61614f43",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/deps_gcc.go",
+              "range": {
+                "startLine": 290,
+                "startChar": 0,
+                "endLine": 291,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tins[i] \u003d filepath.Join(execRoot, ins[i])\n"
             }
           ]
         }
