@@ -237,6 +237,88 @@
       ],
       "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462abfe0_dc07372c",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-03T07:50:31Z",
+      "side": 1,
+      "message": "Just to confirm, is an empty root valid to `HashFS.Entries()`?",
+      "range": {
+        "startLine": 472,
+        "startChar": 42,
+        "endLine": 472,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a77f3a4c_54b8fddb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/execute/cmd.go",
+              "range": {
+                "startLine": 472,
+                "startChar": 0,
+                "endLine": 472,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// use \"\" as exec root for absolute paths.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e42fef8_d1f44629",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-03T07:50:31Z",
+      "side": 1,
+      "message": "It\u0027s worth mentioning that `root` can be an empty string \"\" when inputs are absolute paths?",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 948,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7896790f_57a9a413",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 949,
+                "startChar": 0,
+                "endLine": 949,
+                "endChar": 0
+              },
+              "replacement": "// root can be an empty string \"\" when inputs are absolute paths.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
