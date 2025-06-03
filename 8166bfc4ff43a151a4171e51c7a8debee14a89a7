@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d5ffccf_c5e37d3d",
+        "filename": "go/src/infra/cmd/package_index/package_index_unix_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-03T08:46:30Z",
+      "side": 1,
+      "message": "I think you can use t.TempDir() here.",
+      "fixSuggestions": [
+        {
+          "fixId": "266c77e0_c140b7f2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/package_index/package_index_unix_test.go",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "\t\ttmpdir :\u003d t.TempDir()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8166bfc4ff43a151a4171e51c7a8debee14a89a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c5aac3a_048dcca8",
+        "filename": "go/src/infra/cmd/package_index/package_index_windows_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-03T08:46:30Z",
+      "side": 1,
+      "message": "I think you can use t.TempDir() here.",
+      "fixSuggestions": [
+        {
+          "fixId": "5675f0be_8cb82c90",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/package_index/package_index_windows_test.go",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\t\ttmpdir :\u003d t.TempDir()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8166bfc4ff43a151a4171e51c7a8debee14a89a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
