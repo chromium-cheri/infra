@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "166c63bb_4abbb770",
+        "filename": "go/src/infra/libs/fleet/device/dimensions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-06-03T01:07:46Z",
+      "side": 1,
+      "message": "I think it\u0027s kind of dangerous to assume default namespace to OS in here even though this function only used for OS DUT now(IIRC). This is because on UFS side the default namespace is browser, see https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/unifiedfleet/app/util/input.go#225. So this can potentially result in a workflow that attempt to talk to different namespace in different calls to UFS. So I think it\u0027s still better and more clear to setup namespace at caller of this function.",
+      "fixSuggestions": [
+        {
+          "fixId": "bfafd3d6_d9d06452",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/libs/fleet/device/dimensions.go",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "\t// Namespace Anyone who call it need to set namespase, if not then we will use default browser.\n\tnamespace :\u003d ufsutil.BrowserNamespace\n"
+            },
+            {
+              "path": "go/src/infra/libs/fleet/device/dimensions.go",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "\t// Namespace Anyone who call it need to set namespase, if not then we will use default browser.\n\tnamespace :\u003d ufsutil.BrowserNamespace\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a73da1ffa96bbc7240cba3037f9be1e3016187b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
