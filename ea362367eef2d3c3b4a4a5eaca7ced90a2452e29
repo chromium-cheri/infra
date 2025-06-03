@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55a2b1f_476c3970",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2025-06-03T13:46:16Z",
+      "side": 1,
+      "message": "Does something restart servod?",
+      "range": {
+        "startLine": 1687,
+        "startChar": 0,
+        "endLine": 1687,
+        "endChar": 18
+      },
+      "revId": "ea362367eef2d3c3b4a4a5eaca7ced90a2452e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
