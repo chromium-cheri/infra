@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb656d9_cc3c6017",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-03T22:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c07a33ce_6522a916",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "51e74abdbf0f3723b5dffc93e20f50c447fc8cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f064fd71_f85c5f12",
@@ -75,6 +99,24 @@
           ]
         }
       ],
+      "revId": "51e74abdbf0f3723b5dffc93e20f50c447fc8cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd56372_96a0f275",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-03T22:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f064fd71_f85c5f12",
       "revId": "51e74abdbf0f3723b5dffc93e20f50c447fc8cbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
