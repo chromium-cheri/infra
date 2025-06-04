@@ -6,6 +6,7 @@ package rpc_services
 import (
 	"context"
 	"fmt"
+	"strconv"
 	"strings"
 	"time"
 
@@ -13,16 +14,17 @@ import (
 
 	longrunning "go.chromium.org/chromiumos/config/go/longrunning"
 	api "go.chromium.org/chromiumos/config/go/test/api"
-	"go.chromium.org/luci/common/logging"
-
+	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
 	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/infra/cros/recovery/docker"
 	"go.chromium.org/infra/cros/satlab/common/services/ufs"
 	"go.chromium.org/infra/cros/satlab/common/site"
 	"go.chromium.org/infra/cros/satlab/common/utils/misc"
+	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/constants"
 	ufslab "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsApi "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/luci/common/logging"
 )
 
 // StartServod start Docker servod container.
@@ -237,4 +239,26 @@ func (s *SatlabRpcServiceServer) verifyServodDaemonIsUp(ctx context.Context, in 
 	}
 	logging.Infof(ctx, "Servod container %s has daemon ready", in.GetServodDockerContainerName())
 	return nil
+}
+
+func (s *SatlabRpcServiceServer) Testlab(ctx context.Context, in *pb.TestlabRequest) (*pb.TestlabResponse, error) {
+	res, err := s.dutService.RunCommandOnIP(ctx, in.IpAddress, fmt.Sprintf(
+		"%s | grep Flags | awk '{print $2}'",
+		constants.CCDStatusCommand,
+	))
+	if err != nil {
+		return nil, err
+	}
+	if res.Error != nil {
+		return nil, res.Error
+	}
+
+	hexVal, err := strconv.ParseUint(strings.TrimSpace(res.Value), 0, 64)
+	if err != nil {
+		return nil, fmt.Errorf("testlab: failed to parse hex value: %s", res.Value)
+	}
+
+	return &pb.TestlabResponse{
+		Enabled: (hexVal & (1 << 0)) == 1,
+	}, nil
 }
