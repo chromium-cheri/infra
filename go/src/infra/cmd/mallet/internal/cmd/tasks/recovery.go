@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/infra/libs/skylab/common/heuristics"
 	"go.chromium.org/infra/libs/skylab/swarming"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
-	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 )
 
 // Recovery subcommand: recover the devices.
@@ -139,7 +138,7 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 			return fmt.Errorf("found no pool for device %s", unitName)
 		}
 
-		hive := ufsUtil.GetHiveForDut(unitName, utils.GetHive(ctx, ic, unitName))
+		hive := utils.GetHiveForDut(unitName, utils.GetHive(ctx, ic, unitName))
 		realBuilderName := buildbucket.BuilderNamePerHive(c.bbBuilder, hive)
 		adminParams, err := utils.PrepareAdminParams(ctx, unitName, realBuilderName, e.AdminService, ic, authOpts)
 		if err != nil {
