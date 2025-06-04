@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb528c32_fb083746",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-04T01:12:00Z",
+      "side": 1,
+      "message": "seems not so slow in cros chroot build",
+      "parentUuid": "2b6d6dfb_6b5b13a9",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c15cccb_34ddd452",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e95ef2a_731ce49d",
+        "filename": "go/src/infra/build/siso/build/buildconfig/star_filegroups.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-04T01:12:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c15cccb_34ddd452",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 40
+      },
       "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6359fb9_01da5b85",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-04T01:12:00Z",
+      "side": 1,
+      "message": "yeah, when debugging with -vmodule\u003ddeps\u003d2 or so?",
+      "parentUuid": "1e883762_8aebe6af",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 0
+      },
+      "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66bc3340_7e4974e2",
@@ -143,6 +215,30 @@
           ]
         }
       ],
+      "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e71eb073_92671064",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-04T01:12:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66bc3340_7e4974e2",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 15
+      },
       "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -198,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bfcceba_2cd2ce0f",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-04T01:12:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bb5832a_1711fb90",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 0
+      },
+      "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56a6fe91_c4dc6599",
@@ -235,6 +355,30 @@
           ]
         }
       ],
+      "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab80043_d08573b3",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-04T01:12:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a6fe91_c4dc6599",
+      "range": {
+        "startLine": 290,
+        "startChar": 13,
+        "endLine": 290,
+        "endChar": 16
+      },
       "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -280,6 +424,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e4d098_c572b317",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-04T01:12:00Z",
+      "side": 1,
+      "message": "yes.",
+      "parentUuid": "462abfe0_dc07372c",
+      "range": {
+        "startLine": 472,
+        "startChar": 42,
+        "endLine": 472,
+        "endChar": 43
+      },
+      "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e42fef8_d1f44629",
@@ -317,6 +485,30 @@
           ]
         }
       ],
+      "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b973948a_fbff2031",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-04T01:12:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e42fef8_d1f44629",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 948,
+        "endChar": 53
+      },
       "revId": "7b2214034162b5c127f2dad514ff9680ae98953c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
