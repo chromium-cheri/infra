@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0607ae_5a692294",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 2166,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-04T08:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "994b3f16_f443da4a",
+      "revId": "6b7015660447d8aa02e0e04eacb58879c1296760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c51fd77_da931398",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-06-04T08:10:31Z",
       "side": 1,
       "message": "better to compare data by converting digest like the following test?",
+      "revId": "6b7015660447d8aa02e0e04eacb58879c1296760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07962054_bf139381",
+        "filename": "go/src/infra/build/siso/hashfs/fs_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-04T08:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c51fd77_da931398",
       "revId": "6b7015660447d8aa02e0e04eacb58879c1296760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
