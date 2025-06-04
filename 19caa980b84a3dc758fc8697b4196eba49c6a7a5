@@ -77,6 +77,30 @@
       ],
       "revId": "19caa980b84a3dc758fc8697b4196eba49c6a7a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "223d4974_9116b06e",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-06-04T20:37:41Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d3d82ad6_4be63ccf",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "19caa980b84a3dc758fc8697b4196eba49c6a7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
