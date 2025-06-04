@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9c3da96_3d5d011b",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-04T05:46:30Z",
+      "side": 1,
+      "message": "Q: Is this the only reason for skip in Go?",
+      "range": {
+        "startLine": 352,
+        "startChar": 19,
+        "endLine": 352,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d23525e8_8fb1214a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/go.go",
+              "range": {
+                "startLine": 352,
+                "startChar": 0,
+                "endLine": 353,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tReasonMessage: \"Skipped because the package was explicitly skipped by the test runner.\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d031aa82a1991028e800dd715beefd8bc2a21959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ad6e77_b7473255",
+        "filename": "go/src/infra/tools/result_adapter/go_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2025-06-04T05:46:30Z",
+      "side": 1,
+      "message": "Nits: indentation looks weird?",
+      "fixSuggestions": [
+        {
+          "fixId": "221fe409_d4979ed9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/go_test.go",
+              "range": {
+                "startLine": 661,
+                "startChar": 0,
+                "endLine": 662,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t  reason_message: \"Skipped because there are no tests in this package.\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d031aa82a1991028e800dd715beefd8bc2a21959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
