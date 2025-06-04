@@ -16,6 +16,241 @@
       "message": "Hi Chris:\n\nI think it is ready to be reviewed. Please take a look.\n\nThanks.\n\nSeewai",
       "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a4bf25_a0d245d7",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/generic_service_rpc.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-06-04T15:33:17Z",
+      "side": 1,
+      "message": "dut",
+      "range": {
+        "startLine": 27,
+        "startChar": 30,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d3daf0a6_66a2fca5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/generic_service_rpc.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d extractDUTTo(req, \"dut\", \u0026dut); err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/generic_service_rpc.go",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn fmt.Errorf(\"failed to unmarshall dut: %w\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcff0abf_368c19bd",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/generic_service_rpc.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-06-04T15:33:17Z",
+      "side": 1,
+      "message": "Looks like I forgot to return the list",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "70283336_f01cd3c0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/generic_service_rpc.go",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn val.GetListValue().GetValues(), nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba0847f1_46c1e454",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-06-04T15:33:17Z",
+      "side": 1,
+      "message": "Count increment should occur within the case in which the count was used.",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2f24a39c_cda0b126",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcount++\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f2c9a27_410648de",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-06-04T15:33:17Z",
+      "side": 1,
+      "message": "Potentially unnecessary based on the passing in of Dut. Your call on if to keep",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 22
+      },
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca9bfbf6_43dc79d0",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-06-04T15:33:17Z",
+      "side": 1,
+      "message": "Give a unique name. This can also be the same identifier as the container\u0027s id from `createContainerForDevice`. For clarity though, I might recommend giving it a suffix like `_task`.",
+      "range": {
+        "startLine": 110,
+        "startChar": 24,
+        "endLine": 110,
+        "endChar": 43
+      },
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a533efe_16b48bbd",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-06-04T15:33:17Z",
+      "side": 1,
+      "message": "Looks like my example is missing an important detail. You\u0027ll want to add an empty ServiceAddress to the GenericTask. Then add a dynamic dep:\n```\n{\n  Key: \"serviceAddress\",\n  Value: \"\u003cthe containerId from `createContainerForDevice`\u003e\"\n}\n```",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 72
+      },
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8d001d_896c388c",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-06-04T15:33:17Z",
+      "side": 1,
+      "message": "Lets use `containerImagePath` rather than `containerImageKey`. You can pull the image path down using the code found here: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/ctpv2-filters/foil-filter/main.go;drc\u003d84be9a290565e45b9bc113149563e02d18b3a47d;l\u003d53\n\nEssentially, in main.go you\u0027ll make this call:\n```\nlsNexusFilter.lsNexusContainerPath, err \u003d common.ProcessContainerPath(ctx, commonParams, \"\", \"lsnexus\")\n```",
+      "range": {
+        "startLine": 157,
+        "startChar": 15,
+        "endLine": 157,
+        "endChar": 26
+      },
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
