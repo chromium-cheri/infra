@@ -24,6 +24,7 @@ import (
 	"time"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
 	"golang.org/x/sync/errgroup"
 
 	"go.chromium.org/infra/build/siso/hashfs"
@@ -2159,6 +2160,53 @@ func TestRemoveFlush(t *testing.T) {
 				t.Fatalf("Lstat(%q)=%v, %v; want %v", name, lfi, err, fs.ErrNotExist)
 			}
 		})
+	}
+}
+
+func TestEntries(t *testing.T){
+	ctx := context.Background()
+	execRoot := t.TempDir()
+
+	hashFS, err := hashfs.New(ctx, hashfs.Option{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func(){
+		err := hashFS.Close(ctx)
+		if err != nil {
+			t.Error(err)
+		}
+	})
+
+	err = os.Mkdir(filepath.Join(execRoot,"dir"),0755)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	err = os.WriteFile(filepath.Join(execRoot, "dir", "foo"), nil, 0644)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	err = os.Symlink("dir", filepath.Join(execRoot, "symlink_dir"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	ents, err := hashFS.Entries(ctx, execRoot,		[]string{"dir", "symlink_dir", "dir/foo", "symlink_dir/foo",})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	want := []merkletree.Entry{
+		{Name:"dir"},
+		{Name:"symlink_dir",Target: "dir"},
+		{Name:"dir/foo"},
+		{Name:"symlink_dir/foo"},
+	}
+
+	if diff := cmp.Diff(want, ents, cmpopts.IgnoreFields(merkletree.Entry{}, "Data")); diff != "" {
+		t.Errorf("hashFS.Entries() diff -want +got:\n%s", diff)
 	}
 }
 
