@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57e7d010_b7f511fb",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-04T06:12:26Z",
+      "side": 1,
+      "message": "For package level results, it seems so.\nSee https://pkg.go.dev/cmd/test2json",
+      "parentUuid": "a9c3da96_3d5d011b",
+      "range": {
+        "startLine": 352,
+        "startChar": 19,
+        "endLine": 352,
+        "endChar": 70
+      },
+      "revId": "d031aa82a1991028e800dd715beefd8bc2a21959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33ad6e77_b7473255",
@@ -73,6 +97,24 @@
           ]
         }
       ],
+      "revId": "d031aa82a1991028e800dd715beefd8bc2a21959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc1b80b_00256347",
+        "filename": "go/src/infra/tools/result_adapter/go_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-06-04T06:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33ad6e77_b7473255",
       "revId": "d031aa82a1991028e800dd715beefd8bc2a21959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
