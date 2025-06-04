@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c06931e7_0f6a575f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-06-04T20:01:28Z",
+      "side": 1,
+      "message": "SGTM % comment",
+      "revId": "19caa980b84a3dc758fc8697b4196eba49c6a7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d82ad6_4be63ccf",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-06-04T20:01:28Z",
+      "side": 1,
+      "message": "namespace is already handled in here so no need additional below for recovery.go",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "04b893ee_403a7b91",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "\t\thive :\u003d utils.GetHiveForDut(unitName, utils.GetHive(ctx, ic, unitName))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "19caa980b84a3dc758fc8697b4196eba49c6a7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
