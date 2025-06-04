@@ -189,10 +189,10 @@ pins:
 			}
 			return nil
 		})
-		assert.Loosely(t, err, should.ErrLike(`blarg (and 1 other error)`))
+		assert.ErrIsLike(t, err, "blarg")
 
 		// Updated only img1 ones.
-		assert.Loosely(t, p.Pins, should.Resemble([]Pin{
+		assert.That(t, p.Pins, should.Match([]Pin{
 			{Image: "example.com/repo/img1", Tag: "t1", Digest: "d1_new"},
 			{Image: "example.com/repo/img1", Tag: "t2", Digest: "d2_new"},
 			{Image: "example.com/repo/img2", Tag: "t3", Digest: "d3"},
