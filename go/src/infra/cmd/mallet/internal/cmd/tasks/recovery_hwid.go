@@ -68,6 +68,8 @@ func (c *recoveryHWIDRun) innerRun(a subcommands.Application, args []string, env
 		Host:    c.envFlags.Env().UFSService,
 		Options: site.UFSPRPCOptions,
 	})
+	md := metadata.Pairs(ufsUtil.Namespace, ufsUtil.OSNamespace)
+	ctx = metadata.NewOutgoingContext(ctx, md)
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
 		return errors.Annotate(err, "getting auth opts").Err()
