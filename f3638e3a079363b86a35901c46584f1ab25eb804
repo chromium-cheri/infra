@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19345aa0_1c89dc29",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-06-04T18:55:32Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 157,
+        "startChar": 88,
+        "endLine": 157,
+        "endChar": 94
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "be586e3e_b7ff7233",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "\timagePath, err :\u003d common.ProcessContainerPath(context.Background(), commonParams, \"\", \"lsnexus\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f3638e3a079363b86a35901c46584f1ab25eb804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20665da5_bbdc0c96",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-06-04T18:55:32Z",
+      "side": 1,
+      "message": "lsnexus",
+      "range": {
+        "startLine": 163,
+        "startChar": 49,
+        "endLine": 163,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "40a9b3d0_27f48e96",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "\tcontainerId :\u003d dynamiccommon.NewTaskIdentifier(\"lsnexus\").AddDeviceId(deviceIdentifer).Id\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f3638e3a079363b86a35901c46584f1ab25eb804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
