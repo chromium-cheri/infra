@@ -112,6 +112,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "151ab13a_0d1b388c",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-06-04T17:13:09Z",
+      "side": 1,
+      "message": "Add to cloud run\n\n```\nCloudRunConfig: \u0026cloudrun.Config{},\n```",
+      "range": {
+        "startLine": 503,
+        "startChar": 80,
+        "endLine": 504,
+        "endChar": 5
+      },
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba0847f1_46c1e454",
         "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
         "patchSetId": 8
