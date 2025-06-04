@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63d3750_0bf815ac",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1549252
+      },
+      "writtenOn": "2025-06-04T13:20:42Z",
+      "side": 1,
+      "message": "Do we need to use trimGoogleTestTrace also here like the above?",
+      "range": {
+        "startLine": 488,
+        "startChar": 29,
+        "endLine": 488,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "67c04e1d_4d747c81",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/gtest.go",
+              "range": {
+                "startLine": 488,
+                "startChar": 0,
+                "endLine": 489,
+                "endChar": 0
+              },
+              "replacement": "\tsummary \u003d strings.TrimSpace(trimGoogleTestTrace(summary))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "edf6a34c7c374df2b9583485bbd54affbf7d6730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
