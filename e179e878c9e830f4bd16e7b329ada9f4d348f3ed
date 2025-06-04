@@ -69,6 +69,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3ffeb2c_5c63c5e2",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/generic_service_rpc.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-04T21:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5a4bf25_a0d245d7",
+      "range": {
+        "startLine": 27,
+        "startChar": 30,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcff0abf_368c19bd",
@@ -110,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c5630b_5d05fbb9",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/generic_service_rpc.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-04T21:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcff0abf_368c19bd",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 2
+      },
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "151ab13a_0d1b388c",
@@ -123,6 +171,30 @@
       "writtenOn": "2025-06-04T17:13:09Z",
       "side": 1,
       "message": "Add to cloud run\n\n```\nCloudRunConfig: \u0026cloudrun.Config{},\n```",
+      "range": {
+        "startLine": 503,
+        "startChar": 80,
+        "endLine": 504,
+        "endChar": 5
+      },
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd45c847_439778a6",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-04T21:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "151ab13a_0d1b388c",
       "range": {
         "startLine": 503,
         "startChar": 80,
@@ -184,6 +256,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dadf72b5_351f425d",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-04T21:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba0847f1_46c1e454",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 9
+      },
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f2c9a27_410648de",
@@ -197,6 +293,30 @@
       "writtenOn": "2025-06-04T15:33:17Z",
       "side": 1,
       "message": "Potentially unnecessary based on the passing in of Dut. Your call on if to keep",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 22
+      },
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b681fdc_d76c3fb1",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-04T21:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f2c9a27_410648de",
       "range": {
         "startLine": 87,
         "startChar": 2,
@@ -230,6 +350,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eca46c3_efcbdeff",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-04T21:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca9bfbf6_43dc79d0",
+      "range": {
+        "startLine": 110,
+        "startChar": 24,
+        "endLine": 110,
+        "endChar": 43
+      },
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a533efe_16b48bbd",
@@ -253,6 +397,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c2a879_d2119189",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-04T21:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a533efe_16b48bbd",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 72
+      },
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa8d001d_896c388c",
@@ -266,6 +434,30 @@
       "writtenOn": "2025-06-04T15:33:17Z",
       "side": 1,
       "message": "Lets use `containerImagePath` rather than `containerImageKey`. You can pull the image path down using the code found here: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/ctpv2-filters/foil-filter/main.go;drc\u003d84be9a290565e45b9bc113149563e02d18b3a47d;l\u003d53\n\nEssentially, in main.go you\u0027ll make this call:\n```\nlsNexusFilter.lsNexusContainerPath, err \u003d common.ProcessContainerPath(ctx, commonParams, \"\", \"lsnexus\")\n```",
+      "range": {
+        "startLine": 157,
+        "startChar": 15,
+        "endLine": 157,
+        "endChar": 26
+      },
+      "revId": "e179e878c9e830f4bd16e7b329ada9f4d348f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e05087a_c1a459e1",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-04T21:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa8d001d_896c388c",
       "range": {
         "startLine": 157,
         "startChar": 15,
