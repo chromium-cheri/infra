@@ -390,9 +390,9 @@ func (hfs *HashFS) stat(ctx context.Context, root, fname string, needCompute boo
 				return FileInfo{}, err
 			default:
 				mtime := lfi.ModTime()
-				if now := time.Now(); mtime.After(now) {
-					clog.Warningf(ctx, "future timestamp on %s: mtime=%s now=%s", fullname, mtime, now)
-					return FileInfo{}, fmt.Errorf("future timestamp on %s: mtime=%s now=%s", fullname, mtime, now)
+				err = ensureModTime(ctx, fullname, mtime)
+				if err != nil {
+					return FileInfo{}, err
 				}
 				e.mu.Lock()
 				e.mtime = mtime
@@ -2583,4 +2583,27 @@ func (de DirEntry) Type() fs.FileMode {
 // Info returns a FileInfo.
 func (de DirEntry) Info() (fs.FileInfo, error) {
 	return de.fi, nil
+}
+
+// ensureModTime makes sure mtime is past timestamp.
+func ensureModTime(ctx context.Context, fullname string, mtime time.Time) error {
+	now := time.Now()
+	if !mtime.After(now) {
+		return nil
+	}
+	clog.Errorf(ctx, "future timestamp on %s: mtime=%s now=%s", fullname, mtime, now)
+	started := now
+	for time.Since(started) < 5*time.Second {
+		select {
+		case <-ctx.Done():
+			return context.Cause(ctx)
+		case <-time.After(min(5*time.Second, mtime.Sub(now))):
+		}
+		now = time.Now()
+		if !mtime.After(now) {
+			clog.Warningf(ctx, "future time corrected for %s in %s", fullname, time.Since(started))
+			return nil
+		}
+	}
+	return fmt.Errorf("future timestamp on %s: mtime=%s now=%s %s", fullname, mtime, started, now)
 }
