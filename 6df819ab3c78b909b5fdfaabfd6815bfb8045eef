@@ -39,6 +39,30 @@
       },
       "revId": "6df819ab3c78b909b5fdfaabfd6815bfb8045eef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f32ca9f_88840c33",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-06-05T22:44:04Z",
+      "side": 1,
+      "message": "That\u0027s exactly what this change does. It remove all the direct uses of `s.connection` and forces all the callers to use `s.ensureConnection` to get a `connection` pointer that can\u0027t be nullified out from under them. I am going to push one more patch that moves the connection logic into its own file. I can finally do that now that that I have refactored everything.\n\nThough looking back at the stack, I should have swapped these two CLs. I think the churn would be to much to do that now, especially given the last CL I just pushed in the stack.",
+      "parentUuid": "35ef1dcb_272d33c5",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 50
+      },
+      "revId": "6df819ab3c78b909b5fdfaabfd6815bfb8045eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
