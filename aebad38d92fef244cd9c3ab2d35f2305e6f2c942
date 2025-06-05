@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40fad5f7_e2cd493d",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-06-05T18:13:36Z",
+      "side": 1,
+      "message": "nit. Make these a constant.",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 247,
+        "endChar": 49
+      },
+      "revId": "aebad38d92fef244cd9c3ab2d35f2305e6f2c942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15497877_ceaa02f8",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-06-05T18:13:36Z",
+      "side": 1,
+      "message": "this is redundant.",
+      "range": {
+        "startLine": 605,
+        "startChar": 2,
+        "endLine": 605,
+        "endChar": 11
+      },
+      "revId": "aebad38d92fef244cd9c3ab2d35f2305e6f2c942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
