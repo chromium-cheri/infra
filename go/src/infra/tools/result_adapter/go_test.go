@@ -164,6 +164,124 @@ func TestGenerateTestResults(t *testing.T) {
 	//		t.Log("TestAB line 3 of 3")
 	//	}
 	//
+	ftt.Run(`skipped test with reason`, t, func(t *ftt.Test) {
+		trs, err := r.generateTestResults(context.Background(),
+			[]byte(`{"Time":"2025-05-29T12:36:48.338228-07:00","Action":"start","Package":"crypto/cipher"}
+{"Time":"2025-05-29T12:36:48.338228-07:00","Action":"run","Package":"crypto/cipher","Test":"TestCFBStream"}
+{"Time":"2025-05-29T12:36:48.338303-07:00","Action":"output","Package":"crypto/cipher","Test":"TestCFBStream","Output":"=== RUN   TestCFBStream\n"}
+{"Time":"2025-05-29T12:36:48.338311-07:00","Action":"output","Package":"crypto/cipher","Test":"TestCFBStream","Output":"    stream.go:230: see Issue 68377\n"}
+{"Time":"2025-05-29T12:36:48.338471-07:00","Action":"output","Package":"crypto/cipher","Test":"TestCFBStream","Output":"--- SKIP: TestCFBStream (0.00s)\n"}
+{"Time":"2025-05-29T12:36:48.33848-07:00","Action":"skip","Package":"crypto/cipher","Test":"TestCFBStream","Elapsed":0}
+{"Time":"2025-05-29T12:36:58.739598-04:00","Action":"output","Package":"crypto/cipher","Output":"PASS\n"}
+{"Time":"2025-05-29T12:36:58.73966-04:00","Action":"output","Package":"crypto/cipher","Output":"ok  \tcrypto/cipher\t0.228s\n"}
+{"Time":"2025-05-29T12:36:58.739667-04:00","Action":"pass","Package":"crypto/cipher","Elapsed":0.228}`))
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, trs, should.HaveLength(2))
+		assert.That(t, trs[0], should.Match(mustParseTestResult(
+			`test_id: "crypto/cipher"
+			test_id_structured: {
+					fine_name: "crypto/cipher"
+					case_name_components: "*fixture"
+			}
+			status_v2: PASSED
+			summary_html:  "<p>Result only captures package setup and teardown. Tests within the package have their own result.</p><p><text-artifact artifact-id=\"output\"></p>"
+			start_time: {
+			  seconds: 1748547408
+			  nanos: 338228000
+			}
+			duration: {
+			  nanos: 228000000
+			}
+			artifacts: {
+			  key: "output"
+			  value: {
+				contents:  "PASS\nok  	crypto/cipher	0.228s\n"
+			  }
+			}`)))
+		assert.That(t, trs[1], should.Match(mustParseTestResult(
+			`test_id: "crypto/cipher.TestCFBStream"
+			test_id_structured: {
+					fine_name: "crypto/cipher"
+					case_name_components: "TestCFBStream"
+			}
+			status_v2: SKIPPED
+			skipped_reason: {
+				kind: SKIPPED_BY_TEST_BODY,
+				reason_message: "stream.go:230: see Issue 68377"
+			}
+			summary_html: "<p><text-artifact artifact-id=\"output\"></p>"
+			start_time: {
+			  seconds: 1748547408
+			  nanos: 338228000
+			}
+			duration: {}
+			artifacts: {
+			  key: "output"
+			  value: {
+			    contents: "=== RUN   TestCFBStream\n    stream.go:230: see Issue 68377\n--- SKIP: TestCFBStream (0.00s)\n"
+			  }
+			}`)))
+	})
+	ftt.Run(`failed test with reason`, t, func(t *ftt.Test) {
+		trs, err := r.generateTestResults(context.Background(),
+			[]byte(`{"Time":"2025-05-29T12:36:48.338228-07:00","Action":"start","Package":"crypto/cipher"}
+{"Time":"2025-05-29T12:36:48.338228-07:00","Action":"run","Package":"crypto/cipher","Test":"TestCFBStream"}
+{"Time":"2025-05-29T12:36:48.338303-07:00","Action":"output","Package":"crypto/cipher","Test":"TestCFBStream","Output":"=== RUN   TestCFBStream\n"}
+{"Time":"2025-05-29T12:36:48.338311-07:00","Action":"output","Package":"crypto/cipher","Test":"TestCFBStream","Output":"    stream.go:230: expected 10; got 5\n"}
+{"Time":"2025-05-29T12:36:48.338471-07:00","Action":"output","Package":"crypto/cipher","Test":"TestCFBStream","Output":"--- FAIL: TestCFBStream (0.00s)\n"}
+{"Time":"2025-05-29T12:36:48.33848-07:00","Action":"fail","Package":"crypto/cipher","Test":"TestCFBStream","Elapsed":0}
+{"Time":"2025-05-29T12:36:58.739598-04:00","Action":"output","Package":"crypto/cipher","Output":"PASS\n"}
+{"Time":"2025-05-29T12:36:58.73966-04:00","Action":"output","Package":"crypto/cipher","Output":"ok  \tcrypto/cipher\t0.228s\n"}
+{"Time":"2025-05-29T12:36:58.739667-04:00","Action":"pass","Package":"crypto/cipher","Elapsed":0.228}`))
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, trs, should.HaveLength(2))
+		assert.That(t, trs[0], should.Match(mustParseTestResult(
+			`test_id: "crypto/cipher"
+			test_id_structured: {
+					fine_name: "crypto/cipher"
+					case_name_components: "*fixture"
+			}
+			status_v2: PASSED
+			summary_html:  "<p>Result only captures package setup and teardown. Tests within the package have their own result.</p><p><text-artifact artifact-id=\"output\"></p>"
+			start_time: {
+			  seconds: 1748547408
+			  nanos: 338228000
+			}
+			duration: {
+			  nanos: 228000000
+			}
+			artifacts: {
+			  key: "output"
+			  value: {
+				contents:  "PASS\nok  	crypto/cipher	0.228s\n"
+			  }
+			}`)))
+		assert.That(t, trs[1], should.Match(mustParseTestResult(
+			`test_id: "crypto/cipher.TestCFBStream"
+			test_id_structured: {
+					fine_name: "crypto/cipher"
+					case_name_components: "TestCFBStream"
+			}
+			status_v2: FAILED
+			failure_reason: {
+				kind: ORDINARY
+				errors: [{
+					message: "stream.go:230: expected 10; got 5"
+				}]
+			}
+			summary_html: "<p><text-artifact artifact-id=\"output\"></p>"
+			start_time: {
+			  seconds: 1748547408
+			  nanos: 338228000
+			}
+			duration: {}
+			artifacts: {
+			  key: "output"
+			  value: {
+			    contents: "=== RUN   TestCFBStream\n    stream.go:230: expected 10; got 5\n--- FAIL: TestCFBStream (0.00s)\n"
+			  }
+			}`)))
+	})
 	ftt.Run(`test output separate`, t, func(t *ftt.Test) {
 		trs, err := r.generateTestResults(context.Background(),
 			[]byte(`{"Time":"2023-04-03T12:44:58.511534-04:00","Action":"start","Package":"example/pkg"}
@@ -1070,4 +1188,49 @@ func mustParseTestResult(msg string) *sinkpb.TestResult {
 		panic(err)
 	}
 	return &data
+}
+
+func TestLastLogMessageExtraction(t *testing.T) {
+	ftt.Run(`extracts last decorated log statement`, t, func(t *ftt.Test) {
+		t.Run(`simple`, func(t *ftt.Test) {
+			const input = "=== RUN   SomeTest\n    file.go:123: Skipping because -short flag passed.\n--- SKIP: SomeTest\n"
+			output := extractLastLogMessage(input)
+			assert.Loosely(t, output, should.Equal("file.go:123: Skipping because -short flag passed."))
+		})
+		t.Run(`simple with another message before`, func(t *ftt.Test) {
+			const input = "=== RUN   SomeTest\n    another.go:123: Log output.\n    file.go:123: Skipping because -short flag passed.\n--- SKIP: SomeTest\n"
+			output := extractLastLogMessage(input)
+			assert.Loosely(t, output, should.Equal("file.go:123: Skipping because -short flag passed."))
+		})
+		t.Run(`simple with another multi-line message before`, func(t *ftt.Test) {
+			const input = "=== RUN   SomeTest\n    another.go:123: Log output.\n        And another line having more output from another.go:123: this is a test.\n    file.go:123: Skipping because -short flag passed.\n--- SKIP: SomeTest\n"
+			output := extractLastLogMessage(input)
+			assert.Loosely(t, output, should.Equal("file.go:123: Skipping because -short flag passed."))
+		})
+		t.Run(`test with gopls logs`, func(t *ftt.Test) {
+			const input = "=== RUN   SomeTest\n    file.go:123: Skipping because -short flag passed.\n#### Start Gopls Test Logs for \"SomeTest\"\n # various logs here  \n#### End Gopls Test Logs for \"SomeTest\"\n--- FAIL: SomeTest\n"
+			output := extractLastLogMessage(input)
+			assert.Loosely(t, output, should.Equal("file.go:123: Skipping because -short flag passed."))
+		})
+		t.Run(`filename is ???`, func(t *ftt.Test) {
+			const input = "=== RUN   SomeTest\n    ???:123: Skipping because -short flag passed.\n--- SKIP: SomeTest\n"
+			output := extractLastLogMessage(input)
+			assert.Loosely(t, output, should.Equal("???:123: Skipping because -short flag passed."))
+		})
+		t.Run(`filename has unicode`, func(t *ftt.Test) {
+			const input = "=== RUN   SomeTest\n    ???:123: Skipping because -short flag passed.\n--- SKIP: SomeTest\n"
+			output := extractLastLogMessage(input)
+			assert.Loosely(t, output, should.Equal("???:123: Skipping because -short flag passed."))
+		})
+		t.Run(`multiline message`, func(t *ftt.Test) {
+			const input = "=== RUN   SomeTest\n    myfile.go:123: Skipping because -short flag passed.\n        With an additional line of explanation\n        And another one.\n--- SKIP: SomeTest\n"
+			output := extractLastLogMessage(input)
+			assert.Loosely(t, output, should.Equal("myfile.go:123: Skipping because -short flag passed.\nWith an additional line of explanation\nAnd another one."))
+		})
+		t.Run(`multiline message with another message before`, func(t *ftt.Test) {
+			const input = "=== RUN   SomeTest\n    another.go:123: Log output.\n    myfile.go:123: Skipping because -short flag passed.\n        With an additional line of explanation\n        And another one.\n--- SKIP: SomeTest\n"
+			output := extractLastLogMessage(input)
+			assert.Loosely(t, output, should.Equal("myfile.go:123: Skipping because -short flag passed.\nWith an additional line of explanation\nAnd another one."))
+		})
+	})
 }
