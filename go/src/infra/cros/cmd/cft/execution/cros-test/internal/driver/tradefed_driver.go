@@ -209,10 +209,11 @@ func (td *TradefedDriver) RunTests(ctx context.Context, resultsDir string, req *
 		executionMD = req.GetTestSuites()[0].GetExecutionMetadata()
 	}
 
+	metadataArgs := getArgs(req)
 	chromeOS := req.GetPrimary().GetDut().GetChromeos()
 	err = runTradefedTest(ctx, td.logger, tests, serials, resultsDir, executionMD,
 		chromeOS.GetDutModel().GetBuildTarget(),
-		getArgs(req),
+		metadataArgs,
 		chromeOS.GetDutModel().GetModelName(),
 		chromeOS.GetServo())
 
@@ -233,14 +234,20 @@ func (td *TradefedDriver) RunTests(ctx context.Context, resultsDir string, req *
 		td.logger.Println("No results to report: ", results)
 	}
 
-	// Adding all global TradeFed logs to the list of artifacts.
-	artifacts = append(artifacts, filepath.Join(os.Getenv("GLOBAL_LOG_PATH"), tradefedGlobalLogs))
-
-	td.logger.Println("Collecting result artifacts to:", resultsDir)
-	for _, artifact := range artifacts {
-		if len(artifact) > 0 {
-			td.moveArtifacts(resultsDir, artifact)
+	if values, ok := metadataArgs["skip_ants_upload"]; ok {
+		for _, value := range values {
+			if value == "true" {
+				td.logger.Println("TF AnTS plugin disabled, collecting result artifacts to:", resultsDir)
+				for _, artifact := range artifacts {
+					if len(artifact) > 0 {
+						td.moveArtifacts(resultsDir, artifact)
+					}
+				}
+				break
+			}
 		}
+	} else {
+		td.logger.Println("TF AnTS plugin enabled, no moving artifacts")
 	}
 
 	return allRspn, nil

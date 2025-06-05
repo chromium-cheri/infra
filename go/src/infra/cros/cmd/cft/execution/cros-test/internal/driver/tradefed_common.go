@@ -191,10 +191,17 @@ func buildResultReportingArgs(logger *log.Logger, metadata *api.ExecutionMetadat
 			cmd = append(cmd, "--invocation-data", fmt.Sprintf("invocation_id=%s", AnTsInvID))
 			logger.Printf("Got invocation id: %s", AnTsInvID)
 		}
-		if AnTsWorkUnitID, err := extractMetadataFlag(metadata, "ants_work_unit_id"); err == nil { // nolint:staticcheck // ST1003
+
+		// Extract attempted workunit id first from exexution metadata, if exist you this WU to upload results,
+		// otherwise fallback to use ants_workunit_id.
+		if AnTsWorkUnitID, err := extractMetadataFlag(metadata, "attempt_wu_id"); err == nil { // nolint:staticcheck // ST1003
+			cmd = append(cmd, "--invocation-data", fmt.Sprintf("work_unit_id=%s", AnTsWorkUnitID))
+			logger.Printf("Got attempted work unit id: %s", AnTsWorkUnitID)
+		} else if AnTsWorkUnitID, err := extractMetadataFlag(metadata, "ants_work_unit_id"); err == nil { // nolint:staticcheck // ST1003
 			cmd = append(cmd, "--invocation-data", fmt.Sprintf("work_unit_id=%s", AnTsWorkUnitID))
 			logger.Printf("Got work unit id: %s", AnTsWorkUnitID)
 		}
+
 		if atpName, err := extractMetadataFlag(metadata, "atp_test_name"); err == nil {
 			cmd = append(cmd, "--invocation-data", fmt.Sprintf("atp_test_name=%s", atpName))
 			logger.Printf("Got ATP test name: %s", atpName)
