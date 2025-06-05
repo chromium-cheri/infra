@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0090b936_02c1203a",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-06-05T22:44:04Z",
+      "side": 1,
+      "message": "The reason I didn\u0027t put it inside `reconnect` is because `ensureConnected` also acquires the lock, checks the connection and reconnects if it\u0027s broken.",
+      "parentUuid": "1f9b3958_6f553da4",
+      "range": {
+        "startLine": 516,
+        "startChar": 2,
+        "endLine": 517,
+        "endChar": 34
+      },
+      "revId": "154c6280b9415877232c16fe45a0c89eb6872146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dfce5df_37ff57bc",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d89ac650_aeba2c04",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-06-05T22:44:04Z",
+      "side": 1,
+      "message": "Yep, the next patch addresses this issue.",
+      "parentUuid": "5dfce5df_37ff57bc",
+      "range": {
+        "startLine": 541,
+        "startChar": 2,
+        "endLine": 543,
+        "endChar": 19
+      },
+      "revId": "154c6280b9415877232c16fe45a0c89eb6872146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8807c534_d34f8bc2",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-06-05T18:30:33Z",
       "side": 1,
       "message": "As mentioned above. I think this code isn\u0027t really using thread safe practices well. is seems like s.connection is a mix of mutex protected and not. This seems highly prone to race conditions. I would strongly recommend that any use of connection is kept behind a mutex and it is only. For you use s.connection above before locking the mutex.",
+      "range": {
+        "startLine": 682,
+        "startChar": 1,
+        "endLine": 683,
+        "endChar": 72
+      },
+      "revId": "154c6280b9415877232c16fe45a0c89eb6872146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "475bab85_83cb8ced",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-06-05T22:44:04Z",
+      "side": 1,
+      "message": "Agree\u0027d. This change is more of a small refactoring to ensure that we only have one request being opened at a time and to consolidate the retry logic. The next change makes it so that `s.connection` is always guarded by a mutex.\n\nThough good call out. I missed the race on like 675. I\u0027ve pushed a fix.",
+      "parentUuid": "8807c534_d34f8bc2",
       "range": {
         "startLine": 682,
         "startChar": 1,
