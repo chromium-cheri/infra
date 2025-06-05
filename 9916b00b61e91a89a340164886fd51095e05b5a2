@@ -1,0 +1,125 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e36114_1b573b98",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-06-05T23:42:14Z",
+      "side": 1,
+      "message": "nit: I\u0027d probably do `ref_patterns \u003d ref_patterns or RefPatterns(api)`",
+      "fixSuggestions": [
+        {
+          "fixId": "d36cb4b6_e08991cb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "recipes/recipes/update_submodules_mirror.py",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "  ref_patterns \u003d ref_patterns or RefPatterns(api)\n"
+            },
+            {
+              "path": "recipes/recipes/update_submodules_mirror.py",
+              "range": {
+                "startLine": 316,
+                "startChar": 0,
+                "endLine": 320,
+                "endChar": 0
+              },
+              "replacement": "def RefPatterns(api):\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9916b00b61e91a89a340164886fd51095e05b5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d811a3_bd8f5cf5",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-06-05T23:42:14Z",
+      "side": 1,
+      "message": "Please add a doc string explaining that the ref patterns are fetched from chromium dash.",
+      "fixSuggestions": [
+        {
+          "fixId": "ce367bc5_dbeb680a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "recipes/recipes/update_submodules_mirror.py",
+              "range": {
+                "startLine": 317,
+                "startChar": 0,
+                "endLine": 317,
+                "endChar": 0
+              },
+              "replacement": "  \"\"\"Returns a list of ref patterns to be mirrored.\n\n  Args:\n    api: The recipe API.\n    input_patterns: A list of ref patterns provided as input.\n\n  Returns:\n    A list of ref patterns to be mirrored. If input_patterns is not empty,\n    it returns it. Otherwise, it returns a list of ref patterns for the main\n    branch, active milestones and the most recent inactive milestone.\n  \"\"\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9916b00b61e91a89a340164886fd51095e05b5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad2ac28_74c19da1",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2025-06-05T23:42:14Z",
+      "side": 1,
+      "message": "then should we just remove the only_active flag since it sounds like we need inactive branches as well",
+      "range": {
+        "startLine": 321,
+        "startChar": 8,
+        "endLine": 321,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4246f67c_f702081c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "recipes/recipes/update_submodules_mirror.py",
+              "range": {
+                "startLine": 321,
+                "startChar": 0,
+                "endLine": 324,
+                "endChar": 0
+              },
+              "replacement": "      \u0027https://chromiumdash.appspot.com/fetch_milestones?only_branched\u003dtrue\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9916b00b61e91a89a340164886fd51095e05b5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
