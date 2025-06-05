@@ -45,6 +45,30 @@
       },
       "revId": "aebad38d92fef244cd9c3ab2d35f2305e6f2c942",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9491bc50_487037cb",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-06-05T18:14:14Z",
+      "side": 1,
+      "message": "not redundant but not needed since it gets overwritten in the next line.",
+      "parentUuid": "15497877_ceaa02f8",
+      "range": {
+        "startLine": 605,
+        "startChar": 2,
+        "endLine": 605,
+        "endChar": 11
+      },
+      "revId": "aebad38d92fef244cd9c3ab2d35f2305e6f2c942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
