@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5890d7_55ab4f34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-06-05T18:35:49Z",
+      "side": 1,
+      "message": "This code",
+      "revId": "6df819ab3c78b909b5fdfaabfd6815bfb8045eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ef1dcb_272d33c5",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-06-05T18:35:49Z",
+      "side": 1,
+      "message": "This comment piggy backs on the parent CLs comments. I think using the connection pointer outside of the struct methods is going to lead to race conditions long term. All uses of it should be in a helper function protected with a mutex. \n\nFor example in this case. You should have a separate function that checks for the path existence and another for generating a new session. That way the connection is not nullified randomly while you are trying to execute functions using it.",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 50
+      },
+      "revId": "6df819ab3c78b909b5fdfaabfd6815bfb8045eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
