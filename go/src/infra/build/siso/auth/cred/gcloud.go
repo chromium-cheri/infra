@@ -5,6 +5,7 @@
 package cred
 
 import (
+	"context"
 	"fmt"
 	"os/exec"
 	"strings"
@@ -22,5 +23,5 @@ func (gcloudTokenSource) Token() (*oauth2.Token, error) {
 	}
 	token := strings.TrimSpace(string(out))
 
-	return fromTokenString("gcloud", token)
+	return fromTokenString(context.Background(), "gcloud", token)
 }
