@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce960a3_e951d881",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-06-05T21:33:47Z",
+      "side": 1,
+      "message": "I was mixing up my goroutine usage. I was for some reason thinking this was going to hang if wait was never closed. no issues.",
+      "parentUuid": "776354bc_c437a9a0",
+      "range": {
+        "startLine": 316,
+        "startChar": 2,
+        "endLine": 316,
+        "endChar": 17
+      },
+      "revId": "5cf76e74e53dd60c1f19122eda0e062a152ae275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cef6a7e5_029ca295",
