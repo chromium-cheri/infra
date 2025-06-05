@@ -372,7 +372,7 @@ func Test_GetGSCSerialAndServoUSBCountSuccess(t *testing.T) {
 
 	dutServices := setupDUTServiceTest(t, sshResponse, fake.Password, getConnectIPsHelper())
 
-	res, err := dutServices.GetGSCSerialAndServoUSBCount(ctx, "127.0.0.1")
+	res, err := dutServices.GetGSCSerialAndServoUSBCount(ctx, "127.0.0.1", false)
 	if err != nil {
 		t.Errorf("Expected should succes, but got an error: %v\n", err)
 	}
@@ -400,7 +400,7 @@ func Test_GetGSCSerialAndServoUSBCountCmdError(t *testing.T) {
 	}
 	dutServices := createDUTService(cssh.ClientConfig{}, "127.0.0.1:1", e)
 
-	res, err := dutServices.GetGSCSerialAndServoUSBCount(ctx, "127.0.0.1")
+	res, err := dutServices.GetGSCSerialAndServoUSBCount(ctx, "127.0.0.1", false)
 
 	if err == nil {
 		t.Errorf("Expected an error, but got nil")
@@ -425,7 +425,7 @@ func Test_GetServoSerialErrorOnGscSerialAndServoCtn(t *testing.T) {
 	}
 	dutServices := createDUTService(cssh.ClientConfig{}, "127.0.0.1:1", e)
 
-	isServoConnected, res, err := dutServices.GetServoSerial(ctx, "127.0.0.1:1", []enumeration.USBDevice{})
+	isServoConnected, res, err := dutServices.GetServoSerial(ctx, "127.0.0.1:1", []enumeration.USBDevice{}, false)
 	if err == nil {
 		t.Errorf("Expected an error, but got nil")
 	}
@@ -449,7 +449,7 @@ func Test_GetServoSerialGscSerialNotFound(t *testing.T) {
 
 	dutServices := setupDUTServiceTest(t, sshResponse, fake.Password, getConnectIPsHelper())
 
-	isServoConnected, res, err := dutServices.GetServoSerial(ctx, "127.0.0.1", []enumeration.USBDevice{})
+	isServoConnected, res, err := dutServices.GetServoSerial(ctx, "127.0.0.1", []enumeration.USBDevice{}, false)
 
 	if err != nil {
 		t.Errorf("Expected should success, but got an error: %v\n", err)
@@ -482,7 +482,7 @@ func Test_GetServoSerialNoServoConnected(t *testing.T) {
 			DeviceType: "cr50",
 		},
 	}
-	isServoConnected, res, err := dutServices.GetServoSerial(ctx, "127.0.0.1", usbdevices)
+	isServoConnected, res, err := dutServices.GetServoSerial(ctx, "127.0.0.1", usbdevices, false)
 	expectedServo := ""
 
 	if err != nil {
@@ -522,7 +522,7 @@ func Test_GetServoSerialServoConnectedButNotDetected(t *testing.T) {
 			DeviceType: "servo4",
 		},
 	}
-	isServoConnected, res, err := dutServices.GetServoSerial(ctx, "127.0.0.1", usbdevices)
+	isServoConnected, res, err := dutServices.GetServoSerial(ctx, "127.0.0.1", usbdevices, false)
 	expectedServo := ""
 
 	if err != nil {
@@ -562,7 +562,7 @@ func Test_GetServoSerialServoConnectedAndDetected(t *testing.T) {
 			DeviceType: "servo4",
 		},
 	}
-	isServoConnected, res, err := dutServices.GetServoSerial(ctx, "127.0.0.1", usbdevices)
+	isServoConnected, res, err := dutServices.GetServoSerial(ctx, "127.0.0.1", usbdevices, false)
 	expectedServo := "servo-serial-1234"
 
 	if err != nil {

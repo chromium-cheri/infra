@@ -280,15 +280,23 @@ func (d *DUTServicesImpl) GetConnectedIPs(ctx context.Context) ([]Device, error)
 	result := []Device{}
 	for _, r := range res {
 		macAddress := ipToMACMap[r.IP]
+		var hasAndroidDesktopImage bool
 		hasTestImage := isTestImage(r.Value)
 		// we check the some DUTs which install the stable image but they can
 		// open the ssh connection.
-		result = append(result, Device{IP: r.IP, IsPingable: true, HasTestImage: hasTestImage, MACAddress: macAddress})
+		if !hasTestImage {
+			hasAndroidDesktopImage = d.CheckAndroidDesktop(ctx, r.IP)
+		}
+		ccdStatus, err := d.GetCCDStatus(ctx, r.IP)
+		if err != nil {
+			ccdStatus = "Unknown"
+		}
+		result = append(result, Device{IP: r.IP, IsPingable: true, HasTestImage: hasTestImage, HasADImage: hasAndroidDesktopImage, MACAddress: macAddress, CCDStatus: ccdStatus})
 	}
 
 	for _, r := range inactiveIPs {
 		macAddress := ipToMACMap[r]
-		result = append(result, Device{IP: r, IsPingable: false, HasTestImage: false, MACAddress: macAddress})
+		result = append(result, Device{IP: r, IsPingable: false, HasTestImage: false, HasADImage: false, MACAddress: macAddress})
 	}
 
 	return result, nil
@@ -338,20 +346,31 @@ func (d *DUTServicesImpl) GetModel(ctx context.Context, IP string) (string, erro
 }
 
 // GetGSCSerialAndServoUSBCount returns the cr50/ti50 usb connector serial number for the given IP
-func (d *DUTServicesImpl) GetGSCSerialAndServoUSBCount(ctx context.Context, IP string) (*GSCInfo, error) {
-	res, err := d.RunCommandOnIP(ctx, IP, constants.GetGSCSerialAndServoUSB)
-	if err != nil {
-		logging.Infof(ctx, "command '%s'to get gsc serial and servo usb connector failed on %s: %v", constants.GetGSCSerialAndServoUSB, IP, err)
-		return nil, err
-	}
-
-	if res.Error != nil {
-		logging.Infof(ctx, "command '%s'to get gsc serial and servo usb connector failed on %s: %v", constants.GetGSCSerialAndServoUSB, IP, res.Error)
-		return nil, res.Error
-	}
-
+func (d *DUTServicesImpl) GetGSCSerialAndServoUSBCount(ctx context.Context, IP string, isAndroidDesktop bool) (*GSCInfo, error) {
 	var gscInfo GSCInfo
-	err = json.Unmarshal([]byte(res.Value), &gscInfo)
+	var out string
+	var err error
+	switch isAndroidDesktop {
+	case true:
+		out, err = d.RunADBShellCommandOnIP(ctx, IP, constants.GetGSCSerialAndServoUSB)
+		if err != nil {
+			logging.Infof(ctx, "command '%s'to get gsc serial and servo usb connector failed on %s: %v", constants.GetGSCSerialAndServoUSB, IP, err)
+			return nil, err
+		}
+	default:
+		res, err := d.RunCommandOnIP(ctx, IP, constants.GetGSCSerialAndServoUSB)
+		if err != nil {
+			logging.Infof(ctx, "command '%s'to get gsc serial and servo usb connector failed on %s: %v", constants.GetGSCSerialAndServoUSB, IP, err)
+			return nil, err
+		}
+		if res.Error != nil {
+			logging.Infof(ctx, "command '%s'to get gsc serial and servo usb connector failed on %s: %v", constants.GetGSCSerialAndServoUSB, IP, res.Error)
+			return nil, res.Error
+		}
+		out = res.Value
+	}
+
+	err = json.Unmarshal([]byte(out), &gscInfo)
 	if err != nil {
 		logging.Infof(ctx, "Json decode error while processing gsc serial: %v", err)
 		return nil, err
@@ -360,9 +379,10 @@ func (d *DUTServicesImpl) GetGSCSerialAndServoUSBCount(ctx context.Context, IP s
 }
 
 // GetServoSerial returns the Servo serial number for the given IP
-func (d *DUTServicesImpl) GetServoSerial(ctx context.Context, IP string, usbDevices []enumeration.USBDevice) (bool, string, error) {
-
-	gscServoInfo, err := d.GetGSCSerialAndServoUSBCount(ctx, IP)
+func (d *DUTServicesImpl) GetServoSerial(ctx context.Context, IP string, usbDevices []enumeration.USBDevice, isAndroidDesktop bool) (bool, string, error) {
+	var gscServoInfo *GSCInfo
+	var err error
+	gscServoInfo, err = d.GetGSCSerialAndServoUSBCount(ctx, IP, isAndroidDesktop)
 	if err != nil {
 		logging.Infof(ctx, "unable to get gsc serial and servo usb count: %v", err)
 		return false, "", err
@@ -393,6 +413,33 @@ func (d *DUTServicesImpl) GetUSBDevicePaths(ctx context.Context) ([]enumeration.
 	return enumeration.GetAllServoUSBDevices()
 }
 
+// RunADBShellCommandOnIP sends the command to the DUT device and then get the result back
+func (d *DUTServicesImpl) RunADBShellCommandOnIP(ctx context.Context, IP string, command string) (string, error) {
+	defer func() {
+		cmd := exec.CommandContext(ctx, "adb", "disconnect", IP)
+		_, err := cmd.CombinedOutput()
+		if err != nil {
+			fmt.Printf("Error executing adb disconnect command: %s\n", err.Error())
+		}
+	}()
+	cmd := exec.CommandContext(ctx, "adb", "connect", IP)
+	out, err := cmd.CombinedOutput()
+	if err != nil {
+		fmt.Printf("Error executing adb connect command: %s\n", err.Error())
+	}
+	cmd = exec.CommandContext(ctx, "adb", "-s", IP, "root")
+	out, err = cmd.CombinedOutput()
+	if err != nil {
+		fmt.Printf("Error executing adb root command: %s\n", err.Error())
+	}
+	cmd = exec.CommandContext(ctx, "adb", "-s", IP, "shell", command)
+	out, err = cmd.CombinedOutput()
+	if err != nil {
+		fmt.Printf("Error executing adb shell command: %s\n", err.Error())
+	}
+	return string(out), err
+}
+
 // GetCCDStatus gets the CCD status from the given IP address. If it the command return empty string,
 // we set it `Unknown` status.
 func (d *DUTServicesImpl) GetCCDStatus(ctx context.Context, address string) (string, error) {
@@ -401,7 +448,20 @@ func (d *DUTServicesImpl) GetCCDStatus(ctx context.Context, address string) (str
 		constants.CCDStatusCommand,
 	))
 	if err != nil {
-		return "", err
+		// Try via ADB when SSH connection fails
+		out, err := d.RunADBShellCommandOnIP(ctx, address, constants.CCDStatusCommand)
+		if err != nil {
+			fmt.Printf("Error executing adb shell command: %s\n", err.Error())
+		}
+		re := regexp.MustCompile(`State:\s*(\w+)`)
+		match := re.FindStringSubmatch(out)
+		state := ""
+		if len(match) > 1 {
+			state = match[1]
+		}
+		if err == nil {
+			return state, nil
+		}
 	}
 	if res.Error != nil {
 		return "", res.Error
@@ -413,4 +473,16 @@ func (d *DUTServicesImpl) GetCCDStatus(ctx context.Context, address string) (str
 	} else {
 		return status, nil
 	}
+}
+
+// CheckAndroidDesktop checks if there is Android Desktop installed on the DUT
+func (d *DUTServicesImpl) CheckAndroidDesktop(ctx context.Context, address string) bool {
+	out, err := d.RunADBShellCommandOnIP(ctx, address, "getprop ro.hardware")
+	if err != nil {
+		fmt.Printf("Error executing adb shell command: %s\n", err.Error())
+	}
+	if strings.Contains(out, "android-desktop") {
+		return true
+	}
+	return false
 }
