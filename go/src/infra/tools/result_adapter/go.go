@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
@@ -463,15 +464,21 @@ func (tr *TestRecord) toProto(ctx context.Context, packagePassed bool) *sinkpb.T
 		result.StatusV2 = resultpb.TestResult_PASSED
 	case "fail":
 		result.StatusV2 = resultpb.TestResult_FAILED
+
 		result.FailureReason = &resultpb.FailureReason{
-			// Once https://github.com/golang/go/issues/62728 fixed, add
-			// test reported failure reason here.
 			Kind: resultpb.FailureReason_ORDINARY,
 		}
+		// Once https://github.com/golang/go/issues/62728 fixed, use
+		// the better extraction this enables.
+		errors := []*resultpb.FailureReason_Error{{Message: extractLastLogMessage(tr.Output.String())}}
+		errors, truncated := truncateErrorsToResultDBLimits(errors)
+		result.FailureReason.Errors = errors
+		result.FailureReason.TruncatedErrorsCount = int32(truncated)
 	case "skip":
 		result.StatusV2 = resultpb.TestResult_SKIPPED
 		result.SkippedReason = &resultpb.SkippedReason{
-			Kind: resultpb.SkippedReason_SKIPPED_BY_TEST_BODY,
+			Kind:          resultpb.SkippedReason_SKIPPED_BY_TEST_BODY,
+			ReasonMessage: truncateString(extractLastLogMessage(tr.Output.String()), maxSkipMessageBytes),
 		}
 	case "":
 		// It has been observed that test2json may fail to parse the status
@@ -835,4 +842,45 @@ func isFailLine(line string) bool {
 
 func isOkLine(line string) bool {
 	return strings.HasPrefix(line, "ok")
+}
+
+// Regexp to extract the last test log call.
+//
+// This regexp encodes knowledge of .log() in
+// https://github.com/golang/go/blob/master/src/testing/testing.go#L1019
+// In particular:
+// - First line of the log call is indented four spaces, later lines indented eight.
+// - The first line starts with `file_name.go:123: `.
+// We assume file names can contain any character except newline and may not start with a space.
+//
+// At the end of the test, a line like '--- SKIP: ' or '--- FAIL: ' appears, we match for this
+// to ensure we got the last log message.
+//
+// Gopls integration tests dump out some logs in a
+// #### Start Gopls Test Logs
+// #### End Gopls Test Logs
+// block at the end of the test. We should ignore this if present.
+var lastGoLogRE = regexp.MustCompile(`^(?:.*\n)*` +
+	`(    [^ \n].*:[\d]+: .+\n` + // First line starting with four spaces.
+	`(?:[ ]{8}.+\n)*)` + // Subsequent lines starting with 8 spaces.
+	`(?:#### Start Gopls Test Logs.*\n(?:.*\n)*#### End Gopls Test Logs.*\n)?` + // Ignore Gopls Test logs.
+	`--- .*\n$`)
+
+// extractLastLogMessage attempts to extract the last log message printed by the test.
+// If it is unable, it returns "".
+func extractLastLogMessage(output string) string {
+	result := lastGoLogRE.FindStringSubmatch(output)
+	if len(result) == 0 {
+		return ""
+	}
+	match := result[1]
+
+	// Trim leading spaces from each line to remove indentation.
+	lines := strings.Split(match, "\n")
+	for i := 0; i < len(lines); i++ {
+		lines[i] = strings.TrimLeft(lines[i], " ")
+	}
+
+	// Rejoin and remove trailing new line characters.
+	return strings.TrimRight(strings.Join(lines, "\n"), "\n")
 }
