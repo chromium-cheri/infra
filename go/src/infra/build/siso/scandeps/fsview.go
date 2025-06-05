@@ -72,14 +72,7 @@ func (fv *fsview) addDir(ctx context.Context, dir string, searchPath searchPathT
 		// so no need to handle this dir.
 		return
 	}
-	var sysinc string
-	for _, sysinc = range fv.precomputedTrees {
-		if dir == sysinc || strings.HasPrefix(dir, sysinc+"/") {
-			// use precomputed subtree (sysroot or framework)
-			// for this directory, so no need to handle this dir.
-			return
-		}
-	}
+
 	switch searchPath {
 	case noSearchPath:
 	case includeSearchPath:
