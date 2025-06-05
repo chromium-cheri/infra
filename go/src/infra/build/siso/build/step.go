@@ -439,8 +439,7 @@ func newCmd(ctx context.Context, b *Builder, stepDef StepDef, stepManifest *step
 		REProxyConfig:   stepDef.REProxyConfig().Copy(),
 		CanonicalizeDir: stepDef.Binding("canonicalize_dir") != "",
 
-		// TODO(b/266518906): enable DoNotCache for read-only client
-		// DoNotCache: !b.reCacheEnableWrite,
+		DoNotCache:      !b.reCacheEnableWrite,
 		SkipCacheLookup: !b.reCacheEnableRead,
 		Timeout:         stepTimeout(ctx, stepDef.Binding("timeout")),
 		ActionSalt:      b.actionSalt,

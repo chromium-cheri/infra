@@ -151,11 +151,11 @@ type ninjaCmdRun struct {
 	buildPprof         string
 	// uploadBuildPprof bool
 
-	fsopt             *hashfs.Option
-	reopt             *reapi.Option
-	reCacheEnableRead bool
-	// reCacheEnableWrite bool
-	reproxyAddr string
+	fsopt              *hashfs.Option
+	reopt              *reapi.Option
+	reCacheEnableRead  bool
+	reCacheEnableWrite bool
+	reproxyAddr        string
 
 	artfsDir      string
 	artfsEndpoint string
