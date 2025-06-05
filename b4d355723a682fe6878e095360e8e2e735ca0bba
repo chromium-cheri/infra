@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce66b61_7b3ab548",
+        "filename": "go/src/infra/cros/cmd/container_uprev/internal/dockerfiles/Dockerfile_lsnexus-filter",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-05T18:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae3ec58b_57891303",
+      "revId": "b4d355723a682fe6878e095360e8e2e735ca0bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0681608_84611f4d",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-05T16:51:09Z",
       "side": 1,
       "message": "Replace with\n```\n    var schedulingUnits []*api.SchedulingUnit\n\ttargetOptions :\u003d req.GetSuiteInfo().GetSuiteMetadata().GetSchedulingUnitOptions()\n\tif len(targetOptions) \u003e 0 {\n\t\tschedulingUnits \u003d targetOptions[0].GetSchedulingUnits()\n\t} else {\n\t\tschedulingUnits \u003d req.GetSuiteInfo().GetSuiteMetadata().GetSchedulingUnits()\n\t}\n\tif len(schedulingUnits) \u003d\u003d 0 {\n\t\tlog.Println(\"No scheduling units found, skipping lsnexus-filter\")\n\t\treturn\n\t}\n\t// Select the first scheduling unit.\n\t// Assumption is that each scheduling unit option has the same number of targets,\n\t// primary and companions.\n\tfirstSchedulingUnit :\u003d schedulingUnits[0]\n```\n\nTurns out that `SchedulingUnits` is not completely deprecated for `SchedulingUnitOptions`.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 64
+      },
+      "revId": "b4d355723a682fe6878e095360e8e2e735ca0bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "295a954b_fd5697e8",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-05T18:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0681608_84611f4d",
       "range": {
         "startLine": 41,
         "startChar": 1,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f301e6b3_e8acfd76",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-05T18:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1a9cd37_1073b29a",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 1
+      },
+      "revId": "b4d355723a682fe6878e095360e8e2e735ca0bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aafe809_ad1dcdd1",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-06-05T16:51:09Z",
       "side": 1,
       "message": "remove",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "b4d355723a682fe6878e095360e8e2e735ca0bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a79652_b9860fa7",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-05T18:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aafe809_ad1dcdd1",
       "range": {
         "startLine": 88,
         "startChar": 1,
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a18357_036fc7ed",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-05T18:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa919458_a71f6a2b",
+      "revId": "b4d355723a682fe6878e095360e8e2e735ca0bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e445aa11_2e31866a",
@@ -117,6 +225,30 @@
       "writtenOn": "2025-06-05T16:51:09Z",
       "side": 1,
       "message": "```\nValues: map[string]*anypb.Any{\n    \"ignoredValue\": nil,\n},\n```\n\nUnfortunately need some dummy value because an empty map will be ignored by proto marshaling.",
+      "range": {
+        "startLine": 116,
+        "startChar": 6,
+        "endLine": 116,
+        "endChar": 33
+      },
+      "revId": "b4d355723a682fe6878e095360e8e2e735ca0bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5baac421_dd5d144f",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-05T18:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e445aa11_2e31866a",
       "range": {
         "startLine": 116,
         "startChar": 6,
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e0d3acf_80e1a55b",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-05T18:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77748eb9_0b9d4618",
+      "range": {
+        "startLine": 131,
+        "startChar": 13,
+        "endLine": 131,
+        "endChar": 19
+      },
+      "revId": "b4d355723a682fe6878e095360e8e2e735ca0bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "310943a1_600a96c4",
@@ -163,6 +319,24 @@
       "writtenOn": "2025-06-05T16:51:09Z",
       "side": 1,
       "message": "Add\n```\ndynamic_updates.AppendUserDefinedDynamicUpdates(\u0026req.SuiteInfo.SuiteMetadata.DynamicUpdates, generator.Generate)\n```\n\nNeed this line to place this insertion into the request.",
+      "revId": "b4d355723a682fe6878e095360e8e2e735ca0bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4000cd38_538a3f81",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-05T18:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "310943a1_600a96c4",
       "revId": "b4d355723a682fe6878e095360e8e2e735ca0bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
