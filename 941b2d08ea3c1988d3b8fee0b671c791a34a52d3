@@ -1,0 +1,154 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c29cf8_e2b3116f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-06T06:35:12Z",
+      "side": 1,
+      "message": "is it due to deploy old labstations we need add it to deploy?\n\ndo we need to run is always for repair? if not please add todo with time.",
+      "revId": "941b2d08ea3c1988d3b8fee0b671c791a34a52d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a96b07_9c1f8cbd",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2037,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-06T06:35:12Z",
+      "side": 1,
+      "message": "please add condition to servo_v4p1",
+      "range": {
+        "startLine": 2035,
+        "startChar": 3,
+        "endLine": 2037,
+        "endChar": 5
+      },
+      "revId": "941b2d08ea3c1988d3b8fee0b671c791a34a52d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3626f7_1ffbf391",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-06T06:35:12Z",
+      "side": 1,
+      "message": "it is default, so we can drop it.",
+      "range": {
+        "startLine": 2046,
+        "startChar": 3,
+        "endLine": 2046,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6830e07a_a4e6de02",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_servo.go",
+              "range": {
+                "startLine": 2046,
+                "startChar": 0,
+                "endLine": 2047,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "941b2d08ea3c1988d3b8fee0b671c791a34a52d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f8029f_f10789c5",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-06T06:35:12Z",
+      "side": 1,
+      "message": "wonder how we will know that all of them are updated or it will be forever? just try to reduce loads. as it can run always.",
+      "range": {
+        "startLine": 2049,
+        "startChar": 3,
+        "endLine": 2049,
+        "endChar": 80
+      },
+      "revId": "941b2d08ea3c1988d3b8fee0b671c791a34a52d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d92222_9074c7f7",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-06T06:35:12Z",
+      "side": 1,
+      "message": "wonder if we need to run it once as it takes so long?",
+      "range": {
+        "startLine": 574,
+        "startChar": 3,
+        "endLine": 575,
+        "endChar": 38
+      },
+      "revId": "941b2d08ea3c1988d3b8fee0b671c791a34a52d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e10f765_392857cf",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-06T06:35:12Z",
+      "side": 1,
+      "message": "wonder how we will know that all of them are updated or it will be forever? just try to reduce loads.",
+      "range": {
+        "startLine": 578,
+        "startChar": 3,
+        "endLine": 578,
+        "endChar": 80
+      },
+      "revId": "941b2d08ea3c1988d3b8fee0b671c791a34a52d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
