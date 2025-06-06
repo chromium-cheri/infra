@@ -107,6 +107,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b62f455_da139a47",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2589,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-06T01:43:37Z",
+      "side": 1,
+      "message": "waitUntilModTime?",
+      "range": {
+        "startLine": 2589,
+        "startChar": 5,
+        "endLine": 2589,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a4e58414_262146a2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 393,
+                "startChar": 0,
+                "endLine": 394,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\terr \u003d waitUntilModTime(ctx, fullname, mtime)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 2588,
+                "startChar": 0,
+                "endLine": 2590,
+                "endChar": 0
+              },
+              "replacement": "// waitUntilModTime makes sure mtime is past timestamp.\nfunc waitUntilModTime(ctx context.Context, fullname string, mtime time.Time) error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf30c37f_263d38e3",
         "filename": "go/src/infra/build/siso/hashfs/fs.go",
         "patchSetId": 1
