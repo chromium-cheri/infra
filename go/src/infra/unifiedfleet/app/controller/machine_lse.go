@@ -863,6 +863,31 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 			}
 		}
 
+		// Check if it is an AttachedDevice that is linked to a host server
+		// Update corresponding host server
+		if existingMachinelse.GetAttachedDeviceLse().GetAssociatedHostname() != "" {
+			existingHostMachineLse, _ := getAndroidHostMachineLSE(ctx, existingMachinelse.GetAttachedDeviceLse().GetAssociatedHostname())
+			if existingHostMachineLse != nil {
+				oldHostMachineLse := proto.Clone(existingHostMachineLse).(*ufspb.MachineLSE)
+				if err = removeAttachedDeviceEntryFromHost(ctx, existingMachinelse, existingHostMachineLse); err != nil {
+					return errors.Annotate(err, "Failed to update host MachineLSE %s", existingHostMachineLse).Err()
+				}
+
+				// BatchUpdate Labstation - Using Batch update and not UpdateMachineLSE,
+				// because we cant have nested transaction in datastore
+				_, err = inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{existingHostMachineLse})
+				if err != nil {
+					logging.Errorf(ctx, "Failed to BatchUpdate Host MachineLSE %s", err)
+					return err
+				}
+
+				// log events for host
+				hcHost := getHostHistoryClient(existingHostMachineLse)
+				hcHost.LogMachineLSEChanges(oldHostMachineLse, existingHostMachineLse)
+				hcHost.SaveChangeEvents(ctx)
+			}
+		}
+
 		vms, err := inventory.QueryVMByPropertyName(ctx, "host_id", id, false)
 		if err != nil {
 			return err
@@ -1019,6 +1044,24 @@ func getLabstationMachineLSE(ctx context.Context, labstationMachinelseName strin
 	return getHostMachineLSE(ctx, labstationMachinelseName, "Labstation")
 }
 
+// getLabstationMachineLSE get the Labstation MachineLSE
+func getAndroidHostMachineLSE(ctx context.Context, androidHostMachinelseName string) (*ufspb.MachineLSE, error) {
+	return getHostMachineLSE(ctx, androidHostMachinelseName, "Android Host")
+}
+
+func appendAttachedDeviceToHost(ctx context.Context, device *ufspb.MachineLSE, host *ufspb.MachineLSE) error {
+	existingDevices := host.GetAndroidHostLse().GetDevices()
+	i := slices.IndexFunc(existingDevices, func(d string) bool {
+		return d == device.GetHostname()
+	})
+	if i == -1 {
+		host.GetAndroidHostLse().Devices = append(existingDevices, device.GetHostname())
+	} else {
+		host.GetAndroidHostLse().Devices[i] = device.GetHostname()
+	}
+	return nil
+}
+
 // appendServoEntryToLabstation append servo entry to the Labstation.
 //
 // servo => Servo to be added to the DUT.
@@ -1166,6 +1209,27 @@ func removeServoEntryFromLabstation(ctx context.Context, servo *chromeosLab.Serv
 		}
 	}
 	logging.Errorf(ctx, "Cannot remove servo %v from labstation %s as it contains no such record. %v", servo, labstation.GetHostname(), servos)
+	return nil
+}
+
+// removeAttachedDeviceEntryFromHost removes AttachedDevice entry from the Host.
+//
+// AttachedDevice => lse of the AttachedDevice
+// host => lse of the host
+func removeAttachedDeviceEntryFromHost(ctx context.Context, device *ufspb.MachineLSE, host *ufspb.MachineLSE) error {
+	logging.Warningf(ctx, "Deleting %s", device)
+	if device.GetAttachedDeviceLse() == nil || host.GetAndroidHostLse() == nil {
+		return status.Errorf(codes.Internal, "removeAttachedDeviceEntryFromHost - Invalid use of API")
+	}
+
+	devices := host.GetAndroidHostLse().GetDevices()
+	devices = slices.DeleteFunc(devices, func(d string) bool {
+		return d == device.GetHostname()
+	})
+	if len(host.GetAndroidHostLse().Devices) == len(devices) {
+		logging.Errorf(ctx, "Cannot remove AttachedDevice %v from host %s as it contains no such record. %v", device.GetHostname(), host.GetHostname(), devices)
+	}
+	host.GetAndroidHostLse().Devices = devices
 	return nil
 }
 
