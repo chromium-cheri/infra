@@ -16,6 +16,246 @@
       "message": "ping",
       "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3f65d4a_364cd45e",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-06T01:42:45Z",
+      "side": 1,
+      "message": "Can you leave the context of this adjustment referring to the NTP syncing issue crbug.com/414950266?",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 45
+      },
+      "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e34d7b_2324cfe6",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2588,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-06T01:42:45Z",
+      "side": 1,
+      "message": "Can you comment the reason why this is necessary as well?",
+      "range": {
+        "startLine": 2588,
+        "startChar": 0,
+        "endLine": 2588,
+        "endChar": 52
+      },
+      "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321faddd_ee8444a1",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2589,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-06T01:42:45Z",
+      "side": 1,
+      "message": "If `mtime` is already ahead more than 5 sec, is it better to just fail without wait 5 sec?",
+      "range": {
+        "startLine": 2589,
+        "startChar": 57,
+        "endLine": 2589,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ee9b9f49_c779e8f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 2596,
+                "startChar": 0,
+                "endLine": 2596,
+                "endChar": 0
+              },
+              "replacement": "\tif mtime.Sub(now) \u003e 5*time.Second {\n\t\treturn fmt.Errorf(\"future timestamp on %s: mtime\u003d%s now\u003d%s too long\", fullname, mtime, now)\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf30c37f_263d38e3",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-06T01:42:45Z",
+      "side": 1,
+      "message": "Would `Warningf` be appropriate at this stage?",
+      "range": {
+        "startLine": 2594,
+        "startChar": 6,
+        "endLine": 2594,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "579bbbcb_585d87ac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 2594,
+                "startChar": 0,
+                "endLine": 2595,
+                "endChar": 0
+              },
+              "replacement": "\tclog.Warningf(ctx, \"future timestamp on %s: mtime\u003d%s now\u003d%s\", fullname, mtime, now)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9358be0c_ccfbcc63",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-06T01:42:45Z",
+      "side": 1,
+      "message": "waiting for future mtime",
+      "range": {
+        "startLine": 2594,
+        "startChar": 19,
+        "endLine": 2594,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "36043eb6_61b90f24",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 2594,
+                "startChar": 0,
+                "endLine": 2595,
+                "endChar": 0
+              },
+              "replacement": "\tclog.Errorf(ctx, \"waiting for future mtime on %s: mtime\u003d%s now\u003d%s\", fullname, mtime, now)\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 2604,
+                "startChar": 0,
+                "endLine": 2605,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclog.Warningf(ctx, \"future mtime corrected for %s in %s\", fullname, time.Since(started))\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 2608,
+                "startChar": 0,
+                "endLine": 2609,
+                "endChar": 0
+              },
+              "replacement": "\treturn fmt.Errorf(\"future mtime on %s: mtime\u003d%s now\u003d%s %s\", fullname, mtime, started, now)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "351b92ff_f2ca19f8",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2609,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-06T01:42:45Z",
+      "side": 1,
+      "message": "I wonder if we can avoid the for loop. `time.After` already ensures to wait at least the specified duration?",
+      "range": {
+        "startLine": 2595,
+        "startChar": 0,
+        "endLine": 2609,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f8fcf574_a4792449",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 2595,
+                "startChar": 0,
+                "endLine": 2607,
+                "endChar": 0
+              },
+              "replacement": "\tselect {\n\tcase \u003c-ctx.Done():\n\t\treturn context.Cause(ctx)\n\tcase \u003c-time.After(min(5*time.Second, mtime.Sub(now))):\n\t}\n\tnow \u003d time.Now()\n\tif !mtime.After(now) {\n\t\tclog.Warningf(ctx, \"future time corrected for %s\", fullname)\n\t\treturn nil\n"
+            },
+            {
+              "path": "go/src/infra/build/siso/hashfs/fs.go",
+              "range": {
+                "startLine": 2608,
+                "startChar": 0,
+                "endLine": 2609,
+                "endChar": 0
+              },
+              "replacement": "\treturn fmt.Errorf(\"future timestamp on %s: mtime\u003d%s now\u003d%s\", fullname, mtime, now)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
