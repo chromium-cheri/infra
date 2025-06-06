@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "742b134c_d8590c77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-06-06T16:23:52Z",
+      "side": 1,
+      "message": "Apologies for this comment. Clearly I was typing something then forgot and sent it out...",
+      "parentUuid": "8b5890d7_55ab4f34",
+      "revId": "6df819ab3c78b909b5fdfaabfd6815bfb8045eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35ef1dcb_272d33c5",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "That\u0027s exactly what this change does. It remove all the direct uses of `s.connection` and forces all the callers to use `s.ensureConnection` to get a `connection` pointer that can\u0027t be nullified out from under them. I am going to push one more patch that moves the connection logic into its own file. I can finally do that now that that I have refactored everything.\n\nThough looking back at the stack, I should have swapped these two CLs. I think the churn would be to much to do that now, especially given the last CL I just pushed in the stack.",
       "parentUuid": "35ef1dcb_272d33c5",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 50
+      },
+      "revId": "6df819ab3c78b909b5fdfaabfd6815bfb8045eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2521cda6_8b912ed7",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-06-06T16:23:52Z",
+      "side": 1,
+      "message": "I think my comment still applies though. The conn being returned here is still a pointer stored inside the *DutServiceServer which can be acted upon outside of a mutex in this case. s.connectionOrNil should never be passed around since this is what you are trying to mutex lock. Rather you should have functions that are something like the following.\n\n```\n\n// ensureConnection returns nil if the connection is active or if it successfully initiated a connection.\nfunc (s *DutServiceServer) ensureConnection() error {}\n\n// runCommandOutput runs a command on the server\u0027s connection.\nfunc (s *DutServiceServer) runCommandOutput(stream, cmd) error () // Does not require a passed in connection\n\n// newSession generates a session from the Server\u0027s connection.\nfunc (s *DutServiceServer) newSession(stream) (session, error) {}\n```\n\nThe idea is that the underlying connection never get\u0027s used outside of a mutex guarded function. Admittedly this DutServiceServer\u0027s current method relationships don\u0027t really vibe well with this type of guarding so it\u0027s not super trivial to just refactor out but I think this is a good long term goal. Right now this probably works well enough given that it\u0027s very tightly controlled in it\u0027s usage but i personally would not be surprised if some race condition gremlins popped up over time as this area becomes more complex.",
+      "parentUuid": "8f32ca9f_88840c33",
       "range": {
         "startLine": 117,
         "startChar": 1,
