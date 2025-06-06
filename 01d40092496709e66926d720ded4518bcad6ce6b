@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d60340_836fe004",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-06T20:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "285cbfc1_978adb1c",
+      "revId": "01d40092496709e66926d720ded4518bcad6ce6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c5f9a7b_3f8108d9",
@@ -77,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f81d06_e350dfdd",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/lsnexus_service_rpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-06T20:43:53Z",
+      "side": 1,
+      "message": "%v is for err",
+      "parentUuid": "6c5f9a7b_3f8108d9",
+      "range": {
+        "startLine": 275,
+        "startChar": 2,
+        "endLine": 275,
+        "endChar": 61
+      },
+      "revId": "01d40092496709e66926d720ded4518bcad6ce6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67a20c9e_9fe41bc2",
@@ -108,6 +150,24 @@
           ]
         }
       ],
+      "revId": "01d40092496709e66926d720ded4518bcad6ce6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a3b2a9_241e0e61",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/lsnexus_service_rpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-06T20:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67a20c9e_9fe41bc2",
       "revId": "01d40092496709e66926d720ded4518bcad6ce6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
