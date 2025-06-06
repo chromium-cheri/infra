@@ -16,6 +16,65 @@
       "message": "I\u0027m 95% sure that it doesn\u0027t need the commit history. Let me know if I am wrong. Otherwise, let\u0027s give it a try.",
       "revId": "e43608bb2e7dba37c53c6a3f2b0ace101a143317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce44086_7800a552",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2025-06-06T18:36:54Z",
+      "side": 1,
+      "message": "I\u0027m also pretty sure we don\u0027t need history, let\u0027s see how this goes",
+      "parentUuid": "6290d7d8_96c0d79c",
+      "revId": "e43608bb2e7dba37c53c6a3f2b0ace101a143317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "710be767_a4576e86",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2025-06-06T18:36:54Z",
+      "side": 1,
+      "message": "should this be `\u0027depth\u0027, \u00271\u0027`?",
+      "range": {
+        "startLine": 156,
+        "startChar": 23,
+        "endLine": 156,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c3d29314_8a8bc6e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "recipes/recipes/update_submodules_mirror.py",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "      api.git(\u0027clone\u0027, \u0027--depth\u0027, \u00271\u0027, source_repo, source_checkout_dir)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e43608bb2e7dba37c53c6a3f2b0ace101a143317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
