@@ -136,9 +136,37 @@ func passportResetResetSwitchesExec(ctx context.Context, info *execs.ExecInfo) e
 	return nil
 }
 
+// passportResetAllUsbTestersExec resets all switches connected to the PassPort Host.
+func passportResetAllUsbTestersExec(ctx context.Context, info *execs.ExecInfo) error {
+	client, err := cft.PassportUsbTesterClientFromScope(ctx, info.GetDut())
+	if err != nil {
+		return errors.Annotate(err, "reset cros-passport switches: get switch client").Err()
+	}
+
+	testers, err := client.GetTesters(ctx, &passport.GetTestersRequest{})
+	if err != nil {
+		return errors.Annotate(err, "reset cros-passport switches: get switch client").Err()
+	}
+
+	for _, tester := range testers.testers {
+		if _, err := client.OpenTester(ctx, &passport.OpenTesterRequest{Id: tester.Id}); err != nil {
+			return errors.Annotate(err, "reset cros-passport usb testers: open tester %q", tester.Id).Err()
+		}
+		if _, err := client.HardResetTester(ctx, &passport.HardResetTesterRequest{Id: tester.Id}); err != nil {
+			return errors.Annotate(err, "reset cros-passport usb testers: hard reset tester %q", tester.Id).Err()
+		}
+		if _, err := client.CloseTester(ctx, &passport.CloseTesterRequest{Id: tester.Id}); err != nil {
+			return errors.Annotate(err, "reset cros-passport usb testers: close tester %q", tester.Id).Err()
+		}
+	}
+
+	return nil
+}
+
 func init() {
 	execs.Register("ctr_passport_address_not_in_scope", passportAddressNotInScopeExec)
 	execs.Register("ctr_passport_start", passportStartContainerExec)
 	execs.Register("ctr_passport_reset_switches", passportResetResetSwitchesExec)
+	execs.Register("ctr_passport_reset_usb_testers", passportResetAllUsbTestersExec)
 	execs.Register("ctr_passport_stop", pasportStopContainerExec)
 }
