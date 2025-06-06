@@ -1,0 +1,115 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "285cbfc1_978adb1c",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-06-06T20:32:52Z",
+      "side": 1,
+      "message": "do you mean failed to create temporary file here?",
+      "fixSuggestions": [
+        {
+          "fixId": "ca7c37e8_0034ef05",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn fmt.Errorf(\"failed to create temporary file: %w\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "01d40092496709e66926d720ded4518bcad6ce6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5f9a7b_3f8108d9",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/lsnexus_service_rpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-06-06T20:32:52Z",
+      "side": 1,
+      "message": "extra %v",
+      "range": {
+        "startLine": 275,
+        "startChar": 2,
+        "endLine": 275,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "845bcdce_0b8dae22",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/lsnexus_service_rpc.go",
+              "range": {
+                "startLine": 291,
+                "startChar": 0,
+                "endLine": 292,
+                "endChar": 0
+              },
+              "replacement": "\t\t\ts.log(\"failed to receive content of dmesg: \", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "01d40092496709e66926d720ded4518bcad6ce6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a20c9e_9fe41bc2",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/lsnexus_service_rpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-06-06T20:32:52Z",
+      "side": 1,
+      "message": "extra %w",
+      "fixSuggestions": [
+        {
+          "fixId": "715bbb8c_13e7f3cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/lsnexus_service_rpc.go",
+              "range": {
+                "startLine": 291,
+                "startChar": 0,
+                "endLine": 292,
+                "endChar": 0
+              },
+              "replacement": "\t\t\ts.log(\"failed to receive content of dmesg: \", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "01d40092496709e66926d720ded4518bcad6ce6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
