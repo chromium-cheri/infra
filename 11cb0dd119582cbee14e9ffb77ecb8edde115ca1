@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf044cb_5cbdc3de",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-06-06T23:49:54Z",
+      "side": 1,
+      "message": "Can/should we get rid of this function and just use `getHostMachineLSE` instead?\n\n(Can be done in another CL)",
+      "revId": "11cb0dd119582cbee14e9ffb77ecb8edde115ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287281a0_71dcabff",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-06-06T23:49:54Z",
+      "side": 1,
+      "message": "Consider `if i :\u003d slices.IndexFunc(...); i \u003d\u003d -1 {\n   ...\n} else {\n  ...\n}`\n\nI checked and the AI suggestion is correct (even with this comment).",
+      "fixSuggestions": [
+        {
+          "fixId": "9c2d1eed_11fb3e7a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+              "range": {
+                "startLine": 907,
+                "startChar": 0,
+                "endLine": 908,
+                "endChar": 0
+              },
+              "replacement": "\tif i :\u003d slices.IndexFunc(existingServos, func(s *chromeosLab.Servo) bool {\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+              "range": {
+                "startLine": 909,
+                "startChar": 0,
+                "endLine": 911,
+                "endChar": 0
+              },
+              "replacement": "\t}); i \u003d\u003d -1 {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "11cb0dd119582cbee14e9ffb77ecb8edde115ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
