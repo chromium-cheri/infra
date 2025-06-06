@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e27226_db7e8f18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3419322
+      },
+      "writtenOn": "2025-06-06T13:12:30Z",
+      "side": 1,
+      "message": "Hi,\n\nI\u0027m trying to add some recovery actions for another class of passport devices, USB testers. I followed the examples in this CL, chromium:6569635, could you please have a look and let me know on some initial feedback?",
+      "revId": "d3b304e2abf7de44612a2080c2cda90688fd3bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
