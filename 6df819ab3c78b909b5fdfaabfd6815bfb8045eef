@@ -105,6 +105,30 @@
       },
       "revId": "6df819ab3c78b909b5fdfaabfd6815bfb8045eef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e5fb59e_1b11264d",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/cli/dutserver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-06-06T16:38:21Z",
+      "side": 1,
+      "message": "The only thing the Mutex guards is reading and writing to `s.connectionOrNil`. It doesn\u0027t guard the actual usage of the connection. We just want to prevent the case where we try and open multiple connections. The connection is supposed to handle its own internal synchronization. i.e., you can run multiple commands in parallel over the same connection by creating new sessions.\n\nOnce the last CL lands, we could change `runCommandOutput` and `GetBootId` back to calling `connManager.GetConnection()`. I just did all these incremental steps so that I could make smaller CLs and slowly refactor.",
+      "parentUuid": "2521cda6_8b912ed7",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 50
+      },
+      "revId": "6df819ab3c78b909b5fdfaabfd6815bfb8045eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
