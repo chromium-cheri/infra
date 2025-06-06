@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e680f8dd_e45f5938",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-06T15:32:34Z",
+      "side": 1,
+      "message": "if run forever then wrap as proper exec and collect metrics when it succeed or not so we will see if everything is good and be able to understand it clear. (i am ok for separate cl if that is quick fix)",
+      "parentUuid": "baefd8dc_0f1c41d4",
+      "range": {
+        "startLine": 2049,
+        "startChar": 3,
+        "endLine": 2049,
+        "endChar": 80
+      },
+      "revId": "941b2d08ea3c1988d3b8fee0b671c791a34a52d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82d92222_9074c7f7",
         "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
         "patchSetId": 1
