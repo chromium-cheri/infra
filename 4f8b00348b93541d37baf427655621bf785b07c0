@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4605425_ce22cc11",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-06T04:55:34Z",
+      "side": 1,
+      "message": "please drop it as reduntand.",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "13bcab4e_7d52b6fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/docker/docker.go",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f638db0_73f5bb41",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-06T04:55:34Z",
+      "side": 1,
+      "message": "please details about detach",
+      "fixSuggestions": [
+        {
+          "fixId": "7938653e_eac0e818",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/docker/docker.go",
+              "range": {
+                "startLine": 285,
+                "startChar": 0,
+                "endLine": 285,
+                "endChar": 0
+              },
+              "replacement": "// If the detach flag is set to true, the function will return immediately after starting the command,\n// without waiting for the command to complete. In this case, the ExecResponse will be empty.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ad8214_89496e5c",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-06T04:55:34Z",
+      "side": 1,
+      "message": "just wonder about context in this cases as on line 286 we create a new context with timeout which will be canceled as soon it exist from the method and it can lead to terminate. i did not tested so i just raised this question to be sure that is covered by local testing.",
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c648be1c_91d09d4c",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-06T04:55:34Z",
+      "side": 1,
+      "message": "defer to Satlab team as not sure where it started. also if we can split from the cl will be easy to review.",
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
