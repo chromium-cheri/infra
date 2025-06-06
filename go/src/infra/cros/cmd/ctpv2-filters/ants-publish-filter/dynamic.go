@@ -30,10 +30,18 @@ const (
 	partnerRunKey     = "is_partner_run"
 )
 
-func skipTFUpload(req *api.InternalTestplan, log *log.Logger) {
-	log.Printf("Got AL run, setting skip tradefed upload flag")
+// func skipTFUpload(req *api.InternalTestplan, log *log.Logger) {
+// 	log.Printf("Got AL run, setting skip tradefed upload flag")
+// 	em := req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata()
+// 	args := append(em.GetArgs(), &api.Arg{Flag: skipTFUploadFlag, Value: "true"})
+// 	req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata().Args = args
+// }
+
+func enableTFUpload(req *api.InternalTestplan, log *log.Logger, is_enable bool) {
+
+	log.Printf("AL run, tradefed AnTS upload flag: %t, skip_tf_upload flag set to %t", is_enable, !is_enable)
 	em := req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata()
-	args := append(em.GetArgs(), &api.Arg{Flag: skipTFUploadFlag, Value: "true"})
+	args := append(em.GetArgs(), &api.Arg{Flag: skipTFUploadFlag, Value: strconv.FormatBool(!is_enable)})
 	req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata().Args = args
 }
 
@@ -49,15 +57,14 @@ func GeneratePublishTask(req *api.InternalTestplan, metadata *metadata.PublishAn
 		}
 	}
 
-	if alRun {
-		log.Printf("AL run. Adding ants-publish step and skipping upload through TF plugin.")
-		skipTFUpload(req, log)
-	} else {
+	if !alRun {
 		log.Printf("Skipping ants-publish task.")
 
 		// Since this is non-AL run, return without doing anything.
 		return nil
 	}
+
+	enableTFUpload(req, log, metadata.IsTfPluginEnabled)
 
 	antsContainerBuilder := builders.NewContainerBuilder(
 		containerID,  //  ContainerID

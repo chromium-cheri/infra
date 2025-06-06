@@ -446,13 +446,11 @@ func GetConfigs() []*UprevConfig {
 		},
 		{
 			Name: "foil-test",
-			CIPDPackages: []*CIPDPackage{
-				NewCIPDPackage("chromiumos/infra/cft/execution/cros-test/${platform}"),
-			},
 			Repositories: []*Repository{
 				DefaultRepository,
 			},
 			Resources: []string{
+				"cros-test",
 				"tradefed_runner.sh",
 				"wellknown_ssh_key",
 			},

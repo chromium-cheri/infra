@@ -92,14 +92,14 @@ func updateAllNodes(ctx context.Context, service *androidapi.Service, head *andr
 			}
 
 		}
-		// If the WU changed in anyway inside TestRunner then our current WU
-		// is going to be outdated. This will refresh the CTP WU so that we
-		// can make updates without conflict.
-		refreshedWU, err := head.Service.Get(head.GetWorkUnit().Id)
-		if err != nil {
-			return err
-		}
-		head.SetWorkUnit(refreshedWU)
+		// // If the WU changed in anyway inside TestRunner then our current WU
+		// // is going to be outdated. This will refresh the CTP WU so that we
+		// // can make updates without conflict.
+		// refreshedWU, err := head.Service.Get(head.GetWorkUnit().Id)
+		// if err != nil {
+		// 	return err
+		// }
+		// head.SetWorkUnit(refreshedWU)
 
 		newWU, err := service.WorkUnitService.Update(head.GetWorkUnit().Id, head.GetWorkUnit())
 		if err != nil {
