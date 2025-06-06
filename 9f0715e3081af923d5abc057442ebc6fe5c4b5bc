@@ -475,6 +475,30 @@
       },
       "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a16f2b_7bdf90a9",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2609,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-06T02:07:23Z",
+      "side": 1,
+      "message": "\u003e just in case wall clock is adjusted during the sleep\n\nHmm, I see. please leave a comment about this intention at the for loop.",
+      "parentUuid": "4d3715c2_1bea6a3d",
+      "range": {
+        "startLine": 2595,
+        "startChar": 0,
+        "endLine": 2609,
+        "endChar": 0
+      },
+      "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
