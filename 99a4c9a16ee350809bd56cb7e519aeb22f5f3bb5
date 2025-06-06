@@ -16,6 +16,24 @@
       "message": "is this fix worth to do\nas caller just set context.Background() ?",
       "revId": "99a4c9a16ee350809bd56cb7e519aeb22f5f3bb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32d11b3_5ce8e53c",
+        "filename": "go/src/infra/build/siso/auth/cred/token.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-06T04:13:10Z",
+      "side": 1,
+      "message": "Hmm, I left a TODO with relevant issue instead then.",
+      "parentUuid": "bc48bfcd_b075c045",
+      "revId": "99a4c9a16ee350809bd56cb7e519aeb22f5f3bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
