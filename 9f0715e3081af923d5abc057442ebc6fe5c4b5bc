@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a82e6e_433b9478",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-06T02:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3f65d4a_364cd45e",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 45
+      },
+      "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44e34d7b_2324cfe6",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-06T01:42:45Z",
       "side": 1,
       "message": "Can you comment the reason why this is necessary as well?",
+      "range": {
+        "startLine": 2588,
+        "startChar": 0,
+        "endLine": 2588,
+        "endChar": 52
+      },
+      "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "486ad089_3c87db07",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2588,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-06T02:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44e34d7b_2324cfe6",
       "range": {
         "startLine": 2588,
         "startChar": 0,
@@ -152,6 +200,54 @@
           ]
         }
       ],
+      "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e545094_8fe078f2",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2589,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-06T02:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b62f455_da139a47",
+      "range": {
+        "startLine": 2589,
+        "startChar": 5,
+        "endLine": 2589,
+        "endChar": 18
+      },
+      "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f24ab4f_a8c917f3",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2589,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-06T02:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "321faddd_ee8444a1",
+      "range": {
+        "startLine": 2589,
+        "startChar": 57,
+        "endLine": 2589,
+        "endChar": 62
+      },
       "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -258,6 +354,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1e270e_9f3db398",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-06T02:00:37Z",
+      "side": 1,
+      "message": "well, I want to keep error as it is more visible to user (broken or unreliable machine)\nand better to fix time sync issue.",
+      "parentUuid": "cf30c37f_263d38e3",
+      "range": {
+        "startLine": 2594,
+        "startChar": 6,
+        "endLine": 2594,
+        "endChar": 12
+      },
+      "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8235c71_a4b34fee",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-06T02:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9358be0c_ccfbcc63",
+      "range": {
+        "startLine": 2594,
+        "startChar": 19,
+        "endLine": 2594,
+        "endChar": 35
+      },
+      "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "351b92ff_f2ca19f8",
@@ -305,6 +449,30 @@
           ]
         }
       ],
+      "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d3715c2_1bea6a3d",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2609,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-06T02:00:37Z",
+      "side": 1,
+      "message": "yeah, but just in case wall clock is adjusted during the sleep.",
+      "parentUuid": "351b92ff_f2ca19f8",
+      "range": {
+        "startLine": 2595,
+        "startChar": 0,
+        "endLine": 2609,
+        "endChar": 0
+      },
       "revId": "9f0715e3081af923d5abc057442ebc6fe5c4b5bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
