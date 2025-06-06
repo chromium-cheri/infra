@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbb408bb_30acb6b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-06-06T11:20:09Z",
+      "side": 1,
+      "message": "Please add unit tests go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services_test.go",
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4605425_ce22cc11",
         "filename": "go/src/infra/cros/recovery/docker/docker.go",
         "patchSetId": 7
@@ -107,6 +124,361 @@
       "writtenOn": "2025-06-06T04:55:34Z",
       "side": 1,
       "message": "defer to Satlab team as not sure where it started. also if we can split from the cl will be easy to review.",
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfcc60ad_959bb023",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-06-06T11:20:09Z",
+      "side": 1,
+      "message": "`gcr.io/satlab-images` is deprecated. Please use `us-docker.pkg.dev/chromeos-partner-moblab/satlab/` or `us-docker.pkg.dev/chromeos-partner-moblab/satlab/satlab-for-partners` if image access requires ACL",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 29,
+        "endChar": 50
+      },
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd223adc_ba89b2c2",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-06-06T11:20:09Z",
+      "side": 1,
+      "message": "define registry as const",
+      "fixSuggestions": [
+        {
+          "fixId": "9bf9d90d_ae518cee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "\tDEFAULT_DEVBOARD_REGISTRY \u003d \"gcr.io/satlab-images\"\n\tDEFAULT_DEVBOARD_IMAGE    \u003d DEFAULT_DEVBOARD_REGISTRY + \"/gsc_dev_board:release\"\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\t\tContainerImage: DEFAULT_DEVBOARD_IMAGE,\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "\t\tContainerImage: DEFAULT_DEVBOARD_IMAGE,\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "\t\tContainerImage: DEFAULT_DEVBOARD_IMAGE,\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "\t\tContainerImage: DEFAULT_DEVBOARD_IMAGE,\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "\t\tContainerImage: DEFAULT_DEVBOARD_IMAGE,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a2369d_c0496d5a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-06-06T11:20:09Z",
+      "side": 1,
+      "message": "unnecessary `else` (https://go.dev/doc/effective_go#if)",
+      "fixSuggestions": [
+        {
+          "fixId": "ad76f9b6_aea74799",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 238,
+                "startChar": 0,
+                "endLine": 239,
+                "endChar": 0
+              },
+              "replacement": "\tc, err :\u003d docker.NewClient(ctx)\n\tif err !\u003d nil {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 240,
+                "startChar": 0,
+                "endLine": 243,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 244,
+                "startChar": 0,
+                "endLine": 244,
+                "endChar": 0
+              },
+              "replacement": "\ts.dockerClient \u003d c\n\treturn nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 349,
+                "startChar": 0,
+                "endLine": 351,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 352,
+                "startChar": 0,
+                "endLine": 352,
+                "endChar": 0
+              },
+              "replacement": "\treturn nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 405,
+                "startChar": 0,
+                "endLine": 410,
+                "endChar": 0
+              },
+              "replacement": "\t\tif s.port \u003d\u003d \"\" || s.port \u003d\u003d \"0\" {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 411,
+                "startChar": 0,
+                "endLine": 411,
+                "endChar": 0
+              },
+              "replacement": "\t\t} else if s.port !\u003d matches[1] {\n\t\t\treturn testing.PollBreak(fmt.Errorf(\"%s: unexpected port got %s, want %s\", p, matches[1], s.port))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f339c8d_6d613e61",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-06-06T11:20:09Z",
+      "side": 1,
+      "message": "unnecessary `else`",
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b496b40_54f1b299",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-06-06T11:20:09Z",
+      "side": 1,
+      "message": "generateEnvVars",
+      "fixSuggestions": [
+        {
+          "fixId": "318cd435_ba7c2400",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 362,
+                "startChar": 0,
+                "endLine": 363,
+                "endChar": 0
+              },
+              "replacement": "// generateEnvVars returns the array of env vars for servod container from StartServodRequest.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "840180ba_292bf190",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-06-06T11:20:09Z",
+      "side": 1,
+      "message": "`%s:` to align with the rest of the code",
+      "fixSuggestions": [
+        {
+          "fixId": "8c46e599_30390098",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 394,
+                "startChar": 0,
+                "endLine": 395,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Debugf(ctx, \"%s: service exited, log: %s\", p, resp.Stdout)\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 398,
+                "startChar": 0,
+                "endLine": 399,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Debugf(ctx, \"%s: service not started, log: %s\", p, resp.Stdout)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e97968_e66f5ead",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-06-06T11:20:09Z",
+      "side": 1,
+      "message": "unnecessary `else`",
+      "fixSuggestions": [
+        {
+          "fixId": "936716b6_e879bb93",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 404,
+                "startChar": 0,
+                "endLine": 404,
+                "endChar": 0
+              },
+              "replacement": "\t}\n\tif s.port !\u003d \"\" \u0026\u0026 s.port !\u003d \"0\" {\n\t\tif s.port !\u003d matches[1] {\n\t\t\treturn testing.PollBreak(fmt.Errorf(\"%s: unexpected port got %s, want %s\", p, matches[1], s.port))\n\t\t}\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 405,
+                "startChar": 0,
+                "endLine": 414,
+                "endChar": 0
+              },
+              "replacement": "\t\ts.port \u003d matches[1]\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 415,
+                "startChar": 0,
+                "endLine": 415,
+                "endChar": 0
+              },
+              "replacement": "\tlogging.Infof(ctx, \"%s: service started at port %s\", p, s.port)\n\treturn nil\n"
+            }
+          ]
+        }
+      ],
       "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
