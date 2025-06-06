@@ -75,6 +75,30 @@
       ],
       "revId": "e43608bb2e7dba37c53c6a3f2b0ace101a143317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "456ba0e4_d284d09f",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-06T18:44:51Z",
+      "side": 1,
+      "message": "oops ;) thanks for catching this",
+      "parentUuid": "710be767_a4576e86",
+      "range": {
+        "startLine": 156,
+        "startChar": 23,
+        "endLine": 156,
+        "endChar": 36
+      },
+      "revId": "e43608bb2e7dba37c53c6a3f2b0ace101a143317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
