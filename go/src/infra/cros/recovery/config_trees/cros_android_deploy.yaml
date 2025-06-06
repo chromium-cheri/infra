@@ -256,6 +256,34 @@ plans:
               dependencies:
                 - name: cros_create_reboot_request
                   exec_name: cros_create_reboot_request
+        - name: Update servo dock firmware for all servo_v4.1 (Allow to fail) (ALWAYS_RUN) (time:'10m0s')
+          exec_name: cros_run_command
+          exec_args:
+            - command:/usr/bin/fwupdtool install --filter="updatable" /usr/share/fwupd/remotes.d/vendor/firmware/be2c9146ff4cfac5d647376c39ce0b78151e9f1a785a287e93ac3968aff2ed50-GenesysLogic_GL3590_64.17.cab
+          docs:
+            - Update dock firmware for servo_v4.1
+          conditions:
+            - name: Only runs for physical labstation
+              exec_name: servo_uses_servod_container
+              exec_args:
+                - reverse:true
+          dependencies:
+            - name: Device is SSHable (ALWAYS_RUN) (time:'15s')
+              exec_name: cros_access
+              docs:
+                - Verify that device is reachable by SSH.
+                - Limited to 15 seconds.
+              dependencies:
+                - name: Set state:NO_SSH (ALWAYS_RUN)
+                  exec_name: servo_set_servo_state
+                  exec_args:
+                    - state:NO_SSH
+              recoveries:
+                - name: Wait for labstation to load (time:'2m0s')
+                  exec_name: cros_access
+                  docs:
+                    - Sometimes we can try to connect when labstation is the middle of reboot, so we wait.
+                    - Labstation is expected to complete the reboot within 2 minutes.
         - name: All servo's fw updated (time:'5m0s')
           exec_name: servo_fw_need_update
           docs:

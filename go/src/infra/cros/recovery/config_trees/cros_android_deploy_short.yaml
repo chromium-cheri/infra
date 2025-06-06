@@ -87,6 +87,15 @@ plans:
                 - name: Only applies to labstation ('servo_host_is_labstation')
               dependencies:
                 - name: cros_create_reboot_request
+        - name: Update servo dock firmware for all servo_v4.1 (Allow to fail) ('cros_run_command') (ALWAYS_RUN) (time:'10m0s')
+          conditions:
+            - name: Only runs for physical labstation ('servo_uses_servod_container')
+          dependencies:
+            - name: Device is SSHable ('cros_access') (ALWAYS_RUN) (time:'15s')
+              dependencies:
+                - name: Set state:NO_SSH ('servo_set_servo_state') (ALWAYS_RUN)
+              recoveries:
+                - name: Wait for labstation to load ('cros_access') (time:'2m0s')
         - name: All servo's fw updated ('servo_fw_need_update') (time:'5m0s')
           dependencies:
             - name: Device is SSHable ('cros_access') (ALWAYS_RUN) (time:'15s')

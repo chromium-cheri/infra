@@ -62,6 +62,7 @@ func servoPreDeployPlan() *Plan {
 			"Mark labstation as servod is in-use",
 			"Has enough free disk space",
 			"Servo_v4(p1) main present",
+			"Update servo dock firmware for all servo_v4.1",
 			"All servo's fw updated",
 			"Start servod daemon with recovery",
 			"Servo Poweron Default Set",
@@ -2026,6 +2027,26 @@ func servoPlanActions() map[string]*Action {
 			},
 			RunControl:    RunControl_RUN_ONCE,
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Update servo dock firmware for all servo_v4.1": {
+			Docs: []string{
+				"Update dock firmware for servo_v4.1",
+			},
+			Conditions: []string{
+				"Only runs for physical labstation",
+			},
+			Dependencies: []string{
+				"Device is SSHable",
+			},
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"command:/usr/bin/fwupdtool install --filter=\"updatable\" /usr/share/fwupd/remotes.d/vendor/firmware/be2c9146ff4cfac5d647376c39ce0b78151e9f1a785a287e93ac3968aff2ed50-GenesysLogic_GL3590_64.17.cab",
+			},
+			ExecTimeout: &durationpb.Duration{Seconds: 600},
+			RunControl:  RunControl_ALWAYS_RUN,
+			// The run will return non-zero(2) exit code if all devices are already updated.
+			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 	}
 }

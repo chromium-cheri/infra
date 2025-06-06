@@ -30,6 +30,7 @@ func LabstationRepairConfig() *Configuration {
 		"reboot_by_request",
 		"Reboot labstation if uptime longer than 7 days",
 		"Attempt to disable bluetooth adapter",
+		"Update servo dock firmware for all servo_v4.1",
 		"Is crosid readable",
 		"Update inventory info",
 		"Set state: ready",
@@ -558,6 +559,23 @@ func LabstationRepairConfig() *Configuration {
 			ExecExtraArgs: []string{
 				"rm /mnt/stateful_partition/.labmachine",
 			},
+		},
+		"Update servo dock firmware for all servo_v4.1": {
+			Docs: []string{
+				"Update dock firmware for servo_v4.1",
+			},
+			Dependencies: []string{
+				"Device is SSHable",
+			},
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"command:/usr/bin/fwupdtool install --filter=\"updatable\" /usr/share/fwupd/remotes.d/vendor/firmware/be2c9146ff4cfac5d647376c39ce0b78151e9f1a785a287e93ac3968aff2ed50-GenesysLogic_GL3590_64.17.cab",
+			},
+			ExecTimeout: &durationpb.Duration{Seconds: 600},
+			RunControl:  RunControl_ALWAYS_RUN,
+			// The run will return non-zero(2) exit code if all devices are already updated.
+			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 	}
 	for k, v := range beforeLogActions {
