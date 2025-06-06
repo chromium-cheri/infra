@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c639801_2f2eaeb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128684
+      },
+      "writtenOn": "2025-06-06T19:08:37Z",
+      "side": 1,
+      "message": "Needed to get the other CL to pass which is adding support for ATL97: https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8712786836069900673/+/u/DHCP_config_test_for_atl97-br_on_24.04/stdout",
+      "revId": "a033b465fccad3bedef040ae2b905ea9f350a32b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
