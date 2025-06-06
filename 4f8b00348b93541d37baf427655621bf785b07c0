@@ -238,6 +238,252 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78e941d9_c286c30f",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-06-06T11:50:07Z",
+      "side": 1,
+      "message": "nit:",
+      "fixSuggestions": [
+        {
+          "fixId": "dc53e162_76d630e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "// StartDevboardService start Docker devboard container.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9397b90e_7a3ecd6c",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-06-06T11:50:07Z",
+      "side": 1,
+      "message": "Combine",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e85d62f4_1ff4e29f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d svc.StartContainer(ctx); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f368d0e4_cd8161c4",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-06-06T11:50:07Z",
+      "side": 1,
+      "message": "Redundant else",
+      "fixSuggestions": [
+        {
+          "fixId": "80046655_b5bf34b5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 147,
+                "endChar": 0
+              },
+              "replacement": "\t}\n\tdutName \u003d strings.TrimSuffix(s.containerName, DEVBOARD_CONTAINER_SUFFIX)\n\tif dutName \u003d\u003d s.containerName {\n\t\treturn \"\", fmt.Errorf(\"%s: container name does not end with %q: %s\", p, DEVBOARD_CONTAINER_SUFFIX, s.containerName)\n\t}\n\tufsClient, err :\u003d ufs.NewUFSClientWithDefaultOptions(ufsCtx, site.GetUFSService(s.dev))\n\tif err !\u003d nil {\n\t\treturn \"\", fmt.Errorf(\"%s: error connecting to UFS: %w\", p, err)\n\t}\n\tdut, err :\u003d ufsClient.GetMachineLSE(ufsCtx, \u0026ufsApi.GetMachineLSERequest{\n\t\tName: ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, dutName),\n\t})\n\tif err !\u003d nil {\n\t\treturn \"\", fmt.Errorf(\"%s: error fetching DUT %s from UFS: %w\", p, dutName, err)\n\t}\n\tpools :\u003d dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPools()\n\tif len(pools) \u003d\u003d 0 {\n\t\treturn \"\", nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Infof(ctx, \"%s: Picking 1st pool %s from %d pools\", p, pools[0], len(pools))\n\t\treturn pools[0], nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 349,
+                "startChar": 0,
+                "endLine": 351,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 352,
+                "startChar": 0,
+                "endLine": 352,
+                "endChar": 0
+              },
+              "replacement": "\treturn nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 409,
+                "startChar": 0,
+                "endLine": 411,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 412,
+                "startChar": 0,
+                "endLine": 412,
+                "endChar": 0
+              },
+              "replacement": "\t\ts.port \u003d matches[1]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b8d082_9770e875",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-06-06T11:50:07Z",
+      "side": 1,
+      "message": "Redundant else",
+      "fixSuggestions": [
+        {
+          "fixId": "ec685b37_c75c4de7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 168,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Infof(ctx, \"%s: Picking 1st pool %s from %d pools\", p, pools[0], len(pools))\n\t\treturn pools[0], nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 349,
+                "startChar": 0,
+                "endLine": 351,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 352,
+                "startChar": 0,
+                "endLine": 352,
+                "endChar": 0
+              },
+              "replacement": "\treturn nil\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 409,
+                "startChar": 0,
+                "endLine": 411,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 412,
+                "startChar": 0,
+                "endLine": 412,
+                "endChar": 0
+              },
+              "replacement": "\t\ts.port \u003d matches[1]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93a2369d_c0496d5a",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
         "patchSetId": 7
@@ -333,6 +579,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7bf9ef7_dbc100a3",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-06-06T11:50:07Z",
+      "side": 1,
+      "message": "Assign a value right away to a variable.",
+      "range": {
+        "startLine": 265,
+        "startChar": 1,
+        "endLine": 270,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fd0bdcf0_fa03cfa0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 265,
+                "startChar": 0,
+                "endLine": 266,
+                "endChar": 0
+              },
+              "replacement": "\tcontainerCmd :\u003d startCmd\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 270,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cbf2092_86d33ea2",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-06-06T11:50:07Z",
+      "side": 1,
+      "message": "Combine",
+      "range": {
+        "startLine": 295,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "820bf7b8_5c51e9ba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 295,
+                "startChar": 0,
+                "endLine": 297,
+                "endChar": 0
+              },
+              "replacement": "\t\tif _, err :\u003d s.dockerClient.Exec(ctx, s.containerName, \u0026eReq); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f339c8d_6d613e61",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
         "patchSetId": 7
@@ -344,6 +682,47 @@
       "writtenOn": "2025-06-06T11:20:09Z",
       "side": 1,
       "message": "unnecessary `else`",
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a883a220_40488959",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-06-06T11:50:07Z",
+      "side": 1,
+      "message": "typo: returns",
+      "range": {
+        "startLine": 354,
+        "startChar": 16,
+        "endLine": 354,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "385fc5e7_5e9e1481",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 354,
+                "startChar": 0,
+                "endLine": 355,
+                "endChar": 0
+              },
+              "replacement": "// generateVols returns the array of mounting volumes for servod container.\n"
+            }
+          ]
+        }
+      ],
       "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -375,6 +754,57 @@
                 "endChar": 0
               },
               "replacement": "// generateEnvVars returns the array of env vars for servod container from StartServodRequest.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362cb33d_e3120bf5",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-06-06T11:50:07Z",
+      "side": 1,
+      "message": "https://go.dev/doc/effective_go#Getters",
+      "range": {
+        "startLine": 372,
+        "startChar": 26,
+        "endLine": 372,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "916d5399_aeaa8722",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 372,
+                "startChar": 0,
+                "endLine": 373,
+                "endChar": 0
+              },
+              "replacement": "func (s *devboardService) timeoutFromContext(ctx context.Context) time.Duration {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+              "range": {
+                "startLine": 419,
+                "startChar": 0,
+                "endLine": 420,
+                "endChar": 0
+              },
+              "replacement": "\t\tTimeout: s.timeoutFromContext(ctx),\n"
             }
           ]
         }
