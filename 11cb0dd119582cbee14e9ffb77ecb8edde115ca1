@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b748bb17_668bc0ba",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-06-07T00:03:52Z",
+      "side": 1,
+      "message": "I figured a separate function would be good because `\"Labstaion\"` is kind of a magic string here. That said, I\u0027ll consider creating some constants and getting rid of this function when I get to the Android part.",
+      "parentUuid": "4bf044cb_5cbdc3de",
+      "revId": "11cb0dd119582cbee14e9ffb77ecb8edde115ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "287281a0_71dcabff",
@@ -59,6 +77,24 @@
           ]
         }
       ],
+      "revId": "11cb0dd119582cbee14e9ffb77ecb8edde115ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3561c963_f5734f0d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-06-07T00:03:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "287281a0_71dcabff",
       "revId": "11cb0dd119582cbee14e9ffb77ecb8edde115ca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
