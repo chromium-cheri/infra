@@ -1,0 +1,226 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71787b1f_6dffd12d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-07T00:20:24Z",
+      "side": 1,
+      "message": "Thank you for adding me as a reviewer here - I have some general nits / thoughts mostly around trying to make sure it stays easy for us to use UFS\u0027 API long-term and can easily understand how Android lab data differs from eg ChromeOS lab data. \n\nFeel free to disregard my comments if these considerations have already been hashed out, etc in other discussions.\n\nI\u0027m also adding @pietroscutta@google.com to take a look as well because he is driving our Fleet Console integration for Android devices, and I think it may be helpful for him to look over these protos and think about how they would be to use as Fleet Console consumer.",
+      "revId": "efd7b51d5f6462f31c0b0c4615768e08e420872f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f11036_55be0891",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/location.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-07T00:20:24Z",
+      "side": 1,
+      "message": "Nit: I think it\u0027s a little bit confusing to understand how these new fields for Android relate to existing fields like lab_id and full_location_name. \n\nFor example, full_location_name says it includes \"City,Building,Floor\" in it, so I would kind of expect these new city, building, etc fields to contain the same information as what\u0027s already in existing fields.\n\nI\u0027m trying to understand if the plan is for use to use different location fields for different labs or if it\u0027s more like we\u0027re just providing multiple formats of lab location data that will be populated the same regardless of lab - I think it might be nice to add comments to these new fields explaining how they overlap with existing fields and how we expect to use them.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d56a0c07_6334b50c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/location.proto",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  // LocationGroupID of the current lab in Nlyte. This is for OS only.\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/location.proto",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "  // Room. This is for OS only.\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/location.proto",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  // Lab for Android.\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/location.proto",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  // City for Android.\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/location.proto",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "  // building for Android.\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/location.proto",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "// More labs to be added later if needed. This is for Android only.\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/location.proto",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "  ZONE_AT2 \u003d 101; // ATC.\n  ZONE_AT3 \u003d 102; // ATC.\n  ZONE_AT4 \u003d 103; // ATC.\n  ZONE_AT5 \u003d 104; // ATC \u0026 ACS.\n  ZONE_FL1 \u003d 105; // Fuchsia.\n  ZONE_FL2 \u003d 106; // Fuchsia.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "efd7b51d5f6462f31c0b0c4615768e08e420872f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2347a964_37a38c6a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-07T00:20:24Z",
+      "side": 1,
+      "message": "Nit: Since these fields are only used for the Android lab, I\u0027m a bit worried this proto structure will get confusing as more fields outside of Android are added. ie: it may become difficult to differentiate Android fields from other fields - \n\nWhat do you think about moving all of the Android fields into a new nested object like AndroidLabData or similar to make it more obvious that we can ignore those fields if we\u0027re not worrying about the Android lab right now?",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 15
+      },
+      "revId": "efd7b51d5f6462f31c0b0c4615768e08e420872f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6676482_2fa2da75",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-07T00:20:24Z",
+      "side": 1,
+      "message": "Similar comment to the previous one - I\u0027m wondering if we should consider adding some kind of way to structure the proto data, so that it\u0027s really obvious fields are Android only vs. other labs. Something kind of like how we have things set up with AndroidHostLSE vs. ChromeOSMachineLSE",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "977460b6_6606375c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+              "range": {
+                "startLine": 344,
+                "startChar": 0,
+                "endLine": 345,
+                "endChar": 0
+              },
+              "replacement": "// Next Tag: 5\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+              "range": {
+                "startLine": 356,
+                "startChar": 0,
+                "endLine": 356,
+                "endChar": 0
+              },
+              "replacement": "  // Specific fields for Android attached devices\n  AndroidAttachedDeviceLSE android_device \u003d 4;\n}\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+              "range": {
+                "startLine": 357,
+                "startChar": 0,
+                "endLine": 359,
+                "endChar": 0
+              },
+              "replacement": "// AndroidAttachedDeviceLSE refers to the entity in Android lab which is a\n// USB-device.\n//\n// Next Tag: 5\nmessage AndroidAttachedDeviceLSE {\n  string wlan_mac_address \u003d 1;\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+              "range": {
+                "startLine": 360,
+                "startChar": 0,
+                "endLine": 361,
+                "endChar": 0
+              },
+              "replacement": "  string host_group \u003d 2;\n"
+            },
+            {
+              "path": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+              "range": {
+                "startLine": 362,
+                "startChar": 0,
+                "endLine": 364,
+                "endChar": 0
+              },
+              "replacement": "  string sim1 \u003d 3;\n  string sim2 \u003d 4;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "efd7b51d5f6462f31c0b0c4615768e08e420872f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
