@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ffdfa85_daad4aa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-08T21:30:46Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "259dcbb7d0cb8ad203978541ed3ccd84f8bbe2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2581750_e552b122",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-08T21:30:46Z",
+      "side": 1,
+      "message": "error messages always lower case except abbreviations or names.",
+      "range": {
+        "startLine": 554,
+        "startChar": 51,
+        "endLine": 554,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6a3b8886_4ac1cd44",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+              "range": {
+                "startLine": 554,
+                "startChar": 0,
+                "endLine": 555,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", status.Errorf(codes.InvalidArgument, \"invalid field name %s - field name for machine are serialnumber/kvm/kvmport/rpm/zone/rack/platform/tag/state/model/buildtarget(target)/devicetype/phase/gpn/man\", input)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "259dcbb7d0cb8ad203978541ed3ccd84f8bbe2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
