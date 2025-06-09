@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aba74624_40cfcd4b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-09T09:27:34Z",
+      "side": 1,
+      "message": "I like the approach of the `Machine` proto using `oneof` with the different type of devices",
+      "parentUuid": "2347a964_37a38c6a",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 15
+      },
+      "revId": "efd7b51d5f6462f31c0b0c4615768e08e420872f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6676482_2fa2da75",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
         "patchSetId": 1
