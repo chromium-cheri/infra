@@ -16,6 +16,24 @@
       "message": "I concern this removal for performance and memory consumption (esp. for mac/windows).\n\nbetter to capture files under the dir, if precomputed tree is not provided?\nor capture files by parsing modulemap?\n\nor might be better to prepare module in gclient runhooks (so that system include dirs are not modified during the build) and use precomputed tree with filegroup?",
       "revId": "b550982be8a6698bb7479b71bc593a44227d7f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eae1243_2997dcde",
+        "filename": "go/src/infra/build/siso/scandeps/fsview.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-06-09T04:51:47Z",
+      "side": 0,
+      "message": "I\u0027m always in favor of confirming the performance impact of a change :)\n\n@tikuta@chromium.org Could you try to benchmark the impact on performance and memory consumption of this change?",
+      "parentUuid": "e5f7767f_6473bfeb",
+      "revId": "b550982be8a6698bb7479b71bc593a44227d7f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
