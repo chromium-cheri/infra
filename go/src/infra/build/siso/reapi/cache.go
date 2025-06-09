@@ -19,13 +19,15 @@ import (
 
 // CacheStore provides a thin wrapper around REAPI client that gets and uploads blobs and action results.
 type CacheStore struct {
-	client *Client
+	client             *Client
+	canSetActionResult bool
 }
 
 // CacheStore returns cache store of the client.
-func (c *Client) CacheStore() CacheStore {
+func (c *Client) CacheStore(canSetActionResult bool) CacheStore {
 	return CacheStore{
-		client: c,
+		client:             c,
+		canSetActionResult: canSetActionResult,
 	}
 }
 
@@ -41,13 +43,14 @@ func (c CacheStore) GetActionResult(ctx context.Context, d digest.Digest) (*rpb.
 // SetActionResult sets action result for the action identified by the digest.
 // If a failing action is provided, caching will be skipped.
 func (c CacheStore) SetActionResult(ctx context.Context, d digest.Digest, ar *rpb.ActionResult) error {
-	// Intentionally no-op. Setting the action result could allow a malicious
-	// actor to perform arbitrary code execution.
+	// Setting the action result could allow a malicious actor to perform arbitrary code execution.
 	// May reconsider in the future for trusted workers, but for now, do nothing.
-
-	// Intentionally return no error, as it is intended for this function to be
-	// called.
+	if c.canSetActionResult {
+		return c.client.SetActionResult(ctx, d, ar)
+	}
+	// Intentionally return no error, as it is part of a layered cache strategy.
 	return nil
+
 }
 
 // GetContent gets contents for the fname identified by the digest.

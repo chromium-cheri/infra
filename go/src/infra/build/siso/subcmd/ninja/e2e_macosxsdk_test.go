@@ -38,7 +38,7 @@ func TestBuild_MacOSXSDK(t *testing.T) {
 			}
 		}()
 		ds.client = reapitest.New(ctx, t, refake)
-		ds.cache = ds.client.CacheStore()
+		ds.cache = ds.client.CacheStore(false)
 
 		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
 			StateFile:  ".siso_fs_state",
