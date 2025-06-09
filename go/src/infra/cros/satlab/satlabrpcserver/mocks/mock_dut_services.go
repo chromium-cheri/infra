@@ -49,13 +49,13 @@ func (m *MockDUTServices) GetModel(ctx context.Context, IP string) (string, erro
 
 // GetGSCSerialAndServoUSBCount gets the Cr50 or Ti50 port serial number on the DUT`
 func (m *MockDUTServices) GetGSCSerialAndServoUSBCount(ctx context.Context, address string, isAndroidDesktop bool) (*dut_services.GSCInfo, error) {
-	args := m.Called(ctx)
+	args := m.Called(ctx, address, isAndroidDesktop)
 	return args.Get(0).(*dut_services.GSCInfo), args.Error(1)
 }
 
 // GetServoSerial gets the Servo serial number for give DUT IP address.
 func (m *MockDUTServices) GetServoSerial(ctx context.Context, IP string, usbDevices []enumeration.USBDevice, dutHasADImage bool) (bool, string, error) {
-	args := m.Called(ctx, IP)
+	args := m.Called(ctx, IP, usbDevices, dutHasADImage)
 	return args.Get(0).(bool), args.String(1), args.Error(2)
 }
 
