@@ -186,7 +186,7 @@ func (c *run) run(ctx context.Context) error {
 			clog.Errorf(ctx, "close reapi client: %v", err)
 		}
 	}()
-	artifactStore := client.CacheStore()
+	artifactStore := client.CacheStore(false)
 
 	ui.Default.PrintLines(fmt.Sprintf("target cas instance: %s\n", c.casopt.Instance))
 
