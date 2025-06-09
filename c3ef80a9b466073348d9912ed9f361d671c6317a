@@ -1,0 +1,184 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0971e26b_1380e3cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-09T11:35:42Z",
+      "side": 1,
+      "message": "Some random thoughts:\n\n- This CL reminds me of the Golang\u0027s \"middleware\" pattern for HTTP handler. But, it wouldn\u0027t be as valuable if the executor won\u0027t be chained multiple times?\n- It might be worth requiring `func Log(ctx context.Context, step *Step, dur time.Duration) error` as an interface function? remoteexec may not need it, though.",
+      "revId": "c3ef80a9b466073348d9912ed9f361d671c6317a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d67ceb_d23d33dc",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-09T11:35:42Z",
+      "side": 1,
+      "message": "Would this logLocalExec not run when file-access-trace is enabled?",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "c3ef80a9b466073348d9912ed9f361d671c6317a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170c0afd_d215697f",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-09T11:35:42Z",
+      "side": 1,
+      "message": "nit: Please add crbug.com/420752996.",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5766ae11_b88e323a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/exec_local.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO(crbug.com/420752996): add sandbox supports\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c3ef80a9b466073348d9912ed9f361d671c6317a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5ac4731_de5ef881",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-09T11:35:42Z",
+      "side": 1,
+      "message": "better to log if err !\u003d nil?",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "78b49808_62b4f1f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/exec_local.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t} else {\n\t\t\t\t\tclog.Warningf(ctx, \"failed to setup file-access-trace: %v\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c3ef80a9b466073348d9912ed9f361d671c6317a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc58bf3d_32f49c94",
+        "filename": "go/src/infra/build/siso/build/file_access_trace.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-09T11:35:42Z",
+      "side": 1,
+      "message": "Does this need to run `f.b.logLocalExec`?",
+      "fixSuggestions": [
+        {
+          "fixId": "1e5bf45d_42da3dfd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/build/siso/build/file_access_trace.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "\t\tf.b.logLocalExec(ctx, step, dur, err)\n\t\treturn err\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c3ef80a9b466073348d9912ed9f361d671c6317a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd399ff_a15ecc60",
+        "filename": "go/src/infra/build/siso/toolsupport/straceutil/strace.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-09T11:35:42Z",
+      "side": 1,
+      "message": "Why does it need to depend on execute.Cmd? My understanding is that `toolsupport` packages didn\u0027t depend on other packages except `o11y/clog` on purpose.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "c3ef80a9b466073348d9912ed9f361d671c6317a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
