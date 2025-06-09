@@ -8,7 +8,6 @@ import (
 	"errors"
 	"fmt"
 	"log"
-	"strings"
 	"time"
 
 	"google.golang.org/api/option"
@@ -216,33 +215,24 @@ func (b *BuildServiceImpl) FindMostStableBuildByBoardAndModel(ctx context.Contex
 	milestone, err := parser.ExtractMilestoneFrom(resp.GetMilestone())
 	os := buildToOS(milestone, resp.GetBuildVersion())
 	fw := resp.GetRwFirmwareVersion()
+	fwBuildVersion, err := parser.ExtractFwBuildVersionFrom(fw)
 
-	listMilestonesRequest := &moblabapipb.ListBuildsRequest{
-		Parent: ParseModelPath(board, model),
+	req := &moblabapipb.CheckBuildStageStatusRequest{
+		Name:   ParseBuildArtifactPath(board, model, fwBuildVersion, site.GetGCSImageBucket()),
 		Filter: "type=firmware",
 	}
-	listMilestonesResponse := b.client.ListBuilds(ctx, listMilestonesRequest)
-	milestoneBuild, err := listMilestonesResponse.Next()
+
+	res, err := b.client.CheckBuildStageStatus(ctx, req)
 	if err != nil {
 		return nil, err
 	}
-	fwMilestoneList := strings.Split(milestoneBuild.GetMilestone(), "/")
-	if len(fwMilestoneList) < 2 {
-		return nil, errors.New("Invalid milestone")
-	}
-	fwMilestone := fwMilestoneList[1]
-	fwBuildVersion, err := parser.ExtractFwBuildVersionFrom(fw)
-	if err != nil {
-		return nil, err
-	}
-	fwImage := fmt.Sprintf("%s-firmware/R%s-%s", board, fwMilestone, fwBuildVersion)
 
 	return &models.RecoveryVersion{
 		Board:     board,
 		Model:     model,
 		OsImage:   os,
 		FwVersion: fw,
-		FwImage:   fwImage,
+		FwImage:   res.SourceBuildArtifact.Path,
 	}, nil
 
 }
