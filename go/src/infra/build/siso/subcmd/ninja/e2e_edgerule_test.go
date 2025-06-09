@@ -194,7 +194,7 @@ func TestBuild_EdgeRule(t *testing.T) {
 		}
 	}()
 	ds.client = reapitest.New(ctx, t, fakere)
-	ds.cache = ds.client.CacheStore()
+	ds.cache = ds.client.CacheStore(false)
 
 	stats, err := ninja(t, ds)
 	if err != nil {
@@ -304,7 +304,7 @@ func TestBuild_EdgeRule_solibs(t *testing.T) {
 		}
 	}()
 	ds.client = reapitest.New(ctx, t, fakere)
-	ds.cache = ds.client.CacheStore()
+	ds.cache = ds.client.CacheStore(false)
 
 	stats, err := ninja(t, ds)
 	if err != nil {
@@ -411,7 +411,7 @@ func TestBuild_EdgeRule_solibs_recursive(t *testing.T) {
 		}
 	}()
 	ds.client = reapitest.New(ctx, t, fakere)
-	ds.cache = ds.client.CacheStore()
+	ds.cache = ds.client.CacheStore(false)
 
 	stats, err := ninja(t, ds)
 	if err != nil {
@@ -519,7 +519,7 @@ func TestBuild_EdgeRule_stamp_solibs(t *testing.T) {
 		}
 	}()
 	ds.client = reapitest.New(ctx, t, fakere)
-	ds.cache = ds.client.CacheStore()
+	ds.cache = ds.client.CacheStore(false)
 
 	stats, err := ninja(t, ds)
 	if err != nil {

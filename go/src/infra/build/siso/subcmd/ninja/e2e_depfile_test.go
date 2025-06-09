@@ -81,7 +81,7 @@ func TestBuild_Depfile_OutputLocalMinimum(t *testing.T) {
 		}
 	}()
 	ds.client = reapitest.New(ctx, t, fakere)
-	ds.cache = ds.client.CacheStore()
+	ds.cache = ds.client.CacheStore(false)
 
 	t.Logf("-- first build")
 	stats, err := ninja(t, ds)

@@ -80,7 +80,7 @@ func TestBuild_Deps_Incremental(t *testing.T) {
 			}
 		}()
 		ds.client = reapitest.New(ctx, t, fakere)
-		ds.cache = ds.client.CacheStore()
+		ds.cache = ds.client.CacheStore(false)
 		opt, graph, cleanup := setupBuild(ctx, t, dir, hashfs.Option{
 			StateFile:   ".siso_fs_state",
 			OutputLocal: func(context.Context, string) bool { return true },
