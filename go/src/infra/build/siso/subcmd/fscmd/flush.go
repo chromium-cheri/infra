@@ -132,7 +132,7 @@ func (c *flushRun) run(ctx context.Context) error {
 		return err
 	}
 	defer client.Close()
-	cacheStore := client.CacheStore()
+	cacheStore := client.CacheStore(false)
 
 	err = os.Chdir(c.dir)
 	if err != nil {
