@@ -16,6 +16,29 @@
       "message": "referencing slack thread for #build channel: https://chromium.slack.com/archives/C08SJ9DH4BZ/p1749155975836949",
       "revId": "ec75d2c186e7489e4c9e3b99be77827fb2a06941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b2064b_eb09ac6f",
+        "filename": "go/src/infra/build/siso/reapi/cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-09T07:14:55Z",
+      "side": 1,
+      "message": "I guess this isn\u0027t called in the code path that you want to upload, which is presumably after local command execution. Will check the appropriate location.\n\nThe caching code has changed since the original implementation because now Siso has a layered cache, which makes it a bit complex.",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 35
+      },
+      "revId": "ec75d2c186e7489e4c9e3b99be77827fb2a06941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
