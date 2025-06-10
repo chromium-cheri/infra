@@ -1,0 +1,184 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3aff02_b0d4aed4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-06-10T12:06:39Z",
+      "side": 1,
+      "message": "Fix tests rather than remove it.",
+      "revId": "39d27472d83d389a4a6c3f0ec314167de6182582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b5cf28_bc15ab2e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-06-10T12:06:39Z",
+      "side": 1,
+      "message": "Why switch?",
+      "range": {
+        "startLine": 351,
+        "startChar": 1,
+        "endLine": 352,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "13e28a60_80dccbdf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+              "range": {
+                "startLine": 351,
+                "startChar": 0,
+                "endLine": 353,
+                "endChar": 0
+              },
+              "replacement": "\tif isAndroidDesktop {\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+              "range": {
+                "startLine": 358,
+                "startChar": 0,
+                "endLine": 359,
+                "endChar": 0
+              },
+              "replacement": "\t} else {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "39d27472d83d389a4a6c3f0ec314167de6182582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c762af_4ec94762",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-06-10T12:06:39Z",
+      "side": 1,
+      "message": "Combine",
+      "range": {
+        "startLine": 443,
+        "startChar": 1,
+        "endLine": 444,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ec6443b7_716f08bf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+              "range": {
+                "startLine": 443,
+                "startChar": 0,
+                "endLine": 445,
+                "endChar": 0
+              },
+              "replacement": "\tif res, err :\u003d d.RunCommandOnIP(ctx, address, constants.CCDStatusCommand); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "39d27472d83d389a4a6c3f0ec314167de6182582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b726450_587d49c1",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-06-10T12:06:39Z",
+      "side": 1,
+      "message": "Nit",
+      "range": {
+        "startLine": 453,
+        "startChar": 10,
+        "endLine": 453,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a99c4b30_67f8d83a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "const unknownCCDStatus \u003d \"Unknown\"\n\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+              "range": {
+                "startLine": 448,
+                "startChar": 0,
+                "endLine": 449,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn unknownCCDStatus\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+              "range": {
+                "startLine": 453,
+                "startChar": 0,
+                "endLine": 454,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn unknownCCDStatus\n"
+            },
+            {
+              "path": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+              "range": {
+                "startLine": 462,
+                "startChar": 0,
+                "endLine": 463,
+                "endChar": 0
+              },
+              "replacement": "\treturn unknownCCDStatus\n"
+            }
+          ]
+        }
+      ],
+      "revId": "39d27472d83d389a4a6c3f0ec314167de6182582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
