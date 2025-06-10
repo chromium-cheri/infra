@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ef574e_72f4ddbf",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/testdata/mock_lab_resource.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-10T14:44:11Z",
+      "side": 1,
+      "message": "This is only used for the `mock_lab_resource` command",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "74f0c8badd0495535e2f0bf05051b053e004380d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
