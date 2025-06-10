@@ -206,7 +206,9 @@ func setVnameForFile(vnameProto *kpb.VName, filepath, defaultCorpus string) {
 	var root string
 	if isProjectChrome(*projectFlag) && strings.HasPrefix(filepath, "out/") {
 		filepath = filepath[4:]
+		// LINT.IfChange(vname_outroot)
 		root = "out"
+		// LINT.ThenChange(//chromium/infra/infra_superproject/main/infra/recipes/recipe_modules/codesearch/api.py:vname_outroot)
 	}
 
 	// By default for OS, generated files are in:
