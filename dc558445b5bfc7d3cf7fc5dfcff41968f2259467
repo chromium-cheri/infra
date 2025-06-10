@@ -146,6 +146,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c71a8f15_04702118",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-06-10T19:53:54Z",
+      "side": 1,
+      "message": "recommend updating the test to check this",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "92079a2e_6a1121f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "\tif metadata !\u003d nil {\n\t\tmetadata.Args \u003d append(metadata.GetArgs(), \u0026api.Arg{\n\t\t\tFlag:  skipTFUploadFlag,\n\t\t\tValue: strconv.FormatBool(skipUpload),\n\t\t})\n\t} else {\n\t\tlog.Printf(\"Execution metadata is nil, skipping update of skipTFUploadFlag.\")\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dc558445b5bfc7d3cf7fc5dfcff41968f2259467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ba1fc12_44aa7df1",
         "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
         "patchSetId": 8
