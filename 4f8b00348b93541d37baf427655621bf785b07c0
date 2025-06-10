@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25e94edf_3c5c79f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbb408bb_30acb6b0",
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4605425_ce22cc11",
@@ -59,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bad7f0f8_e23e0586",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4605425_ce22cc11",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 2
+      },
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f638db0_73f5bb41",
@@ -94,6 +136,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7307ceb2_645e4b56",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "It\u0027s documented in interface.go line 62.",
+      "parentUuid": "2f638db0_73f5bb41",
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26ad8214_89496e5c",
@@ -107,6 +167,24 @@
       "writtenOn": "2025-06-06T04:55:34Z",
       "side": 1,
       "message": "just wonder about context in this cases as on line 286 we create a new context with timeout which will be canceled as soon it exist from the method and it can lead to terminate. i did not tested so i just raised this question to be sure that is covered by local testing.",
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79624e78_16099a71",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "The use of ctx by ContainerExecCreate is only for purposes of posting request to dockerd, it does not limit how long the exec command can run for.  But I did find issue with container not getting started, have fixed with explicit call to ContainerExecStart.",
+      "parentUuid": "26ad8214_89496e5c",
       "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -128,6 +206,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff6050e_866b26d7",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c648be1c_91d09d4c",
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfcc60ad_959bb023",
@@ -141,6 +237,30 @@
       "writtenOn": "2025-06-06T11:20:09Z",
       "side": 1,
       "message": "`gcr.io/satlab-images` is deprecated. Please use `us-docker.pkg.dev/chromeos-partner-moblab/satlab/` or `us-docker.pkg.dev/chromeos-partner-moblab/satlab/satlab-for-partners` if image access requires ACL",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 29,
+        "endChar": 50
+      },
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c376e071_b6eb60c9",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Is it possible to create an internal-only ACL and corresponding directory?",
+      "parentUuid": "dfcc60ad_959bb023",
       "range": {
         "startLine": 29,
         "startChar": 30,
@@ -236,6 +356,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc3d6e9_bb50a796",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd223adc_ba89b2c2",
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78e941d9_c286c30f",
@@ -267,6 +405,24 @@
           ]
         }
       ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6001526_2e498725",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78e941d9_c286c30f",
       "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -308,6 +464,30 @@
           ]
         }
       ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ee468c_2b889f3f",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9397b90e_7a3ecd6c",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 16
+      },
       "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -397,6 +577,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0629ea33_f2265899",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f368d0e4_cd8161c4",
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97b8d082_9770e875",
@@ -478,6 +676,24 @@
           ]
         }
       ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "942c7715_195643f8",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b8d082_9770e875",
       "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -577,6 +793,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4244e4_8852c012",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93a2369d_c0496d5a",
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7bf9ef7_dbc100a3",
@@ -628,6 +862,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04274040_c80d6b8f",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7bf9ef7_dbc100a3",
+      "range": {
+        "startLine": 265,
+        "startChar": 1,
+        "endLine": 270,
+        "endChar": 2
+      },
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cbf2092_86d33ea2",
@@ -669,6 +927,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cefd81e_c9aaf32b",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cbf2092_86d33ea2",
+      "range": {
+        "startLine": 295,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 15
+      },
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f339c8d_6d613e61",
@@ -682,6 +964,24 @@
       "writtenOn": "2025-06-06T11:20:09Z",
       "side": 1,
       "message": "unnecessary `else`",
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c4bb1c_1f057d5d",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f339c8d_6d613e61",
       "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -727,6 +1027,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea97257_d43d31bc",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a883a220_40488959",
+      "range": {
+        "startLine": 354,
+        "startChar": 16,
+        "endLine": 354,
+        "endChar": 22
+      },
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b496b40_54f1b299",
@@ -758,6 +1082,24 @@
           ]
         }
       ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48644a51_e6200026",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b496b40_54f1b299",
       "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -813,6 +1155,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a93379_f0a7d82a",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "362cb33d_e3120bf5",
+      "range": {
+        "startLine": 372,
+        "startChar": 26,
+        "endLine": 372,
+        "endChar": 47
+      },
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "840180ba_292bf190",
@@ -854,6 +1220,24 @@
           ]
         }
       ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "051d8e3e_34d292fe",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "840180ba_292bf190",
       "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -909,6 +1293,24 @@
           ]
         }
       ],
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf26372a_a69aeb14",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-10T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8e97968_e66f5ead",
       "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
