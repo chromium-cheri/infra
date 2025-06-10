@@ -40,6 +40,30 @@
       ],
       "revId": "f2f68d675b424d09ded319e2dc551a70ae8ccb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac2e5cc_431b607f",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_driver.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-06-10T04:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b44eece_f646335c",
+      "range": {
+        "startLine": 240,
+        "startChar": 33,
+        "endLine": 240,
+        "endChar": 40
+      },
+      "revId": "f2f68d675b424d09ded319e2dc551a70ae8ccb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
