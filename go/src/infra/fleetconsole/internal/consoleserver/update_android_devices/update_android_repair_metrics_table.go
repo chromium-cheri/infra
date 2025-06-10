@@ -1,0 +1,112 @@
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package updateandroiddevices
+
+import (
+	"context"
+	"database/sql"
+	"math"
+
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+
+	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+)
+
+func updateAndroidRepairMetricsTable(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup runTargetsLabNamesHostGroups) (err error) {
+	slo, minimumRepairs, devicesOffline, totalDevices := calculateSlo(ctx, tx, runTargetLabNameHostGroup)
+	_, err = tx.ExecContext(ctx, `
+			INSERT into android_repair_metrics (
+				priority,
+				lab_name,
+				host_group,
+				run_target,
+				minimum_repairs,
+				devices_offline,
+				total_devices
+			) VALUES ($1, $2, $3, $4, $5, $6, $7)
+			ON CONFLICT (lab_name, host_group, run_target) DO UPDATE SET
+				priority=EXCLUDED.priority,
+				minimum_repairs=EXCLUDED.minimum_repairs,
+				devices_offline=EXCLUDED.devices_offline,
+				total_devices=EXCLUDED.total_devices
+			`,
+		slo,
+		runTargetLabNameHostGroup.labName,
+		runTargetLabNameHostGroup.hostGroup,
+		runTargetLabNameHostGroup.runTarget,
+		minimumRepairs,
+		devicesOffline,
+		totalDevices,
+	)
+	if err != nil {
+		return errors.Annotate(err, "failed to update android repair metrics").Err()
+	}
+
+	return nil
+}
+
+func calculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup runTargetsLabNamesHostGroups) (fleetconsolerpc.RepairMetric_Priority, int, int, int) {
+	var gone, fastboot, unavailable, available, allocated, offline, total float64
+	err := tx.QueryRowContext(ctx, `
+		SELECT
+			count(CASE WHEN state IN ('Gone', 'GONE', 'OFFLINE') THEN 1 END),
+			count(CASE WHEN state IN ('FASTBOOT') THEN 1 END),
+			count(CASE WHEN state IN ('Unavailable', 'Unknown') THEN 1 END),
+			count(CASE WHEN state IN ('AVAILABLE', 'IDLE', 'Available', 'ONLINE') THEN 1 END),
+			count(CASE WHEN state IN ('ALLOCATED', 'Allocated', 'BUSY') THEN 1 END),
+			count(CASE WHEN state IN ('OFFLINE', 'GONE', 'MISSING', 'Gone') THEN 1 END),
+			count(*)
+		FROM android_devices
+		WHERE
+			lab_name = $1 AND
+			host_group = $2 AND
+			run_target = $3
+		`,
+		runTargetLabNameHostGroup.labName, runTargetLabNameHostGroup.hostGroup, runTargetLabNameHostGroup.runTarget,
+	).Scan(&gone, &fastboot, &unavailable, &available, &allocated, &offline, &total)
+	if err != nil {
+		logging.Warningf(ctx, "failed to get android devices: %v", err)
+		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1
+	}
+
+	var maxDevicesAllocated float64
+	err = tx.QueryRowContext(ctx, `
+		SELECT MAX(max_devices_allocated)
+		FROM android_daily_max_devices
+		WHERE
+			lab_name = $1 AND
+			host_group = $2 AND
+			run_target = $3 AND
+			period_start >= NOW() - INTERVAL '14 days'
+		`,
+		runTargetLabNameHostGroup.labName, runTargetLabNameHostGroup.hostGroup, runTargetLabNameHostGroup.runTarget,
+	).Scan(&maxDevicesAllocated)
+	if err != nil {
+		logging.Warningf(ctx, "failed to get 14 days android_daily_max_devices: %v", err)
+		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1
+	}
+
+	var priority fleetconsolerpc.RepairMetric_Priority
+	if offline/total >= 0.1 && offline/total+allocated/total >= 0.8 {
+		priority = fleetconsolerpc.RepairMetric_BREACHED
+	} else if offline/total >= 0.1 && offline/total+maxDevicesAllocated/total >= 0.8 {
+		priority = fleetconsolerpc.RepairMetric_BREACHED
+	} else if offline/total > 0.1 {
+		priority = fleetconsolerpc.RepairMetric_WATCH
+	} else if offline/total == 1 && maxDevicesAllocated/total < 0.2 {
+		priority = fleetconsolerpc.RepairMetric_DEVICES_REMOVED
+	} else {
+		priority = fleetconsolerpc.RepairMetric_NICE
+	}
+
+	minimumRepairs := 0
+	if (offline/total-0.08)*total < 0 {
+		minimumRepairs = int(math.Ceil((offline/total - 0.08) * total))
+
+	}
+
+	return priority, minimumRepairs, int(offline), int(total)
+}
