@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8d60ba3_9abf666b",
+        "filename": "go/src/infra/chromeperf/workflows_server/templates_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-06-10T03:36:08Z",
+      "side": 1,
+      "message": "Please delete the code rather than commenting it out.",
+      "fixSuggestions": [
+        {
+          "fixId": "252a0d1b_4c191d58",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/chromeperf/workflows_server/templates_server.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/chromeperf/workflows_server/templates_server.go",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "75b604821fa95172f6950f90aa1c201dff8a9e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd28e68d_7f29cc66",
+        "filename": "go/src/infra/chromeperf/workflows_server/templates_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-06-10T03:36:08Z",
+      "side": 1,
+      "message": "Please delete the code rather than commenting it out.",
+      "fixSuggestions": [
+        {
+          "fixId": "5cec243f_1e568ccf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/chromeperf/workflows_server/templates_server.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/chromeperf/workflows_server/templates_server.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/chromeperf/workflows_server/templates_server.go",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "75b604821fa95172f6950f90aa1c201dff8a9e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0275f89e_7b43e432",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/test_utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-06-10T03:36:08Z",
+      "side": 1,
+      "message": "Please delete the code rather than commenting it out.",
+      "fixSuggestions": [
+        {
+          "fixId": "a809cd99_aca2fdbc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/chromium/bootstrapper/bootstrap/test_utils.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "75b604821fa95172f6950f90aa1c201dff8a9e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d3a8eb_a990edc9",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/cron/trigger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-06-10T03:36:08Z",
+      "side": 1,
+      "message": "Please delete the code rather than commenting it out.",
+      "fixSuggestions": [
+        {
+          "fixId": "875453c0_cec9515d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/cron/trigger.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "75b604821fa95172f6950f90aa1c201dff8a9e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
