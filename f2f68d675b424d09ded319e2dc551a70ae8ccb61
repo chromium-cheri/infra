@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b44eece_f646335c",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_driver.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1390217
+      },
+      "writtenOn": "2025-06-10T01:20:51Z",
+      "side": 1,
+      "message": "\"disable\" -\u003e \"disabled\"",
+      "range": {
+        "startLine": 240,
+        "startChar": 33,
+        "endLine": 240,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6a3ed290_3f7bef10",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_driver.go",
+              "range": {
+                "startLine": 240,
+                "startChar": 0,
+                "endLine": 241,
+                "endChar": 0
+              },
+              "replacement": "\t\ttd.logger.Println(\"AnTS plugin disabled, collecting result artifacts to:\", resultsDir)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f2f68d675b424d09ded319e2dc551a70ae8ccb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
