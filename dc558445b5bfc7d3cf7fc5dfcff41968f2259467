@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb228eb_bf9a1034",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-06-10T19:53:22Z",
+      "side": 1,
+      "message": "[nit] IT seems weird that this is called GetIsTFPluginEnabled. Should be just Get or Is",
+      "range": {
+        "startLine": 328,
+        "startChar": 17,
+        "endLine": 328,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f4f628be_3a29aedf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+              "range": {
+                "startLine": 328,
+                "startChar": 0,
+                "endLine": 329,
+                "endChar": 0
+              },
+              "replacement": "\tif aps.metadata.GetTfPluginEnabled() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dc558445b5bfc7d3cf7fc5dfcff41968f2259467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f40ab2_c3c40d17",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-06-10T19:53:22Z",
+      "side": 1,
+      "message": "not needed. PArseBool() below should handle this.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "66549553_a810a06c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "dc558445b5bfc7d3cf7fc5dfcff41968f2259467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86fdfa8b_899ec2d4",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-06-10T19:53:22Z",
+      "side": 1,
+      "message": "updateTFUploadState",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5be57ea7_94962908",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "// updateTFUploadState determines whether the Tradefed AnTS upload should be\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "func updateTFUploadState(req *api.InternalTestplan, log *log.Logger, publishMetadata *metadata.PublishAntsMetadata) {\n"
+            },
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "\t// updateTFUploadState determines whether the Tradefed AnTS upload should be enabled.\n\tupdateTFUploadState(req, log, metadata)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dc558445b5bfc7d3cf7fc5dfcff41968f2259467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba1fc12_44aa7df1",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-06-10T19:53:22Z",
+      "side": 1,
+      "message": "[nit] not needed. IT is false by default",
+      "range": {
+        "startLine": 81,
+        "startChar": 17,
+        "endLine": 81,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9e279353_4253b608",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "dc558445b5bfc7d3cf7fc5dfcff41968f2259467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
