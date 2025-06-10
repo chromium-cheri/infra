@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55212f5_255d7bcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-10T04:09:52Z",
+      "side": 1,
+      "message": "I think we\u0027ll need chaining here. it would be bare local exec, wrap around it or so.\n\nlogLocalExec belongs more to build, rather than execute/localexec ?",
+      "parentUuid": "0971e26b_1380e3cf",
+      "revId": "c3ef80a9b466073348d9912ed9f361d671c6317a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29d67ceb_d23d33dc",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-09T11:35:42Z",
       "side": 1,
       "message": "Would this logLocalExec not run when file-access-trace is enabled?",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "c3ef80a9b466073348d9912ed9f361d671c6317a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebf6e2a_0fec7b16",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-10T04:09:52Z",
+      "side": 1,
+      "message": "yeah. it is used only for bare local exec.",
+      "parentUuid": "29d67ceb_d23d33dc",
       "range": {
         "startLine": 47,
         "startChar": 1,
@@ -82,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f23c8f_fbfec761",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-10T04:09:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "170c0afd_d215697f",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 13
+      },
+      "revId": "c3ef80a9b466073348d9912ed9f361d671c6317a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5ac4731_de5ef881",
@@ -123,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca42b3ac_0ce364d6",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-10T04:09:52Z",
+      "side": 1,
+      "message": "ah, maybe better to fail as user requests file-access-trace but not available?",
+      "parentUuid": "f5ac4731_de5ef881",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "c3ef80a9b466073348d9912ed9f361d671c6317a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc58bf3d_32f49c94",
@@ -158,6 +248,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "891d6801_5b7c12ec",
+        "filename": "go/src/infra/build/siso/build/file_access_trace.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-10T04:09:52Z",
+      "side": 1,
+      "message": "no",
+      "parentUuid": "bc58bf3d_32f49c94",
+      "revId": "c3ef80a9b466073348d9912ed9f361d671c6317a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddd399ff_a15ecc60",
@@ -171,6 +279,30 @@
       "writtenOn": "2025-06-09T11:35:42Z",
       "side": 1,
       "message": "Why does it need to depend on execute.Cmd? My understanding is that `toolsupport` packages didn\u0027t depend on other packages except `o11y/clog` on purpose.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "c3ef80a9b466073348d9912ed9f361d671c6317a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d007c786_ff92c9c2",
+        "filename": "go/src/infra/build/siso/toolsupport/straceutil/strace.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-10T04:09:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddd399ff_a15ecc60",
       "range": {
         "startLine": 48,
         "startChar": 0,
