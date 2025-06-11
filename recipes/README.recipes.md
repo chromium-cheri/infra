@@ -45,6 +45,7 @@
   * [docker_image_builder](#recipes-docker_image_builder)
   * [fleet/device_manager_promoter](#recipes-fleet_device_manager_promoter) &mdash; Promote the fleet Device Manager to canary/prod.
   * [fleet_systems/dhcp](#recipes-fleet_systems_dhcp) &mdash; Test chrome-golo repo DHCP configs using dhcpd binaries via docker.
+  * [fleetconsoleleaser/fleet_console_leaser](#recipes-fleetconsoleleaser_fleet_console_leaser) &mdash; Lease a device via the crosfleet command line tool.
   * [gae_tarball_uploader](#recipes-gae_tarball_uploader)
   * [gcs_dep_autoroller](#recipes-gcs_dep_autoroller)
   * [gerrit_hello_world](#recipes-gerrit_hello_world) &mdash; Pushes a trivial CL to Gerrit to verify git authentication works on LUCI.
@@ -1746,6 +1747,14 @@ Generate the CL description and the gitiles link for the changes.
 Test chrome-golo repo DHCP configs using dhcpd binaries via docker.
 
 &mdash; **def [RunSteps](/recipes/recipes/fleet_systems/dhcp.py#70)(api):**
+### *recipes* / [fleetconsoleleaser/fleet\_console\_leaser](/recipes/recipes/fleetconsoleleaser/fleet_console_leaser.py)
+
+[DEPS](/recipes/recipes/fleetconsoleleaser/fleet_console_leaser.py#13): [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/step][recipe_engine/recipe_modules/step]
+
+
+Lease a device via the crosfleet command line tool.
+
+&mdash; **def [RunSteps](/recipes/recipes/fleetconsoleleaser/fleet_console_leaser.py#28)(api, inputs):**
 ### *recipes* / [gae\_tarball\_uploader](/recipes/recipes/gae_tarball_uploader.py)
 
 [DEPS](/recipes/recipes/gae_tarball_uploader.py#16): [depot\_tools/git][depot_tools/recipe_modules/git], [buildenv](#recipe_modules-buildenv), [cloudbuildhelper](#recipe_modules-cloudbuildhelper), [infra\_checkout](#recipe_modules-infra_checkout), [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/futures][recipe_engine/recipe_modules/futures], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/time][recipe_engine/recipe_modules/time]

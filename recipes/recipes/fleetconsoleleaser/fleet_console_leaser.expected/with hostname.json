@@ -1,0 +1,74 @@
+[
+  {
+    "cmd": [],
+    "name": "install chromiumos/infra/crosfleet"
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0o777",
+      "[START_DIR]/cipd_tool/chromiumos/infra/crosfleet/6754af9632a2745e85c293e5aac0863370d9bd3330b9938c00cadfd215227d77"
+    ],
+    "infra_step": true,
+    "name": "install chromiumos/infra/crosfleet.ensure package directory",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "ensure",
+      "-root",
+      "[START_DIR]/cipd_tool/chromiumos/infra/crosfleet/6754af9632a2745e85c293e5aac0863370d9bd3330b9938c00cadfd215227d77",
+      "-ensure-file",
+      "chromiumos/infra/crosfleet/${platform} prod",
+      "-max-threads",
+      "0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "infra_step": true,
+    "name": "install chromiumos/infra/crosfleet.ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-prod------------\",@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"chromiumos/infra/crosfleet/resolved-platform\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "Try to lease device"
+  },
+  {
+    "cmd": [
+      "[START_DIR]/cipd_tool/chromiumos/infra/crosfleet/6754af9632a2745e85c293e5aac0863370d9bd3330b9938c00cadfd215227d77/crosfleet",
+      "dut",
+      "lease",
+      "-host=aaaaa"
+    ],
+    "name": "Try to lease device.run crosfleet CLI",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "name": "$result",
+    "summaryMarkdown": "successfully leased device"
+  }
+]
