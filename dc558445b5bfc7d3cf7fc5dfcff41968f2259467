@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f73b08f_bb01ac90",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-06-11T19:40:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bfb228eb_bf9a1034",
+      "range": {
+        "startLine": 328,
+        "startChar": 17,
+        "endLine": 328,
+        "endChar": 37
+      },
+      "revId": "dc558445b5bfc7d3cf7fc5dfcff41968f2259467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82f40ab2_c3c40d17",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "dc558445b5bfc7d3cf7fc5dfcff41968f2259467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0107ae5b_1d022a01",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-06-11T19:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82f40ab2_c3c40d17",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 2
+      },
       "revId": "dc558445b5bfc7d3cf7fc5dfcff41968f2259467",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +192,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c62145_e513c9cd",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-06-11T19:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86fdfa8b_899ec2d4",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "dc558445b5bfc7d3cf7fc5dfcff41968f2259467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c71a8f15_04702118",
@@ -185,6 +257,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa50e58_294b3468",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/dynamic.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-06-11T19:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c71a8f15_04702118",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 9
+      },
+      "revId": "dc558445b5bfc7d3cf7fc5dfcff41968f2259467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ba1fc12_44aa7df1",
@@ -222,6 +318,30 @@
           ]
         }
       ],
+      "revId": "dc558445b5bfc7d3cf7fc5dfcff41968f2259467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dafe68a_e2ed873d",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/ants-publish-filter/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-06-11T19:40:28Z",
+      "side": 1,
+      "message": "Ack, Just wanted to have a placeholder to set it to false when we make IsTfPluginEnabled true for default behavior on prod, let me know if you still want this to be removed",
+      "parentUuid": "4ba1fc12_44aa7df1",
+      "range": {
+        "startLine": 81,
+        "startChar": 17,
+        "endLine": 81,
+        "endChar": 34
+      },
       "revId": "dc558445b5bfc7d3cf7fc5dfcff41968f2259467",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
