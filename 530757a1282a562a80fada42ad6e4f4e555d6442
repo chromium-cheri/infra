@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cec5fff_d55cbb36",
+        "filename": "recipes/recipe_modules/codesearch/api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-11T04:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e67cbfc_23df956d",
+      "range": {
+        "startLine": 96,
+        "startChar": 36,
+        "endLine": 96,
+        "endChar": 64
+      },
+      "revId": "530757a1282a562a80fada42ad6e4f4e555d6442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "171245b4_a9c04d59",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-06-10T09:07:34Z",
       "side": 1,
       "message": "Could you leave a reference to spec of this config?",
+      "revId": "530757a1282a562a80fada42ad6e4f4e555d6442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed2f141_64eaaf7e",
+        "filename": "recipes/recipe_modules/codesearch/api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-11T04:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "171245b4_a9c04d59",
       "revId": "530757a1282a562a80fada42ad6e4f4e555d6442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +130,30 @@
           ]
         }
       ],
+      "revId": "530757a1282a562a80fada42ad6e4f4e555d6442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d090a0f_3765565c",
+        "filename": "recipes/recipe_modules/codesearch/tests/run_rust_project_extractor.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-11T04:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19792c09_ba896014",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 18
+      },
       "revId": "530757a1282a562a80fada42ad6e4f4e555d6442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
