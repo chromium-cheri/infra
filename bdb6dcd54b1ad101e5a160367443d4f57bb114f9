@@ -62,6 +62,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a016b9_dcb7163c",
+        "filename": "recipes/recipe_modules/codesearch/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-11T10:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46a9b2f8_357c59e3",
+      "range": {
+        "startLine": 156,
+        "startChar": 27,
+        "endLine": 156,
+        "endChar": 35
+      },
+      "revId": "bdb6dcd54b1ad101e5a160367443d4f57bb114f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b856f37_b24c8617",
@@ -109,6 +133,30 @@
           ]
         }
       ],
+      "revId": "bdb6dcd54b1ad101e5a160367443d4f57bb114f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff5ae2d_d96db202",
+        "filename": "recipes/recipe_modules/codesearch/tests/run_kzip_merge.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-11T10:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b856f37_b24c8617",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 18
+      },
       "revId": "bdb6dcd54b1ad101e5a160367443d4f57bb114f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
