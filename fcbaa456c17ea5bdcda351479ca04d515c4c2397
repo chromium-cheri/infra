@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff81f79a_d0b6a5d2",
+        "filename": "go/src/infra/fleetconsole/omnilab/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-11T08:24:52Z",
+      "side": 1,
+      "message": "Nit: molre -\u003e more",
+      "fixSuggestions": [
+        {
+          "fixId": "12e347f0_6837b2a4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/omnilab/README.md",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "This folder contains the proto file copied from [the omnilab github repo](https://github.com/google/device-infra/blob/main/src/devtools/mobileharness/infra/monitoring/proto/monitored_record.proto). This is a temporary solution while we figure out a better solution to fetch the file, more information can be found in the [design doc](https://docs.google.com/document/d/1ZR-TROLsbe-b0BT9isSzHTKmxaYQAGn2v6mXiXJDIWg/edit?tab\u003dt.0#heading\u003dh.2s8ec8g3e1y7) (if you are a googler)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fcbaa456c17ea5bdcda351479ca04d515c4c2397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
