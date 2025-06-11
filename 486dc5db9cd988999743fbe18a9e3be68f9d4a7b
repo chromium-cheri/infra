@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6637005e_ad4edf1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-11T19:48:01Z",
+      "side": 1,
+      "message": "Thank you for the discussion on this. I updated some comments based on discussions in http://go/ufs-android-lab - I think the choice to share fields across labs for AttachedDevices protos is fine from my PoV based on the rationale that we plan to unify this data more over time.\n\nI think my question around how we expect location fields to relate is still pending. Let me know if you have any thoughts or context on that one.",
+      "revId": "486dc5db9cd988999743fbe18a9e3be68f9d4a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

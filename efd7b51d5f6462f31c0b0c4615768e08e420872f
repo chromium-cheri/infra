@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35fbe618_cf76d1a5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-11T19:48:01Z",
+      "side": 1,
+      "message": "Per discussion with Yang outside of this review, it seems like this rough idea was originally discussed in https://docs.google.com/document/d/1IBCoHhUJvvvQJad9m4RJePveRV9u67Mv3C6Yux9XicI/edit?disco\u003dAAABhwGngaI\n\nIt sounds like we see a strong possibility of a long-term direction where attached devices in all labs, including Browser, are all using Omnilab - to prepare for this future possibility, it makes sense to keep the fields unified.\n\nI think it may be helpful to clarify this in a comment in the code to avoid future confusion.",
+      "parentUuid": "aba74624_40cfcd4b",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 15
+      },
+      "revId": "efd7b51d5f6462f31c0b0c4615768e08e420872f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6676482_2fa2da75",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
         "patchSetId": 1
@@ -243,6 +267,30 @@
           ]
         }
       ],
+      "revId": "efd7b51d5f6462f31c0b0c4615768e08e420872f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e72b53_6fd2fec2",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-11T19:48:01Z",
+      "side": 1,
+      "message": "(Resolved, same as previous comment)",
+      "parentUuid": "d6676482_2fa2da75",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 18
+      },
       "revId": "efd7b51d5f6462f31c0b0c4615768e08e420872f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
