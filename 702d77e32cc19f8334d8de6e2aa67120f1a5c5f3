@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "746bf774_c9513a05",
+        "filename": "recipes/recipe_modules/codesearch/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-11T04:59:19Z",
+      "side": 1,
+      "message": "Sorry, I missed this.\n\nBut it seems like a temporary path is always required regardless?\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:recipes-py/recipe_modules/raw_io/api.py;l\u003d358-376;drc\u003db80f470ca4937108d03c56e474e1566cdc165631\n\nThe rust kzip must persist after the step finishes, so we must use `leak_to`. But `leak_to` must be set to a Path, so it must be a path we create.\n\nSo it is not a major improvement over `api.path.mkstemp`?",
+      "parentUuid": "bd691c38_da6ebd15",
+      "range": {
+        "startLine": 144,
+        "startChar": 23,
+        "endLine": 144,
+        "endChar": 37
+      },
+      "revId": "702d77e32cc19f8334d8de6e2aa67120f1a5c5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cd49d64_b09e313f",
