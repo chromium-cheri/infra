@@ -1,0 +1,116 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a9b2f8_357c59e3",
+        "filename": "recipes/recipe_modules/codesearch/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-11T08:00:26Z",
+      "side": 1,
+      "message": "When do you need configurable encoding?",
+      "range": {
+        "startLine": 156,
+        "startChar": 27,
+        "endLine": 156,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2aa90eef_93aa8388",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "recipes/recipe_modules/codesearch/api.py",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "  def run_kzip_merge(self, *kzip_inputs):\n"
+            },
+            {
+              "path": "recipes/recipe_modules/codesearch/api.py",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "recipes/recipe_modules/codesearch/api.py",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": "            \u0027PROTO\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bdb6dcd54b1ad101e5a160367443d4f57bb114f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b856f37_b24c8617",
+        "filename": "recipes/recipe_modules/codesearch/tests/run_kzip_merge.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-11T08:00:26Z",
+      "side": 1,
+      "message": "sort",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8f32f4b4_83ca6718",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "recipes/recipe_modules/codesearch/tests/run_kzip_merge.py",
+              "range": {
+                "startLine": 7,
+                "startChar": 0,
+                "endLine": 8,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "recipes/recipe_modules/codesearch/tests/run_kzip_merge.py",
+              "range": {
+                "startLine": 9,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "    StepCommandContains,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bdb6dcd54b1ad101e5a160367443d4f57bb114f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
