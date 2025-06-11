@@ -34,6 +34,24 @@
       "parentUuid": "47d85e16_a529a573",
       "revId": "24689aa3ecac6ce5cfc8ece8e0da7bc3e7e1031e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "943cd24e_427787c3",
+        "filename": "go/src/infra/cmd/shivas/push-shivas",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-06-11T23:07:03Z",
+      "side": 1,
+      "message": "Nah, that was part of generating the update for current prod. I sent in that change, Will fix this now",
+      "parentUuid": "47d85e16_a529a573",
+      "revId": "24689aa3ecac6ce5cfc8ece8e0da7bc3e7e1031e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
