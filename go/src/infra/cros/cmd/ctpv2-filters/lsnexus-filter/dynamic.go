@@ -108,6 +108,13 @@ func insertContainerForChromeos(req *api.InternalTestplan,
 						},
 					},
 				},
+				StopRequest: &api.GenericStopRequest{
+					Message: &api.GenericMessage{
+						Values: map[string]*anypb.Any{
+							"ignoredValue": nil,
+						},
+					},
+				},
 				// Some values cannot be passed in during the filter's execution
 				// because they are not concrete until test runner's execution.
 				// These values must be resolved during test runner execution and
