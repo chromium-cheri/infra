@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba047a48_1428e43c",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_repair_metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-06-11T10:11:04Z",
+      "side": 1,
+      "message": "Nit: Remove redundant comments",
+      "fixSuggestions": [
+        {
+          "fixId": "c63086fa_806842bf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/fleetconsole/internal/consoleserver/list_repair_metrics.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "51597ef29cd66f3b8e04c0fcec850ec7c29d1382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
