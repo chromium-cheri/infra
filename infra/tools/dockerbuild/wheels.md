@@ -1847,6 +1847,18 @@ wheel: <
 
 * *universal*
 
+### 2025.4.26
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/certifi-py3"
+  version: "version:2025.4.26"
+>
+```
+
+
+* *universal*
+
 ## **cffi**
 
 ### 1.15.1.chromium.2
@@ -9906,6 +9918,18 @@ wheel: <
 
 * *universal*
 
+### 4.33.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/selenium-py3"
+  version: "version:4.33.0"
+>
+```
+
+
+* *universal*
+
 ## **semantic-version**
 
 ### 2.10.0
@@ -10668,6 +10692,18 @@ wheel: <
 
 * *universal*
 
+### 0.30.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/trio-py3"
+  version: "version:0.30.0"
+>
+```
+
+
+* *universal*
+
 ## **trio-websocket-py3**
 
 ### 0.9.2
@@ -10688,6 +10724,18 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/trio-websocket-py3"
   version: "version:0.10.3"
+>
+```
+
+
+* *universal*
+
+### 0.12.2
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/trio-websocket-py3"
+  version: "version:0.12.2"
 >
 ```
 
@@ -10888,6 +10936,18 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/typing-extensions-py3"
   version: "version:4.12.2"
+>
+```
+
+
+* *universal*
+
+### 4.13.2
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/typing-extensions-py3"
+  version: "version:4.13.2"
 >
 ```
 
@@ -11122,6 +11182,18 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/urllib3-py3"
   version: "version:2.1.0"
+>
+```
+
+
+* *universal*
+
+### 2.4.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/urllib3-py3"
+  version: "version:2.4.0"
 >
 ```
 
