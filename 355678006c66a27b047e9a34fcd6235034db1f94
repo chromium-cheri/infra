@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c255da_33deef84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181219
+      },
+      "writtenOn": "2025-06-11T21:21:26Z",
+      "side": 1,
+      "message": "Currently, the pandas package doesn\u0027t have a wheel for x64 Mac, and is causing some test failures on perf waterfall. This CL adds it. It\u0027s my first attempt to add a new wheel. Hopefully I\u0027m doing it the right way. PTAL. Thanks.",
+      "revId": "355678006c66a27b047e9a34fcd6235034db1f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
