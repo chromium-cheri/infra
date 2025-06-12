@@ -1,0 +1,297 @@
+[
+  {
+    "cmd": [
+      "python3",
+      "-u",
+      "RECIPE_MODULE[depot_tools::git]/resources/git_setup.py",
+      "--path",
+      "[CLEANUP]/config_checkout",
+      "--url",
+      "https://chrome-internal.googlesource.com/chromeos/infra/config"
+    ],
+    "name": "git setup"
+  },
+  {
+    "cmd": [
+      "git",
+      "fetch",
+      "origin",
+      "main",
+      "--progress",
+      "--depth",
+      "1"
+    ],
+    "cwd": "[CLEANUP]/config_checkout",
+    "env": {
+      "PATH": "RECIPE_REPO[depot_tools]:<PATH>"
+    },
+    "infra_step": true,
+    "name": "git fetch"
+  },
+  {
+    "cmd": [
+      "git",
+      "checkout",
+      "-f",
+      "FETCH_HEAD"
+    ],
+    "cwd": "[CLEANUP]/config_checkout",
+    "infra_step": true,
+    "name": "git checkout"
+  },
+  {
+    "cmd": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "[CLEANUP]/config_checkout",
+    "infra_step": true,
+    "name": "read revision",
+    "~followup_annotations": [
+      "@@@STEP_TEXT@<br/>checked out 'deadbeef'<br/>@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "clean",
+      "-f",
+      "-d",
+      "-x"
+    ],
+    "cwd": "[CLEANUP]/config_checkout",
+    "infra_step": true,
+    "name": "git clean"
+  },
+  {
+    "cmd": [
+      "git",
+      "submodule",
+      "sync"
+    ],
+    "cwd": "[CLEANUP]/config_checkout",
+    "infra_step": true,
+    "name": "submodule sync"
+  },
+  {
+    "cmd": [
+      "git",
+      "submodule",
+      "update",
+      "--init",
+      "--recursive"
+    ],
+    "cwd": "[CLEANUP]/config_checkout",
+    "infra_step": true,
+    "name": "submodule update"
+  },
+  {
+    "cmd": [
+      "luci-auth",
+      "token",
+      "-scopes",
+      "https://www.googleapis.com/auth/androidbuild.internal"
+    ],
+    "name": "get luci-auth token for Android Build API"
+  },
+  {
+    "cmd": [],
+    "name": "find versions to update"
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::url]/resources/pycurl.py",
+      "--url",
+      "https://androidbuildinternal.googleapis.com/android/internal/build/v3/builds?buildType=submitted&maxResults=1&safeLevel=safe1&target=newboard_target&branch=git_main-throttled",
+      "--status-json",
+      "/path/to/tmp/json",
+      "--outfile",
+      "/path/to/tmp/json",
+      "--headers-json",
+      "{\"Accept\": \"application/json\", \"Authorization\": \"Bearer test_token_123\"}"
+    ],
+    "name": "find versions to update.find latest safe build for newboard_target from Android Build API",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@{@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@  \"builds\": [@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@    {@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@      \"buildId\": \"new_build_789\"@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@    }@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@  ]@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@}@@@",
+      "@@@STEP_LOG_END@json.output[output]@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[CLEANUP]/config_checkout/lab_platform/android_os/recovery_versions.json",
+      "/path/to/tmp/"
+    ],
+    "infra_step": true,
+    "name": "read recovery_versions.json",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@recovery_versions.json@{@@@",
+      "@@@STEP_LOG_LINE@recovery_versions.json@  \"existing_board\": {@@@",
+      "@@@STEP_LOG_LINE@recovery_versions.json@    \"poolOld\": \"old_build_123\"@@@",
+      "@@@STEP_LOG_LINE@recovery_versions.json@  }@@@",
+      "@@@STEP_LOG_LINE@recovery_versions.json@}@@@",
+      "@@@STEP_LOG_END@recovery_versions.json@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "{\n  \"existing_board\": {\n    \"poolOld\": \"old_build_123\"\n  },\n  \"newboard\": {\n    \"poolNew\": \"new_build_789\"\n  }\n}",
+      "[CLEANUP]/config_checkout/lab_platform/android_os/recovery_versions.json"
+    ],
+    "infra_step": true,
+    "name": "write recovery_versions.json",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@recovery_versions.json@{@@@",
+      "@@@STEP_LOG_LINE@recovery_versions.json@  \"existing_board\": {@@@",
+      "@@@STEP_LOG_LINE@recovery_versions.json@    \"poolOld\": \"old_build_123\"@@@",
+      "@@@STEP_LOG_LINE@recovery_versions.json@  },@@@",
+      "@@@STEP_LOG_LINE@recovery_versions.json@  \"newboard\": {@@@",
+      "@@@STEP_LOG_LINE@recovery_versions.json@    \"poolNew\": \"new_build_789\"@@@",
+      "@@@STEP_LOG_LINE@recovery_versions.json@  }@@@",
+      "@@@STEP_LOG_LINE@recovery_versions.json@}@@@",
+      "@@@STEP_LOG_END@recovery_versions.json@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "./regenerate_configs.py"
+    ],
+    "cwd": "[CLEANUP]/config_checkout",
+    "name": "regenerate configs"
+  },
+  {
+    "cmd": [],
+    "name": "create CL"
+  },
+  {
+    "cmd": [
+      "git",
+      "add",
+      "."
+    ],
+    "cwd": "[CLEANUP]/config_checkout",
+    "infra_step": true,
+    "name": "create CL.git add",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code",
+      "--quiet"
+    ],
+    "cwd": "[CLEANUP]/config_checkout",
+    "infra_step": true,
+    "name": "create CL.check for changes",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "roll-recovery-versions"
+    ],
+    "cwd": "[CLEANUP]/config_checkout",
+    "infra_step": true,
+    "name": "create CL.git branch",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "checkout",
+      "-t",
+      "origin/main",
+      "-b",
+      "roll-recovery-versions"
+    ],
+    "cwd": "[CLEANUP]/config_checkout",
+    "infra_step": true,
+    "name": "create CL.git checkout",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "commit",
+      "-m",
+      "Roll Android recovery versions.\n\nAutomated roll based on latest green builds.\nUpdated versions:\n  * newboard, poolNew: new_build_789"
+    ],
+    "cwd": "[CLEANUP]/config_checkout",
+    "infra_step": true,
+    "name": "create CL.git commit",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "RECIPE_REPO[depot_tools]/git_cl.py",
+      "upload",
+      "--reviewers=test-user@google.com",
+      "--message-file",
+      "Roll Android recovery versions.\n\nAutomated roll based on latest green builds.\nUpdated versions:\n  * newboard, poolNew: new_build_789"
+    ],
+    "cwd": "[CLEANUP]/config_checkout",
+    "name": "create CL.upload recovery versions CL",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "RECIPE_REPO[depot_tools]/git_cl.py",
+      "issue",
+      "--json",
+      "/path/to/tmp/json"
+    ],
+    "cwd": "[CLEANUP]/config_checkout",
+    "name": "create CL.get CL issue link",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"issue\": 123456789,@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"issue_url\": \"https://chrome-internal-review.googlesource.com/c/123456789\"@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@STEP_LINK@Issue 123456789@https://chrome-internal-review.googlesource.com/c/123456789@@@"
+    ]
+  },
+  {
+    "name": "$result"
+  }
+]
