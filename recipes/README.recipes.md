@@ -369,7 +369,7 @@ This metadata is used to connect things in the generated file to the thing
 in the Mojom file which generated it. This is made possible by annotations
 added to the generated file by the Mojo compiler.
 
-&mdash; **def [checkout\_generated\_files\_repo\_and\_sync](/recipes/recipe_modules/codesearch/api.py#450)(self, copy, revision, kzip_path=None, ignore=None):**
+&mdash; **def [checkout\_generated\_files\_repo\_and\_sync](/recipes/recipe_modules/codesearch/api.py#472)(self, copy, revision, kzip_path=None, ignore=None):**
 
 Check out the generated files repo and sync the generated files
    into this checkout.
@@ -410,12 +410,27 @@ Clone chromium/src clang tools.
 &mdash; **def [create\_and\_upload\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#284)(self, commit_hash: str, commit_timestamp: int, commit_position: Optional[str]=None, clang_target_arch: Optional[str]=None, checkout_dir: Optional[config_types.Path]=None):**
 
 Create the kythe index pack and upload it to google storage.
+Legacy wrapper around create_kythe_index_pack and upload_kythe_index_pack.
 
 Args:
   commit_hash: Hash of the commit at which we're creating the index pack,
     if None use got_revision.
   commit_timestamp: Timestamp of the commit at which we're creating the
     index pack, in integer seconds since the UNIX epoch.
+  commit_position: The commit position of the project. Required only for
+    the browser project.
+  clang_target_arch: Target architecture to cross-compile for.
+  checkout_dir: The directory where code is checked out. If not specified,
+    use checkout_dir initialized in path module by default.
+
+Returns:
+  Path to the generated index pack.
+
+&mdash; **def [create\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#320)(self, clang_target_arch: Optional[str]=None, checkout_dir: Optional[config_types.Path]=None):**
+
+Create the kythe index pack.
+
+Args:
   clang_target_arch: Target architecture to cross-compile for.
   checkout_dir: The directory where code is checked out. If not specified,
     use checkout_dir initialized in path module by default.
@@ -451,6 +466,22 @@ Args:
   kzip_inputs: Paths to kzip files to merge.
 
 &mdash; **def [run\_rust\_project\_extractor](/recipes/recipe_modules/codesearch/api.py#101)(self, checkout_dir: config_types.Path):**
+
+&mdash; **def [upload\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#379)(self, index_pack_kythe_path: config_types.Path, commit_hash: str, commit_timestamp: int, commit_position: Optional[str]=None):**
+
+Upload the given kythe index pack to google storage.
+
+Args:
+  index_pack_kythe_path: Path to the index pack to upload.
+  commit_hash: Hash of the commit at which we're creating the index pack,
+    if None use got_revision.
+  commit_timestamp: Timestamp of the commit at which we're creating the
+    index pack, in integer seconds since the UNIX epoch.
+  commit_position: The commit position of the project. Required only for
+    the browser project.
+
+Returns:
+  Path to the generated index pack.
 ### *recipe_modules* / [docker](/recipes/recipe_modules/docker)
 
 [DEPS](/recipes/recipe_modules/docker/__init__.py#7): [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/service\_account][recipe_engine/recipe_modules/service_account], [recipe\_engine/step][recipe_engine/recipe_modules/step]
