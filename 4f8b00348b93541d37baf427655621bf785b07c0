@@ -271,6 +271,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e7b2c1_76a7b138",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/devboard_services.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-12T16:51:14Z",
+      "side": 1,
+      "message": "Let\u0027s keep this item as a todo, I will update the registry when an internal-only one is ready.",
+      "parentUuid": "c376e071_b6eb60c9",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 29,
+        "endChar": 50
+      },
+      "revId": "4f8b00348b93541d37baf427655621bf785b07c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd223adc_ba89b2c2",
