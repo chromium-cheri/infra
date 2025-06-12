@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "927a1819_a6db790f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/logger.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-06-12T02:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "051f77d9_f440afcf",
+      "range": {
+        "startLine": 34,
+        "startChar": 19,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "79eb9926b13dcdeee41f00d1cbe0015b5ccd6727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f5f13d5_ef20f2f9",
@@ -69,6 +93,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae77d75_ce346bb8",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_copy.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-06-12T02:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f5f13d5_ef20f2f9",
+      "revId": "79eb9926b13dcdeee41f00d1cbe0015b5ccd6727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbda1958_81df13ca",
@@ -82,6 +124,24 @@
       "writtenOn": "2025-06-03T16:37:23Z",
       "side": 1,
       "message": "i think we need set timeout here.",
+      "revId": "79eb9926b13dcdeee41f00d1cbe0015b5ccd6727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2f839b_e3f48d5c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/client_copy.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-06-12T02:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbda1958_81df13ca",
       "revId": "79eb9926b13dcdeee41f00d1cbe0015b5ccd6727",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +183,30 @@
           ]
         }
       ],
+      "revId": "79eb9926b13dcdeee41f00d1cbe0015b5ccd6727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31eefca_64e7fa03",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-06-12T02:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9dd0524_e8206bb2",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 2
+      },
       "revId": "79eb9926b13dcdeee41f00d1cbe0015b5ccd6727",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
