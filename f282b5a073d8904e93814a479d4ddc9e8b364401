@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25321343_81fc1453",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 3681646
+      },
+      "writtenOn": "2025-06-12T23:45:33Z",
+      "side": 1,
+      "message": "There is an existing test (ToProtos - Basic) that tests this which I have edited accordingly.\nhttps://chromium-review.googlesource.com/c/infra/infra/+/6631746/6/go/src/infra/tools/result_adapter/cros_test_result_test.go#b215",
+      "parentUuid": "18fa8a68_07550807",
+      "revId": "f282b5a073d8904e93814a479d4ddc9e8b364401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c24aea3b_3629400d",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "f282b5a073d8904e93814a479d4ddc9e8b364401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ca8fd6_93f62944",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 3681646
+      },
+      "writtenOn": "2025-06-12T23:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c24aea3b_3629400d",
       "revId": "f282b5a073d8904e93814a479d4ddc9e8b364401",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
