@@ -78,6 +78,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "316e43e1_474777df",
+        "filename": "go/src/infra/cros/recovery/internal/execs/logger.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-12T16:52:29Z",
+      "side": 1,
+      "message": "not sure if changes uploaded",
+      "parentUuid": "927a1819_a6db790f",
+      "range": {
+        "startLine": 34,
+        "startChar": 19,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "79eb9926b13dcdeee41f00d1cbe0015b5ccd6727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1725638a_8d67d2c3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_logs_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-12T16:52:29Z",
+      "side": 1,
+      "message": "please read it from exec-args with default what you have here. no action changes are required.\n\nlike above `timeout :\u003d argMap.AsDuration(ctx, \"copy_timeout\", 30, time.Minute)`",
+      "range": {
+        "startLine": 167,
+        "startChar": 68,
+        "endLine": 167,
+        "endChar": 82
+      },
+      "revId": "79eb9926b13dcdeee41f00d1cbe0015b5ccd6727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f5f13d5_ef20f2f9",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/client_copy.go",
         "patchSetId": 7
@@ -201,6 +248,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "d9dd0524_e8206bb2",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 2
+      },
+      "revId": "79eb9926b13dcdeee41f00d1cbe0015b5ccd6727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f824e95a_48750da0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-12T16:52:29Z",
+      "side": 1,
+      "message": "maybe changes was not uploaded?",
+      "parentUuid": "f31eefca_64e7fa03",
       "range": {
         "startLine": 246,
         "startChar": 1,
