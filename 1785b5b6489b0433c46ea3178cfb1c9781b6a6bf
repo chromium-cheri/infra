@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a3e730_696baf49",
+        "filename": "go/src/infra/monitoring/sysmon/cmd/sysmon/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-06-12T22:17:10Z",
+      "side": 1,
+      "message": "add default is /chrome/infra",
+      "range": {
+        "startLine": 38,
+        "startChar": 58,
+        "endLine": 38,
+        "endChar": 90
+      },
+      "revId": "1785b5b6489b0433c46ea3178cfb1c9781b6a6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
