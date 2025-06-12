@@ -80,6 +80,7 @@
   * [recipe_simulation](#recipes-recipe_simulation) &mdash; A continuous builder which runs recipe tests.
   * [recipes_py_continuous](#recipes-recipes_py_continuous)
   * [secret_manager:examples/full](#recipes-secret_manager_examples_full)
+  * [stable_version_roller](#recipes-stable_version_roller)
   * [support_3pp:tests/full](#recipes-support_3pp_tests_full)
   * [swarming_bot_packager](#recipes-swarming_bot_packager) &mdash; Uploads Swarming bot code as a CIPD package.
   * [tricium_infra](#recipes-tricium_infra)
@@ -2047,6 +2048,14 @@ A continuous builder which runs recipe tests.
 
 
 &mdash; **def [RunSteps](/recipes/recipe_modules/secret_manager/examples/full.py#12)(api):**
+### *recipes* / [stable\_version\_roller](/recipes/recipes/stable_version_roller.py)
+
+[DEPS](/recipes/recipes/stable_version_roller.py#14): [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/git\_cl][depot_tools/recipe_modules/git_cl], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/url][recipe_engine/recipe_modules/url]
+
+
+&mdash; **def [RunSteps](/recipes/recipes/stable_version_roller.py#38)(api, props):**
+
+Finds stable Android versions and updates recovery_versions.json.
 ### *recipes* / [support\_3pp:tests/full](/recipes/recipe_modules/support_3pp/tests/full.py)
 
 [DEPS](/recipes/recipe_modules/support_3pp/tests/full.py#16): [depot\_tools/tryserver][depot_tools/recipe_modules/tryserver], [support\_3pp](#recipe_modules-support_3pp), [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step]

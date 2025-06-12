@@ -1,0 +1,77 @@
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package recipes.infra.stable_version_roller;
+
+// Input properties recognized by 'infra/stable_version_roller' recipe.
+message Inputs {
+  // A list of roll tasks to perform. Each task defines a source for an
+  // Android build and an output target in the recovery_versions.json file.
+  repeated RollTask roll_tasks = 1;
+
+  // Emails of whom to put into TBR= line in the CL.
+  repeated string tbr = 2;
+
+  // True to actually commit via CQ, False to just to upload pending CL.
+  bool commit = 3;
+
+  // The number of devices to update in each batch.
+  // When the stable recovery version is updated, devices are put into a
+  // 'needs_repair' state in batches to trigger the auto-repair flow.
+  // This parameter controls the size of those batches.
+  // A smaller batch size means fewer devices are unavailable simultaneously,
+  // but the overall update process will take longer.
+  int32 batch_size = 4;
+}
+
+// Defines a single roll operation: where to get the build from, and where to
+// update the version.
+message RollTask {
+  // Specifies the source of the Android build version.
+  oneof build_source {
+    AndroidBuildApiSource android_build_api_source = 1;
+    ChromiumBuilderSource chromium_builder_source = 2;
+  }
+
+  // Specifies which entry in the recovery_versions.json to update.
+  OutputTarget output_target = 3;
+}
+
+// Describes how to fetch a build from the Android Build API.
+message AndroidBuildApiSource {
+  // The Android build target to find the latest green build for
+  // (e.g. "brya-trunk_staging-userdebug").
+  string target = 1;
+  // The Android branch to query (e.g. "git_main-throttled").
+  string branch = 2;
+  // The safe level to filter builds by (e.g. "safe1").
+  // See go/atp-docs-advanced#build-stages for more details on safe levels.
+  string safe_level = 3;
+}
+
+// Describes how to fetch a build validated by another Chromium builder.
+// This typically refers to a build from an "OS-next" pool meant to validate
+// Android builds before they get pushed to the main pool.
+message ChromiumBuilderSource {
+  // The LUCI project of the builder that validated the build
+  // (e.g. "chrome").
+  string project = 1;
+  // The LUCI bucket of the builder (e.g. "ci").
+  string bucket = 2;
+  // The name of the builder (e.g.
+  // "android-desktop-15-x64-rel-brya-osnext-tests").
+  string builder = 3;
+}
+
+// Specifies the board and pool to update in the recovery_versions.json file.
+message OutputTarget {
+  // The board name, which is a top-level key in recovery_versions.json
+  // (e.g. "brya", "nissa").
+  string board = 1;
+  // The pool name, which is a key under the board
+  // (e.g. "chrome.tests", "chrome.tests.osnext").
+  string pool = 2;
+}
