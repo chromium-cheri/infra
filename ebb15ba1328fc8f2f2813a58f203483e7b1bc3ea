@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6346cd_dfec1b58",
+        "filename": "recipes/recipe_modules/codesearch/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-12T07:11:56Z",
+      "side": 1,
+      "message": "PTAL fixed https://cr-buildbucket.appspot.com/build/8712289352953436193 by restoring this check",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 61
+      },
+      "revId": "ebb15ba1328fc8f2f2813a58f203483e7b1bc3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
