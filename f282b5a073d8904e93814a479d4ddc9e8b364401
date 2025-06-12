@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18fa8a68_07550807",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-06-12T02:53:44Z",
+      "side": 1,
+      "message": "do you have test for this?",
+      "revId": "f282b5a073d8904e93814a479d4ddc9e8b364401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24aea3b_3629400d",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-06-12T02:53:44Z",
+      "side": 1,
+      "message": "nit: configures?",
+      "fixSuggestions": [
+        {
+          "fixId": "70893a60_c0ff6f59",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/tools/result_adapter/cros_test_result.go",
+              "range": {
+                "startLine": 717,
+                "startChar": 0,
+                "endLine": 718,
+                "endChar": 0
+              },
+              "replacement": "// configStressTestInfoTags configures test result tags based on the stress test info.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f282b5a073d8904e93814a479d4ddc9e8b364401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
