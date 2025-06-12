@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba289386_c2928e5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-06-12T22:24:27Z",
+      "side": 1,
+      "message": "I think it\u0027d be better to add a new flag in the tsmon library. That is, https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/common/tsmon/flags.go;l\u003d52\n\nThe reason is that, having to add the prefix var into the metric name may be error prone, because it\u0027s easy to forget.\n\nLGTM for this CL to unblock your work, but in a separate CL, we should consider adding the option tsmon and then revert this CL.",
+      "revId": "1785b5b6489b0433c46ea3178cfb1c9781b6a6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96a3e730_696baf49",
         "filename": "go/src/infra/monitoring/sysmon/cmd/sysmon/main.go",
         "patchSetId": 2
