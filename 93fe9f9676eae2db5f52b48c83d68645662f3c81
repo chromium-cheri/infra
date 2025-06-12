@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b321eb5_a062e807",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-12T20:33:37Z",
+      "side": 1,
+      "message": "I know there\u0027s more discussions on whether we want to use this approach in general or not, but I went ahead and left some initial comments, mostly questions to help me understand the approach.",
+      "revId": "93fe9f9676eae2db5f52b48c83d68645662f3c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17b8285b_601164e2",
+        "filename": "recipes/recipes/fleetconsoleleaser/fleet_console_leaser.expected/with hostname.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-12T20:33:37Z",
+      "side": 1,
+      "message": "This is probably a n00b questions on how recipe testing works but - does this test actually try leasing a device for real? If so, I\u0027m wondering how we make sure we\u0027re not unnecessarily tying up resources from our testing.",
+      "revId": "93fe9f9676eae2db5f52b48c83d68645662f3c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8e4928c_52300842",
+        "filename": "recipes/recipes/fleetconsoleleaser/fleet_console_leaser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-12T20:33:37Z",
+      "side": 1,
+      "message": "What patterns do we use for scheduling tasks like autorepair and DUT redeployment as Swarming tasks? I\u0027m wondering if we also install CLI tools for those use cases.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 73
+      },
+      "revId": "93fe9f9676eae2db5f52b48c83d68645662f3c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
