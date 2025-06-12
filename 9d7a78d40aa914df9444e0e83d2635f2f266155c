@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f2c9302_4ce85852",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-06-12T20:18:39Z",
+      "side": 1,
+      "message": "Will also need to add `Reset USB testers` here to make it run.\n```suggestion\n\t\t\t\"Reset USB testers\"\n\t\t},\n```",
+      "revId": "9d7a78d40aa914df9444e0e83d2635f2f266155c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
