@@ -69,6 +69,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64af4b89_766a3043",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1567877
+      },
+      "writtenOn": "2025-06-12T00:03:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15b5cf28_bc15ab2e",
+      "range": {
+        "startLine": 351,
+        "startChar": 1,
+        "endLine": 352,
+        "endChar": 11
+      },
+      "revId": "39d27472d83d389a4a6c3f0ec314167de6182582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17c762af_4ec94762",
@@ -106,6 +130,30 @@
           ]
         }
       ],
+      "revId": "39d27472d83d389a4a6c3f0ec314167de6182582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0471ad07_620648c6",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1567877
+      },
+      "writtenOn": "2025-06-12T00:03:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17c762af_4ec94762",
+      "range": {
+        "startLine": 443,
+        "startChar": 1,
+        "endLine": 444,
+        "endChar": 16
+      },
       "revId": "39d27472d83d389a4a6c3f0ec314167de6182582",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +225,30 @@
           ]
         }
       ],
+      "revId": "39d27472d83d389a4a6c3f0ec314167de6182582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b131ba_5dde9ff2",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/dut_services/dut_services_impl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1567877
+      },
+      "writtenOn": "2025-06-12T00:03:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b726450_587d49c1",
+      "range": {
+        "startLine": 453,
+        "startChar": 10,
+        "endLine": 453,
+        "endChar": 19
+      },
       "revId": "39d27472d83d389a4a6c3f0ec314167de6182582",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
