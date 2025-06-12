@@ -59,6 +59,14 @@ func pasitRepairPlan() *Plan {
 				},
 				ExecName: "ctr_is_up",
 			},
+			"Reset USB testers": {
+				Docs: []string{
+					"Resets all USB testers connected to the host.",
+				},
+				ExecName:               "ctr_passport_reset_usb_testers",
+				AllowFailAfterRecovery: true,
+				ExecTimeout:            &durationpb.Duration{Seconds: 120},
+			},
 			"Stop container": {
 				Docs: []string{
 					"Stops the PassPort container (crt only).",

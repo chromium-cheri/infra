@@ -49,11 +49,28 @@ func InitSwitchClient(ctx context.Context, dut *tlw.Dut, conn *grpc.ClientConn) 
 	return nil
 }
 
+// InitUsbTesterClient creates and caches a client to the UsbTesterService on the passport container.
+func InitUsbTesterClient(ctx context.Context, dut *tlw.Dut, conn *grpc.ClientConn) error {
+	client := passport.NewUsbTesterServiceClient(conn)
+	if client == nil {
+		return errors.Reason("usb tester service client: fail to create client").Err()
+	}
+
+	if err := cft.ClientToScope(ctx, dut, client, cft.PassportUsbTesterName(dut)); err != nil {
+		return errors.Annotate(err, "store cros-passport usb tester service client").Err()
+	}
+	return nil
+}
+
 // InitClients initializes clients for all passport services.
 //
 // Note: Passport container serves multiple services on single grpc endpoint.
 func InitClients(ctx context.Context, conn *grpc.ClientConn, dut *tlw.Dut) error {
 	if err := InitSwitchClient(ctx, dut, conn); err != nil {
+		return err
+	}
+
+	if err := InitUsbTesterClient(ctx, dut, conn); err != nil {
 		return err
 	}
 

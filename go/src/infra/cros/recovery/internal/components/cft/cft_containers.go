@@ -52,3 +52,8 @@ func PassportName(dut *tlw.Dut) string {
 func PassportSwitchName(dut *tlw.Dut) string {
 	return "cros-passport_switch-" + dut.Name
 }
+
+// PassportUsbTesterName generates the predicable name for cros-passport usb tester service.
+func PassportUsbTesterName(dut *tlw.Dut) string {
+	return "cros-passport_usb_tester-" + dut.Name
+}
