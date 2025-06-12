@@ -22,6 +22,30 @@
       },
       "revId": "1785b5b6489b0433c46ea3178cfb1c9781b6a6bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f65bc8_9dc251d8",
+        "filename": "go/src/infra/monitoring/sysmon/cmd/sysmon/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-06-12T22:19:31Z",
+      "side": 1,
+      "message": "```\nsysmon --help\nUsage:\n  -log-level value\n        The logging level. Valid options are: debug, info, warning, error. (default info)\n  -metric-prefix string\n        prefix to add to all the metrics (default \"/chrome/infra\")\n  -sysmon-exit-after duration\n        If set, makes sysmon run for the given duration only\n  -ts-mon-act-as string\n  .....\n```",
+      "parentUuid": "96a3e730_696baf49",
+      "range": {
+        "startLine": 38,
+        "startChar": 58,
+        "endLine": 38,
+        "endChar": 90
+      },
+      "revId": "1785b5b6489b0433c46ea3178cfb1c9781b6a6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
