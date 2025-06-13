@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3346f60_7bbee0a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2025-06-13T21:03:58Z",
+      "side": 1,
+      "message": "Hi Otabek,\n\nPlease take a look. I am modifying the check for label-bluetooth_state since the current check doesn\u0027t catch a situation where a adapter might be detected but will be in a non-working state. I have added two more calls, a \u0027Start\u0027 call to power on and \u0027GetAdapterEnabled\u0027 to check whether the chipset is responding.  There is a 2 sec delay as per https://buganizer.corp.google.com/issues/361122300#comment13.\n\nI have tested this on a lab dut using https://g3doc.corp.google.com/company/teams/chrome/ops/fleet/fleet-infra-sw/projects/chromeos-repair/paris/developer.md?cl\u003dhead.\n\nRegards\nShijin",
+      "revId": "8b6513897475bf035f889b2cd0d422cce192b76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
