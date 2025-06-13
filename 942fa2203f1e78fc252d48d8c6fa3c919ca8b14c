@@ -16,6 +16,24 @@
       "message": "I removed this field, which is unused. Still good?",
       "revId": "942fa2203f1e78fc252d48d8c6fa3c919ca8b14c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8e7d82_86dbf4a6",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template_cros_provision_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-06-13T16:06:58Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "2405bfc6_64827a02",
+      "revId": "942fa2203f1e78fc252d48d8c6fa3c919ca8b14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
