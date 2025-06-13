@@ -16,6 +16,29 @@
       "message": "This CL implement GetDirInfo for bols_satlab. Please review. Thanks.",
       "revId": "3c8efcbd034f24c4c5cd798f65cf9785cde12c09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c539aada_89d131ed",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/file.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-06-13T23:43:44Z",
+      "side": 1,
+      "message": "nit: looks like 225-231 same as 261-264\n\nshould we do?\n```\nreq :\u003d \u0026bols.GetDirInfoRequest{\n    StationId: \u0026bols.StationIdentifier{\n        ServodPort:    int32(a.servodPort),\n        ContainerName: a.servodContainer,\n    },\n    Path: remoteTestDir,\n}\n\n...\n// 2. Test on an empty directory.\nlogger.Println(\"verifyGetDirInfo: Testing on empty directory.\")\ndirInfoResp, err :\u003d cl.GetDirInfo(ctx, req)\n\n...\n// 4. Test on the non-empty directory.\nlogger.Println(\"verifyGetDirInfo: Testing on non-empty directory.\")\ndirInfoResp, err \u003d cl.GetDirInfo(ctx, req)\n```\n\nI kind of forgot which one the go community suggested, but they are the same.\nI\u0027m totally ok if you want to keep the original",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 3
+      },
+      "revId": "3c8efcbd034f24c4c5cd798f65cf9785cde12c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
