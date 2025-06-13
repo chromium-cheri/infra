@@ -16,6 +16,46 @@
       "message": "This CL implements GetFileInfo, MakeDir and RemoveDir for bols_satlab. It also add a new function for recovery/docker. I also created a test to make sure they are working. Please review. Thanks.",
       "revId": "a42d54147d6fa73bb0fe877661686150604c65e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f715e39f_5bb2c9ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-13T15:52:19Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "a42d54147d6fa73bb0fe877661686150604c65e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8124e8_cf4e872d",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-13T15:52:19Z",
+      "side": 1,
+      "message": "is it redundant?",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "a42d54147d6fa73bb0fe877661686150604c65e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
