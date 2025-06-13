@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17ed5f2e_ef996786",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-13T01:04:26Z",
+      "side": 1,
+      "message": "This CL implements GetFileInfo, MakeDir and RemoveDir for bols_satlab. It also add a new function for recovery/docker. I also created a test to make sure they are working. Please review. Thanks.",
+      "revId": "a42d54147d6fa73bb0fe877661686150604c65e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
