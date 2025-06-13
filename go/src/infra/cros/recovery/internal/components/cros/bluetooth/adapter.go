@@ -63,6 +63,8 @@ func HasAdapterBlueZ(ctx context.Context, r components.Runner, timeout time.Dura
 }
 
 // HasAdapterFloss checks if a bluetooth adapter is detected using the Floss DBus service.
+// GetAvailableAdapters will check if a adapter is detected. Running Start and checking
+// GetAdapterEnabled will detect adapters in non-working state
 func HasAdapterFloss(ctx context.Context, r components.Runner, timeout time.Duration) (bool, error) {
 	// cmd returns an array of DBus properties for the detected bluetooth adapters
 	// The boolean reflects the power state of the adapter and can be ignored
@@ -77,29 +79,54 @@ func HasAdapterFloss(ctx context.Context, r components.Runner, timeout time.Dura
 	//    )
 	//  ]
 	// ]
-	cmd := flossDBusCmd("GetAvailableAdapters")
-	output, err := r(ctx, timeout, cmd)
+	getAdapterCmd := flossDBusCmd("GetAvailableAdapters")
+	output, err := r(ctx, timeout, getAdapterCmd)
 	if err != nil {
 		return false, errors.Annotate(err, "has adapter floss").Err()
 	}
 
 	// check that a single enabled adapter is found
 	enabledValue := []string{"enabled", "variant", "boolean"}
-	lines := strings.Split(output, "\n")
-	for _, line := range lines {
-		if splitEquals(line, enabledValue) {
-			return true, nil
-		}
+
+	if !findStringInOutput(output, enabledValue) {
+		return false, nil
 	}
-	return false, nil
+
+	startCmd := flossDBusCmd("Start", "int32:0")
+	_, err = r(ctx, timeout, startCmd)
+	if err != nil {
+		return false, errors.Annotate(err, "floss adapter start").Err()
+	}
+
+	// Wait for 2 seconds for adapter to Start
+	time.Sleep(2 * time.Second)
+
+	getEnabledCmd := flossDBusCmd("GetAdapterEnabled", "int32:0")
+	output, err = r(ctx, timeout, getEnabledCmd)
+	if err != nil {
+		return false, errors.Annotate(err, "floss adapter enabled").Err()
+	}
+	// output is either of 'boolean true' or 'boolean false'
+	// check the power state is true
+	enabledValue = []string{"boolean", "true"}
+
+	return findStringInOutput(output, enabledValue), nil
 }
 
 // flossDBusCmd constructs commands to floss bluetooth manager.
-func flossDBusCmd(method string) string {
+// It can optionally take D-Bus method arguments.
+func flossDBusCmd(method string, cmdArgs ...string) string {
 	const service = "org.chromium.bluetooth.Manager"
 	const path = "/org/chromium/bluetooth/Manager"
-	const iface = " org.chromium.bluetooth.Manager"
-	return fmt.Sprintf("dbus-send --print-reply=literal --system --dest=%s %s %s.%s", service, path, iface, method)
+	const iface = "org.chromium.bluetooth.Manager"
+
+	if len(cmdArgs) > 0 {
+		argsStr := strings.Join(cmdArgs, " ")
+		return fmt.Sprintf("dbus-send --system --print-reply --dest=%s %s %s.%s %s",
+			service, path, iface, method, argsStr)
+	}
+	return fmt.Sprintf("dbus-send --print-reply=literal --system --dest=%s %s %s.%s",
+		service, path, iface, method)
 }
 
 // splitEquals returns true if the split text matches the provided string array
@@ -111,4 +138,15 @@ func splitEquals(line string, match []string) bool {
 		fields = fields[0:length]
 	}
 	return reflect.DeepEqual(fields, match)
+}
+
+// findStringInOutput check whether value is present in the output
+func findStringInOutput(output string, value []string) bool {
+	lines := strings.Split(output, "\n")
+	for _, line := range lines {
+		if splitEquals(line, value) {
+			return true
+		}
+	}
+	return false
 }
