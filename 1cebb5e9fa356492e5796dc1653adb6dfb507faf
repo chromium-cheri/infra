@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf26859_34d0c775",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-06-13T20:57:50Z",
+      "side": 0,
+      "message": "`processMachineLSEUpdateMask()` up above ensures `machinelse.GetChromeBrowserMachineLse()` is sufficient.",
+      "revId": "1cebb5e9fa356492e5796dc1653adb6dfb507faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe0266a_3966a3ee",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-06-13T20:57:50Z",
+      "side": 0,
+      "message": "`oldMachinelse` is just a `proto.Clone()` of `machinelse`, so this should be fine.",
+      "revId": "1cebb5e9fa356492e5796dc1653adb6dfb507faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a972db02_58b8f017",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-06-13T20:57:50Z",
+      "side": 0,
+      "message": "This condition is never true, so this helper function can be removed.",
+      "revId": "1cebb5e9fa356492e5796dc1653adb6dfb507faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
