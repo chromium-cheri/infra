@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf053ae_3f6f4300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-06-13T20:26:07Z",
+      "side": 1,
+      "message": "depends on: https://chromium-review.googlesource.com/c/chromiumos/config/+/6641809 landing first.",
+      "revId": "937fe4f011666e352043e7fed5f99db357c9bc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
