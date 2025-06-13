@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c89a9cd_c7c14582",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-13T02:16:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aebb1c8_3808aa7d",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "bc7a9e74bb8c1bb7cf7f5e2b359f62b7b6e6e8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3332688f_84dfbf3e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-13T01:42:10Z",
       "side": 1,
       "message": "Can you leave TODO to tell that these logs are for investigation and should be removed later?",
+      "range": {
+        "startLine": 1048,
+        "startChar": 0,
+        "endLine": 1053,
+        "endChar": 0
+      },
+      "revId": "bc7a9e74bb8c1bb7cf7f5e2b359f62b7b6e6e8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf1c528_757ccc7f",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-13T02:16:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3332688f_84dfbf3e",
       "range": {
         "startLine": 1048,
         "startChar": 0,
