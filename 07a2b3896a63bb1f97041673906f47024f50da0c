@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3ec6841d_ffe27e88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-06-14T01:07:52Z",
+      "side": 1,
+      "message": "agreed that we can probably match all the Go branches against tip",
+      "parentUuid": "0bf9b334_0c034e4d",
+      "revId": "07a2b3896a63bb1f97041673906f47024f50da0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ea1210ad_060e987c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-13T16:18:13Z",
       "side": 1,
       "message": "I think it\u0027s a good idea to optimize for a good distribution as you\u0027ve chosen. I can\u0027t really think of significant advantages to keeping test allocation deterministic across re-generation of weights.",
+      "range": {
+        "startLine": 25,
+        "startChar": 51,
+        "endLine": 26,
+        "endChar": 50
+      },
+      "revId": "07a2b3896a63bb1f97041673906f47024f50da0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ace2921_f63181a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-06-14T01:07:52Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "ea1210ad_060e987c",
       "range": {
         "startLine": 25,
         "startChar": 51,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee92ce7_a4d50d79",
+        "filename": "go/src/infra/experimental/golangbuild/testweights/computeweights.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-06-14T01:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7afd6db2_3b98e19c",
+      "revId": "07a2b3896a63bb1f97041673906f47024f50da0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ba88dd8_05b545fd",
@@ -88,6 +148,30 @@
       "writtenOn": "2025-06-13T16:18:13Z",
       "side": 1,
       "message": "s/100/n/",
+      "range": {
+        "startLine": 182,
+        "startChar": 19,
+        "endLine": 182,
+        "endChar": 22
+      },
+      "revId": "07a2b3896a63bb1f97041673906f47024f50da0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9f8068_e6863fd1",
+        "filename": "go/src/infra/experimental/golangbuild/testweights/computeweights.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-06-14T01:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ba88dd8_05b545fd",
       "range": {
         "startLine": 182,
         "startChar": 19,
@@ -117,6 +201,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b2183e2c_e5b92c57",
+        "filename": "go/src/infra/experimental/golangbuild/testweights/computeweights.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-06-14T01:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eae2ca3_be661f81",
+      "revId": "07a2b3896a63bb1f97041673906f47024f50da0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "40d6ae3d_73676e1c",
         "filename": "go/src/infra/experimental/golangbuild/testweights/computeweights.go",
         "patchSetId": 1
@@ -128,6 +230,24 @@
       "writtenOn": "2025-06-13T16:18:13Z",
       "side": 1,
       "message": "A few thoughts:\n\n1. It\u0027s quite cool that we can get package-scoped test timings from ResultDB.\n\n2. Nice idea with the \"skip .\" approach. We couldn\u0027t use it for golang.org/x repos, but it is indeed viable for the main Go repo.\n\n3. There are some packages with dots in them in the main Go repo, like the vendored ones (e.g., cmd/vendor/golang.org/x/tools/go/analysis/passes/printf). But it\u0027s fine to skip them since they don\u0027t have tests (they\u0027re only tested for build and vet problems), and so the 0 weight is approximately right.",
+      "revId": "07a2b3896a63bb1f97041673906f47024f50da0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08bf83e4_d42cb74a",
+        "filename": "go/src/infra/experimental/golangbuild/testweights/computeweights.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-06-14T01:07:52Z",
+      "side": 1,
+      "message": "ah, good point that this doesn\u0027t quite work for `golang.org/x` repos. perhaps we can filter by tests that do not contain .Test, .Benchmark, or .Fuzz, though that might be difficult to express in regexp. I\u0027ll leave it as-is for now.",
+      "parentUuid": "40d6ae3d_73676e1c",
       "revId": "07a2b3896a63bb1f97041673906f47024f50da0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
