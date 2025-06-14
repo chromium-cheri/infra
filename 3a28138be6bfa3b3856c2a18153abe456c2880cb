@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a0e7c76_9ef551a8",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-14T16:07:21Z",
+      "side": 1,
+      "message": "please specify that listed functions are belong to DBus",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 62
+      },
+      "revId": "3a28138be6bfa3b3856c2a18153abe456c2880cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e00cb8_6fdf4f06",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-14T16:07:21Z",
+      "side": 1,
+      "message": "wonder if moving it close to line 82 and rename it to expectedOutput will help code readers.",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 52
+      },
+      "revId": "3a28138be6bfa3b3856c2a18153abe456c2880cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d5230a_f6105c45",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-14T16:07:21Z",
+      "side": 1,
+      "message": "please add explanation for this command. why we need it and what is output.",
+      "revId": "3a28138be6bfa3b3856c2a18153abe456c2880cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b7de294_0dfd3193",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-14T16:07:21Z",
+      "side": 1,
+      "message": "that can be inlined. like \n```\nif _, err :\u003d r(ctx, timeout, startCmd); err !\u003d nil {\n```",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 16
+      },
+      "revId": "3a28138be6bfa3b3856c2a18153abe456c2880cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1722f0e2_13596fff",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-14T16:07:21Z",
+      "side": 1,
+      "message": "please explain the function and its output",
+      "revId": "3a28138be6bfa3b3856c2a18153abe456c2880cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874d411e_5722a3b0",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-14T16:07:21Z",
+      "side": 1,
+      "message": "rename to \"expectedOutput\"",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 13
+      },
+      "revId": "3a28138be6bfa3b3856c2a18153abe456c2880cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "436198c2_144f29e6",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-14T16:07:21Z",
+      "side": 1,
+      "message": "nits: i try to avoid duplicates and amny repeated params. wonder if that will helps and make core more readable.\n```\nparams :\u003d fmt.Sprintf(\"--print-reply\u003dliteral --system --dest\u003d%s %s %s.%s\",service, path, iface, method)\nif len(cmdArgs) \u003e 0 {\n     params \u003d \"--system \" + params + \" \"+strings.Join(cmdArgs, \" \")\n}\nreturn \"dbus-send \" + params\n```",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 31
+      },
+      "revId": "3a28138be6bfa3b3856c2a18153abe456c2880cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "313cca3a_3fc20604",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-14T16:07:21Z",
+      "side": 1,
+      "message": "nits: seems that is words comparing words. name like `isLineStartWithSameWords(line, words)`",
+      "range": {
+        "startLine": 134,
+        "startChar": 5,
+        "endLine": 134,
+        "endChar": 45
+      },
+      "revId": "3a28138be6bfa3b3856c2a18153abe456c2880cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be40dc5a_08dc1032",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/bluetooth/adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-14T16:07:21Z",
+      "side": 1,
+      "message": "probably rename to match description. like outputIntersectValues or outputHasValue",
+      "range": {
+        "startLine": 144,
+        "startChar": 5,
+        "endLine": 144,
+        "endChar": 23
+      },
+      "revId": "3a28138be6bfa3b3856c2a18153abe456c2880cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
