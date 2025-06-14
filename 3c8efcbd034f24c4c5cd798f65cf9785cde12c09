@@ -39,6 +39,30 @@
       },
       "revId": "3c8efcbd034f24c4c5cd798f65cf9785cde12c09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa1f482_b1126f30",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/file.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-14T00:04:59Z",
+      "side": 1,
+      "message": "I think it is better not to share step 2 and step 4 because they are supposed to be seperate request.",
+      "parentUuid": "c539aada_89d131ed",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 3
+      },
+      "revId": "3c8efcbd034f24c4c5cd798f65cf9785cde12c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
