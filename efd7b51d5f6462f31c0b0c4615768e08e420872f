@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1dbd8e4d_610ca6ce",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/location.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-06-16T20:29:25Z",
+      "side": 1,
+      "message": "Done. `full_location_name` comes from Nlyte, but it wasn\u0027t marked as such. Lab, city, and building were requested by lab ops as QoL.",
+      "parentUuid": "44f11036_55be0891",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "efd7b51d5f6462f31c0b0c4615768e08e420872f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2347a964_37a38c6a",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
         "patchSetId": 1
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "Per discussion with Yang outside of this review, it seems like this rough idea was originally discussed in https://docs.google.com/document/d/1IBCoHhUJvvvQJad9m4RJePveRV9u67Mv3C6Yux9XicI/edit?disco\u003dAAABhwGngaI\n\nIt sounds like we see a strong possibility of a long-term direction where attached devices in all labs, including Browser, are all using Omnilab - to prepare for this future possibility, it makes sense to keep the fields unified.\n\nI think it may be helpful to clarify this in a comment in the code to avoid future confusion.",
       "parentUuid": "aba74624_40cfcd4b",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 15
+      },
+      "revId": "efd7b51d5f6462f31c0b0c4615768e08e420872f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0923d1e6_606e74fc",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-06-16T20:29:25Z",
+      "side": 1,
+      "message": "Done. I added some comments.",
+      "parentUuid": "35fbe618_cf76d1a5",
       "range": {
         "startLine": 182,
         "startChar": 0,
