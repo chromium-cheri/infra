@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5429dfba_70824c02",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-16T18:16:55Z",
+      "side": 1,
+      "message": "resolved, kept original name",
+      "parentUuid": "a5fb61ca_2ddf32e9",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 26
+      },
+      "revId": "8b722a47b170a2af6e832767e3efee977a8c2b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb83605_76906a8f",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-16T18:16:55Z",
+      "side": 1,
+      "message": "resolved, kept original name",
+      "parentUuid": "3ec8d48f_d6359168",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 0
+      },
+      "revId": "8b722a47b170a2af6e832767e3efee977a8c2b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56095c2a_1593433d",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-06-16T06:20:36Z",
       "side": 1,
       "message": "It would be worth mentioning that action result upload doesn\u0027t work with layered cache, yet.\n\nBtw, we are fine with it since the layered cache is also for a non-Google use case feature at this moment. So, there is no use case that the both features are enabled at the same time.",
+      "revId": "8b722a47b170a2af6e832767e3efee977a8c2b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e2117ed_b282c3a4",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-16T18:16:55Z",
+      "side": 1,
+      "message": "added comment to trustedLocalUpload function. also added comment that it currently blocks (will probably make it non-blocking in the future but CR is already really big and I wanted a minimal change)",
+      "parentUuid": "56095c2a_1593433d",
       "revId": "8b722a47b170a2af6e832767e3efee977a8c2b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +170,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6608761_e86e17c8",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-16T18:16:55Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "bbc0f31f_2280befe",
+      "revId": "8b722a47b170a2af6e832767e3efee977a8c2b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b67c0b37_c9add5ce",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-16T18:16:55Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "3f4c0c35_d1a620b2",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 57
+      },
+      "revId": "8b722a47b170a2af6e832767e3efee977a8c2b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b658b26_ca281f0e",
@@ -117,6 +225,30 @@
       "writtenOn": "2025-06-16T06:16:02Z",
       "side": 1,
       "message": "How about setting `opts.Limits.FastLocal` for the first build to run everything locally rather than making remote errors-\u003efallback?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "8b722a47b170a2af6e832767e3efee977a8c2b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "922adac0_4ed38e35",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-16T18:16:55Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "5b658b26_ca281f0e",
       "range": {
         "startLine": 71,
         "startChar": 0,
