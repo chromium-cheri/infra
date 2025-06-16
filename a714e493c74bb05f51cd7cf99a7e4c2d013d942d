@@ -46,6 +46,30 @@
       },
       "revId": "a714e493c74bb05f51cd7cf99a7e4c2d013d942d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "907ab885_530f2cd4",
+        "filename": "recipes/recipe_modules/codesearch/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-16T08:16:45Z",
+      "side": 1,
+      "message": "As long as the outdir is `out`, which lines 106-111 enforces",
+      "parentUuid": "0d517e08_79b397d0",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 30
+      },
+      "revId": "a714e493c74bb05f51cd7cf99a7e4c2d013d942d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
