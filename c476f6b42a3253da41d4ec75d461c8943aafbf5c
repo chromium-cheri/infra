@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7547128a_1001b307",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-06-16T16:28:51Z",
+      "side": 1,
+      "message": "The infra/infra repo is more of a project-agnostic place for stuff. Since this is all solidly chrome stuff, it should prob go in a chrome recipe repo. Public chrome recipe repo is https://source.chromium.org/chromium/infra/infra_superproject/+/main:build/ and the internal version is https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:build_internal/.\n\nThere\u0027s an android_build recipe_module in the internal one (http://shortn/_MSMLmNSkFd). So prob move this recipe into the internal chrome recipe repo so it cna use that module.",
+      "revId": "c476f6b42a3253da41d4ec75d461c8943aafbf5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd46f972_d461014b",
+        "filename": "recipes/recipes/stable_version_roller.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-06-16T16:28:51Z",
+      "side": 1,
+      "message": "TBR can no longer be used to bypass code-review and submit right away. I would just rephrase this to \"reviewers\" or something.\n\nIf/when it comes time for the roller to submit CLs directly without review, we can work on setting that up (via either http://go/git-admin-cheatsheet#granting-bot-commit-access or https://chromium.googlesource.com/infra/infra/+/HEAD/go/src/infra/appengine/rubber-stamper/README.md)",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "c476f6b42a3253da41d4ec75d461c8943aafbf5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a4eea0_47d509dc",
+        "filename": "recipes/recipes/stable_version_roller.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-06-16T16:28:51Z",
+      "side": 1,
+      "message": "\"cleanup_dir\" will get wiped out in between runs. \"cache_dir\" should get cached between runs on the same machine, which should speed-up subsequent checkouts (if we care about the speed in that part of it)",
+      "range": {
+        "startLine": 43,
+        "startChar": 34,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "c476f6b42a3253da41d4ec75d461c8943aafbf5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a615d63e_a189f4d1",
+        "filename": "recipes/recipes/stable_version_roller.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-06-16T16:28:51Z",
+      "side": 1,
+      "message": "This is running \"git cl upload\" in a CrOS repo. Usually those prefer \"repo upload\". We sure this will work?",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 21
+      },
+      "revId": "c476f6b42a3253da41d4ec75d461c8943aafbf5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
