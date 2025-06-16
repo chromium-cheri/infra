@@ -155,7 +155,8 @@ type ninjaCmdRun struct {
 	reopt             *reapi.Option
 	reCacheEnableRead bool
 	// reCacheEnableWrite bool
-	reproxyAddr string
+	reCacheEnableTrustedWrite bool
+	reproxyAddr               string
 
 	artfsDir      string
 	artfsEndpoint string
@@ -1133,6 +1134,7 @@ func (c *ninjaCmdRun) init() {
 	}
 	c.reopt.RegisterFlags(&c.Flags, envs)
 	c.Flags.BoolVar(&c.reCacheEnableRead, "re_cache_enable_read", true, "remote exec cache enable read")
+	c.Flags.BoolVar(&c.reCacheEnableTrustedWrite, "re_cache_enable_trusted_write", true, "remote exec cache allow local trusted uploads")
 	// reclient_helper.py sets the RBE_server_address
 	// https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/e13840bd9a04f464e3bef22afac1976fc15a96a0/reclient_helper.py#138
 	c.reproxyAddr = os.Getenv("RBE_server_address")
