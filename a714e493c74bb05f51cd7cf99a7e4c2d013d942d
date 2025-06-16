@@ -22,6 +22,30 @@
       },
       "revId": "a714e493c74bb05f51cd7cf99a7e4c2d013d942d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d517e08_79b397d0",
+        "filename": "recipes/recipe_modules/codesearch/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-16T08:14:52Z",
+      "side": 1,
+      "message": "To match our pre-existing VNames which use `out` always https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cmd/package_index/utils.go;l\u003d209;drc\u003dd158479cea677154e162ed205706717645e7b437",
+      "parentUuid": "2b11c6ea_6d3f43c6",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 30
+      },
+      "revId": "a714e493c74bb05f51cd7cf99a7e4c2d013d942d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
