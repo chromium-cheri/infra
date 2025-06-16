@@ -39,6 +39,30 @@
       },
       "revId": "c8af93f3e4549e7c86a0fcf52be0c2fa77a89a66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae168cb_624fd9f0",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-16T17:54:10Z",
+      "side": 1,
+      "message": "Thank you for the suggestion. Please let me know if there latest patch is okay now. Thanks.",
+      "parentUuid": "056b2499_3b6ade9c",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 6
+      },
+      "revId": "c8af93f3e4549e7c86a0fcf52be0c2fa77a89a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
