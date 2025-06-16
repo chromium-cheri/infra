@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b11c6ea_6d3f43c6",
+        "filename": "recipes/recipe_modules/codesearch/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-16T08:11:24Z",
+      "side": 1,
+      "message": "Why root is not \u0027\u0027 nor `out_relative`?",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 30
+      },
+      "revId": "a714e493c74bb05f51cd7cf99a7e4c2d013d942d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
