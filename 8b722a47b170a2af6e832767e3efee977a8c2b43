@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ec8d48f_d6359168",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-16T06:21:39Z",
+      "side": 1,
+      "message": "Please remove this.",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 0
+      },
+      "revId": "8b722a47b170a2af6e832767e3efee977a8c2b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5fb61ca_2ddf32e9",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-16T06:21:39Z",
+      "side": 1,
+      "message": "I would keep the original option name unless you have a preference on the new name.",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 26
+      },
+      "revId": "8b722a47b170a2af6e832767e3efee977a8c2b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56095c2a_1593433d",
         "filename": "go/src/infra/build/siso/build/exec_local.go",
         "patchSetId": 12
