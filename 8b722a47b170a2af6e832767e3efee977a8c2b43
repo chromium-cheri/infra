@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc0f31f_2280befe",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-16T06:16:02Z",
+      "side": 1,
+      "message": "You need to check if the step is pure or not. There are many local steps without complete inputs/outputs.",
+      "revId": "8b722a47b170a2af6e832767e3efee977a8c2b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b658b26_ca281f0e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-16T06:16:02Z",
+      "side": 1,
+      "message": "How about setting `opts.Limits.FastLocal` for the first build to run everything locally rather than making remote errors-\u003efallback?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "8b722a47b170a2af6e832767e3efee977a8c2b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
