@@ -16,6 +16,23 @@
       "message": "During testing of bols_labstation, two bugs was found. Those bugs are for bols_labstation only. They don\u0027t exist in bols_satlab.\n\nPlease review.",
       "revId": "541e55bce1310738dba9e28bed8e6dcd93229f24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b319e072_06046f2c",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-06-16T09:30:08Z",
+      "side": 1,
+      "message": "nit：\nIf path is a symbolic link, fi.Name() will be the name of the symbolic link itself, not the name of its target. SO, here can have Path is the resolved target path, but Name is the name of the symbolic link, which can be confusing?\n\nBut this LGTM, if you design it this way just for the purpose using symbolic linking as the file name.",
+      "revId": "541e55bce1310738dba9e28bed8e6dcd93229f24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
