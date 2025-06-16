@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6080a93_eda3cdba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2025-06-16T20:48:00Z",
+      "side": 1,
+      "message": "Moved this to build_internal: https://chrome-internal-review.googlesource.com/c/chrome/tools/build/+/8353738.",
+      "parentUuid": "7547128a_1001b307",
+      "revId": "c476f6b42a3253da41d4ec75d461c8943aafbf5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd46f972_d461014b",
         "filename": "recipes/recipes/stable_version_roller.proto",
         "patchSetId": 7
