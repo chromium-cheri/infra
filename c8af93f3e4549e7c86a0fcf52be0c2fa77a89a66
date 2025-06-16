@@ -16,6 +16,29 @@
       "message": "Hi Chris: I am not sure if I understand how filter correctly. Please let me know if this CL will make CFT to call lsnexus\u0027 Stop at the end of a CFT run. Thanks.",
       "revId": "c8af93f3e4549e7c86a0fcf52be0c2fa77a89a66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056b2499_3b6ade9c",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-06-16T17:21:11Z",
+      "side": 1,
+      "message": "This will make the call directly after the start request.\nYou\u0027ll need to make another identical Generic Task but with the stop request and no start request that you\u0027ll insert `AtEnd`",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 6
+      },
+      "revId": "c8af93f3e4549e7c86a0fcf52be0c2fa77a89a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
