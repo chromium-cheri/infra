@@ -33,6 +33,24 @@
       "message": "nit：\nIf path is a symbolic link, fi.Name() will be the name of the symbolic link itself, not the name of its target. SO, here can have Path is the resolved target path, but Name is the name of the symbolic link, which can be confusing?\n\nBut this LGTM, if you design it this way just for the purpose using symbolic linking as the file name.",
       "revId": "541e55bce1310738dba9e28bed8e6dcd93229f24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50315cb4_07386ad9",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-16T16:09:45Z",
+      "side": 1,
+      "message": "Here is the document on Path in bols.FileStat:\n\n```\n\t// The absolute path to the file/directory.\n\t// If the original request is a symbolic link, this path will\n\t// be the resolved path from the symbolic link.\n\tPath string `protobuf:\"bytes,2,opt,name\u003dpath,proto3\" json:\"path,omitempty\"`\n```\n\nTherefore, it should be the path to the real file.",
+      "parentUuid": "b319e072_06046f2c",
+      "revId": "541e55bce1310738dba9e28bed8e6dcd93229f24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
