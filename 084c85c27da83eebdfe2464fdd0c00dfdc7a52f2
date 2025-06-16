@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f0eecc_88ac91d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-16T22:17:50Z",
+      "side": 1,
+      "message": "LGTM % question",
+      "revId": "084c85c27da83eebdfe2464fdd0c00dfdc7a52f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f76c523_3ee0140c",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-16T22:17:50Z",
+      "side": 1,
+      "message": "is it critical or optional action? asking if we are ok when the action failed.",
+      "revId": "084c85c27da83eebdfe2464fdd0c00dfdc7a52f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
