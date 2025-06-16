@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a83ec0_1c6a6edd",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/location.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-16T22:48:06Z",
+      "side": 1,
+      "message": "Acknowledged, thanks for adding comments!",
+      "parentUuid": "1dbd8e4d_610ca6ce",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "efd7b51d5f6462f31c0b0c4615768e08e420872f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2347a964_37a38c6a",
@@ -228,6 +252,30 @@
       "side": 1,
       "message": "Done. I added some comments.",
       "parentUuid": "35fbe618_cf76d1a5",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 15
+      },
+      "revId": "efd7b51d5f6462f31c0b0c4615768e08e420872f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "031cba3b_1b73e60d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-06-16T22:48:06Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "0923d1e6_606e74fc",
       "range": {
         "startLine": 182,
         "startChar": 0,
