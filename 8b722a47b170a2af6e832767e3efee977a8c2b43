@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56095c2a_1593433d",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-16T06:20:36Z",
+      "side": 1,
+      "message": "It would be worth mentioning that action result upload doesn\u0027t work with layered cache, yet.\n\nBtw, we are fine with it since the layered cache is also for a non-Google use case feature at this moment. So, there is no use case that the both features are enabled at the same time.",
+      "revId": "8b722a47b170a2af6e832767e3efee977a8c2b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbc0f31f_2280befe",
         "filename": "go/src/infra/build/siso/build/exec_local.go",
         "patchSetId": 12
@@ -14,6 +31,29 @@
       "writtenOn": "2025-06-16T06:16:02Z",
       "side": 1,
       "message": "You need to check if the step is pure or not. There are many local steps without complete inputs/outputs.",
+      "revId": "8b722a47b170a2af6e832767e3efee977a8c2b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4c0c35_d1a620b2",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-16T06:20:36Z",
+      "side": 1,
+      "message": "nit: you can do early return to reduce nesting.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 57
+      },
       "revId": "8b722a47b170a2af6e832767e3efee977a8c2b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
