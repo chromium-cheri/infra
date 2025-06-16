@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"math/rand"
+	"slices"
 	"strings"
 
 	"github.com/golang/protobuf/proto"
@@ -1046,6 +1047,13 @@ func validateMachineRegistration(ctx context.Context, machine *ufspb.Machine) er
 	// Validate that corresponding asset exists for chromeos machine.
 	if machine.GetChromeosMachine() != nil {
 		resourcesNotFound = append(resourcesNotFound, GetAssetResource(machine.GetName()))
+	}
+
+	if machine.GetAttachedDevice() != nil {
+		sim := machine.GetAttachedDevice().GetSim()
+		if slices.Contains(sim.GetTypes(), ufspb.AttachedDevice_SIM_SIM_TYPE_ESIM) != (sim.GetEid() != "") {
+			return status.Errorf(codes.InvalidArgument, "SIM types must include ESIM if and only if SIM EID is set")
+		}
 	}
 
 	// Aggregate resources to check if machine already exists
