@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e44d825a_0e88907d",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-16T18:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a94027b_d011749c",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 63
+      },
+      "revId": "a903ccd19c4242f0b1c9a951dc1028bc17ad7e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cc916b4_72092a8e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-16T17:59:51Z",
       "side": 1,
       "message": "Now that I think about it, you said you wanted to hit Stop before publishing, right?",
+      "range": {
+        "startLine": 169,
+        "startChar": 30,
+        "endLine": 169,
+        "endChar": 73
+      },
+      "revId": "a903ccd19c4242f0b1c9a951dc1028bc17ad7e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7096b35c_55d05596",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/lsnexus-filter/dynamic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-16T18:13:50Z",
+      "side": 1,
+      "message": "Please let me know if it is correct now. Thanks.",
+      "parentUuid": "8cc916b4_72092a8e",
       "range": {
         "startLine": 169,
         "startChar": 30,
