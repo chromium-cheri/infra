@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "32beb1a1_63c7b6f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-17T06:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "169c5aed_d1c2b966",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "b7d09324761f987779b65f2dea8916fa670484b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e1ef6668_8676bb2c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 15
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-17T05:25:16Z",
       "side": 1,
       "message": "Do you still need this fake function? If not, can you delete it?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "b7d09324761f987779b65f2dea8916fa670484b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27fa7662_f2850c8f",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-17T06:18:31Z",
+      "side": 1,
+      "message": "removed in newest patchset",
+      "parentUuid": "1ce06ac9_e6f9beaa",
       "range": {
         "startLine": 30,
         "startChar": 0,
