@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f04a1521_b9111f29",
+        "filename": "go/src/infra/unifiedfleet/app/util/field_masks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-06-17T21:18:41Z",
+      "side": 1,
+      "message": "These are all field masks that are used by more than one entity type. Perhaps they can be further subdivided. Let me know if I should.",
+      "revId": "db4cfe7aeb4098aa1673b1c0b3003b00aff3baf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
