@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec8989b0_c82246fe",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-17T11:54:30Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `queryDevicesCount`?",
+      "revId": "76dc0d1c7d18fc52284956caedc02afcb5bd46dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c110e42c_bc14b61f",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-17T11:54:30Z",
+      "side": 1,
+      "message": "Nitpick: what\u0027s the typical size of the `android_hosts` table? If we have a few hundreds/thousands, maybe we can add an index on `host_group`? It could even be a covering index (with \u0027state\u0027 field added)!",
+      "revId": "76dc0d1c7d18fc52284956caedc02afcb5bd46dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a41d31a4_73b2dbff",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-17T11:54:30Z",
+      "side": 1,
+      "message": "Is there any reason why we manually specify the where clause here instead of `WithWhereClause`?",
+      "revId": "76dc0d1c7d18fc52284956caedc02afcb5bd46dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee31935_776974fe",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-17T11:54:30Z",
+      "side": 1,
+      "message": "Question: Why do we need to convert to interface slice?",
+      "revId": "76dc0d1c7d18fc52284956caedc02afcb5bd46dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e6e407_3ee205ce",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-17T11:54:30Z",
+      "side": 1,
+      "message": "Nit: I think a comment explaining why the offset behaviour is used but also why it\u0027s only used with uniqueRunTargets and uniqueLabelNames might help. If it\u0027s obvious enough and it\u0027s maybe just that I don\u0027t have enough context, I\u0027d be happy with a reply to this comment explaining what\u0027s going on.",
+      "revId": "76dc0d1c7d18fc52284956caedc02afcb5bd46dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
