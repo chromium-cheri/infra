@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79fb1354_258d1cdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-17T16:46:55Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c9b6a3bd506502f3ed4ef347f6200bc33d14564a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebfcaba3_3c6da18e",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-06-17T11:04:18Z",
       "side": 1,
       "message": "Only `add_labstation` has been updated here. I don\u0027t see any logic dealing with board or model in `update_labstation`. If we want to enforce on updates, maybe the other commnad to update would be `update asset`? Any thoughts?",
+      "revId": "c9b6a3bd506502f3ed4ef347f6200bc33d14564a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d614c22f_8984ef26",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-17T16:46:55Z",
+      "side": 1,
+      "message": "maybe that is it. need to sync with Garry to ask if  he know other places.",
+      "parentUuid": "ebfcaba3_3c6da18e",
       "revId": "c9b6a3bd506502f3ed4ef347f6200bc33d14564a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
