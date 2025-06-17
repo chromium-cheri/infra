@@ -16,6 +16,23 @@
       "message": "This CL implements DownloadPath. Please review. Thanks.",
       "revId": "acca68cc640083cd445dce53ecf30534324e73d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced5dcad_9b83f08b",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-06-17T18:11:39Z",
+      "side": 1,
+      "message": "I believe this is what you mean?\n```\nreturn nil, s.logAndReturnErr(fmt.Errorf(\"failed to download file: %w\", err))\n```",
+      "revId": "acca68cc640083cd445dce53ecf30534324e73d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
