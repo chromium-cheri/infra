@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31368140_9361007d",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-17T12:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec8989b0_c82246fe",
+      "revId": "76dc0d1c7d18fc52284956caedc02afcb5bd46dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c110e42c_bc14b61f",
@@ -52,6 +70,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed1ce6db_ac6c3e93",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-17T12:51:37Z",
+      "side": 1,
+      "message": "Because `WithWhereClause` doesn\u0027t support `IN`",
+      "parentUuid": "a41d31a4_73b2dbff",
+      "revId": "76dc0d1c7d18fc52284956caedc02afcb5bd46dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4895b98_ca794810",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-17T12:51:37Z",
+      "side": 1,
+      "message": "I\u0027m honestly not entirely sure, I suspect in the low thousands. I\u0027ll definitely keep an eye out on performance and add an index if needed",
+      "parentUuid": "c110e42c_bc14b61f",
+      "revId": "76dc0d1c7d18fc52284956caedc02afcb5bd46dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ee31935_776974fe",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c60556_b5df83c3",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-17T12:51:37Z",
+      "side": 1,
+      "message": "Because that is the input type that `db.QueryRowContext` expects. (And because go\u0027s type system kinda sucks).\n\nI also changed the name to `ToAnySlice` since that is the more modern name.",
+      "parentUuid": "8ee31935_776974fe",
+      "revId": "76dc0d1c7d18fc52284956caedc02afcb5bd46dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94e6e407_3ee205ce",
@@ -82,6 +154,24 @@
       "writtenOn": "2025-06-17T11:54:30Z",
       "side": 1,
       "message": "Nit: I think a comment explaining why the offset behaviour is used but also why it\u0027s only used with uniqueRunTargets and uniqueLabelNames might help. If it\u0027s obvious enough and it\u0027s maybe just that I don\u0027t have enough context, I\u0027d be happy with a reply to this comment explaining what\u0027s going on.",
+      "revId": "76dc0d1c7d18fc52284956caedc02afcb5bd46dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "558f6811_d2c8e809",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-17T12:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94e6e407_3ee205ce",
       "revId": "76dc0d1c7d18fc52284956caedc02afcb5bd46dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
