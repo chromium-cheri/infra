@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "600116bc_b6b9ebb3",
+        "filename": "go/src/infra/libs/fleet/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-06-17T17:02:17Z",
+      "side": 1,
+      "message": "```suggestion\n# ChromeOS Lab\nstagenut@chromium.org\nstagenut@google.com\n\n# FSCK\nabesmith@chromium.org\nabesmith@google.com\nfriedman@chromium.org\nfriedman@google.com\n\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "9105647cc14eb4b92348f6b5bfe1c0d9ebc6d7fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
