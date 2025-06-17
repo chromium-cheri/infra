@@ -51,6 +51,24 @@
       "parentUuid": "ebfcaba3_3c6da18e",
       "revId": "c9b6a3bd506502f3ed4ef347f6200bc33d14564a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13960cb_a539565e",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-17T17:56:44Z",
+      "side": 1,
+      "message": "Sounds good. I\u0027ll submit this one and follow up on the ticket. I can open another CL if needed.",
+      "parentUuid": "d614c22f_8984ef26",
+      "revId": "c9b6a3bd506502f3ed4ef347f6200bc33d14564a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
