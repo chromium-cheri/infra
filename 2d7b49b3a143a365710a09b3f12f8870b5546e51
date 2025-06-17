@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6953fb97_ab60adc4",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-17T13:36:06Z",
+      "side": 1,
+      "message": "there\u0027s a big SQL injection risk with sprintf",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "951c748a_e16d82fc",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-17T13:36:06Z",
+      "side": 1,
+      "message": "what if devices are removed from the source?",
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2abbb2b5_a67a472e",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-17T13:36:06Z",
+      "side": 1,
+      "message": "can we make it a const?",
+      "range": {
+        "startLine": 32,
+        "startChar": 36,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdded387_a2bbafa1",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices_table_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-17T13:36:06Z",
+      "side": 1,
+      "message": "general note - testing for the whole query strings might get pretty annoying as every time you add something you need to update the test and it\u0027s basically a 1:1 copy, so it doesn\u0027t add any value to the test. It\u0027s a similar issue as when you test for error error messages etc.",
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f30494_51537d92",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices_table_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-17T13:36:06Z",
+      "side": 1,
+      "message": "would it be possible to test without going into the details of how the update is done?\n\nThe ideal scenario IMO would be to\n\n1. define set of devices\n2. call the update with some other devices\n3. observe how the devices have changed\n\n*** EDIT ***\n\nI see we are only using this SQL mock library and not an emulator. What do you think about adding a comment here to rewrite it in future to some integration tests / emulated unit tests?",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "786a9f64_197dd44d",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_hosts_table_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-17T13:36:06Z",
+      "side": 1,
+      "message": "LOL I just see this now. I agree, it might be actually not helpful",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 96
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a263b80d_4ed3bd6e",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-17T13:36:06Z",
+      "side": 1,
+      "message": "general question - what\u0027s the reason we are not using our queryutils library?",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 8
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94425846_ab385b41",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-17T13:36:06Z",
+      "side": 1,
+      "message": "maybe you could lowercase all of the state to nat have to match Gone GONE Available AVAILABLE etc.?",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f56c3c_ab77ca85",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-17T13:36:06Z",
+      "side": 1,
+      "message": "I believe these should be consts. Also how do we define these values? Who is in charge of that?",
+      "range": {
+        "startLine": 93,
+        "startChar": 61,
+        "endLine": 93,
+        "endChar": 64
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13511be6_38a21b14",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_latest_daily_max_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-17T13:36:06Z",
+      "side": 1,
+      "message": "typo\n```suggestion\nfunc updateLatestDailyMaxTable(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup runTargetsLabNamesHostGroups) (err error) {\n```",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c22193d_0c9a4e82",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_latest_daily_max_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-17T13:36:06Z",
+      "side": 1,
+      "message": "how can id conflict here if we are not inserting it?",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a443e69_a88d45f1",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_latest_daily_max_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-17T13:36:06Z",
+      "side": 1,
+      "message": "can it have different casing?",
+      "range": {
+        "startLine": 101,
+        "startChar": 13,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
