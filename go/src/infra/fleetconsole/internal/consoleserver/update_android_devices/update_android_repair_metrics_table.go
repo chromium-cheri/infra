@@ -74,8 +74,16 @@ func calculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup run
 			runTargetLabNameHostGroup.hostGroup,
 			runTargetLabNameHostGroup.runTarget,
 		), nil)
+	if err != nil {
+		logging.Warningf(ctx, "failed to build query, the filters are wrong: %v", err)
+		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1
+	}
 
 	q, err := qBuilder.Build(nil)
+	if err != nil {
+		logging.Warningf(ctx, "failed to build query: %v", err)
+		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1
+	}
 
 	err = tx.QueryRowContext(ctx, q.Statement, q.Parameters...).
 		Scan(&gone, &fastboot, &unavailable, &available, &allocated, &offline, &total)
