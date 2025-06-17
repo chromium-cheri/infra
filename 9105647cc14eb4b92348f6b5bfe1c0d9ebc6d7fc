@@ -22,6 +22,30 @@
       },
       "revId": "9105647cc14eb4b92348f6b5bfe1c0d9ebc6d7fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13be2a5_4669162c",
+        "filename": "go/src/infra/libs/fleet/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1315439
+      },
+      "writtenOn": "2025-06-17T18:46:27Z",
+      "side": 1,
+      "message": "I don\u0027t think this bot is going to handle suggestions. Giving it a -1 to abandon and will send a change.",
+      "parentUuid": "600116bc_b6b9ebb3",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "9105647cc14eb4b92348f6b5bfe1c0d9ebc6d7fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
