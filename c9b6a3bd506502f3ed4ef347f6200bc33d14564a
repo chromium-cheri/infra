@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebfcaba3_3c6da18e",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-06-17T11:04:18Z",
+      "side": 1,
+      "message": "Only `add_labstation` has been updated here. I don\u0027t see any logic dealing with board or model in `update_labstation`. If we want to enforce on updates, maybe the other commnad to update would be `update asset`? Any thoughts?",
+      "revId": "c9b6a3bd506502f3ed4ef347f6200bc33d14564a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
