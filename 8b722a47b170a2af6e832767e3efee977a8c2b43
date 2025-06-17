@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4ada181_b39d83e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-17T05:25:16Z",
+      "side": 1,
+      "message": "You can click `Edit` and click `Format` button to format the description.",
+      "range": {
+        "startLine": 9,
+        "startChar": 73,
+        "endLine": 9,
+        "endChar": 108
+      },
+      "revId": "8b722a47b170a2af6e832767e3efee977a8c2b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ec8d48f_d6359168",
         "filename": "go/src/infra/build/siso/build/builder.go",
         "patchSetId": 12
