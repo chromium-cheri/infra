@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eef79cc_91cafabf",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-17T13:37:23Z",
+      "side": 1,
+      "message": "although now I noticed it\u0027s not really passing the values in the sprintf, so it looks okay",
+      "parentUuid": "6953fb97_ab60adc4",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "951c748a_e16d82fc",
