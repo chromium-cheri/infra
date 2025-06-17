@@ -16,6 +16,24 @@
       "message": "sim always !\u003d nil ? or slices take care of that ?",
       "revId": "29448a17dd89d542405a306e1e0a36d9a43b1f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "515e9180_f8455c04",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-06-17T19:12:41Z",
+      "side": 1,
+      "message": "Yes, the `slices` package takes care of it.\n\nhttps://go.dev/play/p/aY8Df9hizeW",
+      "parentUuid": "7a2a0730_fa374017",
+      "revId": "29448a17dd89d542405a306e1e0a36d9a43b1f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
