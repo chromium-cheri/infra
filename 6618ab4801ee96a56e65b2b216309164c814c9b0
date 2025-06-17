@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95d5ade_f515bb1b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/build/config/siso/main.star",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-17T06:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e7877df_f6e7abd6",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "6618ab4801ee96a56e65b2b216309164c814c9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26f4427b_b4fd9c83",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-17T06:20:44Z",
       "side": 1,
       "message": "nit: 2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "6618ab4801ee96a56e65b2b216309164c814c9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b2e974_f7640d37",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/foo/0.input",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-17T06:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26f4427b_b4fd9c83",
       "range": {
         "startLine": 1,
         "startChar": 12,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f12ee626_2e6485b2",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/foo/1.input",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-17T06:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccf91bfb_7f7bff7e",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "6618ab4801ee96a56e65b2b216309164c814c9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4863a35_1782e8a0",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-06-17T06:20:44Z",
       "side": 1,
       "message": "nit: 2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "6618ab4801ee96a56e65b2b216309164c814c9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "211fb551_3594127d",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/foo/assert.in",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-17T06:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4863a35_1782e8a0",
       "range": {
         "startLine": 1,
         "startChar": 12,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd3a534_ce1d7eb7",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/out/siso/build.ninja",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-17T06:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e44969bd_aab49c6e",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "6618ab4801ee96a56e65b2b216309164c814c9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a28510be_0c7e06d9",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-06-17T06:20:44Z",
       "side": 1,
       "message": "nit: 2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "6618ab4801ee96a56e65b2b216309164c814c9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36dd6ea4_bf8eafaa",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/out/siso/gen/asserts.out",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-17T06:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a28510be_0c7e06d9",
       "range": {
         "startLine": 1,
         "startChar": 12,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aed6f98_e7d059f8",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/out/siso/obj/foo0.inputdeps.out",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-17T06:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb8fbf0f_91659431",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "6618ab4801ee96a56e65b2b216309164c814c9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5f5c905_970ddd99",
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91d4cd1_7d8b728e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/out/siso/obj/foo1.inputdeps.out",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-17T06:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f5c905_970ddd99",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "6618ab4801ee96a56e65b2b216309164c814c9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27ecb32b_b4870b9f",
@@ -198,6 +390,30 @@
       "writtenOn": "2025-06-17T06:20:44Z",
       "side": 1,
       "message": "nit: 2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "6618ab4801ee96a56e65b2b216309164c814c9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe007f86_8000b342",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/tools/action.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-17T06:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27ecb32b_b4870b9f",
       "range": {
         "startLine": 1,
         "startChar": 12,
