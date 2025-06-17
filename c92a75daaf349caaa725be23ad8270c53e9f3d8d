@@ -16,6 +16,23 @@
       "message": "no problem - fixed nits",
       "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba07089_d7e91759",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-17T22:16:49Z",
+      "side": 1,
+      "message": "I was testing this on a full chrome build and there\u0027s a few notes\n\n1) Something changes in the action hash between the start of the step and the end of local execution. I\u0027m not getting any cache hits in between full chrome runs. \n\n2) Raw stdout and stederr needs to be dropped and uploaded as separate digests as per remote-apis v2 spec: \n```\n// Clients SHOULD NOT populate this field when uploading to the cache.\nStdoutRaw []byte `protobuf:\"bytes,5,opt,name\u003dstdout_raw,json\u003dstdoutRaw,proto3\" json:\"stdout_raw,omitempty\"`\n```\n\n3) When calling siso executable externally I don\u0027t think the flag is being fully propagated to the builder correctly. \n\nIssues (2) and (3) should be trivial, still investigating issue (1). Since the flag is optional opt-out it might make sense to fix issue (1) in a follow-up as the diff of the existing CR is already quite large. Let me know what is preferred at this point (CC jwata@google.com).",
+      "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
