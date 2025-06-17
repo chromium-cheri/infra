@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "172da5c4_8fc39dfb",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1924,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-06-17T09:38:56Z",
+      "side": 1,
+      "message": "Is it possible, that there will be more than one `logs_url`?\n\nIf not use the `brake` statement.",
+      "range": {
+        "startLine": 1922,
+        "startChar": 4,
+        "endLine": 1924,
+        "endChar": 5
+      },
+      "revId": "ee185cc753caf16ef990d350e53f3f1ad5ed2e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a754dcc3_f82d8b8d",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-06-17T09:38:56Z",
+      "side": 1,
+      "message": "Nit: statusList",
+      "revId": "ee185cc753caf16ef990d350e53f3f1ad5ed2e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
