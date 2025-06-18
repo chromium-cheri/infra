@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db74ffc_bda75416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-06-18T15:01:10Z",
+      "side": 1,
+      "message": "Left a comment. PTAL",
+      "revId": "0946621d57fb9a30383d15e8b12443ed412c5576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9418945c_0e46d068",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-06-18T15:01:10Z",
+      "side": 1,
+      "message": "Is this same as dhcp.GetHostname() (FQDN vs UFS primary key)? If you don\u0027t know, better to ask. We don\u0027t know how they use this. They might have an existing script that relies on this table format",
+      "range": {
+        "startLine": 728,
+        "startChar": 0,
+        "endLine": 728,
+        "endChar": 7
+      },
+      "revId": "0946621d57fb9a30383d15e8b12443ed412c5576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
