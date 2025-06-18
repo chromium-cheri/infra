@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5909d9b8_7f6af211",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-18T12:53:33Z",
+      "side": 1,
+      "message": "sounds good to me!",
+      "parentUuid": "f9d19d1a_77994ed4",
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2abbb2b5_a67a472e",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices_table.go",
         "patchSetId": 8
@@ -332,6 +350,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dc536dd_3188b1bb",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-18T12:53:33Z",
+      "side": 1,
+      "message": "I honestly think we should come back to the discussion about our library soon. I\u0027m wondering if the library actually helps us or not. It\u0027s starting to resemble a handicapped ORM which is worse than just regular ORMs. Just sharing my thoughts.\n\nI\u0027m honestly fine with keeping raw SQL here, but I would try to make things shareable, so that we don\u0027t have a contract mismatch between reads and writes",
+      "parentUuid": "f4ef2282_cdbae2be",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 8
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94425846_ab385b41",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
         "patchSetId": 8
@@ -367,6 +409,30 @@
       "side": 1,
       "message": "My ultimate goal is to define some kind of enum with the possible state so we can just use that the problem is that at the moment I am not 100% sure what states I am going to receive from omnilab (I have some conflicting sources). \n\nMy plan is to leave it as a string now and once the db is populate see what is there and consolidate to a well defined enum",
       "parentUuid": "94425846_ab385b41",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d196e322_c2324e86",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-18T12:53:33Z",
+      "side": 1,
+      "message": "that makes sense!",
+      "parentUuid": "eed6550b_c8d06f8d",
       "range": {
         "startLine": 55,
         "startChar": 19,
@@ -414,6 +480,30 @@
       "side": 1,
       "message": "These are basically just a 1:1 rewrite of https://docs.google.com/document/d/1UOCr-IGJj4p_Lm8E3NStSgMPOHIVqcsWX0JY27ytyd4/edit?tab\u003dt.0#heading\u003dh.dp1ydl6vn3fr",
       "parentUuid": "a5f56c3c_ab77ca85",
+      "range": {
+        "startLine": 93,
+        "startChar": 61,
+        "endLine": 93,
+        "endChar": 64
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ab29f4_66853cb1",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-18T12:53:33Z",
+      "side": 1,
+      "message": "can I have access to that?\nI\u0027m asking overall because it feels like it might be something configurable and if it is, then we should avoid hard coding it",
+      "parentUuid": "fa5769bb_039e96ce",
       "range": {
         "startLine": 93,
         "startChar": 61,
