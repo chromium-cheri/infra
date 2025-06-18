@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c7d41e2_a87fc2a7",
+        "filename": "go/src/infra/build/gong/gn/resolve/value.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-18T05:39:59Z",
+      "side": 1,
+      "message": "GN `print` implementation uses ToString(false) and accepts any value?\n\nhttps://source.chromium.org/gn/gn/+/main:src/gn/functions.cc;l\u003d975;drc\u003df98b6d7275c2e823e0983fa7f874facfe6980778",
+      "parentUuid": "a9b92bc5_60e772d8",
+      "revId": "cd4e5ce669b928deb2a2aeac2c52532ef1e42848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa3b69db_a4c00acd",
