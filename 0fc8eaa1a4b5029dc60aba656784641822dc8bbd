@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4ab650_2f72e08e",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/parser/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-18T22:33:09Z",
+      "side": 1,
+      "message": "nits: for separate cl we can extract it also. and also default dir if we want.",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "0fc8eaa1a4b5029dc60aba656784641822dc8bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
