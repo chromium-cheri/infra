@@ -39,6 +39,30 @@
       },
       "revId": "0946621d57fb9a30383d15e8b12443ed412c5576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9645aa_7eddb30e",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-18T15:15:12Z",
+      "side": 1,
+      "message": "yes, that is the same value based on logic how we pull them and then pass down. also check with existing call today and i got the same data.",
+      "parentUuid": "9418945c_0e46d068",
+      "range": {
+        "startLine": 728,
+        "startChar": 0,
+        "endLine": 728,
+        "endChar": 7
+      },
+      "revId": "0946621d57fb9a30383d15e8b12443ed412c5576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
