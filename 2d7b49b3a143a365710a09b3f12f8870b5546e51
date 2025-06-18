@@ -308,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4ef2282_cdbae2be",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-18T10:59:13Z",
+      "side": 1,
+      "message": "Actually, I just found `queryutils.CountIf` let me look into it better",
+      "parentUuid": "cbba9b7b_876d420b",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 8
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94425846_ab385b41",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
         "patchSetId": 8
