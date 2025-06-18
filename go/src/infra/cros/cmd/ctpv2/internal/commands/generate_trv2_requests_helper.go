@@ -21,6 +21,7 @@ import (
 	"time"
 
 	"google.golang.org/protobuf/types/known/anypb"
+	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	goconfig "go.chromium.org/chromiumos/config/go"
@@ -96,6 +97,8 @@ type TrV2ReqHelper struct {
 	isAlRun          bool
 	isPartnerRun     bool
 	is3DRun          bool
+
+	testRunnerHours int64
 }
 
 type HwTarget struct {
@@ -158,6 +161,11 @@ func GenerateTrv2Req(ctx context.Context, canOutliveParent bool, trHelper *TrV2R
 		req.ShadowInput = &buildbucketpb.ScheduleBuildRequest_ShadowInput{
 			InheritFromParent: true,
 		}
+	}
+
+	// If there is a passed in value then extend the execution timeout.
+	if false {
+		req.ExecutionTimeout = durationpb.New(24 * time.Hour)
 	}
 
 	return req, nil
