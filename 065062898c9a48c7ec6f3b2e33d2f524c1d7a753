@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f529a40_e183e287",
+        "filename": "go/src/infra/unifiedfleet/app/util/field_masks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-06-18T17:38:37Z",
+      "side": 1,
+      "message": "I wish it was FullName in protoreflect. That would allow us to automatically apply the field masks for the proto....\n\nOne can only dream :(",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 59
+      },
+      "revId": "065062898c9a48c7ec6f3b2e33d2f524c1d7a753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
