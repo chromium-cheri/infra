@@ -16,6 +16,24 @@
       "message": "just due to long changes do you want to split the cl?",
       "revId": "d2b575566ec167bee984c2468d04816c0bbc8087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5622bfc5_a8945206",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-06-18T17:42:17Z",
+      "side": 1,
+      "message": "Can\u0027t split the CL as this is the initial service impl.",
+      "parentUuid": "67336806_4d4b1773",
+      "revId": "d2b575566ec167bee984c2468d04816c0bbc8087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
