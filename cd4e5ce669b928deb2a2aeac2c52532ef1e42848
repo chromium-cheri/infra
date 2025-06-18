@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83204e0_099b193d",
+        "filename": "go/src/infra/build/gong/gn/resolve/value.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-18T05:42:57Z",
+      "side": 1,
+      "message": "or RawGNString or so, other than using bool arg",
+      "parentUuid": "02738e8a_6c72246a",
+      "revId": "cd4e5ce669b928deb2a2aeac2c52532ef1e42848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa3b69db_a4c00acd",
