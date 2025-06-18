@@ -67,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9d19d1a_77994ed4",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-18T10:47:17Z",
+      "side": 1,
+      "message": "That\u0027s a good point. The plan is that each message should provide a complete list of all devices for a given host. Therefore, if a device currently stored in our database for that host is not present in the received list, we can safely delete it.\n\nI added a todo and I\u0027ll implement that in another cl.",
+      "parentUuid": "951c748a_e16d82fc",
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2abbb2b5_a67a472e",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices_table.go",
         "patchSetId": 8
@@ -78,6 +96,30 @@
       "writtenOn": "2025-06-17T13:36:06Z",
       "side": 1,
       "message": "can we make it a const?",
+      "range": {
+        "startLine": 32,
+        "startChar": 36,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef32806_fe02f076",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-18T10:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2abbb2b5_a67a472e",
       "range": {
         "startLine": 32,
         "startChar": 36,
@@ -105,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "742ef8d6_aaf6cb3c",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices_table_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-18T10:47:17Z",
+      "side": 1,
+      "message": "Agreed, added a comment for future improvement",
+      "parentUuid": "fdded387_a2bbafa1",
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4f30494_51537d92",
@@ -128,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41897eef_70ac1aa4",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices_table_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-18T10:47:17Z",
+      "side": 1,
+      "message": "1000% agree that would be the proper test, I\u0027ll add a comment",
+      "parentUuid": "a4f30494_51537d92",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "786a9f64_197dd44d",
@@ -141,6 +225,30 @@
       "writtenOn": "2025-06-17T13:36:06Z",
       "side": 1,
       "message": "LOL I just see this now. I agree, it might be actually not helpful",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 96
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5fcb88_b4d36fdd",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_hosts_table_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-18T10:47:17Z",
+      "side": 1,
+      "message": "Agreed, added better comment for future improvement with a bugganizer link",
+      "parentUuid": "786a9f64_197dd44d",
       "range": {
         "startLine": 22,
         "startChar": 10,
@@ -176,6 +284,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbba9b7b_876d420b",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-18T10:47:17Z",
+      "side": 1,
+      "message": "I don\u0027t find it very useful when making more complex queries, in this case for example i would still need to use `WithCustomSelectClause` and the only real difference would be creating api160 filter string instead of writing out the `where` clause directly.",
+      "parentUuid": "a263b80d_4ed3bd6e",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 8
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94425846_ab385b41",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
         "patchSetId": 8
@@ -187,6 +319,30 @@
       "writtenOn": "2025-06-17T13:36:06Z",
       "side": 1,
       "message": "maybe you could lowercase all of the state to nat have to match Gone GONE Available AVAILABLE etc.?",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed6550b_c8d06f8d",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-18T10:47:17Z",
+      "side": 1,
+      "message": "My ultimate goal is to define some kind of enum with the possible state so we can just use that the problem is that at the moment I am not 100% sure what states I am going to receive from omnilab (I have some conflicting sources). \n\nMy plan is to leave it as a string now and once the db is populate see what is there and consolidate to a well defined enum",
+      "parentUuid": "94425846_ab385b41",
       "range": {
         "startLine": 55,
         "startChar": 19,
@@ -222,6 +378,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa5769bb_039e96ce",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-18T10:47:17Z",
+      "side": 1,
+      "message": "These are basically just a 1:1 rewrite of https://docs.google.com/document/d/1UOCr-IGJj4p_Lm8E3NStSgMPOHIVqcsWX0JY27ytyd4/edit?tab\u003dt.0#heading\u003dh.dp1ydl6vn3fr",
+      "parentUuid": "a5f56c3c_ab77ca85",
+      "range": {
+        "startLine": 93,
+        "startChar": 61,
+        "endLine": 93,
+        "endChar": 64
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13511be6_38a21b14",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_latest_daily_max_table.go",
         "patchSetId": 8
@@ -233,6 +413,30 @@
       "writtenOn": "2025-06-17T13:36:06Z",
       "side": 1,
       "message": "typo\n```suggestion\nfunc updateLatestDailyMaxTable(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup runTargetsLabNamesHostGroups) (err error) {\n```",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be715fc0_5192346c",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_latest_daily_max_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-18T10:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13511be6_38a21b14",
       "range": {
         "startLine": 16,
         "startChar": 5,
@@ -266,6 +470,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31187294_48fe91f9",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_latest_daily_max_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-18T10:47:17Z",
+      "side": 1,
+      "message": "Good point",
+      "parentUuid": "4c22193d_0c9a4e82",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a443e69_a88d45f1",
@@ -279,6 +507,30 @@
       "writtenOn": "2025-06-17T13:36:06Z",
       "side": 1,
       "message": "can it have different casing?",
+      "range": {
+        "startLine": 101,
+        "startChar": 13,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd23fd7_55fc2c95",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_latest_daily_max_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-18T10:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a443e69_a88d45f1",
       "range": {
         "startLine": 101,
         "startChar": 13,
